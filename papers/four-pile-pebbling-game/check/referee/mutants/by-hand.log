@@ -1,0 +1,24 @@
+U: MUT=1 patterns=38 emptyS=19 BAD=6 machines=57275 biggest=1418
+G: direct mismatches k4..13: 2845
+U: MUT=2 patterns=38 emptyS=19 BAD=0 machines=57119 biggest=1418
+G: direct mismatches k4..13: 0
+U: MUT=3 patterns=38 emptyS=19 BAD=0 machines=57171 biggest=1418
+G: direct mismatches k4..13: 0
+U: MUT=4 patterns=38 emptyS=20 BAD=1 machines=57027 biggest=1418
+G: direct mismatches k4..13: 20
+U: MUT=5 patterns=38 emptyS=19 BAD=4 machines=57161 biggest=1418
+G: direct mismatches k4..13: 2302
+U: MUT=6 patterns=38 emptyS=19 BAD=2 machines=57199 biggest=1418
+G: direct mismatches k4..13: 46
+U: MUT=7 patterns=38 emptyS=19 BAD=1 machines=56694 biggest=1417
+G: direct mismatches k4..13: 7
+U: MUT=8 patterns=38 emptyS=19 BAD=2 machines=56823 biggest=1418
+G: direct mismatches k4..13: 35
+U: MUT=9 patterns=38 emptyS=19 BAD=1 machines=56743 biggest=1418
+G: direct mismatches k4..13: 10
+U: MUT=10 patterns=38 emptyS=19 BAD=0 machines=57159 biggest=1418
+G: direct mismatches k4..13: 0
+U: MUT=11 patterns=38 emptyS=18 BAD=1 machines=57310 biggest=1418
+G: direct mismatches k4..13: 60
+U: MUT=12 patterns=38 emptyS=21 BAD=10 machines=54781 biggest=1327
+G: direct mismatches k4..13: 5597

@@ -1,0 +1,10 @@
+n=2 trees=1 min exact=1 min h over roots=1 max(exact-h)=0 rooted optima compared=2
+n=3 trees=1 min exact=1 min h over roots=1 max(exact-h)=0 rooted optima compared=3
+n=4 trees=2 min exact=1 min h over roots=1 max(exact-h)=1 rooted optima compared=8
+n=5 trees=3 min exact=2 min h over roots=1 max(exact-h)=1 rooted optima compared=15
+n=6 trees=6 min exact=2 min h over roots=1 max(exact-h)=2 rooted optima compared=36
+n=7 trees=11 min exact=2 min h over roots=2 max(exact-h)=1 rooted optima compared=77
+n=8 trees=23 min exact=3 min h over roots=2 max(exact-h)=2 rooted optima compared=184
+n=9 trees=47 min exact=3 min h over roots=2 max(exact-h)=2 rooted optima compared=423
+n=10 trees=106 min exact=3 min h over roots=2 max(exact-h)=3 rooted optima compared=0
+n=11 trees=235 min exact=3 min h over roots=2 max(exact-h)=3 rooted optima compared=0

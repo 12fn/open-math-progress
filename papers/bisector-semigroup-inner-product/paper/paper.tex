@@ -1,0 +1,289 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\n}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\Mo}{\textup{(M$^\circ$)}}
+\newcommand{\step}[1]{\smallskip\noindent\textbf{#1}}
+
+\title[The semigroup property of bisectors]{The semigroup property of perpendicular bisectors\\ and inner product spaces}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Lean proof, programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/bisector-semigroup-inner-product}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{8pt plus 2pt}\setlength{\intextsep}{6pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\raggedbottom
+\setlength{\abovedisplayskip}{5pt plus 2pt}\setlength{\belowdisplayskip}{5pt plus 2pt}\setlength{\abovedisplayshortskip}{2pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\begin{abstract}
+In a real normed space $X$ let $L_a$ be the set of points that are closer to $a$ than to $0$. We show: if $\dim X\ge3$ and $L_a+L_a\subseteq L_a$ for every $a\ne0$, then the norm comes from an inner product. This answers a question of G.~Zb\u{a}ganu (2022), who asked it for the closed sets $S_a=\{x:\n{x-a}\le\n x\}$. We also show that four related properties (A), (B), (C) and (M) of that paper are equivalent in every real normed space. In the plane this is a theorem of Zb\u{a}ganu. So all three open problems of the paper have the answer ``true''. The main theorem is a short corollary of a classical theorem of Kakutani and, for strictly convex norms, also of a theorem of James. We give a short elementary proof that uses neither of them. All theorems of the paper are checked in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+Let $X$ be a real normed space. It need not be complete. For $a\in X$, $a\ne0$, let
+\[
+ L_a=\{x:\n{x-a}<\n x\},\quad M_a=\{x:\n{x-a}=\n x\},\quad H_a=\{x:\n{x-a}>\n x\},\quad S_a=L_a\cup M_a .
+\]
+So $L_a$ is the set of points closer to $a$ than to $0$, and $M_a$ is the perpendicular bisector of $0$ and $a$. If the norm comes from an inner product, then $L_a=\{x:\ip xa>\frac12\n a^2\}$ is a half-space, and it is closed under addition. G.~Zb\u{a}ganu \cite{Z} asks which other norms have this property. The paper studies the following properties, each for all $a\ne0$.
+\begin{itemize}
+\item[\Mo] $L_a+L_a\subseteq L_a$.
+\item[(M)] $S_a+S_a\subseteq S_a$.
+\item[(A)] If $x,y\in S_a$ and $x+y\in H_a\cup M_a$, then $x,y,x+y\in M_a$.
+\item[(B)] If $x,y\in S_a$ and $x+y\in H_a\cup M_a$, then $x+y\in M_a$.
+\item[(C)] There are no $x,y\in S_a$ with $x+y\in M_a$.
+\end{itemize}
+(In \cite{Z}, (C) reads: $\n x\ge\n{x-a}$, $\n y\ge\n{y-a}$, $\n{x+y}=\n{x+y-a}$ imply $a=0$.) The main results of \cite{Z} are about the plane: there \Mo\ holds for every norm (Theorem~1(i)), (M) holds exactly for the strictly convex norms (Theorem~1), and strictly convex norms have (C) (Theorem~2). In dimension $3$ the $\ell_p$ norms with $1<p<\infty$, $p\ne2$, do not have (M) (Proposition~5). Section~4 (p.~7) states three open problems:
+\begin{quote}
+``1. The only three-dimensional spaces that satisfy the mediator property (B) are inner-product spaces. Prove or disprove that if $\dim(X)\ge3$, then property (M) implies the fact that $X$ has an inner product. [\dots]\\
+2. The only examples of spaces possessing the mediator property also satisfy the property C. Prove or disprove that (M) $\Leftrightarrow$ (C).\\
+3. Prove or disprove that if $M+M\subseteq M\cup L$, then $X$ has the property (M).''
+\end{quote}
+Here ``mediator property'' is another name for (M). A positive answer to the first question is conjectured in the abstract of \cite{Z}, there ``in dimensions greater than three''.
+
+\begin{theorem}\label{main}
+Let $X$ be a real normed space with $\dim X\ge3$. If $L_a+L_a\subseteq L_a$ for every $a\ne0$, then the norm of $X$ comes from an inner product.
+\end{theorem}
+
+\begin{theorem}\label{equiv}
+In every real normed space the properties \textup{(A)}, \textup{(B)}, \textup{(C)}, \textup{(M)} and
+\begin{itemize}
+\item[\textup{(M$'$)}] $M_a+M_a\subseteq S_a$ for every $a\ne0$
+\end{itemize}
+are equivalent. They always hold if $\dim X\le1$. They hold exactly for the strictly convex norms if $\dim X=2$, and exactly for the norms that come from an inner product if $\dim X\ge3$.
+\end{theorem}
+
+So the statements in the three problems are true. The two-dimensional case of (M)~$\Leftrightarrow$~(C) is not new: it is contained in Theorems~1 and~2 of \cite{Z}. By Theorem~\ref{main} and \cite{Z}, \Mo\ holds for every norm if $\dim X\le2$, and only for inner products if $\dim X\ge3$. For a complex space, apply the theorems to the underlying real space. A complex norm that satisfies the parallelogram law comes from a complex inner product.
+
+\emph{Example.} Let $a=(1,1,1)$ in $\R^3$. Then \Mo\ fails for the norms $\n x_1=\sum|x_i|$ and $\n x_\infty=\max|x_i|$:
+\[
+\begin{array}{l@{\qquad}l@{\qquad}l@{\qquad}l@{\qquad}l}
+\text{norm}&x&y&x+y&\text{norms of the pairs }v,\ v-a\text{ for }v=x,\ y,\ x+y\\[2pt]
+\n\cdot_1&(-4,1,1)&(1,-4,1)&(-3,-3,2)&6>5,\quad 6>5,\quad 8<9\\
+\n\cdot_\infty&(-2,-2,4)&(-2,4,-2)&(-4,2,2)&4>3,\quad 4>3,\quad 4<5
+\end{array}
+\]
+So $x$ and $y$ are closer to $a$, but $x+y$ is closer to $0$. Examples of this kind for all $p\neq2$ are in the proof of Proposition~5 of \cite{Z}. Figure~\ref{fig} shows two norms in the plane.
+
+\begin{figure}[ht]
+\centering
+\input{../figure/bisector.tikz}
+\caption{The set $S_a$ (grey) and the bisector $M_a$ (thick line) for two norms in the plane, with the unit ball (dashed). On the right $S_a$ is not convex, but it is still closed under addition.}\label{fig}
+\end{figure}
+
+\section{Proof of Theorem~\ref{main}}\label{sec:main}
+For every $x\ne0$ in $X$ there is a linear functional $f$ with $\n f=1$ and $f(x)=\n x$ (Hahn and Banach). We call it a \emph{norming functional} of $x$. A norm is \emph{strictly convex} if its unit sphere contains no segment. This means that $\n{u+v}<2$ for any two different unit vectors $u,v$. Then all points strictly between two different points of norm at most $r$ have norm less than $r$.
+
+\step{Part A: strict convexity.} For $x,c\in X$ we write $x\nearrow c$ if $\n x<\n{x+\varepsilon c}$ for every $\varepsilon>0$. So the norm grows if one leaves $x$ in the direction $c$.
+
+\begin{lemma}\label{grow}
+Let \Mo\ hold. If $x\nearrow c$ and $y\nearrow c$, then $x+y\nearrow c$.
+\end{lemma}
+\begin{proof}
+Clearly $c\ne0$. Let $\varepsilon>0$. Then $x+\varepsilon c\in L_{\varepsilon c}$, because $\n{(x+\varepsilon c)-\varepsilon c}=\n x<\n{x+\varepsilon c}$. In the same way $y+\varepsilon c\in L_{\varepsilon c}$. By \Mo\ also $x+y+2\varepsilon c\in L_{\varepsilon c}$. For $g(t)=\n{x+y+tc}$ this means that $g(\varepsilon)<g(2\varepsilon)$ for every $\varepsilon>0$. So the numbers $g(\varepsilon),g(\varepsilon/2),g(\varepsilon/4),\dots$ decrease to $g(0)$. Hence $g(0)\le g(\varepsilon/2)<g(\varepsilon)$ for every $\varepsilon>0$.
+\end{proof}
+
+\begin{proposition}\label{strict}
+If $\dim X\ge3$ and \Mo\ holds, then the norm is strictly convex.
+\end{proposition}
+\begin{proof}
+Suppose that there are unit vectors $u\ne v$ with $\n{u+v}=2$. Let $f$ be a norming functional of $u+v$. As $f(u)\le1$, $f(v)\le1$ and $f(u)+f(v)=2$, we have $f(u)=f(v)=1$. So $d=v-u\ne0$ lies in $\ker f$. As $\dim X\ge3$, there is a point $z\notin\spn(u,d)$. Then $e=z-f(z)u$ lies in $\ker f$ and is not a multiple of $d$. Let $V=\spn(d,e)\subseteq\ker f$, and in the affine plane $u+V$ let $G=\{x\in u+V:\n x\le1\}$. On $u+V$ we have $f=1$, so $\n x\ge1$ there, and $\n x=1$ for $x\in G$. The set $G$ is compact and contains $u$ and $v$. Hence
+\begin{equation}\label{leave}
+ \text{if }x\in G,\ c\in V\text{ and }x+\varepsilon c\notin G\text{ for all }\varepsilon>0,\text{ then }x\nearrow c,
+\end{equation}
+because $\n{x+\varepsilon c}>1=\n x$ for all $\varepsilon>0$.
+
+\emph{A longest chord.} Choose a Euclidean norm $|\cdot|$ on $V$. Let $p,q\in G$ have the largest distance $D=|p-q|$. Then $D>0$. Let $c\in V$ be orthogonal to $q-p$ in the Euclidean sense, with $|c|=D$. For $\varepsilon\ne0$ we have $|p+\varepsilon c-q|^2=(1+\varepsilon^2)D^2>D^2$, so $p+\varepsilon c\notin G$, and in the same way $q+\varepsilon c\notin G$. By \eqref{leave} $p\nearrow\pm c$ and $q\nearrow\pm c$, and by Lemma~\ref{grow} $p+q\nearrow\pm c$.
+
+\emph{$G$ lies on the line through $p$ and $q$.} Let $r\in G$ and write $r=p+\kappa(q-p)+\mu c$ with real $\kappa,\mu$. From $|r-p|\le D$ and $|r-q|\le D$ we get $\kappa^2+\mu^2\le1$ and $(1-\kappa)^2+\mu^2\le1$. So $0\le\kappa\le1$. Now
+\[
+ p+q+\mu c=r+\bigl(\kappa p+(1-\kappa)q\bigr),
+\]
+and so $\n{p+q+\mu c}\le1+1=2$. If $\mu\ne0$, then $p+q\nearrow\pm c$ gives $\n{p+q+\mu c}>\n{p+q}\ge f(p+q)=2$, a contradiction. So $\mu=0$.
+
+\emph{The end.} Let $a=q-p$ and $b=a+\eta c$ with $\eta=\n a/\n c>0$. As $b$ is not a multiple of $a$, for $\varepsilon\ne0$ the points $p+\varepsilon b$ and $q-\varepsilon b$ do not lie on the line through $p$ and $q$, so they are not in $G$. By \eqref{leave} $p\nearrow b$ and $q\nearrow-b$. The latter is the same as $-q\nearrow b$, because $\n{-q+\varepsilon b}=\n{q-\varepsilon b}$. By Lemma~\ref{grow} $p-q\nearrow b$, that is $-a\nearrow b$. With $\varepsilon=1$ this says
+\[
+ \n a=\n{-a}<\n{-a+b}=\eta\n c=\n a,
+\]
+a contradiction.
+\end{proof}
+
+\step{Part B: the inner product.} From now on let $\dim X\ge3$ and let \Mo\ hold. By Proposition~\ref{strict} the norm is strictly convex. We write $x\perp a$ if $\n x\le\n{x+ta}$ for all real $t$. This is orthogonality in the sense of Birkhoff and James. It is not symmetric in general. If $x\perp a$, then $sx\perp a$ for every real $s$.
+
+\begin{lemma}\label{add}
+If $x\perp a$ and $y\perp a$, then $x+y\perp a$.
+\end{lemma}
+\begin{proof}
+Let $a\ne0$. If $x\perp a$ and $t\ne0$, then $\n x<\n{x+ta}$. For otherwise $x$ and $x+ta$ are two different points with the same norm, and by strict convexity $\n{x+\frac t2a}<\n x$, against $x\perp a$. So $x\nearrow a$ and $x\nearrow-a$, and the same holds for $y$. By Lemma~\ref{grow} $x+y\nearrow a$ and $x+y\nearrow-a$, and this gives $x+y\perp a$.
+\end{proof}
+
+\begin{lemma}\label{slide}
+Let $E$ be a linear subspace of $X$, and let $w\in X$ satisfy $w\perp a$ for all $a\in E$. Let $p,q\in E$ be linearly independent. Then
+\[
+ \Bigl\|w+\frac p{\n p}\Bigr\|=\Bigl\|w+\frac q{\n q}\Bigr\| .
+\]
+\end{lemma}
+\begin{proof}
+Let $z=q-p$, $y(t)=p+tz$, $\rho(t)=\n{y(t)}$ and $K(t)=\n{w+y(t)/\rho(t)}$ for real $t$. As $p$ and $q$ are independent, $\rho(t)>0$. So $\rho$ and $K$ are continuous, and $\rho$ is convex. We show $K(0)\le K(1)$. If we exchange $p$ and $q$, we get the opposite inequality.
+
+Fix a real $s$. Let $m$ be the right derivative of the convex function $\rho$ at $s$. As the slope $(\rho(t)-\rho(s))/(t-s)$ does not decrease in $t$, we have
+\begin{equation}\label{sub}
+ \rho(t)\ge\rho(s)+m(t-s)\qquad\text{for all real }t .
+\end{equation}
+Let $y=y(s)$ and $b=z-(m/\rho(s))\,y$. Then $y,b\in E$.
+
+\emph{We have $y\perp b$.} Let $|\tau|$ be so small that $k=1-\tau m/\rho(s)>0$. Then $y+\tau b=ky+\tau z=k\,y(s+\tau/k)$, and by \eqref{sub}
+\[
+ \n{y+\tau b}=k\,\rho(s+\tau/k)\ge k\rho(s)+\tau m=\rho(s)=\n y .
+\]
+So the convex function $\tau\mapsto\n{y+\tau b}$ has a local minimum at $0$, and a local minimum of a convex function is a global one.
+
+Now let $t$ be real and put $k=1+(t-s)m/\rho(s)$. Then $y(t)=y+(t-s)z=ky+(t-s)b$. We have $w\perp b$, because $b\in E$, and $\frac k{\rho(t)}y\perp b$. By Lemma~\ref{add} $w+\frac k{\rho(t)}y\perp b$. Hence
+\[
+ K(t)=\Bigl\|w+\frac k{\rho(t)}\,y+\frac{t-s}{\rho(t)}\,b\Bigr\|\ge\Bigl\|w+\frac k{\rho(t)}\,y\Bigr\|
+ \ge K(s)-\Bigl|\frac1{\rho(s)}-\frac k{\rho(t)}\Bigr|\rho(s).
+\]
+As $k\rho(s)=\rho(s)+(t-s)m$, we get $K(t)\ge K(s)-R(t)$ with $R(t)=\bigl(\rho(t)-\rho(s)-m(t-s)\bigr)/\rho(t)$, and $R(t)\ge0$ by \eqref{sub}. Let $t$ decrease to $s$. As $m$ is the right derivative of $\rho$ at $s$, the quotient $R(t)/(t-s)$ tends to $0$. So for every $s$ and every $\delta>0$ we have $K(t)\ge K(s)-\delta(t-s)$ for all $t>s$ close to $s$. This implies $K(0)\le K(1)$. To see it, let $\delta>0$ and $K_\delta(t)=K(t)+\delta t$. Let $T$ be the largest number in $[0,1]$ with $K_\delta\ge K(0)$ on $[0,T]$. It exists, because $K_\delta$ is continuous. If $T<1$, then the last inequality with $s=T$ gives $K_\delta(t)\ge K_\delta(T)\ge K(0)$ for all $t>T$ close to $T$, against the choice of $T$. So $T=1$ and $K(1)+\delta\ge K(0)$. Now let $\delta\to0$.
+\end{proof}
+
+For $w\neq0$ we call a linear functional $f:X\to\R$ a \emph{reflection functional} of $w$ if $f(w)=1$ and $\n{x-2f(x)w}=\n x$ for all $x\in X$. Then the \emph{reflection} $x\mapsto x-2f(x)w$ is linear, preserves the norm and maps $w$ to $-w$.
+
+\begin{proposition}\label{refl}
+Every $w\ne0$ has exactly one reflection functional $f_w$. If $\lambda\ne0$, then $f_{\lambda w}=\frac1\lambda f_w$.
+\end{proposition}
+\begin{proof}
+\emph{Existence.} Let $g$ be a norming functional of $w$ and $E=\ker g$. For $a\in E$ and real $t$ we have $\n{w+ta}\ge g(w+ta)=\n w$. So $w\perp a$, and $sw\perp a$ for all real $s$.
+
+We claim that $\n{sw+p}=\n{sw-p}$ for all $p\in E$ and real $s$. Let $p\neq0$. As $\dim X\ge3$, there is a point $z_0\notin\spn(w,p)$. Then $z=z_0-(g(z_0)/\n w)\,w$ lies in $E$ and is not a multiple of $p$. We apply Lemma~\ref{slide}, with $sw$ in place of $w$, to the independent pairs $p,z$ and $z,-p$:
+\[
+ \Bigl\|sw+\frac p{\n p}\Bigr\|=\Bigl\|sw+\frac z{\n z}\Bigr\|=\Bigl\|sw-\frac p{\n p}\Bigr\| .
+\]
+This holds for all $s$. Replace $s$ by $s/\n p$ and multiply by $\n p$. This proves the claim.
+
+Let $f=g/\n w$. Then $f(w)=1$. For $x\in X$ let $s=f(x)$ and $p=x-sw$. Then $p\in E$, $x=sw+p$ and $x-2f(x)w=-(sw-p)$. By the claim $\n{x-2f(x)w}=\n x$.
+
+\emph{Uniqueness.} Let $f$ and $g$ be reflection functionals of $w$, and $h=f-g$. The reflection with $f$, followed by the reflection with $g$, is the map $x\mapsto x+2h(x)w$. It preserves the norm. As $h(w)=0$, its $n$-th power is $x\mapsto x+2n\,h(x)w$. So $2n\,|h(x)|\n w\le2\n x$ for all $n$, and $h(x)=0$.
+
+The functional $\frac1\lambda f_w$ has the value $1$ at $\lambda w$ and gives the same reflection as $f_w$. So the last statement follows from the uniqueness.
+\end{proof}
+
+\begin{lemma}\label{symm}
+If $\n u=\n v=1$, then $f_u(v)=f_v(u)$.
+\end{lemma}
+\begin{proof}
+If $u+v=0$, then both numbers are $-1$. Let $w=u+v\ne0$ and $h=f_w$.
+
+\emph{We have $h(u)=h(v)=\frac12$.} Let $\alpha=h(u)$ and $q=u-\alpha w$. Then $h(q)=0$. So the reflection of $sw+q$ is $-sw+q$, and the function $\varphi(s)=\n{sw+q}$ is even. If $|s|<t$, then $sw+q$ is strictly between the two different points $-tw+q$ and $tw+q$ of the same norm, and by strict convexity $\varphi(s)<\varphi(t)$. So $\varphi(s)=\varphi(t)$ only if $|s|=|t|$. Now $\varphi(\alpha)=\n u=1$. As $-v=u-w=-(1-\alpha)w+q$, also $\varphi(1-\alpha)=\varphi(-(1-\alpha))=\n{-v}=1$. So $|\alpha|=|1-\alpha|$, that is $\alpha=\frac12$. Then $h(v)=h(w)-h(u)=\frac12$.
+
+\emph{An isometry that exchanges $u$ and $v$.} Let $Tx=2h(x)w-x$. This is the negative of the reflection of $w$, so $T$ is linear and preserves the norm. We have $Tu=w-u=v$ and $Tv=w-v=u$. From $h(Tx)=2h(x)-h(x)=h(x)$ follows $T(Tx)=x$. Hence $x-2f_u(Tx)v=T(Tx-2f_u(Tx)u)$, and the norm of this vector is $\n{Tx}=\n x$. Also $f_u(Tv)=f_u(u)=1$. So $x\mapsto f_u(Tx)$ is a reflection functional of $v$. By Proposition~\ref{refl} $f_v(x)=f_u(Tx)$ for all $x$, and for $x=u$ this is $f_v(u)=f_u(v)$.
+\end{proof}
+
+\step{End of the proof of Theorem~\ref{main}.} Put $B(x,y)=\n x^2f_x(y)$ for $x\ne0$, and $B(0,y)=0$. Then $B$ is linear in $y$. It is also symmetric: this is clear if $x=0$ or $y=0$. Otherwise let $u=x/\n x$ and $v=y/\n y$. By Proposition~\ref{refl} $f_u=\n xf_x$ and $f_v=\n yf_y$, and Lemma~\ref{symm} gives
+\[
+ \frac{\n x}{\n y}\,f_x(y)=f_u(v)=f_v(u)=\frac{\n y}{\n x}\,f_y(x),\qquad\text{that is}\quad B(x,y)=B(y,x).
+\]
+So $B$ is bilinear and symmetric, and $B(x,x)=\n x^2f_x(x)=\n x^2$. This is the inner product.\qed
+
+\begin{remark}[the classical way]
+With a theorem of Kakutani one can finish much earlier. By the parallelogram law it is enough to treat $\dim X=3$. By convexity $L_{ta}\subseteq L_{sa}$ for $0<s<t$. So by \Mo\ the union $D_a$ of all $L_{ta}$ with $t>0$ is an open convex cone. It is disjoint from $-D_a$, because a convex function on $\R$ cannot be smaller than at $0$ on both sides of $0$. So there is a plane $P$ through $0$ between the two cones, and $x\perp a$ for every $x\in P$. This means that the projection of $X$ onto $P$ along $a$ has norm $1$. Its adjoint is a projection of $X^*$ with norm $1$ onto $\{\varphi:\varphi(a)=0\}$, and every plane through $0$ in $X^*$ has this form. By the theorem of Kakutani \cite{K}, in the form given in \cite{FC}, a normed space of dimension at least $3$ in which every two-dimensional subspace is the range of a linear projection of norm $1$ is an inner product space. So the norm of $X^*$ comes from an inner product, and so does the norm of $X$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{equiv}}\label{sec:equiv}
+For $x\in X$ and $a\ne0$ let $\psi(t)=\n{x+ta}-\n{x+(t-1)a}$. As $t\mapsto\n{x+ta}$ is convex and tends to $\infty$ on both sides, $\psi$ is continuous and nondecreasing, negative for some $t$ and positive for some $t$. And $x+ta\in S_a$ if and only if $\psi(t)\ge0$. So:
+\begin{gather}
+ \text{if }x\in S_a\text{ and }t\ge0,\text{ then }x+ta\in S_a;\label{up}\\
+ \text{if }x\in S_a,\text{ then }x-ta\in M_a\text{ for some }t\ge0;\quad\text{if }x\in H_a,\text{ then }x+ta\in M_a\text{ for some }t>0.\label{move}
+\end{gather}
+
+\step{(C) $\Rightarrow$ (A) $\Rightarrow$ (B) $\Rightarrow$ (M).} Let (C) hold and $x,y\in S_a$. Then $x+y\notin M_a$. If $x+y\in H_a$, then by \eqref{move} $x+y+ta\in M_a$ for some $t>0$. As $x+ta\in S_a$ by \eqref{up}, the points $x+ta$ and $y$ contradict (C). So $x+y\in L_a$, and the hypothesis of (A) is never satisfied. (A) $\Rightarrow$ (B) is clear. Let (B) hold and $x,y\in S_a$. If $x+y\in H_a$, then (B) gives $x+y\in M_a$, which is impossible. So $x+y\in S_a$. (Several of these implications are also noted in \cite{Z}.)
+
+\step{(M) $\Leftrightarrow$ (M$'$).} Clearly (M) implies (M$'$). Let (M$'$) hold and $x,y\in S_a$. By \eqref{move} there are $s,t\ge0$ with $x-sa,\,y-ta\in M_a$. Their sum $z$ is in $S_a$, and $x+y=z+(s+t)a\in S_a$ by \eqref{up}.
+
+\step{(M) implies strict convexity} \cite[Theorem~1(iii)]{Z}\textbf{.} Suppose that the unit sphere contains the segment from $u$ to $u+b$, $b\ne0$. Let $x=2u+b$. Then $\n x=2\n{u+\frac b2}=2$, $\n{x-b}=2\n u=2$ and $\n{-x-b}=2\n{u+b}=2$. So $x$ and $-x$ are in $M_b$. But their sum $0$ is in $H_b$.
+
+\step{(M) implies \Mo.} Let (M) hold, $x,y\in L_a$ and $z=x+y$. By continuity $x-sa,\,y-sa\in L_a$ for some $s$ with $0<s\le\frac12$. So $z$ and $z-2sa$ are in $S_a$ by (M). If $z\in M_a$, then the convex function $h(t)=\n{z-ta}$ has $h(0)=h(1)$ and $h(1+2s)\le h(2s)$. By convexity $h(2s)\le h(0)$ and $h(1+2s)\ge h(1)$. So $h$ takes the same value at $0$, $1$ and $1+2s$, and it is constant on $[0,1+2s]$. This contradicts strict convexity. So $z\in L_a$.
+
+\step{(M) $\Rightarrow$ (C).} If $\dim X=0$, there is nothing to show. If $\dim X=1$, then $S_a=\{ta:t\ge\frac12\}$, and $S_a+S_a\subseteq L_a$. If $\dim X\ge3$, then by the previous step and Theorem~\ref{main} the norm comes from an inner product. So $S_a=\{x:\ip xa\ge\frac12\n a^2\}$, and for $x,y\in S_a$ we have $\ip{x+y}a\ge\n a^2>\frac12\n a^2$, that is $x+y\in L_a$.
+
+Let $\dim X=2$. Then the norm is strictly convex, and we have to show that $S_a+S_a\subseteq L_a$. This is Theorem~2 of \cite{Z}. We give its proof in a short form. Let $e$ and $a$ be linearly independent. For $x=se$ the function $\psi$ is strictly increasing if $s\ne0$, and for $s=0$ it has the only zero $t=\frac12$. So for each real $s$ there is exactly one number $m(s)$ with $se+m(s)a\in M_a$, and
+\[
+ se+ta\in S_a\iff t\ge m(s),\qquad se+ta\in L_a\iff t>m(s).
+\]
+We have to show that $m(s+r)<m(s)+m(r)$ for all real $s,r$. We use two facts.
+\begin{itemize}
+\item[(i)] $m(-s)=1-m(s)$, because $x\mapsto a-x$ maps $M_a$ to $M_a$. In particular $m(0)=\frac12$.
+\item[(ii)] $m(\lambda s)<\lambda m(s)$ for $\lambda>1$. For if $x\in M_a$, then $\n{x-\frac1\lambda a}<\n x$ by strict convexity, so $\lambda x\in L_a$.
+\end{itemize}
+If $s=0$ or $r=0$, the claim follows from $m(0)>0$. If $s$ and $r$ have the same sign, use (ii) with $\lambda=\frac{s+r}s$ and with $\lambda=\frac{s+r}r$:
+\[
+ m(s+r)=\tfrac s{s+r}\,m(s+r)+\tfrac r{s+r}\,m(s+r)<m(s)+m(r).
+\]
+If $s+r=0$, then $m(s)+m(r)=1>\frac12=m(0)$ by (i). Otherwise $s$ and $r$ have different signs, and we may assume that $s+r$ and $s$ have the same sign. Then $-(s+r)$ and $r$ have the same sign, and their sum is $-s$. So $m(-s)<m(-s-r)+m(r)$. By (i) this is $1-m(s)<1-m(s+r)+m(r)$, which is the claim.
+
+\step{The three cases.} We have shown that the five properties are equivalent. For $\dim X\le1$ they hold. For $\dim X=2$, (M) implies strict convexity, and the last argument shows that strict convexity implies $S_a+S_a\subseteq L_a$, hence (M). For $\dim X\ge3$, (M) implies an inner product, and an inner product implies $S_a+S_a\subseteq L_a$.\qed
+
+\begin{remark}[a detail in \cite{Z}]
+The proof in \cite{Z} uses the same two facts (i) and (ii). They enter through Lemma~3(ii), a criterion for functions $g$ with $g(\alpha-s)+g(s)=\beta$. The proof of this lemma substitutes $s=\alpha x$, which needs $\alpha\neq0$, and the lemma is applied with $\alpha=0$. This is a small gap and easy to close: the last lines of the argument above, together with Lemma~3(i), prove the case $\alpha=0$. With $\le$ in place of $<$ they also cover its use for Theorem~1(i). So the theorems in \cite{Z} are not affected.
+\end{remark}
+
+\section{What was known, and what we have not read}\label{sec:known}
+\emph{James.} Lemma~\ref{add} says that orthogonality is additive on the left. Its proof uses only \Mo\ and strict convexity, and it works in every dimension. Theorem~2 of James \cite{J}, as J.~R.~Partington \cite[p.~452]{P} quotes it, is: ``if BJ-orthogonality is left additive and $\dim X\ge3$, then $X$ is an inner-product space.'' Everything in Section~\ref{sec:main} after Lemma~\ref{add} uses only this lemma, strict convexity and $\dim X\ge3$. So it is a proof of this known theorem of James. (Strict convexity is no extra assumption here. For if the unit sphere contains the segment from $u$ to $u+b$, $b\ne0$, then $u+\frac12b$ and $-(u+\frac14b)$ are orthogonal to $b$, but their sum $\frac14b$ is not.) The theorem of James gives Theorem~\ref{main} for strictly convex norms, so also that (M) implies an inner product. For other norms we need Proposition~\ref{strict} or the theorem of Kakutani. So the main theorem is close to classical results. What is added is the simple idea of Lemma~\ref{grow} or of the cone $D_a$.
+
+\emph{Reflections.} That many isometries force an inner product is a classical theme, and so is the exchange of two vectors of the same norm; see for example F.~A.~Ficken \cite{Fi} and the book of Amir \cite{Am}, both not read by us. A unit vector that has a reflection functional is called an \emph{isometric reflection vector}. A.~Skorik and M.~Zaidenberg \cite{SZ} characterized Hilbert spaces by one such reflection together with a condition on the group of isometries. According to its review, a paper of J.~Becerra Guerrero and A.~Rodr\'iguez Palacios \cite{BR} shows that a real Banach space is a Hilbert space if its isometric reflection vectors are not a rare set in the unit sphere. The parallelogram law needs only subspaces of dimension $3$. So the inner product already follows from Proposition~\ref{refl} and this known theorem. We do not claim that any step of Section~\ref{sec:main} is new.
+
+\emph{Kakutani.} The form of Kakutani's theorem that we use is stated in \cite{FC}. There it is called the Blaschke--Kakutani result, with a reference to Chapter~12 of the book of Amir \cite{Am}.
+
+\emph{Mann.} The set $H_a$ is called the Leibnizian half-space of $a$, and $L_a=a-H_a$. A theorem of H.~Mann \cite{M} of 1935, as it is quoted in the later literature, says that a finite-dimensional normed space is Euclidean if all its Leibnizian half-spaces are convex. (A review of \cite{M} states it for the cells of lattices.) In dimension at least $3$ this follows from Theorem~\ref{main}: if every $L_a$ is convex and $x,y\in L_a$, then $\frac12(x+y)\in L_a$, so $x+y\in L_{2a}$. By convexity $L_{2a}\subseteq L_a$, and \Mo\ holds. The other direction is not formal. From \Mo\ one only gets $\frac12(x+y)\in L_{a/2}$, which is a larger set than $L_a$. In the plane \Mo\ holds for every norm, but $L_a$ need not be convex: for $\n x=(x_1^4+x_2^4)^{1/4}$ and $a=(2,1)$ the points $(-2,5)$ and $(2,-1)$ are in $L_a$, because $641>512$ and $17>16$, but their midpoint $(0,2)$ is in $H_a$, because $16<17$. So Theorem~\ref{main} does not follow from Mann's theorem by an argument that ignores the dimension. We know the wording with half-spaces only from summaries, not from the paper. According to a review of \cite{H}, M.~M.~Day \cite{D} stated that all bisectors are hyperplanes only in the Euclidean case.
+
+\emph{The origin of property \textup{(A)}.} Gy.~Maksa and P.~Volkmann \cite{MV} proved that a function $f$ from a group to an inner product space with $\n{f(xy)}\ge\n{f(x)+f(y)}$ for all $x,y$ is additive. They asked whether this holds for strictly convex spaces. We do not answer this question in dimension $3$ and higher. According to \cite{Z}, property (A) was studied by S.~R\u{a}dulescu and M.~R\u{a}dulescu in the talk \cite{RR}. \textbf{We could not find a text of this talk.} A later paper \cite{RR2} of the same authors treats the inequality of Maksa and Volkmann for functions with values in a space of functions. We have read only its abstract, which does not mention property (A). A result on (A) in the talk could contain a part of our theorems. The later paper \cite{Z} calls the problem open.
+
+\emph{Not read} (marked with an asterisk in the list). We know \cite{J} and \cite{K} only through \cite{P} and \cite{FC}, and \cite{M}, \cite{D}, \cite{Fi}, \cite{H}, \cite{SZ} and \cite{BR} only through reviews, summaries and quotations. We have not read the book of Amir \cite{Am}, the three papers of P.~M.~Gruber \cite{G} on ellipsoids, the paper of P.~Guijarro and M.~S.~Tom\'as \cite{GT} on bisectors and orthogonality, or the survey \cite{MSW}. Any of them could contain Theorem~\ref{main} or something close to it. We do not claim to be the first.
+
+\emph{Searches.} On 23 December 2026 we searched zbMATH, DataCite and the web, with few queries, and found no solution. We could not search Crossref and arXiv, and we have no list of papers that cite \cite{Z}.
+
+\section{Lean, programs and status}\label{sec:status}
+\emph{Lean.} The file \file{lean/BisectorSemigroup.lean} proves Theorems~\ref{main} and~\ref{equiv}, the three problems of \cite{Z} and the example of Section~\ref{sec:intro} in Lean~4 with Mathlib, with the three standard axioms only. The proof of Theorem~\ref{main} has the same steps as Section~\ref{sec:main}; \file{lean/README.md} gives the Lean name of each step. Not in Lean are the results that we only quote from \cite{Z} (\Mo\ in the plane for every norm, and Proposition~5), the remarks on complex spaces, on the classical way and on a detail in \cite{Z}, and Section~\ref{sec:known}.
+
+\emph{Programs.} The proofs do not use a computation. \file{check/run.sh} tests the examples, the plane case and single steps of Section~\ref{sec:main} on examples, with whole numbers and fractions only. Each test is repeated with a planted error and has to notice it. These are tests, not proofs.
+
+\emph{Status.} Separate AI sessions refereed first the notes behind the paper and then the whole text. They found no wrong step and corrected claims, credit and references. After that the proof in Section~\ref{sec:main}, which was longer and used the fundamental theorem of projective geometry, was replaced. The new proof was found together with the Lean file. Another session read it line by line against the Lean file, shortened the proof of Lemma~\ref{add} in both, and wrote Section~\ref{sec:main}. Then one more separate AI session refereed the whole revised paper and went through every step of Section~\ref{sec:main} independently of Lean. It found no wrong step and corrected some remarks and credits. The changes made after this reading have not been read again. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the Lean file, the programs, the refereeing, the search for prior work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Am} *\,D. Amir, \emph{Characterizations of Inner Product Spaces}, Operator Theory: Adv. Appl. 20, Birkh\"auser, Basel, 1986.
+\bibitem{BR} *\,J. Becerra Guerrero, A. Rodr\'iguez Palacios, \emph{Isometric reflections on Banach spaces after a paper of A. Skorik and M. Zaidenberg}, Rocky Mountain J. Math. \textbf{30} (2000), 63--83.
+\bibitem{D} *\,M. M. Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337.
+\bibitem{Fi} *\,F. A. Ficken, \emph{Note on the existence of scalar products in normed linear spaces}, Ann. of Math. \textbf{45} (1944), 362--366.
+\bibitem{FC} S. Fitzpatrick, B. Calvert, \emph{Sets invariant under projections onto two dimensional subspaces}, Comment. Math. Univ. Carolin. \textbf{32} (1991), 233--239.
+\bibitem{G} *\,P. M. Gruber, \emph{\"Uber kennzeichnende Eigenschaften von euklidischen R\"aumen und Ellipsoiden}, I: J. reine angew. Math. \textbf{265} (1974), 61--83; II: ibid. \textbf{270} (1974), 123--142; \emph{\"Uber kennzeichnende Eigenschaften von Ellipsoiden und euklidischen R\"aumen}, III: Monatsh. Math. \textbf{78} (1974), 311--340.
+\bibitem{GT} *\,P. Guijarro, M. S. Tom\'as, \emph{Perpendicular bisectors and orthogonality}, Arch. Math. \textbf{69} (1997), 491--496.
+\bibitem{H} *\,\'A. G. Horv\'ath, \emph{On bisectors in Minkowski normed spaces}, Acta Math. Hungar. \textbf{89} (2000), 233--246.
+\bibitem{J} *\,R. C. James, \emph{Inner products in normed linear spaces}, Bull. Amer. Math. Soc. \textbf{53} (1947), 559--566.
+\bibitem{K} *\,S. Kakutani, \emph{Some characterizations of Euclidean space}, Jap. J. Math. \textbf{16} (1939), 93--97.
+\bibitem{MV} Gy. Maksa, P. Volkmann, \emph{Characterization of group homomorphisms having values in an inner product space}, Publ. Math. Debrecen \textbf{56} (2000), 197--200.
+\bibitem{M} *\,H. Mann, \emph{Untersuchungen \"uber Wabenzellen bei allgemeiner Minkowskischer Metrik}, Monatsh. Math. Phys. \textbf{42} (1935), 417--424.
+\bibitem{MSW} *\,H. Martini, K. J. Swanepoel, G. Wei\ss, \emph{The geometry of Minkowski spaces -- a survey. Part I}, Expo. Math. \textbf{19} (2001), 97--142; Part II (H. Martini, K. J. Swanepoel): ibid. \textbf{22} (2004), 93--144.
+\bibitem{P} J. R. Partington, \emph{Orthogonality in normed spaces}, Bull. Austral. Math. Soc. \textbf{33} (1986), 449--455.
+\bibitem{RR} S. R\u{a}dulescu, M. R\u{a}dulescu, \emph{On the Maksa--Volkmann conjecture}, 7th Congress of Romanian Mathematicians, Bra\c{s}ov, 2011. No text found.
+\bibitem{RR2} M. R\u{a}dulescu, S. R\u{a}dulescu, \emph{On the Maksa--Volkmann functional inequality $|f(x+y)|\ge|f(x)+f(y)|$ when the range of $f$ is a space of functions}, Carpathian J. Math. \textbf{30} (2014), 253--256. Only the abstract read by us.
+\bibitem{SZ} *\,A. Skorik, M. Zaidenberg, \emph{On isometric reflections in Banach spaces}, Mat. Fiz. Anal. Geom. \textbf{4} (1997), 212--247.
+\bibitem{Z} G. Zb\u{a}ganu, \emph{On the semi-group property of the perpendicular bisector in a normed space}, Axioms \textbf{11} (2022), no.~3, 125, \href{https://doi.org/10.3390/axioms11030125}{doi:10.3390/axioms11030125}.
+\end{thebibliography}
+\end{document}

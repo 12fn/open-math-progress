@@ -1,0 +1,40 @@
+Electric charges, beta = 1/2
+   n  r_c      q+         q-
+   3  0.2122   0.003458     3.0328
+   4  0.4194   0.059071     4.2644
+   5  0.5420   0.218944     5.7175
+   6  0.6214   0.504044     7.3774
+   8  0.7179   1.487014    11.2865
+  12  0.8119   5.224851    21.3644
+  24  0.9048  31.541798    68.9733
+Square, beta = 1: the exact values agree to 18 digits
+
+Large beta: q+ e beta / cot^(2 beta + 2),  (q- sin^(2 beta)/2 - 1) 4 beta / cot^2,  (c - r_c) 2 beta / c, all -> 1
+   3  beta=100: 0.992 0.989 0.988   beta=1600: 0.999 0.999 0.999
+   4  beta=100: 0.990 0.986 0.985   beta=1600: 0.999 0.999 0.999
+   5  beta=100: 0.988 0.983 0.981   beta=1600: 0.999 0.999 0.999
+   8  beta=100: 0.979 0.970 0.963   beta=1600: 0.999 0.998 0.998
+
+Small beta: r_c, q+ and q- - n, divided by the leading terms, all -> 1
+   3  beta=1e-4: 0.9999 0.9978 0.9999   beta=1e-10: 1.0000 1.0000 1.0000
+   4  beta=1e-4: 1.0000 0.9989 1.0000   beta=1e-10: 1.0000 1.0000 1.0000
+   5  beta=1e-4: 1.0003 1.0002 1.0010   beta=1e-10: 1.0000 1.0000 1.0000
+   6  beta=1e-4: 1.0014 1.0037 1.0044   beta=1e-10: 1.0000 1.0000 1.0000
+
+Many corners: C_beta, then q+ and q- divided by C_beta n^(2 beta + 1), both -> 1
+beta=0.25 C=0.185492   n=20: 0.380 1.697   n=320: 0.826 1.175
+beta=0.5  C=0.085147   n=20: 0.593 1.475   n=320: 0.957 1.044
+beta=1.0  C=0.021464   n=20: 0.708 1.354   n=320: 0.980 1.020
+beta=2.0  C=0.001695   n=20: 0.687 1.406   n=320: 0.978 1.022
+
+The relation q- = U(r_c) + q+ / r_c^(2 beta), q- increasing in beta and log q- convex, on 13 exponents from 0.01 to 60
+   3  proved: q- increases, log q- is convex.  only computed: r_c increases, q+ rises and falls (proved)
+   4  proved: q- increases, log q- is convex.  only computed: r_c increases, q+ rises and falls (proved)
+   5  proved: q- increases, log q- is convex.  only computed: r_c increases, q+ increases
+   6  proved: q- increases, log q- is convex.  only computed: r_c increases, q+ increases
+   7  proved: q- increases, log q- is convex.  only computed: r_c increases, q+ increases
+   8  proved: q- increases, log q- is convex.  only computed: r_c increases, q+ increases
+  10  proved: q- increases, log q- is convex.  only computed: r_c increases, q+ increases
+only computed: r_c, q+ and q- increase with n, for n = 3 to 20 and beta = 0.1, 0.5, 1, 3, 10
+Rotating frame, n = 7, Newtonian masses: critical central mass 3.1007 (3.1008 from the formula printed by Croustalloudi, Fakis, Kalvouridis)
+thresholds.py: all assertions hold

@@ -1,0 +1,10 @@
+bound                                        holds from about
+tree bound > 1                               n = 10^24.5
+tree bound > sqrt(n/2)                       n = 10^107.5
+n exp(-25 sqrt(ln n ln ln n)) > sqrt(n/2)    n = 10^11009.1
+haircomb bound > 1                           n = 10^5.5
+haircomb bound > sqrt(n/2)                   n = 10^11.3
+haircomb bound > 0.198 n^(2/3)               n = 10^15.7
+haircomb bound > n^(2/3)                     n = 10^17.9
+n >= 10^108: n^(3/4)/(16000 D)^4 > sqrt(n/2);  n >= 10^18: n/(16006 D) > n^(2/3)
+constants of the proofs: all relations hold

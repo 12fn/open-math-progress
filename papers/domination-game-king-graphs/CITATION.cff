@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. Please also cite the thesis of Op de Beek (2024) for the conjecture, and Bakhodirkhodzhaev (2026) for the general bound."
+title: "The domination game on large king graphs"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/domination-game-king-graphs"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/domination-game-king-graphs"
+license: Apache-2.0
+keywords:
+  - domination game
+  - king graph
+  - game domination number
+  - discharging
+  - perfect code
+references:
+  - type: thesis
+    authors:
+      - family-names: "Op de Beek"
+        given-names: "J."
+    title: "Domination Games on King Graphs"
+    thesis-type: "Bachelor's thesis"
+    institution:
+      name: "Delft University of Technology"
+    year: 2024
+    url: "https://repository.tudelft.nl/record/uuid:e1d616c0-4627-4def-85ce-27a6157c3335"
+  - type: article
+    authors:
+      - family-names: Bakhodirkhodzhaev
+        given-names: "T."
+    title: "Improved Bounds for Domination Games on Sierpinski Graphs"
+    year: 2026
+    doi: 10.5281/zenodo.25259032
+  - type: article
+    authors:
+      - family-names: Xu
+        given-names: "K."
+      - family-names: Li
+        given-names: "X."
+      - family-names: Klavžar
+        given-names: "S."
+    title: "On graphs with largest possible game domination number"
+    journal: "Discrete Mathematics"
+    volume: 341
+    year: 2018

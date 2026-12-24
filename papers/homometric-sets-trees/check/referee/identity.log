@@ -1,0 +1,5 @@
+legal random sextuples checked: 4000
+arbitrary C / illegal gaps, multiset identity: 1500 ok
+mutations detected 300 /300; single triple never homometric
+worst index needed (allowing one skip for r): 28
+random 32-sets: always found, max index 20

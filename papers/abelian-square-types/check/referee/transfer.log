@@ -1,0 +1,22 @@
+0,1,3: (3, 6)
+bit example (2, 3)
+R3 {'t': 1, 'k': 1, 'm': 3, 'D': 6, 'L': 6, 'tries': 1, 'length': 1398648, 'types': 6}
+R3 {'t': 1, 'k': 2, 'm': 3, 'D': 6, 'L': 6, 'tries': 1, 'length': 816422688, 'types': 36}
+R3 {'t': 1, 'k': 3, 'm': 3, 'D': 6, 'L': 6, 'tries': 1, 'length': 445676076324, 'types': 216}
+R3 {'t': 2, 'k': 1, 'm': 9, 'D': 36, 'L': 36, 'tries': 1, 'length': 51108288, 'types': 36}
+R3 {'t': 2, 'k': 2, 'm': 9, 'D': 36, 'L': 36, 'tries': 1, 'length': 178310428296, 'types': 1296}
+R3 {'t': 3, 'k': 1, 'm': 27, 'D': 216, 'L': 216, 'tries': 1, 'length': 1011380484, 'types': 216}
+R3 {'t': 4, 'k': 1, 'm': 81, 'D': 1296, 'L': 1296, 'tries': 1, 'length': 16374652980, 'types': 1296}
+bit {'t': 1, 'k': 1, 'm': 2, 'D': 3, 'L': 3, 'tries': 1, 'length': 66564, 'types': 3}
+bit {'t': 1, 'k': 2, 'm': 2, 'D': 3, 'L': 3, 'tries': 1, 'length': 8653320, 'types': 9}
+bit {'t': 1, 'k': 3, 'm': 2, 'D': 3, 'L': 3, 'tries': 1, 'length': 1116344844, 'types': 27}
+bit {'t': 2, 'k': 1, 'm': 4, 'D': 9, 'L': 9, 'tries': 1, 'length': 1140912, 'types': 9}
+bit {'t': 2, 'k': 2, 'm': 4, 'D': 9, 'L': 9, 'tries': 1, 'length': 571662576, 'types': 81}
+bit {'t': 3, 'k': 1, 'm': 8, 'D': 27, 'L': 27, 'tries': 1, 'length': 9855244, 'types': 27}
+bit {'t': 4, 'k': 1, 'm': 16, 'D': 81, 'L': 81, 'tries': 1, 'length': 74073760, 'types': 81}
+letter check: word length 69660 types found 3
+upper reduction ok
+best on {0..3}^2 (1.6309297535714573, [(0, 1), (0, 3), (1, 0), (1, 3), (3, 0), (3, 1)]) log_3 6 1.6309297535714573
+disjoint r-subsets 1 (3, 3, 6)
+disjoint r-subsets 2 (15, 15, 90)
+disjoint r-subsets 3 (84, 84, 1680)

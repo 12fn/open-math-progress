@@ -1,0 +1,13 @@
+positive controls passed
+original 62 words 1545767 tests
+one extra zero at joins 53 words 1484996 tests
+phases 30 words 1982501 tests
+explicit family 4 words
+exhaustive N(2,3) = 4
+exhaustive N(3,3) = 9
+exhaustive N(4,3) = 12
+exhaustive N(5,3) = 12
+exhaustive N(6,3) = 12
+exhaustive N(7,3) = 14
+exhaustive N(8,3) = 16
+exhaustive N(9,3) = 18

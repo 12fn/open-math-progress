@@ -1,0 +1,389 @@
+\documentclass{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{conjA}{Conjecture 6.4}
+\newtheorem*{conjB}{Conjecture 6.5}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\nto}{\not\to}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\We}{W_{\!*}}
+
+\title[Paths in random orientations of $G(n,p)$]{Correlation of paths in random orientations of $G(n,p)$:\\ two conjectures of Alm, Janson and Linusson}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/random-orientation-path-correlation}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Keep each edge of the complete graph on $n$ vertices with probability $p$ and give each kept edge a random direction. For three vertices $a,s,b$ let $R_n(p)$ be the covariance of the events $\{a\nto s\}$ and $\{s\nto b\}$, divided by the probability that both occur. Alm, Janson and Linusson proved that $R_n(p)\to(2p-1)/3$ for fixed $p>0$. They conjectured that $R_n(p)>(2p-1)/3$ for all $n\ge8$, and that $R_n(1/2)>0$ for all $n\ge6$. We prove both, for all $p\in[0,1]$ in the first case, and show that both bounds for $n$ are sharp. The proof is computer-assisted. By a lemma of Linusson, both paths are absent with probability at least $t_n$, the probability that $a,s,b$ lie in three different components of ordinary percolation with edge probability $p/2$. The work is the percolation inequality $4(1-p/2)\,t_n>3f_n^2$ for $n\ge11$, where $f_n=\PP(a\nto s)$. Its leading terms cancel for every $p$. The remainder is estimated by hand for large $np$, in interval arithmetic for moderate $np$ and all large $n$ at once, and by exact polynomials and a monotone grid for the rest.
+\end{abstract}
+\maketitle
+
+\section{The model, the conjectures and the results}\label{sec:intro}
+Let $0\le p\le1$ and let $a,s,b$ be three different vertices of the complete graph $K_n$. Each edge is kept with probability $p$, and each kept edge gets one of its two directions with probability $\frac12$, all independently. This is the random directed graph $\vec G(n,p)$. We write $a\to s$ if there is a directed path from $a$ to $s$, and
+\[
+ f_n=\PP(a\nto s)=\PP(s\nto b),\qquad g_n=\PP(a\nto s,\ s\nto b),\qquad R_n(p)=\frac{g_n-f_n^2}{g_n}.
+\]
+$R_n(p)$ is the \emph{relative covariance} of \cite{AJL}. Note the denominator: the authors divide by the probability $g_n$ that \emph{both} paths are absent, not by the product $f_n^2$. The covariance of $\{a\to s\}$ and $\{s\to b\}$ is also $g_n-f_n^2$. So $R_n(p)>0$ says that a path from $a$ to $s$ makes a path from $s$ to $b$ more likely.
+
+\emph{What was known.} Alm and Linusson \cite{AL} treated $p=1$, the random tournament. There the covariance is negative for $n=3$, zero for $n=4$ and positive for $n\ge5$, and $R_n(1)\to\frac13$. Alm, Janson and Linusson \cite[Theorem 2.1, Remark 4.6]{AJL} proved
+\begin{equation}\label{limit}
+ R_n(p)\to\frac{2p-1}3\qquad(n\to\infty,\ p\in(0,1]\text{ fixed}),
+\end{equation}
+exponentially fast. They computed $f_n$ and $g_n$ exactly for $n\le30$, and for various fixed $p$ up to $n=300$, and stated five conjectures for $\vec G(n,p)$. Two of them are \cite[p.~13 and p.~14]{AJL}:
+\begin{conjA}
+``For $n\ge8$, the relative covariance $\frac{\PP(a\nto s,s\nto b)-\PP(a\nto s)\,\PP(s\nto b)}{\PP(a\nto s,s\nto b)}>\frac{2p-1}3$.''
+\end{conjA}
+\begin{conjB}
+``For $p=\frac12$, and $n\ge6$ the relative covariance $\frac{\PP(a\nto s,s\nto b)-\PP(a\nto s)\,\PP(s\nto b)}{\PP(a\nto s,s\nto b)}$ is positive.''
+\end{conjB}
+Conjecture 6.4 does not name a range for $p$. The model has $0\le p\le1$ \cite[p.~2]{AJL}, and this is how we read it. The limit \eqref{limit} does not decide the conjecture, not even for large $n$. The difference between the two sides tends to $0$, and the question is its sign.
+
+\begin{theorem}\label{main}
+\textup{(a)} $R_n(p)>\frac{2p-1}3$ for all $n\ge8$ and all $p\in[0,1]$. For $3\le n\le7$ this fails for some $p$. For $n=7$ it fails exactly on an interval $[p',p'']$ with $0.6165<p'<0.6166$ and $0.7890<p''<0.7891$. For $n=3,4,5,6$ it fails exactly on $[p',1]$, with $p'\approx0.474$, $0.479$, $0.490$, $0.518$.
+
+\textup{(b)} $R_n(\frac12)>0$ for all $n\ge6$. For $n=3,4,5$ the covariance $g_n-f_n^2$ at $p=\frac12$ is negative, with the values
+\[
+ -\frac{41}{2^{12}}\approx-0.01001,\qquad -\frac{27961}{2^{22}}\approx-0.00667,\qquad -\frac{614343393}{2^{38}}\approx-0.00223 .
+\]
+\textup{(c)} $R_n(p)>0$ for all $n\ge6$ and all $p\in[\frac12,1]$.
+\end{theorem}
+
+So Conjectures 6.4 and 6.5 are true, and $8$ and $6$ are the best possible bounds. Part (c) follows from (a) for $n\ge8$, and it is an exact computation for $n=6,7$. It says that for $n\ge6$ every zero of the covariance with $p>0$ lies below $\frac12$. Figure~\ref{fig} shows $R_n$.
+
+\begin{figure}[ht]
+\centering
+\input{../figure/covariance.tikz}
+\caption{The relative covariance $R_n(p)$. Left: at $p=\frac12$, against $n$. Right: against $p$ for five values of $n$, with the limit $(2p-1)/3$ (dashed). For $n=30$ the curve changes its sign three times and is above the dashed line, but for $p>0.7$ by less than $10^{-4}$.}\label{fig}
+\end{figure}
+
+\subsection*{The percolation inequality} From now on let
+\[
+ y=1-\frac p2\in[\tfrac12,1],\qquad u=1-y=\frac p2,\qquad x=-n\ln y .
+\]
+Since $1-\frac{2p-1}3=\frac{4y}3$ and $g_n>0$, the inequality $R_n(p)>\frac{2p-1}3$ is the same as $4y\,g_n>3f_n^2$. Now consider ordinary (undirected) \emph{percolation} on $K_n$ in which each edge is open with probability $u=p/2$. Let $t_n$ be the probability that $a,s,b$ lie in three different components.
+
+\begin{theorem}\label{perc}
+For all $n\ge11$ and all $p\in[0,1]$ we have $4y\,t_n>3f_n^2$.
+\end{theorem}
+For $n\le10$ this is false for some $p$. Section~\ref{sec:compare} shows $g_n\ge t_n$. So Theorem~\ref{perc} gives Theorem~\ref{main}(a) for $n\ge11$, and the cases $n\le10$ are exact computations with $g_n$ itself (Section~\ref{sec:finite}).
+
+\subsection*{What is computer-assisted} The comparison in Section~\ref{sec:compare}, the lemmas of Sections~\ref{sec:lemmas} and~\ref{sec:sizes} and the case $n\ge60$, $x\ge7$ (Section~\ref{sec:hand}) are proved by hand. (The numerical constants in Section~\ref{sec:hand} need a pocket calculator.) Three parts need a computer: exact polynomials for $n\le75$; a grid in floating-point arithmetic with proved rounding bounds for $76\le n<n_0(x)$; and interval arithmetic for all $n\ge n_0(x)$ at once, $x\le7$. There are two programs for each of these parts (Table~\ref{tab:programs}). Nothing is formally verified.
+
+\section{Comparison with percolation}\label{sec:compare}
+\begin{lemma}\label{compare}
+Let $G$ be any finite graph with three different vertices $a,s,b$. Keep each edge with probability $p$ and orient the kept edges at random. Then
+\[
+ \PP(a\nto s,\ s\nto b)\ \ge\ \PP(a\nto s,\ s\nto b,\ a\nto b)=t(G),
+\]
+where $t(G)$ is the probability that $a,s,b$ lie in three different components of percolation on $G$ with edge probability $p/2$. Also $\PP(a\nto s)$ is the probability that $a$ and $s$ lie in different components.
+\end{lemma}
+\begin{proof}
+Let $\mathrm{out}(a)$ be the set of vertices that can be reached from $a$, and $\mathrm{in}(b)$ the set of those from which $b$ can be reached. Let $C(v)$ be the component of $v$ in percolation. Linusson \cite[Lemma 2.2]{Li} proved for disjoint sets $U,V$ that
+\[
+ \PP(\mathrm{out}(a)=U,\ \mathrm{in}(b)=V)=\PP(C(a)=U,\ C(b)=V)
+\]
+if all edges are kept. The general case follows by averaging over the kept edges. Sum over all disjoint $U,V$ that do not contain $s$. The left side becomes $\PP(a\nto s,s\nto b,a\nto b)$, and the right side becomes $t(G)$. The last claim is McDiarmid's lemma \cite{McD}, \cite[Lemma 2.1]{Li}: $\mathrm{out}(a)$ and $C(a)$ have the same law.
+\end{proof}
+
+This is a one-line consequence of Linusson's lemma, and we do not present it as new. We did not find it stated or used for this problem. It can also be seen directly from McDiarmid's lemma. Reveal $\mathrm{out}(a)=U$, a set without $s$ and $b$. Vertices of $U$ reach only vertices of $U$. So whether $s\to b$ depends only on edges outside $U$, which are not revealed, and $\PP(s\nto b)$ on $G-U$ is again a percolation probability.
+
+For $K_n$ let $d(k)$ be the probability that percolation on $K_k$ is connected. The component $C(a)$ is a given set of $k$ vertices with probability $d(k)y^{k(n-k)}$, so
+\begin{equation}\label{rec}
+\begin{gathered}
+ d(k)=1-\sum_{i<k}\tbinom{k-1}{i-1}d(i)\,y^{i(k-i)},\qquad f_n=\sum_{k\le n-1}\tbinom{n-2}{k-1}d(k)\,y^{k(n-k)},\\
+ t_n=\sum_{k\le n-2}\tbinom{n-3}{k-1}d(k)\,y^{k(n-k)}f_{n-k}.
+\end{gathered}
+\end{equation}
+The first two formulas are \cite[Lemma 5.1]{AJL}. By coupling, $f_n$ and $t_n$ increase with $y$, and $f_n$ does not increase with $n$.
+
+\section{Why the leading terms cancel, and what is left}\label{sec:cancel}
+We have to show $D>0$ for
+\[
+ D=4y\,t_n-3f_n^2 .
+\]
+If $n\,p$ is large, then two vertices are separated mainly because one of them is isolated. So $f_n\approx2y^{n-1}$. Of three vertices two must be isolated, and these two share an edge, so $t_n\approx3y^{2n-3}$. Then
+\[
+ 4y\cdot3y^{2n-3}=12y^{2n-2}=3\,(2y^{n-1})^2 .
+\]
+The two leading terms are equal, \emph{for every} $p$. This is the limit \eqref{limit} again. The next terms are smaller by a factor of order $y^n$, and only they decide the sign. Collecting them (the four sources are the four lines of the table below) one finds
+\begin{equation}\label{left}
+ D=y^{3n-6}\bigl[\,4-40u+(24n-36)u^2+\text{smaller terms}\,\bigr].
+\end{equation}
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Part of the bracket& Where it comes from\\
+\midrule
+$+12y^2$& $f_n$ is smaller than $2y^{n-1}$, because $a$ and $s$ can both be isolated\\
+$+24(n-2)u^2$& one of the vertices lies in a component of size $2$\\
+$-8y$& all three vertices are isolated, which $3y^{2n-3}$ counts three times\\
+$-24u$& one vertex is isolated and the other two form a component\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $p=1$ the bracket is $6n-25$. So the relative gap $4yt_n/(3f_n^2)-1$ is about $(6n-25)\,2^{4-n}/12$ there, for example $2\cdot10^{-7}$ for $n=30$. A proof must therefore avoid any estimate of $4yt_n$ and of $3f_n^2$ separately. Lemma~\ref{small} does this. It keeps the cancelling part as an exact sum of nonnegative terms, and everything else is of order $y^{3n-6}$.
+
+Formula \eqref{left} only explains the structure, and the proof does not use it. At $p=1$ the exact value of $D/y^{3n-6}$ approaches $6n-25$ quickly. It is $53.95$, $66.43$, $95.09$, $125.005$ for $n=11,15,20,25$, against $6n-25=41,65,95,125$. The true excess $4yg_n-3f_n^2$ can be much larger. For instance $s$ has no edge at all with probability $(1-p)^{n-1}$, and for $p<3-\sqrt5\approx0.76$ this is of larger order than $y^{3n}$.
+
+\section{Three lower bounds}\label{sec:lemmas}
+Let $K_v$ be the number of vertices in the component $C(v)$. We write $v\nleftrightarrow w$ if $v$ and $w$ are in different components.
+\begin{lemma}[small $x$]\label{A}
+$t_n(2-f_n)\ge f_n^2$. So $D>0$ if $f_n>2-\frac{4y}3$. If this condition holds for some $y$, it holds for all larger $y$.
+\end{lemma}
+\begin{proof}
+By symmetry $f=t+2\PP(a,b\text{ in one component, }s\text{ in another})$. So $\PP(a\nleftrightarrow s,\ a\nleftrightarrow b)=(f+t)/2$. Given $C(a)=U$ without $s$ and $b$, these two are separated with probability $f_{n-|U|}\ge f_n$. So $t\ge f(f+t)/2$, which is the first claim. Then $4yt\ge4yf^2/(2-f)>3f^2$ if $2-f<\frac{4y}3$. Finally, $f_n$ increases with $y$.
+\end{proof}
+
+\begin{lemma}[middle $x$]\label{MID}
+Let $0<\delta<1$ and let $\varphi\le1$ be a lower bound of $f_m$ for all $2\le m<(1-\delta)n$. Let $P$ be the probability that $a\nleftrightarrow s$ and $K_a,K_s\le\delta n$. If $\varphi\ge f_n$, then $t_n(2-\varphi)\ge f_n^2-(\varphi-f_n)P$. In any case $D>0$ if
+\begin{equation}\label{midcond}
+ f_n^2\,(4y-6+3\varphi)>4(1-f_n)P .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $\varphi\ge f=f_n$. We split $t=\sum_U\PP(C(a)=U\not\ni s,b)\,f_{n-|U|}$ at $|U|=\delta n$. For $|U|>\delta n$ we use $f_{n-|U|}\ge\varphi$, for the rest $f_{n-|U|}\ge f$. The weight of the large sets is at least $\frac{f+t}2-S$ with $S=\PP(K_a\le\delta n,\ a\nleftrightarrow s)$, and $2S\le f+P$ by inclusion and exclusion for the two events that $a$, or $s$, has a small component without the other vertex. So $t\ge\frac{f(f+t)}2+(\varphi-f)\frac{t-P}2$, which is the claim. Hence $D>0$ if $4y(f^2-(\varphi-f)P)>3f^2(2-\varphi)$, and this follows from \eqref{midcond} since $y\le1$ and $\varphi\le1$. If $\varphi<f$, then \eqref{midcond} gives $f>\varphi>2-\frac{4y}3$, and Lemma~\ref{A} applies.
+\end{proof}
+If \eqref{midcond} holds with a positive lower bound in place of $f_n$ and an upper bound in place of $P$, then it holds. For $\varphi$ we count paths. If $mu\le c<1$, then
+\begin{equation}\label{phi}
+ 1-f_m\le\sum_{l\ge1}m^{l-1}u^l\le\frac u{1-c}.
+\end{equation}
+
+\begin{lemma}[large $x$]\label{small}
+Let $1\le M\le n/2$. Call $v$ \emph{small} if $K_v\le M$. Put
+\begin{align*}
+ \sigma&=\PP(a\text{ small},\ a\nleftrightarrow s),& p_2&=\PP(a,b\text{ small},\ a\nleftrightarrow b),\\
+ p_3&=\PP(a,s,b\text{ small, pairwise separated}),& m&=\PP(s,b\text{ small},\ s\nleftrightarrow b,\ a\in C(s)),
+\end{align*}
+and $\mu=\PP(M<K_a\le n/2)$. Then
+\begin{enumerate}
+\item[(i)] $y\,p_2\ge\sigma^2$,
+\item[(ii)] $2\sigma-p_2\le f_n\le2\sigma-p_2+2\mu$,
+\item[(iii)] $t_n\ge3p_2-2p_3-6m$,
+\item[(iv)] $D\ge12\,(y\,p_2-\sigma^2)+12\sigma p_2-3p_2^2-8y\,p_3-24y\,m-24\sigma\mu-12\mu^2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\sigma_j=\PP(K_v\le M)$ in percolation on $j$ vertices. It does not increase with $j$. (i) Remove $s$: $\sigma=\sum_{k\le M}\PP_{n-1}(K_a=k)\,y^k\le y\,\sigma_{n-1}$. Also $p_2=\sum_{j\le M}\PP(K_a=j,\ b\notin C(a))\,\sigma_{n-j}\ge\sigma\,\sigma_{n-1}$. (ii) The event $a\nleftrightarrow s$ is the union of ``$a$ small and separated from $s$'', ``$s$ small and separated from $a$'' and ``both not small, and separated''. The first two have probability $\sigma$ each and $p_2$ together. In the third event one of the two components has at most $n/2$ vertices. (iii) Consider the three events that one of the vertices $a,s,b$ is not small and the other two are small and separated. They and the event of $p_3$ are disjoint, and in all four the vertices are pairwise separated. For $a$ not small, the probability is $p_2-p_3-2m$. So $t_n\ge3(p_2-p_3-2m)+p_3$. (iv) Insert (ii) and (iii) in $4yt_n-3f_n^2$ and drop the positive term $12p_2\mu$.
+\end{proof}
+By (i) and $p_2\le\sigma$ we have $\sigma^2/y\le p_2\le\sigma$. On this range $12\sigma p_2-3p_2^2$ increases with $p_2$. Suppose that $y\sigma\ge\beta$ for a number $\beta>0$. Then (iv) and $12\sigma^3/y-3\sigma^4/y^2$, which increases with $\sigma\le1\le3y$, give
+\begin{equation}\label{B}
+ \frac{y^4D}{\beta^3}\ \ge\ 12-\frac{3\beta}{y^2}-\frac{y^4}{\beta^3}\bigl(8y\,p_3+24y\,m+24\sigma\mu+12\mu^2\bigr).
+\end{equation}
+
+\section{Sizes of components}\label{sec:sizes}
+Let $B_x(k)=e^{-xk}(xk)^{k-1}/k!$. For $x\ge1$ this decreases with $x$. For $c>0$ put
+\[
+ W(c)=\sum_{k\le M}B_x(k)\exp\frac{c\,xk^2-\frac12k(k-1)}n,
+\]
+and let $\We(c)$ be the same sum with the additional factor $\frac{k-1}{n-2}$ in each term.
+\begin{lemma}\label{sizes}
+Let $n\ge3$.
+\begin{enumerate}
+\item[(a)] $\PP(K_a=k)\le B_x(k)\exp\bigl([xk^2-\frac12k(k-1)]/n\bigr)$.
+\item[(b)] $p_3\le W(2)^3$, $\ p_2\le W(\frac32)^2$, $\ m\le\We(\frac32)\,W(\frac32)$, $\ \sigma\le W(\frac32)$.
+\item[(c)] If $x\ge2\ln2$ and $M\le n/2$, then $y\sigma\ge\sum_{k\le M}B_x(k)$.
+\item[(d)] Let $\vartheta=1-e^{-xk/n}$. If $\frac kn<\vartheta$, then $\PP(K_a=k)\le\exp\bigl(-(n-1)\,\psi_x(k/n)\bigr)$, where
+\[
+ \psi_x(v)=v\ln\frac v{1-e^{-xv}}+(1-v)\bigl(\ln(1-v)+xv\bigr).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use $y=e^{-x/n}$, so $u=1-e^{-x/n}$ satisfies $\frac xne^{-x/2n}\le u\le\frac xn$.
+
+(a) $\PP(K_a=k)=\binom{n-1}{k-1}d(k)\,y^{k(n-k)}$. Counting spanning trees, $d(k)\le k^{k-2}u^{k-1}$. Also $\binom{n-1}{k-1}\le\frac{n^{k-1}}{(k-1)!}e^{-k(k-1)/2n}$.
+
+(b) Let three given vertices lie in different components of sizes $j,k,l$. Put $S=j+k+l$ and $q=j^2+k^2+l^2$. The number of closed edges that is needed is $S(n-S)+jk+jl+kl=Sn-\frac12(S^2+q)$. So the probability is
+\[
+ \frac{(n-3)!}{(j-1)!\,(k-1)!\,(l-1)!\,(n-S)!}\;d(j)d(k)d(l)\;y^{Sn-(S^2+q)/2}.
+\]
+Here $\frac{(n-3)!}{(n-S)!}\le n^{S-3}\exp\bigl(-\frac1n[\frac12S(S-1)-3]\bigr)$, and $\frac12S(S-1)-3\ge\frac12j(j-1)+\frac12k(k-1)+\frac12l(l-1)$. Finally $S^2\le3q$. The bound for $p_3$ follows by summation over $j,k,l\le M$. For two vertices the same argument uses $S^2\le2q$. For $m$, the vertex $a$ is one of the $j-1$ other vertices of $C(s)$, which has the conditional probability $\frac{j-1}{n-2}$. The bound for $\sigma$ follows from (a).
+
+(c) $\PP(K_a=k,\ s\notin C(a))=\binom{n-2}{k-1}d(k)\,y^{k(n-k)}$, and $d(k)\ge k^{k-2}u^{k-1}y^{(k-1)(k-2)/2}$, the probability that the open graph is a tree. Since $-\ln(1-v)\le(2\ln2)v$ on $[0,\frac12]$ and $k\le n/2$, we have $\binom{n-2}{k-1}\ge\frac{n^{k-1}}{(k-1)!}\exp\bigl(-\frac{\ln2}n(k-1)(k+2)\bigr)$. Together with $u\ge\frac xne^{-x/2n}$ this gives at least
+\[
+ B_x(k)\,y^{-1}\exp\frac{(k-1)\,[\,x(k+3)-2\ln2\,(k+2)\,]}{2n}\ \ge\ B_x(k)\,y^{-1}.
+\]
+
+(d) Explore the component from one vertex, one explored vertex after the other. Every other vertex must be found in one of at most $k$ independent trials with success probability $u$. So $d(k)\le(1-y^k)^{k-1}=\vartheta^{k-1}$, and $\PP(K_a=k)\le\binom{n-1}{k-1}\vartheta^{k-1}(1-\vartheta)^{n-k}$. This is a binomial probability. Chernoff's bound gives $\exp(-(n-1)\,h(\frac{k-1}{n-1}))$, where $h(v)=v\ln\frac v\vartheta+(1-v)\ln\frac{1-v}{1-\vartheta}$ is the relative entropy. It decreases for $v<\vartheta$, and $\frac{k-1}{n-1}\le\frac kn$. Finally $h(\frac kn)=\psi_x(\frac kn)$.
+\end{proof}
+In (d), $\psi_x(v)$ increases with $x$ as long as $v<1-e^{-xv}$. If this condition holds for some $v>0$, it holds for all smaller ones, since the right side is concave in $v$.
+
+\section{Large $x$: the proof by hand}\label{sec:hand}
+\begin{proposition}\label{hand}
+Let $n\ge60$, $x\ge7$ and $\frac12\le y<1$. Then $D>2\,y^{3n-6}$.
+\end{proposition}
+\begin{proof}
+Let $E=y^{3n-6}$ and use Lemma~\ref{small}(iv) with $M=\fl{n/8}$.
+
+\emph{1. The cancelling part.} We have $y\,p_2-\sigma^2=\sum_{j\le M}\PP(K_a=j,\ b\notin C(a))\,(y\,\sigma_{n-j}-\sigma)$. By the proof of (i) no term is negative. We keep $j=1$, where the first factor is $y^{n-1}$ and
+\[
+ y\,\sigma_{n-1}-\sigma=\sum_{k\le M}\PP_{n-1}(K=k)\,(y-y^k)\ \ge\ \PP_{n-1}(K=2)\,(y-y^2)=(n-2)\,u\,y^{2n-6}\cdot yu .
+\]
+So $12(y\,p_2-\sigma^2)\ge12(n-2)\,u^2E$.
+
+\emph{2. The positive term.} $\sigma\ge y^{n-1}$ and $p_2\ge y^{2n-3}$ (isolated vertices). Since $12\sigma p_2-3p_2^2$ increases with $p_2\le\sigma$, it is at least $12y^{3n-4}-3y^{4n-6}=E\,(12y^2-3y^n)$, and $3y^n=3e^{-x}<0.0028$.
+
+\emph{3. Three small components.} The term $k=1$ of $W(c)$ is $y^{n-c}$. We claim that $W(2)\le y^{n-2}(1+\omega)$ and $W(\frac32)\le y^{n-3/2}(1+\omega)$ with $\omega=0.0136$. The quotient of the $k$-th and the first term of $W(2)$ is
+\[
+ B_x(k)\,e^x\exp\frac{2x(k^2-1)-\frac12k(k-1)}n ,
+\]
+and for $W(\frac32)$ it is smaller. It decreases with $n$. It also decreases with $x\ge7$, because its logarithm has the derivative $(k-1)\bigl(-1+\frac1x+\frac{2(k+1)}n\bigr)$, and $n\ge60$ and $n\ge8k$ give $\frac{2(k+1)}n<0.3$. So $x=7$ and $n=\max(60,8k)$ is the worst case. There the terms $k=2$ and $k=3$ are below $0.01265$ and $0.00038$, and the others add less than $0.00005$. Therefore $8y\,p_3\le8(1+\omega)^3yE<8.3312\,yE$.
+
+\emph{4. A pair and an isolated vertex.} The first term of $\We(\frac32)$ that is not zero is that for $k=2$. It is less than $\frac x{n-2}\,y^{2n-6}$. The quotients of the later terms and this bound decrease with $n$ and $x$ as before, now with the derivative $(k-2)\bigl(-1+\frac1x+\frac{3(k+2)}{2n}\bigr)$. At $x=7$, $n=\max(60,8k)$ their sum is less than $0.0495$. (The term $k=3$ is less than $0.0438$.) So
+\[
+ 24y\,m\le24\,\frac x{n-2}\,y^{-1/2}\cdot1.0495\cdot1.0136\,E .
+\]
+Here $x=-n\ln y$, and $\frac{-\ln y}{1-y}\,y^{-1/2}$ decreases with $y$. So it is at most its value $2\sqrt2\ln2$ at $y=\frac12$. With $\frac n{n-2}\le\frac{60}{58}$ we get $24y\,m\le51.8\,uE$.
+
+\emph{5. Middle sizes.} For $\frac18\le\kappa\le\frac12$ the entropy $H(\kappa)=-\kappa\ln\kappa-(1-\kappa)\ln(1-\kappa)$ is at most $3.5\,\kappa(1-\kappa)$. In fact the quotient $\frac{H(\kappa)}{\kappa(1-\kappa)}=\frac{-\ln\kappa}{1-\kappa}+\frac{-\ln(1-\kappa)}\kappa$ is convex and symmetric about $\frac12$, because $\frac{-\ln\kappa}{1-\kappa}=\sum_{j\ge0}\frac{(1-\kappa)^j}{j+1}$. So it is largest at $\kappa=\frac18$, where it is less than $3.45$. Hence
+\[
+ \mu\le\sum_{n/8<k\le n/2}\tbinom nk\,y^{k(n-k)}\le\sum_{n/8<k\le n/2}e^{-(x-3.5)\,k(n-k)/n}\le\Bigl(\frac{3n}8+1\Bigr)e^{-7(x-3.5)n/64}.
+\]
+Also $\sigma\le y^{n-3/2}(1+\omega)$. So $24\sigma\mu/E\le24(1+\omega)(\frac{3n}8+1)\exp(2x-\frac{9x}{2n}-\frac{7(x-3.5)n}{64})$. This bound, and the similar one for $12\mu^2/E$, decrease with $x$ and $n$. At $x=7$, $n=60$ they are less than $0.0432$ and $0.0001$.
+
+\emph{Sum.} With $y=1-u$ we get
+\[
+ \frac DE\ \ge\ 12(n-2)u^2+12(1-u)^2-8.3312(1-u)-51.8u-0.0461\ \ge\ 3.6227-67.469\,u+708\,u^2\ >\ 2 .\qedhere
+\]
+\end{proof}
+
+\section{Which part is proved how}\label{sec:regions}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lllll}
+\toprule
+$n$& $x=-n\ln y$& Method& $\eps$& Least margin, two programs\\
+\midrule
+$11\le n\le75$& all& exact polynomials, Section~\ref{sec:finite}\\
+$n\ge60$& $x\ge7$& Proposition~\ref{hand}, by hand\\
+\midrule
+$n\ge3000$& $0<x\le1.44$& Lemma~\ref{A}& $0.03$& $0.030$\quad $0.030$\\
+$n\ge5000$& $1.44\le x\le1.6$& Lemma~\ref{MID}& $0.035$& $0.332$\quad $0.339$\\
+$n\ge3000$& $1.6\le x\le1.9$& Lemma~\ref{MID}& $0.04$& $0.185$\quad $0.191$\\
+$n\ge1000$& $1.9\le x\le2.2$& Lemma~\ref{small}& $0.04$& $0.610$\quad $1.832$\\
+$n\ge500$& $2.2\le x\le2.5$& Lemma~\ref{small}& $0.05$& $0.846$\quad $1.663$\\
+$n\ge300$& $2.5\le x\le3$& Lemma~\ref{small}& $0.07$& $1.872$\quad $1.927$\\
+$n\ge200$& $3\le x\le3.5$& Lemma~\ref{small}& $0.09$& $2.137$\quad $2.061$\\
+$n\ge120$& $3.5\le x\le7$& Lemma~\ref{small}& $0.12$& $1.260$\quad $1.180$\\
+\midrule
+$76\le n<n_0(x)$& $0<x\le7$& grid, Section~\ref{sec:finite}\\
+\bottomrule
+\end{tabular}
+\par\vspace{7pt}
+\caption{The proof of Theorem~\ref{perc}. The number $n_0(x)$ is the lower end for $n$ in the middle part of the table, or the larger one of two if $x$ is a common end of two rows.}\label{tab:regions}
+\end{table}
+
+Table~\ref{tab:regions} has no gap. Let $n\ge11$ and $0\le p\le1$. If $p=0$, then $f_n=t_n=1$ and $4>3$. Let $p>0$, so $x>0$. If $n\le75$, use the first row. If $n\ge76$ and $x\ge7$, use the second row. If $n\ge76$ and $x<7$, then $x$ lies in one of the eight intervals of the middle part, which meet at $1.44$, $1.6$, $1.9$, $2.2$, $2.5$, $3$ and $3.5$. If $n$ is at least the bound given there, that row applies, and otherwise the last row does.
+
+\begin{proposition}\label{regions}
+In the middle part of Table~\ref{tab:regions} we have $D>0$, for all $n$ from the stated bound on.
+\end{proposition}
+\begin{proof}[Proof (computer-assisted)]
+Let $[x_a,x_b]$ be a small cell of $x$, $n\ge n_0$, $M=\fl{\eps n}$ and $M_0=\fl{\eps n_0}$. We need bounds that hold for all $n\ge n_0$ at once.
+
+\emph{Lower bound for $\sigma$.} By Lemma~\ref{sizes}(c) $y\sigma\ge\beta:=\sum_{k\le M_0}B_{x_b}(k)$. This number does not depend on $n$.
+
+\emph{Upper bound for the sums $W$.} We need $y^{r}\,W(c)$ for $(c,r)=(2,\frac53)$, $(\frac32,\frac32)$ and $(\frac32,0)$. For $k\le M_0$ the $k$-th term is at most
+\[
+ B_{x_a}(k)\exp\frac{(ck^2-r)x_b-\frac12k(k-1)}n .
+\]
+The numerator is not negative, so $n=n_0$ is the worst case. For $M_0<k\le\eps n$ we use $\frac{k^2}n\le\eps k$. Then the exponent is at most $(cx_b-\frac12)\eps k+\frac\eps2$. Since $B_x(k+1)\le xe^{1-x}B_x(k)$, the sum over these $k$ is bounded by a geometric series with the quotient $x_ae^{1-x_a}e^{(cx_b-1/2)\eps}<1$. In $\We$ the additional factor is at most $\frac{k-1}{n_0-2}$ for $k\le M_0$, and $\frac{\eps n_0}{n_0-2}$ for the others.
+
+\emph{Upper bound for middle sizes.} Let $\mu_\tau=\PP(\eps n<K_a\le\tau n)$. We divide $[\eps,\tau]$ into blocks of length $h$ and find a lower bound $\psi$ of $\psi_{x_a}$ on each. By Lemma~\ref{sizes}(d) a block contributes at most $(hn+1)e^{-(n-1)\psi}$. This decreases with $n$ if $(n-1)\psi>1$, which the programs check at $n_0$. So again $n=n_0$ is the worst case.
+
+\emph{The three rules.} In the row of Lemma~\ref{A} it is enough to take $x=1.44$, by the last claim of that lemma. There $f_n\ge2\sigma-p_2\ge2\beta-W(\frac32)^2$, and the programs show that this is larger than $2-\frac{4y}3$. In the rows of Lemma~\ref{MID} let $c=0.9$ and $\delta=1-c/x_b$. If $m<(1-\delta)n$, then $mu\le c$, so \eqref{phi} gives $\varphi=1-\frac{x_b}{n_0(1-c)}$. Moreover $f_n\ge2\beta-W(\frac32)^2$ as before, and $P\le W(\frac32)^2+2\mu_\delta$. The programs check \eqref{midcond} after division by $f_n^2$. In the rows of Lemma~\ref{small} they check that the right side of \eqref{B} is positive, with
+\[
+ y^5p_3\le\bigl(y^{5/3}W(2)\bigr)^3,\qquad y^5m\le y^{3/2}\We(\tfrac32)\cdot y^{3/2}W(\tfrac32),\qquad y^4\sigma\mu\le y^{3/2}W(\tfrac32)\,\mu,
+\]
+$\mu=\mu_{1/2}$ and $y\ge e^{-x_b/n_0}$ in the term $3\beta/y^2$. The same lower bound of $y$ is used in the rows of Lemmas~\ref{A} and~\ref{MID}.
+\end{proof}
+The last column of Table~\ref{tab:regions} is the least value over all cells of the quantity that must be positive. The first program uses the interval arithmetic of mpmath. The second one uses decimal numbers with 40 digits, rounded down and up, and other bounds: for the tail of $W$ the ratio of consecutive terms as above (the first uses Stirling's formula), and another $\psi$. On a part $[v_1,v_2]$ of a block the first program takes the entropy of $v_2$ relative to $1-e^{-xv_1}$. This is a lower bound, because the relative entropy $h$ in the proof of Lemma~\ref{sizes}(d) decreases with $v$ and increases with $\vartheta$ for $v<\vartheta$. The second program takes $\psi_x(v_1)+\min(0,s)\,(v_2-v_1)$ with a lower bound $s$ of the derivative $\psi_x'$ on $[v_1,v_2]$.
+
+\section{Finitely many $n$}\label{sec:finite}
+\begin{proposition}\label{finite}
+\textup{(a)} Theorem~\ref{perc} holds for $11\le n\le75$, and for $76\le n<n_0(x)$, $0<x\le7$. \textup{(b)} The claims of Theorem~\ref{main} for $n\le10$ hold.
+\end{proposition}
+\begin{proof}[Proof (computer-assisted)]
+\emph{Exact polynomials, $11\le n\le75$.} By \eqref{rec}, $D$ is a polynomial in $y$ with integer coefficients. The computation shows that
+\[
+ D=y^{3n-6}H_n(y),\qquad \deg H_n=n^2-4n+6,\quad H_n(0)=24(n-3),\quad H_n(1)=1 .
+\]
+Substitute $y=\frac{1/2+w}{1+w}$, which maps $w\in[0,\infty)$ to $y\in[\frac12,1)$. For $n=12,\dots,75$ the polynomial
+\[
+ (1+w)^{\deg H_n}\,H_n\Bigl(\frac{1/2+w}{1+w}\Bigr)
+\]
+has \emph{no negative coefficient}, and $H_n(\frac12)>0$. So $H_n>0$ on $[\frac12,1]$. For $n=11$ the same works separately on $[\frac12,\frac34]$ and $[\frac34,1]$. The second way uses the grid below for $x\le8.5$ and Proposition~\ref{hand} for $n\ge60$. For $n\le59$, $x\ge8.4$ it writes $H_n=P-N$, where $P$ and $N$ have no negative coefficient, and checks $P(y_1)>N(y_2)$ on cells $[y_1,y_2]$, in integer arithmetic with $P$ rounded down and $N$ rounded up.
+
+\emph{The grid.} Both $t_n$ and $f_n$ increase with $y$. So on a cell $[y_1,y_2]$ it is enough that $4y_1t_n(y_1)>3f_n(y_2)^2$, or that $f_n(y_1)>2-\frac{4y_1}3$ (Lemma~\ref{A}). The functions are computed by a recursion in which all terms are positive. With $Z_k=\frac{d(k)}{(k-1)!}y^{-k(k-1)/2}$ it is
+\[
+ Z_1=1,\qquad Z_k=\frac1{k-1}\sum_{j=1}^{k-1}Z_j\,Z_{k-j}\,(y^{-j}-1),
+\]
+where one removes a vertex and lets $j$ be the size of the component of another one. (Then $f_n$ and $t_n$ are convolutions of $Z$ with $A_m=y^{-m(m-1)/2}/(m-1)!$, divided by $(n-1)A_n$ and $(n-1)(n-2)A_n$.) Rounding every operation down, or every operation up, gives rigorous bounds. The grid begins at $u=0.00026$ with $n<5000$. There the condition of Lemma~\ref{A} holds for all these $n$, and so it holds for all smaller $u$. It ends when $x>7$ for all $n\ge76$. The first program uses about $75{,}000$ cells and covers more than needed: $11\le n<n_0(x)$ for $x\le7$ and $11\le n\le75$ for $x\le8.5$. The second program needs $26{,}390$ cells, and rounds to nearest. There the relative error of $f_n$ and $t_n$ is at most $16n^2\,2^{-64}<3\cdot10^{-11}$, and the margin is $10^{-9}$ for each. (In units of $2^{-64}$ the error of $y^{-j}-1$ is at most $4j+1$, and that of $Z_k$ is at most $6k^2$ by induction, since $j(k-j)\ge k-1$.)
+
+\emph{The cases $n\le10$.} The polynomials $g_n$ are computed exactly by a recursion over the strong component of $s$, the other vertices reached from $s$, the other vertices that reach $s$, and the rest. The signs of $4yg_n-3f_n^2$ and of $g_n-f_n^2$ on whole intervals are then found by the substitution above, and in the second program by Sturm's theorem. It counts the zeros of $4yg_n-3f_n^2$ for $0\le p\le1$: one for $n=3,4,5,6$, two for $n=7$, none for $n=8,9,10$. So there are no other changes of sign.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+Part& First program& Second program\\
+\midrule
+$g_n$, $f_n$ for $n\le10$& \texttt{exact.py small}& \texttt{second/sturm.py}\\
+$11\le n\le75$& \texttt{exact.py 11 75}& \texttt{grid.cpp} ($x\le8.5$), \texttt{second/pieces.py} ($n\le59$, $x\ge8.4$)\\
+& & and Proposition~\ref{hand} ($n\ge60$, $x\ge7$)\\
+$76\le n<n_0(x)$& \texttt{grid.cpp}& \texttt{second/grid.cpp}\\
+all $n\ge n_0(x)$, $x\le7$& \texttt{regions.py}& \texttt{second/regions.py}\\
+constants of Proposition~\ref{hand}& \texttt{hand.py}& none (a pocket calculator is enough)\\
+\bottomrule
+\end{tabular}
+\par\vspace{7pt}
+\caption{The programs, in the folder \texttt{check} of the repository.}\label{tab:programs}
+\end{table}
+
+\emph{How independent are the programs?} The two programs for $n\le10$ were written without knowledge of each other, with different recursions for $g_n$, and later put into a more readable form for this text. Both programs for the grid use the same recursion and the same rule for the next cell, with other constants, and the author of the second had read the first. They differ in the rounding. The second program for all $n\ge n_0(x)$ was written for this text from the formulas in Section~\ref{sec:regions}, by an AI session that had read the first one. It shares no code with it. The same lemmas are behind both.
+
+\emph{Tests.} The formulas for $g_n$, $f_n$ and $t_n$ agree with a count of all $3^{n(n-1)/2}$ oriented graphs for $n=3,4,5$. At $p=1$ the covariance is $-\frac1{64}$ for $n=3$ and $0$ for $n=4$, as in \cite{AL}. All inequalities of Lemmas~\ref{A}--\ref{sizes} and Proposition~\ref{hand} were compared with exact quantities in double precision for $n=24,60,76,110$ ($6295$ tests, no failure).
+
+\section{What stays open}\label{sec:open}
+\begin{itemize}
+\item \cite[Conjecture 6.1]{AJL}: for $n\ge27$ the relative covariance changes its sign at exactly three values $p_1(n)<p_2(n)<p_3(n)$. This is open. For large $n$ it is known that there are at least three \cite{AJL2}.
+\item \cite[Conjecture 6.2]{AJL}: $p_1(n)\sim c_1/n$ and $p_2(n)\sim c_2/n$. The first sign change is settled for large $n$, with $c_1\approx0.3617$ \cite[Theorem 1.1]{AJL2}. The second is open. Our lower bound $(2p-1)/3$ is negative for $p<\frac12$ and says nothing about the sign there.
+\item \cite[Conjecture 6.3]{AJL}: $p_3(n)<\frac12$ for all $n\ge27$. The authors note that Conjecture 6.4 implies it. By Theorem~\ref{main}(c) \emph{every} zero of the covariance in $(0,1]$ is below $\frac12$ if $n\ge6$. So Conjecture 6.3 holds for each $n$ for which the third sign change of Conjecture 6.1 exists.
+\item A proof of Theorem~\ref{perc} without a computer. For $x<1.9$ our method needs $n\ge3000$ or more, because components of middle size are not rare there.
+\end{itemize}
+
+\section{Earlier work, searches and status}\label{sec:prior}
+\emph{Credit.} The model, the question, the limit \eqref{limit}, the recursions for $d(k)$ and $f_n$ and the conjectures are due to the papers \cite{AL,AJL}. The reduction to percolation follows from Linusson's Lemma 2.2 \cite{Li}, which extends McDiarmid's lemma \cite{McD} to two disjoint clusters. Related questions are treated by Alm, Janson and Linusson \cite{AJL2} for $p=2c/n$ with $c<1$, by Leander and Linusson \cite{LL} for two paths between four different vertices, and by Aas \cite{Aa} for complete bipartite graphs.
+
+\emph{Not read.} The conjectures are quoted from the second arXiv version of \cite{AJL}. The journal version was not compared. McDiarmid's paper is known to us only through \cite{Li}. The papers \cite{LL,Aa} were searched, not read in full.
+
+\emph{Searches.} AI sessions searched arXiv, zbMATH, DataCite, Zenodo and the web on 23 December 2026 for proofs of Conjectures 6.4 and 6.5. (zbMATH answered only in part, and Crossref was not available.) Issues and pull requests on GitHub were searched for the arXiv number of \cite{AJL} on the same day. Nothing was found in these places. We could not obtain a list of the papers that cite \cite{AJL}, so papers up to 2026 that cite it are \emph{not} covered.
+
+\emph{Status.} The notes behind this text were refereed once by a separate AI session, which wrote its own programs. It found no error in the theorems. It asked for the credit to Linusson's lemma, for missing steps and for a corrected constant, and it proposed a shorter proof, which is used here. The present text and all programs, with the newer \texttt{second/regions.py} and \texttt{second/pieces.py}, were then refereed by another AI session. It found no error in the theorems or in the proofs. It confirmed the cases $3\le n\le14$ and the bounds for all $n\ge n_0(x)$ with programs of its own, and it asked for small corrections and explanations, which are made. Nothing is checked in Lean, nothing is peer reviewed, and no human expert has read it. The compiler, the processor and the interval arithmetic of mpmath are trusted, and everything ran on one machine.
+
+\subsection*{Use of AI} The proofs, the programs, the refereeing, the prior-work audit and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Aa} E. Aas, \emph{Path correlations in a randomly oriented complete bipartite graph}, \href{https://arxiv.org/abs/1102.1711v1}{arXiv:1102.1711v1}, 2011.
+\bibitem{AL} S. E. Alm, S. Linusson, \emph{A counter-intuitive correlation in a random tournament}, Combin. Probab. Comput. \textbf{20} (2011), \href{https://doi.org/10.1017/S0963548310000131}{doi:10.1017/S0963548310000131}. Quoted from \href{https://arxiv.org/abs/0906.0240v2}{arXiv:0906.0240v2}.
+\bibitem{AJL} S. E. Alm, S. Janson, S. Linusson, \emph{Correlations for paths in random orientations of $G(n,p)$ and $G(n,m)$}, Random Structures Algorithms \textbf{39} (2011), 486--506, \href{https://doi.org/10.1002/rsa.20358}{doi:10.1002/rsa.20358}. Quoted from \href{https://arxiv.org/abs/0906.0720v2}{arXiv:0906.0720v2}.
+\bibitem{AJL2} S. E. Alm, S. Janson, S. Linusson, \emph{First critical probability for a problem on random orientations in $G(n,p)$}, \href{https://arxiv.org/abs/1304.2016v1}{arXiv:1304.2016v1}, 2013.
+\bibitem{LL} M. Leander, S. Linusson, \emph{Correlation of paths between distinct vertices in a randomly oriented graph}, \href{https://arxiv.org/abs/1303.3961v2}{arXiv:1303.3961v2}, 2013.
+\bibitem{Li} S. Linusson, \emph{A note on correlations in randomly oriented graphs}, \href{https://arxiv.org/abs/0905.2881v2}{arXiv:0905.2881v2}, 2009.
+\bibitem{McD} C. McDiarmid, \emph{General percolation and random graphs}, Adv. in Appl. Probab. \textbf{13} (1981), 40--60, \href{https://doi.org/10.2307/1426466}{doi:10.2307/1426466}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,2 @@
+median k=2..59: 16501 cases, no failure, smallest gap 0.000149
+mode and shape k=2..60: 60475 cases, no failure, smallest gap 2.67e-07

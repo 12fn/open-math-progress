@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Carr's thesis (2020) for the conjectures and the extremal examples."
+title: "The fewest digitally convex sets in k-trees and block graphs"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/digitally-convex-sets-minima"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/digitally-convex-sets-minima"
+license: Apache-2.0
+keywords:
+  - digital convexity
+  - k-trees
+  - block graphs
+  - extremal graph theory
+references:
+  - type: thesis
+    authors:
+      - family-names: Carr
+        given-names: MacKenzie
+    title: "Enumerating Digitally Convex Sets in Graphs"
+    institution:
+      name: "University of Victoria"
+    year: 2020
+    url: "https://dspace.library.uvic.ca/items/e38136c4-f854-4103-b22e-1a3e78a1925f"

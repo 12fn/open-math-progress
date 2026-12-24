@@ -1,0 +1,7 @@
+(a) small instances with full M: 38 failures 0
+   arcs [(0, 1), (1, 2), (2, 0)] fas 1 max d_T-C 1 ok True
+   arcs [(0, 1), (1, 0), (1, 2)] fas 1 max d_T-C 1 ok True
+   arcs [(0, 1), (1, 0), (1, 2), (2, 1), (0, 2), (2, 0)] fas 3 max d_T-C 0 ok True
+   arcs [(0, 1), (0, 2), (1, 2)] fas 0 max d_T-C 3 ok True
+   arcs [(0, 1), (1, 2), (2, 0), (0, 2)] fas 1 max d_T-C 2 ok True
+(b) failures 0

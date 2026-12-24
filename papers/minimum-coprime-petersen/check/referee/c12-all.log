@@ -1,0 +1,4 @@
+odd rows without replacement []
+whole graphs k = 2 to 2100 ok
+25 random k below 333334 and k = 33000 to 33059 ok
+local 405 all ok

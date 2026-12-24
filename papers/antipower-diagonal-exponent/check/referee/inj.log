@@ -1,0 +1,9 @@
+r,X,h 4 20 3 equalities,missing,collisions (54, 0, 0)
+r,X,h 6 30 2 equalities,missing,collisions (188, 0, 0)
+r,X,h 8 40 1 equalities,missing,collisions (603, 0, 0)
+r,X,h 10 25 4 equalities,missing,collisions (391, 0, 0)
+r,X,h 12 60 1 equalities,missing,collisions (1445, 0, 0)
+r,X,h 20 21 2 equalities,missing,collisions (1379, 0, 0)
+r,X,h 30 31 1 equalities,missing,collisions (3153, 0, 0)
+control X<r (990, 0, 42)
+arith collisions 0

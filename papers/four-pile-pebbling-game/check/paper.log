@@ -1,0 +1,24 @@
+quotient patterns with sum at most 7: 38
+k=4: printed table agrees with the game on all totals up to 39, 3514 positions by formula, 3240 by the test of one move
+k=5: printed table agrees with the game on all totals up to 47, 6328 positions by formula, 6786 by the test of one move
+k=6: printed table agrees with the game on all totals up to 55, 11935 positions by formula, 11225 by the test of one move
+k=7: printed table agrees with the game on all totals up to 63, 18528 positions by formula, 19569 by the test of one move
+k=8: printed table agrees with the game on all totals up to 71, 30381 positions by formula, 28920 by the test of one move
+k=9: printed table agrees with the game on all totals up to 79, 43169 positions by formula, 45150 by the test of one move
+Table 1, k=4: total, positions, losing, unpaired losing
+   27 225 19 19 
+   29 270 11 11 
+   31 321 5 5 [(17, 6, 4, 4), (18, 5, 4, 4), (19, 4, 4, 4), (28, 1, 1, 1), (28, 3, 0, 0)]
+   33 378 1 1 [(29, 4, 0, 0)]
+   35 441 0 0 []
+   37 511 0 0 []
+Table 1, k=5: total, positions, losing, unpaired losing
+   38 551 19 9 
+   40 632 12 1 [(35, 5, 0, 0)]
+   42 720 12 1 [(27, 5, 5, 5)]
+   44 816 13 1 [(22, 11, 11, 0)]
+   46 920 12 0 []
+   48 1033 13 0 []
+even k = 4 to 12: (6k+5, k, 0, 0) is losing, and no position of total 7k+7 is
+k=2, moves from (3,3,0,0): {(3, 2, 0, 0): [(2, 2, 0, 0)], (5, 0, 0, 0): [(2, 2, 0, 0)]}
+k=2: (3,3,0,0) is losing. Losing positions of total 19: [(17, 2, 0, 0)]  of total 21: []

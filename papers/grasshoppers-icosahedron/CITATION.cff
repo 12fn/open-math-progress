@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Pach and Tardos (2024) for the game, the method and the conjecture."
+title: "Grasshoppers on the icosahedron and the dodecahedron"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. Grasshoppers at the vertices of a regular icosahedron or dodecahedron
+  jump over each other. They can reach the vertices of a larger solid of the same kind, as conjectured by J. Pach and
+  G. Tardos. The possible factors of enlargement are exactly the powers of 2 + sqrt 5. Lists of 32 and 43 jumps are given.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/grasshoppers-icosahedron"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/grasshoppers-icosahedron"
+license: Apache-2.0
+keywords:
+  - icosahedron
+  - dodecahedron
+  - golden ratio
+  - point reflections
+  - reconfiguration
+references:
+  - type: article
+    authors:
+      - family-names: Pach
+        given-names: "J."
+      - family-names: Tardos
+        given-names: "G."
+    title: "Where have all the grasshoppers gone?"
+    journal: "American Mathematical Monthly"
+    volume: 131
+    issue: 3
+    year: 2024
+    start: 204
+    end: 212
+    doi: "10.1080/00029890.2023.2284611"
+    url: "https://arxiv.org/abs/2211.03870"

@@ -1,0 +1,5 @@
+median, k = 2..59, lambda >= 1 + 18/k: smallest margin 0.1213 at k = 14
+median, all k >= 60, lambda >= 1: smallest margin 0.0998
+mode, k = 2..199, lambda >= 2 + 64/k: smallest margin 0.0598 at k = 49
+mode, all k >= 200, lambda >= 2: smallest margin 0.0616
+ALL INEQUALITIES CONFIRMED

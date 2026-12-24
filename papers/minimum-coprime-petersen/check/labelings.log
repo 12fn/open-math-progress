@@ -1,0 +1,4 @@
+GP(15,7): printed labeling ok, largest label 35
+GP(17,7): printed labeling ok, largest label 39
+GP(17,7): the printed labeling is the one of GP(17,5) in stride5.json with the rings exchanged
+GP(3k-1,k) and GP(3k+1,k) for k = 3 to 82: labelings from stride 3 ok

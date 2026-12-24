@@ -1,0 +1,6 @@
+all 262144 orders of 9 cars: 684160 complete layers, 163752 of them are {1,4}, no mismatch
+rates (1, 1, 1, 1): 53417 complete layers, share of {1,4} 0.0454, limit for high layers max(p-q,0) = 0.0000, no mismatch
+rates (3, 1, 1, 2): 51351 complete layers, share of {1,4} 0.4178, limit for high layers max(p-q,0) = 0.4167, no mismatch
+rates (1, 5, 2, 1): 18837 complete layers, share of {1,4} 0.0024, limit for high layers max(p-q,0) = 0.0000, no mismatch
+rates (4, 1, 1, 4): 57282 complete layers, share of {1,4} 0.5991, limit for high layers max(p-q,0) = 0.6000, no mismatch
+pathwise: ok

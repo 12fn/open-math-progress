@@ -1,0 +1,381 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\w}[1]{\mathtt{#1}}
+\newcommand{\om}{\omega}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Squarefree insertions in ternary words]{The maximum density of squarefree insertions\\ in ternary words}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed.\newline\hspace*{\parindent}Programs and data: \url{https://github.com/12fn/open-math-progress/tree/main/papers/squarefree-insertion-density}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+A word is squarefree if it does not contain two equal adjacent blocks. Let $I(k)$ be the largest number of different squarefree words that can be obtained by inserting one letter strictly inside a squarefree word of length $k$ over three letters. We prove
+\[
+ \frac{11(k-1)}{45}\ \le\ I(k)\ \le\ \frac{11(k-1)+166}{45}\qquad\text{for every }k\ge1 .
+\]
+So $I(k)/k$ tends to $11/45$, and the same holds if insertions at the two ends are counted. The constant $166$ is best possible: equality holds for $k=35$. The upper bound cuts a word at the last minimum of a weighted count and then uses a short finite computation on windows of $200$ letters. The lower bound is a substitution with blocks of $1080$ letters, in which $22$ of every $90$ gaps accept a letter. Exact values for $k\le357$ suggest that $I(k+45)=I(k)+11$ for all $k\ge110$, which we leave open.
+\end{abstract}
+\maketitle
+
+\section{The problem and the result}\label{sec:intro}
+Words are over the alphabet $\{0,1,2\}$. A \emph{factor} of a word is a contiguous part of it. A \emph{square} is a word $XX$ with $X$ nonempty, and $|X|$ is its \emph{half-length}. A word is \emph{squarefree} if none of its factors is a square. Let $w$ be a squarefree word of length $k\ge1$. For $0\le g\le k$ the \emph{gap} $g$ is the place with exactly $g$ letters of $w$ on its left. The gaps $1,\dots,k-1$ are \emph{internal}. We insert one letter into one gap and ask whether the result is still squarefree.
+
+For example, the word $\w{0120}$ has three internal gaps, and each of them accepts a letter: $\w{02120}$, $\w{01020}$ and $\w{01210}$ are squarefree. In $\w{0102}$ the last internal gap accepts nothing. The letters $\w0$ and $\w2$ would be doubled, and $\w1$ gives $\w{01012}$, which begins with the square $\w{0101}$.
+
+Let $I(k)$ be the largest number of different squarefree words that arise from one squarefree word of length $k$ by inserting one letter into an internal gap. Let $A(k)$ be the same number when the two ends are allowed too. Grytczuk, Kordulewski and Pawlik \cite{GKP} introduced both functions, under the names $\text{\ae}_3(k)$ and $\text{\AE}_3(k)$. They proved $A(k)\le\frac57k+2$ for all sufficiently large $k$, gave a table for $k\le50$, and conjectured that $A(k)\ge\eta k$ for some $\eta>0$ and all sufficiently large $k$ (Conjecture 10). A linear lower bound follows from published constructions, as described in Section~\ref{sec:prior}. Here we determine the constant.
+
+\begin{theorem}\label{main}
+For every $k\ge1$,
+\begin{equation}\label{mainbound}
+ \frac{11(k-1)}{45}\ \le\ I(k)\ \le\ \frac{11(k-1)+166}{45}.
+\end{equation}
+The constant $166$ cannot be replaced by a smaller one, since $I(35)=12$. Moreover $I(k)\le A(k)\le I(k)+4$.
+\end{theorem}
+
+\begin{corollary}
+$\displaystyle\lim_{k\to\infty}I(k)/k=\lim_{k\to\infty}A(k)/k=11/45=0.2444\ldots$
+\end{corollary}
+
+The two bounds in \eqref{mainbound} differ by $166/45<4$, so for each $k$ at most four integers are possible.
+
+The proof has two parts by hand and two finite computations. Section~\ref{sec:upper} proves the upper bound, and the computation needed there is stated as Proposition~\ref{windows}. Section~\ref{sec:lower} proves the lower bound, and the computation is Lemma~\ref{facts}. Each computation takes about a second in C++, and each was repeated with a second program. Nothing is checked in Lean or another proof assistant. Section~\ref{sec:check} says what was checked, and by whom.
+
+\section{Three simple facts}\label{sec:prelim}
+Two adjacent letters of a squarefree word are different. So an internal gap accepts at most one letter, the one that differs from both neighbours. We call an internal gap of a squarefree word $w$ \emph{legal} (in $w$) if inserting this third letter gives a squarefree word.
+
+\begin{lemma}\label{count}
+Different successful insertions into a squarefree word give different words. So $I(k)$ is the largest number of legal internal gaps in a squarefree word of length $k$, and $I(k)\le A(k)\le I(k)+4$.
+\end{lemma}
+\begin{proof}
+Two different letters in one gap clearly give different words. Suppose that inserting $c$ at gap $g$ and $d$ at gap $h>g$ gives the same word. The letter number $g+1$ of this word is $c$ in the first description. In the second it is letter $g+1$ of $w$, which in the first description stands directly to the right of $c$. So the word contains $cc$ and is not squarefree. At each end at most two letters avoid doubling the end letter, which gives the bound for $A(k)$.
+\end{proof}
+
+\begin{lemma}\label{factor}
+Let $u$ be a factor of a squarefree word $w$, and let a gap be internal both in $w$ and in $u$. If it is legal in $w$, then it is legal in $u$.
+\end{lemma}
+\begin{proof}
+The gap has the same two neighbours in $u$ and in $w$, so the same letter is inserted. The word obtained from $u$ is a factor of the word obtained from $w$.
+\end{proof}
+
+The converse is false, because a square that arises in $w$ may reach outside $u$. So counting legal gaps inside a window can only give too many. This is the direction that an upper bound needs.
+
+\begin{lemma}\label{sub}
+Put $F(n)=I(n+1)$, the maximum over words with $n\ge0$ internal gaps. Then $F(m+n)\le F(m)+F(n)$.
+\end{lemma}
+\begin{proof}
+A word with $m+n$ internal gaps has a prefix with $m$ and a suffix with $n$ internal gaps, which share one letter. Each internal gap is internal in exactly one of the two. Use Lemma~\ref{factor}.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+Give the internal gap $g$ of a squarefree word $w$ the weight
+\[
+ \om_w(g)=\begin{cases}\ \ 34&\text{if $g$ is legal in $w$,}\\-11&\text{otherwise,}\end{cases}
+ \qquad\text{and put}\quad S_w(j)=\sum_{g=1}^{j}\om_w(g)\quad(0\le j\le|w|-1).
+\]
+If $w$ has length $k$ and $\ell$ legal internal gaps, its total weight is $S_w(k-1)=45\ell-11(k-1)$. So the upper bound in \eqref{mainbound} says that no squarefree word has total weight more than $166$.
+
+\subsection*{Cutting at the last minimum} We call a squarefree word $v$ \emph{good} if all its partial sums $S_v(1),\dots,S_v(|v|-1)$ are positive. A word of one letter is good and has weight $0$.
+
+\begin{lemma}\label{cut}
+For every squarefree word $w$ there is a good suffix $v$ of $w$ whose total weight is at least the total weight of $w$.
+\end{lemma}
+\begin{proof}
+Let $k=|w|$ and let $t$ be the \emph{last} index in $\{0,\dots,k-1\}$ at which $S_w$ takes its minimum. Then $S_w(t)\le S_w(0)=0$, and $S_w(j)>S_w(t)$ for $j>t$. Let $v$ consist of the letters $t+1,\dots,k$ of $w$. The internal gap $g$ of $v$ is the gap $t+g$ of $w$. By Lemma~\ref{factor}, $\om_v(g)\ge\om_w(t+g)$. Hence for $1\le j\le|v|-1$
+\[
+ S_v(j)\ \ge\ S_w(t+j)-S_w(t)\ >\ 0 .
+\]
+So $v$ is good. For $j=|v|-1$ the first inequality says that the total weight of $v$ is at least $S_w(k-1)-S_w(t)\ge S_w(k-1)$. For $t=k-1$ the word $v$ has one letter, and $S_w(k-1)\le0$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.232cm,y=.0245cm]
+\fill[black!10] (15,-92) rectangle (55,58);
+\draw[->] (0,0)--(57.2,0) node[right]{\small $j$};
+\draw[->] (0,-92)--(0,68) node[above]{\small $S_w(j)$};
+\foreach \y in {-75,46}{\draw (-.5,\y)--(0,\y) node[left=2pt]{\footnotesize $\y$};}
+\draw[dashed] (0,-75)--(56,-75);
+\foreach \x in {10,20,30,40,50}{\draw (\x,-3)--(\x,3); \draw (\x,-92)--(\x,-88); \node[below] at (\x,-92) {\scriptsize $\x$};}
+\draw (0,-92)--(55,-92);
+\draw[thick] plot coordinates {(0,0) (1,34) (2,23) (3,12) (4,46) (5,35) (6,24) (7,13) (8,2) (9,-9) (10,-20) (11,-31) (12,-42) (13,-53) (14,-64) (15,-75) (16,-41) (17,-52) (18,-63) (19,-29) (20,-40) (21,-51) (22,-17) (23,-28) (24,-39) (25,-5) (26,-16) (27,-27) (28,7) (29,-4) (30,-15) (31,19) (32,8) (33,-3) (34,31) (35,20) (36,9) (37,-2) (38,-13) (39,-24) (40,-35) (41,-46) (42,-57) (43,-23) (44,-34) (45,-45) (46,-11) (47,-22) (48,-33) (49,1) (50,-10) (51,-21) (52,13) (53,2) (54,-9) (55,25)};
+\foreach \x/\y in {0/0,1/34,2/23,3/12,4/46,5/35,6/24,7/13,8/2,9/-9,10/-20,11/-31,12/-42,13/-53,14/-64,15/-75,16/-41,17/-52,18/-63,19/-29,20/-40,21/-51,22/-17,23/-28,24/-39,25/-5,26/-16,27/-27,28/7,29/-4,30/-15,31/19,32/8,33/-3,34/31,35/20,36/9,37/-2,38/-13,39/-24,40/-35,41/-46,42/-57,43/-23,44/-34,45/-45,46/-11,47/-22,48/-33,49/1,50/-10,51/-21,52/13,53/2,54/-9,55/25}{\fill (\x,\y) circle (1.1pt);}
+\draw[thick] (15,-92)--(15,58);
+\node[above] at (15,58) {\small last minimum, $t=15$};
+\node[above] at (40,58) {\small good suffix $v$};
+\end{tikzpicture}
+\caption{The partial sums for the word \file{1201210120210201021012102120} \file{2102010212012101201020120212} of length $56$. A legal gap adds $34$, any other gap subtracts $11$. After the last minimum all sums stay above the dashed line, so the suffix that starts there is good. Legality is tested in the whole word here. In the suffix alone, the sums can only be larger.}\label{fig:cut}
+\end{figure}
+
+It remains to bound the weight of good words. Listing them all does not come to an end soon: up to renaming there are still $301$ good words of length $200$ and $644$ of length $300$. But a good word can be read through a window of bounded length.
+
+\subsection*{The computation} Renaming the letters changes neither squarefreeness nor legality. A word is \emph{normalized} if its letters appear for the first time in the order $0,1,2$. Every word has exactly one normalized renaming.
+
+\begin{proposition}[finite computation]\label{windows}
+There are a finite set $V$ of normalized squarefree words of length $200$ and integers $\varphi(y)$ for $y\in V$ with the following properties.
+\begin{enumerate}
+\item[(a)] Every normalized good word of length $2$ to $200$ has total weight at most $166$. If it has length $200$, it belongs to $V$, and $\varphi(y)\ge S_y(99)$.
+\item[(b)] Let $y\in V$, let $x$ be a letter such that $u=yx$ is squarefree, and let $z$ be the normalized form of the last $200$ letters of $u$. Put $s=\varphi(y)+\om_u(100)$. If $s>0$ and
+\[
+ s+\sum_{g=100}^{j}\om_z(g)>0\qquad\text{for }100\le j\le199,
+\]
+then $z\in V$ and $\varphi(z)\ge s$.
+\item[(c)] For all $y\in V$ we have $\varphi(y)+\sum_{g=100}^{199}\om_y(g)\le166$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}[How it is computed]
+A prefix of a good word is good, by Lemma~\ref{factor}. So all normalized good words of length at most $200$ are found by starting with $\w{01}$ and adding one letter at a time. There are $21\,829$ of them with at least two letters, and $301$ have length $200$. These $301$ words, with $\varphi(y)=S_y(99)$, are the first elements of $V$. Then property (b) is used as a rule: whenever it fails, $z$ is added to $V$ or $\varphi(z)$ is raised to $s$. This stops with $16\,053$ elements in $V$. After that, the program goes through all elements of the final $V$ once more and tests (a), (b) and (c) directly. So the proof uses only the list of good words and this last test. How $V$ was built does not matter.
+\end{proof}
+
+\begin{theorem}\label{upper}
+Every squarefree word of length $k\ge1$ has total weight at most $166$. So $45\,I(k)\le11(k-1)+166$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{cut} it is enough to consider a good word $v$. We may assume that $v$ is normalized, and that its length $n$ is more than $200$, by (a) and since a word of one letter has weight $0$. For $200\le m\le n$ let $y_m$ be the normalized form of the letters $m-199,\dots,m$ of $v$. We show by induction that
+\begin{equation}\label{inv}
+ y_m\in V\quad\text{and}\quad\varphi(y_m)\ge S_v(m-101).
+\end{equation}
+
+\emph{Start.} The first $200$ letters of $v$ form a good word, since prefixes of good words are good. It is $y_{200}$. By (a) it is in $V$, and $\varphi(y_{200})\ge S_{y_{200}}(99)\ge S_v(99)$ by Lemma~\ref{factor}.
+
+\emph{Step.} Let $200\le m<n$, and let $u$ be the word formed by the letters $m-199,\dots,m+1$ of $v$. After renaming, $u=y_mx$ for a letter $x$. It is squarefree. Its gap $g$ is the gap $m-200+g$ of $v$, so $\om_u(100)\ge\om_v(m-100)$. With \eqref{inv} we get
+\[
+ s=\varphi(y_m)+\om_u(100)\ \ge\ S_v(m-101)+\om_v(m-100)=S_v(m-100)>0 .
+\]
+The word $z$ in (b) is $y_{m+1}$, and its gap $g$ is the gap $m-199+g$ of $v$. So for $100\le j\le199$
+\[
+ s+\sum_{g=100}^{j}\om_z(g)\ \ge\ S_v(m-100)+\sum_{g=100}^{j}\om_v(m-199+g)\ =\ S_v(m-199+j)\ >\ 0 .
+\]
+Hence (b) applies and gives $y_{m+1}\in V$ and $\varphi(y_{m+1})\ge s\ge S_v((m+1)-101)$. This is \eqref{inv} for $m+1$.
+
+\emph{End.} The gap $g$ of $y_n$ is the gap $n-200+g$ of $v$. By \eqref{inv} and (c),
+\[
+ S_v(n-1)=S_v(n-101)+\sum_{g=100}^{199}\om_v(n-200+g)\ \le\ \varphi(y_n)+\sum_{g=100}^{199}\om_{y_n}(g)\ \le\ 166 .\qedhere
+\]
+\end{proof}
+
+\subsection*{What the windows leave out} The gaps of $v$ fall into three groups. The first $99$ gaps are weighed in the first $200$ letters. Each later gap, except the last $100$, is weighed when it has $100$ letters on its left and $101$ on its right in the word $u$. The last $100$ gaps are weighed in the last window, where a gap near the end sees only the letters that exist. In each case the word in which the gap is tested is a factor of $v$, so by Lemma~\ref{factor} no legal gap is missed. The window also forgets which letters came earlier. So $V$ may contain words, and sequences of windows, that belong to no good word, and the bound could only become too large. That it is exactly $166$ is shown by an example.
+
+\begin{proposition}\label{sharp}
+$I(35)=12$. So equality holds on the right of \eqref{mainbound} for $k=35$.
+\end{proposition}
+\begin{proof}
+The word
+\[
+ \w{0102012021\,2012101201\,0201202120\,12101}
+\]
+has $35$ letters and is squarefree. It is printed, with other names for the letters and with its extensible positions, in \cite[p.~9]{GKP}. Its gaps $1,4,7,\dots,34$ are legal, which can be checked by hand or with a few lines of code. These are $12$ gaps, every third one, and $45\cdot12-11\cdot34=166$. By Theorem~\ref{upper} no word of length $35$ has more.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+\subsection*{The substitution} Take the two words of length $90$
+\begin{align*}
+E_1={}&\w{021201210201021012102120210201}\\[-2pt]&\w{021201210120102012021201021012}\\[-2pt]&\w{102120210201021012021201210120},\\[3pt]
+E_2={}&\w{021201210201021012102120210201}\\[-2pt]&\w{021201210120102012021201210201}\\[-2pt]&\w{021012102120210120102012021201},
+\end{align*}
+each with $22$ marked gaps:
+\begin{align*}
+G_1&=\{0,9,12,15,18,21,24,27,30,39,42,45,48,51,60,63,66,69,78,81,84,87\},\\
+G_2&=\{0,9,12,15,18,21,24,27,30,39,42,45,48,57,60,63,66,69,72,81,84,87\}.
+\end{align*}
+The mark $0$ stands for the gap directly before the piece. For $t\in\{0,1,2\}$ let $E^{(t)}$ be the word $E$ with $t$ added to each letter modulo $3$. To each letter $a\in\{0,1,2\}$ belongs a row of twelve digits:
+\[
+ 0:\ \w{111112112112},\qquad 1:\ \w{111211121112},\qquad 2:\ \w{112111112112}.
+\]
+If the row of $a$ is $d_1d_2\dots d_{12}$, put $t_i=d_1+\dots+d_{i-1}$ modulo $3$ and
+\[
+ H_a=E_{d_1}^{(t_1)}E_{d_2}^{(t_2)}\cdots E_{d_{12}}^{(t_{12})} .
+\]
+Each \emph{block} $H_a$ has $L=1080$ letters. It inherits the marks of its pieces, which are $12\cdot22=264$ different gaps, the first of them directly before the block. The three blocks and their marks are written out in full in the file \file{check/blocks.txt} of the repository. Its SHA-256 value is
+\begin{center}\small\file{dd93926d9d5d3898851e352b921ded25}\\\file{c048c0909122037305e50744869ae45c}\end{center}
+For a word $s=s_1\dots s_m$ let $H(s)=H_{s_1}\cdots H_{s_m}$, with all the marks of its blocks. We call $s$ the \emph{source}. The mark at gap $0$ is not internal and is not used.
+
+\begin{theorem}\label{subst}
+Let $s$ be a squarefree word. Then $H(s)$ is squarefree, and inserting the third letter at any one of its marked internal gaps gives a squarefree word.
+\end{theorem}
+
+Only one letter is inserted at a time. The proof uses four facts about finitely many finite words. We number the positions of the letters from $0$. The \emph{offset} of a position in $H(s)$ is its remainder modulo $L$.
+
+\begin{lemma}[finite computation]\label{facts}
+\begin{enumerate}
+\item[(F1)] Two different blocks have a longest common prefix of length at most $324$ and a longest common suffix of length at most $555$.
+\item[(F2)] Let $a\ne b$, $a'\ne b'$ and $0\le i,i'<L$. If the $620$ letters of $H_aH_b$ from position $i$ on agree with the $620$ letters of $H_{a'}H_{b'}$ from position $i'$ on, then $i=i'$.
+\item[(F3)] Let $a\ne b$, $a'\ne b'$ and $0\le i<L$. The ten letters of $H_aH_b$ from position $i$ on do not agree with the ten letters of $H_{a'}H_{b'}$ from position $i+1$ on.
+\item[(F4)] Let $s$ be a squarefree word of length $1$ to $4$. Neither $H(s)$ nor a word obtained from it by one insertion at a marked internal gap contains a square of half-length at most $1239$.
+\end{enumerate}
+\end{lemma}
+
+These are comparisons of explicit words. There are $6\cdot1080=6480$ pairs of a word $H_aH_b$ and a position in (F2). In (F4) there are $3$, $6$, $12$ and $18$ sources of length $1$, $2$, $3$ and $4$, with $264m-1$ insertions for a source of length $m$. That makes $789$, $3162$, $9492$ and $18\,990$ insertions.
+
+\subsection*{Matching factors must be aligned} Let $w=H(s)$ with $s$ squarefree. We say that $w$ \emph{matches at distance $d$} on an interval of positions if $w_j=w_{j+d}$ for all $j$ in the interval, where $w_{j+d}$ is still a letter of $w$.
+
+\begin{lemma}\label{sync}
+\begin{enumerate}
+\item[(i)] If $w$ matches at distance $d$ on $620$ consecutive positions, then $L$ divides $d$.
+\item[(ii)] If $d\equiv1$ or $d\equiv-1\pmod L$, then $w$ does not match at distance $d$ on ten consecutive positions.
+\item[(iii)] Let $q\ge2$. Then $w$ does not match at distance $qL$ on $qL-10$ consecutive positions.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Adjacent letters of $s$ are different. So a factor of $w$ of length at most $L$ that begins in a block at offset $i$ is a factor of some $H_aH_b$ with $a\ne b$ that begins at position $i$. If the block is the last one of $w$, append any different block. This and (F2) prove (i).
+
+For (ii), a match on ten positions gives equal factors of length ten at two positions of $w$ with offsets $i$ and $i+1$ modulo $L$. If $i<L-1$, this contradicts (F3). If $i=L-1$, the second factor begins with a block $H_{b'}$. We put any different block $H_{a'}$ before it. Then the factor begins at position $L=i+1$ of $H_{a'}H_{b'}$, which again contradicts (F3).
+
+For (iii), let $J$ be an interval of $qL-10$ positions on which $w$ matches at distance $qL$. This length is more than $(q-1)L$, and an interval that meets $q+2$ blocks has more than $qL$ positions. So $J$ meets $q$ or $q+1$ consecutive blocks. Each piece of a block in $J$ is equal to the piece at the same offsets of the block $q$ places further on. If a block lies completely in $J$, then the two blocks are equal.
+\begin{itemize}
+\item Suppose that $J$ meets $q$ blocks. Together they have only ten letters outside $J$. So $J$ contains a suffix of length at least $L-10>555$ of the first of them, a prefix of length at least $L-10>324$ of the last, and all blocks between. By (F1) each of the $q$ blocks is equal to the block $q$ places further on.
+\item Suppose that $J$ meets $q+1$ blocks. Then $q-1$ of them lie completely in $J$. The suffix of the first block and the prefix of the last block in $J$ have together $qL-10-(q-1)L=1070$ letters. As $1070>555+324$, the suffix is longer than $555$ or the prefix is longer than $324$. By (F1) the first $q$ or the last $q$ of the $q+1$ blocks are equal to the blocks $q$ places further on.
+\end{itemize}
+In both cases $q$ consecutive letters of $s$ are equal to the next $q$ letters. This is a square in $s$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{subst}]
+\emph{No square in $w=H(s)$.} Suppose that $w$ contains a square of half-length $p$. If $p\le1239$, the square has at most $2478$ letters. A factor that meets five blocks has at least $3L+2=3242$ letters. So the square lies in the image of at most four consecutive letters of $s$, which contradicts (F4). If $p\ge1240$, then $w$ matches at distance $p$ on $p\ge620$ positions. By Lemma~\ref{sync}(i) we have $p=qL$, and $q\ge2$ since $p>L$. This contradicts Lemma~\ref{sync}(iii).
+
+\emph{No square after an insertion.} Let $v$ arise from $w$ by inserting the letter $c$ at the marked internal gap $g$. Suppose that $v$ contains a square of half-length $p$. It contains the new letter $c$, since otherwise it is a factor of $w$.
+
+\emph{Case $p\le1239$.} The square contains at most $2p-1\le2477$ letters of $w$. Take these letters, and add the two neighbours of $c$ if they are not among them. At most one neighbour can be missing, because the square has at least two letters. This gives at most $2478$ consecutive letters of $w$. As before they lie in the image $H(s')$ of a factor $s'$ of $s$ with at most four letters. The gap $g$ is internal in $H(s')$ and marked there, and the insertion creates the square in $H(s')$. This contradicts (F4).
+
+\emph{Case $p\ge1240$.} Suppose first that $c$ is in the first half of the square, with $a$ letters of this half before it and $b$ after it, so $a+b=p-1$. We number positions in $w$. Letters of $v$ after $c$ are shifted by one place, so equality of the two halves means
+\begin{equation}\label{split}
+ w[g-a,g)=w[g+p-1-a,\,g+p-1),\qquad c=w_{g+p-1},\qquad w[g,g+b)=w[g+p,\,g+p+b).
+\end{equation}
+So $w$ matches at distance $p-1$ on $a$ consecutive positions and at distance $p$ on $b$ consecutive positions. If $c$ is in the second half, with $a$ letters of this half before it and $b$ after it, then in the same way
+\[
+ w[g-p-a,\,g-p)=w[g-a,g),\qquad c=w_{g-p},\qquad w[g-p+1,\,g-p+1+b)=w[g,g+b),
+\]
+and $w$ matches at distance $p$ on $a$ positions and at distance $p-1$ on $b$ positions.
+
+In both cases the two numbers of positions add up to $p-1\ge1239$, so one of them is at least $620$. Let $d\in\{p-1,p\}$ be its distance. By Lemma~\ref{sync}(i), $d=qL$, and $q\ge2$ because $d\ge1239>L$. The other distance is $d+1$ or $d-1$. By Lemma~\ref{sync}(ii) its number of positions is at most nine. So $w$ matches at distance $qL$ on at least $p-1-9\ge qL-10$ consecutive positions. This contradicts Lemma~\ref{sync}(iii).
+\end{proof}
+
+\subsection*{From blocks to every length}
+\begin{theorem}\label{lower}
+$45\,I(k)\ge11(k-1)$ for every $k\ge1$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{subst}, the image of a squarefree word is squarefree, and it is $1080$ times as long. Starting with $\w0$ and applying $H$ repeatedly we get squarefree words of arbitrarily large length $m$. The word $H(s)$ for such a word $s$ has $1080m-1$ internal gaps. At least $264m-1$ of them are marked, and these are legal. With $F(n)=I(n+1)$ as in Lemma~\ref{sub},
+\[
+ F(1080m-1)\ \ge\ 264m-1 .
+\]
+Now fix $n\ge1$ and write $1080m-1=qn+r$ with $0\le r<n$. Lemma~\ref{sub} gives $F(1080m-1)\le qF(n)+F(r)\le\frac{1080m}nF(n)+n$. Hence
+\[
+ 264m-1\ \le\ \frac{1080m}{n}F(n)+n .
+\]
+Divide by $m$ and let $m$ grow. This gives $F(n)\ge\frac{264}{1080}n=\frac{11}{45}n$, which is the claim for $k=n+1\ge2$. For $k=1$ both sides are $0$.
+\end{proof}
+
+The bound holds for each $k$ with no error term, although the words in the proof are long. A single good construction of density $11/45$ forces it for all lengths, through Lemma~\ref{sub}. Theorem~\ref{main} now follows from Lemma~\ref{count}, Theorems~\ref{upper} and \ref{lower} and Proposition~\ref{sharp}. The corollary follows by dividing by $k$.
+
+\section{Exact values}\label{sec:values}
+A branch-and-bound search gives $I(k)$ for $k\le357$. It places the letters from left to right and keeps the set of gaps that are legal in the prefix. It stops at a prefix if, for some $0\le s<t$, the number of legal gaps among the gaps $s+1,\dots,t$ of the prefix, together with the largest possible numbers $F(s)$ before them and $F(N-t)$ after them, is less than the target. Here $N=k-1$. By Lemmas~\ref{factor} and \ref{sub} this loses nothing. The search does not use Theorem~\ref{main}. Table~\ref{tab} lists the values for $k\le165$.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}r@{\qquad}*{15}{r}@{}}
+\toprule
+$k$ & $+0$&$+1$&$+2$&$+3$&$+4$&$+5$&$+6$&$+7$&$+8$&$+9$&$+10$&$+11$&$+12$&$+13$&$+14$\\
+\midrule
+1&0&1&2&3&4&3&2&3&3&3&4&4&4&5&5\\
+16&5&6&6&6&7&7&7&8&8&8&9&9&9&10&10\\
+31&10&11&11&11&12&11&11&11&12&12&12&12&12&13&13\\\addlinespace
+46&13&14&14&14&15&15&15&16&16&16&16&16&16&17&17\\
+61&17&17&17&17&18&18&18&19&19&19&20&20&20&21&21\\
+76&21&22&22&22&22&22&22&23&23&23&23&23&23&24&24\\\addlinespace
+91&24&25&25&25&26&26&26&27&27&27&27&27&27&28&28\\
+106&28&28&28&28&29&29&29&30&30&30&31&31&31&32&32\\
+121&32&33&33&33&33&33&33&34&34&34&34&34&34&35&35\\\addlinespace
+136&35&36&36&36&37&37&37&38&38&38&38&38&38&39&39\\
+151&39&39&40&40&40&40&40&41&41&41&42&42&42&43&43\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact values of $I(k)$ for $1\le k\le165$. The row that starts with $k$ gives $I(k),\dots,I(k+14)$. Three rows make up one period of $45$. From $k=110$ on, moving down three rows adds $11$. With \eqref{period} this gives all values for $k\le357$.}\label{tab}
+\end{table}
+
+The computed values satisfy
+\begin{equation}\label{period}
+ I(k+45)=I(k)+11\qquad\text{for }110\le k\le312 ,
+\end{equation}
+and $312$ is the last $k$ for which both sides were computed. The relation fails for $k=109$. This is \emph{numerical evidence only}, and we have no proof that it continues. For $110\le k\le357$ the total weight $45I(k)-11(k-1)$ of an optimal word is between $78$ and $154$. The value $166$ occurs only for $k=35$ among all $k\le357$.
+
+For $k\le45$ a second program without any pruning gives the same values of $I$ and $A$. For $3\le k\le50$ both functions agree with the table in \cite{GKP}. The On-Line Encyclopedia of Integer Sequences \cite{OEIS} has the two functions as A343435 and A343436, with terms up to $k=59$ computed by M.\ S.\ Branicky. Our values $I(59)=17$ and $A(59)=19$ agree with the last terms there. For each $k\le357$ the repository contains a word that attains $I(k)$, and a separate program confirms its number of legal gaps. These words show only that $I(k)$ is at least the stated value. That no larger value is possible was confirmed by a separate program of a second referee for $k\le222$. For $223\le k\le357$ it rests on one program.
+
+\section{A second proof of the upper bound, with a weaker constant}\label{sec:second}
+The notes behind this paper reached the density $11/45$ by a different search. It gives the constant $5684$ in place of $166$. Let
+\begin{align*}
+P={}&\w{0102012021201210120102012102120210201021}\\[-2pt]&\w{0121021201020120212012101201021202102010}.
+\end{align*}
+For a squarefree word $w$ of length $n$, with letters numbered from $0$, let $h(i)=6$ if the $80$ letters from letter $i$ on exist and form a renaming of $P$, and $h(i)=0$ otherwise. For $0\le i\le n-2$ let $\om'(i)$ be the weight of the gap directly after letter $i$.
+
+\begin{proposition}[finite computation]\label{prefix}
+If $i\ge6$ and $n-i\ge163$, then some $m$ with $1\le m\le162$ satisfies
+\[
+ \om'(i)+\om'(i+1)+\dots+\om'(i+m-1)\ \le\ h(i)-h(i+m).
+\]
+\end{proposition}
+The program looks at the $169$ letters from letter $i-6$ on and enumerates their prefixes, up to renaming. It weighs the gaps inside the prefix, uses the least value of $h(i)$ and the largest value of $h(i+m)$ that the prefix allows, and stops at a prefix as soon as the inequality holds for some $m$. By Lemma~\ref{factor} the inequality then holds in every word that continues the prefix. The search visits $5318$ prefixes, and none of length $169$ is left over.
+
+Now skip the first six gaps and apply the proposition again and again, moving from $i$ to $i+m$. The terms $h(i)-h(i+m)$ add up to at most $6$. At the end at most $161$ gaps remain. A skipped or remaining gap has weight at most $34$, so the total weight of $w$ is at most $6+34(6+161)=5684$. For $n<169$ this is clear, because there are at most $167$ gaps. The pattern $P$ is needed because some words begin with a small excess that is paid back only much later.
+
+\section{How it was checked}\label{sec:check}
+The results rest on Proposition~\ref{windows} and Lemma~\ref{facts}, which are finite computations, and on the arguments by hand. Exact values enter only through Section~\ref{sec:values}. Nothing has been checked in Lean or another proof assistant.
+
+An independent AI referee checked the notes behind this paper, step by step and with programs of its own. It found no gap in the proof of either bound. It also found the simpler proof of Section~\ref{sec:upper} and with it the best constant, $166$. The notes had only the proof of Section~\ref{sec:second}. A second AI referee read the present text and checked Proposition~\ref{windows}, Lemma~\ref{facts}, Proposition~\ref{prefix} and the values of $I(k)$ for $k\le222$ with programs of its own. It found no error in the proofs. No human expert has reviewed the paper.
+
+The repository contains the programs and their output. None of the checks relies on assertions that a compiler or interpreter option can remove.
+\begin{itemize}
+\item \emph{Proposition~\ref{windows}:} a C++ program that ends with the direct test of (a), (b) and (c), and a Python program that finds squares with a regular expression. They follow the referee's programs, and agree on all numbers stated. Windows of $260$ and $300$ letters also give $166$. Windows of $40$ letters are too short, and the program then finds no bound.
+\item \emph{Lemma~\ref{facts}:} a C++ and a Python program with different methods for (F4), both from the notes. The referee's program, which has no limit on the half-length, finds no square either. It also finds that in the six words $H_aH_b$ no internal gap without a mark is legal, so there the marks are exactly the legal gaps. Beyond what the proof needs, the referee tested all $216\,876$ insertions for sources of length $5$ to $7$.
+\item \emph{Damaged data:} $20$ random changes of one letter of a block and $20$ random moves of one mark were all noticed by both programs.
+\item \emph{Proposition~\ref{prefix}:} a C++ and a Python program with the same search and separate tests for legality.
+\end{itemize}
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+\subsection*{The source} The two functions, Conjecture 10, the bound $A(k)\le\frac57k+2$ for large $k$ (Proposition 9) and the table for $k\le50$ are due to Grytczuk, Kordulewski and Pawlik \cite{GKP}. They note that structural observations of Shur would lower the constant from $5/7$ to $4/7$, omit the details, and expect that this is still far from the truth. The word of Proposition~\ref{sharp} is theirs, too, up to the names of the letters: on p.~9 they print it with its extensible positions, and the value $I(35)=12$ is in their table.
+
+\subsection*{The linear lower bound is not ours} Conjecture 10 follows from published constructions. Currie, Harju, Ochem and Rampersad \cite[proof of Theorem 20]{CHOR} give a squarefree substitution in which each letter has images of different lengths, and Del\'epine, Ochem and Rosenfeld \cite[Lemma 2]{DOR} state explicitly that the image can be chosen freely for each occurrence of a letter. The letter $0$ has the images
+\[
+ \w{012102120210201021201210}\quad\text{and}\quad\w{0121021202102012021201210}
+\]
+of $24$ and $25$ letters. The second arises from the first by inserting $\w2$ after the first $15$ letters, and the other two letters are treated in the same way with renamed letters. So each complete block of a word made of blocks of length $24$ contains a legal gap, and $I(k)\ge\fl{k/24}$. An earlier note of Ochem \cite[proof of Theorem 3]{Ochem} contains a substitution of the same kind with images of $17$ and $18$ letters. The longer image arises by inserting one letter after the first $6$ letters. The image of $17$ letters is a palindrome, so by reversal an insertion after the first $11$ letters is possible as well. This gives $I(k)\ge2\fl{k/17}$. The linear bound is also claimed as a Lean theorem by the GitHub user richcfno1 \cite{PR38} (20 December 2026), in the form $I(k)\ge\fl{(k+157)/245}$. We have not rebuilt that proof, and nothing here depends on these results.
+
+Conjecture 11 of \cite{GKP}, on a greedy insertion procedure, is a separate question and is not treated here. That the greedy run from $3123$ stops, which is a counterexample, was recorded by the user trogus in a \href{https://lefttosolve.com/api/desk/board?problem=oeis-a332604}{note on Left to Solve} (12 December 2026), without mention of the conjecture. An infinite family of counterexamples is due to richcfno1 \cite{PR38}.
+
+\subsection*{Novelty} Searches on 22 December 2026, some by us and some by separate AI sessions, covered arXiv, zbMATH Open, DataCite, Zenodo, OEIS, citation lists, and public lists of open problems and of AI-assisted results. We found no earlier value of the limit of $I(k)/k$, no published upper bound with a coefficient below the $4/7$ mentioned above, and no lower bound with coefficient $11/45$. The searches have limits. Some services limited the number of queries, and work that is not indexed can be missed. That we found nothing does not prove priority.
+
+\section{Open questions}\label{sec:open}
+\begin{itemize}
+\item Is $I(k+45)=I(k)+11$ for all $k\ge110$? The evidence is \eqref{period}. If it is true, the weight $45I(k)-11(k-1)$ of an optimal word is periodic in $k$ from $k=110$ on and lies between $78$ and $154$. So $166$ could then be replaced by $154$ for large $k$.
+\item Is there a proof of the upper bound that does not need a computer?
+\item What is the corresponding density over four or more letters? We have not studied this.
+\end{itemize}
+
+\subsection*{Use of AI} The target was found, and the proofs, programs and text were written, by AI systems under the direction of the author.
+
+\begin{thebibliography}{9}
+\bibitem{CHOR} J. Currie, T. Harju, P. Ochem, N. Rampersad, \emph{Some further results on squarefree arithmetic progressions in infinite words}, Theoret. Comput. Sci. (2019), \href{https://doi.org/10.1016/j.tcs.2019.10.006}{doi:10.1016/j.tcs.2019.10.006}, arXiv:1901.06351.
+\bibitem{DOR} T. Del\'epine, P. Ochem, M. Rosenfeld, \emph{Pairs of square-free arithmetic progressions in infinite words}, preprint, May 2026, \href{https://arxiv.org/abs/2605.29853}{arXiv:2605.29853}.
+\bibitem{GKP} J. Grytczuk, H. Kordulewski, B. Pawlik, \emph{Squarefree extensions of words}, J. Integer Sequences \textbf{24} (2021), Article 21.8.7, \url{https://cs.uwaterloo.ca/journals/JIS/VOL24/Grytczuk/grytczuk7.pdf}.
+\bibitem{Ochem} P. Ochem, \emph{More on square-free words obtained from prefixes by permutations}, note dated 23 May 2013, \url{https://www.lirmm.fr/~ochem/morphisms/ochem_stem_FI.pdf}.
+\bibitem{OEIS} The On-Line Encyclopedia of Integer Sequences, \url{https://oeis.org}, sequences \href{https://oeis.org/A343435}{A343435} and \href{https://oeis.org/A343436}{A343436}, with terms for $k=51$ to $59$ by M. S. Branicky (31 August 2021).
+\bibitem{PR38} richcfno1, \emph{Greedy termination and a linear bound for squarefree extensions}, formal-math-studies, pull request 38, 20 December 2026, \url{https://github.com/richcfno1/formal-math-studies/pull/38}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,4 @@
+s=1: no n below the bound
+s=3: no n below the bound
+s=5: the 9 odd n from 11 to 27: least number of missed spokes 3
+s=7: the 26 odd n from 15 to 65: least number of missed spokes 4, but 3 at n = [15, 17]

@@ -1,0 +1,10 @@
+three-move lemma, k>=2, legal replies                                                    HOLDS
+three-move lemma, k>=2, replies need not be legal                                        HOLDS
+  control: lemma without move 1                                                          FAILS  e.g. (7,3,0,0) k=2
+  control: lemma without move 2                                                          FAILS  e.g. (6,6,6,0) k=2
+  control: lemma without move 3                                                          FAILS  e.g. (5,5,4,0) k=2
+  control: lemma at k=1                                                                  HOLDS
+propagation: total>=8k+4, unpaired => some move has no paired reply                      HOLDS
+  same with total >= 4k+1 only (information)                                             FAILS  e.g. (7,1,1,1) k=2
+mirror strategy, every k>=0                                                              HOLDS
+accepted words (S losses, s<=7) by k: 4:206 5:569 6:689 7:1428 8:1753 9:3079 10:3745 11:5915 12:7096 13:10418 14:12315 15:17149 16:19997 17:26756 18:30814 19:39967 20:45524 21:57597 22:64962 23:80539 24:90050 25:109776 26:121785

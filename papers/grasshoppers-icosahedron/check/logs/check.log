@@ -1,0 +1,12 @@
+icosahedron: 32 jumps lead to the start enlarged by phi^3 = 2 + sqrt 5 about vertex 0; vertex 0 never jumps; no landing on an occupied place; 128 planted errors noticed
+dodecahedron: 43 jumps lead to the start enlarged by phi^3 = 2 + sqrt 5 about vertex 0; vertex 0 never jumps; no landing on an occupied place; 172 planted errors noticed
+lattice: for both solids the edge vectors generate exactly the lattice of Lemma 4; phi times an edge vector is a diagonal
+icosahedron: 12 classes modulo 2L; z is the difference of 6 pairs, any other class of at most 2; phi^k with 1 <= k <= 12 is possible for k = [3, 6, 9, 12], with the centre fixed for k = [6, 12]
+dodecahedron: 20 classes modulo 2L; z is the difference of 10 pairs, any other class of at most 4; phi^k with 1 <= k <= 12 is possible for k = [3, 6, 9, 12], with the centre fixed for k = [6, 12]
+group: exactly 120 orthogonal maps keep the lattice, and each of them keeps both solids
+icosahedron: the matrix A of the proof of Theorem 1, reduced as in Lemma 3, gives 95 jumps to the same end
+dodecahedron: the matrix A of the proof of Theorem 1, reduced as in Lemma 3, gives 471 jumps to the same end
+Lemma 3: 200 random matrices are written as products of elementary involutions; planted errors noticed
+small cases: three grasshoppers on a line, 3 jumps; regular pentagon, the 14 jumps of Pach and Tardos give phi^3, and phi^k with 1 <= k <= 12 is possible for k = [3, 6, 9, 12]
+tables: README.md and paper/paper.tex contain the same positions and jumps as the lists
+ALL TESTS PASS

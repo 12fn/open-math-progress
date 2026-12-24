@@ -1,0 +1,7 @@
+tours: all 465 cases with even side 2..60 and odd k < side are good, 864900 cells in all
+Proposition 8 (i), (ii): right in all 406 cases with 3 <= k <= side - 3; exactly gcd(k, side - 1) frame steps are not used
+planted errors in tours: 90, all noticed
+tight board: Lemmas 2 and 3 and the paths S1, S2 are right for n = 2..30; planted errors noticed
+frames: 282 frames with 3 <= k <= 25 and k <= m <= 4k + 4, 4381 switches are right; planted errors noticed
+tables: the 4 x 4 boards in README.md and paper.tex are good; planted error noticed
+ALL TESTS PASS

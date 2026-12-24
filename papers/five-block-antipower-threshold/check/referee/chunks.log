@@ -1,0 +1,28 @@
+const A=10 B=21 N=60 nodes=5554082 survivors=0 longest-with-both-flanks=59
+const A=11 B=23 N=65 nodes=4556680 survivors=0 longest-with-both-flanks=62
+const A=12 B=25 N=71 nodes=3973229 survivors=0 longest-with-both-flanks=63
+const A=13 B=27 N=77 nodes=6008515 survivors=0 longest-with-both-flanks=69
+const A=14 B=29 N=83 nodes=17060713 survivors=0 longest-with-both-flanks=70
+const A=15 B=31 N=89 nodes=29333557 survivors=0 longest-with-both-flanks=76
+const A=16 B=33 N=95 nodes=42641404 survivors=0 longest-with-both-flanks=77
+alt B=20 H=20 N=59 T=12 nodes=66523152 certified=4 survivors=0
+alt B=21 H=21 N=62 T=13 nodes=12550608 certified=4 survivors=0
+alt B=21 H=20 N=62 T=13 nodes=73148004 certified=4 survivors=0
+alt B=22 H=22 N=65 T=14 nodes=2487564 certified=4 survivors=0
+alt B=23 H=23 N=68 T=14 nodes=600171 certified=4 survivors=0
+alt B=23 H=22 N=68 T=14 nodes=2468444 certified=4 survivors=0
+alt B=24 H=24 N=71 T=15 nodes=223894 certified=4 survivors=0
+alt B=25 H=25 N=74 T=15 nodes=150746 certified=4 survivors=0
+alt B=25 H=24 N=74 T=15 nodes=219607 certified=4 survivors=0
+alt B=26 H=26 N=77 T=16 nodes=23257399 certified=4 survivors=0
+alt B=27 H=27 N=80 T=16 nodes=64864737 certified=4 survivors=0
+alt B=27 H=26 N=80 T=16 nodes=21805985 certified=4 survivors=0
+alt B=28 H=28 N=83 T=17 nodes=887625 certified=4 survivors=0
+alt B=29 H=29 N=86 T=18 nodes=408245 certified=4 survivors=0
+alt B=29 H=28 N=86 T=18 nodes=928329 certified=4 survivors=0
+alt B=30 H=30 N=89 T=18 nodes=243019 certified=4 survivors=0
+alt B=31 H=31 N=92 T=19 nodes=273479 certified=4 survivors=0
+alt B=31 H=30 N=92 T=19 nodes=291927 certified=4 survivors=0
+alt B=32 H=32 N=95 T=19 nodes=382688 certified=4 survivors=0
+alt B=33 H=33 N=98 T=20 nodes=246725 certified=4 survivors=0
+alt B=33 H=32 N=98 T=20 nodes=390493 certified=4 survivors=0

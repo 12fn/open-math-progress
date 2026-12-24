@@ -1,0 +1,312 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\n}[1]{\lVert#1\rVert}
+\newcommand{\br}[1]{[\,#1\,]}
+\newcommand{\bd}{\partial}
+\newcommand{\up}[1]{\textup{#1}}
+\newcommand{\N}{\textup{(N)}}
+
+\title[Covering the crosspolytope with smaller copies]{Covering the crosspolytope with $2d+3$ or $2d+4$ smaller copies:\\ two conjectures of Antal Jo\'os}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/covering-crosspolytope}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $K^d$ be the $d$-dimensional crosspolytope and $\gamma_m(K^d)$ the least $\lambda$ such that $K^d$ can be covered by $m$ translates of $\lambda K^d$. A.~Jo\'os conjectured that $\gamma_{2d+3}(K^d)=\frac{d-1}d$ for $d\ge6$ and $\gamma_{2d+4}(K^d)=\frac{2d-3}{2d-1}$ for $d\ge5$. We show that both are true, and that the formulas hold for all $d\ge3$. The question is reduced to the chromatic number of two graphs that belong to the $d$-dimensional cube. For the first graph the bound is a special case of a theorem of Payan (1992) on cube-like graphs. For the second graph we give an elementary proof by parity: no topology and no computer is used, although the idea is topological. Both conjectures are also proved in Lean~4, in the form in which Google DeepMind has stated them there as open.
+\end{abstract}
+\maketitle
+
+\section{The conjectures and the answer}\label{sec:intro}
+Let $\n x=|x_1|+\dots+|x_d|$, and let $K^d=\{x\in\mathbb R^d:\n x\le1\}$ be the crosspolytope. For $m\ge1$ let $\gamma_m(K^d)$ be the least $\lambda$ such that $K^d$ is covered by $m$ translates of $\lambda K^d$. (It exists because $K^d$ is compact. As copies may be repeated, one can also say ``at most $m$ translates''.) In \cite{J} this number is written $\gamma^d_m(K^d)$. A.~Jo\'os states \cite[p.~308 and p.~309]{J}:
+\begin{quote}
+\noindent``\textbf{Conjecture 2.} If $m=2d+3$, then $\gamma^d_m(K^d)=\frac{d-1}d$ for $d\ge6$.''\par\smallskip
+\noindent``\textbf{Conjecture 3.} If $m=2d+4$, then $\gamma^d_m(K^d)=\frac{2d-3}{2d-1}$ for $d\ge5$.''
+\end{quote}
+
+\begin{theorem}\label{main}
+Let $d\ge3$. Then $\gamma_{2d+3}(K^d)=\dfrac{d-1}d$ and $\gamma_{2d+4}(K^d)=\dfrac{2d-3}{2d-1}$. So both conjectures are true.
+\end{theorem}
+
+\subsection*{What comes from where} The upper bounds are due to Jo\'os \cite{J}. We repeat them in Section~\ref{sec:red}, so that the paper is complete. In \cite{J} it is also shown that $\gamma_m(K^d)=\frac{d-1}d$ for $m=2d$, $2d+1$, $2d+2$ and $d\ge4$, and for $m=2d+3$ and $d=4,5$, and the value for $m=2d+4$ is given for $d=4$ (see Section~\ref{sec:further}). For $d=3$, Lian and Zhang \cite{LZ} found the values $\frac23$ for $6\le m\le9$ and $\frac35$ for $m=10$. Their Theorem~1.5 also states $\frac35$ for $m=11,12,13$. For $m=11$ this is right, but for $m=12$ and $13$ it is not: the copies of ratio $\frac47$ with the twelve centres $\pm\frac37e_i$, $\pm\frac17(1,2,2)$, $\pm\frac17(1,2,-2)$, $\pm\frac17(2,-1,0)$ cover $K^3$. We do not use these values. Lyu, Chen and Wu \cite{LCW} treat $m=2d$, $2d+1$, $2d+2$ for all $d\ge3$, and $m=11$ for $d=4$, by a different method. (They also correct the value in \cite{LZ} for $d=3$, $m=14$, which we do not use.)
+
+\emph{The first conjecture follows at once from a theorem of C.~Payan} \cite{Pa}: no cube-like graph has chromatic number $3$. We say why in Section~\ref{sec:three}. For completeness we also give a short direct proof there, because it is a good preparation for the second conjecture.
+
+Lower bounds for chromatic numbers from theorems of Borsuk--Ulam type go back to Lov\'asz \cite{Lo}; see Matou\v sek and Ziegler \cite{MZ}. Youngs \cite{Yo} and Kaiser and Stehl\'ik \cite{KS} treat graphs that are drawn as quadrangulations of projective spaces. Our proof for the second conjecture belongs to this circle of ideas. We say more in Section~\ref{sec:further}. We have not read \cite{Pa,Lo,MZ,Yo,KS}, and we do not claim that any step of our proof is new.
+
+\section{From coverings to colourings}\label{sec:red}
+\begin{proposition}[Jo\'os]\label{upper}
+$\gamma_{2d}(K^d)\le\frac{d-1}d$ for $d\ge2$, and $\gamma_{2d+4}(K^d)\le\frac{2d-3}{2d-1}$ for $d\ge3$.
+\end{proposition}
+\begin{proof}
+Let $e_1,\dots,e_d$ be the unit vectors. If every copy contains the origin, it is enough to cover the points with $\n x=1$, because the copies are convex. We may also assume that all $x_i\ge0$, as both sets of centres below stay the same when signs of coordinates are changed.
+
+For $2d$ copies take the centres $\pm\frac1de_i$. Some $x_i$ is at least $\frac1d$, and then $\n{x-\frac1de_i}=1-\frac1d$. The origin has distance $\frac1d\le\frac{d-1}d$ from each centre.
+
+For $2d+4$ copies let $N=2d-1$ and $\lambda=\frac{N-2}N$. Take the $2d$ centres $\pm\frac2Ne_i$ and the four centres $\frac3{2N}(\pm e_1\pm e_2)$. The origin has distance $\frac2N$ or $\frac3N$ from them, and $3\le N-2$. If some $x_i\ge\frac2N$, then $\n{x-\frac2Ne_i}=1-\frac2N=\lambda$. Otherwise $Nx=(2,\dots,2)-z$ with $z_i\ge0$ and $\sum z_i=2d-N=1$. So $Nx$ is a convex combination of the points $(2,\dots,2)-e_i$. Their distance from $\frac32(e_1+e_2)$ is $\frac12+\frac12+2(d-2)=N-2$ for $i\le2$, and one less for $i\ge3$. So $x$ is in the copy with the centre $\frac3{2N}(e_1+e_2)$.
+\end{proof}
+
+We write $D(p,q)$ for the set of places where $p,q\in\{1,-1\}^d$ differ.
+\begin{itemize}
+\item The graph $G_d$ $(d\ge2)$ has the vertex set $\{1,-1\}^d$. Two vertices $p,q$ are adjacent if $|D(p,q)|\ge d-1$, that is, if they \emph{agree in at most one place}.
+\item The graph $H_d$ $(d\ge3)$ has as vertices the pairs $(p,l)$ with $p\in\{1,-1\}^d$ and a \emph{label} $l\in\{1,\dots,d\}$. Two vertices $(p,l)$, $(q,m)$ are adjacent if $p$ and $q$ agree in at most one place, or if they agree exactly in two places $a,b$ and $\{l,m\}=\{a,b\}$.
+\end{itemize}
+
+\begin{proposition}\label{reduce}
+\up{(a)} If $\gamma_{2d+3}(K^d)<\frac{d-1}d$, then $G_d$ has a proper colouring with $3$ colours. \up{(b)} If $\gamma_m(K^d)<\frac{2d-3}{2d-1}$ for some $m\ge2d$, then $H_d$ has a proper colouring with $m-2d$ colours.
+\end{proposition}
+\begin{proof}
+Two points in one translate of $\lambda K^d$ have distance at most $2\lambda$. For $\lambda<1$ no translate contains two of the $2d$ vertices $\pm e_i$, whose distances are $2$. So if $K^d$ is covered by $m$ translates, we can choose $2d$ different ones, one for each vertex. Suppose that a set $P\subset K^d$ has distance more than $2\lambda$ from every vertex. Then the $2d$ chosen translates do not meet $P$, and the other $m-2d$ cover it. We colour each point of $P$ by a translate that contains it. Points with distance more than $2\lambda$ get different colours.
+
+(a) Let $\lambda<\frac{d-1}d$ and $P=\{\frac1dp:p\in\{1,-1\}^d\}$. A vertex and a point of $P$ have distance $2-\frac2d$ or $2$. Two points $\frac1dp,\frac1dq$ have distance $\frac2d|D(p,q)|$. If $p$ and $q$ are adjacent in $G_d$, this is at least $\frac{2(d-1)}d>2\lambda$.
+
+(b) Let $\lambda<\frac{2d-3}{2d-1}$. To $(p,l)$ belongs the point $x$ with $x_i=\frac{2p_i}{2d-1}$ for $i\ne l$ and $x_l=\frac{p_l}{2d-1}$. Then $\n x=1$. The distance of $x$ from a vertex $\pm e_i$ is $2-2|x_i|$ or $2$, so at least $\frac{2(2d-3)}{2d-1}>2\lambda$. For two points $x,y$ of this kind that belong to $(p,l)$ and $(q,m)$,
+\[
+ \n{x-y}=2-2\sum_{i\notin D(p,q)}\min(|x_i|,|y_i|).
+\]
+Let $(p,l)$ and $(q,m)$ be adjacent in $H_d$. If $p$ and $q$ agree in at most one place, the sum is at most $\frac2{2d-1}$. If they agree in $a$ and $b$ with $\{l,m\}=\{a,b\}$, both minima are $\frac1{2d-1}$. So $\n{x-y}\ge\frac{2(2d-3)}{2d-1}>2\lambda$.
+\end{proof}
+
+So for Theorem~\ref{main} it is enough to prove the following.
+
+\begin{theorem}\label{chi}
+\up{(a)} \up{(Payan)} $G_d$ has no proper colouring with $3$ colours, for $d\ge2$. \up{(b)} $H_d$ has no proper colouring with $4$ colours, for $d\ge3$.
+\end{theorem}
+
+\section{Three colours}\label{sec:three}
+\emph{Payan's theorem gives \up{(a)}.} Multiply signs place by place. Then $p$ and $q$ are adjacent in $G_d$ if and only if $pq$ is one of the $d+1$ elements $-\mathbf1,-r_1,\dots,-r_d$. Here $\mathbf1=(1,\dots,1)$, and $r_i$ has the entry $-1$ in place $i$ only. So $G_d$ is a Cayley graph of the group $\{1,-1\}^d$, which is what \emph{cube-like} means. The product of all $d+1$ elements is $\mathbf1$ if $d$ is even, and the product of $-r_1,\dots,-r_d$ is $\mathbf1$ if $d$ is odd. In both cases this gives a closed walk of odd length. So $G_d$ is not bipartite, and its chromatic number is not $3$ by Payan's theorem.
+
+We now give the direct proof. All sums are modulo $2$, and $\br S$ is $1$ if the statement $S$ is true and $0$ if not.
+
+\subsection*{Faces of the cube} We call the elements of $\{+,-\}^d$ \emph{corners}. A \emph{$k$-face} $F$ is given by $k$ \emph{free} places and a sign in each other place. Its corners arise by putting signs into the free places. A $1$-face is an edge, a $2$-face a square. Let $-F$ be the opposite face, with all signs changed. For a set $\mathcal F$ of $k$-faces let $\bd\mathcal F$ be the sum modulo $2$ of the boundaries: the set of all $(k-1)$-faces that lie in an odd number of faces of $\mathcal F$. If a function $u$ on $(k-1)$-faces has values modulo $2$, then clearly $\sum_{F\in\mathcal F}\sum_{E\subset F}u(E)=\sum_{E\in\bd\mathcal F}u(E)$, where $E$ runs through the $(k-1)$-faces in $F$.
+
+For $i_1<\dots<i_k$ let $[i_1,\dots,i_k]$ be the $k$-face with these free places and the following signs: $+$ in all places before $i_1$, $-$ between $i_1$ and $i_2$, $+$ between $i_2$ and $i_3$, and so on. Let $e_k$ be the set of all these $k$-faces. So $e_0$ consists of the corner $(+,\dots,+)$, and $e_1$ is a path from the corner $(-,\dots,-)$ to $(+,\dots,+)$, see Figure~\ref{fig}(a).
+
+\begin{figure}[ht]
+\centering
+\input{../figure/proof.tikz}
+\caption{(a) $d=3$: the path $e_1$ and the three faces of $e_2$. The boundary of $e_2$ consists of $e_1$ and the opposite path $-e_1$. (b) The eight colours on a square in Lemma~\ref{square}. The closed path has the six pairs of \eqref{hexagon}.}\label{fig}
+\end{figure}
+
+\begin{lemma}\label{chain}
+$\bd e_k=e_{k-1}+(-e_{k-1})$ for $1\le k\le d$.
+\end{lemma}
+\begin{proof}
+Fix a set $S$ of $k-1$ places. It cuts the other places into $k$ gaps, some of which can be empty; we number them $0,\dots,k-1$. For $0\le r\le k$ let $X_r$ be the face with the free places $S$ that has the sign $(-1)^j$ in gap $j$ for $j<r$, and $(-1)^{j+1}$ for $j\ge r$. Then $X_k$ is the face of $e_{k-1}$ with the free places $S$, and $X_0=-X_k$.
+
+A face with the free places $S$ in the boundary of a face of $e_k$ arises as follows. Add to $S$ a place $i$ of some gap $r$, take the face of $e_k$ with these free places, and put a sign into the place $i$. The result is $X_r$, but with the sign $(-1)^r$ in all places of gap $r$ before $i$, and also in $i$ for one of the two choices. So if $Y_t$ is $X_r$ with $(-1)^r$ in the first $t$ places of gap $r$, then the $t$-th place of the gap gives $Y_{t-1}$ and $Y_t$. When $i$ runs through gap $r$, the sum of all these faces is the first plus the last one, that is $X_r+X_{r+1}$. (For an empty gap $X_r=X_{r+1}$.) The sum over all gaps is $X_0+X_k$.
+\end{proof}
+
+\subsection*{Corners and edges} Let $f$ and $g$ be functions from the corners to the ordered set of colours $1<2<3<4$ with
+\begin{equation}\label{fg}
+ g(p)=f(-p),\qquad f(p)\ne g(q)\ \text{ if $p$ and $q$ are equal or neighbours.}
+\end{equation}
+Neighbours are corners that differ in exactly one place. We define
+\[
+ u_0(p)=\br{f(p)<g(p)},\qquad u_1(e)=\br{\text{$g(p)$ lies strictly between $f(p)$ and $f(q)$}}.
+\]
+Here $e$ is an edge, $p$ is its corner with the sign $-$ in the free place, and $q$ its corner with $+$.
+
+\begin{lemma}\label{edge}
+\up{(a)} $u_0(p)+u_0(-p)=1$. \up{(b)} $u_1(e)+u_1(-e)=u_0(p)+u_0(q)$ for an edge $e$ with the corners $p,q$.
+\end{lemma}
+\begin{proof}
+(a) $u_0(-p)=\br{g(p)<f(p)}$ and $f(p)\ne g(p)$. (b) In $-e$ the corner with the sign $-$ in the free place is $-q$, and the other one is $-p$. So $u_1(-e)$ says that $f(q)$ lies between $g(q)$ and $g(p)$. By \eqref{fg} no two of the colours that we compare are equal, so
+\[
+ u_1(e)=\br{f(p)<g(p)}+\br{f(q)<g(p)},\qquad u_1(-e)=\br{g(q)<f(q)}+\br{g(p)<f(q)} .
+\]
+The second and the fourth term add up to $1$, and $1+\br{g(q)<f(q)}=\br{f(q)<g(q)}$.
+\end{proof}
+
+For a square $F$ let $s(F)$ be the sum of $u_1$ over its four edges. In the sum of Lemma~\ref{edge}(b) over these edges every corner occurs twice. So
+\begin{equation}\label{sF}
+ s(-F)=s(F).
+\end{equation}
+
+\subsection*{Squares} Let $A$ and $B$ be sets of colours. We call the pair $(A,B)$
+\begin{center}
+\emph{red} if $1\notin A$ or $3\notin A$ or $2\notin B$ or $4\notin B$,\qquad \emph{blue} if $2\notin A$ or $4\notin A$ or $1\notin B$ or $3\notin B$.
+\end{center}
+It can be both. It is red or blue if and only if some colour is missing in $A$ or in $B$. If $(A,B)$ is red, then $(B,A)$ is blue, and conversely. If the sets become smaller, both properties are kept. A square is called red or blue if this holds for the pair of the set $A$ of the four values of $f$ and the set $B$ of the four values of $g$ on it.
+
+\begin{lemma}\label{square}
+If a square $F$ is red and blue, then $s(F)=0$. This holds for any colours $f_{00},f_{10},f_{01},f_{11}$ and $g_{00},g_{10},g_{01},g_{11}$ at the corners of a square for which $f(p)\ne g(q)$ whenever $p$ and $q$ are not opposite, if $s(F)$ is defined by the same four terms.
+\end{lemma}
+\begin{proof}
+The four terms of $s(F)$ are ``$g_{00}$ between $f_{00}$ and $f_{10}$'', ``$g_{00}$ between $f_{00}$ and $f_{01}$'', ``$g_{10}$ between $f_{10}$ and $f_{11}$'', ``$g_{01}$ between $f_{01}$ and $f_{11}$''. We write each as a sum of two terms, as in the last proof. The two terms with $f_{00}$ cancel, and
+\begin{equation}\label{hexagon}
+ s(F)=\br{f_{10}<g_{00}}+\br{f_{01}<g_{00}}+\br{f_{01}<g_{01}}+\br{f_{11}<g_{01}}+\br{f_{11}<g_{10}}+\br{f_{10}<g_{10}} .
+\end{equation}
+These are the six sides of the hexagon in Figure~\ref{fig}(b), where the values $f$ and $g$ alternate. We need one more formula. Let $a,b,x,y$ be colours with $a,b\notin\{x,y\}$. Then
+\begin{equation}\label{cross}
+ \br{a<x}+\br{b<x}+\br{a<y}+\br{b<y}=1\iff\text{one of $\{a,b\}$, $\{x,y\}$ is $\{1,3\}$ and the other is $\{2,4\}$.}
+\end{equation}
+For the sum is $1$ if and only if exactly one of $x$ and $y$ lies between $a$ and $b$.
+
+Now let $F$ be red and blue. Then it is impossible that one of $A,B$ contains $\{1,3\}$ and the other contains $\{2,4\}$. So the sum in \eqref{cross} is $0$ for all $a,b\in A$ and $x,y\in B$ with $a,b\notin\{x,y\}$.
+
+\emph{Case 1: two of the three values $f$ in the hexagon are equal, or two of the three values $g$.} Two such values have exactly one common neighbour in the hexagon. In \eqref{hexagon} the two terms with this neighbour cancel. The other four terms have the form of the sum in \eqref{cross}, so $s(F)=0$.
+
+\emph{Case 2: the three values $f$ are different, and so are the three values $g$.} The colour $f_{00}$ differs from $g_{00},g_{10},g_{01}$, so it is the only colour $w$ that is not among them. In the same way $g_{11}$ is the only colour $z$ that is not among $f_{10},f_{01},f_{11}$. If $w=z$, then $A$ and $B$ contain all four colours, and $F$ is neither red nor blue. So $w\ne z$. Then $w$ is among the values $f$ of the hexagon and $z$ is among its values $g$. Therefore $A$ consists of all colours but $z$, and $B$ of all colours but $w$. As $F$ is red, $z\in\{1,3\}$ or $w\in\{2,4\}$; as it is blue, $z\in\{2,4\}$ or $w\in\{1,3\}$. So $\{w,z\}$ is $\{1,3\}$ or $\{2,4\}$. Let $x,y$ be the other two colours. In the hexagon the value $f=x$ is not next to $g=x$, so it is opposite to it, and the same holds for $y$. So $f=w$ is opposite to $g=z$. Up to an exchange of the names $x,y$ the hexagon is therefore
+\[
+ f=w,\quad g=y,\quad f=x,\quad g=z,\quad f=y,\quad g=x,\quad\text{and back to $f=w$.}
+\]
+So $s(F)=\br{w<y}+\br{x<y}+\br{x<z}+\br{y<z}+\br{y<x}+\br{w<x}$. Here $\br{x<y}+\br{y<x}=1$ and $\br{x<z}+\br{y<z}=\br{z<x}+\br{z<y}$. By \eqref{cross}, with $w,z$ for $a,b$, we get $s(F)=1+1=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{chi}\up{(a)}]
+Let $c$ be a proper colouring of $G_d$ with the colours $1,2,3$. Put $f(p)=c(p)$ and $g(p)=c(-p)$. If $p$ and $q$ differ in at most one place, then $p$ and $-q$ agree in at most one place, so they are adjacent. So \eqref{fg} holds. The colour $4$ does not occur, so every square is red and blue, and $s(F)=0$ for all squares. By Lemma~\ref{chain} for $k=2$ and $k=1$ and by Lemma~\ref{edge}
+\begin{equation}\label{down}
+ 0=\sum_{F\in e_2}s(F)=\sum_{e\in\bd e_2}u_1(e)=\sum_{e\in e_1}\bigl(u_1(e)+u_1(-e)\bigr)=\sum_{p\in\bd e_1}u_0(p)=u_0(p_+)+u_0(-p_+)=1,
+\end{equation}
+where $p_+=(+,\dots,+)$. This is a contradiction.
+\end{proof}
+
+\begin{remark}
+In other words: the six pairs of different colours from $\{1,2,3\}$ form a hexagon in which neighbours differ in one entry. When we walk along edges of the cube, the pair $(f,g)$ moves by at most one step at a time, and at $-p$ it is opposite to its place at $p$. So a walk from $p$ to $-p$, followed by the opposite walk, winds around the hexagon an odd number of times. But the walk can be changed square by square to a trivial one, and one square cannot change the winding number.
+\end{remark}
+
+\section{Four colours}\label{sec:four}
+Let $c$ be a proper colouring of $H_d$, $d\ge3$, with the colours $1,2,3,4$. For a label $l$ and a corner $p$ let
+\[
+ f^l(p)=c(p,l),\qquad g^l(p)=c(-p,l).
+\]
+The places where $p$ and $-q$ agree are those where $p$ and $q$ differ. So $c$ is a proper colouring if and only if
+\begin{itemize}
+\item[\N] $f^l(p)\ne g^m(q)$ if $p$ and $q$ are equal or neighbours, for all labels $l,m$, and also if $p$ and $q$ differ exactly in two places $a,b$ and $\{l,m\}=\{a,b\}$.
+\end{itemize}
+For each label $l$ the pair $f^l,g^l$ satisfies \eqref{fg}. So $u_0$, $u_1$ and $s$ are defined for each $l$, and we write $u_0^l$, $u_1^l$ and $s^l$. With four colours $s^l(F)$ need not be $0$. We go one dimension higher. The plan is in Table~\ref{tab}: we look for a function $u_2$ on squares that continues the pattern of $u_0$ and $u_1$, and whose sum over the squares of every $3$-face is $0$. The colours on a square $F$ must be red or blue for this. Here the labels help.
+
+\begin{table}[ht]
+\centering\renewcommand{\arraystretch}{1.35}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|l|l|l}
+ & value on a face $X$ & $u_k(X)+u_k(-X)$ & sum of $u_k$ over the boundary of a face\\\hline
+$u_0$, corner $p$ & $\br{f(p)<g(p)}$ & $1$ & $u_0(p)+u_0(q)=u_1(e)+u_1(-e)$\\
+$u_1$, edge $e$ & $\br{g(p)\text{ between }f(p),f(q)}$ & $u_0(p)+u_0(q)$ & $s(F)=u_2(F)+u_2(-F)$\\
+$u_2$, square $F$ & $0$ if $F$ is red, $s(F)$ if blue & $s(F)$ & $0$
+\end{tabular}
+\smallskip
+\caption{The three functions, for one fixed label. All sums are modulo $2$.}\label{tab}
+\end{table}
+
+\begin{lemma}\label{weight}
+Let $T$ be a $3$-face with the free places $i,j,k$. Let $A$ be the set of all colours $f^l(p)$ and $B$ the set of all colours $g^l(p)$ with $p$ a corner of $T$ and $l\in\{i,j,k\}$. Then some colour is missing in $A$ or in $B$. In other words, $(A,B)$ is red or blue.
+\end{lemma}
+\begin{proof}
+Suppose that every colour is in $A$ and in $B$. Fix a colour $b$. Let $L(p)$ be the set of labels $l\in\{i,j,k\}$ with $f^l(p)=b$, and $M(q)$ the set of labels $m\in\{i,j,k\}$ with $g^m(q)=b$. Let $P$ and $Q$ be the sets of corners $p,q$ of $T$ where $L(p)$ and $M(q)$ are not empty. Both are not empty. Let
+\[
+ w(b)=\sum_{p\in P}|L(p)|+\sum_{q\in Q}|M(q)| .
+\]
+We show that $w(b)\le11$. The sum of $w(b)$ over the four colours counts all values $f^l(p)$ and $g^l(p)$, so it is $2\cdot8\cdot3=48$. As $48>4\cdot11$, this is a contradiction.
+
+By \N\ a corner of $P$ and a corner of $Q$ differ in two or three places. If $p\in P$ and $q\in Q$ differ exactly in $i$ and $j$, then by \N\ not both $i\in L(p)$ and $j\in M(q)$, and not both $j\in L(p)$ and $i\in M(q)$. The same holds for the pairs $i,k$ and $j,k$. So
+\begin{equation}\label{two}
+ |M(q)|\le3-|L(p)\cap\{i,j\}|\qquad\text{and}\qquad|L(p)|+|M(q)|\le1+1+2=4 .
+\end{equation}
+
+\emph{Case 1: $P=\{p\}$.} Then $Q$ is contained in the set of the three corners that differ from $p$ in two places and of the corner opposite to $p$. We add the first part of \eqref{two} for the three pairs of labels. Each label of $L(p)$ lies in two pairs. So
+\[
+ w(b)\le|L(p)|+\bigl(9-2|L(p)|\bigr)+3=12-|L(p)|\le11 .
+\]
+The case $|Q|=1$ is the same, with $f$ and $g$ exchanged.
+
+\emph{Case 2: $|P|\ge2$ and $|Q|\ge2$.} The corners of $Q$ differ in at least two places from all corners of $P$. For two neighbours $p,p'$ there are six corners that are equal or neighbours to $p$ or $p'$, and also for two corners that differ in two places. For two opposite corners there are eight. So $P$ has no two opposite corners, and $|Q|\le2$. In the same way $|P|\le2$. If we write $0$ and $1$ for the signs, then up to symmetry $P=\{000,100\}$ and $Q=\{011,111\}$, or $P=\{000,110\}$ and $Q=\{101,011\}$. In both cases the first corners of $P$ and $Q$ differ in two places, and the second corners also. So $w(b)\le4+4=8$ by \eqref{two}.
+\end{proof}
+
+\subsection*{The function $u_2$} Fix a label $l$, and let $F$ be a square. There is a $3$-face $T$ that contains $F$ and has $l$ as a free place, because $d\ge3$. By Lemma~\ref{weight} the pair of the colour sets of $f^l$ and $g^l$ on $T$ is red or blue. So the same holds on $F$. We put
+\[
+ u_2^l(F)=\begin{cases}0&\text{if $F$ is red for $f^l,g^l$,}\\s^l(F)&\text{if $F$ is blue for $f^l,g^l$.}\end{cases}
+\]
+If $F$ is red and blue, both lines give $0$ by Lemma~\ref{square}.
+
+\begin{lemma}\label{utwo}
+\up{(a)} $u_2^l(F)+u_2^l(-F)=s^l(F)$ for every square $F$. \up{(b)} For every $3$-face $T$ the sum of $u_2^l$ over the six squares of $T$ is $0$.
+\end{lemma}
+\begin{proof}
+(a) On $-F$ the two colour sets of $F$ are exchanged. So if $F$ is red, then $-F$ is blue, and the sum is $0+s^l(-F)$. If $F$ is blue, then $-F$ is red, and the sum is $s^l(F)+0$. Now use \eqref{sF}.
+
+(b) \emph{Case 1: $l$ is a free place of $T$.} By Lemma~\ref{weight} the colour sets of $f^l$ and $g^l$ on all of $T$ are red or blue. If they are red, all six squares are red, and the sum is $0$. If they are blue, all six squares are blue, and the sum is $\sum s^l(F)$. Every edge of $T$ lies in two squares, so this is $0$ too.
+
+\emph{Case 2: $l$ is not a free place of $T$.} We compare $l$ with a free place $i$ of $T$. For an edge $e$ of $T$ with the corners $p,q$, where $p$ has the sign $-$ in the free place, consider a ``mixed'' square with the values
+\[
+ f_{00}=f^l(p),\quad f_{10}=f^l(q),\quad f_{01}=f^i(p),\quad f_{11}=f^i(q),
+\]
+and the same for $g$. By \N\ none of these four values $f$ is equal to one of the four values $g$. So $A$ and $B$ have no common colour, and the mixed square is red or blue. Let $k(e)$ be $0$ if it is red, and its number $s$ if it is blue. By Lemma~\ref{square} this is well defined.
+
+\emph{Claim: for each square $R$ of $T$ the sum of $u_2^l(R)$, $u_2^i(R)$ and the four $k(e)$ for the edges $e$ of $R$ is $0$.} Take two copies of $R$, one with the values of $f^l,g^l$ and one with those of $f^i,g^i$, and join them to a prism. This is a combinatorial cube. Its six squares are the two copies of $R$ and the four mixed squares. Let $A$ and $B$ be the sets of all values $f$ and of all values $g$ on it.
+
+If $(A,B)$ is red or blue, we argue as in Case 1: all six squares are red, or all six are blue and each of the twelve edges of the prism lies in two of them. (An edge gives the same term in both squares, since its first corner is the same in both.)
+
+Otherwise every colour $b$ is in $A$ and in $B$. If $b$ is a value of $f^l$ or $f^i$ at the corner $p$ of $R$, and a value of $g^l$ or $g^i$ at $q$, then $q$ is opposite to $p$ in $R$ by \N. So each colour is a value of $f^l$ or $f^i$ at one corner of $R$ only. There are four colours and four corners. So $f^l$ takes all four colours on $R$, and in the same way $g^l$ does. Then $R$ is neither red nor blue for $f^l,g^l$. But we have seen that every square is red or blue. This contradiction proves the claim.
+
+Now add the claim over the six squares $R$ of $T$. Each edge of $T$ lies in two squares, so all $k(e)$ cancel. So the sum of $u_2^l$ over the six squares is equal to the sum of $u_2^i$, and this is $0$ by Case 1.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{chi}\up{(b)}]
+Fix any label $l$ and omit it. By Lemma~\ref{utwo}(b), Lemma~\ref{chain} for $k=3$ and Lemma~\ref{utwo}(a)
+\[
+ 0=\sum_{F\in\bd e_3}u_2(F)=\sum_{F\in e_2}\bigl(u_2(F)+u_2(-F)\bigr)=\sum_{F\in e_2}s(F) .
+\]
+The last sum is $1$ by \eqref{down}, without its first equality. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Proposition~\ref{upper} $\gamma_{2d+3}(K^d)\le\gamma_{2d}(K^d)\le\frac{d-1}d$ and $\gamma_{2d+4}(K^d)\le\frac{2d-3}{2d-1}$. The lower bounds follow from Proposition~\ref{reduce} (with $m=2d+4$ in part (b)) and Theorem~\ref{chi}.
+\end{proof}
+
+\section{Further remarks}\label{sec:further}
+\emph{A topological proof.} The first proof that we had for Theorem~\ref{chi}(b) uses the \emph{box complex} $B(G)$ of a graph $G$. Its vertices are $(v,+)$ and $(v,-)$. Its simplices are the sets $(A\times\{+\})\cup(B\times\{-\})$ in which every vertex of $A$ is adjacent to every vertex of $B$; if $A$ or $B$ is empty, the vertices of the other set must have a common neighbour. The exchange of $+$ and $-$ is a free involution $\nu$. Let $w$ be the characteristic class of $B(G)\to B(G)/\nu$ modulo $2$. If $w^n\ne0$, then $G$ has no proper colouring with $n+1$ colours. This is the standard topological bound, see \cite{MZ}. For $H_d$ with $d\ge4$ we put $(p,l,+)$ at the corner $p$ and $(p,l,-)$ at the corner $-p$ of the cube. To a proper face $T$ belongs the subcomplex of the simplices at corners of $T$ (if $A$ or $B$ is empty, with a common neighbour that is also at a corner of $T$). For $\dim T\le3$ its reduced homology modulo $2$ is zero in all degrees below $\dim T$; for $\dim T=3$ we know this from a small computation. By the method of acyclic carriers there is an equivariant chain map from the $3$-skeleton of the boundary of the cube to $B(H_d)$. So $w^3\ne0$.
+
+Section~\ref{sec:four} does the same by hand. A colouring with four colours would give $u_0,u_1,u_2$ as in Table~\ref{tab}, and this is a proof that $w^3=0$. The faces in $e_0,\dots,e_3$ show that $w^3\ne0$. The faces in $e_2$ and $-e_2$ have the sign patterns of the faces of a zonotope in space (take the vectors $(1,t_i,t_i^2)$ with $t_1<\dots<t_d$). So they form a sphere made of squares with antipodal symmetry. This is the link to quadrangulations of the projective plane, the subject of \cite{Yo}, and of projective spaces, the subject of \cite{KS}. Quadrangulations that come from zonotopes are coloured in \cite{HNO}.
+
+For Theorem~\ref{chi}(a) the link is exact. Let $D\ge3$ be odd. Take the sphere above in the cube of dimension $D$ and identify opposite faces. This gives a quadrangulation of the projective plane whose vertices are pairs $\{p,-p\}$. The path $e_1$ becomes a closed walk of odd length $D$, so the quadrangulation is not bipartite. By the theorem of Youngs it has chromatic number $4$. For odd $d$ take $D=d$ and choose in each pair the corner with an even number of signs $-$. If two pairs are neighbours, the chosen corners agree in exactly one place, so they are adjacent in $G_d$. For even $d$ take $D=d+1$. The graph of all pairs $\{p,-p\}$ in dimension $d+1$ is isomorphic to $G_d$, because both are Cayley graphs of $(\mathbb Z/2)^d$ with $d+1$ generators whose only relation is that the product of all of them is trivial. So \cite{Yo} contains the bound (a) in this sense. We do not know whether \cite{KS} gives (b).
+
+\emph{One more copy (computed, not proved).} A SAT solver reports that $H_d$ has no proper colouring with $5$ colours for $d=3,4,5$. By Propositions~\ref{upper} and \ref{reduce} this would give $\gamma_{2d+5}(K^d)=\frac{2d-3}{2d-1}$ for these $d$. For $d=3$ this agrees with \cite{LZ}, and no computer is needed: the six vertices $({+}{+}{+},1)$, $({+}{+}{-},2)$, $({+}{-}{+},3)$, $({-}{+}{-},3)$, $({-}{-}{+},2)$, $({-}{-}{-},1)$ of $H_3$ are pairwise adjacent. For $d=3$ and $d=4$ a complete search with our own program gives the same answer. For $d=5$ we rely on the solver alone, and no certificate was checked. For $d=6$ the solver gave no answer within four minutes. For $d=3$ and $d=4$ there are proper colourings with $6$ colours. The proof of Lemma~\ref{weight} does not work with five colours, because $48<5\cdot11$. A second paper, in preparation, has a proof for all $d\ge3$.
+
+\emph{The case $d=4$, $m=12$.} The printed proof of the lower bound in \cite[Theorem~5]{J} names four points with pairwise distances $2\lambda$, $\lambda=\frac57$. Four copies remain after the vertices are covered, so this argument needs five such points. Among the $64$ points of Section~\ref{sec:red} there are no five (computed): $H_4$ has no five vertices that are pairwise adjacent. The value itself is right. It is contained in Theorem~\ref{main}.
+
+\section{Searches, programs and status}\label{sec:status}
+\emph{Not read.} We know \cite{Pa} from secondary sources only (its review in zbMATH Open and the abstract of \cite{BNT}), and \cite{Yo} from its review. Of \cite{LZ} and \cite{LCW} we read the introduction and the statements of the theorems. We have not read \cite{Lo,MZ,Yo,KS}.
+Three more papers are about covering functionals of the simplex and the crosspolytope: \cite{X1}, \cite{X2} and \cite{X3}. We looked through the first two. They give upper bounds for other numbers of copies, above all for $2^d$ copies and large $d$, and do not treat $2d+3$ or $2d+4$ copies. Of \cite{X3} we know only the title and how it is quoted in \cite{X1}.
+
+\emph{Searches for earlier work.} On 23 December 2026 DataCite, zbMATH Open and the web were searched, with few queries, for coverings of the crosspolytope and for colourings of folded cubes, projective cubes and cube-like graphs. No proof of the two conjectures and no statement on $H_d$ was found. A Lean formalisation of \cite{J} by Google DeepMind \cite{DM} contains among other things a proof of the bound $\gamma_{2d+3}(K^d)\le\frac{d-1}d$. It states both conjectures as open. On arXiv we looked at the titles of all papers in the class math.MG whose abstract mentions the crosspolytope or the octahedron together with covering ($10$ papers), or covering functionals or homothetic copies ($22$ papers). Crossref could not be searched, and we have no list of papers that cite \cite{J}.
+
+\emph{Programs.} The proofs use no computer. \file{check/run.sh} takes a few seconds and works with whole numbers only. It tests the distances and graphs of Section~\ref{sec:red} for $d\le6$, the upper bounds on many points, Lemma~\ref{chain} for $d\le9$, Lemmas~\ref{edge} and~\ref{square} for all colours, the bounds in Lemma~\ref{weight}, the claim in Lemma~\ref{utwo} for all colourings of the prism, and Lemmas~\ref{weight} and~\ref{utwo} for random colourings of a $3$-face. A complete search confirms Theorem~\ref{chi} for small $d$. Each test is repeated with a planted error and has to notice it.
+
+\emph{Status.} The topological proof was found first. A separate AI session refereed it, asked for small corrections, and found the elementary proof. For this paper all steps of the elementary proof were proved again from the start, with new programs. One wrong sentence was found: the finite check for Lemma~\ref{square} was described for the six colours in \eqref{hexagon} only, and in this form the statement is false. Another session, which worked on the Lean proof, found the same mistake independently and no other one. The lemma with all eight colours was right. It now has a proof by hand. The proof of Theorem~\ref{chi}(a) in Section~\ref{sec:three} is also new since then; the notes had the argument of the remark there. After that both formulas, for all $d\ge3$, were proved in Lean~4 with Mathlib, with the three standard axioms only (folder \file{lean}). The two statements have the same text as in \cite{DM}. For three colours the Lean proof follows the remark in Section~\ref{sec:three}. The topological remark, the theorem of Payan and the computation for $2d+5$ copies are not in Lean. At last a further AI session, which had not worked on the proof, read the text of this paper line by line. It found no error in the proofs. It found a test of the upper bound that tested too little, and it added the argument with the theorem of Youngs in Section~\ref{sec:further}; its corrections are included. It did not run Lean. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the Lean proof, the programs, the refereeing, the search for prior work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{X1} F. Chen, C. He, S. Wu, \emph{Dimension-free estimates for covering functionals of simplices and $\ell_p$ balls}, \href{https://arxiv.org/abs/2606.01082}{arXiv:2606.01082} (2026), version 2.
+\bibitem{X2} F. Xue, Y. Lian, Y. Zhang, \emph{On Hadwiger's covering functional for the simplex and the cross-polytope}, \href{https://arxiv.org/abs/2108.13277}{arXiv:2108.13277} (2021).
+\bibitem{X3} Y. Lian, Y. Xia, F. Xue, Y. Zhang, \emph{On the covering functionals of simplices and cross-polytopes}, Results Math. \textbf{81} (2026), no.~3, Paper No.~82, \href{https://doi.org/10.1007/s00025-026-02651-2}{doi:10.1007/s00025-026-02651-2}. Not read by us.
+\bibitem{BNT} L. Beaudou, R. Naserasr, C. Tardif, \emph{Homomorphisms of binary Cayley graphs}, Discrete Math. \textbf{338} (2015), 2539--2544. Known to us from its abstract, which states the theorem of Payan.
+\bibitem{HNO} M. Hachimori, A. Nakamoto, K. Ozeki, \emph{Coloring zonotopal quadrangulations of the projective space}, European J. Combin. \textbf{125} (2025), 104089. Only the abstract was read.
+\bibitem{DM} Google DeepMind, \emph{formal-papers-2023}, Lean formalisation of \cite{J}, folder \file{arxiv/2305.00569}, \url{https://github.com/google-deepmind/formal-papers-2023}.
+\bibitem{J} A. Jo\'os, \emph{Covering the crosspolytope with crosspolytopes}, Contrib. Discrete Math. \textbf{20} (2025), no.~2, 300--310; \href{https://arxiv.org/abs/2305.00569}{arXiv:2305.00569}.
+\bibitem{KS} T. Kaiser, M. Stehl\'ik, \emph{Colouring quadrangulations of projective spaces}, J. Combin. Theory Ser. B \textbf{113} (2015), 1--17. Not read by us.
+\bibitem{LZ} Y. Lian, Y. Zhang, \emph{Covering the crosspolytope with its smaller homothetic copies}, \href{https://arxiv.org/abs/2103.10004}{arXiv:2103.10004} (2021), version 2.
+\bibitem{Lo} L. Lov\'asz, \emph{Kneser's conjecture, chromatic number, and homotopy}, J. Combin. Theory Ser. A \textbf{25} (1978), 319--324. Not read by us.
+\bibitem{LCW} Y. Lyu, F. Chen, S. Wu, \emph{Homothetic covering of crosspolytopes}, Mathematics \textbf{13} (2025), no.~4, 546, \href{https://doi.org/10.3390/math13040546}{doi:10.3390/math13040546}.
+\bibitem{MZ} J. Matou\v sek, G. M. Ziegler, \emph{Topological lower bounds for the chromatic number: a hierarchy}, Jahresber. Deutsch. Math.-Verein. \textbf{106} (2004), 71--90. Not read by us.
+\bibitem{Pa} C. Payan, \emph{On the chromatic number of cube-like graphs}, Discrete Math. \textbf{103} (1992), 271--277. Not read by us.
+\bibitem{Yo} D. A. Youngs, \emph{$4$-chromatic projective graphs}, J. Graph Theory \textbf{21} (1996), 219--227. Not read by us.
+\end{thebibliography}
+\end{document}

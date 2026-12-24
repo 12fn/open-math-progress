@@ -1,0 +1,4 @@
+the undamaged data pass
+two neighbouring runs of a block exchanged: 12 of 12 noticed by lower.py, 12 of 12 by verify.cpp
+mode I: a wrong period, a legal word among the forbidden ones and a shortened cycle are noticed by upper.py and verify.cpp
+mode S: a wrong period, a legal word among the forbidden ones and a shortened cycle are noticed by upper.py and verify.cpp

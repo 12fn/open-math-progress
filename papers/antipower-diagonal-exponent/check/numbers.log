@@ -1,0 +1,5 @@
+1. explicit bound beats the quintic bound from r = 21889
+2. r^4/(2^36 log r) exceeds r^3 from about r = 2^40.8
+2. r^4/(2^44 log r) exceeds r^3 from about r = 2^49.1
+3. the log log bound can win only from about log r = 69699, a number r with about 30270 digits
+4. inequalities of Section 4 hold for 8096 values of r from 2^32 to 2^400

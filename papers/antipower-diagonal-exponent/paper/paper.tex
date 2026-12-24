@@ -1,0 +1,445 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\w}[1]{\mathtt{#1}}
+
+\title[The diagonal power--antipower threshold]{The diagonal threshold for powers and antipowers\\ has exponent four}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/antipower-diagonal-exponent}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $N_\alpha(k,r)$ be the least length at which every word over an alphabet with $\alpha$ letters contains $k$ equal adjacent blocks or $r$ pairwise distinct adjacent blocks of one length.
+We show that the diagonal threshold $N_\alpha(r,r)$ grows like the fourth power of $r$, up to logarithmic factors. For all $k,r\ge2$ and every alphabet,
+$N_\alpha(k,r)\le4kr(r-1)+1024\,r^3\min(k,r)\log(2r)$. For $\alpha\ge2$ and $r\ge2^{32}$ we have $N_\alpha(r,r)>r^4/(2^{36}\log r)$. The best earlier bounds that we know have orders $r^5$ and $r^3$, the latter from a companion draft.
+For very large $r$ the logarithm in the upper bound can be replaced by $\log\log r$.
+We also show that $N_\alpha(k,r)\sim kr^2$ if $r\to\infty$ and $k/(r^2\log\log r)\to\infty$, whereas $N_\alpha(k,r)/(kr^2)\to\infty$ if $r\le k=o(r^2/\log r)$.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:results}
+\emph{The diagonal threshold grows like the fourth power, up to logarithmic factors.} We first explain what this means.
+
+A \emph{factor} of a word is a contiguous subword. A \emph{$k$-power} is a word $X^k$ with $X$ nonempty. An \emph{$r$-antipower} is a word $X_1X_2\cdots X_r$ whose blocks have one common positive length and are pairwise distinct. A word \emph{avoids} both patterns, or is an \emph{avoider}, if it has no factor of either kind.
+For $k,r\ge2$ let $N_\alpha(k,r)$ be the least $n$ such that no word of length $n$ over an alphabet with $\alpha$ letters is an avoider. Prefixes of avoiders are avoiders, so there are none of any greater length either, and an avoider of length $n$ gives $N_\alpha(k,r)>n$. For example $N_2(3,3)=9$, and the word $\w{00110011}$ is a longest avoider.
+Fici, Restivo, Silva and Zamboni \cite{FRSZ} introduced antipowers and proved that these numbers are finite. The \emph{diagonal} is the case $k=r$. All logarithms are natural.
+
+Our first result is an explicit upper bound. The alphabet can be any set, even an infinite one.
+
+\begin{theorem}\label{upper}
+For all integers $k,r\ge2$ and every alphabet,
+\begin{equation}\label{explicit}
+ N_\alpha(k,r)\ \le\ 4kr(r-1)+1024\,r^3\min(k,r)\log(2r).
+\end{equation}
+In particular $N_\alpha(r,r)\le1026\,r^4\log(2r)$.
+\end{theorem}
+
+\begin{theorem}\label{lower}
+For every alphabet with at least two letters and every integer $r\ge2^{32}$,
+\[
+ N_\alpha(r,r)\ >\ \frac{r^4}{2^{36}\log r}.
+\]
+More generally $N_\alpha(k,r)>s^4/(2^{36}\log s)$ if $s=\min(k,r)\ge2^{32}$.
+\end{theorem}
+
+So $\log N_\alpha(r,r)/\log r\to4$ as $r\to\infty$, for every fixed or varying $\alpha\ge2$. An alphabet with one letter is an exception, since clearly $N_1(k,r)=k$.
+
+The logarithm in the upper bound can be reduced.
+
+\begin{theorem}\label{loglog}
+There is an absolute constant $C$ such that for all $k,r\ge2$ and every alphabet
+\[
+ N_\alpha(k,r)\ \le\ C\bigl(kr^2+r^4\log\log(3r)\bigr).
+\]
+In particular $N_\alpha(r,r)\le2C\,r^4\log\log(3r)$.
+\end{theorem}
+
+If $k$ is much larger than $r$, the first term of \eqref{explicit} dominates, and we find the correct constant.
+
+\begin{theorem}\label{regime}
+Let $\alpha\ge2$ and let $r\to\infty$.
+\begin{enumerate}
+\item If $k/(r^2\log\log r)\to\infty$, then $N_\alpha(k,r)\sim kr^2$.
+\item If $r\le k$ and $k=o(r^2/\log r)$, then $N_\alpha(k,r)/(kr^2)\to\infty$.
+\end{enumerate}
+\end{theorem}
+The lower bound that is needed for part (1) is not new here. It comes from the companion paper \cite{Companion}.
+
+\subsection*{What was known} Fici et al.\ proved $k^2-1\le N_\alpha(k,k)\le k^3\binom k2$ for $k>2$. Burcroff \cite[Theorem 27]{Burcroff} improved both sides to
+\begin{equation}\label{burcroff}
+ 2k^2-2k\ \le\ N_\alpha(k,k)\ \le\ (k^3-k^2+k)\tbinom k2\qquad(k>3).
+\end{equation}
+This is the best published upper bound on the diagonal that we found, and it has order $k^5$. For general $k$ and $r$, Riasat's thesis \cite[(3.2)]{Riasat} has $N_\alpha(k,r)\le r(kr-k+r)\binom r2$, with a proof that works over every alphabet. This is linear in $k$, with a coefficient of order $r^4$.
+The companion paper \cite{Companion} proves the lower bound $r^3-O(r^{5/2}\sqrt{\log r})$ on the diagonal. For fixed $r\ge6$ it also bounds the upper limit of $N_2(k,r)/k$ by $(r-1)(r-3)$, which is sharper than the coefficient $4r(r-1)$ in \eqref{explicit}.
+
+The history of one sentence needs care. The first version of the preprint of Fleischer, Riasat and Shallit \cite{FRS} describes the known upper bound as linear in $k$ and \emph{cubic} in $r$, without a proof or a reference for it. A bound $O(kr^3)$ would give $O(r^4)$ on the diagonal, which is more than we can prove. The second version, like the journal version, says \emph{quartic} instead and refers to Riasat's thesis. That agrees with the bound above.
+In the same place the authors ask: ``Can we prove a subquartic upper bound?'' Their question is about the function $f(r)$ in an expected formula $(2r-4)k+f(r)$. Our results do not answer it. By \cite{Companion} no formula or bound of the form $ckr+f(r)$ with constant $c$ can hold.
+
+Exact values are known in small cases. Daniel Liao \cite{Liao} deposited a computer-assisted proof of $N_2(k,4)=4k$ for $k\ge11$. Tyler B.\ Hughes \cite{Hughes} reports $N_\alpha(5,5)=55$ for all $\alpha\ge2$ and $N_2(6,6)=92$, also with computer assistance. Burcroff's Conjecture 33 says that $N_\alpha(k,k)$ does not depend on $\alpha\ge2$. Our bounds are the same for all these alphabets, but they do not decide the conjecture.
+
+\subsection*{How large $r$ must be} The results describe large $r$, and in practice very large $r$.
+\begin{itemize}
+\item On the diagonal, for $r>3$, the bound \eqref{explicit} is smaller than the upper bound in \eqref{burcroff} exactly if $r\ge21\,889$. The quotient of the two bounds decreases, so there is only one change.
+\item The lower bound in Theorem~\ref{lower} exceeds $r^3$, the leading term of the earlier bound, only from about $r=2^{41}$.
+\item On the diagonal, Theorem~\ref{loglog} is of theoretical interest only. With the constants of Proposition~\ref{sharp} it can improve on \eqref{explicit} there only from about $\log r=70\,000$, that is, for numbers $r$ with more than $30\,000$ digits. If $k/r^2$ is large, Proposition~\ref{sharp} can help earlier, because its factor in front of $kr^2$ is $1+2\eta$ instead of $4$.
+\end{itemize}
+The proof of Theorem~\ref{lower} is probabilistic. It shows that long avoiders exist, but it does not give an explicit one.
+
+\subsection*{Ideas} For the upper bound, cover an avoider with marked intervals. If all blocks are long, two equal blocks produce a second copy of a marked interval, at a distance $jb$, where $b$ is the block length and $j<r$. In an avoider a long interval has few copies, so few distances are available. But every length $b$ needs one, and for prime $b$ all these distances are different.
+For the lower bound we place periodic pieces of very different lengths in a tree-like order, so that windows of every size meet suitable pieces.
+
+\section{Periods, copies and marks}\label{sec:marks}
+Positions are numbered from $0$, and $[x,y)$ is the set of integers $x\le t<y$. We write $w_t$ for the letter at position $t$ and $w[x,y)$ for the factor on $[x,y)$. A word has \emph{period} $p\ge1$ if any two letters at distance $p$ in it are equal.
+
+\begin{lemma}\label{phase}
+Let $p$ be the least period of the word $F$, and suppose that two factors of $F$ of the same length, at least $p$, start at the positions $x$ and $y$ of $F$. They are equal if and only if $x\equiv y\pmod p$. Consequently every factor of $F$ of length at least $2p$ has least period $p$. The first statement also holds for a doubly infinite periodic sequence $F$.
+\end{lemma}
+\begin{proof}
+The word $F$ is part of a doubly infinite sequence $z$ of period $p$. If the factors are equal, then $z_t=z_{t+y-x}$ for $p$ consecutive values of $t$, hence for all $t$. So $z$ has the periods $p$ and $y-x$, and therefore also the period $\gcd(p,y-x)$. As $p$ is minimal, $p$ divides $y-x$. The converse is clear. For the second statement, suppose that a factor of length at least $2p$ has a period $p'<p$. Then it has two equal factors of length $p$ at distance $p'$, which is not divisible by $p$.
+\end{proof}
+
+We call the residue of $x$ modulo $p$ the \emph{phase} of a block that starts at $x$. The use of phases to build antipowers goes back to \cite[Lemma 3.2]{Riasat}.
+
+In the rest of this section, and in Sections~\ref{sec:upper} and \ref{sec:loglog}, let
+\[
+ s=\min(k,r),
+\]
+let $w$ be an avoider of length $n$ for $k$ and $r$, over any alphabet, and let $L\ge k(r-1)$ be an integer with $L\le n$.
+
+\begin{lemma}\label{packing}
+Every factor of $w$ of length $L$ has least period greater than $L/(2s)$. If the same word of length $L$ occurs in $w$ at two different positions, their distance is greater than $L/(2s)$.
+\end{lemma}
+\begin{proof}
+Let $p$ be the least period of the factor $F$. If $kp\le L$, then the first $kp$ letters of $F$ form a $k$-power. So $p>L/k$, which is enough if $k\le r$. Now let $k>r$, so that $s=r$. From $kp>L\ge k(r-1)$ we get $p\ge r$. Suppose that $2rp\le L$. Then $r(p+1)\le L$, and $F$ contains $r$ adjacent blocks of length $p+1$. Their phases are $r$ consecutive residues modulo $p$. They are different, since $p\ge r$, so by Lemma~\ref{phase} the blocks form an $r$-antipower. This is a contradiction, and $p>L/(2r)$.
+
+If the same word occurs twice at a distance $d<L$, then $d$ is a period of this word, so $d$ is at least its least period. If $d\ge L$ there is nothing to prove.
+\end{proof}
+
+Let $g\ge1$ be an integer. The \emph{marks} are the multiples $t$ of $g$ with $0\le t\le n-L$. Their number is
+\begin{equation}\label{M}
+ M=\Bigl\lfloor\frac{n-L}g\Bigr\rfloor+1 .
+\end{equation}
+Let $D$ be the set of all differences $u-t$ where $t$ is a mark, $t<u\le n-L$ and $w[t,t+L)=w[u,u+L)$. The \emph{copy} at $u$ need not be a mark.
+
+\begin{lemma}\label{marking}
+\begin{enumerate}
+\item We have $|D|\le\sum_t2s(n-L-t)/L\le2sMn/L$, where $t$ runs over the marks.
+\item Let $b\ge L+g-1$ and $rb\le n$. Then there are $i\ge0$ and $j\ge1$ with $i+j<r$ such that the blocks $w[ib,ib+b)$ and $w[(i+j)b,(i+j)b+b)$ are equal. For any such $i$ and $j$ the number $t=g\ce{ib/g}$ is a mark, and $u=t+jb$ is a copy of it. In particular $jb\in D$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Consider the copies of one mark $t$ in increasing order. By Lemma~\ref{packing} the first is at distance more than $L/(2s)$ from $t$, and so is each from the one before. So there are at most $2s(n-L-t)/L$ copies.
+
+(2) The first $r$ blocks of length $b$ are not all distinct, since $w$ avoids antipowers. We have $0\le t-ib\le g-1$, so $[t,t+L)$ lies in the block $[ib,ib+b)$. As the two blocks are equal, $w[t,t+L)=w[t+jb,t+jb+L)$, and the latter interval lies in the second block, hence in $[0,n)$.
+\end{proof}
+
+\section{The explicit upper bound}\label{sec:upper}
+\begin{proof}[Proof of Theorem~\ref{upper}]
+Put
+\[
+ X=512\,s\,r^2\log(2r),\quad h=\Bigl\lceil\frac{2k(r-1)}X\Bigr\rceil,\quad Y=hX,\quad L=g=\fl{Y/2},\quad n=\fl{2rY},
+\]
+and suppose that there is an avoider $w$ of length $n$. We have $Y\ge2k(r-1)$, so $L\ge k(r-1)$. Since $Y\ge X>5000$, we also have $L\ge2Y/5$, and $L\le n$.
+
+\emph{Few distances.} Here the marks are the multiples of $L$, and $M=\fl{n/L}\le5r$. For the mark $t=mL$ we have $(n-L-t)/L=n/L-1-m<M-m$. By Lemma~\ref{marking}(1),
+\[
+ |D|\ \le\ 2s\sum_{m=0}^{M-1}(M-m)\ =\ sM(M+1)\ \le\ 5r(5r+1)s\ \le\ 27.5\,s\,r^2 .
+\]
+
+\emph{Many lengths.} Rosser and Schoenfeld \cite[Corollary 3, (3.8)]{RS} proved that for real $x\ge20.5$ there are more than $3x/(5\log x)$ primes $q$ with $x<q\le2x$. We use this for $x=X$. Since $512\le(2r)^5$, $sr^2\le(2r)^3$ and $\log(2r)\le2r$, we have $\log X\le9\log(2r)$. So the number of primes $q$ with $X<q\le2X$ is greater than
+\[
+ \frac{3\cdot512\,s\,r^2\log(2r)}{5\cdot9\log(2r)}\ >\ 34\,s\,r^2 .
+\]
+
+\emph{Comparison.} For each of these primes put $b=hq$. Then $b>hX=Y\ge2L>L+g-1$. The integer $rb$ is at most $2rhX=2rY$, so $rb\le n$. By Lemma~\ref{marking}(2) there is an integer $j$ with $1\le j<r$ and $jhq\in D$. Two different primes $q,q'$ give different elements of $D$. Indeed, $jhq=j'hq'$ implies that $q$ divides $j'$, but $0<j'<r<X<q$. So $|D|>34sr^2$, a contradiction.
+
+Hence $N_\alpha(k,r)\le n\le2rY$. Since $Y<2k(r-1)+X$, this is less than $4kr(r-1)+1024\,s\,r^3\log(2r)$. For $k=r$ the first term is less than $4r^3\le2r^4\log(2r)$.
+\end{proof}
+
+\section{A lower bound near the fourth power}\label{sec:lower}
+In this section $k=r\ge2^{32}$, and all words are binary. We construct random words and show that some of them are avoiders of length greater than $r^4/(2^{36}\log r)$.
+
+A periodic word whose length is less than $r$ times its period contains no $r$-power. We join many such pieces, with independent random phases. A block that lies in a piece of period $p$ is determined by its phase, so many blocks in many pieces will hardly all be different. The random phases come from \cite[Proposition 8]{Companion}. There all pieces have the same length and a period less than $r$, and this limits the total length to order $r^3$. We now need periods up to about $r^2/\log r$. With such a long period, a short window inside one piece could see many different blocks.
+We avoid this by two devices. Each piece is almost periodic with a much shorter period $a$, and pieces of many different lengths are mixed, so that each window meets pieces that fit its size.
+
+\subsection*{The pieces} Put
+\[
+ a=\Bigl\lfloor\frac r{2^9\log r}\Bigr\rfloor,\qquad E=\Bigl\lfloor\frac r{2^{12}}\Bigr\rfloor,\qquad H=\Bigl\lfloor\log_4\frac r{2^7}\Bigr\rfloor,\qquad F=\Bigl\lfloor\frac r8\Bigr\rfloor .
+\]
+The three numbers under the brackets for $a$, $E$ and $F$ are greater than $1$, so each floor is more than half of its argument. Moreover $a\ge4$ and
+\begin{equation}\label{H}
+ r/2^9<4^H\le r/2^7 .
+\end{equation}
+For the \emph{levels} $h=0,1,\dots,H$ put $p_h=a4^h$ and $L_h=Ep_h$. Let $D_0=L_0=Ea$ and $T=L_H=4^HD_0$ be the smallest and the largest of the numbers $L_h$.
+
+Let $z^{(h)}$ be the doubly infinite binary sequence that has a $\w1$ at all positions congruent to $0$ modulo $a$ and at all positions congruent to $-1$ modulo $p_h$, and $\w0$ elsewhere. We call the latter ones \emph{added}. As $a$ divides $p_h$ and $a\ge4$, the sequence has no three adjacent ones, and $\w{11}$ starts exactly at the added ones. So its least period is $p_h$.
+
+A \emph{tile} of level $h$ is a word of length $L_h$. It consists of the \emph{header} $\w{0111110}$ and $L_h-7$ consecutive letters of $z^{(h)}$, which form its \emph{periodic part}. The position in $z^{(h)}$ at which the periodic part starts, taken modulo $p_h$, is the \emph{phase} of the tile.
+
+A \emph{tree} of level $0$ is one tile of level $0$. A tree of level $h\ge1$ consists of a tree of level $h-1$, a tile of level $h$, and another tree of level $h-1$, in this order. See Figure~\ref{fig:tree}. So it contains $2^{h-j}$ tiles of each level $j\le h$, and its length $S_h$ satisfies
+\[
+ S_h=L_h\sum_{i=0}^h2^{-i},\qquad L_h\le S_h<2L_h ,
+\]
+because $L_{h-1}=L_h/4$. The word $W$ consists of $F$ trees of level $H$, one after the other. We call them the \emph{top trees}. All tiles have their own phases, which we choose later. The length $n=FS_H$ of $W$ satisfies
+\begin{equation}\label{n}
+ \frac{r^4}{2^{36}\log r}\ <\ FT\ \le\ n\ <\ \frac{rT}4\ <\ r^4 .
+\end{equation}
+For the first inequality multiply $F>r/2^4$, $E>r/2^{13}$, $a>r/(2^{10}\log r)$ and $4^H>r/2^9$. The third follows from $S_H<2T$ and $F\le r/8$, and the last from $T=Ea4^H<r^3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.43cm,y=.55cm]
+\foreach \a/\b/\c/\t in {0/1/10/0,1/5/25/1,5/6/10/0,6/22/45/2,22/23/10/0,23/27/25/1,27/28/10/0}{
+ \fill[black!\c] (\a,0) rectangle (\b,1); \draw (\a,0) rectangle (\b,1);
+ \node at ({(\a+\b)/2},.5) {\small $\t$};}
+\foreach \x in {0,1,5,6,22,23,27}{\fill (\x,0) rectangle (\x+.13,1);}
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (0,-.2)--(6,-.2) node[midway,below=4pt]{\small tree of level $1$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (22,-.2)--(28,-.2) node[midway,below=4pt]{\small tree of level $1$};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror}] (6,-.2)--(22,-.2) node[midway,below=4pt]{\small tile of level $2$};
+\end{tikzpicture}
+\caption{A tree of level $2$. The numbers are the levels of the tiles, and each level is four times as long as the one below. The dark strips are the headers, which are not drawn to scale.}\label{fig:tree}
+\end{figure}
+
+Each header begins and ends with $\w0$, and periodic parts have no three adjacent ones. So $\w{11111}$ occurs in $W$ exactly once for each tile, inside its header.
+
+\begin{lemma}\label{nopower}
+The word $W$ contains no $r$-power, whatever the phases are.
+\end{lemma}
+\begin{proof}
+Suppose that $P$ is a factor of $W$ of length $rd$ with period $d\ge1$.
+
+\emph{Case 1: $P$ contains $\w{11111}$.} Number the letters of $P$ from $0$, and let $Q\subseteq[0,rd-4)$ be the set of positions where $\w{11111}$ starts in $P$. Because $P$ has period $d$, for $x$ and $x+d$ in $[0,rd-4)$ we have $x\in Q$ if and only if $x+d\in Q$. So $Q$ is the restriction of a set $\overline Q$ of period $d$. The set $\overline Q$ is not empty, and $[0,rd-4)$ contains the $r-4$ complete periods $[jd,jd+d)$ with $0\le j\le r-5$. Every distance between neighbouring elements of $\overline Q$ therefore occurs at least $r-5$ times between neighbouring elements of $Q$.
+This holds in particular for the largest distance that occurs in $Q$.
+
+On the other hand, the distance between neighbouring occurrences of $\w{11111}$ in $W$ is the length of the tile in which the first of them lies. So the distances in $Q$ are the lengths of some consecutive tiles of $W$. Between two tiles of the same level in one top tree there is a tile of a higher level. This follows by induction from the construction of the trees. So among consecutive tiles of $W$ the largest length occurs at most once in each top tree, which is at most $F$ times. But $F\le r/8<r-5$, a contradiction.
+
+\emph{Case 2: $P$ does not contain $\w{11111}$.} Then $P$ meets at most one periodic part, since between two of them there is a complete header. Outside this periodic part, $P$ has at most five letters on each side. And $P$ does meet a periodic part, because it has more than seven letters. So $P$ has a factor $P'$ of length at least $rd-10$ in one periodic part, of level $h$ say. Put $p=p_h$.
+\begin{itemize}
+\item If $d\ge p$, then $rp-10\le rd-10\le|P'|<Ep$, which is false because $E\le r/2^{12}$.
+\item Let $a\le d<p$. By \eqref{H} we have $p\le a4^H\le dr/2^7$, and therefore $rd-10\ge p+d$. So $P'$ contains two blocks of length $p$ at distance $d$. They are equal, because $P'$ has period $d$. By Lemma~\ref{phase} $p$ divides $d$, a contradiction.
+\item Let $d<a$. Since $a\le r-12$, we have $rd-10\ge a+2d$. So there is a position congruent to $0$ modulo $a$, in the numbering of $z^{(h)}$, that has distance at least $d$ from both ends of $P'$. It carries a $\w1$, so the positions at distance $d$ on both sides of it carry a $\w1$ too. These two positions are congruent to $d$ and $-d$, not to $0$ modulo $a$. Hence $d\equiv-d\equiv-1\pmod a$, and $a$ divides $2$, a contradiction.\qedhere
+\end{itemize}
+\end{proof}
+
+A \emph{window} consists of $r$ adjacent blocks of one length $b$ in $W$. Its length is $rb\le n$. We must make sure that each window has two equal blocks. A subinterval of a window with $B$ letters contains at least $B/b-2$ complete blocks of the window, since it can lose an incomplete block at each end. For short windows no randomness is needed.
+
+\begin{lemma}\label{short}
+Every window of length less than $8T$ has two equal blocks, whatever the phases are.
+\end{lemma}
+\begin{proof}
+Let $\omega=rb<8T$ be the length of the window.
+
+\emph{Some tile meets the window in at least $\omega/32$ positions.} First let $\omega<8D_0$. All tiles have length at least $D_0>\omega/8$, so at most seven tiles lie inside the window, and at most nine meet it. One of them has at least $\omega/9$ positions in the window.
+
+Now let $\omega\ge8D_0$, and let $j$ be the largest level with $L_j\le\omega/8$. Then $j<H$, because $L_H=T>\omega/8$. As $L_{j+1}=4L_j$, we have $\omega/32<L_j\le\omega/8$. Divide $W$ into trees of level $j$ and single tiles of higher levels. We call these the \emph{parts}. Every part contains a tile of length at least $L_j$. If one of the parts lies inside the window, this tile has more than $\omega/32$ positions in it, as desired. Otherwise at most two parts meet the window. A tree of level $j$ has length less than $2L_j\le\omega/4$. So one of the at most two parts is a tile of a higher level that has at least $\omega/2$ positions in the window.
+
+\emph{This tile contains two equal blocks.} Let $h$ be its level. Its length is $L_h\ge\omega/32$, so $p_h\ge rb/(32E)\ge128b$. The intersection of its periodic part with the window is an interval with at least $\omega/32-7$ and at most $\omega$ positions. It contains at least $r/32-9$ complete blocks. The number of added ones in it is at most $\omega/p_h+1\le r/128+1$, and each of them lies in at most one block. So there are at least
+\[
+ \frac r{32}-9-\frac r{128}-1\ =\ \frac{3r}{128}-10\ >\ a
+\]
+complete blocks without added ones. Such a block has its ones exactly at the positions congruent to $0$ modulo $a$. It is determined by its starting position modulo $a$. So two of these blocks are equal.
+\end{proof}
+
+\begin{lemma}\label{long}
+Let the phases of all tiles be independent and uniformly distributed, each in its set $\mathbb Z/p_h$. Then for each window of length at least $8T$ the probability that its $r$ blocks are pairwise distinct is at most $r^{-16}$.
+\end{lemma}
+\begin{proof}
+Let $\omega=rb\ge8T$. By \eqref{n} we have $b\le n/r<T/4$. So there is a least level $h$ with $L_h\ge4b$. Write $p=p_h$. The window contains at least $\omega/S_H-2>\omega/(2T)-2\ge\omega/(4T)$ complete top trees, and each of them has $2^{H-h}=\sqrt{T/L_h}$ tiles of level $h$. Let $m$ be the number of all these tiles. Then
+\[
+ m\ \ge\ \frac\omega{4T}\sqrt{\frac T{L_h}}\ \ge\ 2 .
+\]
+The periodic part of each of these tiles contains at least $(L_h-7)/b-2$ complete blocks of the window. This number is at least $L_h/(4b)$, because $L_h/2\ge2b$ and $L_h/4\ge7$. Put $c=\ce{L_h/(4b)}\ge1$, and select exactly $c$ blocks in the periodic part of each of the $m$ tiles. The selection depends only on positions, not on the phases of the tiles.
+
+Two selected blocks, in the same tile or in different tiles, are equal if they have the same phase modulo $p$, because all $m$ tiles use the same sequence $z^{(h)}$. If two selected blocks of one tile have the same phase for one choice of the phase of the tile, then this is so for every choice, and the probability in question is $0$. Otherwise the $c$ selected blocks of a tile have $c$ different phases, for every choice. Choose the phases of the $m$ tiles one after the other. Suppose that no two of the blocks selected in the first $i$ tiles have the same phase. These blocks occupy $ic$ phases. The phase of the first selected block of the next tile is uniformly distributed and independent of the earlier choices. It avoids the $ic$ phases with probability $\max\{0,1-ic/p\}\le e^{-ic/p}$. So the probability that all selected blocks have different phases is at most
+\begin{equation}\label{collision}
+ \exp\Bigl(-\frac{c\,m(m-1)}{2p}\Bigr)\ \le\ \exp\Bigl(-\frac{c\,m^2}{4p}\Bigr) .
+\end{equation}
+It remains to bound the exponent. We have
+\[
+ \frac{c\,m^2}{4p}\ \ge\ \frac1{4p}\cdot\frac{L_h}{4b}\cdot\frac{\omega^2}{16T^2}\cdot\frac T{L_h}\ =\ \frac{r\omega}{256\,Tp} .
+\]
+If $h=0$, then $p=a$, and $\omega\ge8T$ gives at least $r/(32a)\ge16\log r$. If $h\ge1$, then $L_{h-1}<4b$, so $L_h<16b$ and $p=p_HL_h/T<16bp_H/T$. Then the bound is greater than $r\omega/(4096\,bp_H)=r^2/(4096\,p_H)$. By \eqref{H} we have $p_H=a4^H\le r^2/(2^{16}\log r)$, so this is at least $16\log r$ again.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{lower}]
+A window is given by its first position and its block length $b\le n/r$. So there are at most $n^2/r<r^7$ windows. By Lemma~\ref{long} and \eqref{n}, the probability that some window of length at least $8T$ is an $r$-antipower is less than $r^7r^{-16}<1$. Choose phases for which this does not happen. By Lemmas~\ref{nopower} and \ref{short}, $W$ is an avoider for $k=r$, and its length is greater than $r^4/(2^{36}\log r)$. It is also a word over every larger alphabet.
+
+For general $k$ and $r$ let $s=\min(k,r)\ge2^{32}$. A word without $s$-powers and $s$-antipowers has no $k$-power and no $r$-antipower. So $N_\alpha(k,r)\ge N_\alpha(s,s)$.
+\end{proof}
+
+We have not tried to optimize the constant. Our original notes used random phases for short windows as well and had $2^{44}$ in place of $2^{36}$. The second AI referee noticed that short windows always contain two equal blocks, as in Lemma~\ref{short}, and that this leads to $2^{36}$.
+
+\section{From $\log r$ to $\log\log r$}\label{sec:loglog}
+In Section~\ref{sec:upper} each distance in $D$ served only one prime length. We now use most of the lengths that have no small prime factor. One distance can then serve several lengths $b$, as $jb=j'b'$ is possible. We count how often this happens in an avoider.
+
+The supply of lengths comes from Brun's elementary sieve.
+
+\begin{lemma}\label{sieve}
+If $r$ is large enough, then among any $g\ge r^3$ consecutive integers at least $g/(32\log\log r)$ have no prime factor $q\le y$, where $y=(\log r)^8$.
+\end{lemma}
+\begin{proof}
+Let $\Pi$ be the product of all primes $q\le y$, let $P=\prod_{q\le y}(1-1/q)$ and $\sigma=\sum_{q\le y}1/q$. By the theorems of Mertens, $P\sim e^{-\gamma}/\log y$ and $\sigma=\log\log y+c_0+o(1)$ with a constant $c_0<0.3$. So for large $r$ we have $P\ge1/(2\log y)$ and $\sigma\le\log\log y+1$.
+
+Let $m$ be the least odd integer with $m\ge8(\log\log y+1)$. For an integer $b$ with $\nu$ prime factors $q\le y$ the sum $\sum_{i=0}^m(-1)^i\binom\nu i$ is $1$ if $\nu=0$, and $-\binom{\nu-1}m\le0$ if $\nu\ge1$. So the number of integers in question is at least
+\[
+ \sum_{\delta}\mu(\delta)\,\#\{b:\ \delta\mid b\}\ \ge\ g\sum_\delta\frac{\mu(\delta)}\delta-\sum_\delta1 ,
+\]
+where $\delta$ runs over the divisors of $\Pi$ with at most $m$ prime factors. The last sum is at most $(1+\pi(y))^m\le y^m$. The full sum $\sum\mu(\delta)/\delta$ over all divisors of $\Pi$ is $P$. The terms with more than $m$ prime factors contribute at most
+\[
+ \sum_{i>m}\frac{\sigma^i}{i!}\ \le\ \sum_{i>m}\Bigl(\frac{e\sigma}i\Bigr)^i\ \le\ \sum_{i>m}e^{-i}\ <\ e^{-m}\ <\ (\log y)^{-8}\ \le\ \frac1{8\log y}
+\]
+in absolute value, because $m\ge8\sigma>e^2\sigma$. Finally $y^m=\exp(8m\log\log r)\le r$ for large $r$, since $m=O(\log\log\log r)$, and $r\le g/(8\log y)$. Together the number is at least $g(P-\frac1{4\log y})\ge g/(4\log y)=g/(32\log\log r)$.
+\end{proof}
+
+\begin{proposition}\label{sharp}
+Let $0<\eta\le1/8$. There is a number $r_0(\eta)$ such that for all $r\ge r_0(\eta)$, all $k\ge2$, every alphabet and every integer
+\begin{equation}\label{Lbound}
+ L\ \ge\ \max\bigl\{k(r-1),\ 10^4\eta^{-3}\,r^3\log\log r\bigr\}
+\end{equation}
+we have $N_\alpha(k,r)\le r(L+2\fl{\eta L})\le(1+2\eta)rL$.
+\end{proposition}
+\begin{proof}
+Put $g=\fl{\eta L}$ and $n=r(L+2g)$, and suppose that $w$ is an avoider of length $n$. We say that $r$ is \emph{large} if it exceeds a bound that depends only on $\eta$. For large $r$ we have $g\ge\eta L/2\ge r^3$. Also $L\le n\le\frac54rL$, and the number \eqref{M} of marks satisfies
+\begin{equation}\label{Mbound}
+ M\ \le\ \frac ng\ \le\ \frac{5r}{2\eta} .
+\end{equation}
+We consider the $g$ integers $b$ with $L+g<b\le L+2g$. They satisfy $rb\le n$. For each of them fix numbers $i$, $j$, $t$ and $u=t+jb$ as in Lemma~\ref{marking}(2). In particular $jb\in D$ and $1\le j<r$. Put $v=g\fl{u/g}$, which is again a mark. We say that the pair of marks $(t,v)$ \emph{serves} the length $b$.
+
+\emph{Very large $L$.} Each element of $D$ belongs to at most $r$ lengths $b$, one for each $j$. By Lemma~\ref{marking}(1) there are at most $r\cdot2rMn/L\le2r^2\cdot\frac{5r}{2\eta}\cdot\frac{5r}4<7r^4/\eta$ lengths. If $L>r^5$, this is less than $\eta r^5/2<g$ for large $r$, a contradiction. From now on let $L\le r^5$.
+
+\emph{Lengths served by one pair.} Fix a pair $(t,v)$, and let $p$ be the least period of $w[t,t+L)$. All copies $u$ that belong to this pair lie in $[v,v+g)$, and $w[u,u+L)=w[t,t+L)$. If $u<u'$ are two of them, then $u'-u<g\le L/8$ is a period of this word.
+
+Let $p>L/4$. Then there is only one $u$, and $jb=u-t$ is fixed. So the pair serves at most $r$ lengths. In total such pairs serve at most $rM^2$ lengths.
+
+Let $p\le L/4$. A period $d\le L/8$ of a word of length $L$ and least period $p\le L/4$ is a multiple of $p$, by Lemma~\ref{phase} applied to the blocks of length $p$ at the positions $0$ and $d$. So all $u$ are congruent modulo $p$. Put $A=v-t$. Then there is an integer $a_0$ such that all lengths $b$ served by the pair, with their numbers $j$, satisfy
+\begin{equation}\label{jb}
+ A\le jb<A+g,\qquad jb\equiv a_0\pmod p .
+\end{equation}
+Put $J=A/L$. From $b>L+g$ we get $A>jb-g>L$, so $J>1$, and $J\le n/L\le\frac54r$. By \eqref{jb} we have $j<(A+g)/L\le J+\frac18<2J$ and $j\ge A/b\ge A/(\frac54L)>J/2$.
+
+Fix a divisor $e$ of $p$. We count the lengths $b$ with $\gcd(b,p)=e$ that the pair serves. If there is one, then $e$ divides $a_0$ by \eqref{jb}, and
+\[
+ j\cdot\frac be\equiv\frac{a_0}e\pmod{p/e},\qquad\gcd\Bigl(\frac be,\frac pe\Bigr)=1 .
+\]
+So $\gcd(j,p/e)=f$, where $f=\gcd(a_0/e,p/e)$ does not depend on $b$. In particular $f$ divides $j$, and there are at most $2J/f$ possible values of $j$. Fix one of them. Dividing the congruence by $f$ we see that $b/e$ lies in one residue class modulo $p/(ef)$, because $j/f$ is prime to $p/(ef)$. So $b$ lies in one residue class modulo $p/f$. By \eqref{jb} it also lies in a half-open interval of length $g/j<2g/J$. So there are at most $1+2gf/(Jp)$ possible lengths for this $j$. Altogether the number of lengths with $\gcd(b,p)=e$ that the pair serves is at most
+\begin{equation}\label{gain}
+ \frac{2J}f\Bigl(1+\frac{2gf}{Jp}\Bigr)\ =\ \frac{2J}f+\frac{4g}p\ \le\ \frac52r+r\ <\ 4r .
+\end{equation}
+Here we used $p>L/(2r)$, by Lemma~\ref{packing}, and $g\le L/8$. The gain is that a large $f$, which allows many lengths for each $j$, leaves few values of $j$.
+
+\emph{Labels.} The estimate \eqref{gain} is for one value of the greatest common divisor. To control the number of values, we give each mark $x$ a \emph{label}, the least period of $w[x+g,x+L)$. If a pair $(t,v)$ with $p\le L/4$ serves a length, then both marks have the label $p$. Indeed, $L-g\ge\frac78L\ge2p$, so $w[t+g,t+L)$ has least period $p$ by Lemma~\ref{phase}. And $[v+g,v+L)$ is contained in $[u,u+L)$, since $v\le u<v+g$, so $w[v+g,v+L)$ has least period $p$ as well.
+Let $m_p$ be the number of marks with label $p$, and $\theta_p=m_p/M$. Then $\sum_p\theta_p=1$.
+
+\emph{The lengths that we keep.} Let $y=(\log r)^8$. By Lemma~\ref{sieve} at least $g/(32\log\log r)$ of the $g$ lengths have no prime factor $q\le y$. Let $\mathcal B$ be the set of these lengths. We call an integer \emph{rough} if it has no prime factor $q\le y$. For every $p\le L$ we have
+\begin{equation}\label{rough}
+ \sum_{\substack{e\mid p,\ e>1\\ e\text{ rough}}}\frac1{\sqrt e}\ \le\ \prod_{\substack{q\mid p\\ q>y}}\Bigl(1-\frac1{\sqrt q}\Bigr)^{-1}-1\ \le\ \bigl(1-(\log r)^{-4}\bigr)^{-8\log r}-1\ \le\ (\log r)^{-2}
+\end{equation}
+for large $r$, because $p\le r^5$ has at most $5\log r/\log2<8\log r$ prime factors.
+
+Remove from $\mathcal B$ each $b$ for which there is a label $p\le L/4$ such that $e=\gcd(b,p)$ is greater than $\theta_p^{-2}$. Such an $e$ is rough, since it divides $b$, and $e>1$. Among $g$ consecutive integers there are at most $g/e+1$ multiples of $e$. Here $e\le L/4\le g/(2\eta)$, so this is at most $(1+\frac1{2\eta})\frac ge\le\frac g{\eta e}$. Moreover $1/e<\theta_p/\sqrt e$. So by \eqref{rough} the number of removed lengths is at most
+\[
+ \frac g\eta\sum_p\theta_p\sum_e\frac1{\sqrt e}\ \le\ \frac g{\eta(\log r)^2} ,
+\]
+and for large $r$ a set $\mathcal B'$ of at least $g/(40\log\log r)$ lengths remains.
+
+\emph{Conclusion.} Let $p\le L/4$ be a label. If $b\in\mathcal B'$, then $e=\gcd(b,p)$ is a rough divisor of $p$ and $1/\sqrt e\ge\theta_p$. By \eqref{rough} the sum of $1/\sqrt e$ over all rough divisors of $p$, including $1$, is at most $2$. So there are at most $2/\theta_p$ possible values of $e$. At most $m_p^2$ pairs $(t,v)$ have two marks with label $p$, and by \eqref{gain} they serve at most $m_p^2\cdot\frac2{\theta_p}\cdot4r$ lengths in $\mathcal B'$. Summing over $p$ and adding the pairs with least period greater than $L/4$, we get
+\[
+ \frac g{40\log\log r}\ \le\ |\mathcal B'|\ \le\ rM^2+8r\sum_p\frac{m_p^2}{\theta_p}\ =\ rM^2+8rM\sum_pm_p\ =\ 9rM^2\ \le\ \frac{225\,r^3}{4\eta^2} .
+\]
+As $g\ge\eta L/2$, this gives $L\le4500\,\eta^{-3}r^3\log\log r$, which contradicts \eqref{Lbound}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{loglog}]
+For $r\ge r_0(1/8)$ take $\eta=1/8$ in Proposition~\ref{sharp}, and let $L$ be the least integer that satisfies \eqref{Lbound}. Then $N_\alpha(k,r)\le\frac54rL$, and $L$ is at most a constant times $kr+r^3\log\log r$. For the finitely many $r$ with $2\le r<r_0(1/8)$ and all $k$, the bound follows from \eqref{explicit} if $C$ is large enough, since $\log\log(3r)\ge\log\log6>0$.
+\end{proof}
+
+The remaining factor $\log\log r$ is the price for excluding small prime factors. It is not clear whether it is needed. With all lengths $b$ the number of possible values of $\gcd(b,p)$ could be the number of all divisors of $p$, which is not bounded.
+
+\section{When is $N_\alpha(k,r)$ close to $kr^2$?}\label{sec:regime}
+For part (1) of Theorem~\ref{regime} we need a lower bound that holds uniformly in $k$.
+
+\begin{proposition}[{\cite{Companion}}]\label{companion}
+There is a number $r_1$ such that for all $r\ge r_1$ and \emph{all} $k\ge r$
+\[
+ N_2(k,r)\ \ge\ pq(k-2),\qquad p=r-\ce{256\log r},\quad q=r-\ce{10\sqrt{r\log r}\,} .
+\]
+\end{proposition}
+This is contained in the proof of \cite[Theorem 9]{Companion}. There Proposition 8, with random phases, provides for large $r$ a test word for these $p$ and $q$. The choice does not involve $k$. By Proposition 5 of the same paper the test gives an avoiding word of length $pq(k-2)-1$ for each $k\ge r\ge6$. The word consists of $q$ pieces of period $p$ and length about $pk$. The statement of \cite[Theorem 9]{Companion} itself is about the lower limit for $k\to\infty$ with fixed $r$, which would not be enough here.
+
+\begin{proof}[Proof of Theorem~\ref{regime}]
+(1) Let $0<\eta\le1/8$ and $L=k(r-1)$. If $k/(r^2\log\log r)$ and $r$ are large enough, \eqref{Lbound} holds, and Proposition~\ref{sharp} gives $N_\alpha(k,r)\le(1+2\eta)kr^2$. Since $\eta$ is arbitrary, the upper limit of $N_\alpha(k,r)/(kr^2)$ is at most $1$. On the other side, $k\ge r$ holds eventually, and binary words are words over every larger alphabet. As $k\to\infty$ and $pq/r^2\to1$, Proposition~\ref{companion} shows that the lower limit is at least $1$.
+
+(2) By Theorem~\ref{lower} with $s=r$ the quotient is greater than $r^2/(2^{36}k\log r)$, which tends to infinity.
+\end{proof}
+
+Between $r^2/\log r$ and $r^2\log\log r$ the behaviour of $N_\alpha(k,r)/(kr^2)$ is open.
+
+\begin{remark}
+Part of this follows from known ideas. The comparison of two block lengths by Fici et al., together with Riasat's rotation argument, gives $N_\alpha(k,r)\le kr(r-1)+O(r^5)$ in a few lines. Put $B=\binom r2$ and $m=k(r-1)+r(r-1)B+r$, and suppose that $w$ is an avoider of length $r(m+B)$. For each of the $B+1$ lengths $b=m,\dots,m+B$ two of the first $r$ blocks are equal, so some pair of indices $i<i+j$ occurs for two lengths $b<b+d$, with $d\le B$. On the interval $I=[i(b+d),(i+1)b)$ we have $w_x=w_{x+jb}=w_{x+j(b+d)}$. So $w$ has the period $jd$ on $I$. Let $p\le jd$ be its least period there. The interval has $b-id\ge m-id$ letters.
+If $p<r$, it contains a $k$-power, since $m-id\ge k(r-1)$. If $p\ge r$, it contains an $r$-antipower with blocks of length $p+1$, since $r(jd+1)+id\le r(i+j)d+r\le r(r-1)B+r\le m$. Both are impossible.
+For $k/r^3\to\infty$ this is already the upper half of part (1). The proof of \cite[Theorem 17]{Companion} gives the same. On the diagonal these arguments give only order $r^5$.
+\end{remark}
+
+\section{How it was checked}\label{sec:check}
+All proofs are by hand. They use the prime number estimate of Rosser and Schoenfeld, the theorems of Mertens, and Proposition~\ref{companion} from the companion paper, which is also a draft. We went through the proof of that proposition again, to make sure that $r_1$ does not depend on $k$. Nothing has been checked in Lean or another proof assistant, and no human expert has reviewed the paper.
+
+Two AI referees checked earlier proof notes step by step, each with programs of its own. One read the upper bounds and the other the lower bounds. Neither found a mathematical error. Their corrections are made here, and the second referee's simplification of the lower bound is used. The present text differs from the notes in some places. In particular Lemma~\ref{sieve} now uses the theorems of Mertens, which gives better constants, and the count in Lemma~\ref{long} is slightly sharper. A third AI referee read the present text line by line, with programs of its own. It found no error in the proofs, and asked for a correction to one remark on the size of $r$ and for more exact descriptions of the tests, which are made here.
+
+The programs in the repository test single steps of the proofs.
+\begin{itemize}
+\item Lemma~\ref{packing}: all avoiders in $52$ small cases over alphabets with $2$, $3$ and $4$ letters, by complete search. The largest is $k=6$, $r=5$ for binary words. In $23$ of the cases all avoiders are shorter than $k(r-1)$, so that the lemma says nothing there. This also gives exact values such as $N_2(3,3)=9$, $N_2(4,4)=24$ and $N_2(5,5)=55$.
+\item Lemma~\ref{marking}: the statements about equal blocks and marks in all binary words of the lengths $10$, $13$ and $16$. No avoider that we can build is long enough to meet the condition $L\ge k(r-1)$ together with $rL\le n$, so this part is tested with measured periods in place of Lemma~\ref{packing}.
+\item Section~\ref{sec:upper}: all inequalities, with exact enclosures of the logarithms, for $2\le r\le10\,000$ and several $k$ for each $r$, and the estimate of Rosser and Schoenfeld for $20.5\le x\le3\cdot10^8$.
+\item Section~\ref{sec:lower}: all numerical inequalities for $8096$ values of $r$ from $2^{32}$ to $2^{400}$. For $20$ values of $r$ up to about $2^{80}$ also $30\,000$ sampled windows of the word with the parameters of Section~\ref{sec:lower}. Every short window had two equal blocks for all phases. For every long window some level $h$, not always the one chosen in Lemma~\ref{long}, gave an exponent $cm(m-1)/(2p_h)$ of more than $200\log r$. The proof needs $16\log r$.
+\item Section~\ref{sec:lower} with small parameters: complete tests of all windows and all periods in words with $r\le192$ and up to $222\,264$ letters.
+\item Section~\ref{sec:loglog}: \eqref{jb} and \eqref{gain} on random words made of periodic pieces, and as pure arithmetic on a grid of parameters.
+\end{itemize}
+\emph{These tests do not confirm the growth rate.} For $r\le192$ only one to three levels fit into the construction, and the longest avoiders of this kind that we found have less than $r^3/8$ letters. That is less than the companion paper guarantees. The fourth power rests on the proofs alone.
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+Two searches on 22 December 2026, one by us and one by a separate AI session, covered DataCite, Zenodo, arXiv, zbMATH Open, OEIS, Semantic Scholar, citation indexes, and public lists of open problems and of AI-assisted results.
+\begin{itemize}
+\item \emph{Upper bounds.} We found no earlier diagonal bound of order below $r^5$ with a proof, and no earlier bound for all $k$ and $r$ like \eqref{explicit}. The best published bounds that we found are \eqref{burcroff} and Riasat's (3.2). The word ``cubic'' in the first version of \cite{FRS} is discussed in Section~\ref{sec:results}.
+\item \emph{Lower bounds.} The best published lower bound on the diagonal that we found is Burcroff's $2k^2-2k$. The cubic bound is in our companion draft \cite{Companion}. We found no earlier bound of order above $r^3$.
+\item \emph{The regime $N_\alpha(k,r)\sim kr^2$.} We found no earlier statement. The remark in Section~\ref{sec:regime} shows how much follows from known arguments.
+\end{itemize}
+The searches have limits. One large citation index refused our queries for citing works, so its list for \cite{FRSZ}, which has more entries than the lists we could read, was not checked. The same holds for \cite{Burcroff} and \cite{FRS}. The first search used the arXiv version of \cite{FRS} and only the indexed text of the journal version. Work that is not indexed, or that mentions the subject only inside the text, can be missed. That we found nothing does not prove priority.
+
+\section{Open questions}\label{sec:open}
+\begin{itemize}
+\item What is the order of $N_\alpha(r,r)$? The bounds here differ by a factor of order $\log r\,\log\log r$. We do not know whether $N_\alpha(r,r)=O(r^4)$, nor whether $N_\alpha(r,r)=o(r^4)$.
+\item Is there an explicit avoiding word whose length has an exponent greater than three?
+\item How does $N_\alpha(k,r)/(kr^2)$ behave for $k$ between $r^2/\log r$ and $r^2\log\log r$?
+\item Does $N_\alpha(k,k)$ depend on $\alpha\ge2$ (Burcroff's Conjecture 33)?
+\end{itemize}
+
+\subsection*{Use of AI} The question was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author.
+
+\begin{thebibliography}{9}
+\bibitem{Burcroff} A. Burcroff, \emph{$(k,\lambda)$-anti-powers and other patterns in words}, Electron. J. Combin. \textbf{25}(4) (2018), \#P4.41. Preprint arXiv:1807.07945.
+\bibitem{FRSZ} G. Fici, A. Restivo, M. Silva, L. Q. Zamboni, \emph{Anti-powers in infinite words}, J. Combin. Theory Ser. A \textbf{157} (2018), 109--119, arXiv:1606.02868.
+\bibitem{FRS} L. Fleischer, S. Riasat, J. Shallit, \emph{New bounds on antipowers in words}, Inform. Process. Lett. \textbf{164} (2020), 106021, arXiv:1912.08147. The first version of the preprint (2019) has the title \emph{New bounds on antipowers in binary words}.
+\bibitem{Hughes} T. B. Hughes, \emph{Burcroff (2018) antipower conjecture at $k=5$ $(N_\alpha(5,5)=55)$, off-diagonal alphabet separation, and binary threshold $N_2(6,6)=92$}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25155946}{doi:10.5281/zenodo.25155946}.
+\bibitem{Liao} D. Liao, \emph{The exact value of $N(k,4)$ for binary words}, with reproducibility package, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.21506338}{doi:10.5281/zenodo.21506338}.
+\bibitem{Companion} F. Norris, \emph{Thresholds for powers and antipowers in binary words}, companion paper, draft, 2026, \url{https://github.com/12fn/open-math-progress/tree/main/papers/antipower-thresholds}.
+\bibitem{Riasat} S. Riasat, \emph{Powers and anti-powers in binary words}, Master's thesis, University of Waterloo, 2019, \url{https://uwspace.uwaterloo.ca/handle/10012/14974}.
+\bibitem{RS} J. B. Rosser, L. Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J. Math. \textbf{6} (1962), 64--94.
+\end{thebibliography}
+\end{document}

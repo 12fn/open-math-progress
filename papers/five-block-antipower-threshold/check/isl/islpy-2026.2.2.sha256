@@ -1,0 +1,4 @@
+1f7b85bbf3d1423e94ac6b8ea906d5f45629748f00fc0c72ad773171e6d8878a  islpy/__init__.py
+da4c25495a98ebf8a218b27e8d187e09cd5b1235bbe0cd084bb4fe7797beec3b  islpy/_monkeypatch.py
+f4a54483b397f6e09a03a12550c7a2021fb30ebc6ccb7bb61fa5509bff8b4d41  islpy/version.py
+4b4dd4511f78a432ebd96e034213b93eccbfff03ba00efae5a7cc842ae90fd92  islpy/_isl.cpython-312-x86_64-linux-gnu.so

@@ -1,0 +1,5 @@
+check/referee/ref
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

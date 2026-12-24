@@ -1,0 +1,62 @@
+r=6 p=3 cells=104 failing=4 span=7/2 slope=21/2 table=7/2 ok
+r=7 p=4 cells=241 failing=2 span=23/5 slope=92/5 table=23/5 ok
+r=8 p=4 cells=426 failing=7 span=26/5 slope=104/5 table=26/5 ok
+r=9 p=6 cells=359 failing=0 span=5/1 slope=30/1 table=5/1 ok
+r=10 p=6 cells=606 failing=0 span=6/1 slope=36/1 table=6/1 ok
+r=11 p=8 cells=1073 failing=0 span=7/1 slope=56/1 table=7/1 ok
+r=12 p=8 cells=1542 failing=0 span=8/1 slope=64/1 table=8/1 ok
+r=13 p=8 cells=2450 failing=0 span=9/1 slope=72/1 table=9/1 ok
+r=14 p=10 cells=2690 failing=40 span=65/8 slope=325/4 table=65/8 ok
+r=15 p=12 cells=3766 failing=0 span=10/1 slope=120/1 table=10/1 ok
+r=6 p=2 trivial
+r=6 p=3 beat 21/2: impossible nodes=6
+r=6 p=4 beat 21/2: impossible nodes=0
+r=7 p=2 trivial
+r=7 p=3 trivial
+r=7 p=4 beat 92/5: impossible nodes=10
+r=7 p=5 beat 92/5: impossible nodes=0
+r=8 p=2 trivial
+r=8 p=3 beat 104/5: impossible nodes=13
+r=8 p=4 beat 104/5: impossible nodes=23
+r=8 p=5 beat 104/5: impossible nodes=7
+r=8 p=6 beat 104/5: impossible nodes=0
+r=9 p=2 trivial
+r=9 p=3 trivial
+r=9 p=4 beat 30/1: impossible nodes=35
+r=9 p=5 beat 30/1: impossible nodes=43
+r=9 p=6 beat 30/1: impossible nodes=25
+r=9 p=7 beat 30/1: impossible nodes=0
+r=10 p=2 trivial
+r=10 p=3 trivial
+r=10 p=4 trivial
+r=10 p=5 beat 36/1: impossible nodes=156
+r=10 p=6 beat 36/1: impossible nodes=171
+r=10 p=7 beat 36/1: impossible nodes=9
+r=10 p=8 beat 36/1: impossible nodes=0
+r=11 p=2 trivial
+r=11 p=3 trivial
+r=11 p=4 trivial
+r=11 p=5 trivial
+r=11 p=6 beat 56/1: impossible nodes=259
+r=11 p=7 beat 56/1: impossible nodes=214
+r=11 p=8 beat 56/1: impossible nodes=108
+r=11 p=9 beat 56/1: impossible nodes=0
+r=12 p=2 trivial
+r=12 p=3 trivial
+r=12 p=4 trivial
+r=12 p=5 trivial
+r=12 p=6 beat 64/1: impossible nodes=1555
+r=12 p=7 beat 64/1: impossible nodes=1859
+r=12 p=8 beat 64/1: impossible nodes=1115
+r=12 p=9 beat 64/1: impossible nodes=74
+r=12 p=10 beat 64/1: impossible nodes=0
+r=13 p=2 trivial
+r=13 p=3 trivial
+r=13 p=4 trivial
+r=13 p=5 trivial
+r=13 p=6 trivial
+r=13 p=7 beat 72/1: impossible nodes=11543
+r=13 p=8 beat 72/1: impossible nodes=10902
+r=13 p=9 beat 72/1: impossible nodes=3041
+r=13 p=10 beat 72/1: impossible nodes=182
+r=13 p=11 beat 72/1: impossible nodes=0

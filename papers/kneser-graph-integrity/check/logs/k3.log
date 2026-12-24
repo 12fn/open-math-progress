@@ -1,0 +1,5 @@
+k=3 n=8: alpha=21, 124 lists of edges, 124 dual bounds, all below alpha. PROVED
+k=3 n=9: alpha=28, 32 lists of edges, 32 dual bounds, all below alpha. PROVED
+k=3 n=10: alpha=36, 10 lists of edges, 10 dual bounds, all below alpha. PROVED
+k=3 n=11: alpha=45, 3 lists of edges, 3 dual bounds, all below alpha. PROVED
+k=3 n=12: alpha=55, 3 lists of edges, 3 dual bounds, all below alpha. PROVED

@@ -1,0 +1,353 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.68in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\Mo}{M^\circ}
+\newcommand{\sm}{\smallsetminus}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\SE}{SE}
+
+\title{Pairs of points from summed powers of distances}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/pairs-from-summed-distances}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{6pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\raggedbottom
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $n$ pairs of points in $\R^d$ be given. For any two of the pairs we know only the sum of the four terms $|p-q|^\alpha$, where $p$ is a point of the first and $q$ a point of the second pair. D.~Cifuentes, J.~Draisma, O.~Henriksson, A.~Korchmaros and K.~Kubjas met this problem in 3D genome reconstruction. For $d=3$ and $\alpha=-2$ they proved that $12$ general pairs are determined up to finitely many possibilities and rigid motions, and they asked about other exponents. We give a computer-assisted answer. For $d=3$ and $12$ or more general pairs finiteness holds for every real $\alpha$ except $0$ and $2$, and $12$ is the least possible number. With $14$ or more general pairs the configuration is unique, up to rigid motions and exchanging the points inside pairs, for all these exponents. With $13$ pairs it is unique for $\alpha=-2$ and for all exponents that are not even integers. With $12$ pairs uniqueness fails on a nonempty open set for $\alpha=-2,1,3,4$. We have similar results in every dimension $d\ge2$. In a last section some points are known: six known points in space leave finitely many positions for a pair, also for $0<\alpha<2$. The computer is used for ranks modulo a prime and for an interval certificate of the second solutions.
+\end{abstract}
+\maketitle
+
+\section{The question and the answers}\label{sec:intro}
+Let $d\ge2$, and let $p_i=(x_i,y_i)$, $1\le i\le n$, be pairs of points in $\R^d$. Fix a real number $\alpha$. For $i<j$ let
+\begin{equation}\label{K}
+K(p_i,p_j)=|x_i-x_j|^\alpha+|x_i-y_j|^\alpha+|y_i-x_j|^\alpha+|y_i-y_j|^\alpha .
+\end{equation}
+Do these $n(n-1)/2$ numbers determine the pairs? The distances $|x_i-y_i|$ inside the pairs are not given. Two changes are never seen: a rigid motion of all points (we include reflections), and exchanging $x_i$ and $y_i$ for some of the $i$. We call the second a \emph{swap}.
+
+The question comes from the paper \cite{CDHKK} of D.~Cifuentes, J.~Draisma, O.~Henriksson, A.~Korchmaros and K.~Kubjas, in this paper \emph{the authors}. Their $x_i$ and $y_i$ are the places of the two copies of a piece of a chromosome, and \eqref{K} is, up to a constant factor, their model for the measured number of contacts, if the measurement cannot tell the two copies apart (``unphased'' data, the ``fully ambiguous setting''). The exponent $\alpha$ is called the conversion factor, and it is negative in practice. Theorem~2 of \cite{CDHKK} says: for $d=3$, $\alpha=-2$ and $n=12$, sufficiently general data have only finitely many solutions up to rigid motions. For $\alpha=2$ there are always infinitely many (A.~Belyaeva, K.~Kubjas, L.~J.~Sun, C.~Uhler \cite{BKSU}). The authors write in their Discussion: ``It is an open question whether finite identifiability of 3D genome reconstruction holds for other $\alpha\in\mathbb R\backslash\{-2,2\}$ in the fully ambiguous setting and for rational $\alpha\in(0,2]$ in the partially ambiguous setting.'' Before their Theorem~2 they write that the result ``might be true for further conversion factors''. Theorem~\ref{space}(a) answers the first half: yes, for every real $\alpha$ except $0$. Section~\ref{sec:anchors} answers the second. Everything here is about ideal data without errors of measurement.
+
+\smallskip
+\emph{What ``general'' means.} Let $M=\R^d\times\R^d$ and $\psi(p)=(K(p_i,p_j))_{i<j}$ for $p=(p_1,\dots,p_n)\in M^n$. If $\alpha<0$, then $\psi$ is defined only where points of different pairs are different. A \emph{solution} for $p$ is any $q$ in the domain of $\psi$ with $\psi(q)=\psi(p)$. It is not assumed to be general. We fix $\alpha$ first. A statement holds \emph{for general} $p\in M^n$ if the $p$ for which it is false lie in a set of dimension less than $2dn$ that is definable in the real field with the exponential function. Such a set has measure zero and is nowhere dense. It depends on $\alpha$. For rational $\alpha$ our exceptional sets are semialgebraic, so each of them lies in the zero set of a nonzero polynomial. They are not changed by rigid motions and swaps. We say that $p$ is \emph{determined} if every solution $q$ arises from $p$ by a rigid motion and swaps.
+
+\begin{theorem}[points in space]\label{space}
+Let $d=3$ and let $\alpha$ be real.
+\begin{enumerate}
+\item[(a)] If $\alpha\notin\{0,2\}$ and $n\ge12$, then a general $p$ has only finitely many solutions up to rigid motions. If $n\le11$, or if $\alpha\in\{0,2\}$, then a general $p$ has infinitely many.
+\item[(b)] If $\alpha\notin\{0,2\}$ and $n\ge14$, then a general $p$ is determined.
+\item[(c)] If $\alpha\notin\{0,2,4,6,8,\dots\}$ and $n\ge13$, then a general $p$ is determined.
+\item[(d)] Let $n=12$ and $\alpha\in\{-2,1,3,4\}$. There is a nonempty open set of configurations $p$ that are not determined. The same is true for all exponents close to these four.
+\end{enumerate}
+\end{theorem}
+So $13$ is the exact number for uniqueness if $\alpha=-2$, $1$ or $3$. For $\alpha=4$ it is $13$ or $14$. In (d) we do not say that every $p$ has a second solution. Figure~\ref{fig:two} shows an example.
+
+\begin{figure}[ht]
+\centering\input{../figure/two-solutions.tikz}
+\caption{Two configurations of $12$ pairs in space, seen from one side. For $\alpha=-2$ all $66$ sums \eqref{K} agree. The second configuration was moved as close to the first as possible. Below: the distances $|x_i-y_i|$, which the sums do not contain.}\label{fig:two}
+\end{figure}
+
+For the other dimensions let $D=d(d+1)/2$, the dimension of the group $\E(d)$ of rigid motions, and
+\begin{center}\small\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{c|ccccccc|l}
+$d$ & 2 & 3 & 4 & 5 & 6 & 7 & 8 & $d\ge9$\\\hline
+$n_d$ & 9 & 12 & 16 & 20 & 24 & 27 & 31 & $(3d+2)(d+1)/2$\\
+$N_d$ & 9 & 12 & 16 & 20 & 24 & 28 & 32 & $(3d+2)(d+1)/2$
+\end{tabular}
+\end{center}
+For $d\le8$ the number $n_d$ is the least $n>d$ with $n(n-1)/2\ge2dn-D$, and $N_d=\max(n_d,4d)$. In the next theorem $n_d$ pairs suffice for finiteness, and $N_d+1$ or $N_d+2$ pairs for uniqueness.
+
+\begin{theorem}[all dimensions]\label{all}
+Let $d\ge2$, and let $\alpha\ne0,2$ be real.
+\begin{enumerate}
+\item[(a)] If $n\ge n_d$, then a general $p$ has only finitely many solutions up to rigid motions. For $d\le8$ this is false for all $n<n_d$.
+\item[(b)] If $n\ge N_d+2$, then a general $p$ is determined.
+\item[(c)] If $n\ge N_d+1$, then a general $p$ is determined, provided that $\alpha$ is not an even integer, or that $\alpha$ is a negative even integer and $d\ge3$.
+\end{enumerate}
+\end{theorem}
+Theorem~\ref{space}(a)--(c) is the case $d=3$, together with the remarks on $\alpha=0,2$ in Section~\ref{sec:finite}. The computer is needed for (a) with $n<(3d+2)(d+1)/2$, and so also for (b) and (c) if $d\le8$. If one replaces $n_d$ and $N_d$ by $(3d+2)(d+1)/2$, which is $22$ for $d=3$, all proofs are by hand.
+
+\smallskip
+\emph{What was known.} For $d=3$ and $\alpha=-2$ finiteness with $12$ pairs is the theorem of the authors, who showed that a $66\times66$ minor of a derivative is not zero. More follows from it. At their rational point this minor, as a function of $\alpha$ and divided by $\alpha^{66}$, is a sum of terms $c\,e^{\lambda\alpha}$ with real $c,\lambda$. It is not zero at $\alpha=-2$, so it has only finitely many real zeros. With Proposition~\ref{crit} below this gives finiteness for $n=12$ \emph{for all $\alpha$ outside some finite set}. What we add in (a) is that this set is exactly $\{0,2\}$, and the other dimensions. Remark~3 of \cite{CDHKK} says that for $\alpha=-2$ and $n=12$ there are generically more than $1000$ complex solutions up to the symmetries. The step from finiteness to uniqueness by a few more pairs is in the spirit of global rigidity and of identifiability for secant varieties. J.~Cruickshank, F.~Mohammadi, A.~Nixon and S.~Tanigawa \cite{CMNT} study finiteness and uniqueness for general polynomial measurements; for positive even $\alpha$ our map \eqref{K} is of this kind, and by their Propositions~4.6 and~4.8 finiteness is then a question of the rank of the derivative, as in Proposition~\ref{crit}, but they do not compute this rank. Their criteria for uniqueness (Section~7) are for multilinear measurements and for sums of copies of a simpler map in separate coordinates; \eqref{K} is neither, because each point of a pair is compared with both points of the other pair, so we do not see how to get Theorem~\ref{all} from them.
+
+\smallskip
+\emph{What stays open here.} For $d=3$: uniqueness for $n=12$ and exponents that are not close to $-2,1,3,4$, and for $n=13$ and $\alpha=4,6,8,\dots$.
+
+\smallskip
+\emph{Notation.} $f(v)=|v|^\alpha$ and $m=2d=\dim M$. For $s=(s_1,s_2)$ in $M$ let $F_s(t)=f(t-s_1)+f(t-s_2)$, so $K(s,p)=F_s(p_1)+F_s(p_2)$ for $p=(p_1,p_2)$. We write $p\sim p'$ if $p$ and $p'$ are equal up to a swap. The \emph{diagonal} of $M$ is $\{p_1=p_2\}$. The function $f$ is analytic off $0$. If $\alpha$ is a positive even integer, $f$ is a polynomial. In all other cases with $\alpha\ne0$ we call $\alpha$ \emph{singular}. Then $f$ has no analytic extension to $0$: it is unbounded, or, on a line through $0$, $|t|^\alpha$ has an unbounded derivative of some order or equals $t^\alpha$ for $t>0$ and $-t^\alpha$ for $t<0$. More generally:
+\begin{equation}\label{asy}
+\parbox{0.86\textwidth}{if $\alpha$ is singular, $a(t)$ is analytic near $0$, and $|t|^\alpha a(t)$ is bounded near $0$ and has an analytic extension to $0$, then either $a=0$, or $\alpha$ is a negative even integer and $a(0)=0$.}
+\end{equation}
+Indeed, let $a(t)\approx a_kt^k$ and $|t|^\alpha a(t)\approx bt^j$. Comparing $t>0$ and $t<0$ gives $\alpha=j-k$ and that $j-k$ is even. Since $\alpha$ is singular, $\alpha<0$, so $k>j\ge0$.
+
+\section{Finiteness}\label{sec:finite}
+Definable sets have a dimension with the usual rules, and they have finitely many components \cite{vdD,Wi}. Let $r=2dn-D$. Call $n$ \emph{rigid} (for $d$ and $\alpha$) if $n\ge d$ and the derivative of $\psi$ has rank $r$ at some point of $M^n$ without coincidences between points of different pairs. These points form a connected set, on which $\psi$ is analytic. So the rank is then $r$ at general points. It is never larger, because rigid motions do not change $\psi$.
+
+\begin{proposition}\label{crit}
+\textup{(i)} Let $n$ be rigid. Then for general $p\in M^n$ there are only finitely many solutions up to rigid motions. At each solution $q$ the derivative has rank $r$, and there are no coincidences between points of different pairs of $q$. If in addition $n(n-1)/2=r$, then for all $c\in\R^r$ outside a definable set of smaller dimension the equation $\psi(q)=c$ has only finitely many solutions, possibly none, up to rigid motions.
+
+\textup{(ii)} If $n(n-1)/2<r$, then a general $p\in M^n$ has infinitely many solutions up to rigid motions.
+\end{proposition}
+\begin{proof}
+(i) Consider three kinds of bad configurations: those with a coincidence between different pairs, those where the rank is less than $r$, and those whose points span an affine space of dimension $d'\le d-2$. The image of the third kind is also the image of configurations in $\R^{d'}$ that span $\R^{d'}$, on which $\E(d')$ acts with finite stabilisers. So its dimension is at most $2nd'-d'(d'+1)/2$. This increases with $d'$ for $d'\le d\le n$ and is $r$ for $d'=d$, so it is less than $r$. The other bad configurations have dimension less than $2dn$, are invariant, and have finite stabilisers in $\E(d)$, so their image has dimension at most $2dn-1-D<r$. Let $B$ be the union of these images, so $\dim B<r$. On the open set $G$ of the other configurations $\psi$ has constant rank $r$, so its fibres in $G$ have dimension $D$, and $\psi^{-1}(B)\cap G$ has dimension at most $r-1+D<2dn$. So for general $p$ the whole fibre $\psi^{-1}(\psi(p))$ lies in $G$. It is a manifold of dimension $D$. The orbits of the connected group $\SE(d)$ in it have the same dimension, so they are open, and they are the components of the fibre. There are finitely many. The last statement of (i) holds for all $c\notin B$.
+
+(ii) At general points the rank is constant and less than $r$. So the fibre near $p$ is a manifold of dimension larger than $D$, while the orbits have dimension at most $D$.
+\end{proof}
+
+\emph{Few pairs, and the exponents $0$ and $2$.} Let $d\le8$ and $n<n_d$. If $2n\ge d+1$, then (ii) applies: $n(n-1)/2-r$ is convex in $n$, it is $n(n-1)/2-n(2n-1)<0$ at $n=(d+1)/2$, and it is negative at $n_d-1$. If $2n<d+1$, then the $n(2n-1)$ distances between general points can be varied freely, and there are fewer than that many sums. For $\alpha=0$ all sums are $4$. For $\alpha=2$ write $x_i=c_i+h_i$ and $y_i=c_i-h_i$. Then $K(p_i,p_j)=4\bigl(|c_i-c_j|^2+|h_i|^2+|h_j|^2\bigr)$, and every $h_i$ can be turned separately, for every $n$.
+
+\begin{proposition}\label{ranks}
+Let $\alpha\ne0,2$ be real. \textup{(i)} Every $n\ge(3d+2)(d+1)/2$ is rigid. \textup{(ii)} For $2\le d\le8$ every $n\ge n_d$ is rigid.
+\end{proposition}
+Together with Proposition~\ref{crit} this proves Theorem~\ref{all}(a) and Theorem~\ref{space}(a). (The authors state their Theorem~2 for general values of the $66$ sums. For $d=3$, $n=12$ this is the last statement of Proposition~\ref{crit}(i).) For the proof we let the two points of each pair come close to each other. Put $x_i=c_i+\varepsilon h_i$, $y_i=c_i-\varepsilon h_i$, $\beta=\alpha-2$ and $v=c_i-c_j$. The second derivative of $f$ at $v$ is $H=\alpha|v|^{\alpha-4}(|v|^2I+\beta vv\T)$, and by symmetry
+\[
+K(p_i,p_j)=4f(v)+2\varepsilon^2\bigl(h_i\T Hh_i+h_j\T Hh_j\bigr)+O(\varepsilon^4),
+\]
+where the derivatives may be expanded in the same way. Take the derivative in the directions $u_i$ for $c_i$ and $w_i$ for $h_i$, and divide the columns for $h$ by $\varepsilon^2$. For $\varepsilon\to0$ we get a matrix whose row $(i,j)$, divided by $4\alpha|v|^{\alpha-4}$, is the linear form
+\begin{equation}\label{row}
+|v|^2(u_i-u_j)\cdot v+|v|^2(w_i\cdot h_i+w_j\cdot h_j)+\beta\bigl[(w_i\cdot v)(h_i\cdot v)+(w_j\cdot v)(h_j\cdot v)\bigr]
+\end{equation}
+in $(u,w)$. A limit cannot have a larger rank. So $n$ is rigid as soon as the space $V_n$ of all $(u,w)$ that make \eqref{row} zero for all $i<j$ has dimension $D$ for some $(c,h)$. It contains the infinitesimal rigid motions with $w=0$, so $\dim V_n\ge D$. The point is that \eqref{row} is \emph{linear in $\beta$}, and otherwise has polynomial coefficients. This is why no further exponents are lost.
+
+\begin{proof}[Proof of Proposition~\ref{ranks}(i)]
+Let all $(c_i,h_i)$ be general.
+
+\emph{1. For fixed $h\ne0$ the forms $\ell_v(u,w)=|v|^2u\cdot v+|v|^2w\cdot h+\beta(w\cdot v)(h\cdot v)$, $v\in\R^d$, span the dual of $\R^{2d}$.} Let all of them vanish at $(u,w)$. The part of degree $3$ in $v$ gives $u=0$. The part of degree $2$ says $(\tr S)I+\beta S=0$ for $S=(wh\T+hw\T)/2$, so $S=\lambda I$. But $S$ has at most one positive and at most one negative eigenvalue, and $d\ge2$. So $S=0$ and $w=0$.
+
+So for a general new point the rows that connect it with $2d$ old points are linearly independent in the new variables. For $n\le2d$ this gives $\dim V_{n+1}=\dim V_n+2d-n$, and therefore $\dim V_{2d+1}=2d(2d+1)-d(2d+1)=d(2d+1)$. For $n\ge2d$ an element of $V_{n+1}$ is known from its first $n$ entries, so $\dim V_{n+1}\le\dim V_n$.
+
+\emph{2. If $n\ge2d+1$ and $\dim V_{n+1}=\dim V_n$, then $\dim V_n=D$.} Now every $(u_i,w_i)_i$ in $V_n$ extends to a general new point $(c,h)$ by values $u(c,h),w(c,h)$. Fix $i$ and put $c=c_i-t\theta$ with $|\theta|=1$ and $t\to0$, where $h$ is general. The rows with the other $n-1\ge2d$ points determine $u,w$ as analytic functions near $(c_i,h)$. Divide the row with the point $i$, where $v=t\theta$, by $t^2$. At $t=0$ we get, with $w=w(c_i,h)$ and $S=\frac12(w_ih_i\T+h_iw_i\T+wh\T+hw\T)$,
+\[
+\tr S+\beta\,\theta\T S\theta=0\qquad\text{for all unit vectors }\theta .
+\]
+So $S=\lambda I$ with $\lambda(d+\beta)=0$. Now $S$ has at most two positive and at most two negative eigenvalues, so $\lambda=0$ if $d\ge3$. For $d=2$, $\lambda\ne0$ would need $\beta=-2$, that is $\alpha=0$. So $S=0$, which means $(w_i\cdot x)(h_i\cdot x)=-(w\cdot x)(h\cdot x)$ for all $x$. If $w_i\ne0$, then $h$ is parallel to $w_i$ or to $h_i$, which is false for general $h$. So $w_i=0$ for every $i$. Then \eqref{row} says $(u_i-u_j)\cdot(c_i-c_j)=0$ for all $i<j$. The complete graph on $n\ge d+1$ general points is infinitesimally rigid, so $u$ is an infinitesimal rigid motion, and $\dim V_n=D$.
+
+By 1 and 2, from $n=2d+1$ on the dimension falls by at least $1$ with each new point until it is $D$, and then it stays $D$. This happens at the latest for $n=2d+1+d(2d+1)-D=(3d+2)(d+1)/2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{ranks}(ii)]
+By step 1 above, $\dim V_n$ does not increase for $n\ge2d$. So it is enough to treat $n=n_d$. Take integers for $c$ and $h$. Leave out $D$ columns that belong to $u$, and choose $r$ rows. The determinant $P(\beta)$ of this $r\times r$ matrix has integer coefficients. If $P(\beta)\ne0$, then $n$ is rigid for $\alpha=\beta+2\neq0$. The program \file{check/ranks.py} takes two sets of data, with polynomials $P$ and $P'$, and computes modulo the prime $L=10^9+7$. For each $d=2,\dots,8$ it finds, with $k=n(d-1)$,
+\begin{equation}\label{cert}
+\deg(P\bmod L)=\deg(P'\bmod L)=dn,\qquad \gcd(P\bmod L,\,P'\bmod L)=\beta^{k}.
+\end{equation}
+This proves that $P$ and $P'$ have no common complex root except $0$. First, only the $dn$ columns of $w$ contain $\beta$, so $\deg P\le dn$, and by \eqref{cert} the leading coefficient of $P$ is not divisible by $L$. The same holds for $P'$. Second, for $\beta=0$ the row \eqref{row} contains $w$ only through the $n$ numbers $w_i\cdot h_i$. So the matrix has rank at most $dn-D+n=r-k$ there, and $\beta^k$ divides $P$ and $P'$ in $\Z[\beta]$. Suppose that they have a common root $\beta_0\ne0$. Let $g\in\Z[\beta]$ be the primitive irreducible polynomial with root $\beta_0$. By Gauss's lemma $\beta^kg$ divides $P$ and $P'$ in $\Z[\beta]$. The leading coefficient of $g$ divides that of $P$, so $g\bmod L$ has the same degree as $g$. So $\gcd(P\bmod L,P'\bmod L)$ has degree more than $k$, a contradiction. This holds for all real $\alpha\ne0,2$ at once, rational or not.
+\end{proof}
+
+\section{Twelve pairs in space are not enough for uniqueness}\label{sec:twelve}
+For $d=3$ and $n=12$ there are $66$ equations and $72-6=66$ free parameters.
+\begin{proposition}\label{second}
+For $\alpha\in\{-2,1,3,4\}$ the file \file{check/data/second\_solutions.txt} contains a configuration $p$ of $12$ pairs, with coordinates in $\frac1{1000}\Z$, and a point $q$. There is a solution $q'$ for $p$ within $10^{-12}$ of $q$ in each coordinate. The derivative of $\psi$ at $q'$ has rank $66$, and $|x_i-y_i|$ is different for $p$ and $q'$, for each $i$.
+\end{proposition}
+\begin{proof}
+The proof is by interval arithmetic (\file{check/second\_solutions.py}). Six coordinates of $q$ are kept fixed. Let $\Phi:\R^{66}\to\R^{66}$ be $\psi-\psi(p)$ as a function of the others, $Y$ an approximate inverse of its derivative at $q$, and $\rho=10^{-12}$. The program shows that $|Y\Phi(q)|_\infty+\kappa\rho<\rho$, where $\kappa<10^{-5}$ is a bound for the norm of $I-Y\Phi'$ on the box of half width $\rho$ around $q$. So $z\mapsto z-Y\Phi(z)$ maps the box into itself and is a contraction. Its fixed point $q'$ satisfies $Y\Phi(q')=0$. Since $\kappa<1$, the matrices $Y$ and $\Phi'(q')$ are invertible, so $\Phi(q')=0$. The distances inside the pairs are compared as intervals.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{space}\textup{(d)}]
+A rigid motion with swaps keeps the numbers $|x_i-y_i|$, so $p$ is not determined. Since $\Phi'(q')$ is invertible, the implicit function theorem gives a solution near $q'$ for every configuration near $p$ and every exponent near $\alpha$, and the distances inside the pairs still differ.
+\end{proof}
+
+\section{Tools for uniqueness}\label{sec:tools}
+From now on $\alpha\ne0,2$. Let $C$ be a countable set of real numbers. We always count $\alpha$ among the constants. A tuple $a\in\R^k$ is \emph{general over $C$} if it lies in no $C$-definable set of dimension less than $k$. Almost all tuples are general over $C$. Let $\dim(a/C)$ be the least dimension of a $C$-definable set that contains $a$. We use the following facts \cite{Pi,vdD}. This dimension is additive: $\dim(a,b/C)=\dim(a/C\cup b)+\dim(b/C)$. If $a$ is general over $C$ and lies in a $C$-definable set, then a neighbourhood of $a$ lies in it. Elements of a finite $C$-definable set and components of a $C$-definable set are definable over $C$. A set that is definable over $\emptyset$ and contains no general point has smaller dimension. So for Theorem~\ref{all}(b) and (c) \emph{it is enough to treat $p\in M^n$ that are general over $\emptyset$}.
+
+\begin{lemma}\label{facts}
+\textup{(i)} If $F_p=F_{p'}$ on a nonempty open set of $\R^d$, then $p\sim p'$. So if $K(s,p)=K(s,p')$ for all $s$ in a nonempty open set of $M$, then $p\sim p'$.
+
+\textup{(ii)} Let $p_1\ne p_2$. If the derivative of $K(s,\cdot)$ at $p$ is zero in the direction $\sigma=(\sigma_1,\sigma_2)$ for all $s$ in a nonempty open set of $M$, then $\sigma=0$.
+\end{lemma}
+\begin{proof}
+The functions are analytic off sets of codimension $d\ge2$, so the identities hold wherever both sides are defined. For $K$ take $s=(t,t)$, where $K(s,p)=2F_p(t)$. Let first $\alpha$ be singular. (i) $F_p$ has no analytic extension exactly at $p_1$ and $p_2$. So the sets $\{p_1,p_2\}$ and $\{p_1',p_2'\}$ are equal. (ii) Let $t=p_1-\rho\theta$ with $|\theta|=1$ and $\rho\to0$. The contribution of $p_1$ is $\alpha(\sigma_1\cdot\theta)\rho|\rho|^{\alpha-2}$ and the other one is analytic. But $\rho|\rho|^{\alpha-2}$ has an analytic extension to $0$ only if $\alpha$ is a positive even integer. So $\sigma_1\cdot\theta=0$ for all $\theta$. So $\sigma_1=0$, and also $\sigma_2=0$.
+
+Now let $\alpha=2k$ with $k\ge2$. In $F_p(t)=\sum_e(|t|^2-2t\cdot p_e+|p_e|^2)^k$ the part of degree $2k-1$ in $t$ gives $p_1+p_2$. The part of degree $2k-2$ is $|t|^{2k-4}t\T\bigl(k(\tr Q)I+2k(k-1)Q\bigr)t$ with $Q=p_1p_1\T+p_2p_2\T$. Its matrix has trace $k(d+2k-2)\tr Q$, so it determines $\tr Q$ and then $Q$. So $\delta\delta\T=2Q-(p_1+p_2)(p_1+p_2)\T$ is known for $\delta=p_1-p_2$, and $\delta$ up to sign. This proves (i). For (ii) take the derivatives of these two parts. The first gives $\sigma_2=-\sigma_1$, and then the second gives $|t|^2\,\sigma_1\cdot\delta+(2k-2)(\sigma_1\cdot t)(\delta\cdot t)=0$ for all $t$. A vector $t\ne0$ orthogonal to $\delta$ gives $\sigma_1\cdot\delta=0$. So $(\sigma_1\cdot t)(\delta\cdot t)=0$ for all $t$, and $\sigma_1=0$.
+\end{proof}
+
+For $P=(P_1,\dots,P_a)\in M^a$ let $\Phi_P(p)=(K(P_i,p))_{1\le i\le a}$. We speak of the \emph{points of} $P_i$, meaning its two entries.
+
+\begin{lemma}[counting]\label{count}
+Let $P\in M^a$ be general over $\emptyset$. \textup{(i)} The set of $(p,p')$ with $p\not\sim p'$ and $\Phi_P(p)=\Phi_P(p')$ has dimension at most $2m-a$. \textup{(ii)} The set of $p$ off the diagonal, with no point of $p$ equal to a point of a $P_i$, where $\Phi_P$ is not immersive has dimension at most $2m-1-a$. A negative bound means that the set is empty. In particular, for $a\ge4d=2m$ the set in \textup{(i)} is finite, the set in \textup{(ii)} is empty, and $\Phi_P$ has finite fibres.
+\end{lemma}
+\begin{proof}
+For fixed $p\not\sim p'$ the condition on each single $P_i$ defines a set of dimension at most $m-1$, by Lemma~\ref{facts}(i). So all triples $(p,p',P)$ form a set of dimension at most $2m+a(m-1)=am+(2m-a)$, and the fibre over a general $P$ has dimension at most $2m-a$. For (ii) use the pairs $(p,\sigma)$ with $|\sigma|=1$, a set of dimension $2m-1$, and Lemma~\ref{facts}(ii).
+\end{proof}
+
+\begin{lemma}[extension]\label{ext}
+Let $a\ge4d$, and let $P,Q\in M^a$ each be general over $\emptyset$. (Together they need not be general.) Suppose that for all $p$ in a nonempty open set $U$ there is a $p'$ with $\Phi_Q(p')=\Phi_P(p)$. Then there is a closed set $Z\subset M$, invariant under the swap, definable over $P,Q$, with $\dim Z\le d$, such that for each $p\in\Mo:=M\sm Z$ there is exactly one unordered pair $\varphi(p)$ with $\Phi_Q(\varphi(p))=\Phi_P(p)$. For $p\in\Mo$ no point of $p$ is a point of a $P_i$, no point of $\varphi(p)$ is a point of a $Q_i$, and the two points of $\varphi(p)$ are different. If we order them locally, $\varphi$ is an analytic local diffeomorphism.
+\end{lemma}
+\begin{proof}
+Let $Z$ be the closure of the union of these sets, where $z$ runs through $\R^d$: the diagonal; the $p$ that contain a point of a $P_i$; the $p$ with $\Phi_P(p)=\Phi_Q(z,z)$ for some $z$; for $\alpha>0$ the $p$ with $\Phi_P(p)=\Phi_Q(Q',z)$ for some $z$ and some point $Q'$ of a $Q_i$; for $\alpha<0$ the $p$ with $\Phi_P(p)=(F_{Q_i}(z))_i$ for some $z$; and the $p$ with $\Phi_P(p)=\Phi_Q(p')=\Phi_Q(p'')$ for some $p'\not\sim p''$. The fibres of $\Phi_P$ are finite, and there are finitely many $(p',p'')$ of the last kind. So $\dim Z\le d\le m-2$, and $\Mo$ is connected and dense. Let $O$ be the set of all $p\in\Mo$ for which a $p'$ exists. It is unique up to a swap. We write $\varphi(p)=p'$.
+
+\emph{$O$ is closed in $\Mo$, and $\varphi$ is continuous on $O$.} Let $p^k\to p$ with $p^k\in O$, $p\in\Mo$. Suppose that $\varphi(p^k)$ is unbounded. For $\alpha>0$ then $\Phi_Q(\varphi(p^k))$ is unbounded, but it converges to $\Phi_P(p)$. For $\alpha<0$ we pass to a subsequence. If both points go to infinity, then $\Phi_P(p)=0$, which is impossible as $f>0$. If one goes to infinity and the other one to $z$, then $\Phi_P(p)=(F_{Q_i}(z))_i$, so $p\in Z$. Therefore $\varphi(p^k)$ is bounded. (For $\alpha<0$ no limit of its points is a point of a $Q_i$, as the values of $\Phi_Q$ stay bounded.) So each limit $p'$ satisfies $\Phi_Q(p')=\Phi_P(p)$. By uniqueness there is only one limit.
+
+\emph{The interior of $O$ is closed in $\Mo$.} Let $p\in\Mo$ be in its closure and $p'=\varphi(p)$. By the choice of $Z$, $p'$ is off the diagonal and contains no point of a $Q_i$. By Lemma~\ref{count}(ii), $\Phi_Q$ maps a small ball $B'$ around $p'$ onto an analytic submanifold, which near $\Phi_Q(p')$ is the zero set of an analytic map $h$. Arbitrarily near to $p$ there are interior points of $O$, and by continuity $\varphi$ maps small neighbourhoods of them into $B'$, after a swap. So $h\circ\Phi_P$ is zero on a nonempty open part of a small ball around $p$, hence on this ball. So the ball lies in $O$.
+
+As $O$ contains $U\cap\Mo$, we get $O=\Mo$. Near each point $\varphi=(\Phi_Q|_{B'})^{-1}\circ\Phi_P$, which is analytic, and it is immersive because $\Phi_P$ is.
+\end{proof}
+The functions $\varphi_1+\varphi_2$ and $\varphi_1\varphi_2\T+\varphi_2\varphi_1\T$ of $\varphi=(\varphi_1,\varphi_2)$ do not depend on the order, and they are analytic on $\Mo$. So an identity $\varphi(p)\sim(g(p_1),h(p_2))$ with affine maps $g,h$ holds on all of $\Mo$ if it holds on a nonempty open set.
+
+\begin{lemma}[a rigid part]\label{part}
+Let $N\ge4d$ be rigid, $n>N$, $p\in M^n$ general over $\emptyset$, and $q$ a solution for $p$. Let $P=(p_1,\dots,p_N)$ and $Q=(q_1,\dots,q_N)$. After a rigid motion of $q$ the following holds. $P$ and $Q$ are each general over $\emptyset$, and $(p_i)_{i>N}$ is general over $\mathcal F=P\cup Q$. Lemma~\textup{\ref{ext}} applies to $P,Q$, and $q_i\sim\varphi(p_i)$ for all $i>N$. If there is a $g\in\E(d)$ with $\varphi(p)\sim gp$ on a nonempty open set, then $q_i\sim gp_i$ for all $i\le n$.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{crit}(i), $Q$ lies in one of finitely many orbits of $\SE(d)$ in $\psi^{-1}(\psi(P))$. They are the components of this set, so they are definable over $P$. Replace $q$ by $gq$, where $g\in\SE(d)$ is general over $(p,q)$, that is, $\dim(g/(p,q))=D$. Then $\dim(Q/p)=D=\dim(Q/P)$. By additivity $(p_i)_{i>N}$ is general over $P\cup Q$. For $c=\psi(P)=\psi(Q)$ we have $\dim(c)\ge mN-D$, since the fibre of $P$ has dimension $D$, and $\dim(Q/c)\ge\dim(Q/P)=D$. As $c$ is a function of $Q$, $\dim(Q)=\dim(c)+\dim(Q/c)\ge mN$. So $Q$ is general.
+
+Let $i>N$. Then $\Phi_Q(q_i)=\Phi_P(p_i)$. The set of all $p$ for which $\Phi_Q(p')=\Phi_P(p)$ has a solution $p'$ is definable over $\mathcal F$ and contains $p_i$, so it contains a neighbourhood. Lemma~\ref{ext} applies, $p_i\in\Mo$ because $\dim Z<m$, and $q_i\sim\varphi(p_i)$.
+
+If $\varphi(p)\sim gp$ on an open set, then this holds on $\Mo$, so $q_i\sim gp_i$ for $i>N$. For $i\le N$ and $p\in\Mo$ we have $K(q_i,gp)=K(p_i,p)=K(gp_i,gp)$, and Lemma~\ref{facts}(i) gives $q_i\sim gp_i$.
+\end{proof}
+The number $N=N_d$ is rigid and at least $4d$, by Proposition~\ref{ranks} and since $(3d+2)(d+1)/2\ge4d$. So for Theorem~\ref{all}(b), (c) \emph{it remains to show that $\varphi$ is given by a rigid motion.} Section~\ref{sec:two} does this for $N+2$ pairs and all exponents, and it proves (b). Sections~\ref{sec:one} and \ref{sec:even} are only needed for (c), that is, to save one pair. The idea there: where a point of $p$ meets a point of a $P_i$, a term of $K(P_i,p)$ is singular. So a term of $K(Q_i,\varphi(p))$ is singular too, and $\varphi$ keeps the distances to the points of $P$. A reader who is content with (b) can go from Section~\ref{sec:two} to Section~\ref{sec:anchors}.
+
+\section{Two more pairs, all exponents}\label{sec:two}
+Let $n\ge N+2$ in Lemma~\ref{part}. Then $K(\varphi(p_{N+1}),\varphi(p_{N+2}))=K(p_{N+1},p_{N+2})$. The point $(p_{N+1},p_{N+2})$ is general over $\mathcal F$, so $K(\varphi(s),\varphi(p))=K(s,p)$ holds for all $(s,p)$ in a neighbourhood. So Theorem~\ref{all}(b) follows from this lemma:
+
+\begin{lemma}\label{kernel}
+Let $\varphi$ be as in Lemma~\textup{\ref{ext}}, and let $K(\varphi(s),\varphi(p))=K(s,p)$ for all $(s,p)$ in a nonempty open subset of $\Mo\times\Mo$. Then there is a $g\in\E(d)$ with $\varphi(p)\sim gp$ for all $p\in\Mo$.
+\end{lemma}
+\begin{proof}
+Let $W$ be the set of $(s,p)\in\Mo\times\Mo$ such that $s,p$ have a common point or $\varphi(s),\varphi(p)$ have one. It is closed of codimension at least $d\ge2$, as $\varphi$ is a local diffeomorphism. So the identity holds on $(\Mo\times\Mo)\sm W$. By uniqueness $\varphi(u,w)\sim\varphi(w,u)$.
+
+\emph{Case 1: $\alpha$ is singular.} Let $(u,w,w')\in\R^{3d}$ be general over $P\cup Q$. We claim that $\varphi(u,w)$ and $\varphi(u,w')$ have a common point. If not, put $s=(u,w')$. Then $K(\varphi(s),\varphi(\cdot))$ is analytic near $(u,w)$, and it is equal to $K(s,\cdot)$ on a dense set, since the $p$ with $(s,p)\in W$ form a set of dimension at most $d$. But $K(s,\cdot)$ contains the term $f(p_1-u)$ and has no analytic extension to $(u,w)$.
+
+Order the points of $\varphi$ near $(u,w)$ and near $(u,w')$, for example lexicographically, so that the order is definable. By the claim $\varphi_b(u,w)=\varphi_a(u,w')$ for some $a,b$, and as $(u,w,w')$ is general, this holds in a neighbourhood. So $\varphi_b(u,w)=g(u)$ depends only on $u$, and $g(u)$ is also a point of $\varphi(u,w')$. Similarly some $\varphi_{b'}(u,w)=h(w)$ depends only on $w$. Here $b'\ne b$, as $\varphi$ is a local diffeomorphism. So $\varphi(p)\sim(g(p_1),h(p_2))$ near $(u,w)$, with local diffeomorphisms $g$ and $h$.
+
+Take $u_*,u'$ near $u$, and compare $K(s,p)$ and $K(\varphi(s),\varphi(p))$ for $s=(u_*,w')$ and $p=(u',w)$. As functions of $u'$ near $u_*$ all terms are analytic, except $f(u'-u_*)$ on one side and $f(g(u')-g(u_*))$ on the other. (The other point of $\varphi(s)$ is different from $g(u_*)$. It is also different from $h(w)$, as it depends only on $u_*$ and $w'$, and $(u,w,w')$ is general. So no other term is infinite.) So the difference of these two terms has an analytic extension to $u_*$. For $u'=u_*+t\theta$ with $|\theta|=1$ it is $|t|^\alpha(1-\rho(t)^\alpha)$, where $\rho$ is analytic and $\rho(0)=|Dg(u_*)\theta|>0$. By \eqref{asy}, $\rho(0)=1$. (If $\alpha$ is a negative even integer, use $a(0)=0$. If it is any other negative number, $a=0$.) So $Dg(u_*)$ is orthogonal for all $u_*$ near $u$, and $g$ is the restriction of an element of $\E(d)$. The same holds for $h$. So $\varphi(p)\sim(gp_1,hp_2)$ on $\Mo$. From $\varphi(u,w)\sim\varphi(w,u)$ we get $\{gu,hw\}=\{gw,hu\}$. For $u\ne w$ this gives $gu=hu$. So $g=h$.
+
+\emph{Case 2: $\alpha=2k$ with $k\ge2$.} Now $K$ is a polynomial, and the identity holds on $\Mo\times\Mo$. For fixed $s$ it shows $|\varphi(p)|\le c\,(1+|p|)$. Let $E$ be the span of all translates of $f$. It is a finite-dimensional space of polynomials on $\R^d$, closed under derivatives. The derivative of $f$ of order $2k-2$ in the direction of a unit vector $a$ is $(2k-2)!$ times the coefficient of $t^{2k-2}$ in $|v+ta|^{2k}$, and this coefficient is $k|v|^2+2k(k-1)(a\cdot v)^2$. Summing over an orthonormal basis shows that $|v|^2\in E$. So $(a\cdot v)^2\in E$ for all $a$. Therefore $E$ contains all quadratic forms, and also all polynomials of degree at most $2$.
+
+For $e\in E$ let $S_e(p)=e(p_1)+e(p_2)$. For $s\in M$ the function $F_s$ is in $E$, and $K(s,p)=S_{F_s}(p)$. The $F_s$ with $s$ in any nonempty open set span $E$, because a linear form that is zero on them is a polynomial in $s$, so it is zero on $F_{(t,t)}=2f(\cdot-t)$ for all $t$. The pairs $\varphi(s)$ fill an open set, up to order. So by the identity there is for each $e\in E$ a $Te\in E$ with $S_e\circ\varphi=S_{Te}$ on $\Mo$. It is unique, $T$ is linear, and $T$ is injective, as the image of $\varphi$ contains an open set. If $\deg e\le j$, then $S_{Te}(p)=O(|p|^j)$ for $|p|\to\infty$, so $\deg Te\le j$. So $T$ maps the polynomials of degree at most $1$, and those of degree at most $2$, bijectively to themselves, and it induces a bijection on quadratic forms. Let $\sigma=p_1+p_2$ and $\delta=p_1-p_2$. In coordinates we have on $\Mo$
+\[
+\varphi_1+\varphi_2=A\sigma+b,\qquad \varphi_1\varphi_1\T+\varphi_2\varphi_2\T=\Lambda\bigl(p_1p_1\T+p_2p_2\T\bigr)+(\text{affine in }\sigma),
+\]
+where $\Lambda$ is a bijective linear map of the space $\Sym_d$ of symmetric matrices. With $\Delta=\varphi_1-\varphi_2$ and $2(p_1p_1\T+p_2p_2\T)=\sigma\sigma\T+\delta\delta\T$ this gives
+\begin{equation}\label{rankone}
+\Delta\Delta\T=\Lambda(\delta\delta\T)+R(\sigma),\qquad R(\sigma)=\Lambda(\sigma\sigma\T)-(A\sigma+b)(A\sigma+b)\T+(\text{affine in }\sigma).
+\end{equation}
+So $\Lambda(\delta\delta\T)+R(\sigma)$ is positive semidefinite of rank at most $1$, for all $\sigma,\delta\in\R^d$ by continuity. Replace $\delta$ by $t\delta$, divide by $t^2$ and let $t\to\infty$. So $\Lambda(\delta\delta\T)$ has the same property. Let $l_{ij}(\delta)$ be its entries. These are quadratic forms with $l_{ii}\ge0$ and $l_{ii}l_{jk}=l_{ij}l_{ik}$. Some $l_{ii}$, say $l_{11}$, is not zero. If $l_{11}$ were irreducible, it would divide every $l_{1j}$, because $l_{1j}^2=l_{11}l_{jj}$. Then $l_{1j}=c_jl_{11}$ and $l_{jk}=c_jc_kl_{11}$, and $\Lambda$ would have rank $1$. So $l_{11}$ is a product of two linear forms, and as $l_{11}\ge0$, it is the square $\lambda_1^2$ of one. Then $\lambda_1$ divides $l_{1j}$, so $l_{1j}=\lambda_1\lambda_j$ and $l_{jk}=\lambda_j\lambda_k$ with linear forms $\lambda_j$. This means $\Lambda(\delta\delta\T)=B\delta(B\delta)\T$ for a matrix $B$, which is invertible because $\Lambda$ is injective. By \eqref{rankone}, $xx\T+R(\sigma)$ has rank at most $1$ and is positive semidefinite for all $x\in\R^d$. For $x=0$ we get $R(\sigma)=yy\T$, and if $y\ne0$, an $x$ that is not parallel to $y$ gives rank $2$. So $R=0$ and $\Delta=\pm B\delta$. The quadratic part of $R=0$ says $B\sigma(B\sigma)\T=A\sigma(A\sigma)\T$ for all $\sigma$, so $B=\pm A$. So $\varphi(p)\sim(gp_1,gp_2)$ with $g(v)=Av+b/2$. Finally the polynomial identity $K(gs,gp)=K(s,p)$ at $s=(x,x)$, $p=(y,y)$ gives $|A(x-y)|=|x-y|$, so $g\in\E(d)$.
+\end{proof}
+
+\section{One more pair, exponents that are not even integers}\label{sec:one}
+In this section $\alpha$ is not an even integer, $n\ge N+1$, and $P,Q,\varphi,\mathcal F$ are as in Lemma~\ref{part}, with the index set $A=\{1,\dots,N\}$. By \eqref{asy}, if $a$ is analytic near $0$ and $|t|^\alpha a(t)$ is bounded and has an analytic extension to $0$, then $a=0$.
+
+\begin{lemma}[one moving point]\label{moving}
+Let $\alpha>0$, let $c\in\{1,2\}$, and let $B\subset A$ have at least $4d-1$ elements. Suppose that for all $y$ in a nonempty open subset of $\R^d$ there is a $z(y)$ with $F_{P_l}(y)=c\,F_{Q_l}(z(y))+k_l$ for all $l\in B$, with constants $k_l$. Then $z$ is a similarity with ratio $c^{-1/\alpha}$, and it maps the two points of $P_l$ to the two points of $Q_l$, for all $l\in B$.
+\end{lemma}
+\begin{proof}
+Let $B_1\subset B$ have at least $2d+1$ elements. As in Lemma~\ref{count}, the map $z\mapsto(F_{Q_l}(z))_{l\in B_1}$ is injective ($2d-(2d+1)<0$), and it is immersive at every $z$ that is no point of a $Q_l$ with $l\in B_1$ ($2d-1-(2d+1)<0$). Here one uses that for fixed $z\ne z'$, or for fixed $z$ and direction $\sigma\neq0$, neither $F_s(z)=F_s(z')$ nor $\sigma\cdot\nabla F_s(z)=0$ holds for all $s$. The same is true for $P$. Since $\alpha>0$, $F_{Q_l}\to\infty$ at infinity, so the $z(y)$ stay bounded for bounded $y$. Let $O$ be the set of all $y\in\R^d$ for which $z(y)$ exists. It is closed, and $z$ is continuous on it.
+
+Let $y$ be in the closure of the interior of $O$. At most one $l\in B$ has $y$ among the points of $P_l$, and at most one has $z(y)$ among those of $Q_l$. Without these there are at least $4d-3\ge2d+1$ indices. With them the last part of the proof of Lemma~\ref{ext} shows that $z$ extends analytically to a small ball around $y$, as a local diffeomorphism. The equations for the one or two other indices hold there as well: both sides are continuous, analytic off finitely many points, and equal on a nonempty open part. So $y$ is an interior point of $O$. Hence $O=\R^d$, and $z$ is analytic on $\R^d$ and a local diffeomorphism.
+
+Let $P'$ be a point of $P_l$. There $F_{P_l}$ is not analytic, so $z(P')$ must be a point $Q'$ of $Q_l$, and $|y-P'|^\alpha-c|z(y)-Q'|^\alpha$ is analytic near $y=P'$. On a line through $P'$ this is $|t|^\alpha(1-c\rho(t)^\alpha)$ with $\rho$ analytic and positive. So it is zero, and $|y-P'|^2=c^{2/\alpha}|z(y)-Q'|^2$ near $P'$, hence for all $y$. The two points of $P_l$ go to different points of $Q_l$, as $|y-P'|=|y-P''|$ is not true for all $y$. Among the points $Q'$ there are $d+1$ that are affinely independent. Subtracting the equations for them shows that $z$ is an affine map, and then each single equation shows that it is a similarity with ratio $c^{-1/\alpha}$.
+\end{proof}
+
+\emph{Step 1. Extension of $\varphi$ across $p_1=P'$.} Fix $i\in A$ and a point $P'$ of $P_i$. Let $y\in\R^d$ be general over $\mathcal F$, let $p^0=(P',y)$ and $A'=A\sm\{i\}$. We claim: \emph{$\varphi$ extends analytically to a neighbourhood of $p^0$, the two points of $\varphi(p^0)$ are different, and exactly one of them is a point of $Q_i$.}
+
+For $P_{A'}$ and $Q_{A'}$, with at least $4d-1$ pairs, Lemma~\ref{count} gives dimension at most $1$ in (i) and at most $0$ in (ii). The fibres of $\Phi_{P_{A'}}$ are still finite: an infinite fibre $X$ would give a set of dimension at least $2$ in (i), from $X\times X$. So if $\Phi_{P_{A'}}(p^0)$ lies in an $\mathcal F$-definable set of dimension at most $1$, then $\dim(y/\mathcal F)\le1<d$, which is false. We call this argument $(*)$. Let $p^k\to p^0$ with $p^k\in\Mo$. We pass to a subsequence such that each point of $\varphi(p^k)$ converges or goes to infinity.
+
+Let $\alpha<0$. Then $K(P_i,p^k)\to\infty$, so one point of $\varphi(p^k)$ converges to a point $Q'$ of $Q_i$. If the other one goes to infinity, then $\Phi_{P_{A'}}(p^0)=(F_{Q_j}(Q'))_{j\in A'}$, against $(*)$. So it converges to some $z$, and $z$ is not a point of a $Q_j$ with $j\in A'$, since $K(P_j,p^0)$ is finite. Also $z\ne Q'$ by $(*)$.
+
+Let $\alpha>0$. Then the limits are finite. Suppose first that both are equal to $z$. Since $y$ is general over $\mathcal F$, this happens for all $y$ in an open set, with $z=z(y)$, and
+\[
+F_{P_j}(P')+F_{P_j}(y)=2F_{Q_j}(z(y))\qquad(j\in A').
+\]
+Lemma~\ref{moving} with $c=2$ gives a similarity with ratio $2^{-1/\alpha}$ that maps $P_j$ to $Q_j$ for all $j\in A'$. So $K(Q_j,Q_l)=\frac12K(P_j,P_l)$ for $j,l\in A'$. But these numbers are equal and positive. Suppose next that one limit is a point $Q''$ of some $Q_j$ with $j\in A'$. Again this happens for all $y$ in an open set, with the same $Q''$, and
+\[
+F_{P_l}(P')+F_{P_l}(y)=F_{Q_l}(Q'')+F_{Q_l}(z(y))\qquad(l\in A).
+\]
+Lemma~\ref{moving} with $c=1$ and $B=A$ gives $z(y)=gy$ with $g\in\E(d)$ and $gP_l\sim Q_l$ for all $l\in A$. So $F_{P_l}(P')=F_{Q_l}(Q'')=F_{P_l}(g^{-1}Q'')$. Here $g^{-1}Q''$ is a point of $P_j$ and $P'$ is a point of $P_i$. For $l\ne i,j$ this is false, since $P$ is general.
+
+So in all cases the limit $p'$ of $\varphi(p^k)$ is off the diagonal, contains no point of a $Q_j$ with $j\in A'$, and satisfies $\Phi_{Q_{A'}}(p')=\Phi_{P_{A'}}(p^0)$. By Lemma~\ref{count} for $Q_{A'}$ and $(*)$, $p'$ is the only solution of this equation up to a swap, and $\Phi_{Q_{A'}}$ is immersive at $p'$. So $p'$ does not depend on the sequence, and $\varphi=(\Phi_{Q_{A'}}|_{B'})^{-1}\circ\Phi_{P_{A'}}$ near $p^0$, as in the proof of Lemma~\ref{ext}. This is analytic near $p^0$. As $K(P_i,\cdot)$ has no analytic extension to $p^0$, but is equal to $K(Q_i,\varphi(\cdot))$ on $\Mo$, some point of $\varphi(p^0)$ is a point $Q'$ of $Q_i$. By $(*)$ not both are. This proves the claim.
+
+\emph{Step 2. $|\varphi_b(p)-Q'|=|p_1-P'|$ near $p^0$,} where $\varphi_b$ is the point of $\varphi$ with $\varphi_b(p^0)=Q'$. In $K(P_i,p)=K(Q_i,\varphi(p))$ all terms except two are analytic near $p^0$. So $|p_1-P'|^\alpha-|\varphi_b(p)-Q'|^\alpha$ has an analytic extension to $p^0$. Consider a line $p=p^0+t(\theta,\tau)$ with $\theta\ne0$ that meets $\Mo$ near $p^0$. Almost all lines through $p^0$ do so. For $p\in\Mo$ we have $\varphi_b(p)\ne Q'$. So $|\varphi_b(p)-Q'|^2=t^{2j}\nu(t)$ on the line, with $\nu$ analytic, $\nu(0)>0$, $j\ge1$, and
+\[
+|t|^\alpha|\theta|^\alpha-|t|^{j\alpha}\nu(t)^{\alpha/2}\quad\text{is analytic near }t=0 .
+\]
+Suppose $j\ge2$. For $\alpha>0$ the function behaves like $|\theta|^\alpha|t|^\alpha$ at $0$, which is impossible for an analytic function, as $\alpha$ is not an even integer. For $\alpha<0$ it is unbounded. So $j=1$, and \eqref{asy} gives $\nu=|\theta|^2$. So the analytic function $|\varphi_b(p)-Q'|^2-|p_1-P'|^2$ is zero on almost all lines through $p^0$, near $p^0$. Then all homogeneous parts of its Taylor series at $p^0$ are zero, and it is zero near $p^0$.
+
+\emph{Step 3. $\varphi$ is a rigid motion.} The product $\prod_{b=1,2}\bigl(|\varphi_b(p)-Q'|^2-|p_1-P'|^2\bigr)$ does not depend on the order of $\varphi_1,\varphi_2$. It is analytic on $\Mo$ and zero on a nonempty open set, so it is zero on $\Mo$. As $\varphi(u,w)\sim\varphi(w,u)$, the same holds with $p_2$ in place of $p_1$. On a small ball in $\Mo$ order the points of $\varphi$. We get:
+\begin{equation}\label{spheres}
+\parbox{0.86\textwidth}{for all $i\in A$, each point $P'$ of $P_i$ and each $e\in\{1,2\}$ there are $b\in\{1,2\}$ and a point $Q'$ of $Q_i$ with $|\varphi_b(p)-Q'|=|p_e-P'|$ on the ball.}
+\end{equation}
+For fixed $e$ and $b$ different $P'$ have different $Q'$. Let $e=1$. Of the $2N$ relations at least $N\ge d+1$ have the same $b$. Their points $Q'$ contain $d+1$ affinely independent ones, and subtracting the squared equations shows that $\varphi_b$ is an affine function of $p_1$, so $\varphi_b=g_1p_1$ with $g_1\in\E(d)$ and $g_1P'=Q'$. In the same way $\varphi_{b'}=g_2p_2$ for some $b'$, and $b'\ne b$. So all relations with $e=1$ belong to $b$, and $g_1P_i\sim Q_i$ for all $i\in A$. Also $g_2P_i\sim Q_i$ for all $i\in A$. So $g_2^{-1}g_1$ fixes the midpoints of all $P_i$. Among them are $d+1$ affinely independent points, so $g_1=g_2$. By Lemma~\ref{part} this proves Theorem~\ref{all}(c) if $\alpha$ is not an even integer.\qed
+
+\section{One more pair, negative even exponents}\label{sec:even}
+Let $\alpha=-2k$ with an integer $k\ge1$, let $d\ge3$ and $n\ge N+1$, and let $P,Q,\varphi$ be as before. Everything is algebraic now, and we work over $\C$. Let $\mathbf q(v)=v_1^2+\dots+v_d^2$, so $K(s,p)=\sum_{a,b}\mathbf q(s_a-p_b)^{-k}$. A real tuple that is general over $\emptyset$ lies in no complex variety of smaller dimension that is defined over the algebraic numbers. As $d\ge3$, the cones $\{t:\mathbf q(t-x)=0\}$ are irreducible, and $x$ is the only singular point. So different $x$ have different cones, and poles along different cones cannot cancel. This gives Lemma~\ref{facts} over $\C$. (For (ii), $\sigma_1\cdot(p_1-t)$ would have to be divisible by $\mathbf q(p_1-t)$.) So Lemma~\ref{count} holds over $\C$, with complex dimensions, for all subfamilies of $P$ and of $Q$, at points $p$ where the functions $K(P_i,\cdot)$ that are used are regular. We call $K(P_i,\cdot)$, as a function on $\C^m$, the \emph{function of $i$}. Its poles are the four hypersurfaces
+\[
+E_{P'e}=\{\mathbf q(p_e-P')=0\}\qquad(P'\text{ a point of }P_i,\ e=1,2).
+\]
+For different $i$ they are different, so an irreducible hypersurface is a pole of the function of $i$ for at most one $i$. We use only $4d$ of the indices in $A$, and call this set $A$ again.
+
+The following remark is used several times. \emph{Let $H\subset\C^m$ be an irreducible hypersurface and $J\subset A$ a set of indices whose functions have no pole along $H$. If $|J|>2d$, then $\Phi_{P_J}$ restricted to $H$ has rank $2d-1$ at general points of $H$.} For the points where $\Phi_{P_J}$ is not immersive have dimension at most $4d-1-|J|<2d-1$, or lie on the diagonal, which has dimension $d<2d-1$.
+
+\emph{Step 1. $\varphi$ is a rational map $\C^m\dashrightarrow\Sym^2(\C^d)$, dominant and generically finite.} Let $X$ be the Zariski closure of the image of $\Phi_P$. It is also that of $\Phi_Q$, as $\Phi_P=\Phi_Q\circ\varphi$ on a real open set $U$, and $U$ and $\varphi(U)$ are Zariski dense. By Lemma~\ref{count}(i), $\Phi_Q$ induces a generically injective map $\Sym^2(\C^d)\to X$. So this map is birational, and $\varphi=\Phi_Q^{-1}\circ\Phi_P$.
+
+\emph{Step 2. The entries of $\varphi$ can be ordered such that $\varphi_1,\varphi_2:\C^m\to\C^d$ are polynomial maps.} Let $\overline X$ be the quadric $\{(x_0:B:a)\in\mathbb P^{d+1}:x_0a=\mathbf q(B)\}$. It contains $\C^d$ as the part $x_0=1$, $B=x$, $a=\mathbf q(x)$. For $Q'\in\C^d$ let $\ell_{Q'}(x_0:B:a)=a-2B\cdot Q'+x_0\mathbf q(Q')$. Then $1/\mathbf q(x-Q')=x_0/\ell_{Q'}$. As a rational map to the projective variety $\Sym^2(\overline X)$, $\varphi$ is defined at general points of every hypersurface. Suppose that on an irreducible hypersurface $H$ the value is $\{\xi_1,\xi_2\}$, where $\xi_1$ has $x_0=0$. The points of $\overline X$ with $x_0=0$ form a set of dimension $d-1$. For such a point the equation $a=2B\cdot Q'$ is a proper condition on $Q'$ (it has no solution if $B=0$). As $Q$ is general, each such point satisfies it for points $Q'$ of at most $d-1$ of the pairs $Q_i$. For all other $i$ the terms of $\xi_1$ in $K(Q_i,\varphi)$ are zero on $H$.
+
+Suppose that $\xi_2$ is finite at general points of $H$. If the function of $i$ has no pole along $H$, and the terms of $\xi_1$ are zero, but $\xi_2(H)$ lies on the cone of a point of $Q_i$, then two poles cancel, and $\xi_2(H)$ lies on the cones of both points of $Q_i$. This is a condition of codimension $2$ on $Q_i$ for a given $\xi_2\in\C^d$, so it happens for at most $d/2$ indices. So for a set $J$ of at least $4d-(d-1)-1-\frac d2=\frac{5d}2$ indices $K(P_i,\cdot)=F_{Q_i}(\xi_2)$ on $H$, with both sides regular. So $\Phi_{P_J}$ has rank at most $d$ on $H$. By the remark it has rank $2d-1>d$, a contradiction. Suppose now that $\xi_2$ also has $x_0=0$. Then for at least $4d-2(d-1)-1=2d+1$ indices $K(P_i,\cdot)=0$ on $H$, again a contradiction to the remark.
+
+So the entries of $\varphi_1+\varphi_2$ and of $\varphi_1\varphi_2\T+\varphi_2\varphi_1\T$ have no poles, and they are polynomials. For the difference $\Delta=\varphi_1-\varphi_2$ also the products $\Delta_i\Delta_j$ are polynomials.
+
+\emph{There is no hypersurface $H$ on which $\varphi_1=\varphi_2$.} Let $x$ be the common value. Then $x(H)\subset\C^d$ lies on a cone of a point of $Q_i$ for at most $d$ indices $i$. For at least $4d-d-1=3d-1$ indices $K(P_i,\cdot)=2F_{Q_i}(x)$ on $H$, so the rank on $H$ is at most $d$, against the remark.
+
+If an irreducible polynomial $\pi$ has odd multiplicity in one nonzero $\Delta_i^2$, then by $\Delta_i^2\Delta_j^2=(\Delta_i\Delta_j)^2$ it has odd multiplicity in every nonzero $\Delta_j^2$. So $\Delta=0$ on $\{\pi=0\}$, which was just excluded. So each $\Delta_i^2$ is the square of a polynomial. Choose such a root $\Delta_i$ for one $i$ with $\Delta_i^2\ne0$. Then the other $\Delta_j=(\Delta_i\Delta_j)/\Delta_i$ are rational functions whose squares are squares of polynomials, so they are polynomials. This proves Step 2. On $U$ the values of $\varphi$ are real, so $\Delta_i\Delta_j$ is real and $\Delta_i^2\ge0$ there. So $\varphi_1$ and $\varphi_2$ are real on $U$.
+
+\emph{Step 3. The cones correspond.} For a point $Q'$ of a $Q_i$, $i\in A$, and $b\in\{1,2\}$ let $\nu_{Q'b}=\mathbf q(\varphi_b-Q')$. This is a polynomial, and it is not constant, since $\varphi$ is dominant. Let $H$ be an irreducible component of $\{\nu_{Q'b}=0\}$, and let $e\le 2d-1$ be the dimension of the closure of $(\varphi_1,\varphi_2)(H)$ in $\C^m$.
+
+Let $I$ be the set of all $j\in A$ whose function has no pole along $H$, although one of the four polynomials $\nu_{Q''b'}$, $Q''$ a point of $Q_j$, is zero on $H$. For $j\in I$ at least two of the four are zero on $H$, as a single one would give a pole. For a given point $(x_1,x_2)$ with $x_1\ne x_2$ two different equations $\mathbf q(x_{b'}-Q'')=0$ are a condition of codimension $2$ on $Q_j$. This is clear if the two points $Q''$ are different. If $Q''$ is the same, then $\mathbf q(x_1-Q'')=\mathbf q(x_2-Q'')=0$ is the intersection of an irreducible cone with a hyperplane. As $Q$ is general, the points $(x_1,x_2)$ with such conditions for all $j\in I$ have dimension at most $2d-2|I|$. So $e\le2d-2|I|$. Let $J$ be $A$ without $I$ and without the index, if there is one, whose function has a pole along $H$. Then $|J|\ge4d-(d-\frac e2)-1\ge3d-1$, and $\Phi_{P_J}=\Phi_{Q_J}\circ\varphi$ on $H$, with both sides regular. By the remark this has rank $2d-1$ on $H$. So $e=2d-1$.
+
+So the closure of $\varphi(H)$ is a hypersurface in $\{(x_1,x_2):\mathbf q(x_b-Q')=0\}$. This is irreducible, so the two are equal. So no other $\nu_{Q''b'}$, for any point $Q''$ of any $Q_j$ and $b'=1,2$, is zero on $H$. So $K(P_i,\cdot)=K(Q_i,\varphi)$ has a pole along $H$, whose order is $k$ times the multiplicity of $H$ in $\nu_{Q'b}$. But the poles of $K(P_i,\cdot)$ are the four $E_{P'e}$, of order $k$. So each of the four polynomials $\nu_{Q'b}$ of the index $i$ is a constant times a product of different polynomials $\mathbf q(p_e-P')$, with at least one factor, and no factor occurs in two of them. There are four such factors, so $\nu_{Q'b}=c\,\mathbf q(p_e-P')$ for a bijection $(Q',b)\leftrightarrow(P',e)$. Comparing the polar parts along $E_{P'e}$ gives $c^k=1$. On $U$ both sides are real and not negative, so $c=1$. So $|\varphi_b(p)-Q'|=|p_e-P'|$ on $U$. This is \eqref{spheres}, and the rest of Step 3 in Section~\ref{sec:one} completes the proof of Theorem~\ref{all}(c).\qed
+
+\section{Known points: the partially ambiguous setting}\label{sec:anchors}
+Now some points $t_1,\dots,t_k$, the \emph{anchors}, are known, and we look for a pair $(x,y)$ from the numbers $F_{x,y}(t_i)=|t_i-x|^\alpha+|t_i-y|^\alpha$. The authors call this the partially ambiguous setting. For $d=3$ and general data they proved that six anchors leave finitely many solutions if $\alpha<0$ is rational \cite[Theorem~1]{CDHKK}, and they sketched this for $\alpha>2$ (Remark~2). They conjectured that seven anchors leave only $(x,y)$ and $(y,x)$, for $\alpha=-2$ (Conjecture~1) and, in terms of loci, for rational $\alpha<0$ or $\alpha>2$ (Discussion).
+
+\begin{theorem}\label{anchors}
+Let $d\ge2$, let $\alpha\ne0,2$ be real, and let $x^*,y^*\in\R^d$ be any two points. For general $(t_1,\dots,t_k)\in(\R^d)^k$ the equations $F_{x,y}(t_i)=F_{x^*\!,y^*}(t_i)$, $1\le i\le k$, have
+\begin{enumerate}
+\item[(a)] only finitely many solutions $(x,y)$ if $k\ge2d$;
+\item[(b)] only the solutions $(x^*,y^*)$ and $(y^*,x^*)$ if $k\ge2d+1$ \textup{(}for $d=3$ and rational $\alpha$: Zixuan He \textup{\cite{ZHe}} and Adam Henriksson \textup{\cite{He}}, see below\textup{)}.
+\end{enumerate}
+\end{theorem}
+For $\alpha<0$ the anchors have to be different from $x^*$, $y^*$, $x$ and $y$. The same is true if $x^*,y^*$ are general too, since the exceptional set in all variables is definable, and its fibres over $(x^*,y^*)$ have dimension less than $dk$.
+\begin{proof}
+For $(x,y)\not\sim(x^*,y^*)$ let $S(x,y)$ be the set of all $t$ with $F_{x,y}(t)=F_{x^*\!,y^*}(t)$. The difference is analytic on $\R^d$ without at most four points, which is connected, and by Lemma~\ref{facts}(i) it is not identically zero. So $\dim S(x,y)\le d-1$. The set of all $(x,y,t_1,\dots,t_k)$ with $(x,y)\not\sim(x^*,y^*)$ and all $t_i\in S(x,y)$ has dimension at most $2d+k(d-1)=kd+(2d-k)$. For $k=2d+1$ its projection to $(t_1,\dots,t_k)$ has dimension less than $kd$. For $k=2d$ the fibres over general $(t_1,\dots,t_k)$ have dimension $0$, so they are finite. More anchors only remove solutions.
+\end{proof}
+
+\emph{Credit.} Part (b) for $d=3$ was proved before in two preprints, and with it Conjecture~1 of the authors: by Zixuan He on 3~December 2026 for rational $\alpha<0$ and $\alpha>2$ (according to the abstract, which is all we have read) \cite{ZHe}, and by Adam Henriksson on 4~December 2026 for all rational $\alpha\ne0,2$ \cite{He}, with the same count. (This is not O.~Henriksson, who is one of the authors of \cite{CDHKK}.) The method is a case of the Finite Witness Theorem of T.~Amir, S.~J.~Gortler, I.~Avni, R.~Ravina and N.~Dym \cite[Theorem~A.2]{AGARD}: from Lemma~\ref{facts}(i) it gives (b) directly. We add part (a) for $0<\alpha<2$, by the same count. This answers the second half of the authors' question for six known points: \emph{yes for $0<\alpha<2$, and no for $\alpha=2$.} For $\alpha=2$ we have $F_{x,y}(t)=2\,|t-\tfrac12(x+y)|^2+\tfrac12|x-y|^2$. So if $x^*\ne y^*$, all pairs with the same midpoint and the same distance are solutions, for any number of anchors.
+
+\section{Programs, earlier work and status}\label{sec:status}
+\emph{Programs.} \file{check/run.sh} takes less than a minute and needs only Python. \file{check/ranks.py} computes \eqref{cert} for $d=2,\dots,8$. As a test, it also computes the rank of the derivative of $\psi$ itself modulo $L$ for $d=2,3$ and small even exponents. For $n=12$ and $d=3$ it is $66$, and for $\alpha=2$ it is $42$, the number that the authors also found (Remark~4). \file{check/second\_solutions.py} proves Proposition~\ref{second} with integers and outward rounding. Both programs have to refuse data with planted errors. Three other AI sessions computed \eqref{cert} with their own programs and other primes, one for $d\le8$, one for $d\le3$ and one for $d=3$. The last one also proved the second solutions for $\alpha=-2$ and $\alpha=4$ again, with exact fractions. The second solutions for $\alpha=-2$ and $\alpha=1$ were also checked with Newton's method and $60$ digits. Random searches in floating point for $d=3$, $n=13$, $\alpha=4,6$ found no second solution, which proves nothing.
+
+\emph{Earlier work.} See Sections~\ref{sec:intro} and \ref{sec:anchors}. A public collection of Google DeepMind \cite{DM} contains a version of \cite{CDHKK} in Lean~4. By its description, which is all we have read, it proves the authors' finiteness theorems and states Conjecture~1 as an open proposition. On 23~December 2026 a few searches in DataCite, zbMATH, a list of papers that cite \cite{CDHKK}, and the web found nothing on other exponents or on uniqueness in the fully ambiguous setting. arXiv and Crossref could not be searched.
+Two more preprints of Adam Henriksson on Zenodo, on rational distances to nine points (\href{https://doi.org/10.5281/zenodo.25138119}{10.5281/zenodo.25138119}) and on independent distances in drawings of planar graphs (\href{https://doi.org/10.5281/zenodo.25367756}{10.5281/zenodo.25367756}), are about other questions. We used the journal version of \cite{CDHKK}. We have not looked at the versions on arXiv, also not at later ones, and they may differ. We make no claim to be the first.
+
+\emph{Status.} The notes behind this paper were refereed by a separate AI session. It found no gap in the theorems, asked for several additions, which are included, and found the second solutions of Section~\ref{sec:twelve}. When the paper was written, every step was proved again, and no step failed. Then a further AI session refereed the text of the paper. It checked every proof line by line, found no gap, and asked for small additions, which are included. Nothing is checked in Lean. No peer review, no human expert.
+
+\emph{Use of AI.} The proofs, the programs, the search for earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AGARD} T. Amir, S. J. Gortler, I. Avni, R. Ravina, N. Dym, \emph{Neural injective functions for multisets, measures and graphs via a finite witness theorem}, NeurIPS 2023, \href{https://arxiv.org/abs/2306.06529}{arXiv:2306.06529}.
+\bibitem{BKSU} A. Belyaeva, K. Kubjas, L. J. Sun, C. Uhler, \emph{Identifying 3D genome organization in diploid organisms via Euclidean distance geometry}, SIAM J. Math. Data Sci. \textbf{4} (2022), 204--228. Cited from \cite{CDHKK}, not read here.
+\bibitem{CDHKK} D. Cifuentes, J. Draisma, O. Henriksson, A. Korchmaros, K. Kubjas, \emph{3D genome reconstruction from partially phased Hi-C data}, Bull. Math. Biol. \textbf{86} (2024), article 33, \href{https://doi.org/10.1007/s11538-024-01263-7}{doi:10.1007/s11538-024-01263-7}, \href{https://arxiv.org/abs/2301.11764}{arXiv:2301.11764}.
+\bibitem{CMNT} J. Cruickshank, F. Mohammadi, A. Nixon, S. Tanigawa, \emph{Identifiability of points and rigidity of hypergraphs under algebraic constraints}, \href{https://arxiv.org/abs/2305.18990}{arXiv:2305.18990} (2023), version 2 of January 2024.
+\bibitem{vdD} L. van den Dries, \emph{Tame topology and o-minimal structures}, Cambridge Univ. Press, 1998.
+\bibitem{DM} Google DeepMind, a version of \cite{CDHKK} in Lean~4, folder \file{arxiv/2301.11764} of \href{https://github.com/google-deepmind/formal-papers-2023}{\texttt{github.com/google-deepmind/formal-papers-2023}}.
+\bibitem{He} Adam Henriksson, \emph{Seven generic anchors determine an ambiguous homolog pair: a proof of the seven-anchor conjecture for partially phased Hi-C data}, preprint, Zenodo, 4 December 2026, \href{https://doi.org/10.5281/zenodo.24809997}{doi:10.5281/zenodo.24809997}.
+\bibitem{ZHe} Zixuan He, \emph{Seven generic anchor readings determine the ambiguous unordered pair}, preprint, Zenodo, 3 December 2026, \href{https://doi.org/10.5281/zenodo.24766715}{doi:10.5281/zenodo.24766715}. Abstract read only.
+\bibitem{Pi} A. Pillay, \emph{On groups and fields definable in o-minimal structures}, J. Pure Appl. Algebra \textbf{53} (1988), 239--255.
+\bibitem{Wi} A. J. Wilkie, \emph{Model completeness results for expansions of the ordered field of real numbers by restricted Pfaffian functions and the exponential function}, J. Amer. Math. Soc. \textbf{9} (1996), 1051--1094.
+\end{thebibliography}
+\end{document}

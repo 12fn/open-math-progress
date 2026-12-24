@@ -1,0 +1,4 @@
+forward 3x6: shortest lost game 29 drops, for example 312121/121212/212121 (32042685 positions, largest level 8313431)
+back 5x6 weight 48: 9 lost boards up to symmetry, the empty board is reached: POSSIBLE (2399920 positions)
+back 6x8 weight 74: 12 lost boards up to symmetry, all lines of play die at weight 62: NOT POSSIBLE (5425 positions)
+back 8x8 weight 98: 10 lost boards up to symmetry, all lines of play die at weight 86: NOT POSSIBLE (5285 positions)

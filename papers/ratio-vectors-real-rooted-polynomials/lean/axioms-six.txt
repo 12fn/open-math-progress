@@ -1,0 +1,6 @@
+'RatioSix.zeros_isRatioVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioSix.exists_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioSix.ratio_vector_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioSix.not_conjecture_2_2_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioSix.ratio_vector_six_not_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioSix.ratio_vector_six_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]

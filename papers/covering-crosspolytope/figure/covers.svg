@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>Left: a diamond covered by four diamonds of half the size. Right: an octahedron, its six vertices and its eight face centres</title>
+<rect width="800" height="340" fill="white"/>
+<path d="M255.0,90.0 L190.0,25.0 L125.0,90.0 L190.0,155.0 Z" fill="#dddddd" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M255.0,220.0 L190.0,155.0 L125.0,220.0 L190.0,285.0 Z" fill="#dddddd" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M320.0,155.0 L255.0,90.0 L190.0,155.0 L255.0,220.0 Z" fill="#bbbbbb" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M190.0,155.0 L125.0,90.0 L60.0,155.0 L125.0,220.0 Z" fill="#bbbbbb" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M320.0,155.0 L190.0,25.0 L60.0,155.0 L190.0,285.0 Z" fill="none" stroke="black" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="320.0" cy="155.0" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="190.0" cy="25.0" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="60.0" cy="155.0" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="190.0" cy="285.0" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="255.0" cy="90.0" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="255.0" cy="220.0" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="125.0" cy="90.0" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="125.0" cy="220.0" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="190.0" cy="155.0" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<text x="190.0" y="323.0" font-size="16" text-anchor="middle">4 to 8 copies: ratio 1/2</text>
+<path d="M636.8,126.4 L720.0,155.0" fill="none" stroke="black" stroke-width="0.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M636.8,126.4 L460.0,155.0" fill="none" stroke="black" stroke-width="0.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M636.8,126.4 L590.0,25.0" fill="none" stroke="black" stroke-width="0.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M636.8,126.4 L590.0,285.0" fill="none" stroke="black" stroke-width="0.8" stroke-dasharray="5 4" stroke-linejoin="round"/>
+<path d="M543.2,183.6 L720.0,155.0" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M543.2,183.6 L460.0,155.0" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M543.2,183.6 L590.0,25.0" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M543.2,183.6 L590.0,285.0" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M720.0,155.0 L590.0,25.0" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M720.0,155.0 L590.0,285.0" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M460.0,155.0 L590.0,25.0" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M460.0,155.0 L590.0,285.0" fill="none" stroke="black" stroke-width="2.2" stroke-linejoin="round"/>
+<path d="M648.9,188.8 L648.9,102.1" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M617.7,121.2 L648.9,102.1" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M617.7,207.9 L648.9,188.8" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M617.7,207.9 L617.7,121.2" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M562.3,102.1 L648.9,102.1" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M562.3,188.8 L648.9,188.8" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M562.3,188.8 L562.3,102.1" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M531.1,121.2 L617.7,121.2" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M531.1,121.2 L562.3,102.1" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M531.1,207.9 L617.7,207.9" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M531.1,207.9 L562.3,188.8" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<path d="M531.1,207.9 L531.1,121.2" fill="none" stroke="black" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="720.0" cy="155.0" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="460.0" cy="155.0" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="636.8" cy="126.4" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="543.2" cy="183.6" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="590.0" cy="25.0" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="590.0" cy="285.0" r="4.5" stroke="black" stroke-width="1.4" fill="black"/>
+<circle cx="648.9" cy="102.1" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="648.9" cy="188.8" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="617.7" cy="121.2" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="617.7" cy="207.9" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="562.3" cy="102.1" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="562.3" cy="188.8" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="531.1" cy="121.2" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<circle cx="531.1" cy="207.9" r="4.5" stroke="black" stroke-width="1.4" fill="white"/>
+<text x="590.0" y="323.0" font-size="16" text-anchor="middle">6 to 9 copies: ratio 2/3</text>
+</svg>

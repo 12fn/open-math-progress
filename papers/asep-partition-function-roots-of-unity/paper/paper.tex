@@ -1,0 +1,366 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\qbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\inv}{\mathrm{inv}}
+\newcommand{\md}{\,\mathrm{mod}\,}
+
+\title[The two-species open exclusion process at roots of unity]{The partition function of the two-species open exclusion process at roots of unity}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/asep-partition-function-roots-of-unity}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+The stationary weights of the two-species exclusion process with open boundaries are polynomials in four boundary rates $\alpha,\beta,\gamma,\delta$ and the hopping parameter $q$. We treat them as formal polynomials and put $q$ equal to a root of unity of order $L$, which is not a physical hopping rate. For equal boundary rates, and for four rates in natural families, we determine exactly when the sum of all weights, the partition function, vanishes identically. It can vanish although no single weight does. In one kind of family it vanishes either together with all single weights or exactly $L$ system sizes earlier. The first of these early zeros has a simple reason: at certain sizes the total is one weight times a $q$-binomial coefficient and a product, and the $q$-binomial coefficient is zero. That the total vanishes in the stated cases can be read off a known formula. The converse and the comparison with the single weights are the work done here. We also state when all single weights vanish. This is a short consequence of published formulas, and it contains a conjecture of Laborde-Zubieta (2017) for $q=-1$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+\subsection*{The weights} In the two-species exclusion process each site of a row is empty (letter $E$), or carries a light particle ($A$) or a heavy particle ($D$). Neighbouring letters are exchanged at random, with rate $1$ if the heavier one moves to the right and with rate $q$ if it moves to the left. Heavy particles enter and leave at the left end with rates $\alpha,\gamma$ and leave and enter at the right end with rates $\beta,\delta$. Light particles stay in the row. For a word $w$ with $r$ letters $A$ and $n$ letters $D$ or $E$, Corteel, Mandelshtam and Williams \cite{CMW} define a polynomial $p(w)$ in $\alpha,\beta,\gamma,\delta,q$ with nonnegative integer coefficients, a sum over fillings called rhombic staircase tableaux. The stationary probability of $w$ is $p(w)$ divided by the sum of the weights $p(w')$ of all words $w'$ with the same $n$ and $r$. For example
+\begin{equation}\label{ex}
+ p(DA)=\alpha\beta+\alpha\delta q+\alpha q+\delta q^2,\qquad p(AD)=\alpha\delta+\gamma\delta q+\alpha+\delta q .
+\end{equation}
+We write $|w|_D$ for the number of letters $D$ in $w$ and study the \emph{total} with fugacity $\xi$,
+\[
+ Z_{n,r}(\xi)=\sum_w p(w)\,\xi^{|w|_D}\qquad\text{(all words with $n$ letters $D$, $E$ and $r$ letters $A$)}.
+\]
+For $\xi=1$ this is the partition function.
+
+\subsection*{What the results are about} \emph{The weights are formal polynomials here.} If the rates and $\xi$ are positive and $q\ge0$, then no total vanishes, since the coefficients are nonnegative. The results concern values outside this physical range: $q$ is a complex root of unity, and the rates are arbitrary nonzero complex numbers. \emph{``Vanishes'' means: vanishes identically in the free rates of the stated family}, not only at single values.
+
+Unless stated otherwise, $q$ is a root of unity of order $L\ge2$, $n\ge1$, $r\ge0$ and $R=r\md L$, with $0\le x\md L<L$.
+
+\begin{theorem}[equal rates]\label{equal}
+Let $\alpha=\beta=\gamma=\delta$. The total $Z_{n,r}(1)$ vanishes for every value of the common rate if and only if
+\begin{enumerate}
+\item[(i)] $L$ is even, and $n\ge L+1-2R$ if $R\le L/2$, respectively $n\ge2L+1-2R$ if $R>L/2$; or
+\item[(ii)] $L$ is odd, $R\ge1$ and $(1-R)\md L\le(n+r)\md L\le R-1$.
+\end{enumerate}
+In these cases $Z_{n,r}(\xi)=0$ for all $\xi$. All single weights vanish for every value of the common rate if and only if $L$ is even, and $n\ge L+1-2R$ if $R\le L/2$, respectively $n\ge3L+1-2R$ if $R>L/2$.
+\end{theorem}
+
+So for even $L$ the total vanishes from some size on, and for $R>L/2$ it does so exactly $L$ steps before the single weights. For odd $L$ the total vanishes periodically in $n$ or never. For $r=1$ and odd $L$ it vanishes if and only if $L$ divides $n+1$. Table~\ref{tab:equal} shows two orders. For $r=0$ the condition is that $L$ is even and $n\ge L+1$. That the total vanishes there is known \cite[Remark 4.12]{CSSW}.
+
+\begin{table}[ht]
+\small
+\newcommand{\w}{$\bullet$}\renewcommand{\t}{$\circ$}\newcommand{\x}{$\cdot$}
+\begin{tabular}{c@{\quad}*{10}{c}}
+\toprule
+$L=4$, $n=$&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+$r=0$&\x&\x&\x&\x&\w&\w&\w&\w&\w&\w\\
+$r=1$&\x&\x&\w&\w&\w&\w&\w&\w&\w&\w\\
+$r=2$&\w&\w&\w&\w&\w&\w&\w&\w&\w&\w\\
+$r=3$&\x&\x&\t&\t&\t&\t&\w&\w&\w&\w\\
+\bottomrule
+\end{tabular}\qquad
+\begin{tabular}{c@{\quad}*{10}{c}}
+\toprule
+$L=5$, $n=$&1&2&3&4&5&6&7&8&9&10\\
+\midrule
+$r=1$&\x&\x&\x&\t&\x&\x&\x&\x&\t&\x\\
+$r=2$&\x&\x&\x&\x&\x&\x&\x&\x&\x&\x\\
+$r=3$&\x&\x&\x&\x&\x&\x&\x&\x&\x&\x\\
+$r=4$&\x&\x&\t&\t&\x&\x&\x&\t&\t&\x\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\caption{Equal rates, $q$ of order $4$ and $5$. $\bullet$: all weights vanish for every rate. $\circ$: the total vanishes for every rate, but not all weights do. $\cdot$: the total does not vanish identically.}\label{tab:equal}
+\end{table}
+
+For four different rates we use the parameters $a,b,c,d$ of Askey--Wilson type of Uchiyama, Sasamoto and Wadati \cite{USW}. For $q\ne1$ and nonzero rates let $a,c$ be the roots of $\alpha X^2-(1-q-\alpha+\gamma)X-\gamma$ and $b,d$ the roots of $\beta X^2-(1-q-\beta+\delta)X-\delta$. Then
+\begin{equation}\label{par}
+ \alpha=\frac{1-q}{(1+a)(1+c)},\quad\beta=\frac{1-q}{(1+b)(1+d)},\quad\gamma=-ac\,\alpha,\quad\delta=-bd\,\beta,\quad abcd=\frac{\gamma\delta}{\alpha\beta}.
+\end{equation}
+The first polynomial has the value $1-q\ne0$ at $X=-1$, so $a,c\ne-1$, and in the same way $b,d\ne-1$. Conversely, all $a,b,c,d$ other than $0,-1$ occur. The names $a,c$ may be exchanged, and so may $b,d$. For nonzero $\tau,\sigma$ the \emph{family} $ab=\tau$, $cd=\sigma$ consists of all nonzero rates that have parameters with this property.
+
+\begin{theorem}[four rates]\label{four}
+Let $i,j,e$ be integers, $p=(i-r)\md L$ and $p'=(j-r)\md L$.
+\begin{enumerate}
+\item[(a)] On the family $ab=q^{-i}$, $cd=q^{-j}$ the total $Z_{n,r}(1)$ vanishes if and only if
+\[
+ n\ge\begin{cases}p+p'+1&\text{if }p+p'+R\le2L-2,\\p+p'+1-L&\text{if }p+p'+R\ge2L-1.\end{cases}
+\]
+All single weights vanish on this family if and only if $n\ge p+p'+1$.
+\item[(b)] On the hypersurface $\alpha\beta=q^e\gamma\delta$ the total $Z_{n,r}(1)$ vanishes if and only if $R\ge1$ and
+\[
+ (1+e-R)\md L\ \le\ (n+r)\md L\ \le\ R-1 .
+\]
+There is no $n$ for which all single weights vanish on this hypersurface.
+\item[(c)] On a family $ab=\tau$, $cd=\sigma$ in which $\tau$ and $\sigma$ are not both powers of $q$, the total $Z_{n,r}(1)$ vanishes if and only if $\tau\sigma=q^{-e}$ for an integer $e$ with the property in \textup{(b)}.
+\end{enumerate}
+In all these cases, if $Z_{n,r}(1)$ vanishes, then so does $Z_{n,r}(\xi)$ for every $\xi$.
+\begin{enumerate}
+\item[(d)] For $\xi=1$ the rules for the total in \textup{(a)} and \textup{(c)} also hold on the families $ac=\tau$, $bd=\sigma$, that is, for all rates with $\gamma=-\tau\alpha$ and $\delta=-\sigma\beta$. For $\tau=\sigma$ they also hold on the smaller family $\alpha=\beta$, $\gamma=\delta=-\tau\alpha$.
+\end{enumerate}
+\end{theorem}
+
+Since $b$ and $d$ may be exchanged, the family $ad=\tau$, $bc=\sigma$ is the same set of rates as $ab=\tau$, $cd=\sigma$. If $L$ divides $r$, the second case in (a) does not occur. Here the numbers are complex. The converse needs characteristic $0$ (Remark~\ref{char}).
+
+\subsection*{What is known and what is added} There is a closed formula for $Z_{n,r}(\xi)$, equation \eqref{T} below, due to Stanton \cite[Theorem 6.3]{CW} and to Cho, D.~Kim, J.~S.~Kim, Lee, Liu and Song \cite[Theorem 4.15]{Cho}, after \cite[Theorem 1.13]{CSSW} for $r=0$. \emph{The vanishing half of Theorems~\ref{equal} and~\ref{four} is a direct reading of this formula: every term is zero.} The work is the exact rule for this (Lemma~\ref{cs}), the converse, that is, that nothing else cancels, and the comparison with the single weights. The statements on single weights follow from Proposition~\ref{weights}, which is a short consequence of published formulas. Details are in Section~\ref{sec:known}. \emph{We found no earlier statement of Theorems~\ref{equal} and~\ref{four}.}
+
+\subsection*{Status} The proofs are by hand and rest on quoted theorems, above all \eqref{rel} and \eqref{T}. Two AI referees worked with separate programs. The first checked the notes behind this paper, the second an earlier version of this text. Neither found an error in the theorems. They asked for corrections, which are made and have not been refereed again. The second referee had no access to the thesis \cite{LZ}. Another AI session compared the quotations from it a second time. Nothing has been checked in Lean or another proof assistant, there was no peer review, and no human expert has reviewed it.
+
+\section{Tools}\label{sec:tools}
+\subsection*{Relations} Put $N=n+2r$, so a letter $A$ counts twice, and $\lambda_N=\alpha\beta-q^{N-1}\gamma\delta$. (In the sources $N$ is often the number $n+r$ of sites.) For all words $X,Y$, with $N$ always taken for the longest word in the line,
+\begin{equation}\label{rel}
+\begin{aligned}
+ p(XDEY)&=q\,p(XEDY)+\lambda_N\bigl(p(XDY)+p(XEY)\bigr),\\
+ p(XDAY)&=q\,p(XADY)+\lambda_N\,p(XAY),\qquad&\beta\,p(XD)&=\delta\,p(XE)+\lambda_N\,p(X),\\
+ p(XAEY)&=q\,p(XEAY)+\lambda_N\,p(XAY),&\alpha\,p(EX)&=\gamma\,p(DX)+\lambda_N\,p(X),
+\end{aligned}
+\end{equation}
+and $p(A^r)=1$. This is \cite[Theorems 5.4, 6.3(3) and 7.1]{CMW}, with $u=1$. We use \eqref{rel} only as identities between the fixed polynomials $p(w)$. At values with $\lambda_N=0$ the relations alone do not determine them.
+
+\begin{lemma}[Laborde-Zubieta {\cite[(27), (28), p.~101]{LZ}}]\label{rec}
+For $n\ge1$, $p(w)$ is a combination, with polynomial coefficients, of weights of words with the same $r$ and with $n-1$ letters $D$ or $E$. So if all weights for $(n,r)$ vanish at some point, then so do all weights for $(n',r)$, $n'>n$.
+\end{lemma}
+\begin{proof}
+Take a letter $D$ of $w$. Move it to the right end, change it to $E$, move this $E$ to the left end, change it to $D$, and move it back to its place, always by \eqref{rel}. The letter passes every other letter $D$ or $E$ once with a factor $q$, and every $A$ twice. Hence $\alpha\beta\,p(w)=\gamma\delta q^{N-1}p(w)+\lambda_N\cdot(\dots)$, where the dots stand for a combination as claimed. The polynomial $\lambda_N$ is not zero and cancels. If $w$ has no $D$, start with a letter $E$ and go around in the other direction.
+\end{proof}
+
+\subsection*{The total} Let $(x)_k=\prod_{t=0}^{k-1}(1-xq^t)$, let $\qbin mk$ be the $q$-binomial coefficient, a polynomial in $q$, and let $h_m$ be the complete homogeneous symmetric polynomial of degree $m$. For $q\ne0,1$ and nonzero $\xi$ and rates,
+\begin{equation}\label{T}
+\begin{aligned}
+ Z_{n,r}(\xi)=\Bigl(\frac{\alpha\beta}{1-q}\Bigr)^{\!n}\sum_{s=0}^n&\Bigl(-\frac\xi a\Bigr)^{\!s}q^{-rs-\binom s2}\qbin{r+s}s(abq^r)_s\Bigl(\frac{acq^r}\xi\Bigr)_{\!s}(adq^r)_s\\[-2pt]
+ &\cdot(abcdq^{2r+s})_{n-s}\,h_{n-s}(y_0,\dots,y_{r+s}),\qquad y_i=1+\xi+aq^i+\frac\xi{aq^i}.
+\end{aligned}
+\end{equation}
+This is Theorem 4.15 of \cite{Cho} for the partition $(n,0^r)$. There the total is divided by $\lambda_{2r+1}\cdots\lambda_{2r+n}=(\alpha\beta)^n(abcdq^{2r})_n$. The formula is proved for generic parameters. Only $a$, $\xi$, $q$, $1-q$ and $1+a,\dots,1+d$ occur in denominators. So both sides are rational functions without a pole at roots of unity, and \eqref{T} holds there too.
+
+\begin{remark}[the form of Stanton's formula]\label{print}
+Writing $h_{N-k}(y_0,\dots,y_k)=\sum_{j=0}^k y_j^N/\prod_{i\ne j}(y_j-y_i)$ and $y_j-y_i=a(q^j-q^i)(1-\xi/(a^2q^{i+j}))$, one obtains from \eqref{T} for generic parameters, with $k=r+s$ and here $N=n+r$ as in \cite{CW},
+\[
+ Z_{n,r}(\xi)=\frac{\prod_{i=2r}^{N+r-1}(\alpha\beta-\gamma\delta q^i)}{(1-q)^{N-r}}\,\frac{G_N}{G_r},\qquad
+ G_M=\sum_{k=r}^M\sum_{j=0}^k\frac{F_k\;q^{k-j^2}(a^2/\xi)^{-j}\,y_j^M}{(q,\xi q^{1-2j}/a^2)_j\,(q,a^2q^{2j+1}/\xi)_{k-j}},
+\]
+\[
+ F_k=\qbin kr\frac{(abq^r,acq^r/\xi,adq^r)_{k-r}}{(abcd)_{k+r}},\qquad (x,x',\dots)_k=(x)_k(x')_k\cdots .
+\]
+This is Theorem 6.3 of \cite{CW}, up to factors that do not depend on $k$ and cancel. For $r=0$ it is Theorem 1.13 of \cite{CSSW}.\footnote{In version 3 of arXiv:1505.00843, p.~20, the denominator of $F$ is printed as $(abcdq;q)_{k+r}$ and the factor $(a^2/\xi)^{-j}$ as $a^{-2j}$. In Corollary 6.2 on the same page the parameters should be $a/\sqrt\xi,\ b\sqrt\xi,\ c/\sqrt\xi,\ d\sqrt\xi$, as in \cite[p.~19]{Cho}; there $\sqrt\xi$ and $1/\sqrt\xi$ are exchanged. We have not seen the published version. The form given here agrees with the list of all tableaux for ten sizes $(n,r)$, $n+r\le4$, at random rational points with $\xi=1$ and with $\xi\ne1$. The printed form does not, and with only the first change it agrees for $\xi=1$ only.}
+\end{remark}
+
+\subsection*{Singular sizes} If $\lambda_N=0$, then \eqref{rel} has no lower terms, and all weights are proportional. This is the detailed balance case: for $r=0$ and probabilities the product form is in Enaud and Derrida \cite[(5.8)--(5.10)]{ED} and Bryc and \'Swieca \cite[Proposition 1]{BS}. We need the polynomials themselves.
+
+\begin{proposition}\label{line}
+Let the rates and $q$ be nonzero and $\alpha\beta=q^{N-1}\gamma\delta$, $N=n+2r$. Then every weight for $(n,r)$ is a nonzero multiple of $p(E^nA^r)$. Moreover
+\begin{align}
+ Z_{n,r}(\xi)&=\qbin{n+r}r\;\prod_{i=r}^{r+n-1}\Bigl(1+\frac{\xi\alpha}{q^i\gamma}\Bigr)\;p(E^nA^r),\label{prod}\\
+ p(E^nA^r)&=\Bigl(\frac{\alpha\beta c}{1-q}\Bigr)^{\!n}(abq^r)_n(adq^r)_n\qquad(q\ne1).\label{first}
+\end{align}
+\end{proposition}
+\begin{proof}
+Let $w$ have $k$ letters $D$ and $n-k$ letters $E$, and let $\inv(w)$ be the number of pairs of letters, not only neighbours, that stand in the order $D,E$ or $D,A$ or $A,E$. By \eqref{rel} with $\lambda_N=0$ we have $p(w)=q^{\inv(w)}p(E^{n-k}A^rD^k)$, and
+\[
+ \alpha\,p(E^{j+1}A^rD^{k-1})=\gamma\,p(DE^jA^rD^{k-1})=\gamma q^{r+j}p(E^jA^rD^k),\qquad j=n-k.
+\]
+Repeating this gives $p(E^{n-k}A^rD^k)=\prod_{i=n-k}^{n-1}\frac\alpha{\gamma q^{r+i}}\;p(E^nA^r)$, which proves the first claim. The sum of $q^{\inv(w)}$ over all words with $r$ letters $A$ and $k$ letters $D$ is the $q$-multinomial coefficient $\qbin{n+r}r\qbin nk$, and $\sum_k\qbin nkx^k\prod_{i=n-k}^{n-1}q^{-i}=\prod_{i=0}^{n-1}(1+xq^{-i})$ by the $q$-binomial theorem. With $x=\xi\alpha/(\gamma q^r)$ this is \eqref{prod}.
+
+For \eqref{first} let first $a,b,c,q,\xi$ be variables and $d=q^{1-N}/(abc)$. For $s<n$ the product $(abcdq^{2r+s})_{n-s}$ contains the factor $1-abcdq^{N-1}=0$, so only the term $s=n$ of \eqref{T} is left. Since $(-\xi/a)^n(acq^r/\xi)_n=(-1/a)^n\prod_{t<n}(\xi-acq^{r+t})$ becomes $c^nq^{rn+\binom n2}$ at $\xi=0$, we get
+\[
+ Z_{n,r}(0)=\Bigl(\frac{\alpha\beta c}{1-q}\Bigr)^{\!n}\qbin{n+r}r(abq^r)_n(adq^r)_n .
+\]
+By \eqref{prod} the left side is $\qbin{n+r}r\,p(E^nA^r)$. The $q$-binomial coefficient is not the zero polynomial and cancels. The result is an identity of rational functions without poles at the points considered, so it also holds at roots of unity.
+\end{proof}
+
+\section{The total}\label{sec:total}
+\subsection*{Why the total can vanish first} Every polynomial identity in $q$ may be specialised at a root of unity. From $\prod_{t<m}(1+xq^t)=\sum_kq^{\binom k2}\qbin mkx^k$ and $\prod_{t<L}(1+xq^t)=1-(-x)^L$ one obtains the $q$-Lucas theorem: $\qbin mk$ is an ordinary binomial coefficient times $\qbin{m\md L}{k\md L}$. In particular
+\begin{equation}\label{lucas}
+ \qbin{m}{r}=0\iff m\md L<R\qquad(m\ge r).
+\end{equation}
+Now look at a singular size, that is, $\alpha\beta=q^{N-1}\gamma\delta$. By \eqref{prod} the total is one weight times the coefficient $\qbin{n+r}r$ and a product. If $(n+r)\md L<R$, then \emph{the total is zero because the $q$-binomial coefficient is, although the weights need not be zero}.
+
+On the hypersurface $\alpha\beta=q^e\gamma\delta$ the singular sizes are those with $n+r\equiv1+e-R$ modulo $L$. So the condition in Theorem~\ref{four}(b) says that a window of zeros begins at a singular size whenever $\qbin{n+r}r=0$ there, and it ends where $(n+r)\md L$ reaches $R$. In case (a) the singular sizes are $n\equiv p+p'+1$. At $n_0=p+p'+1$ all weights vanish for the first time. The size $n_0-L$ is the singular size \emph{one period earlier}. Let it be at least $1$. For general rates of the family the weights and the product in \eqref{prod} are not zero there. So the total vanishes if and only if $\qbin{n_0-L+r}r=0$. Since $L+R+1\le n_0+R\le2L-1+R$, this means $n_0+R\ge2L$, which is the condition $p+p'+R\ge2L-1$ of the theorem. (If $n_0-L<1$, this condition fails, since then $p+p'\le L-1$.) This explains the number $L$ and the first zero. It does not explain why the total stays zero from there on. For this we need \eqref{T}.
+
+\subsection*{When all terms are zero} For $ab=\tau$, $cd=\sigma$ the term with index $s$ in \eqref{T} has the factor
+\[
+ c_s=\qbin{r+s}s(\tau q^r)_s\,(\tau\sigma q^{2r+s})_{n-s},\qquad 0\le s\le n .
+\]
+
+\begin{lemma}\label{cs}
+\textup{(a)} Let $\tau=q^{-i}$, $\sigma=q^{-j}$. All $c_s$ are zero if and only if $n$ satisfies the inequality for the total in Theorem~\ref{four}\textup{(a)}.
+\textup{(b)} Let $\tau$ be no power of $q$. All $c_s$ are zero if and only if $\tau\sigma=q^{-e}$ for an integer $e$ and $R\ge1$, $(1+e-R)\md L\le(n+r)\md L\le R-1$.
+\end{lemma}
+\begin{proof}
+If $\tau\sigma$ is no power of $q$, then $c_0\ne0$. Let $\tau\sigma=q^{-e}$, in case (a) with $e=i+j$. By \eqref{lucas}, $c_s\ne0$ if and only if the following three conditions hold:
+\begin{itemize}
+\item[(A)] $(r+s)\md L\ge R$;
+\item[(B)] $\tau q^{r+t}\ne1$ for $0\le t<s$;
+\item[(C)] none of the numbers $f(t)=2r-e+t-1$, $s<t\le n$, is divisible by $L$.
+\end{itemize}
+
+\emph{Case (b).} Condition (B) always holds. Put $g=(1+e-R)\md L$ and $\nu=(n+r)\md L$. Then $r+t\equiv f(t)+g$ modulo $L$.
+Suppose $R\ge1$ and $g\le\nu\le R-1$, and let $u=n-(\nu-g)$. For $s$ from $u$ to $n$ the residues of $r+s$ are $g,\dots,\nu$, all less than $R$. The index $s=0$ has the residue $R$, so it is not in this range, and $u\ge1$. Also $L\mid f(u)$. So (C) fails for $s<u$ and (A) fails for $s\ge u$, and all $c_s$ are zero.
+Conversely let all $c_s$ be zero. For $s=0$ condition (A) holds, so (C) fails, and there is a largest $u$ with $1\le u\le n$ and $L\mid f(u)$. For $u\le s\le n$ condition (C) holds, so (A) fails. Hence the residues of $r+s$ for these $s$, which begin with $g$ and end with $\nu$, are all at most $R-1$. So $R\ge1$, and as $R-1<L-1$ they do not jump from $L-1$ to $0$. Therefore $g\le\nu\le R-1$.
+
+\emph{Case (a).} Condition (B) says $s\le p$. For $s\le p<L$, condition (A) says $R+s\le L-1$. So $c_s\ne0$ if and only if $s\le S:=\min(p,L-1-R)$ and (C) holds, and (C) says that there is no multiple of $L$ in the interval $I_s$ of the integers from $s-p-p'$ to $n-1-p-p'$. We first show:
+\begin{equation}\label{S}
+ p+p'-S\ge L\iff p+p'+R\ge2L-1 .
+\end{equation}
+If $S=p$, then the left side is false, since $p'<L$; the right side with $p'\le L-1$ would give $p\ge L-R>S$, so it is false too. If $S=L-1-R$, the two sides are the same inequality.
+
+Let $n>S$. The intervals $I_s$ shrink when $s$ grows, so all $c_s$ are zero if and only if $I_S$ contains a multiple of $L$. Its smallest element is $-(p+p'-S)$, which lies between $-(2L-2)$ and $0$, because $p+p'-S$ is $p'$ or $p+p'+R+1-L$. So by \eqref{S} the smallest multiple of $L$ that is at least this number is $-L$ if $p+p'+R\ge2L-1$, and $0$ otherwise. It lies in $I_S$ if and only if $n-1-p-p'\ge-L$, respectively $\ge0$. This is the claim.
+
+Let $n\le S$. Then $c_n\ne0$, since (C) is empty. We have to show that the inequality is false. First, $n\le p<p+p'+1$. If $p+p'+R\ge2L-1$, then $S\le L-1-R<p+p'+1-L$, so $n<p+p'+1-L$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{four}]
+\emph{Families $ab=\tau$, $cd=\sigma$.} If all $c_s$ are zero, then $Z_{n,r}(\xi)=0$ on the family for all $\xi$ by \eqref{T}. Suppose some $c_s$ is not zero. Let $s_1$ be the smallest such $s$ and $k_1=r+s_1$. We show that $Z_{n,r}(1)$ is not zero somewhere on the family. Let $|a|=1$, $b=\tau/a$, $c=\sigma/d$, and let $d$ tend to $d_0=q^{-k_1}/a$. We may exclude finitely many values of $a$. So we may assume that none of $a,b,c,d$ tends to $-1$. Consider \eqref{T} for $\xi=1$.
+\begin{itemize}
+\item The terms with $s<s_1$ are zero.
+\item The factor $1-adq^{r+t}$ of $(adq^r)_s$ tends to $1-q^{t-s_1}$. So $(adq^r)_s$ has at $d_0$ a zero of order $o(s)=\#\{t:0\le t<s,\ t\equiv s_1\md L\}$. For $s>s_1$ the index $t=s_1$ is counted, hence $o(s)\ge o(s_1)+1$.
+\item The factors $1-acq^{r+t}$ of $(acq^r)_{s_1}$ tend to $1-\sigma a^2q^{k_1+r+t}$. They are not zero, except for finitely many $a$.
+\item Since $|aq^i|=1$, we have $y_i=2+aq^i+1/(aq^i)=|1+aq^i|^2$. This is positive except for finitely many $a$. So $h_{n-s_1}(y_0,\dots,y_{k_1})>0$.
+\end{itemize}
+So the term with $s=s_1$ has a zero of order exactly $o(s_1)$ in $d$ at $d_0$, and all later terms have zeros of higher order. For $d\ne d_0$ close to $d_0$ the sum is not zero. Hence the total vanishes on the family, for $\xi=1$ or for all $\xi$, if and only if all $c_s$ are zero. Lemma~\ref{cs} gives the statements on the total in (a) and (c). In (c) exchange the names $a\leftrightarrow c$, $b\leftrightarrow d$ if necessary; since (a) is excluded, we may assume that $\tau$ is no power of $q$.
+
+\emph{Part (b).} By \eqref{par}, $\alpha\beta=q^e\gamma\delta$ means $abcd=q^{-e}$. The rates for which $ab$ is no power of $q$ are dense in the hypersurface. So the total vanishes on the hypersurface if and only if it vanishes on all families with $\tau\sigma=q^{-e}$ and $\tau$ no power of $q$, and (c) applies.
+
+\emph{Part (d).} For $\xi=1$ the function $Z_{n,r}(1)/(\alpha\beta)^n$ is symmetric in $a,b,c,d$. Indeed, for generic parameters it is, up to a power of $2/(1-q)$, the product of $(abcdq^{2r})_n$ and a mixed moment of the polynomials $P_m^{AW}\bigl(\tfrac{(1-q)x}2-1;a,b,c,d\,|\,q\bigr)$ \cite[(3.3), Theorem 3.6]{Cho}, and Askey--Wilson polynomials are symmetric in $a,b,c,d$. So the first statement follows by exchanging the names $b$ and $c$.
+Now let $b=a$ and $c=d=\tau/a$, that is, $\alpha=\beta$, $\gamma=\delta=-\tau\alpha$. For $\xi=1$ the terms of \eqref{T} contain the factors
+\[
+ (a^2q^r)_s\cdot\qbin{r+s}s(\tau q^r)_s^2\,(\tau^2q^{2r+s})_{n-s},
+\]
+and the part after the dot is zero if and only if $c_s=0$ for $\sigma=\tau$. For general $\xi$ one factor $(\tau q^r)_s$ remains. So if all $c_s$ are zero, the total vanishes for all $\xi$. Otherwise let $s_1,k_1$ be as before and let $a$ tend to $a_0$ with $a_0^2=q^{-k_1}$. Again $(a^2q^r)_s$ has a zero of order $o(s)$ at $a_0$. The numbers $y_i=|1+a_0q^i|^2$, $0\le i\le k_1$, are nonnegative. They are all zero only if $k_1=0$ and $a_0=-1$, and in this case we take $a_0=1$. So $h_{n-s_1}>0$ at $a_0$, and as before the sum over $s$ in \eqref{T} is not zero for $a\ne a_0$ close to $a_0$. A parameter may be $-1$ at $a_0$, and then the common factor $(\alpha\beta/(1-q))^n$ has a pole there. This does no harm, because for $a\ne a_0$ close to $a_0$ the factor is finite and not zero.
+
+\emph{Single weights.} By Proposition~\ref{weights} below, all weights vanish on the family in (a) if and only if there are $i',j'\ge r$ with $i'\equiv i$, $j'\equiv j$ modulo $L$ and $i'+j'\le2r+n-1$. (The second pair of equations there fails for general members of the family.) The smallest choice is $i'=r+p$, $j'=r+p'$. In (b) both pairs of equations fail for general rates on the hypersurface.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{equal}]
+Equal rates are the family $\alpha=\beta$, $\gamma=\delta=-\tau\alpha$ with $\tau=-1$. Let $L=2m$. Then $-1=q^{-m}$, so $i=j=m$ and $p=p'=(m-R)\md2m$. If $R\le m$, then $p=m-R$ and $2p+R=2m-R\le2L-2$, so the total vanishes from $n=2p+1=L+1-2R$ on. If $R>m$, then $p=3m-R$ and $2p+R=6m-R\ge2L-1$, so it vanishes from $n=2p+1-L=2L+1-2R$ on. If $L$ is odd, then $-1$ is no power of $q$ and $\tau^2=q^0$, so Lemma~\ref{cs}(b) with $e=0$ gives (ii). For the weights use Proposition~\ref{weights} with $b=a$, $c=d=-1/a$. The first pair of equations determines $a^2$, so for general $a$ only the second pair remains: $q^{i'}=q^{j'}=-1$ with $i',j'\ge r$ and $i'+j'\le2r+n-1$. For odd $L$ this is impossible. For $L=2m$ the smallest choice is $i'=j'=r+p$, so the condition is $n\ge2p+1$.
+\end{proof}
+
+Every monomial of $p(w)$ has degree between $n$ and $2n$ in the rates: a tableau has $n$ diagonal squares, each with a letter, at most one $\alpha$ or $\gamma$ in each of its $n$ columns with squares, and at most one $\beta$ or $\delta$ in each of its $n$ horizontal strips. So for equal rates a total that does not vanish identically is zero for at most $n$ nonzero values of the rate.
+
+\section{The single weights}\label{sec:weights}
+\begin{proposition}\label{weights}
+Let $\alpha,\beta,\gamma,\delta$ be nonzero complex numbers, $q\ne0,1$, $n\ge1$, $r\ge0$. All weights for $(n,r)$ are zero if and only if there are integers $i,j\ge r$ with $i+j\le2r+n-1$ and
+\begin{equation}\label{crit}
+ q^iab=q^jcd=1\qquad\text{or}\qquad q^iad=q^jbc=1 .
+\end{equation}
+\end{proposition}
+
+\emph{This is a consequence of published formulas,} and we claim only the statement. The proof uses \eqref{T}, and for the rest it follows Mallick and Sandow \cite[Appendix A]{MS}. Here $q$ need not be a root of unity.
+
+\begin{proof}
+Let first $\lambda_N=0$, $N=n+2r$, that is, $abcdq^{N-1}=1$. By Proposition~\ref{line} all weights are zero if and only if $(abq^r)_n(adq^r)_n=0$. The first factor is zero if and only if $q^iab=1$ for some $i$ with $r\le i\le r+n-1$. With $j=2r+n-1-i$ we then have $r\le j\le r+n-1$ and $q^jcd=1$. The second factor leads to $ad$, $bc$ in the same way. So all weights are zero if and only if \eqref{crit} holds for some $i,j\ge r$ with $i+j=2r+n-1$.
+
+In general, let $i,j$ be as in the proposition and put $n'=i+j-2r+1$, so $1\le n'\le n$. By \eqref{crit}, $abcdq^{i+j}=1$, that is, $\lambda_{n'+2r}=0$. So all weights for $(n',r)$ are zero, and by Lemma~\ref{rec} so are those for $(n,r)$. Conversely, let all weights for $(n,r)$ be zero, and let $n'\le n$ be the smallest number for which all weights for $(n',r)$ are zero. Then $n'\ge1$, since $p(A^r)=1$. There is a word $X$ for $(n'-1,r)$ with $p(X)\ne0$, and $\lambda_{n'+2r}\,p(X)=\beta p(XD)-\delta p(XE)=0$. So $\lambda_{n'+2r}=0$, and the first part applies to $n'$.
+\end{proof}
+
+\begin{corollary}\label{gcd}
+Let $\alpha=\beta$, $\gamma=\delta$. The greatest common divisor of all weights for $(n,r)$ in $\Z[\alpha,\gamma,q]$ is, up to sign,
+\[
+ \prod_{k=r}^{r+\lceil n/2\rceil-1}(\alpha+q^k\gamma).
+\]
+\end{corollary}
+\begin{proof}
+Here $b=a$, $d=c$ and $ad=bc=-\gamma/\alpha$. Let $k$ be in the stated range. If $\alpha+q^k\gamma=0$, then \eqref{crit} holds with $i=j=k$, since $2k\le2r+n-1$. So all weights vanish on this irreducible hypersurface and are divisible by $\alpha+q^k\gamma$.
+
+Conversely, let $\pi$ be an irreducible common divisor, and let $n'\le n$ be the smallest number for which $\pi$ divides all weights for $(n',r)$. As in the last proof, $\pi$ divides $\lambda_{n'+2r}=\alpha^2-q^{n'+2r-1}\gamma^2$. This polynomial is irreducible if $n'$ is even. If $n'$ is odd, it is $(\alpha-q^k\gamma)(\alpha+q^k\gamma)$ with $2k=n'+2r-1$. The polynomials $\alpha-q^k\gamma$ and $\alpha^2-q^m\gamma^2$ have zeros with positive $\alpha,\gamma,q$. At such points all weights are positive, because their coefficients are nonnegative. So $\pi=\pm(\alpha+q^k\gamma)$, and $k$ is in the stated range.
+
+\emph{Multiplicity.} Let $\mu(m)$ be the largest $e$ such that $\pi^e$ divides all weights for $(m,r)$. We have just seen that $\mu(m)=0$ for $m<n'$, where $n'=2(k-r)+1$. Choose $X$ for $(m-1,r)$ such that $\pi^{\mu(m-1)+1}$ does not divide $p(X)$. By $\lambda_{m+2r}p(X)=\beta p(XD)-\delta p(XE)$, the number $\mu(m)$ is at most $\mu(m-1)$ plus the multiplicity of $\pi$ in $\lambda_{m+2r}$. This multiplicity is $1$ for $m=n'$ and $0$ for all other $m$. So $\mu(m)\le1$ for all $m$.
+\end{proof}
+
+\section{The conjecture of Laborde-Zubieta for \texorpdfstring{$q=-1$}{q=-1}}\label{sec:conj}
+Patxi Laborde-Zubieta states in \cite[Conjecture 3.2.6, p.~109]{LZ}: ``Soit $n$ un entier naturel non nul et $m$ un mot appartenant \`a $\{\bullet,{\color[gray]{.6}\bullet},\circ\}^{n+r}_r$. Si $r$ est pair et $n$ sup\'erieur ou \'egal \`a $3$, alors la quantit\'e $Z_m(\alpha,\alpha,\alpha,\alpha;-1,1)$ est nulle.'' That is, for equal rates and $q=-1$ the weight of every word with an even number $r$ of grey letters and $n\ge3$ other letters is zero.
+
+\begin{corollary}\label{conj}
+Let $q=-1$ and let all four rates be equal to the same nonzero complex number. All weights for $(n,r)$ are zero if and only if $r$ is odd, or $r$ is even and $n\ge3$. In particular the conjecture is true, and the bound $3$ cannot be improved for any even $r$ or any nonzero rate.
+\end{corollary}
+\begin{proof}
+Now $b=a$, $c=d=-1/a$, and $a\ne\pm1$ because no parameter is $-1$. The first pair in \eqref{crit} says $a^2=(-1)^i$, $a^{-2}=(-1)^j$. Since $a^2\ne1$, this requires that $i$ and $j$ are odd. The second pair says exactly that $i$ and $j$ are odd. The smallest odd number that is at least $r$ is $r$ or $r+1$. So the condition is $2r\le2r+n-1$ for odd $r$ and $2r+2\le2r+n-1$ for even $r$.
+\end{proof}
+
+\emph{What the thesis already has.} The case $r=0$ is Proposition 2.2.7 (p.~59). For the total with $r=0$ see also \cite[Proposition 4.11]{CSSW}. The case of odd $r$ is Proposition 3.2.5 (p.~108). It is stated there with ``pair'' (even), but the proof, which pairs the tableaux for $n=1$, assumes an odd number of grey letters. The reduction to $n=3$ by the recurrence and an experimental check for $r\le6$ are on p.~110: ``Exp\'erimentalement, c'est vrai jusqu'\`a $r=6$.'' So the case that was open is that of even $r\ge2$. We found no earlier proof. Our proof does not pair tableaux of opposite sign.
+
+\section{A small example}\label{sec:example}
+Let $r=1$ and $q=-1$, so $L=2$ and $R=1$. For $n=1$ there are four words. By \eqref{ex} and its mirror image (read the words backwards and exchange $D\leftrightarrow E$, $\alpha\leftrightarrow\beta$, $\gamma\leftrightarrow\delta$),
+\[
+\begin{aligned}
+ p(DA)&=\alpha\beta-\alpha\delta-\alpha+\delta,&\qquad p(AD)&=\alpha\delta-\gamma\delta+\alpha-\delta,\\
+ p(AE)&=\alpha\beta-\beta\gamma-\beta+\gamma,& p(EA)&=\beta\gamma-\gamma\delta+\beta-\gamma .
+\end{aligned}
+\]
+If $\alpha\beta=\gamma\delta$, then $p(DA)+p(AD)=0$ and $p(AE)+p(EA)=0$. So the total is zero, but in general the weights are not. For example, $(\alpha,\beta,\gamma,\delta)=(2,3,1,6)$ gives $-2,2,1,-1$. Here $\qbin21=1+q=0$, and Theorem~\ref{four}(b) says that the total vanishes on $\alpha\beta=\gamma\delta$ exactly for odd $n$.
+
+On the smaller family $ab=cd=1$ we have $p=p'=1$, and Theorem~\ref{four}(a) says that the total vanishes for all $n\ge1$, and all weights only for $n\ge3$. By \eqref{par} this family is $\gamma=-\beta$, $\delta=-\alpha$, with $\alpha$ and $\beta$ free. The four weights are
+\[
+ p(DA)=-p(AD)=\alpha(\alpha+\beta-2),\qquad p(AE)=-p(EA)=\beta(\alpha+\beta-2).
+\]
+For $\alpha=1$, $\beta=2$ the values for $n=1$ and $n=2$ are as follows, each group with the sum $0$, and all $32$ weights for $n=3$ are zero.
+\begin{center}\small
+\begin{tabular}{r@{\ \ }r@{\ \ }r@{\ \ }r@{\qquad}r@{\ \ }r@{\ \ }r@{\ \ }r@{\ \ }r@{\ \ }r@{\ \ }r@{\ \ }r@{\ \ }r@{\ \ }r@{\ \ }r@{\ \ }r}
+\toprule
+$DA$&$AD$&$AE$&$EA$&$DDA$&$DAD$&$ADD$&$DEA$&$EDA$&$DAE$&$EAD$&$ADE$&$AED$&$EEA$&$EAE$&$AEE$\\
+$1$&$-1$&$2$&$-2$&$4$&$0$&$-4$&$0$&$-4$&$4$&$-4$&$4$&$0$&$-8$&$0$&$8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Remarks and open questions}\label{sec:remarks}
+\begin{remark}[$q$ not a root of unity]\label{generic}
+Let $q\ne0$ be a complex number that is not a root of unity. Then \emph{on a family $ab=\tau$, $cd=\sigma$ the total vanishes if and only if all single weights vanish}, that is, if and only if $\tau=q^{-i}$, $\sigma=q^{-j}$ with $i,j\ge r$ and $i+j\le2r+n-1$. So early zeros belong to roots of unity. For the proof note that no $q$-binomial coefficient is zero. If all $c_s$ are zero, then $c_0=0$ gives $\tau\sigma=q^{-e}$, and $c_n=0$ gives $\tau=q^{-r-p}$ with $0\le p\le n-1$. Then $c_p=0$ says $2r+p\le e\le2r+n-1$, and $i=r+p$, $j=e-i$ are as claimed. If some $c_s$ is not zero, the proof of Theorem~\ref{four} applies, with one change: $h_{n-s_1}(y_0,\dots,y_{k_1})$ is a Laurent polynomial in $a$ whose highest coefficient $h_{n-s_1}(1,q,\dots,q^{k_1})=\qbin{n-s_1+k_1}{k_1}$ is not zero, so it is not zero for general $a$. If $q$ is a variable, no $\alpha\beta-q^i\gamma\delta$ divides the total, by \cite[p.~15]{Cho}.
+\end{remark}
+
+\begin{remark}[characteristic $0$]\label{char}
+The proof of Proposition~\ref{weights} works over every algebraically closed field, and so does the vanishing half of Theorem~\ref{four}. The converse uses positivity and the fact that ordinary binomial coefficients are not zero, and it fails in characteristic $p$. For $q=-1$, $r=4$, $n=2$ and $\alpha\beta=-\gamma\delta$ the total is not identically zero over $\C$, but all its coefficients are divisible by $3$ if one writes $\alpha=x\delta$, $\gamma=-x\beta$.
+\end{remark}
+
+\emph{Open questions.}
+\begin{enumerate}
+\item \emph{A bijective explanation.} Find a sign-reversing involution, or for order $L$ a cyclic action on tableaux, that explains the zeros, above all those that come $L$ steps early. Problem 5.1 of \cite{CSSW} asks for involutions that prove their Propositions 4.9 to 4.11, all for $r=0$; the last one is the case of equal rates and $q=-1$.
+\item \emph{Single values of the rate.} Let the rates be equal and real, not zero, and let $q$ be a root of unity of order $L\ge2$. Does the total vanish only if it vanishes identically? In a floating-point computation (orders $2$ to $9$, $r\le L$, $n\le8$) none of $1853$ nonzero zeros was real. For the single weights the answer is yes. The first pair in \eqref{crit} would give $q^{i+j}=1$ and, for the rate $\rho$, $\rho^2=(1-q)^2a^2/(a^2-1)^2$ with $a^2=q^{-i}\ne1$. For $q=e^{\mathrm i\varphi}$ this is $q$ times a positive number, so it is not positive.
+\item \emph{The complete zero set for four rates.} For given $n$, $r$, $q$ the zeros of the total form a hypersurface in the space of the four rates. We do not describe it.
+\end{enumerate}
+
+\section{Earlier work, programs and searches}\label{sec:known}
+\emph{The total.} For $r=0$, equal rates and $q^m=-1$ Corteel, Stanley, Stanton and Williams \cite{CSSW} write (Remark 4.12, p.~24): ``one can generalize the preceeding proposition and prove that $Z_n(y;\alpha,\alpha,\alpha,\alpha;q)=0$ for $n>2m$ and $q^m=-1$.'' Their Proposition 4.11 is the case $q=-1$. Their Proposition 4.9, $Z_{n,0}(1)=\prod_{j<n}(\alpha+q^j\gamma)$ for $\delta=-\beta$, is a published example of a total that vanishes although the single weights do not (the family $bd=1$ in Theorem~\ref{four}(d)); Proposition 4.10 is similar, with $\delta=\beta$, $\xi=-1$. We found no other statement about the total at roots of unity.
+
+\emph{The single weights.} Proposition~\ref{weights} combines known facts. For positive rates and $r=0$, Mallick and Sandow \cite{MS} show that the matrix ansatz has an $n$-dimensional representation if a condition holds that is, in our notation, $ab=q^{1-n}$ (their (20), p.~7), and that the matrix elements for short systems are zero exactly if a second product is a power of $q$ too (their (B2), p.~16). They write (p.~8): ``For $L<n$ there are certain choices of the parameters for which, surprisingly enough, all matrix elements of length $L$ vanish.'' That all matrix elements of one length vanish together or not at all is their ``Definiteness Property'' (p.~14). Uchiyama, Sasamoto and Wadati \cite[p.~12]{USW} note that a finite-dimensional representation exists in the same way for every pairwise product of $a,b,c,d$. Sch\"utz \cite[(2.49), (2.50)]{Sch} states both conditions together. The breakdown of the ansatz for $\alpha\beta=q^k\gamma\delta$ goes back to Essler and Rittenberg \cite[(55)--(58)]{ER}, and Bryc and \'Swieca \cite{BS} treat this singular case. These papers consider matrix elements or probabilities for physical rates. For the polynomial weights with $r=0$, Proposition~\ref{weights} follows from \cite[Theorem 1.13]{CSSW}, and for all $r$ from \cite[Theorem 6.3]{CW}, in the form of Remark~\ref{print}, or \cite[Theorem 4.15]{Cho}. The matrices with light particles are due to Uchiyama \cite{Uch}. We did not find Proposition~\ref{weights} or Corollary~\ref{gcd} stated, but experts may know them.
+
+\emph{Related.} Krebs, Jafarpour and Sch\"utz \cite{KJS} connect the finite-dimensional representations with shocks. The line $\alpha\beta=q^k\gamma\delta$ also appears in the Bethe ansatz of de Gier and Essler \cite[(1.9)]{GE} and in the representation theory of de Gier and Nichols \cite{GN}. Spiridonov and Zhedanov \cite{SZ} study Askey--Wilson polynomials at roots of unity, not their moments.
+
+\emph{Programs.} The repository contains exact programs. They compute the weights from the definition of the tableaux, without the relations \eqref{rel}. They compare \eqref{T}, Remark~\ref{print} and Proposition~\ref{line} with the tableaux, test Proposition~\ref{weights} for all parameters in the fields with $5$, $7$ and $11$ elements and $r\le2$, $n+r\le6$ ($n+r\le5$ for $11$), Corollary~\ref{gcd} for $n+r\le5$, $r\le3$, Lemma~\ref{cs} by counting residues, and the statements on the total in Theorems~\ref{equal} and~\ref{four} for orders up to $16$ and $9$ modulo large primes. There was no mismatch. In the last test a value that is not zero proves that the total is not identically zero, and a value zero at random rates is only evidence. Programs of the first referee are included.
+
+\emph{Searches.} Two prior-work audits by separate AI sessions searched arXiv, zbMATH Open, DataCite and OpenCitations on 22 December 2026. GitHub was searched in files for the thesis and the topic on the same day, with no hit. \emph{We found no earlier statement of Theorems~\ref{equal} and~\ref{four}.} The searches have limits: a remark inside a paper, such as \cite[Remark 4.12]{CSSW}, does not show up in a search of abstracts. The journal version of \cite{CW} was not available to us, and page numbers refer to the arXiv versions.
+
+\subsection*{Use of AI} The proofs, the programs, the refereeing, the prior-work audits and the writing were done by Claude models (Anthropic). The rule in Theorem~\ref{equal} was first found by the first AI referee from computed data and proved later. The short proof of Proposition~\ref{weights} was suggested in one of the audits.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BS} W. Bryc, M. \'Swieca, \emph{On matrix product ansatz for asymmetric simple exclusion process with open boundary in the singular case}, J. Stat. Phys. \textbf{177} (2019), 252--284, \href{https://doi.org/10.1007/s10955-019-02367-4}{doi:10.1007/s10955-019-02367-4}, arXiv:1904.09536.
+\bibitem{Cho} Y. Cho, D. Kim, J. S. Kim, H. Lee, J. Liu, M. Song, \emph{An explicit formula for Koornwinder moments and Rains' positivity conjecture}, preprint, 2026, \href{https://arxiv.org/abs/2606.14241}{arXiv:2606.14241}.
+\bibitem{CMW} S. Corteel, O. Mandelshtam, L. Williams, \emph{Combinatorics of the two-species ASEP and Koornwinder moments}, Adv. Math. \textbf{321} (2017), 160--204, \href{https://doi.org/10.1016/j.aim.2017.09.034}{doi:10.1016/j.aim.2017.09.034}, arXiv:1510.05023.
+\bibitem{CSSW} S. Corteel, R. Stanley, D. Stanton, L. Williams, \emph{Formulae for Askey--Wilson moments and enumeration of staircase tableaux}, Trans. Amer. Math. Soc. \textbf{364} (2012), 6009--6037, \href{https://doi.org/10.1090/S0002-9947-2012-05588-7}{doi:10.1090/S0002-9947-2012-05588-7}, arXiv:1007.5174.
+\bibitem{CW} S. Corteel, L. K. Williams, \emph{Macdonald--Koornwinder moments and the two-species exclusion process}, Selecta Math. (N.S.) \textbf{24} (2018), 2275--2317, \href{https://arxiv.org/abs/1505.00843v3}{arXiv:1505.00843v3}. Theorem 6.3 is credited there to D. Stanton. It is in version 3 (2019), not in versions 1 and 2.
+\bibitem{GE} J. de Gier, F. H. L. Essler, \emph{Exact spectral gaps of the asymmetric exclusion process with open boundaries}, J. Stat. Mech. (2006), P12011, \href{https://doi.org/10.1088/1742-5468/2006/12/P12011}{doi:10.1088/1742-5468/2006/12/P12011}, arXiv:cond-mat/0609645.
+\bibitem{GN} J. de Gier, A. Nichols, \emph{The two-boundary Temperley--Lieb algebra}, J. Algebra \textbf{321} (2009), 1132--1167, \href{https://doi.org/10.1016/j.jalgebra.2008.10.023}{doi:10.1016/j.jalgebra.2008.10.023}, arXiv:math/0703338.
+\bibitem{ED} C. Enaud, B. Derrida, \emph{Large deviation functional of the weakly asymmetric exclusion process}, J. Stat. Phys. \textbf{114} (2004), 537--562, \href{https://doi.org/10.1023/B:JOSS.0000012501.43746.cf}{doi:10.1023/B:JOSS.0000012501.43746.cf}, arXiv:cond-mat/0307023.
+\bibitem{ER} F. H. L. Essler, V. Rittenberg, \emph{Representations of the quadratic algebra and partially asymmetric diffusion with open boundaries}, J. Phys. A \textbf{29} (1996), 3375--3407, \href{https://doi.org/10.1088/0305-4470/29/13/013}{doi:10.1088/0305-4470/29/13/013}, arXiv:cond-mat/9506131.
+\bibitem{KJS} K. Krebs, F. H. Jafarpour, G. M. Sch\"utz, \emph{Microscopic structure of travelling wave solutions in a class of stochastic interacting particle systems}, New J. Phys. \textbf{5} (2003), 145, \href{https://doi.org/10.1088/1367-2630/5/1/145}{doi:10.1088/1367-2630/5/1/145}, arXiv:cond-mat/0307680.
+\bibitem{LZ} P. Laborde-Zubieta, \emph{Combinatoire de l'ASEP, arbres non-ambigus et polyominos parall\'elogrammes p\'eriodiques}, doctoral thesis, Universit\'e de Bordeaux, 2017, \href{https://theses.hal.science/tel-01679732}{tel-01679732}. Printed page numbers; add 15 for the PDF.
+\bibitem{MS} K. Mallick, S. Sandow, \emph{Finite-dimensional representations of the quadratic algebra: applications to the exclusion process}, J. Phys. A \textbf{30} (1997), 4513--4526, \href{https://doi.org/10.1088/0305-4470/30/13/008}{doi:10.1088/0305-4470/30/13/008}, arXiv:cond-mat/9705152.
+\bibitem{Sch} G. M. Sch\"utz, \emph{A reverse duality for the ASEP with open boundaries}, J. Phys. A \textbf{56} (2023), 274001, \href{https://doi.org/10.1088/1751-8121/acda6a}{doi:10.1088/1751-8121/acda6a}, arXiv:2211.02844.
+\bibitem{SZ} V. Spiridonov, A. Zhedanov, \emph{Zeros and orthogonality of the Askey--Wilson polynomials for $q$ a root of unity}, Duke Math. J. \textbf{89} (1997), 283--305, arXiv:q-alg/9605034.
+\bibitem{Uch} M. Uchiyama, \emph{Two-species asymmetric simple exclusion process with open boundaries}, Chaos Solitons Fractals \textbf{35} (2008), 398--407, \href{https://doi.org/10.1016/j.chaos.2006.05.013}{doi:10.1016/j.chaos.2006.05.013}, arXiv:cond-mat/0703660.
+\bibitem{USW} M. Uchiyama, T. Sasamoto, M. Wadati, \emph{Asymmetric simple exclusion process with open boundaries and Askey--Wilson polynomials}, J. Phys. A \textbf{37} (2004), 4985--5002, \href{https://doi.org/10.1088/0305-4470/37/18/006}{doi:10.1088/0305-4470/37/18/006}, arXiv:cond-mat/0312457.
+\end{thebibliography}
+\end{document}

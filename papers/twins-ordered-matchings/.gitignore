@@ -1,0 +1,6 @@
+check/small
+check/referee/extend
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

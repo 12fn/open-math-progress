@@ -1,0 +1,24 @@
+ok      kappa < 1 at p = 0.6173393771595737894980
+ok      kappa > 1 at p = 0.6173393771595737894981
+ok      kappa > 1 at p = 2/3
+ok      33 inequalities between decimals
+ok      planted: 22 values moved to the wrong side are caught
+ok      Proposition 7 at 12000 random points (p, a): largest value of max(A,B,C)/M - kappa below 1e-30
+ok      equality at a = 1/2
+ok      planted: kappa smaller by 1e-9 is caught
+ok      planted: alpha changed by 1 per cent is caught
+ok      formulas for h' and h'' against difference quotients, 300 points
+ok      Lemma 8 (bound for K), 4000 points
+ok      steps 2 and 3 (F concave up to rho_1, Q < 0 from 3 on), 4000 points
+ok      F'(1) = 0
+ok      number of trees on 3, 4, 5 points
+ok      12000 random spaces with 4 or 5 points, all spanning trees: no ratio above the constant: largest ratio/constant at least 0.999 in both classes
+ok      the example of the source reaches the constant
+ok      maximisation over masses and arms, 15 pairs (p, q): never above the constant, at most 0.001 below
+ok      planted: a constant smaller by 0.3 per cent is caught
+ok      planted: the formula without the exponent 1/p is caught
+ok      Lemma 5: a plan dearer than the junction stays dearer for larger p
+        example, p = 0.8: 13.619 13.597 13.597 junction 12.986 factor 1.0592
+        example, p = 0.5: 6.633 6.105 6.105 junction 6.472
+ok      example of the introduction
+ALL TESTS PASS

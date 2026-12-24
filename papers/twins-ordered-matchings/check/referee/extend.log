@@ -1,0 +1,11 @@
+r=2 n=2 words tried 3, words with no twins of size 2: 3
+r=2 n=3 words tried 15, words with no twins of size 2: 15
+r=2 n=4 words tried 105, words with no twins of size 2: 37
+r=2 n=5 words tried 333, words with no twins of size 2: 12
+r=2 n=6 words tried 132, words with no twins of size 2: 0
+r=3 n=2 words tried 10, words with no twins of size 2: 10
+r=3 n=3 words tried 280, words with no twins of size 2: 280
+r=3 n=4 words tried 15400, words with no twins of size 2: 11538
+r=3 n=5 words tried 1049958, words with no twins of size 2: 402146
+r=4 n=2 words tried 35, words with no twins of size 2: 35
+r=4 n=3 words tried 5775, words with no twins of size 2: 5775

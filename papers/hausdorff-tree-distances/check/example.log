@@ -1,0 +1,8 @@
+A = (((a,b),c),d)   B = ((a,c),b,d)
+tree              abc   abd   acd   bcd   distance from A
+A (((a,b),c),d)   ab|c  ab|d  ac|d  bc|d  0
+B ((a,c),b,d)     ac|b  -     ac|d  -     
+R (((a,c),b),d)   ac|b  ab|d  ac|d  bc|d  1
+R (((a,c),d),b)   ac|b  ad|b  ac|d  cd|b  3
+R ((a,c),(b,d))   ac|b  bd|a  ac|d  bd|c  3
+nearest 1  farthest 3  two directions of (1): 1 3  Hausdorff distance 3

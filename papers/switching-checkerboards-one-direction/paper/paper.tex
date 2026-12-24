@@ -1,0 +1,279 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.92in,vmargin=0.67in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bd}{\partial}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\sg}{\operatorname{sign}}
+
+\title[Switching checkerboards in one direction]{Switching checkerboards in one direction:\\ landscapes without pits}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/switching-checkerboards-one-direction}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{8pt plus 2pt}\setlength{\intextsep}{7pt plus 2pt}\setlength{\abovecaptionskip}{6pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\linespread{0.972}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+A positive switch replaces a submatrix $\binom{0\ 1}{1\ 0}$ of a $(0,1)$-matrix by $\binom{1\ 0}{0\ 1}$. Let $A$ and $A'$ be $(0,1)$-matrices with the same row sums and the same column sums. We prove for every size: if no partial sum of $A'-A$ is negative, and the partial sums, seen as a landscape, have no pits, then $A$ can be turned into $A'$ by positive switches only. In other words, if the landscape between two matrices that are comparable in the Bruhat order has no pits, then they are comparable in the secondary Bruhat order. This is the ``if'' part of a conjecture of D.~Ellison, B.~Jouve and L.~Stone (2022). The proof is by hand, and the theorem is also proved in Lean~4. The ``only if'' part is false. This was known: T.~Newton (Zenodo, November and December 2026) refuted it for fixed row and column sums and then, by a $4\times5$ example, also over all row and column sums, and showed that exactly $254$ of the $256$ pairs of the $4\times4$ ring are reachable. According to Newton's abstract of 4 December 2026, the ``if'' part was open in general. We found our own $4\times5$ example and the two exceptional $4\times4$ pairs without knowledge of these deposits, of which we have read only the abstracts. We keep our short proofs of these known facts.
+\end{abstract}
+\maketitle\vspace{-8pt}
+
+\section{The question and the answer}\label{sec:intro}
+Let $\cM(R,C)$ be the set of the $p\times q$ matrices with entries $0$ and $1$, row sums $R$ and column sums $C$, where $p,q\ge2$. A \emph{positive switch} takes two rows $i<j$ and two columns $k<l$ with $\binom{a_{ik}\ a_{il}}{a_{jk}\ a_{jl}}=\binom{0\ 1}{1\ 0}$ and replaces these four entries by $\binom{1\ 0}{0\ 1}$. We write $A\to A'$ if some sequence of positive switches, possibly empty, leads from $A$ to $A'$. If switches in both directions are allowed, then any two matrices of $\cM(R,C)$ are connected (Ryser \cite{Ry}). With one direction only this is false. D.~Ellison, B.~Jouve and L.~Stone \cite{EJS} study this relation. Let $C_{i,i+1,k,k+1}$ be the matrix with $\binom{\,1\ -1}{-1\ \ 1}$ in the rows $i,i+1$ and the columns $k,k+1$, and $0$ elsewhere. A matrix $T$ with $M=\sum t_{ik}C_{i,i+1,k,k+1}$ has one entry for each cell of a $(p-1)\times(q-1)$ grid, and $\cP_i(M)$ is the union of the cells with $t\ge i$. The authors show that condition (i) below is necessary for $A\to A'$ \cite[Prop.~3]{EJS}. Their sufficient condition and their conjecture read as follows \cite[p.~9]{EJS}.
+\begin{quote}
+``\textbf{Theorem 3.} Let $R\in\mathbb N^p$, $C\in\mathbb N^q$, let $\mathbf A,\mathbf A'\in\cM(R,C)$ and let $\mathbf M=\mathbf A'-\mathbf A$. If $\mathbf M$ satisfies the following conditions:\\
+(i) $\exists\mathbf T\in\cM_{p-1,q-1}(\mathbb N)$: $\mathbf M=\sum_{i,k}t_{ik}\mathbf C_{i,i+1,k,k+1}$,\\
+(ii) For all $i$, each connected component of $\cP_i(\mathbf M)$ is simply connected,\\
+(iii) $|i'-i|\le1$ and $|k'-k|\le1\Rightarrow|t_{i'k'}-t_{ik}|\le1$,\\
+then $\mathbf A\to\mathbf A'$.''
+\end{quote}
+\begin{quote}
+``\textbf{Conjecture 1.} Let $R\in\mathbb N^p$, $C\in\mathbb N^q$ and let $\mathbf M\in\cM_{p,q}(\{-1,0,1\})$. We have $\mathbf A\to\mathbf A'$ for all $\mathbf A,\mathbf A'\in\cM(R,C)$ such that $\mathbf A'-\mathbf A=\mathbf M$ if and only if $\mathbf M$ satisfies:\\
+(i) $\exists\mathbf T\in\cM_{p-1,q-1}(\mathbb N)$: $\mathbf M=\sum_{i,k}t_{ik}\mathbf C_{i,i+1,k,k+1}$,\\
+(ii) For all $i$, each connected component of $\cP_i(\mathbf M)$ is simply connected.''
+\end{quote}
+We quote version~1 on arXiv. The journal version \cite{EJSj} was not available to us, so ``Conjecture~1'' always means Conjecture~1 of arXiv version~1.
+
+\emph{How we read it.} We always assume that $M$ has zero row and column sums. Otherwise no two matrices of one class differ by $M$, and the left side is empty. One can read ``for all'' over all $R,C$ (the first reading, suggested by the text before the conjecture), or for one fixed class $\cM(R,C)$. Theorems~\ref{if} and~\ref{onlyif}(a) answer both readings.
+
+\begin{theorem}\label{if}
+Let $A,A'\in\cM(R,C)$, and let $M=A'-A$ satisfy \textup{(i)} and \textup{(ii)}. Then $A\to A'$.
+\end{theorem}
+This is the main result. So the ``if'' part of the conjecture is true, and condition (iii) in Theorem~3 of the authors can be dropped.  (They call it ``probably unnecessary''.) We found no earlier proof of Theorem~\ref{if}. The abstract of T.~Newton \cite{N3}, of 4 December 2026, says: ``General hole-free sufficiency remains open.'' We read ``hole-free'' as condition (ii).
+
+\begin{theorem}[a $4\times5$ example as in \textup{(a)} was known: T.~Newton \cite{N2,N3}]\label{onlyif}
+\textup{(a)} There is a $4\times5$ matrix $M$ that satisfies \textup{(i)} but not \textup{(ii)}, such that $A\to A'$ for all $(0,1)$-matrices $A,A'$ with $A'-A=M$. The same is true for all sizes with $p\ge4$, $q\ge5$ or $p\ge5$, $q\ge4$.\\
+\textup{(b)} If $p\le3$ or $q\le3$ or $p=q=4$, there is no such matrix.
+\end{theorem}
+So the ``only if'' part is false, as Newton showed before us. In the first reading, $4\times5$ and $5\times4$ are the smallest sizes where it fails. If $R,C$ are fixed first, ``only if'' fails already for $4\times4$ permutation matrices. This is in \cite{N1} and in the Lean version of \cite{EJS} by Google DeepMind \cite{DM}.
+
+\emph{The results of T.~Newton.} Three deposits on Zenodo \cite{N1,N2,N3}, of 24~November, 3~December and 4~December 2026, are earlier than this paper. We found them only when it was finished, and our results were found without knowledge of them. We have read only the abstracts. They contain the following.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item ``Only if'' is false for fixed $R,C$. A pair of $4\times4$ permutation matrices is ``a minimal nonvacuous counterexample'' \cite{N1}.
+\item For the $4\times4$ difference of this pair (the ring $111/101/111$ in Figure~\ref{fig:land}), exactly $254$ of the $256$ pairs are reachable, and the minimum number of switches is always four \cite{N1,N2,N3}. The two other pairs have different margins \cite{N1}. In $223$ of the $225$ classes $\cM(R,C)$ all pairs are reachable \cite{N2,N3}.
+\item There is a $4\times5$ difference with a hole for which all pairs, over all $R,C$, are reachable, and the minimum number of switches is always five \cite{N2,N3}.
+\item There are ``a constructive three-row theorem'' and other partial results on sufficiency, and a computer verification for all hole-free differences ``in six board classes through $4\times7$ and $5\times6$'' \cite{N3}.
+\end{itemize}
+So the case $4\times5$ of Theorem~\ref{onlyif}(a) and the two exceptions in Corollary~\ref{four} are due to Newton. Theorem~\ref{if} answers what the last abstract leaves open. Our $4\times5$ matrix is not the one of \cite{N2,N3}, since four switches are always enough for it. The abstracts do not mention the larger sizes in (a), which only need zero rows and columns. On (b): no abstract says that $4\times5$ is the smallest size over all $R,C$. The word ``minimal'' stands there for the $4\times4$ pair and its difference, ``the minimal hole difference'' \cite{N3}. If this means that no smaller matrix and no other $4\times4$ matrix has a hole, then (b) follows from it and from the two pairs that are not reachable.
+
+\emph{The two Bruhat orders.} For $A\in\cM(R,C)$ let $\Sigma_A$ be the matrix of the partial sums $\sigma_{ik}(A)=\sum_{a\le i,\,b\le k}a_{ab}$. R.~Brualdi and S.-G.~Hwang \cite{BH} defined the \emph{Bruhat order} on $\cM(R,C)$: $A'$ precedes $A$ if $\Sigma_{A'}\ge\Sigma_A$ in every entry. In the \emph{secondary Bruhat order} of Brualdi and L.~Deaett \cite{BD}, $A'$ precedes $A$ if $A$ can be converted into $A'$ by replacements of $\binom{0\ 1}{1\ 0}$ by $\binom{1\ 0}{0\ 1}$. (We take both definitions from \cite{ZY}.) So $A\to A'$ is the secondary order, and as $T=\Sigma_{A'}-\Sigma_A$ (Section~\ref{sec:land}), condition (i) is the Bruhat order. Theorem~\ref{if} says that a pair that is comparable in the Bruhat order is also comparable in the secondary order, if (ii) holds. Two consequences concern whole classes. The vectors $R,C$ need not be monotone here. (If they are, Corollary~\ref{four} has no exception.)
+
+\begin{corollary}[for three rows see also T.~Newton \cite{N3}; for $q=2$ see \cite{BFR}]\label{three}
+If $p\le3$ or $q\le3$, then the Bruhat order and the secondary Bruhat order coincide on every class $\cM(R,C)$.
+\end{corollary}
+\begin{corollary}[the two exceptions were known: T.~Newton \cite{N1}]\label{four}
+For $p=q=4$ the two orders coincide on every class except the two classes $R=(1,3,3,1)$, $C=(3,1,1,3)$ and $R=(3,1,1,3)$, $C=(1,3,3,1)$.
+\end{corollary}
+The abstract of \cite{N3} does not give the statement of its three-row theorem. We expect that it contains Corollary~\ref{three} for $p=3$, and by transposition for $q=3$. In Corollary~\ref{four}, the $4\times4$ ring is Newton's. For the other differences we use Theorem~\ref{if}. The computer verification in \cite{N3} probably includes the size $4\times4$, but the abstract does not list the six classes.
+
+\emph{Known before.} The literature on the two orders asks mainly for which classes they coincide. A complete answer is not known \cite[Section~2.3]{BFR}. By Brualdi and Deaett they coincide for square matrices of order $n$ whose row and column sums are all $1$ or all $2$, and differ for order $6$ and sums $3$. R.~Fernandes, H.~da~Cruz and D.~Salom\~ao \cite{FCS} proved that they coincide if all row sums are $1$, and if all row sums are $2$. (We cite these results from \cite{ZY}.) T.~Zhang and H.~Yu \cite[Thm.~2.7]{ZY} settled all classes of matrices of order $n$ with all row and column sums $k$: the orders coincide if and only if $n\le5$ or $k\in\{0,1,2,n-2,n-1,n\}$. T.~M.~Botta, A.~Foster and R.~Rim\'anyi \cite{BFR} showed that the secondary order is the order given by the geometry of bow varieties. Their Lemma~6.8 describes it for matrices with exactly two columns: $A'$ precedes $A$ if and only if $A'-A$ has only the rows $(0,0)$, $(1,-1)$, $(-1,1)$, the rows $(1,-1)$ are at least as many as the rows $(-1,1)$ among the first $k$ rows, for every $k$, and there are equally many in total. For $q=2$ this says $T\ge0$, so \emph{the case $q=2$ of Corollary~\ref{three} is their lemma}. M.~Ghebleh \cite{Gh} studies chains in both orders with the help of inversions. The authors' Example~3 is a $4\times4$ pair with (i) but without $A\to A'$. These are two of the three key matrices in the example by which Brualdi and Deaett separated the two orders, as quoted in \cite[Section~3]{ZY}. How we searched is described in Section~\ref{sec:status}.
+
+\section{A matrix as a landscape}\label{sec:land}
+Let $M$ be a $p\times q$ matrix with entries in $\{-1,0,1\}$ and zero row and column sums. We draw its entries at the \emph{vertices} of a grid with $(p-1)(q-1)$ \emph{cells}. Cell $(i,k)$ lies between the rows $i,i+1$ and the columns $k,k+1$. The matrices $C_{i,i+1,k,k+1}$ are linearly independent, and $t_{ik}=\sum_{a\le i,\,b\le k}m_{ab}$ is the only solution of $M=\sum t_{ik}C_{i,i+1,k,k+1}$. So $T=\Sigma_{A'}-\Sigma_A$ if $M=A'-A$. We think of $T(x)$ as the \emph{height} of the cell $x$, and put $T=0$ on all other cells of the plane (Figure~\ref{fig:land}). At a vertex $c$ with the four cells $\mathrm{NW,NE,SW,SE}$ we have \cite[Lemma~1]{EJS}
+\begin{equation}\label{m}
+ M_c=T(\mathrm{NW})+T(\mathrm{SE})-T(\mathrm{NE})-T(\mathrm{SW}) .
+\end{equation}
+The \emph{sign} of a cell at $c$ is $+$ for $\mathrm{NW},\mathrm{SE}$ and $-$ for $\mathrm{NE},\mathrm{SW}$. So two cells at $c$ that share an edge have opposite signs, and two diagonal cells have equal signs.
+
+\begin{figure}[htb]
+\centering\input{../figure/landscape.tikz}
+\caption{Left: the heights $T$ in the cells, and $M$ at the vertices (a point stands for $0$). Middle: the same $T$ as a landscape, seen from the lower right. It has no pits, but (iii) fails. Right: the landscape $111/101/111$ of the authors' Example~3, with a pit.}\label{fig:land}
+\end{figure}
+
+Two cells are \emph{neighbours} if they share an edge, and a set of cells is \emph{connected} if one can walk in it from neighbour to neighbour. Let $T\ge0$. For an integer $L\ge0$ let $\{T\le L\}$ be the set of all cells of the plane with $T\le L$. It contains all cells outside the grid. A bounded component of it is a \emph{pit}. So $T$ \emph{has no pits} if all sets $\{T\le L\}$ are connected: rain water runs off everywhere.
+
+\begin{lemma}\label{pits}
+Let $M$ satisfy \textup{(i)}. Then \textup{(ii)} holds if and only if $T$ has no pits.
+\end{lemma}
+\begin{proof}
+By \eqref{m} and $|M_c|\le1$ it cannot happen at any vertex that two diagonal cells are in $\cP_i$ and the other two are not, or the reverse $(*)$ \cite[Lemma~2]{EJS}. So $\cP_i$ and its complement never touch themselves only at a corner, and a component $K$ of $\cP_i$ is simply connected if and only if the set of all cells outside $K$ is connected.
+
+Let $H$ be a pit, a bounded component of $\{T\le i-1\}$ with $i\ge1$. All neighbours of $H$ outside $H$ are in $\cP_i$. So by $(*)$ the boundary of $H$ consists of disjoint simple closed polygons. Let $\Gamma$ be the outer one, which has $H$ inside. Go along $\Gamma$ and look at the cells that touch it from outside along an edge. They are in $\cP_i$. For two consecutive edges they are neighbours or equal, except at a vertex where only one cell $h$ is in $H$. There they are the two neighbours of $h$, and by $(*)$ the fourth cell is in $\cP_i$ too and joins them. So all these cells lie in one component $K$ of $\cP_i$. Every way from $H$ to infinity crosses $\Gamma$ and so meets $K$. Hence $K$ is not simply connected.
+
+Conversely, let $K$ be a component of $\cP_i$ such that the cells outside $K$ have a bounded component $G$. Some cell $g\in G$ has a neighbour in $K$, so $g\notin\cP_i$. The component of $g$ in $\{T\le i-1\}$ does not meet $K$, so it stays in $G$. It is a pit.
+\end{proof}
+
+\section{Proof of Theorem \ref{if}}\label{sec:proof}
+\emph{Idea.} In the landscape a switch lowers a rectangle by one, and we have to lower everything to $0$. The four corners of the rectangle must have the right values, and we know $A$ only where $M\ne0$. So we do not look for a rectangle. We look for a \emph{region} whose corners all have the right values, by walking along the slopes with the higher ground on the left (Lemma~\ref{find}). Then we cut the region into rectangles (Lemma~\ref{disc}).
+
+A \emph{disc} is a finite set $D$ of cells whose boundary is one simple closed polygon, with $D$ as its inside. Let $\bd D$ be the matrix \eqref{m} for $T=\one_D$. A vertex $c$ on the boundary is a \emph{corner} of $D$ if it is \emph{convex} (one cell $y$ at $c$ is in $D$) or \emph{reflex} (one cell $w$ at $c$ is not in $D$). Then $(\bd D)_c=\sg(y)$ or $(\bd D)_c=-\sg(w)$. At all other vertices $\bd D$ is $0$. A value $B_c\in\{0,1\}$ is \emph{proper} for the sign $+$ if $B_c=0$, and for the sign $-$ if $B_c=1$. So it is proper for exactly one sign, and if it is flipped, it is proper for the other sign. If $B$ and $B+M$ are binary and $M_c\ne0$, then $B_c$ is proper for the sign of $M_c$. The positive switch with the rows $i<j$ and the columns $k<l$ adds $\bd Q$, where $Q$ is the rectangle of cells between these rows and columns. It is possible if and only if $B$ is proper for $\bd Q$ at the four corners of $Q$.
+
+\begin{lemma}[one disc]\label{disc}
+Let $D$ be a disc, let $B$ be binary, and let $B_c$ be proper for $(\bd D)_c$ at every corner $c$ of $D$. Then $B\to B+\bd D$.
+\end{lemma}
+\begin{proof}
+We use induction on the number of cells. If $D$ has no reflex corner, it is a rectangle, and one switch is enough. Otherwise let $c$ be a reflex corner. One of the two horizontal edges at $c$ is on the boundary, and the other one goes into $D$. Follow it until it meets the boundary again, at a vertex $e$. This chord cuts $D$ into two discs $D_1,D_2$, which meet only in the chord (Figure~\ref{fig:chord}). So $\bd D=\bd D_1+\bd D_2$, and only $c$ and $e$ can be corners of both. A corner of $D$ that is not an end of the chord is a corner of exactly one of them, with the same sign.
+
+At each end of the chord the two cells next to the chord are in $D$, and at least one of the other two is not. If exactly one is not in $D$, the end is a reflex corner of $D$. One part has a single cell there, and the other part has two neighbouring cells. So the end is a corner of exactly one part, with the same sign as in $D$, since $\bd D=\bd D_1+\bd D_2$. This holds for $c$. If at $e$ both other cells are not in $D$, then $e$ is not a corner of $D$. It is a convex corner of both parts, with opposite signs. We call it \emph{free}. In this case let $D_1$ be the part for which $B_e$ is proper. If there is no free corner, number the parts in any way.
+
+Now $B$ is proper at all corners of $D_1$. By induction $B\to B_1:=B+\bd D_1$. This changes only the values at the corners of $D_1$. The only one that can be a corner of $D_2$ is a free corner $e$, and there the flipped value is proper for $D_2$. So $B_1$ is proper at all corners of $D_2$, and by induction $B_1\to B_1+\bd D_2=B+\bd D$.
+\end{proof}
+
+\begin{figure}[htb]
+\centering\input{../figure/chord.tikz}
+\caption{A disc is cut along a chord (dashed) from a reflex corner $c$ to $e$. Left: $e$ is free. It is a corner of both parts, with opposite signs. Right: $e$ is a reflex corner of $D$ and a corner of one part only. The signs of $\bd D_1$ and $\bd D_2$ at $c$ and $e$ are shown.}\label{fig:chord}
+\end{figure}
+
+\begin{lemma}[finding a disc]\label{find}
+Let $T\ge0$, $T\ne0$, have no pits, and let $M$, given by \eqref{m}, have entries in $\{-1,0,1\}$. Let $A$ be binary, and let $A_c$ be proper for the sign of $M_c$ whenever $M_c\ne0$. Then there is a disc $D$ such that $A$ is proper for $\bd D$ at all corners of $D$, and at every edge of the boundary of $D$ the inner cell is higher than the outer cell.
+\end{lemma}
+\begin{proof}
+Give each edge between two cells of different height the direction that has the higher cell on its left. We call these directed edges \emph{arcs}. (They all lie in the grid, border included.) Consider closed walks along arcs. When a walk passes a vertex, it goes straight, or it turns. A turn is a corner of the region on its left: a left turn around a cell $y$ is a convex corner with the sign $\sg(y)$, and a right turn around a cell $w$ is a reflex corner with the sign $-\sg(w)$. A walk cannot turn back, as each edge has only one direction. We call a turn at $c$ \emph{good} if $A_c$ is proper for its sign. Let $F$ be the set of all closed walks that use no arc twice and whose turns are all good. The length is the number of arcs.
+
+\emph{$F$ is not empty.} Let an arc arrive at $c$, with $y$ on its left and $u$ on its right. Let $y',u'$ be the cells ahead on the left and on the right (Figure~\ref{fig:walk}, top left). If $T(y')>T(u')$, the walk goes straight. Otherwise
+\[
+ \sg(y)\,M_c=\bigl(T(y)-T(u)\bigr)+\bigl(T(u')-T(y')\bigr)\ge1+0 .
+\]
+As $|M_c|\le1$, this is $1$. So $M_c$ has the sign of $y$, $T(y)=T(u)+1$ and $T(u')=T(y')$.
+If $T(y')<T(y)$, the walk turns left. The edge between $y$ and $y'$ is an arc in this direction, and the sign of the turn is $\sg(y)$. If $T(y')\ge T(y)$, then $T(u')=T(y')>T(u)$, and the walk turns right. The edge between $u'$ and $u$ is an arc in this direction, and the sign of the turn is $-\sg(u)=\sg(y)$. In both cases the turn has the sign of $M_c$, so it is good. This rule maps arcs to arcs. There are finitely many arcs, and at least one because $T\ne0$. So if we follow the rule, we run into a cycle, and this cycle is in $F$.
+
+\begin{figure}[htb]
+\centering\input{../figure/walk.tikz}
+\caption{Top left: the rule of the walk. Bottom left: at a double vertex two straight passages are replaced by two turns. Right: all arcs of the landscape of Figure~\ref{fig:land} and, for one of the possible matrices $A$, a closed walk around a disc (grey).}\label{fig:walk}
+\end{figure}
+
+\emph{A shortest walk $W$ in $F$ passes no vertex twice.} Suppose it passes $c$ twice. Then all four edges at $c$ are arcs, two arrive and two leave. Go around $c$ anticlockwise. The height goes up at the edges that leave, and down at the edges that arrive. If up and down alternate, then two diagonal cells are both higher than the other two, and $|M_c|\ge2$, which is impossible. So the order is up, up, down, down. The cells are $w,x,y,z$ in this order with $T(w)<T(x)<T(y)$ and $T(w)<T(z)<T(y)$. The arcs $yz$ and $zw$ (named by the two cells beside them) arrive, and $wx$ and $xy$ leave. Here $yz$ is opposite to $wx$, and $zw$ is opposite to $xy$. So $W$ passes $c$ either twice straight, or once from $yz$ to $xy$ and once from $zw$ to $wx$. In the second case one passage is a left turn around $y$ with the sign $\sg(y)$, and the other is a right turn around $w$ with the sign $-\sg(w)=-\sg(y)$. Only one of them can be good. So $W$ passes $c$ twice straight. Now exchange the connections (Figure~\ref{fig:walk}, bottom left). This cuts $W$ into two shorter closed walks. One turns around $y$ at $c$, the other around $w$. All their other passages are passages of $W$. Exactly one of the two turns is good, so one of the two walks is in $F$, against the choice of $W$.
+
+\emph{The region.} So $W$ is a simple closed polygon. Let $H$ be its inside. Suppose $H$ lies on the right of $W$. Then at each edge of $W$ the outer cell is higher than the inner cell. Let $v\ge0$ be the smallest height in $H$. A component of $\{T\le v\}$ that contains a cell of $H$ cannot leave $H$, because behind the boundary the height is larger than $v$. So it is a pit, a contradiction. Hence $H$ lies on the left of $W$. Take $D=H$. The turns of $W$ are the corners of $D$, with the signs of $\bd D$. They are good, and inner cells are higher than outer cells.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{if}]
+By Lemma~\ref{pits}, $T$ has no pits. We use induction on the sum of all heights, for all pairs $A,A'$ of binary matrices for which $T\ge0$ has no pits. If $T=0$, then $A=A'$. Otherwise take $D$ from Lemma~\ref{find}.
+
+\emph{All heights in $D$ are at least $1$.} Behind the boundary of $D$ the heights are smaller than the inner ones. So from a cell of height $0$ in $D$ one cannot leave $D$ inside $\{T\le0\}$, and this cell would be in a pit.
+
+By Lemma~\ref{disc}, $A\to A_1:=A+\bd D$, and $A_1$ is binary. The heights that belong to $A_1$ and $A'$ are $T_1=T-\one_D\ge0$. Their sum is smaller.
+
+\emph{$T_1$ has no pits.} Let $L\ge0$, and let $K$ be a component of $\{T_1\le L\}$. If $K$ contains a cell with $T\le L$, then $K$ contains the whole connected set $\{T\le L\}\subseteq\{T_1\le L\}$ and is unbounded. Otherwise $K\subseteq D$ and $T=L+1$ on $K$. If a cell of $K$ had a neighbour $o\notin D$, then $T(o)<L+1$, so $T_1(o)=T(o)\le L$ and $o\in K$, against $K\subseteq D$. So all neighbours of $K$ outside $K$ lie in $D$. There $T_1>L$, that is $T>L+1$. Hence $K$ is a bounded component of $\{T\le L+1\}$, a pit of $T$, a contradiction.
+
+By induction $A_1\to A'$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{three}]
+$A\to A'$ always implies (i). Let (i) hold. A cell at the border of the grid has a neighbour of height $0$ outside, so it is in no pit. If $p\le3$ or $q\le3$, then the grid has at most two rows or at most two columns of cells, and all cells are at the border. So there are no pits, and $A\to A'$ by Theorem~\ref{if}.
+\end{proof}
+
+\section{Pits that do no harm}\label{sec:tab}
+That such pits exist was known (T.~Newton \cite{N2,N3}), and so were the two exceptional pairs of the $4\times4$ ring \cite{N1}. We give our own short proofs.
+
+\begin{proof}[Proof of Theorem \ref{onlyif}\textup{(a)}, known for $4\times5$]
+Let
+\[\setlength{\arraycolsep}{3pt}
+ T=\left(\begin{array}{@{\,}cccc@{\,}}
+% matrix T
+0&1&1&1\\
+1&1&0&1\\
+0&1&1&1
+% end
+ \end{array}\right),\quad
+ M=\left(\begin{array}{@{\,}ccccc@{\,}}
+% matrix M
+0&+&0&0&-\\
++&-&-&+&0\\
+-&+&+&-&0\\
+0&-&0&0&+
+% end
+ \end{array}\right),\quad
+ A=\left(\begin{array}{@{\,}ccccc@{\,}}
+% matrix A
+a&0&b&c&1\\
+0&1&1&0&d\\
+1&0&0&1&e\\
+f&1&g&h&0
+% end
+ \end{array}\right),\quad
+ A'=\left(\begin{array}{@{\,}ccccc@{\,}}
+% matrix B
+a&1&b&c&0\\
+1&0&0&1&d\\
+0&1&1&0&e\\
+f&0&g&h&1
+% end
+ \end{array}\right),
+\]
+where $+$ and $-$ stand for $1$ and $-1$. The cell $(2,3)$ is a pit, so (ii) fails by Lemma~\ref{pits}. The binary pairs with difference $M$ are the $256$ pairs $A,A'$ with $a,\dots,h\in\{0,1\}$. The switch with the rows $2,3$ and the columns $1,3$ is always possible, because $M\ne0$ at its four corners. It lowers the two cells $(2,1)$ and $(2,2)$ and leaves the heights $0111/0001/0111$. This landscape has no pits: the cell $(2,3)$ is joined to the outside through $(2,2)$ and $(2,1)$. By Theorem~\ref{if}, $A\to A'$.
+
+For larger sizes insert zero rows and columns at the end of $M$. The pit remains, and the same switches lead from $A$ to $A'$. For $p\ge5$, $q\ge4$ use the transposed matrices.
+\end{proof}
+
+\emph{A direct proof.} One can also list the switches. After the first one, the second and the third row of $A$ are $1\,1\,0\,0\,d$ and $0\,0\,1\,1\,e$. Three switches remain (Figure~\ref{fig:tab}). The switch \emph{top} has the rows $1,2$ and the columns $2,5$. It needs $a_{25}=0$ and makes it $1$. The switch \emph{mid} has the rows $2,3$ and the columns $4,5$. It needs $a_{25}=1$, $a_{35}=0$ and makes them $0$ and $1$. The switch \emph{bot} has the rows $3,4$ and the columns $2,5$. It needs $a_{35}=1$ and makes it $0$. The other entries that they need are fixed. For $(d,e)=(0,0)$ use the order top, mid, bot. For $(0,1)$ use bot, top, mid. For $(1,0)$ use mid, top, bot. For $(1,1)$ use bot, mid, top. So this pit does no harm: the tab on the left of the ring gives a switch that opens the ring and that no free entry of $A$ can block.
+
+\begin{figure}[htb]
+\centering\input{../figure/tab.tikz}
+\caption{The ring with a tab. The numbers in the parts show the order of the four switches. The numbers at the right border are the entries $d$ and $e$ of $A$. The white square is the pit.}\label{fig:tab}
+\end{figure}
+
+\begin{proof}[Proof of Theorem \ref{onlyif}\textup{(b)}]
+For $p\le3$ or $q\le3$ there are no pits, as we have just seen, so (ii) follows from (i). Let $p=q=4$, let (i) hold, and let $T$ have a pit. It can only be the cell in the centre. Let $v$ be its height. Its four neighbours are higher. By $(*)$ in the proof of Lemma~\ref{pits}, with $i=v+1$, the four corner cells of the grid also have height at least $v+1$. By \eqref{m} their heights are entries of $M$ up to sign, so they are at most $1$. Hence $v=0$ and the corner cells have height $1$. At each inner vertex, \eqref{m} gives $|0+1-s-t|\le1$ for two neighbours of the centre with heights $s,t\ge1$. So $s=t=1$, and $T=111/101/111$. This is Example~3 of the authors, where $A\to A'$ fails for some $A$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{four}, the two exceptions are known]
+By Theorem~\ref{if} and the last proof we only have to look at the pairs with $T=111/101/111$. They are
+\[\setlength{\arraycolsep}{4pt}
+ A=\left(\begin{array}{@{\,}cccc@{\,}}0&b&c&1\\d&1&0&e\\f&0&1&g\\1&h&i&0\end{array}\right),\quad
+ A'=\left(\begin{array}{@{\,}cccc@{\,}}1&b&c&0\\d&0&1&e\\f&1&0&g\\0&h&i&1\end{array}\right),\quad
+ A_0=\left(\begin{array}{@{\,}cccc@{\,}}0&0&0&1\\1&1&0&1\\1&0&1&1\\1&0&0&0\end{array}\right),\quad
+ A_1=\left(\begin{array}{@{\,}cccc@{\,}}0&1&1&1\\0&1&0&0\\0&0&1&0\\1&1&1&0\end{array}\right).
+\]
+Let $Q$ be a rectangle in the ring that contains one of the four neighbours of the centre. If the switch of $Q$ is possible in $A$, it leaves a landscape without pits, since the centre is now joined to the outside and all other cells are at the border. Then $A\to A'$ by Theorem~\ref{if}. Suppose that no such switch is possible. We write $ij|kl$ for the switch with the rows $i,j$ and the columns $k,l$.
+
+Let $b=1$. Then $13|12$ gives $f=0$, $14|12$ gives $h=1$, $34|13$ gives $i=1$, $14|34$ gives $c=1$, $12|13$ gives $d=0$, $34|24$ gives $g=0$, and $24|34$ gives $e=0$. So $A=A_1$.
+
+Let $b=0$. Then $12|24$ gives $e=1$, $12|23$ gives $c=0$, $24|34$ gives $i=0$, $13|34$ gives $g=1$, $34|24$ gives $h=0$, $34|13$ gives $f=1$, and $24|12$ gives $d=1$. So $A=A_0$.
+
+The matrix $A_0$ is the one of Example~3, where $A_0\to A_0'$ fails: only the switch $14|14$ is possible, and it makes the height of the centre negative, against (i). Now exchange $0$ and $1$ in both matrices of a pair, and also exchange the two matrices. Each of these two operations turns positive switches into reversed ones and $M$ into $-M$, so together they keep both. This turns the pair of $A_0$ into the pair of $A_1$, so $A_1\to A_1'$ fails too. The classes of $A_0$ and $A_1$ are the two in the statement.
+\end{proof}
+
+\section{Programs, open questions and status}\label{sec:status}
+\emph{Small sizes.} The table lists, for each size, the number of matrices $M$ with (i), the number of pairs $A,A'$ with such a difference, the number of $M$ with (ii) and how many of them fail for some $A$, and the number of $M$ without (ii) and how many of them succeed for all $A$. Here ``fail'' and ``succeed'' refer to $A\to A'$.
+\begin{center}\footnotesize
+\begin{tabular}{r|rr|rr|rr}
+size & $M$ with (i) & pairs & (ii) holds & fail for some $A$ & (ii) fails & succeed for all $A$\\\hline
+$4\times4$ & 588 & 348735 & 587 & 0 & 1 & 0 \\
+$4\times5$ & 6160 & 13583920 & 6115 & 0 & 45 & 40 \\
+$4\times6$ & 71243 & 577938905 & 70069 & 0 & 1174 & 1130 \\
+$5\times5$ & 148798 & 1628788160 & 144841 & 0 & 3957 & 3892 \\
+\end{tabular}
+\end{center}
+So in these sizes most $M$ without (ii) still have $A\to A'$ for all $A$, except for $4\times4$. It is not enough to ask (ii) for $i=1$ only: for $T=12221/12121/12221$ the set $\cP_1$ is a rectangle, but $A\to A'$ fails for $2$ of the $4096$ matrices $A$. The line $4\times4$ is contained in Newton's $254$ of $256$ together with Theorem~\ref{if}. For (ii), the computer verification reported in \cite{N3} goes further than this table.
+
+\emph{Open here.} Which condition on $M$ is equivalent to $A\to A'$ for all $A,A'$ with $A'-A=M$? Which condition decides $A\to A'$ for a single pair whose landscape has a pit? We do not know whether the full texts of \cite{N1,N2,N3} say more about this.
+
+\emph{Programs.} The proofs are by hand and use no computer. \file{switches.py} finds the switches for a given pair $A,A'$ without pits. It follows Section~\ref{sec:proof} and tests every claim on the way. \file{check/run.sh} takes about half a minute. It computes the table from the definitions, checks the results of \file{switches.py} for $3480$ random pairs of sizes up to $14\times14$ with separate code, and tests the $256$ starts of Theorem~\ref{onlyif} and Corollary~\ref{four}, the two chains in the proof of Corollary~\ref{four} and the matrices printed above. Planted errors have to be noticed. These are tests, not proofs.
+
+\emph{Earlier work.} The question, conditions (i)--(iii), \eqref{m}, $(*)$ and Example~3 are due to Ellison, Jouve and Stone. The refutation of ``only if'' in both readings and the count for the $4\times4$ ring are due to Newton \cite{N1,N2,N3} (Section~\ref{sec:intro}). Google DeepMind \cite{DM} has a version of \cite{EJS} in Lean~4. According to its description it proves Theorem~3, states Conjecture~1 as open, with ``for all'' over all $R,C$ and with zero row and column sums, and refutes ``only if'' for fixed $R,C$. Of \cite{EJS} we have read the parts used here, of \cite{ZY}, \cite{BFR} and \cite{Gh} only parts, in the arXiv versions, of \cite{DM} only the description, and of \cite{N1,N2,N3} only the abstracts. We have not read \cite{EJSj}, \cite{BH}, \cite{BD}, \cite{FCS} and \cite{Ry}, and cite them from the other papers. On 23 December 2026 the web (ten queries), zbMATH and DataCite were searched. These searches missed the three deposits of Newton. A web search on 24 December 2026 found them. Crossref could not be searched on 23 December, arXiv was not searched systematically, and we have no list of papers that cite \cite{EJS}. We found no earlier proof of Theorem~\ref{if}, but there may be one that we missed.
+
+\emph{Status.} The notes behind this paper were refereed by a second AI session, which proved every step again and wrote its own programs. It found no error in the theorems, asked for corrections, which are included, and gave the short proof of Lemma~\ref{disc} and the two corollaries. When the paper was written, every step was proved again, and no step failed. The proof of Theorem~\ref{onlyif}(a) from Theorem~\ref{if} and the proof of Corollary~\ref{four} without a computer were added then. A third AI session then refereed the text and these two proofs. It proved every step again, found no error in the proofs, and asked for small corrections, which are included. After that Theorem~\ref{if} for every size, Lemma~\ref{pits}, the $4\times5$ example of Theorem~\ref{onlyif}(a), Corollary~\ref{three} and the negative part of Corollary~\ref{four} were proved in Lean~4 with Mathlib (folder \file{lean}). It needs no curves in the plane. The rest is not in Lean, and our statements were not compared with those of \cite{DM}. The deposits of Newton were found after all this. Then the credits were corrected, and no statement and no proof was changed. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the search for earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BFR} T.~M. Botta, A. Foster, R. Rim\'anyi, \emph{Geometric Bruhat order on $(0,1)$-matrices}, preprint, 2023, \href{https://arxiv.org/abs/2311.05531}{arXiv:2311.05531v2}.
+\bibitem{BD} R.~A. Brualdi, L. Deaett, \emph{More on the Bruhat order for $(0,1)$-matrices}, Linear Algebra Appl. \textbf{421} (2007), 219--232.
+\bibitem{BH} R.~A. Brualdi, S.-G. Hwang, \emph{A Bruhat order for the class of $(0,1)$-matrices with row sum vector $R$ and column sum vector $S$}, Electron. J. Linear Algebra \textbf{12} (2004), 6--16.
+\bibitem{DM} Google DeepMind, a version of \cite{EJS} in Lean~4, folder \file{arxiv/2212.07706} of \href{https://github.com/google-deepmind/formal-papers-2022}{\texttt{github.com/google-deepmind/formal-papers-2022}}.
+\bibitem{EJS} D. Ellison, B. Jouve, L. Stone, \emph{Switching checkerboards}, preprint, 2022, \href{https://arxiv.org/abs/2212.07706v1}{arXiv:2212.07706v1}.
+\bibitem{EJSj} D. Ellison, B. Jouve, L. Stone, \emph{Switching checkerboards in $(0,1)$-matrices}, Linear Algebra Appl. \textbf{680} (2024), 274--292, \href{https://doi.org/10.1016/j.laa.2023.10.008}{doi:10.1016/j.laa.2023.10.008}. Journal version of \cite{EJS}.
+\bibitem{FCS} R. Fernandes, H.~F. da Cruz, D. Salom\~ao, \emph{Classes of $(0,1)$-matrices where the Bruhat order and the secondary Bruhat order coincide}, Order \textbf{37} (2020), 207--221.
+\bibitem{Gh} M. Ghebleh, \emph{On maximum chains in the Bruhat order of $\mathcal A(n,2)$}, \href{https://arxiv.org/abs/2401.15431}{arXiv:2401.15431v1}.
+\bibitem{N1} T. Newton, \emph{The fixed-margin obstruction in directed checkerboard switching: minimal counterexamples and exact classification}, Zenodo, 24 November 2026, \href{https://doi.org/10.5281/zenodo.24486283}{doi:10.5281/zenodo.24486283}.
+\bibitem{N2} T. Newton, \emph{Margin-dependent reachability in directed checkerboard switching: exact classification and all-margin counterexamples}, Zenodo, 3 December 2026, \href{https://doi.org/10.5281/zenodo.24802353}{doi:10.5281/zenodo.24802353}.
+\bibitem{N3} T. Newton, \emph{Margin-dependent reachability in directed checkerboard switching: exact classification, all-margin counterexamples and structural sufficiency}, Zenodo, 4 December 2026, \href{https://doi.org/10.5281/zenodo.24805177}{doi:10.5281/zenodo.24805177}.
+\bibitem{Ry} H.~J. Ryser, \emph{Combinatorial properties of matrices of zeros and ones}, Canad. J. Math. \textbf{9} (1957), 371--377.
+\bibitem{ZY} T. Zhang, H. Yu, \emph{The coincidence of the Bruhat order and the secondary Bruhat order on $\mathcal A(n,k)$}, Order \textbf{40} (2023), 691--698, \href{https://arxiv.org/abs/2208.04572}{arXiv:2208.04572v2}.
+\end{thebibliography}
+\end{document}

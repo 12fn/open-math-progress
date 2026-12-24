@@ -1,0 +1,60 @@
+interval d=0.01 seed=11
+  points n, layers/(n d):  3162 1.7394  10000 1.5200  31623 1.4262  100000 1.3320
+interval d=0.01 seed=12
+  points n, layers/(n d):  3162 1.8659  10000 1.5700  31623 1.3819  100000 1.3410
+interval d=0.01 seed=13
+  points n, layers/(n d):  3162 1.8027  10000 1.5100  31623 1.4135  100000 1.3520
+interval d=0.01 seed=14
+  points n, layers/(n d):  3162 1.7710  10000 1.5200  31623 1.4230  100000 1.3400
+interval d=0.01 seed=15
+  points n, layers/(n d):  3162 1.7710  10000 1.5700  31623 1.3914  100000 1.3440
+interval d=0.01 seed=16
+  points n, layers/(n d):  3162 1.7394  10000 1.5200  31623 1.3977  100000 1.3300
+interval d=0.01 seed=17
+  points n, layers/(n d):  3162 1.7710  10000 1.6400  31623 1.4167  100000 1.3360
+interval d=0.01 seed=18
+  points n, layers/(n d):  3162 1.7394  10000 1.5300  31623 1.4262  100000 1.3530
+interval d=0.01 seed=19
+  points n, layers/(n d):  3162 1.7394  10000 1.5300  31623 1.4167  100000 1.3370
+interval d=0.01 seed=20
+  points n, layers/(n d):  3162 1.8027  10000 1.4900  31623 1.4072  100000 1.3350
+interval d=0.01 seed=21
+  points n, layers/(n d):  3162 1.7394  10000 1.5000  31623 1.3756  100000 1.3430
+interval d=0.01 seed=22
+  points n, layers/(n d):  3162 1.8027  10000 1.4800  31623 1.3914  100000 1.3320
+interval d=0.01 seed=23
+  points n, layers/(n d):  3162 1.7078  10000 1.5300  31623 1.3851  100000 1.3450
+interval d=0.01 seed=24
+  points n, layers/(n d):  3162 1.6762  10000 1.5100  31623 1.4199  100000 1.3370
+interval d=0.01 seed=25
+  points n, layers/(n d):  3162 1.8343  10000 1.5100  31623 1.3851  100000 1.3450
+interval d=0.01 seed=26
+  points n, layers/(n d):  3162 1.7710  10000 1.4900  31623 1.3914  100000 1.3460
+interval d=0.01 seed=27
+  points n, layers/(n d):  3162 1.7710  10000 1.5100  31623 1.3787  100000 1.3410
+interval d=0.01 seed=28
+  points n, layers/(n d):  3162 1.7078  10000 1.5400  31623 1.3819  100000 1.3380
+interval d=0.01 seed=29
+  points n, layers/(n d):  3162 1.7078  10000 1.5400  31623 1.3787  100000 1.3390
+interval d=0.01 seed=30
+  points n, layers/(n d):  3162 1.7394  10000 1.5000  31623 1.4040  100000 1.3460
+interval d=0.01 seed=31
+  points n, layers/(n d):  3162 1.7078  10000 1.5200  31623 1.3914  100000 1.3450
+interval d=0.01 seed=32
+  points n, layers/(n d):  3162 1.7394  10000 1.5400  31623 1.4072  100000 1.3330
+interval d=0.01 seed=33
+  points n, layers/(n d):  3162 1.8027  10000 1.5800  31623 1.4135  100000 1.3360
+interval d=0.01 seed=34
+  points n, layers/(n d):  3162 1.7710  10000 1.5400  31623 1.4104  100000 1.3380
+interval d=0.01 seed=35
+  points n, layers/(n d):  3162 1.8343  10000 1.4700  31623 1.4009  100000 1.3420
+interval d=0.01 seed=36
+  points n, layers/(n d):  3162 1.7710  10000 1.6000  31623 1.4009  100000 1.3270
+interval d=0.01 seed=37
+  points n, layers/(n d):  3162 1.8027  10000 1.5700  31623 1.3914  100000 1.3380
+interval d=0.01 seed=38
+  points n, layers/(n d):  3162 1.9608  10000 1.5700  31623 1.3819  100000 1.3460
+interval d=0.01 seed=39
+  points n, layers/(n d):  3162 1.8027  10000 1.5100  31623 1.3946  100000 1.3290
+interval d=0.01 seed=40
+  points n, layers/(n d):  3162 1.8027  10000 1.5200  31623 1.4104  100000 1.3520

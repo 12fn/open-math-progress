@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Corbera and Llibre (2013) for the conjecture and Montaldi (2015) for existence."
+title: "Uniqueness of the double antiprism central configuration of 3n equal masses"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/double-antiprism-central-configurations"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/double-antiprism-central-configurations"
+license: Apache-2.0
+keywords:
+  - n-body problem
+  - central configurations
+  - antiprism
+  - regular polygons
+  - uniqueness
+references:
+  - type: article
+    authors:
+      - family-names: Corbera
+        given-names: Montserrat
+      - family-names: Llibre
+        given-names: Jaume
+    title: "Double-antiprism central configurations of the 3n-body problem"
+    journal: "Qualitative Theory of Dynamical Systems"
+    volume: 12
+    year: 2013
+    start: 11
+    end: 24
+    doi: "10.1007/s12346-012-0076-y"
+  - type: article
+    authors:
+      - family-names: Montaldi
+        given-names: James
+    title: "Existence of symmetric central configurations"
+    journal: "Celestial Mechanics and Dynamical Astronomy"
+    volume: 122
+    year: 2015
+    start: 405
+    end: 418
+    url: "https://arxiv.org/abs/1408.5854"

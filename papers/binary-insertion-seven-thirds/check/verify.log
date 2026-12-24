@@ -1,0 +1,13 @@
+strict 48 words, 96 failures
+independent sources 28 min interior 366 contexts 129
+single sources 29 min interior 880 contexts 138
+upper 3/29 unminimized states 102246 reverse potential 138
+upper 376/1379 unminimized states 120358 reverse potential 14720
+upper 4/37 unminimized states 91623 reverse potential 151
+upper 3/26 unminimized states 46351 reverse potential 94
+upper 1/7 unminimized states 2232 reverse potential 24
+upper 1/6 unminimized states 1648 reverse potential 20
+upper 12/43 unminimized states 109051 reverse potential 400
+upper 8/27 unminimized states 51994 reverse potential 244
+upper 1/3 unminimized states 3001 reverse potential 26
+upper 4/11 unminimized states 2285 reverse potential 92

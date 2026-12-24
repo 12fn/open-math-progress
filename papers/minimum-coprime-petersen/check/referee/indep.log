@@ -1,0 +1,4 @@
+s=1 odd n up to 41: h=1 at 20 values from 3;
+s=3 odd n up to 41: h=2 at 18 values from 7;
+s=5 odd n up to 49: h=3 at 20 values from 11;
+s=7 odd n up to 87: h=3 at 15 17; h=4 at 35 values from 19;

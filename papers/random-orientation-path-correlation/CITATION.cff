@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Alm, Janson and Linusson (2011) for the question and the conjectures, and Linusson (2009) for the lemma behind the comparison with percolation."
+title: "Correlation of paths in random orientations of G(n,p): two conjectures of Alm, Janson and Linusson"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/random-orientation-path-correlation"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/random-orientation-path-correlation"
+license: Apache-2.0
+keywords:
+  - random orientation
+  - random graph
+  - directed path
+  - correlation
+  - percolation
+  - computer-assisted proof
+references:
+  - type: article
+    authors:
+      - family-names: Alm
+        given-names: Sven Erick
+      - family-names: Janson
+        given-names: Svante
+      - family-names: Linusson
+        given-names: Svante
+    title: "Correlations for paths in random orientations of G(n,p) and G(n,m)"
+    journal: "Random Structures & Algorithms"
+    volume: 39
+    start: "486"
+    end: "506"
+    year: 2011
+    doi: "10.1002/rsa.20358"
+  - type: article
+    authors:
+      - family-names: Linusson
+        given-names: Svante
+    title: "A note on correlations in randomly oriented graphs"
+    journal: "arXiv preprint"
+    year: 2009
+    url: "https://arxiv.org/abs/0905.2881"

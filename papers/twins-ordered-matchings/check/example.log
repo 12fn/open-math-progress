@@ -1,0 +1,3 @@
+ABABCADBCCDD: 4 letters, largest twins have size 2, for example AC and BD: AACACC BBDBDD
+AABECBDEEBDACCD: 5 letters, largest twins have size 2, for example AC and BD: AACACC BBDBDD
+ABCCDDEFGHIFGHIEJADEFIHGCABBJJKKK: 11 letters, largest twins have size 1, for example A and B: AAA BBB

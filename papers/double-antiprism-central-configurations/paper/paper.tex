@@ -1,0 +1,448 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.88in,vmargin=0.66in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\al}{\alpha}
+\newcommand{\be}{\beta}
+\newcommand{\La}{\Lambda}
+\newcommand{\m}{\operatorname{mean}}
+\newcommand{\oo}{\infty}
+\newcommand{\eK}{\mathsf K}
+\newcommand{\eE}{\mathsf E}
+
+\title[The double antiprism central configuration]{Uniqueness of the double antiprism\\ central configuration of $3n$ equal masses}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and figure:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/double-antiprism-central-configurations}.}
+\date{December 2026 (draft)}
+
+\makeatletter
+\g@addto@macro\normalsize{\setlength\abovedisplayskip{4pt plus 2pt minus 2pt}\setlength\belowdisplayskip{4pt plus 2pt minus 2pt}\setlength\abovedisplayshortskip{3pt plus 2pt minus 1pt}}
+\makeatother
+
+\begin{document}
+\emergencystretch=2em \parskip=0pt plus .7pt \raggedbottom
+\setlength{\textfloatsep}{10pt plus 3pt minus 3pt}
+\begin{abstract}
+Put equal masses at the corners of three regular $n$-gons in three equally spaced parallel planes. The two outer polygons are equal and aligned. The middle one may have another size and is turned by $\pi/n$. Corbera and Llibre asked in 2013 for which shapes this is a central configuration, found numerically exactly one for each $n\le100\,000$, and conjectured that there is exactly one for every $n\ge2$. We prove this. The proof is uniform in $n$ and by hand: the sums over the polygons are compared with integrals over a circle, and the direction of each comparison is the one that is needed. Existence was known before by a theorem of Montaldi, and the proof gives it again. We also prove the first conjecture of Corbera and Llibre, on one of the two curves whose intersection is the solution. In floating point, uniqueness can fail if the masses in the middle are light or if the force falls off steeply.
+\end{abstract}
+\maketitle
+
+\section{The question and the result}\label{sec:intro}
+A configuration of masses is \emph{central} if the acceleration of every body is $-\lambda$ times its position, seen from the centre of mass, with the same $\lambda>0$ for all bodies. If such a configuration starts at rest, then it shrinks to a point and keeps its shape.
+
+Corbera and Llibre \cite[p.~3]{CL} study $3n$ equal masses on ``three regular $n$-gons with $n\ge2$, lying in three horizontal equi-spaced planes centered on a common vertical axis, and such that the $n$-gons on the upper and the bottom plane are identical whereas the $n$-gon on the middle plane is scaled by a factor $\al$ and rotated by an angle $\pi/n$ with respect to the other two''. For $n=2$ a ``polygon'' is a pair of opposite points. We use their coordinates (p.~4): all masses are $1$, and with $\theta_j=2\pi j/n$, $\varphi_j=\theta_j+\pi/n$, $j=1,\dots,n$, the positions in $\mathbb C\times\mathbb R$ are
+\begin{equation}\label{pos}
+ (\al e^{i\theta_j},0),\qquad(e^{i\varphi_j},\be),\qquad(e^{i\varphi_j},-\be),\qquad \al,\be>0 .
+\end{equation}
+So the radius of the outer polygons is the unit of length, and a shape is a pair $(\al,\be)$. If \eqref{pos} is central, it is called a \emph{double antiprism central configuration} (Figure~\ref{fig}). The source has three conjectures, on pp.~9, 12 and 13 of the preprint. The first and the third are:
+\begin{quote}
+\noindent``\textbf{Conjecture 1.} Lemma 1 holds for all positive integer $n\ge2$.''\\
+``\textbf{Conjecture 3.} For all integer $n\ge2$ there exist a unique double-antiprism central configuration of the $3n$-body problem.''
+\end{quote}
+The lemma (p.~9) says: ``If $n$ is even, then there exists a curve $\be=h(\al)$ solution of $G(\al,\be)=0$, defined for all $\al>0$, such that $\lim_{\al\to0}h(\al)=\lim_{\al\to+\infty}h(\al)>0$. Moreover this is the unique curve solution of $G(\al,\be)=0$ satisfying these properties.'' Here $G=0$ is one of their two equations for a central configuration, the first one in Lemma~\ref{eqs} below.
+
+\begin{figure}[t]
+\centering
+\input{../figure/antiprism.tikz}
+\caption{Left: the configuration for $n=5$, computed, in perspective. Thick lines: the three polygons. Black: outer polygons. White: middle polygon. Right: $\al$ and $\be$ for $2\le n\le1000$, with a logarithmic scale for $n$. The unit of length is the radius of the outer polygons.}\label{fig}
+\end{figure}
+
+\begin{theorem}\label{main}
+For every $n\ge2$ there is exactly one pair $(\al,\be)$ with $\al,\be>0$ such that \eqref{pos} is a central configuration of $3n$ equal masses. In other words, up to similarity there is exactly one double antiprism central configuration. For $n\ge3$ it satisfies $1<\al<1+\be^2$ and $\be<\frac65$, and it is a non-degenerate solution of the two equations $G=\La$, $F=\La$ of Lemma~\ref{eqs}: the determinant $F_\al G_\be-F_\be G_\al$ is not zero there.
+\end{theorem}
+
+\begin{theorem}\label{conj1}
+Conjecture~1 is true for every $n\ge2$. More precisely, for every $\al>0$ there is exactly one $\be>0$ with $G(\al,\be)=0$ in the notation of \cite{CL}.
+\end{theorem}
+
+\begin{corollary}\label{limit}
+As $n\to\infty$, the solution $(\al,\be)$ tends to $(1,0)$. So the three polygons approach one circle.
+\end{corollary}
+
+\textbf{What was known.} \cite{CL} contains the equations, the case of even $n$ in Theorem~\ref{conj1}, and numerical solutions for all $n\le100\,000$, always exactly one. It notes (p.~13) that the solution for $n=2$ is the octahedron and for $n=4$ the cuboctahedron. \emph{Existence} for all $n$ is due to Montaldi \cite[Example~6, p.~8]{Mo}. The theorem used there gives a central configuration with this symmetry, ``so proving the existence part of a conjecture of Corbera and Llibre''. It does not count them. We did not find a proof of uniqueness in the literature searched (Section~\ref{sec:prior}).
+
+\section{The equations}\label{sec:eq}
+Let $\psi_j=(2j-1)\pi/n$, $c=\cos\psi_j$ and $s=\sin(\pi j/n)$ for $j=1,\dots,n$, and
+\[
+ D=1+\al^2+\be^2-2\al c,\qquad R=s^2+\be^2,\qquad B=\sqrt{1+\be^2},\qquad \La=\frac1{4n}\sum_{j=1}^{n-1}\frac1{\sin(\pi j/n)} .
+\]
+A body of the middle polygon and one of an outer polygon have the squared distance $D$. An upper and a lower body have the squared distance $4R$. We write $\m$ for the average over $j=1,\dots,n$ and put
+\[
+\begin{gathered}
+ L=\m D^{-1/2},\quad M=\m D^{-3/2},\quad N=\m D^{-5/2},\quad C=\m c\,D^{-3/2},\quad C_5=\m c\,D^{-5/2},\\
+ R_1=\m R^{-1/2},\quad R_3=\m R^{-3/2},\quad R_5=\m R^{-5/2},\quad Q=\tfrac14R_3,\quad P=\tfrac14\m(1-s^2)R^{-3/2}.
+\end{gathered}
+\]
+Since $R=B^2-(1-s^2)$, we have $P=B^2Q-\frac14R_1$.
+
+\begin{lemma}\label{eqs}
+The configuration \eqref{pos} is central if and only if $G=\La$ and $F=\La$, where
+\begin{equation}\label{sys}
+ G(\al,\be)=\al C+P,\qquad F(\al,\be)=\al^3(Q-M)+2\al^2C .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The centre of mass is $0$. The reflections in the plane $z=0$ and in the vertical planes through the bodies preserve the configuration, so the pull on a body of the middle polygon is horizontal and radial, and the pull on an upper body has only a radial and a vertical part. By symmetry it is enough to look at one body of each kind. Two bodies of an outer polygon have the distance $2s$, and the radial part of this difference is $2s^2$. The pulls towards the centre, divided by $n$ and by the distance of the body from the centre in the same direction, are
+\[
+\begin{aligned}
+\text{upper body, vertical:}\quad&M+Q,\\
+\text{upper body, radial:}\quad&(M-\al C)+\La+\tfrac14\m s^2R^{-3/2},\\
+\text{middle body, radial:}\quad&\al^{-3}\La+2M-2\al^{-1}C .
+\end{aligned}
+\]
+(In the vertical direction the lower body at the distance $2R^{1/2}$ gives $2\be/(8R^{3/2})$, which is $\be$ times $\frac14R^{-3/2}$.) The configuration is central if and only if the three numbers are equal. Their common value is $\lambda/n=M+Q>0$. The first two are equal if and only if $\La=\al C+P$. The first and the third are equal if and only if $\La=\al^3(M+Q)-2\al^3M+2\al^2C=F$.
+\end{proof}
+
+The functions of \cite[(11)]{CL} are $n(\La-F)$ and $n(\La-G)$. Put
+\begin{equation}\label{E}
+ E=F-G=\al^3(Q-M)+(2\al^2-\al)C-P .
+\end{equation}
+At a solution $E=0$, and $E$ does not contain $\La$.
+
+\textbf{The case $n=2$.} Here $c=0$, so $C=0$, $P=1/(8\be^3)$ and $\La=\frac18$. The first equation gives $\be=1$. The second one becomes $\frac1{8\al^3}+(2+\al^2)^{-3/2}=\frac18(1+2^{-3/2})$. The left side decreases in $\al$, and $\al=\sqrt2$ is a solution. This is the regular octahedron, and Theorem~\ref{main} holds. \emph{From now on $n\ge3$.}
+
+\section{Comparison with the circle}\label{sec:circle}
+The index $\oo$ means the same average over the whole circle: over $\psi\in[0,2\pi]$ with $c=\cos\psi$ for $L,M,N,C$, and over $\theta\in[0,2\pi]$ with $s=\sin\frac\theta2$ for $R_1,R_3,R_5,Q,P$. These are the limits for $n\to\infty$ with $\al$ and $\be$ fixed. Let
+\begin{equation}\label{w}
+ w=\frac{1+\al^2+\be^2}\al\ge2B,\qquad D=\al(w-2c),\qquad C=\al^{-3/2}k(w),\quad k(w)=\m c\,(w-2c)^{-3/2} .
+\end{equation}
+
+\begin{lemma}\label{circle}
+Let $n\ge3$ and $\al,\be>0$.
+\begin{itemize}
+\item[(a)] $C>0$ and $C_5>0$.
+\item[(b)] $L\le L_\oo$, $M\le M_\oo$, $N\le N_\oo$, $C\le C_\oo$.
+\item[(c)] $R_1$, $Q$, $P$ and $\m R^{-1}$ are at least as large as their values for the circle.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Let $p>0$, $W=1+\al^2+\be^2>2\al$ and $T(t)=\m c\,(W-2tc)^{-p}$ for $0\le t\le\al$. Then $T(0)=0$ because $\m c=0$, and $T'(t)=2p\m c^2(W-2tc)^{-p-1}>0$. So $T(\al)>0$. Take $p=\frac32$ and $p=\frac52$.
+
+(b) Let $p>0$ and $w>2$, and let $a_k$ be the Fourier coefficients in $(w-2\cos\psi)^{-p}=\sum_{k\in\mathbb Z}a_ke^{ik\psi}$. We claim that $a_k=a_{-k}\ge0$ and that $a_k$ does not increase for $k\ge0$. Indeed $(w-2\cos\psi)^{-p}=\Gamma(p)^{-1}\int_0^\infty t^{p-1}e^{-tw}e^{2t\cos\psi}dt$, so it is enough to show it for $e^{2t\cos\psi}$. This is the limit of $(1+\frac{2t}r\cos\psi)^r$ for $r\to\infty$. Multiplication by $1+\varepsilon(e^{i\psi}+e^{-i\psi})$ with $0<\varepsilon\le1$ changes the differences $u_k-u_{k+1}$, $k\ge0$, of a symmetric sequence into
+\[
+ (u_k-u_{k+1})+\varepsilon(u_{k-1}-u_k)+\varepsilon(u_{k+1}-u_{k+2}),
+\]
+and for $k=0$, where $u_{-1}=u_1$, this is $(1-\varepsilon)(u_0-u_1)+\varepsilon(u_1-u_2)$. So they stay non-negative. The coefficients of $\cos\psi\,(w-2\cos\psi)^{-p}$ are $\frac12(a_{k-1}+a_{k+1})$. They are not negative and do not increase for $k\ge1$. In the average over the $n$ angles $\psi_j$ only the multiples $k=ln$ remain, with the factor $e^{iln\pi/n}=(-1)^l$. So for each of these functions the average is $a_0-2(a_n-a_{2n})-2(a_{3n}-a_{4n})-\dots\le a_0$, where $a_k$ now stands for its own coefficients.
+
+(c) With $\theta=2\pi j/n$ we have $R=\frac14(2+4\be^2-2\cos\theta)$ and $1-s^2=\frac12(1+\cos\theta)$. So $R^{-p}$ and $(1-s^2)R^{-p}$ have non-negative Fourier coefficients, by (b). The average over the $n$ angles $2\pi j/n$ is $a_0+2a_n+2a_{2n}+\dots\ge a_0$.
+\end{proof}
+
+\textbf{Why the directions fit.} The middle polygon is turned by half a step against the outer ones. So averages that contain $D$ never exceed the integral, and averages that contain $R$ never fall below it. The proof bounds certain expressions from below. In them $Q$, $P$ and $R_1$ have positive coefficients and $L$ and $N$ have negative ones, so these sums can be replaced by their integrals. For $C$ there are bounds on both sides, $0<C\le C_\oo$. Only $M$ would have the wrong sign, in Case~2a below, and there it cancels exactly, for finite $n$. Table~\ref{tab:dir} lists all uses of (b) and (c). Part (a) is also used for the signs of $C$, $C_5$, $k$ and $k'$.
+
+\begin{table}[t]
+\caption{Each use of Lemma~\ref{circle}(b) and (c): the coefficient of the average in the expression that is bounded below, and the inequality.}\label{tab:dir}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+\toprule
+where & coefficient $>0$ or $\ge0$, average $\ge$ & coefficient $<0$ or $\le0$, average $\le$\\
+\midrule
+\eqref{far} & $t+\be^2$ at $R_3$: $\m R^{-1}\ge$ integral &\\
+\eqref{alC} & & upper bound for $C$: $C\le C_\oo$\\
+\eqref{case1} & $\frac32(\al^2-1)/\be^2$ at $Q\ge P\ge P_\oo$ & $-(2\al-\frac32)/\al^2$ at $C\le C_\oo$\\
+\eqref{E0} & $\al^3-B^2$ at $Q$, $\ \frac14$ at $R_1$ & $-\frac12(2\al-1)$ at $L\le L_\oo$\\
+\eqref{six} & $3\al^2\sigma$ at $Q$, $\ \sigma\al$ at $C\ge0$ & $-\frac32B^2(\al^2-B^2)\sigma$ at $N\le N_\oo$\\
+end of Case 2b & $\frac12\sigma>0$ at $M\ge0$ & $\frac12\sigma<0$ at $M\le M_\oo$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{conj1}]
+We have $\partial C/\partial\be=-3\be C_5$, so $G_\be=-3\al\be C_5+P_\be<0$, because $P$ decreases in $\be$. (For $n=2$ the first term is $0$.) For fixed $\al$, $G\to\infty$ as $\be\to0$, because of the term $j=n$ of $P$, and $G\to0$ as $\be\to\infty$. So there is exactly one $\be=h(\al)$ with $G=\La$, and $h$ is smooth by the implicit function theorem. Since $\al|C|\le\al((1-\al)^2+\be^2)^{-3/2}$ tends to $0$ as $\al\to0$ or $\al\to\infty$, uniformly on each set $\be\ge\be_0>0$, $h(\al)$ tends in both cases to the zero $h_0>0$ of $P-\La$.
+\end{proof}
+
+The next lemma compares the force between different polygons with $P_\oo$.
+
+\begin{lemma}\label{kbound}
+We have $C_\oo=\al^{-3/2}k_\oo(w)$ with $k_\oo(w)\le\frac32\sqrt w\,(2B/w)^3P_\oo(\be)$. Hence for all $\al>0$
+\begin{equation}\label{alC}
+ \al C\le\al C_\oo\le12\kappa P_\oo<2.231\,P_\oo,\qquad\kappa=\tfrac23\bigl(\tfrac35\bigr)^{5/2}=0.18590\ldots
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $X,Y=w\pm2\cos\psi$. Exchange $\psi$ and $\psi+\pi$ and take the average: $k_\oo=\frac12\m\cos\psi\,(X^{3/2}-Y^{3/2})(XY)^{-3/2}$. The quotient $(X^{3/2}-Y^{3/2})/(X-Y)$ is the average of $\frac32\sqrt x$ over $[Y,X]$ (or $[X,Y]$). Since $\sqrt x$ is concave, it is at most $\frac32\sqrt w$. With $X-Y=4\cos\psi$ we get $k_\oo\le3\sqrt w\m\cos^2\psi\,(w^2-4\cos^2\psi)^{-3/2}$. Since $w\ge2B$, we have $w^2-4\cos^2\psi\ge(w/2B)^2(4B^2-4\cos^2\psi)$. Finally $P_\oo=\frac14\m\cos^2\psi\,(B^2-\cos^2\psi)^{-3/2}=2\m\cos^2\psi\,(4B^2-4\cos^2\psi)^{-3/2}$. This proves the first claim. With $w=(\al^2+B^2)/\al$ it gives $\al C_\oo\le12B^3\al^2(\al^2+B^2)^{-5/2}P_\oo$. With $u=\al^2/B^2$ the factor is $12u(1+u)^{-5/2}$, which is largest at $u=\frac23$.
+\end{proof}
+
+\section{Where a solution can be}\label{sec:where}
+\begin{lemma}\label{below1}
+$E<0$ for $0<\al\le1$ and all $\be>0$.
+\end{lemma}
+\begin{proof}
+Let $d=1-\al$. Since $\al^3-\al(2\al-1)=\al(1-\al)^2\ge0$ and $C>0$,
+\begin{equation}\label{five}
+ E\le\al^3(Q-M+C)-P=\al^3\bigl[(Q-P)-(M-C)\bigr]-(1-\al^3)P .
+\end{equation}
+
+\emph{First case: $d^2\le\frac12\be^2$.} We show $Q-P<M-C$. Then $E<0$ by \eqref{five}. Let $\phi(s;b)=s^2(s^2+b^2)^{-3/2}$. It decreases in $b$. Then $Q-P=\frac14\m\phi(s_j;\be)$ with $s_j=\sin(\pi j/n)$. Let $s_j'=\sin\frac{(2j-1)\pi}{2n}$. Then $1-c=2s_j'^2$ and $D=d^2+\be^2+4\al s_j'^2\le4(b_1^2+s_j'^2)$ with $b_1^2=\frac14(d^2+\be^2)\le\frac38\be^2$. So
+\[
+ M-C=\m(1-c)D^{-3/2}\ge\tfrac14\m\phi(s_j';b_1)\ge\tfrac14\m\phi(s_j';\be/K),\qquad K=\sqrt{8/3}.
+\]
+Both sequences are symmetric: $s_{n-j}=s_j$, $s_n=0$ and $s'_{n+1-j}=s'_j$. We compare the terms with the same index $1\le j\le n/2$ and their mirror images. If $n$ is even, then $s_{n/2}$ occurs once and $s'_{n/2}$ twice. If $n$ is odd, then $s'_{(n+1)/2}=1$ is left over. In both cases what is left over helps. For $1\le j\le n/2$ we have $\frac12s_j\le\sin\frac{\pi j}{2n}\le s_j'\le s_j$. Put $g(x)=x^2(1+x^2)^{-3/2}$, $x=s_j/\be$ and $x'=Ks_j'/\be\in[\frac12Kx,Kx]$. Then $\phi(s_j;\be)=g(x)/\be$ and $\phi(s'_j;\be/K)=Kg(x')/\be$. So $Kg(x')>g(x)$ is enough. Since $g$ first increases and then decreases, only the two ends of the interval matter. The inequality $Kg(Kx)>g(x)$ says $K^2(1+x^2)>1+K^2x^2$, which is true. As $\frac12K<1$, $Kg(\frac12Kx)\ge\frac14K^3x^2(1+x^2)^{-3/2}$, and $\frac14K^3=1.08\ldots>1$.
+
+\emph{Second case: $d^2>\frac12\be^2$.} Since $C\le M$, by \eqref{five} it is enough to have $\al^3Q<P$. With $t=1-\al^3$ this says
+\begin{equation}\label{far}
+ \m(s^2-t)R^{-3/2}=R_1-(t+\be^2)R_3<0 .
+\end{equation}
+By Chebyshev's sum inequality $R_3\ge R_1\cdot\m R^{-1}$, and $\m R^{-1}\ge\frac1{2\pi}\int_0^{2\pi}\frac{d\theta}{\sin^2(\theta/2)+\be^2}=\frac1{\be B}$. So $t>\be B-\be^2$ is enough. Here $\be B-\be^2=\be/(B+\be)$ is less than $\frac12$ and at most $\be<\sqrt2d$. If $d\ge0.21$, then $t\ge1-0.79^3>\frac12$. If $d<0.21$, then $t=1-(1-d)^3\ge3d(1-d)>2.3d>\sqrt2d$.
+\end{proof}
+
+\begin{lemma}\label{sixfifths}
+$h(\al)<\frac65$ for all $\al>0$.
+\end{lemma}
+\begin{proof}
+Since $G$ decreases in $\be$, we have to show $G(\al,\frac65)<\La$. Since $R\ge\be^2$ and $\m(1-s^2)=\frac12$, both $P$ and $P_\oo$ are at most $1/(8\be^3)$. So by \eqref{alC}
+\begin{equation}\label{Gbound}
+ G=\al C+P\le\frac{3.231}{8\be^3},
+\end{equation}
+which is less than $0.2338$ for $\be=\frac65$. For $n=4$, $\La=\frac1{16}(1+2\sqrt2)>0.2392$. For $n\ge5$ the terms $j=1$ and $j=n-1$ of the sum in $\La$ are at least $n/\pi$ and the others at least $1$, so $\La\ge\frac1{2\pi}+\frac{n-3}{4n}>0.259$.
+
+For $n=3$ and $\be=\frac65$ direct computation gives $P=\frac1{12}\bigl(\frac12\cdot2.19^{-3/2}+1.44^{-3/2}\bigr)<0.0612$. The angles $\psi_j$ are $\pm60^\circ$ and $180^\circ$, so $C\le\frac13(2.44+\al^2-\al)^{-3/2}$. By $\al^2-\al\ge\al-1$ we have $\al C\le\frac13\al(1.44+\al)^{-3/2}$. This is largest at $\al=2.88$ and there less than $0.107$. So $G<0.1682$, but $\La=1/(3\sqrt3)>0.1924$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{limit}, given Theorem~\ref{main}]
+By \eqref{Gbound} the solution satisfies $\be^3\le0.404/\La$. As $1/\sin x\ge1/x$, $\La\ge\frac1{2\pi}\sum_{1\le j<n/2}\frac1j\to\infty$. So $\be\to0$, and $1<\al<1+\be^2$ gives $\al\to1$.
+\end{proof}
+
+\section{The slope at a solution}\label{sec:slope}
+Let $e(\al)=E(\al,h(\al))$. Since $G=\La$ on the curve $\be=h(\al)$, we also have $e(\al)=F(\al,h(\al))-\La$. By Lemma~\ref{eqs} and Theorem~\ref{conj1} the solutions of \eqref{sys} are the points $(\al,h(\al))$ with $e(\al)=0$. By Lemma~\ref{below1} they have $\al>1$, and by Lemma~\ref{sixfifths} $\be<\frac65$. We shall show for $\al>1$:
+\begin{equation}\label{plan}
+ e'(\al)>0\ \text{ if }\ e(\al)=0\ \text{ and }\ \al\le1+h(\al)^2;\qquad e(\al)>0\ \text{ if }\ \al\ge1+h(\al)^2 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}, given \eqref{plan}]
+We have $e<0$ on $(0,1]$, and $e(\al)>0$ for $\al\ge1+(\frac65)^2$. So the continuous function $e$ has a zero. At each zero $1<\al<1+h(\al)^2$ and $e'(\al)>0$. Between two neighbouring zeros with positive slope there would be another zero. So there is only one. Since $e'=F_\al+F_\be h'$ and $h'=-G_\al/G_\be$, the determinant $F_\al G_\be-F_\be G_\al=G_\be e'$ is not zero there: the solution is not degenerate.
+\end{proof}
+
+\begin{lemma}\label{Fbeta}
+$F_\be<0$ for $\al\ge1$ and $0<\be\le\frac65$.
+\end{lemma}
+\begin{proof}
+Differentiation gives
+\begin{equation}\label{Fb}
+ F_\be=-3\be\al^3\bigl[\tfrac14R_5-\m y\,D^{-5/2}\bigr],\qquad y=1-\frac{2c}\al,\quad D=B^2+\al^2y .
+\end{equation}
+For $\al\ge1$ and $y>0$ we have $yD^{-5/2}\le y(B^2+y)^{-5/2}\le\kappa B^{-3}$, with the maximum at $y=\frac23B^2$. For $y\le0$ this is trivial. Now let $x=s^2$, $f(x)=(x+\be^2)^{-5/2}$ and $p=\frac12+\be^2=B^2-\frac12$. For $n\ge3$ the numbers $x$ have the average $\frac12$ and the variance $\frac18$, and $\m(x-\frac12)^3=-\frac18\m\cos^3(2\pi j/n)\le0$. In Taylor's formula at $\frac12$ with $f'''<0<f''''$ the cubic term and the remainder are not negative on average, so
+\[
+ R_5\ge f(\tfrac12)+\tfrac1{16}f''(\tfrac12)=p^{-5/2}\bigl(1+\tfrac{35}{64}p^{-2}\bigr).
+\]
+So $F_\be<0$ follows from $\frac14p^{-5/2}(1+\frac{35}{64}p^{-2})>\kappa(p+\frac12)^{-3/2}$. The quotient of the two sides decreases in $p$, because $p^{-5/2}(p+\frac12)^{3/2}=p^{-1}(1+\frac1{2p})^{3/2}$ does. At $\be=\frac65$, $p=1.94$, the sides are $0.0546\ldots$ and $0.0487\ldots$
+\end{proof}
+
+There are two cases, with different coordinates. The number $e'(\al)$ is the same in both, so nothing has to be fitted together. \emph{From now on let $\al>1$, $\be=h(\al)<\frac65$ and $B=\sqrt{1+\be^2}<1.5621$.}
+
+\subsection*{Case 1: $1<\al\le B$. Coordinates $(\al,w)$}
+At fixed $\al$, $w$ increases with $\be$. So $G_w<0$ and $F_w<0$ (the variables are now $\al$ and $w$). At fixed $w$ we have $\be^2=\al w-1-\al^2$, so $\be^2$ grows with $\al$ at the rate $w-2\al=(B^2-\al^2)/\al\ge0$. Hence $G=\al^{-1/2}k(w)+P(\be)$ decreases in $\al$ at fixed $w$. So along $G=\La$ the coordinate $w$ decreases when $\al$ grows, and $F_w\,w'>0$. Therefore
+\[
+ e'(\al)>F_\al\big|_w ,
+\]
+and we show that the right side is positive if $E=0$. Write $M=\al^{-3/2}m(w)$, so that $F=\al^3Q(\be)+2\al^{1/2}k(w)-\al^{3/2}m(w)$. As $R\ge\be^2$, we have $\be^2R_5\le R_3=4Q$, and
+\[
+ \al^{-2}F_\al\big|_w=3Q-\tfrac38(B^2-\al^2)R_5+\frac C\al-\tfrac32M\ \ge\ 3Q-\tfrac32Q\,\frac{B^2-\al^2}{\be^2}+\frac C\al-\tfrac32M .
+\]
+By $E=0$, $M=Q+2C/\al-C/\al^2-P/\al^3$. We insert this and $B^2-\al^2=\be^2-(\al^2-1)$:
+\begin{equation}\label{case1}
+ \al^{-2}F_\al\big|_w\ge\tfrac32Q\,\frac{\al^2-1}{\be^2}+\tfrac32\frac P{\al^3}-\Bigl(2\al-\tfrac32\Bigr)\frac C{\al^2}.
+\end{equation}
+Now $Q\ge P\ge P_\oo$, and $C<2.231P_\oo/\al$ by \eqref{alC}. Divide by $\frac32P_\oo$, multiply by $\al^3$ and use $\be^2\le1.44$ and $\frac23\cdot2.231<1.48734$. It is enough to show
+\begin{equation}\label{C1}
+ \frac{\al^3(\al^2-1)}{1.44}+1>1.48734\,\bigl(2\al-\tfrac32\bigr)\qquad(\al\ge1).
+\end{equation}
+With $t=\al-1$ we have $\al^3(\al^2-1)=(1+t)^3(2t+t^2)\ge2t+7t^2$. So the left side minus the right side is at least $0.2563-1.5859\,t+4.861\,t^2$. The discriminant is less than $2.516-4.983<0$, so this is positive (at least $0.12$). Case~1 is done.
+
+\subsection*{Case 2: $\al\ge B$. Coordinates $(\al,\be)$}
+At fixed $\be$ we have $w_\al=1-B^2/\al^2\ge0$. By Lemma~\ref{circle}(a) $k(w)>0$ and $k'(w)=-\frac32\m c(w-2c)^{-5/2}<0$. So $G=\al^{-1/2}k(w)+P$ decreases in $\al$ at fixed $\be$, that is, $G_\al<0$. Hence $h'<0$, and with Lemma~\ref{Fbeta}
+\[
+ e'(\al)=F_\al+F_\be h'>F_\al ,
+\]
+where $F_\al$ is taken at fixed $\be$. We need two identities. Let $\sigma=2\al B^2-\al^2-B^2=(2\al-1)\be^2-(\al-1)^2$. Then
+\begin{align}
+ E&=(\al^3-B^2)Q+\tfrac14R_1+\tfrac12\sigma M-\tfrac12(2\al-1)L ,\label{idE}\\
+ F_\al&=3\al^2Q-\tfrac32B^2(\al^2-B^2)N+\al C-\tfrac32B^2M .\label{idF}
+\end{align}
+\emph{Proof.} From $2\al c=B^2+\al^2-D$ we get $\al C=\frac12(B^2+\al^2)M-\frac12L$. Insert this and $P=B^2Q-\frac14R_1$ into \eqref{E} to get \eqref{idE}. In the same way $F=\al^3Q+\al B^2M-\al L$. Since $\al D_\al=\al^2-B^2+D$, we have $\al M_\al=-\frac32\bigl((\al^2-B^2)N+M\bigr)$ and $\al L_\al=-\frac12\bigl((\al^2-B^2)M+L\bigr)$. So
+\[
+ F_\al=3\al^2Q-\tfrac32B^2(\al^2-B^2)N+\bigl(\tfrac12\al^2-B^2\bigr)M-\tfrac12L,
+\]
+and $(\frac12\al^2-B^2)M-\frac12L=\al C-\frac32B^2M$.
+
+\textbf{Elliptic integrals.} For $0<q\le1$ let $\Delta=\sqrt{\cos^2\varphi+q^2\sin^2\varphi}$, $\eK(q)=\int_0^{\pi/2}\Delta^{-1}d\varphi$ and $\eE(q)=\int_0^{\pi/2}\Delta\,d\varphi$, so $q$ is the complementary modulus. The derivatives of $(1-q^2)\sin\varphi\cos\varphi\,\Delta^{-1}$ and of $(1-q^2)\sin\varphi\cos\varphi\,\Delta^{-3}$ are $\Delta-q^2\Delta^{-3}$ and $2(1+q^2)\Delta^{-3}-\Delta^{-1}-3q^2\Delta^{-5}$. We integrate over $[0,\frac\pi2]$ and get
+\[
+ \int\Delta^{-3}=\frac{\eE(q)}{q^2},\qquad 3q^2\!\int\Delta^{-5}=2(1+q^2)\!\int\Delta^{-3}-\eK(q).
+\]
+Let $D_\pm=(\al\pm1)^2+\be^2$, $q^2=D_-/D_+$, $r=\be/B$, $\eK_1=\eK(r)$ and $\eE_1=\eE(r)$. With $\psi=\pi-2\varphi$ we have $D=D_+\Delta(q)^2$, and with $\theta=\pi-2\varphi$ we have $R=B^2\Delta(r)^2$. For the circle this gives
+\begin{equation}\label{ell}
+ R_{1,\oo}=\frac{2\eK_1}{\pi B},\qquad Q_\oo=\frac{\eE_1}{2\pi\be^2B},\qquad M_\oo=\frac{2\eE(q)}{\pi D_-\sqrt{D_+}},\qquad N_\oo\le\frac{2+q^2}{3D_-}\,M_\oo .
+\end{equation}
+The last bound uses $\eK(q)\ge \eE(q)$. We also use $1\le \eE(q)\le\frac\pi2$, that $\eE(q)$ increases with $q$, and
+\begin{equation}\label{KE}
+ \eK_1\le\frac\pi{2\sqrt r},\qquad \eE_1\ge\frac\pi4(1+r).
+\end{equation}
+The first is $\eK=\pi/(2\,\mathrm{agm}(1,r))$ with $\mathrm{agm}(1,r)\ge\sqrt r$. The second follows from $\sqrt{1-(1-r^2)x}\ge1-(1-r)x$ for $x=\sin^2\varphi\in[0,1]$ (concavity). For $0<\be\le\frac65$ we have $r\le0.7683$ and $4\sqrt r<3.508$.
+
+\begin{lemma}\label{Lbound}
+$L_\oo\le\frac12\sqrt{B/\al}\,\bigl(R_{1,\oo}+\frac1{2B}\bigr)$.
+\end{lemma}
+\begin{proof}
+$\sqrt\al L_\oo=\m(w-2\cos\psi)^{-1/2}$ decreases in $w$, so we may put $w=2B$. Let $X,Y=2B\pm2\cos\psi$ and $Z=\sqrt{XY}=2\sqrt{\be^2+\sin^2\psi}$. Then $\sqrt X+\sqrt Y=\sqrt{4B+2Z}\le2\sqrt B\,(1+\frac Z{4B})$. So $\m X^{-1/2}=\frac12\m(\sqrt X+\sqrt Y)/Z\le\sqrt B\,(\m Z^{-1}+\frac1{4B})$, and $\m Z^{-1}=\frac12R_{1,\oo}$.
+\end{proof}
+
+Put $J(\al)=\frac14\bigl[(2\al-1)\sqrt{B/\al}\,(R_{1,\oo}+\frac1{2B})-R_{1,\oo}\bigr]$. As $\al^3\ge B^2$, \eqref{idE} and Lemmas~\ref{circle} and~\ref{Lbound} give
+\begin{equation}\label{E0}
+ E-\tfrac12\sigma M\ \ge\ E_0(\al):=(\al^3-B^2)Q_\oo-J(\al).
+\end{equation}
+\emph{Growth of $J$.} We have $\bigl((2\al-1)\al^{-1/2}\bigr)'=\al^{-1/2}(1+\frac1{2\al})$. So for $\al\ge B$, by \eqref{ell} and \eqref{KE},
+\begin{equation}\label{S}
+ J'\le\frac14\Bigl(1+\frac1{2B}\Bigr)\Bigl(R_{1,\oo}+\frac1{2B}\Bigr)=Q_\oo\Bigl(1+\frac1{2B}\Bigr)\be^2\,\frac{\eK_1+\frac\pi4}{\eE_1}\le Q_\oo S,\quad S=\Bigl(1+\frac1{2B}\Bigr)\be^2\,\frac{2/\sqrt r+1}{1+r}.
+\end{equation}
+
+\begin{lemma}\label{C234}
+For $0<\be\le\frac65$:
+\begin{align}
+ &3B(1+r)-4\be\sqrt r+(B+1)\bigl(\tfrac1B-2\bigr)>0.39 ,\label{C2}\\
+ &3S<g_1:=3B^2+4B-2-2\,\frac{B-1}{B+1},\quad\text{and so }\ S<\tfrac73B^2,\label{C3}\\
+ &(B+\be)(B^2+1)>4\be\sqrt r+2B^2-1 .\label{C4}
+\end{align}
+\end{lemma}
+\begin{proof}
+\eqref{C2}: As $Br=\be$, the left side is $B+\frac1B-1+3\be-4\be\sqrt r\ge1+3\be-3.508\,\be\ge1-0.508\cdot1.2$.
+
+\eqref{C3}: We have $2\be^2/\sqrt r=2\be\sqrt{\be B}\le\be(\be+B)$ and $1+r=(B+\be)/B$. So
+\[
+ S\le\bigl(B+\tfrac12\bigr)\,\be\,\Bigl(1+\frac r{1+r}\Bigr)\le1.4345\,\be\,\bigl(B+\tfrac12\bigr).
+\]
+On the other side $2(B-1)/(B+1)\le B-1$ gives $g_1\ge3B^2+3B-1=3\be^2+3B+2$, and $B-1=\be^2/(B+1)\ge0.39\be^2$. Finally $\be B\le0.65\be^2+B^2/2.6$. Together
+\[
+ g_1-3S\ge5+4.17\be^2-4.3035\Bigl(0.65\be^2+\frac{1+\be^2}{2.6}+\frac\be2\Bigr)\ge3.344-0.283\be^2-2.152\be ,
+\]
+which is at least $0.35$. The addition: $g_1\le3B^2+4B-2\le7B^2$, because $4B^2-4B+2>0$.
+
+\eqref{C4}: The left side minus $2B^2-1$ is $B(B-1)^2+1+\be(2+\be^2)$. So the difference of the two sides is at least $1-1.508\be+\be^3\ge1-\frac23\cdot1.508\cdot0.71>0.28$.
+\end{proof}
+
+\subsection*{Case 2a: $B\le\al\le B^2$. If $E=0$, then $F_\al>0$}
+Here $\sigma>0$, because $\sigma$ is concave in $\al$ and has the values $2B^2(B-1)$ at $B$ and $B^2\be^2$ at $B^2$. If $E=0$, then $\sigma F_\al=\sigma F_\al+3B^2E$. In this sum the terms $-\frac32B^2\sigma M$ of $\sigma F_\al$ and $+\frac32B^2\sigma M$ of $3B^2E$ cancel. By \eqref{idF}, \eqref{E0}, $C>0$ and Lemma~\ref{circle}
+\begin{equation}\label{six}
+ \sigma F_\al\ge3\al^2\sigma Q_\oo+3B^2(\al^3-B^2)Q_\oo-3B^2J-\tfrac32B^2(\al^2-B^2)\,\sigma N_\oo .
+\end{equation}
+
+\emph{The term with $N_\oo$.} From $\sigma>0$ we get $(\al-1)^2<(2\al-1)\be^2<(4\al-1)\be^2$. The inequality between the outer terms is the same as $q<r$. So $\eE(q)\le \eE_1$, and by \eqref{ell} $M_\oo\le4\be^2B\,Q_\oo/(D_-\sqrt{D_+})$. Hence the term is at most
+\[
+ 2B^3\be^2(\al^2-B^2)(2+q^2)\,\frac{\sigma\,Q_\oo}{D_-^2\sqrt{D_+}} .
+\]
+Since $\al\ge B$, we have $\be^2\le\al^2-1$. This gives three facts.
+\begin{itemize}
+\item $B/\sqrt{D_+}\le\al/(\al+1)$. This is the same as $\be^2(2\al+1)\le(\al^2-1)(\al+1)^2$, which holds because $2\al+1\le(\al+1)^2$.
+\item $q^2\le(\al-1)/(\al+1)$. Indeed $D_-/D_+$ increases in $\be^2$, and for $\be^2=\al^2-1$ it is $\frac{2\al(\al-1)}{2\al(\al+1)}$.
+\item $\sigma\be^2/D_-^2\le\frac12(\al+1)$. Indeed, with $z=(\al-1)^2/\be^2$ the left side is $(2\al-1-z)/(1+z)^2$. It decreases in $z$ as long as $2\al-1-z>0$, that is $\sigma>0$. Now $z\ge\frac{\al-1}{\al+1}$, and for this value of $z$ it is $\frac12(\al+1)$.
+\end{itemize}
+So the term is at most $B^2\al(\al^2-B^2)\frac{3\al+1}{\al+1}Q_\oo$. We insert this in \eqref{six} and divide by $3$:
+\begin{equation}\label{H}
+ \tfrac13\sigma F_\al\ge Q_\oo H(\al)-B^2J(\al),\qquad H=\al^2\sigma+\frac{B^2}3g,\quad g=\frac{2\al^3+(3\al^2-2\al-3)B^2}{\al+1} .
+\end{equation}
+
+\emph{At $\al=B$.} Here $H=2B^4(B-1)+B^4(B-1)=3B^4(B-1)$. With \eqref{ell} and \eqref{KE}
+\[
+ 8\,\frac{Q_\oo H-B^2J}{B^2}=\frac{12B\eE_1}{\pi(B+1)}-\frac{8(B-1)\eK_1}{\pi B}-2+\frac1B\ \ge\ \frac{3B(1+r)}{B+1}-\frac{4(B-1)}{B\sqrt r}-2+\frac1B .
+\]
+Multiplied by $B+1$, the right side is the left side of \eqref{C2}, because $(B^2-1)/(B\sqrt r)=\be\sqrt r$. So it is positive.
+
+\emph{For $B\le\al\le B^2$.} The derivative of $\al^2\sigma$ is $2\al(3\al B^2-2\al^2-B^2)$. The bracket is concave in $\al$ and not negative at $B$. So $\al^2\sigma$ increases, or first increases and then decreases, and its minimum on $[B,B^2]$ is at an end. The values there are $2B^4(B-1)$ and $B^6\be^2=B^6(B-1)(B+1)$, and the first is the smaller one. So $\al^2\sigma$ is at least its value at $B$. Next,
+\[
+ g=2\Bigl(\al^2-\al+1-\frac1{\al+1}\Bigr)+B^2\Bigl(3\al-5+\frac2{\al+1}\Bigr)
+\]
+is convex for $\al>0$, because $1/(\al+1)$ has the coefficient $2(B^2-1)>0$, and its derivative at $B$ is the number $g_1$ of \eqref{C3}. By \eqref{C3} and \eqref{S}
+\[
+ Q_\oo\bigl(H(\al)-H(B)\bigr)\ge\tfrac13B^2g_1(\al-B)Q_\oo\ge B^2S(\al-B)Q_\oo\ge B^2\bigl(J(\al)-J(B)\bigr).
+\]
+So the right side of \eqref{H} is positive on the whole interval, and $F_\al>0$.
+
+\subsection*{Case 2b: $\al\ge B^2$. Here $E>0$}
+\emph{$E_0(B^2)>0$.} By \eqref{ell} and \eqref{KE}, $(B^6-B^2)Q_\oo=\frac1{2\pi}B(B^2+1)\eE_1\ge\frac18(B+\be)(B^2+1)$. Moreover $R_{1,\oo}\le1/\sqrt{\be B}$ and $(2B^2-1)B^{-1/2}-1\le2\be^2$, so
+\[
+ 8J(B^2)=2\Bigl[\bigl((2B^2-1)B^{-1/2}-1\bigr)R_{1,\oo}+\frac{2B^2-1}{2B^{3/2}}\Bigr]\le\frac{4\be^2}{\sqrt{\be B}}+2B^2-1=4\be\sqrt r+2B^2-1 .
+\]
+Now use \eqref{C4}.
+
+\emph{Growth.} By \eqref{S} and \eqref{C3}, $E_0'\ge(3\al^2-S)Q_\oo\ge(3B^4-\frac73B^2)Q_\oo\ge\frac23B^4Q_\oo>0$. So $E_0>0$ for $\al\ge B^2$.
+
+If $\sigma\ge0$, then $E\ge E_0+\frac12\sigma M>0$ by \eqref{E0}. If $\sigma<0$, then $\al>B^2+B\be$, the larger zero of $\sigma$. Then $|\sigma|\le(\al-1)^2$ and $M\le M_\oo\le1/(D_-\sqrt{D_+})\le(\al-1)^{-2}(\al+1)^{-1}$, so $\frac12|\sigma|M\le\frac1{2(\al+1)}\le\frac14$. On the other hand
+\[
+ E_0(\al)\ge E_0(B^2+B\be)-E_0(B^2)\ge\tfrac23B^4Q_\oo\cdot B\be=\frac{B^4\eE_1}{3\pi\be}\ge\frac{(1+\be^2)^2}{3\pi\be}\ge\frac{16\sqrt3}{27\pi}>0.32 ,
+\]
+because $(1+\be^2)^2/\be$ is smallest at $\be^2=\frac13$. So $E\ge E_0-\frac14>0$.
+
+This proves \eqref{plan}: at a zero of $e$ with $1<\al\le B$ use Case~1, for $B\le\al\le B^2=1+\be^2$ use Case~2a, and Case~2b is the second half. So Theorem~\ref{main} is proved.\qed
+
+\section{Values, and what the programs do}\label{sec:values}
+Table~\ref{tab} shows the solution for some $n$. The values agree with all digits printed in \cite[Table~1]{CL} for these $n$. The convergence in Corollary~\ref{limit} is very slow, because $\La$ grows only like $\frac1{2\pi}\log n$.
+
+\begin{table}[b]
+\caption{The solution for some $n$, in floating point, rounded.}\label{tab}
+\small
+\begin{tabular}{@{}rcc@{\qquad\qquad}rcc@{}}
+\toprule
+$n$ & $\al$ & $\be$ & $n$ & $\al$ & $\be$\\
+\midrule
+$2$ & $\sqrt2$ & $1$ & $9$ & $1.3085121$ & $0.9160048$\\
+$3$ & $1.4222856$ & $0.9891293$ & $10$ & $1.2961642$ & $0.9011608$\\
+$4$ & $\sqrt2$ & $1$ & $20$ & $1.2334457$ & $0.8164124$\\
+$5$ & $1.3890377$ & $0.9901010$ & $100$ & $1.1555774$ & $0.6886593$\\
+$6$ & $1.3633050$ & $0.9715300$ & $1000$ & $1.1048221$ & $0.5822804$\\
+$7$ & $1.3413618$ & $0.9515565$ & $10\,000$ & $1.0788410$ & $0.5149204$\\
+$8$ & $1.3233374$ & $0.9328099$ & $100\,000$ & $1.0630920$ & $0.4671377$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The proof needs no computer.} It uses a few decimal numbers that a pocket calculator gives. The programs in the repository are tests in floating point. The program \texttt{steps.py} tests the estimates and identities of Sections~\ref{sec:circle} to~\ref{sec:slope} on dense grids for $15$ values of $n$ from $3$ to $300$, and checks that seven wrong versions fail. The program \texttt{forces.py} uses nothing of the proof. It searches the square $0.02\le\al,\be\le50$ for solutions, straight from the forces. For $15$ values of $n$ from $2$ to $50$ it finds exactly one.
+
+\section{Other masses and other forces: uniqueness can fail}\label{sec:other}
+\emph{The statements of this section are numerical observations. They are not proved.} They come from \texttt{forces.py}, a search on grids in $0.05\le\al,\be\le5$ for other masses and in $0.2\le\al,\be\le5$ for other forces. Each solution was checked on all $3n$ bodies. They suggest that Theorem~\ref{main} needs both equal masses and a force that is not too steep.
+
+\textbf{Other masses in the middle.} Let the $n$ bodies in the middle have the mass $m$ and the others the mass $1$. For light $m$ there are \emph{three} solutions $(\al,\be)$ for some $n$, for example
+\begin{center}\small
+\begin{tabular}{@{}llccc@{}}
+\toprule
+$m$ & $n$ & \multicolumn{3}{c}{solutions $(\al,\be)$}\\
+\midrule
+$0.1$ & $5$ & $(0.4293,0.6705)$ & $(0.7677,0.6893)$ & $(1.5300,0.6890)$\\
+$0.3$ & $8$ & $(0.6084,0.6532)$ & $(0.9363,0.7088)$ & $(1.4418,0.6995)$\\
+$0.5$ & $13$ & $(0.8410,0.6983)$ & $(0.9735,0.7220)$ & $(1.2571,0.7289)$\\
+$0.5$ & $14$ & $(0.8108,0.6836)$ & $(1.0385,0.7210)$ & $(1.2216,0.7229)$\\
+$0.5$ & $15$ & $(0.7932,0.6723)$ & $(1.1273,0.7178)$ & $(1.1496,0.7178)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m=0.5$ and $n=12$ or $16$ we found one solution. For $m=0.54$, $0.6$, $0.75$, $0.9$, $2$ and $100$ we found one for each of eight values of $n$ from $3$ to $23$. So the range of $m$ with one solution seems to depend on $n$.
+
+\textbf{Other forces.} Let the masses be equal and the force $1/r^p$. For $n=4$ the cuboctahedron $(\sqrt2,1)$ is a solution for every $p$. For $p=7$ there are three solutions, near $(1.2934,1.0488)$, $(1.3577,1.0246)$ and $(\sqrt2,1)$. For $p=9$ there are three, near $(1.1183,1.1088)$, $(\sqrt2,1)$ and $(1.5710,0.9059)$. The two additional ones appear between $p=6.96$ and $p=6.98$. For $p=1.05$, $3$ and $6$ we found only the cuboctahedron.
+
+\textbf{Open.} (1) For which masses $m$, depending on $n$, is the solution unique? (2) For which exponents $p$? (3) Conjecture~2 of \cite[p.~12]{CL}, which says that there is a curve $\be=H(\al)$, defined for all $\al>0$, on which $F(\al,\be)=0$ in the notation of that paper, with the limits $0$ for $\al\to0$ and $\infty$ for $\al\to\infty$. We do not need it. Lemma~\ref{Fbeta} is only a part of it.
+
+\section{Earlier work, searches, status}\label{sec:prior}
+\textbf{Related papers, and one not read.} Two polygons in parallel planes are a different question. Yu and Zhang \cite{YZ1} show that the angle must be $0$ or $\pi/n$, and Ding, S\'anchez-Cerritos and Wei \cite{DSW} that the polygons must have equal sizes if the planes are different. \cite[p.~2]{DSW} reports a theorem of Zhang and Zhu: for two equal polygons with equal masses, turned by $\pi/n$, exactly one distance of the planes is possible. That problem has one unknown, and ours has two. We know \cite{YZ1,DSW} from their introductions and theorem statements. The paper of Ced\'o and Llibre \cite{CeL} on configurations that are one orbit of a finite group was not available. By the report in \cite[p.~2]{CL} it contains prisms, antiprisms and the regular polyhedra, and by p.~13 also the cuboctahedron. No list of the papers that cite \cite{CL} was available, so later work on the conjecture may have been missed.
+
+\textbf{Searches.} On 23 December 2026 the web, arXiv, DataCite and Zenodo were searched, and one query to zbMATH was possible. Crossref was not available. No proof of uniqueness was found. GitHub issues and pull requests were searched by topic on the same day: nothing was found.
+
+\textbf{Status.} The notes behind this paper were refereed once, by a separate AI session with its own programs. It found no gap in the proof and corrected two of the numerical remarks. The notes used interval arithmetic for five inequalities. The referee replaced this by proofs by hand, which are \eqref{C1}, Lemma~\ref{C234} and the end of the proof of Lemma~\ref{sixfifths}. They were proved again and tested for this text. Corollary~\ref{limit}, the short proof that the Fourier coefficients in Lemma~\ref{circle} do not increase, the derivation of \eqref{ell} and the statement on non-degeneracy in Theorem~\ref{main} were added while this text was written. A further AI session then refereed this text line by line and found no gap in the proof. \emph{The corrections of wording made after that have not been refereed.} Nothing is checked in Lean. There has been no peer review, and no human expert has read it.
+
+\textbf{Use of AI.} The proofs, the programs, the refereeing, the audit of earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{CeL} F. Ced\'o and J. Llibre, \emph{Symmetric central configurations of the spatial $n$-body problem}, J. Geom. Phys. 6 (1989), 367--394, \href{https://doi.org/10.1016/0393-0440(89)90010-7}{doi:10.1016/0393-0440(89)90010-7}. Not read.
+\bibitem{CL} M. Corbera and J. Llibre, \emph{Double-antiprism central configurations of the $3n$-body problem}, Qual. Theory Dyn. Syst. 12 (2013), 11--24, \href{https://doi.org/10.1007/s12346-012-0076-y}{doi:10.1007/s12346-012-0076-y}. Quoted from the \href{https://ddd.uab.cat/pub/artpub/2013/gsduab_3402/CorLli2013a_Preprint.pdf}{preprint}, with its page numbers.
+\bibitem{DSW} L. Ding, J. M. S\'anchez-Cerritos and J. Wei, \emph{Notes on spatial twisted central configurations for $2N$-body problem}, preprint, 2019, \href{https://arxiv.org/abs/1912.00834}{arXiv:1912.00834}.
+\bibitem{Mo} J. Montaldi, \emph{Existence of symmetric central configurations}, Celestial Mech. Dynam. Astronom. 122 (2015), 405--418, \href{https://arxiv.org/abs/1408.5854v3}{arXiv:1408.5854v3}. The page number refers to the arXiv version.
+\bibitem{YZ1} X. Yu and S. Zhang, \emph{Twisted angles for central configurations formed by two twisted regular polygons}, J. Differential Equations 253 (2012), 2106--2122, \href{https://arxiv.org/abs/1110.3375}{arXiv:1110.3375}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Burcroff (2018) and Riasat's thesis (2019) for the earlier upper bounds."
+title: "The diagonal threshold for powers and antipowers has exponent four"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/antipower-diagonal-exponent"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/antipower-diagonal-exponent"
+license: Apache-2.0
+keywords:
+  - combinatorics on words
+  - antipowers
+  - powers
+  - probabilistic method
+references:
+  - type: article
+    authors:
+      - family-names: Burcroff
+        given-names: Amanda
+    title: "(k,λ)-anti-powers and other patterns in words"
+    journal: "Electronic Journal of Combinatorics"
+    volume: 25
+    issue: 4
+    start: "P4.41"
+    year: 2018
+    url: "https://www.combinatorics.org/ojs/index.php/eljc/article/view/v25i4p41"
+  - type: thesis
+    authors:
+      - family-names: Riasat
+        given-names: Samin
+    title: "Powers and Anti-Powers in Binary Words"
+    institution:
+      name: "University of Waterloo"
+    year: 2019
+    url: "https://uwspace.uwaterloo.ca/handle/10012/14974"

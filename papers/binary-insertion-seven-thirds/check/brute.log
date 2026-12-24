@@ -1,0 +1,25 @@
+equality allowed False columns n, words, max independent, max single
+0 1 0 0
+1 2 0 0
+2 4 1 1
+3 6 2 2
+4 10 3 3
+5 14 3 3
+6 20 3 4
+7 24 3 5
+8 30 4 6
+9 40 3 5
+10 48 3 6
+equality allowed True columns n, words, max independent, max single
+0 1 0 0
+1 2 0 0
+2 4 1 1
+3 6 2 2
+4 10 3 3
+5 14 3 3
+6 20 3 4
+7 30 4 5
+8 38 4 6
+9 50 4 5
+10 64 4 6
+the prefixes of 001T and 0010T are strictly legal

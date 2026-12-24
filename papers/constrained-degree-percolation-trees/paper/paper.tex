@@ -1,0 +1,356 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.97in,vmargin=0.76in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\Poi}{\mathrm{Poi}}
+\newcommand{\tc}{t_{\mathrm c}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\epsb}{\bar\varepsilon}
+\newcommand{\taub}{\bar\tau}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Constrained-degree percolation on regular trees]{Constrained-degree percolation on regular trees:\\ exact critical time and monotonicity}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/constrained-degree-percolation-trees}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+In constrained-degree percolation every edge tries to open at an independent uniform time in $[0,1]$. It opens if both of its ends have fewer than $k$ open edges at that moment. On the tree $\T_d$, in which every vertex has $d$ children, let $\tc(\T_d,k)$ be the first time after which infinite open clusters can exist. We characterise $\tc(\T_d,k)$ for $3\le k\le d+1$ as the time at which an explicit integral operator has largest eigenvalue $1$, or, equivalently, by a linear differential equation. There is no infinite cluster at $\tc$. From this we prove that $\tc(\T_d,k)$ is strictly decreasing in $k$ and in $d$ for $3\le k\le d$. This was conjectured by Urban in a bachelor's thesis (Groningen, 2024). A second conjecture of the thesis, $d\,\tc(\T_d,k)\to1$ for fixed $k$, does not hold: for fixed $k\ge3$ the sequence $d\,\tc(\T_d,k)$ increases strictly to a constant $c_k>1$, with $c_3=1.24378\ldots$ The constants $c_k$, a spectral criterion for them and their asymptotics are due to R\'ath, Sz\H oke and Warnke, and given their work this second result is a short step. We also bound $d\,\tc(\T_d,k)-1$ uniformly in $d$. As a complement to a theorem of the same authors we show that the critical time of the random $d$-process on the complete graph is larger than $1/2$ for every $d\ge3$. They proved this for large $d$. Our proof uses their results and, through them, a theorem from a draft manuscript of Warnke and Wormald.
+\end{abstract}
+\maketitle
+
+\section{The model, two conjectures and the results}\label{sec:intro}
+\subsection*{The model} Let $\T_d$ be the infinite tree with a root in which every vertex has $d$ children. So the root has $d$ neighbours and every other vertex has $d+1$. Every edge $e$ has a clock $U_e$. The clocks are independent and uniform on $[0,1]$. At time $0$ all edges are closed. The edge $e$ opens at time $U_e$ if both of its ends have at most $k-1$ open edges just before, and then it stays open. Otherwise it stays closed for ever. So no vertex ever has more than $k$ open edges. The model was introduced by Teodoro \cite{Te} and studied on the square lattice and on $\T_d$ by de Lima, Sanchis, dos Santos, Sidoravicius and Teodoro \cite{LSSST}. Let $\tc(\T_d,k)$ be the infimum of the times $t\in[0,1]$ at which there is an infinite open cluster with positive probability, and $\infty$ if there is no such $t$. For $k\ge d+1$ the constraint has no effect, and $\tc(\T_d,k)=1/d$.
+
+A larger $k$ does not simply give more open edges. An edge that opens thanks to a larger $k$ uses up room at its ends and can block a later edge. Figure~\ref{fig}, left, shows an example with eight edges (\cite[Figure~2]{U} has another one). So the usual comparison of two models on the same clocks is not available, neither for $k$ nor for $d$.
+
+\subsection*{What was known} For $k=2$ there is never an infinite cluster, and $\tc(\T_d,3)<1$ \cite[Proposition~6 and Theorem~3]{LSSST}. The bachelor's thesis of Urban \cite{U} is a systematic study of $\tc(\T_d,k)$. It proves that $\tc=\infty$ for $k\le2$ and $1/d<\tc(\T_d,k)<1$ for $3\le k\le d$, that $\tc(\T_d,k)<1.2/d$ for $4\le k\le d$, and that $d\,\tc(\T_d,k)\to1$ if $k$ and $d$ both tend to infinity. For $d\le100$ it reports a numerical check that $\tc$ decreases in $k$ and in $d$ (its Theorem~5), and says that this check ``cannot be treated as an explicit proof'' (p.~20). It ends with two conjectures, both on p.~21:
+\begin{quote}
+``\textbf{Conjecture 1.} For all increasing sequences $(d_n)_n\in\mathbb N$ where $d_0\ge k$, the critical time satisfies $\lim_{n\to\infty}d_n\cdot\tc(\T_d,k)=1$.''
+
+``\textbf{Conjecture 2.} For all $3\le d$ and $3\le k\le d$, the critical time $\tc(\T_d,k)$ is monotonously decreasing in $k$ and $d$.''
+\end{quote}
+In the first one $\T_d$ stands for $\T_{d_n}$, and $k\ge3$ is meant, since $\tc=\infty$ for $k\le2$. The thesis presents it with care. It says that its own upper bound for fixed $k$ does not converge to $1/d$, and that this does not decide the question.
+
+On the lattice $\mathbb Z^d$ Hartarsky and de Lima \cite{HL} ask whether the critical time is non-increasing in $d$ (Question~4.1), conjecture that it is non-increasing in $k$ (Conjecture~4.2), and ask in Question~4.4, with $\kappa$ for our $k$: ``Does $\lim_{d\to\infty}d\cdot t^\kappa_c(d)$ exist for all $\kappa\ge3$?'' These questions are open as far as we know.
+
+\subsection*{Results}
+Let $3\le k\le d+1$. Let $G=G_{d,k}$ be the solution of
+\begin{equation}\label{G}
+ G'(t)=\P\bigl(\Bin(d,G(t))\le k-1\bigr),\qquad G(0)=0,
+\end{equation}
+and let $h(t)=h_{d,k}(t)=\P(\Bin(d-1,G(t))\le k-2)$. Let $K_t$ be the integral operator on $L^2[0,t]$ with the kernel $d\,h(\max(u,s))$, and let $\rho_{d,k}(t)$ be its largest eigenvalue.
+
+\begin{theorem}\label{crit}
+For $3\le k\le d+1$ the critical time $\tc(\T_d,k)$ is the only solution of $\rho_{d,k}(t)=1$ in $(0,1]$. At the time $\tc(\T_d,k)$ there is almost surely no infinite open cluster.
+\end{theorem}
+
+\begin{theorem}[Conjecture 2]\label{mono}
+For $3\le k\le d$
+\[
+ \tc(\T_d,k+1)<\tc(\T_d,k)\qquad\text{and}\qquad \tc(\T_{d+1},k)<\tc(\T_d,k).
+\]
+\end{theorem}
+
+This is our main result. For the second theorem let
+\begin{equation}\label{Gamma}
+ \Gamma'(x)=\P(\Poi(\Gamma(x))\le k-1),\quad\Gamma(0)=0,\qquad H_k(x)=\P(\Poi(\Gamma(x))\le k-2),
+\end{equation}
+and let $c_k$ be the number $x$ for which the kernel $H_k(\max(u,s))$ on $[0,x]$ has largest eigenvalue $1$.
+
+\begin{theorem}[on Conjecture 1]\label{scaled}
+Let $k\ge3$ be fixed. The sequence $d\,\tc(\T_d,k)$, $d\ge k-1$, starts with the value $1$, increases strictly and tends to $c_k$. So, for all $d\ge k$,
+\[
+ 1<k\,\tc(\T_k,k)\le d\,\tc(\T_d,k)<c_k ,
+\]
+and for each $k$ both bounds are best possible. Moreover $c_3>c_4>c_5>\dots>1$.
+\end{theorem}
+So Conjecture~1 does not hold for any fixed $k\ge3$. For $k=3$ the bounds are $1.06578\ldots$ and $1.24378\ldots$, see Table~\ref{tab}. \emph{The numbers $c_k$ are not new.} We show in Section~\ref{sec:process} that $c_k$ is the critical time of the degree constrained process on the Poisson weighted infinite tree, which R\'ath, Sz\H oke and Warnke \cite{RSW} studied. A spectral criterion for this number and the asymptotics $c_k=1+(1+o(1))\,\frac2{e\,k!}$ are Theorems~1.45 and~1.22 of \cite{RSW}. Their first version appeared a few months after the thesis. Given \cite{RSW}, one only has to pass from $\T_d$ to the Poisson tree to see that $d\,\tc(\T_d,k)$ does not tend to $1$. The description of the cluster by a branching process, on which Theorem~\ref{crit} rests, is of the same kind as theirs. What we add is the exact criterion for finite $d$, the two monotonicity statements, and bounds that are uniform in $d$:
+
+\begin{theorem}\label{gap}
+For $3\le k\le d$ let $\delta=d\,\tc(\T_d,k)-1$, $\pi=\P(\Bin(d-1,\frac1d)=k-1)$ and $J=2\int_0^1y\,\P(\Bin(d-1,\frac yd)\ge k-1)\,dy$. Then
+\[
+ \delta(2+\delta)\ge\Bigl(2-\tfrac1{(k-1)!}\Bigr)\Bigl(1-\tfrac{k-1}{(k+1)!}\Bigr)J,\qquad \delta\le J(1+4kJ)\ \text{ if }k\ge4,
+\]
+\[
+ \frac{2\pi}{k+1}\le J\le\frac{2\pi}{k+1}\Bigl(1+\frac{e-1}{k+2}\Bigr)\frac k{k-1}.
+\]
+So $d\,\tc(\T_d,k)=1+\frac2k\,\P(\Bin(d-1,\frac1d)=k-1)\,(1+O(\frac1k))$ as $k\to\infty$, uniformly in $d\ge k$.
+\end{theorem}
+For $d=k$ the gap is about $2/k^k$. For $d\to\infty$ it is about $2/(e\,k!)$, as in \cite{RSW}.
+
+The last result is about graphs. In the random $k$-process, usually called random $d$-process, the edges of the complete graph on $n$ vertices come in random order, and an edge is added if no degree becomes larger than $k$. Let $\tc(k)$ be its critical time, measured in added edges divided by $n$, as in \cite{WW,RSW}. For the process without constraint it is $\frac12$.
+
+\begin{theorem}\label{process}
+$\tc(k)>\frac12$ for every $k\ge3$.
+\end{theorem}
+Warnke and Wormald \cite[Section~6]{WW} write that ``it might be insightful to first prove'' this. R\'ath, Sz\H oke and Warnke proved it for large $k$, by $\tc(k)=\frac12+(1+o(1))\frac1{e\,k!}$. Theorem~\ref{process} is a complement to their theorem. It uses their results, and through them a theorem from the draft \cite{WW}. Section~\ref{sec:process} says exactly how.
+
+\begin{figure}[t]
+\centering
+\input{../figure/percolation.tikz}
+\caption{Left: eight edges (``pipes''), numbered by their clocks. With $k=3$ the edges $5$ and $6$ open and block the edge $8$, which is open with $k=2$. Right: $d\,\tc(\T_d,k)$ for $k=3$ (discs), $4$ (circles) and $5$ (squares), with the limits $c_k$ (dashed).}\label{fig}
+\end{figure}
+
+\section{The exact critical time}\label{sec:crit}
+\subsection*{Notation} We write $b_{n,j}(p)=\P(\Bin(n,p)=j)$. We use often that
+\begin{equation}\label{tail}
+ \frac d{dp}\,\P(\Bin(n,p)\ge j)=n\,b_{n-1,j-1}(p)\qquad(1\le j\le n).
+\end{equation}
+By \eqref{G}, $0<G'\le1$ and $G(t)\le t$ on $[0,1]$. For $k\le d$ we have $G(1)<1$. For $k=d+1$ we have $G(t)=t$ and $h=1$. So $h$ is continuous, non-increasing, and positive on $[0,1]$.
+
+\emph{Comparison.} If two continuous symmetric kernels on $[0,t]^2$ satisfy $0<K\le\tilde K$ everywhere and $K<\tilde K$ almost everywhere, then their largest eigenvalues satisfy $\rho<\tilde\rho$. One sees this with the positive eigenfunction of $K$ as test function for $\tilde K$. We also use the usual comparison for differential equations: if $y'=a(y)$, $\tilde y'=\tilde a(\tilde y)$, $y(0)=\tilde y(0)$, and $a\le\tilde a$ are Lipschitz, then $y\le\tilde y$.
+
+\subsection*{Proof of Theorem \ref{crit}} \emph{The process is well defined.} Suppose that the edge $f$ is next to $e$ and has an earlier clock. Then $f$ can matter for $e$. So the state of $e$ depends only on edges that are joined to $e$ by a path that starts with $e$ and along which the clocks decrease. (If $e,f,g$ share a vertex and have decreasing clocks, then $g$ is itself next to $e$.) There are at most $2d^n$ paths that start with $e$ and have $n$ further edges, and each has decreasing clocks with probability $1/(n+1)!$. The sum over $n$ is finite. So almost surely only finitely many edges matter for each $e$.
+
+\emph{One vertex.} Let $c$ be a vertex other than the root. We run the process inside the subtree of $c$ only. As long as the edge from $c$ to its parent is closed, this is what happens there. Call $c$ \emph{ready} at time $s$ if it has at most $k-1$ open child edges just before $s$. For a child $c$ of $v$ let $T_c=U_{vc}$ if $c$ is ready at the time $U_{vc}$, and $T_c=\infty$ otherwise. The subtrees of the children are disjoint, so the $T_c$ are independent. They have the density $g(s)=\P(c\text{ is ready at }s)$ on $[0,1]$. While the parent edge of $v$ is closed, the edge $vc$ opens at the time $T_c$ if and only if fewer than $k$ of the other $T$'s are smaller. So just before $s$ the vertex $v$ has $\min(k,\#\{c:T_c<s\})$ open child edges, and it is ready if and only if $\#\{c:T_c<s\}\le k-1$. With $G(s)=\int_0^sg$ this gives $G'=g=\P(\Bin(d,G)\le k-1)$, which is \eqref{G}.
+
+\emph{Two generations.} Suppose that the edge from $v$ to its parent opens at time $u$. This event is the intersection of $\{U=u\}$ for this edge, $\{v\text{ is ready at }u\}$, and an event outside the subtree of $v$. These three are independent. So for the subtree of $v$ it only means that $\#\{c:T_c<u\}\le k-1$. All $T_c<u$ then belong to edges that did open. If $s>u$, then the edge $vc$ opens at time $s$ if and only if $T_c=s$ and at most $k-2$ of the other $T$'s are smaller than $s$, since the parent edge of $v$ is open now. So the open child edges are determined by the numbers $T_c$. Given these numbers, the subtrees of the children are independent, and the subtree of $c$ is conditioned only on ``$c$ is ready at the time $T_c$''. Therefore the descendants of $v$ in its open cluster at time $t$ form a branching process with types in $[0,t]$. The type of a vertex is the opening time of its parent edge. A vertex has at most $k-1$ children. The mean density of children of type $s$ of a vertex of type $u$ is
+\[
+ M(u,s)=\frac{d\,g(s)\,h(\max(u,s))}{g(u)}.
+\]
+Indeed, for $s<u$ at most $k-2$ of the other $d-1$ numbers $T$ may be below $u$. For $s>u$ at most $k-2$ of them may be below $s$, and this implies that $v$ is ready at $u$. For the root the density is $d\,g(s)\,\P(\Bin(d-1,G(s))\le k-1)>0$.
+
+\emph{The threshold.} We have $M(u,s)=g(u)^{-1}\,d\,h(\max(u,s))\,g(s)$. The operator $K_t$ is compact and symmetric with a positive continuous kernel. So (Jentzsch) $\rho(t)=\rho_{d,k}(t)$ is a simple eigenvalue with an eigenfunction $\varphi$ that is continuous and bounded below by a positive constant. The function $\rho$ is continuous, as one sees after rescaling to $[0,1]$. It increases strictly (extend $\varphi$ by $0$), and $\rho(t)\le dt$. Let $\psi=\varphi/g$. Then $M\psi=\rho\psi$ and $\int_0^tg(u)\varphi(u)M(u,s)\,du=\rho\,g(s)\varphi(s)$.
+
+Let $\rho>1$, and let $W_n$ be $\rho^{-n}$ times the sum of $\psi$ over the types in generation $n$. This is a martingale. Families have at most $k-1$ members, and $\psi$ is bounded above and below by positive constants. So $\E(W_{n+1}-W_n)^2=O(\rho^{-2n})\cdot O(\rho^n)$, the martingale is bounded in $L^2$, and the process survives with positive probability from every type.
+
+Let $\rho\le1$, and let $\sigma(u)$ be the probability of survival from type $u$. Then $\sigma\le M\sigma$, because the right side is the mean number of children whose line survives. If $\sigma$ is not almost everywhere $0$, then $\sigma(u)<(M\sigma)(u)$ for every $u$. Indeed two such children occur together with positive probability, since $k-1\ge2$, $d\ge2$ and $G(t)<1$. (For $k=d+1$ we have $dt=\rho(t)\le1$.) Integration against $g\varphi$ gives $\langle g\varphi,\sigma\rangle<\rho\,\langle g\varphi,\sigma\rangle$, which is impossible. So $\sigma=0$ almost everywhere, and then $\sigma\le M\sigma=0$ everywhere.
+
+\emph{All infinite clusters.} An infinite open cluster has a vertex $v$ that is nearest to the root of $\T_d$, and by K\H onig's lemma an infinite open path going down from $v$. Its first edge $vc$ opens at a time $s$ whose law has a density, and given $s$ the subtree of $c$ has the law of type $s$. So for $\rho(t)\le1$ there is almost surely no infinite cluster. For $\rho(t)>1$ the root is in one with positive probability. By Lemma~\ref{bounds} the equation $\rho(t)=1$ has a solution, and by monotonicity only one. \qed
+
+\begin{lemma}\label{bounds}
+Let $3\le k\le d+1$. Then $\rho_{d,k}(1.28/d)>1$. So $d\,\tc(\T_d,k)<1.28$. For $d=k=3$ we have $\tc(\T_3,3)<0.4$.
+\end{lemma}
+\begin{proof}
+The test function $1$ gives, for $x=dt$,
+\begin{equation}\label{test}
+ \rho_{d,k}(x/d)\ge\frac1t\int_0^t2u\,d\,h(u)\,du=\frac2x\int_0^xy\,h(y/d)\,dy .
+\end{equation}
+As $k\ge3$ and $G(s)\le s$, we have $h(y/d)\ge\P(\Bin(d-1,y/d)\le1)$. A Bernoulli variable with parameter $p$ is stochastically below a Poisson variable with mean $-\ln(1-p)\le p+\frac{p^2}{2(1-p)}$. For $p=y/d$ and $y\le\frac{2d}{d+1}$ this gives $-(d-1)\ln(1-p)\le(d-1)\frac yd\bigl(1+\frac y{2(d-y)}\bigr)\le y$. For $d\ge2$ this holds for all $y\le1.28$. So $\Bin(d-1,y/d)$ is stochastically below $\Poi(y)$, and $h(y/d)\ge e^{-y}(1+y)$. By \eqref{test},
+\begin{equation}\label{K}
+ \rho_{d,k}(x/d)\ge\tfrac2x\bigl(3-(x^2+3x+3)e^{-x}\bigr)>1.004\qquad\text{at }x=1.28 .
+\end{equation}
+For $d=k=3$ we have $h=1-G^2\ge1-s^2$, and \eqref{test} gives $\rho(t)\ge3t-\frac32t^3=1.104$ at $t=0.4$.
+\end{proof}
+
+\begin{corollary}\label{ode}
+Let $3\le k\le d+1$, and let $P$ solve the linear equation
+\[
+ P''=d\,h'\,P,\qquad P(0)=0,\quad P'(0)=1 .
+\]
+Then $\tc(\T_d,k)$ is the only $t\in(0,1.28/d]$ with $P'(t)=d\,h(t)\,P(t)$.
+\end{corollary}
+\begin{proof}
+Let $\varphi$ be the eigenfunction for $\rho(t)=1$, and $P(u)=\int_0^u\varphi$. Then $P'(u)=d\,h(u)P(u)+d\int_u^th\varphi$. So $P'(t)=d\,h(t)P(t)$, and differentiation gives $P''=d\,h'P$. We scale $\varphi$ so that $\varphi(0)=1$. There is no second solution: by \eqref{tail}, $0\le-d\,h'\le d^2$, so $P>0$ on $(0,\pi/d)$ by Sturm's comparison theorem. There $(P'/P-d\,h)'=-(P'/P)^2$. So $P'/P-d\,h$ is non-increasing, and strictly decreasing near a zero, as $P'=d\,h\,P>0$ there.
+\end{proof}
+
+With $R=P'-d\,h\,P$ the equations are $P'=R+d\,h\,P$ and $R'=-d\,h\,P'$, and $h'$ is not needed. So one solves three equations for $G,P,R$ from $(0,0,1)$ and stops when $R=0$. The program \file{check/short.py} does this in about ten lines, and \file{check/critical.py} does it with rigorous error bounds, by interval arithmetic (Table~\ref{tab}).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rllll}
+\toprule
+$d$ & \multicolumn1c{$k=3$} & \multicolumn1c{$k=4$} & \multicolumn1c{$k=5$} & \multicolumn1c{$k=6$}\\
+\midrule
+3 & 1.06578303 & 1 & 1 & 1\\
+4 & 1.10431964 & 1.00639255 & 1 & 1\\
+5 & 1.12927960 & 1.01165267 & 1.00053459 & 1\\
+6 & 1.14670508 & 1.01567622 & 1.00114466 & 1.00003675\\
+10 & 1.18349863 & 1.02484660 & 1.00299116 & 1.00026674\\
+20 & 1.21285393 & 1.03262942 & 1.00492136 & 1.00062284\\
+100 & 1.23746927 & 1.03937525 & 1.00679440 & 1.00104351\\
+\midrule
+$\infty$ ($c_k$) & 1.24378463 & 1.04113111 & 1.00730741 & 1.00116901\\
+$\tc(k)$ & 0.57719978 & 0.51546122 & 0.50293957 & 0.50048911\\
+\bottomrule
+\end{tabular}
+\smallskip
+\caption{Values of $d\,\tc(\T_d,k)$, the limits $c_k$, and the critical times $\tc(k)$ of the random $k$-process (Section~\ref{sec:process}). The digits are cut off, not rounded, and are certain by interval arithmetic. The entries $1$ are exact.}\label{tab}
+\end{table}
+
+\section{Proof of Theorem \ref{mono}: \texorpdfstring{$\tc$}{t\_c} decreases in \texorpdfstring{$k$}{k} and in \texorpdfstring{$d$}{d}}\label{sec:mono}
+In both steps we show that the kernel becomes strictly larger at all times up to the old critical time $t_0=\tc(\T_d,k)$. Then the new largest eigenvalue at $t_0$ is larger than $1$, and the new critical time is smaller than $t_0$. By Lemma~\ref{bounds}, $t_0<1.28/d$.
+
+\subsection*{The step in $k$} Let $3\le k\le d$, $0<t\le1.28/d$, $x=dt$ and $G=G_{d,k}(t)$. We claim $h_{d,k+1}(t)>h_{d,k}(t)$. As $G_{d,k+1}(t)\le t$, it is enough to show $\P(\Bin(d-1,t)\le k-1)>\P(\Bin(d-1,G)\le k-2)$. By \eqref{tail} this is the same as
+\begin{equation}\label{stepk}
+ b_{d-1,k-1}(t)>\int_G^t(d-1)\,b_{d-2,k-2}(s)\,ds .
+\end{equation}
+(a) By Markov's inequality, $t-G=\int_0^t\P(\Bin(d,G(s))\ge k)\,ds\le\int_0^t\frac{d\cdot s}k\,ds$. So $t-G\le\frac{xt}{2k}$.
+
+(b) For $0<s\le t$ we have $b_{d-2,k-2}(s)\le e^{0.28}\,b_{d-2,k-2}(t)$. Indeed, the logarithm of the quotient is
+\[
+ (k-2)\ln\frac st+(d-k)\ln\frac{1-s}{1-t}\le\frac{t-s}t\Bigl(\frac{(d-k)\,x}{d-x}-(k-2)\Bigr)\le\max(0,x-1)\le0.28,
+\]
+since $\ln\frac st\le-\frac{t-s}t$ and $\ln\frac{1-s}{1-t}\le\frac{t-s}{1-t}$, and since $d-k\le d-x$ and $k-2\ge1$.
+
+(c) $(d-1)\,b_{d-2,k-2}(t)=(k-1)\,b_{d-1,k-1}(t)/t$.
+
+Together, the right side of \eqref{stepk} is at most $\frac x{2k}\,e^{0.28}(k-1)\,b_{d-1,k-1}(t)<0.64\cdot1.33\;b_{d-1,k-1}(t)$, and $0.64\cdot1.33<1$. This proves \eqref{stepk}.
+
+\subsection*{The step in $d$} Here we allow $3\le k\le d+1$. Let $0<s\le t_0$, $g=G_{d,k}(s)$ and $m=k-2$. We claim $(d+1)\,h_{d+1,k}(s)>d\,h_{d,k}(s)$. Since $\P(\Bin(d+1,p)\le k-1)\le\P(\Bin(d,p)\le k-1)$, comparison of the equations \eqref{G} gives $G_{d+1,k}(s)\le g$. So
+\[
+ h_{d+1,k}(s)\ge\P(\Bin(d,g)\le m)=\P(\Bin(d-1,g)\le m)-g\,b_{d-1,m}(g).
+\]
+As $h_{d,k}(s)=\P(\Bin(d-1,g)\le m)$, it is enough to show
+\begin{equation}\label{stepd}
+ (d+1)\,g\,b_{d-1,m}(g)<\P(\Bin(d-1,g)\le m).
+\end{equation}
+The quotient $r_m=\P(\Bin(n,p)\le m)/b_{n,m}(p)$ satisfies $r_0=1$ and $r_m=1+q_mr_{m-1}$, where $q_m=b_{n,m-1}(p)/b_{n,m}(p)=\frac{m(1-p)}{(n-m+1)p}$ increases in $m$. By induction $r_m$ increases in $m$. So it is enough to show \eqref{stepd} for $m=1$. After division by $(1-g)^{d-2}$ it then says
+\[
+ (d^2-1)\,g^2<1+(d-2)\,g .
+\]
+The difference $1+(d-2)g-(d^2-1)g^2$ is concave in $g$ and positive at $g=0$. So we only have to look at the largest possible $g$. We use $g\le s\le t_0$.
+
+For $d=2$ we have $k=3$ and $g\le\frac12$, and $\frac34<1$. For $d=3$ we have $g\le0.4$ (Lemma~\ref{bounds} for $k=3$, and $t_0=\frac13$ for $k=4$), and $1.28<1.4$. For $d\ge4$ we take $g=1.28/d$. The claim becomes $2\cdot\frac{1.28}d-\bigl(\frac{1.28}d\bigr)^2<1+1.28-1.28^2=0.6416$. The left side decreases in $d$, and at $d=4$ it is $0.5376$. \qed
+
+\section{Proof of Theorem \ref{scaled}: fixed \texorpdfstring{$k$}{k} and growing \texorpdfstring{$d$}{d}}\label{sec:scaled}
+We use the time $x=dt$ and write $y_d(x)=d\,G_{d,k}(x/d)$. The rescaled kernel is $h_{d,k}(\max(u,s)/d)$ on $[0,x]$, with the same eigenvalues. Let
+\[
+ \tau_d(y)=\P\bigl(\Bin(d,\tfrac yd)\ge k\bigr),\quad \eps_d(y)=\P\bigl(\Bin(d-1,\tfrac yd)\ge k-1\bigr),\quad w_d(v)=\frac{\binom{d-1}{k-1}}{d^{\,k-1}}\Bigl(1-\frac vd\Bigr)^{d-k}.
+\]
+Then $y_d'=1-\tau_d(y_d)$ and $h_{d,k}(x/d)=1-\eps_d(y_d(x))$. By \eqref{tail},
+\begin{equation}\label{densities}
+ \tau_d(y)=\int_0^yv^{k-1}w_d(v)\,dv,\qquad \eps_d(y)=\int_0^y(k-1)\,v^{k-2}w_d(v)\,dv .
+\end{equation}
+
+\subsection*{The sequence increases} For $d=k-1$ the value is $1$, and for $d=k$ it is larger than $1$, since $\tc(\T_k,k)>\tc(\T_k,k+1)=\frac1k$ by Theorem~\ref{mono}. Now let $d\ge k$. Let $V=1.265$ for $k=3$ and $V=1.28$ for $k\ge4$.
+
+(A) \emph{$w_{d+1}>w_d$ on $[0,V]$.} For real $d\ge k$ we have
+\[
+ \frac{\partial}{\partial d}\ln w_d(v)=\sum_{i=1}^{k-1}\frac i{d(d-i)}+\ln\Bigl(1-\frac vd\Bigr)+\frac{(d-k)\,v}{d(d-v)}=\sum_{j\ge1}\frac{S_j}{d^{\,j+1}},\quad S_j=\sum_{i=1}^{k-1}i^j-k\,v^j+\frac{j\,v^{j+1}}{j+1}.
+\]
+We show $S_j>0$ for $0\le v\le V$. Let $k=3$. Then $S_1=3-3v+\frac{v^2}2>0$ for $v<3-\sqrt3=1.2679\ldots$ Next, $S_2=5-3v^2+\frac23v^3$ decreases on $[0,3]$ and is larger than $1.5$ at $v=1.265$. For $j\ge3$ we have $1+2^j>3\cdot1.265^j$. Let $k\ge4$. Then $S_1\ge k\bigl(\frac{k-1}2-1.28\bigr)>0$. For $j\ge2$ convexity gives $\sum_{i<k}i^j\ge(k-1)(\frac k2)^j\ge(k-1)2^j>k\cdot1.28^j$, since $(2/1.28)^2>\frac43$.
+
+(B) \emph{$y_d\le V$ on $[0,1.28]$.} For $k\ge4$ this is clear, as $y_d(x)\le x$. Let $k=3$ and suppose that $y_d$ reaches $1.265$ first at the time $s_1\le1.28$. Then $s_1\ge1.265$. By (A), $\tau_d(y)\ge\tau_3(y)=(y/3)^3$ for $y\le1.265$. Also $\tau_d(y)\le\binom d3(y/d)^3\le\frac{y^3}6$, so $y_d(s)\ge s-\frac{s^4}{24}$. Hence
+\[
+ y_d(s_1)\le s_1-\int_0^{1.26}\frac1{27}\,s^3\Bigl(1-\frac{s^3}{24}\Bigr)^3ds\le1.28-\frac{1.26^4}{108}\Bigl(1-\frac{1.26^3}{24}\Bigr)^3<1.28-0.017<1.265 ,
+\]
+a contradiction.
+
+(C) \emph{$h_{d+1,k}(\frac x{d+1})<h_{d,k}(\frac xd)$ for $0<x\le1.28$.} By (A) and (B) we have $\tau_{d+1}\ge\tau_d$ on the relevant range, so $y_*:=y_{d+1}(x)\le y_d(x)$, also at all earlier times. Let $\Delta=w_{d+1}-w_d>0$ and $I=\int_0^{y_*}v^{k-2}\Delta(v)\,dv>0$. Since $\tau_d$ increases,
+\[
+ y_d(x)-y_*=\int_0^x\bigl[\tau_{d+1}(y_{d+1})-\tau_d(y_d)\bigr]ds\le\int_0^x(\tau_{d+1}-\tau_d)(y_{d+1}(s))\,ds\le x\int_0^{y_*}v^{k-1}\Delta\,dv\le x\,y_*\,I .
+\]
+The density of $\eps_d$ in \eqref{densities} is $\frac{d-1}d\,b_{d-2,k-2}(v/d)\le1$. So
+\[
+ \eps_{d+1}(y_*)-\eps_d(y_d(x))\ge(k-1)I-\bigl(y_d(x)-y_*\bigr)\ge(k-1-x\,y_*)\,I>0 ,
+\]
+because $x\,y_*\le1.28^2<2\le k-1$. This is the claim.
+
+(D) At $x=d\,\tc(\T_d,k)<1.28$ the rescaled kernel for $d+1$ is strictly smaller than the one for $d$, so its largest eigenvalue is below $1$. Hence $(d+1)\,\tc(\T_{d+1},k)>d\,\tc(\T_d,k)$.
+
+\subsection*{The limit} As $d\to\infty$, the binomial laws tend to Poisson laws, uniformly for $y\in[0,1.28]$. So $y_d\to\Gamma$ and $h_{d,k}(\cdot/d)\to H_k$ uniformly on $[0,1.28]$, and the operators converge in norm. By \eqref{K} the largest eigenvalue for $H_k$ at $x=1.28$ is larger than $1$. So $c_k$ exists and $c_k<1.28$. As the eigenvalue increases strictly in $x$, it follows that $d\,\tc(\T_d,k)\to c_k$. A strictly increasing sequence stays below its limit and is smallest at its first member. This proves the bounds for $d\ge k$ and that they are best possible, and it gives $c_k>1$.
+
+The step in $k$ of Section~\ref{sec:mono} works in the same way in the limit. With $p_j(y)=e^{-y}y^j/j!$ one has $x-\Gamma(x)\le\frac{x^2}{2k}$, then $p_{k-2}(s)\le e^{0.28}p_{k-2}(x)$ for $s\le x\le1.28$, and $p_{k-2}(x)=(k-1)p_{k-1}(x)/x$. So $H_{k+1}(x)>H_k(x)$ for $0<x\le1.28$, and $c_{k+1}<c_k$. \qed
+
+\section{Proof of Theorem \ref{gap}: the size of the gap}\label{sec:gap}
+Let $\epsb(y)=\P(\Bin(d-1,\frac yd)\ge k-1)$, and let $\eps(y)$ be the same probability at $G(y/d)$ in place of $y/d$. So $h(y/d)=1-\eps(y)$ and $\eps\le\epsb\le\frac{y^{k-1}}{(k-1)!}$. We use that $\P(\Bin(n,p)\ge j)/p^j$ does not increase in $p$. This follows from \eqref{tail}, since $n\,b_{n-1,j-1}(p)/p^{j-1}$ does not increase.
+
+\emph{Upper bound.} Let $k\ge4$. By \eqref{test}, for $x\ge1$, $\rho(x/d)\ge x-\frac2x\int_0^xy\,\epsb(y)\,dy\ge x-x^kJ$. So $\rho(x/d)\ge1$ at $x=1+\eta$ if $\eta\ge(1+\eta)^kJ$. Take $\eta=J(1+4a)$ with $a=kJ$. From $J\le\frac2{(k+1)(k-1)!}$ we get $a\le\frac4{15}$. The function $\ln(1+4a)-a-4a^2$ is concave, $0$ at $a=0$ and positive at $a=\frac4{15}$. So $(1+\eta)^k\le e^{k\eta}=e^{a+4a^2}\le1+4a$, as needed.
+
+\emph{Lower bound.} The largest eigenvalue is at most the Hilbert--Schmidt norm. With $x=1+\delta\ge1$ this gives
+\[
+ 1\le2\int_0^xy\,(1-\eps)^2\,dy\le x^2-2\int_0^1y\,\eps\,(2-\eps)\,dy .
+\]
+For $y\le1$ we have $y-d\,G(y/d)\le\int_0^y\frac{s^k}{k!}\,ds=\frac{y^{k+1}}{(k+1)!}$. So $\eps\ge\bigl(1-\frac{y^k}{(k+1)!}\bigr)^{k-1}\epsb\ge\bigl(1-\frac{k-1}{(k+1)!}\bigr)\epsb$, and $2-\eps\ge2-\frac1{(k-1)!}$.
+
+\emph{The size of $J$.} For $0<y\le1$ and $j\ge k-1$ the quotient of $b_{d-1,j+1}(\frac yd)$ and $b_{d-1,j}(\frac yd)$ is at most $\frac{(d-k)y}{k(d-y)}\le\frac1k$. So $\epsb(y)$ lies between $b_{d-1,k-1}(\frac yd)$ and $\frac k{k-1}$ times this number. Finally
+\[
+ 2\int_0^1y\,b_{d-1,k-1}\bigl(\tfrac yd\bigr)dy=2\pi\int_0^1y^k\Bigl(\frac{d-y}{d-1}\Bigr)^{d-k}dy,\qquad 1\le\Bigl(\frac{d-y}{d-1}\Bigr)^{d-k}\le e^{1-y}\le1+(e-1)(1-y).
+\]
+The last line of the theorem follows, as $kJ=O(\frac1{(k-1)!})$. \qed
+
+The same proof with Poisson laws gives $c_k=1+J_k\bigl(1+O(\frac1{(k-1)!})\bigr)$ with $J_k=2\int_0^1y\,\P(\Poi(y)\ge k-1)\,dy=(1+O(\frac1k))\frac2{e\,k!}$, which agrees with \cite[Theorem~1.22]{RSW}.
+
+\section{A complement: the random \texorpdfstring{$d$}{d}-process on the complete graph}\label{sec:process}
+\subsection*{What we use} We keep the letter $k$ for the constraint. In \cite{RSW} the edges of the complete graph on $n$ vertices have exponential clocks with mean $n-1$. The local limit is the same process on a tree in which the edges from a vertex to its children have the points of a Poisson process of rate $1$ as clocks. For the constant constraint $k$ the function $\lambda$ of \cite[(1.17), (1.18)]{RSW} is our $\Gamma$. Let $\hat t_{\mathrm c}(k)$ be the time at which the mean cluster size of the root becomes infinite \cite[Definition~1.19]{RSW}. Two facts from \cite{RSW} are used.
+\begin{itemize}
+\item \cite[Theorem~1.45]{RSW}: $\hat t_{\mathrm c}(k)$ is the time $\hat t$ at which the operator
+\[
+ (B_{\hat t}\,\phi)(t)=\frac{k-1}{\lambda(t)}\int_0^\infty f(s)\,\min(\hat t,t,s)\,\phi(s)\,ds ,\qquad f=\lambda'\,e^{-\lambda}\,\frac{\lambda^{k-1}}{(k-1)!},
+\]
+has norm $1$. It acts on the space $L^2$ of the half-line with the weight $\lambda f/(k-1)$, where it is compact and symmetric, and its norm is its largest eigenvalue \cite[Lemmas~4.14 and~4.15]{RSW}.
+\item \cite[Proposition~1.20 and (4.12)]{RSW}: $\tc(k)=\frac12F(\hat t_{\mathrm c}(k))$ with $F(x)=\int_0^x\lambda'(y)^2\,dy$.
+\end{itemize}
+\emph{The second fact has a condition.} The proof of Proposition~1.20 uses \cite[Theorem~1.6]{WW}, and \cite{WW} is a manuscript marked as a draft (1 June 2022). According to \cite{RSW} it is the only place there that needs \cite{WW}. So the inequality $F(c_k)>1$ is proved below without \cite{RSW} and \cite{WW}. That $\frac12F(c_k)$ is the critical time of the process on the complete graph depends on both.
+
+\subsection*{The two operators have the same non-zero eigenvalues} We show $\hat t_{\mathrm c}(k)=c_k$. We have $\min(\hat t,t,s)=\int_0^{\hat t}1_{\{x<t\}}1_{\{x<s\}}\,dx$. So $B_{\hat t}=XY$ with
+\[
+ (Xq)(t)=\frac{k-1}{\lambda(t)}\int_0^{\hat t}1_{\{x<t\}}\,q(x)\,dx,\qquad (Y\phi)(x)=\int_x^\infty f(s)\,\phi(s)\,ds .
+\]
+Here $Y$ maps the weighted space to $L^2[0,\hat t]$, and $X$ maps back, both boundedly by the Cauchy--Schwarz inequality, because $(k-1)\int_0^\infty f/\lambda=1$. The operators $XY$ and $YX$ have the same non-zero eigenvalues. Now $YX$ is the operator on $L^2[0,\hat t]$ with the kernel
+\[
+ \int_{\max(x,y)}^\infty\frac{(k-1)f(s)}{\lambda(s)}\,ds=\int_{\max(x,y)}^\infty\lambda' e^{-\lambda}\frac{\lambda^{k-2}}{(k-2)!}\,ds=\P\bigl(\Poi(\lambda(\max(x,y)))\le k-2\bigr)=H_k(\max(x,y)),
+\]
+since $\lambda(s)\to\infty$ as $s\to\infty$. By the definition of $c_k$ the claim follows.
+
+\subsection*{Proof of Theorem \ref{process}} It remains to show $F(c_k)>1$. Let $N_y$ be a Poisson variable with mean $y$, $p_j(y)=\P(N_y=j)$, $\taub(y)=\P(N_y\ge k)$ and $\epsb(y)=\P(N_y\ge k-1)$. Let $\tau$ and $\eps$ be the same functions at $\Gamma(y)$ in place of $y$. So $\Gamma'=1-\tau$ and $H_k=1-\eps$. As $\Gamma(y)\le y$, we have $\tau\le\taub$ and $\eps\le\epsb$. We use $\int_0^xp_j=\P(N_x\ge j+1)$.
+
+Since $\taub(y)\le\frac{y^3}6$, we have $F(x)\ge x-2\int_0^x\taub$ and $F(1.3)\ge1.3-\frac{1.3^4}{12}>1.06$. Also $F(1)<1$. So there is $x_0\in(1,1.3)$ with $F(x_0)=1$. We show that at $x=x_0$ the largest eigenvalue $\rho$ for the kernel $H_k(\max(u,s))$ is below $1$. Then $c_k>x_0$, and $F(c_k)>1$, as $F$ increases strictly. With the Hilbert--Schmidt norm,
+\[
+ \rho^2\le2\int_0^{x_0}y\,(1-\eps)^2\,dy=x_0^2-\int_0^{x_0}2y\,\eps\,(2-\eps)\,dy .
+\]
+We compare both terms with $Q=\P(N_{x_0}\ge k+1)$.
+
+\emph{First term.} From $1=F(x_0)\ge x_0-2\int_0^{x_0}\taub$ and $\int_0^{x_0}\taub=\sum_{i\ge k+1}\P(N_{x_0}\ge i)\le Q\bigl/\bigl(1-\frac{1.3}5\bigr)$ we get
+\[
+ x_0^2-1=(x_0+1)(x_0-1)\le2.3\cdot\frac{2Q}{0.74}<6.22\,Q .
+\]
+
+\emph{Second term.} As in Section~\ref{sec:gap}, $\P(N_y\ge j)/y^j$ does not increase in $y$, and $y-\Gamma(y)\le\frac{y^{k+1}}{(k+1)!}$. So $\eps\ge\bigl(1-\frac{(k-1)y^k}{(k+1)!}\bigr)\epsb\ge0.816\,\epsb$; the worst case is $k=3$, $y=1.3$. Next, $2-\eps\ge2-\P(N_{1.3}\ge2)>1.626$. Finally $2y\,\epsb(y)\ge2y\,p_{k-1}(y)=2k\,p_k(y)$, and the integral of this over $[0,x_0]$ is $2kQ\ge6Q$. So the second term is at least $0.816\cdot1.626\cdot6\,Q>7.9\,Q$.
+
+Hence $\rho^2\le1+6.22\,Q-7.9\,Q<1$. \qed
+
+\begin{remark}[random constraints]
+The argument extends to random constraints, as the referee of the notes behind this paper suggested. \emph{Let the vertices have independent random constraints, equal to $j$ with probability $q_j$, where $3\le j\le\Delta$ and $\sum q_j=1$. Then the critical time is also larger than $\frac12$}, with the same dependence on \cite{RSW,WW}.
+
+\emph{Proof.} Now $\lambda'=1-\sum q_j\P(N_{\lambda}\ge j)$ and $f(s)=\sum_jq_j\lambda'e^{-\lambda}\lambda^{j-1}/(j-1)!$. In \cite[(1.25)]{RSW} each of these terms has its own factor $j-1$ in place of $k-1$, so the kernel of $YX$ is $1-\eps$ with $\eps=\sum q_j\eps_j$ and $\eps_j(y)=\P(N_{\lambda(y)}\ge j-1)$. Let $\epsb_j(y)=\P(N_y\ge j-1)$ and $Q=\sum q_j\P(N_{x_0}\ge j+1)$. As $F(1.15)\ge1.15-\frac{1.15^4}{12}>1$, we have $1<x_0<1.15$, and as before $x_0^2-1\le2.15\cdot\frac{2Q}{0.77}<5.6\,Q$. Next, $y-\lambda(y)\le\eta(y):=\sum q_j\frac{y^{j+1}}{(j+1)!}$, so $\eps_j\ge\bigl(1-(j-1)\frac\eta y\bigr)\epsb_j$. For $y\le1.15$ and all $j\ge3$ we have $(j-1)\epsb_j(y)\le2\,\P(N_{1.15}\ge2)<0.64$, because $\frac{j\,\P(N_y\ge j)}{(j-1)\,\P(N_y\ge j-1)}\le\frac y{j-1}<1$. Therefore $2y\,\eps\ge\sum q_j\,2y\,\epsb_j-1.28\,\eta$. The integral of the sum over $[0,x_0]$ is at least $\sum q_j\,2j\,\P(N_{x_0}\ge j+1)\ge6\,Q$. As $\frac{y^{j+1}}{(j+1)!}=\frac{y\,e^y}{j+1}\,p_j(y)$, the integral of $1.28\,\eta$ is at most $1.28\cdot\frac{1.15\,e^{1.15}}4\,Q<1.17\,Q$. With $2-\eps\ge2-\P(N_{1.15}\ge2)\ge1.68$ the second term is at least $1.68\cdot4.83\,Q>8.1\,Q$. So $\rho^2<1$ at $x_0$. \qed
+\end{remark}
+
+\section{Open questions}\label{sec:open}
+(1) \emph{The lattice $\mathbb Z^d$.} Our proofs use the tree in an essential way. Question~4.1, Conjecture~4.2 and Question~4.4 of \cite{HL} remain open, as far as we know. For Question~4.4, a natural guess is that the limit exists and is $c_\kappa/2$, as a vertex of $\mathbb Z^d$ has $2d$ neighbours. We have no proof of this.
+
+(2) \emph{The percolation probability.} Is the probability that the root of $\T_d$ is in an infinite open cluster at time $t$ monotone in $k$ and in $d$? We only treat the critical time.
+
+(3) \emph{The random $k$-process.} Does $\tc(k)$ decrease in $k$ for all $k\ge3$? This is our question, not one of \cite{WW}. By interval arithmetic $\tc(3)>\tc(4)>\dots>\tc(10)$. By \cite[Theorem~1.22]{RSW} it holds for all large $k$. Our step in $k$ gives $c_{k+1}<c_k$, but $F$ depends on $k$ as well.
+
+\section{Checks, searches and status}\label{sec:status}
+\emph{Programs.} The proofs use only the arithmetic of a few constants. The program \file{check/constants.py} repeats it with exact fractions. For $3\le k\le d\le13$ the statements of Theorems~\ref{mono}, \ref{scaled} and~\ref{gap} were compared with rigorous bounds for $\tc(\T_d,k)$. A simulation from the definition agrees with the branching process of Section~\ref{sec:crit}. The bound $1.2/d$, which the thesis proves for $k\ge4$, also holds for $k=3$ and $d\le13$, but not for larger $d$: $14\,\tc(\T_{14},3)=1.20008\ldots$
+
+\emph{Searches.} On 23 December 2026 we searched zbMATH, DataCite, Zenodo, the arXiv listing and the web, and GitHub issues and pull requests by topic. We found no earlier proof or refutation of the two conjectures, and no proof of Theorem~\ref{process} for all $k$. Work that is not indexed, or that uses other terms, can be missed, and Crossref was not available. A numerical study of the monotonicity question on lattices is \cite{ABL}. The value $\tc(3)\approx0.577$ is in \cite{RS}. A recent preprint \cite{HM} treats the end of the random $d$-process, not its critical time.
+
+\emph{Status.} The notes behind this paper were refereed once, by a separate AI session with its own programs. It found no gap in a proof, and corrected one remark, some wording and some citations. Its corrections are included, and its shorter argument is used in step (C) of Section~\ref{sec:scaled}. The text of this paper, with the remark on random constraints in Section~\ref{sec:process}, was then refereed once by another AI session, again with its own programs. It found no gap in a proof and asked for small corrections, which are included. Nothing is checked in Lean. No peer review, no human expert.
+
+\emph{Use of AI.} The proofs, the programs, the refereeing, the prior-work audit and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\item[] We quote the arXiv versions, with their numbering, and have not compared them with the printed ones.
+\bibitem{ABL} C. S. do Amaral, A. P. F. Atman, B. N. B. de Lima, \emph{On the monotonicity of the critical time in the Constrained-degree percolation model}, \href{https://arxiv.org/abs/2006.14533v2}{arXiv:2006.14533v2}, 2020.
+\bibitem{HM} V. Harangi, K. M\'arton, \emph{An excess of cycles in the random $d$-process}, \href{https://arxiv.org/abs/2612.10804v1}{arXiv:2612.10804v1}, 7 December 2026.
+\bibitem{HL} I. Hartarsky, B. N. B. de Lima, \emph{Weakly constrained-degree percolation on the hypercubic lattice}, Stochastic Process. Appl. \textbf{153} (2022), 128--144, \href{https://arxiv.org/abs/2010.08955v1}{arXiv:2010.08955v1}.
+\bibitem{LSSST} B. N. B. de Lima, R. Sanchis, D. C. dos Santos, V. Sidoravicius, R. Teodoro, \emph{The constrained-degree percolation model}, Stochastic Process. Appl. \textbf{130} (2020), no.~9, 5492--5509, \href{https://arxiv.org/abs/2003.12813v1}{arXiv:2003.12813v1}.
+\bibitem{RS} B. R\'ath, M. Sz\H oke, \emph{Critical time of the almost $2$-regular random degree constrained process}, \href{https://arxiv.org/abs/2601.10249v1}{arXiv:2601.10249v1}, 2026.
+\bibitem{RSW} B. R\'ath, M. Sz\H oke, L. Warnke, \emph{Local limit of the random degree constrained process}, Electron. J. Probab. \textbf{31} (2026), \href{https://doi.org/10.1214/25-EJP1471}{doi:10.1214/25-EJP1471}. \href{https://arxiv.org/abs/2409.11747v3}{arXiv:2409.11747v3}.
+\bibitem{Te} R. Teodoro, \emph{Constrained-degree percolation}, Ph.D. thesis, IMPA, 2014. Known to us from \cite{LSSST,HL} only.
+\bibitem{U} S. Urban, \emph{Constrained-degree percolation on $d$-ary trees}, bachelor's thesis, University of Groningen, June 2024, \url{https://fse.studenttheses.ub.rug.nl/32909/}.
+\bibitem{WW} L. Warnke, N. Wormald, \emph{Phase transition in evolving random graphs with bounded degrees}, manuscript marked ``DRAFT'', 1 June 2022, \url{https://mathweb.ucsd.edu/~lwarnke/dprocess_PT.pdf}.
+\end{thebibliography}
+\end{document}

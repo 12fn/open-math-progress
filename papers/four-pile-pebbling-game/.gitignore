@@ -1,0 +1,13 @@
+check/verify
+check/referee/uniform
+check/referee/lemma
+check/referee/direct
+check/referee/mutants/rules_mut.h
+check/referee/mutants/verify_mut.cpp
+check/referee/mutants/verify_mut
+check/referee/mutants/direct_mut
+check/referee/mutants/sites.txt
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

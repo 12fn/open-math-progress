@@ -1,0 +1,9 @@
+xi = 1 | (abcd): 0 | (a^2/xi)^-j: 0 | [False, False, False, False, False]
+xi = 1 | (abcd): 1 | (a^2/xi)^-j: 0 | [True, True, True, True, True]
+xi = 1 | (abcd): 0 | (a^2/xi)^-j: 1 | [False, False, False, False, False]
+xi = 1 | (abcd): 1 | (a^2/xi)^-j: 1 | [True, True, True, True, True]
+xi = -12/43 | (abcd): 0 | (a^2/xi)^-j: 0 | [False, False, False, False, False]
+xi = -12/43 | (abcd): 1 | (a^2/xi)^-j: 0 | [False, False, False, False, False]
+xi = -12/43 | (abcd): 0 | (a^2/xi)^-j: 1 | [False, False, False, False, False]
+xi = -12/43 | (abcd): 1 | (a^2/xi)^-j: 1 | [True, True, True, True, True]
+p(A^r w; al,be,ga,de) = k^n p(w; al/k,be,q^(2r) ga/k,de), k=q^r+(al+q^r ga)[r]: 90 words OK

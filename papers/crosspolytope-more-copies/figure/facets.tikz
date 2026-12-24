@@ -1,0 +1,37 @@
+% written by figure/figure.py
+\begin{tikzpicture}[x=0.0155cm,y=-0.0155cm]
+\draw[line width=0.40pt,line join=round,fill=black!11] (40.0,310.0) -- (217.1,310.0) -- (128.6,156.9) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (350.0,310.0) -- (172.9,310.0) -- (261.4,156.9) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (195.0,42.0) -- (106.4,195.1) -- (283.6,195.1) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (217.1,310.0) -- (172.9,310.0) -- (195.0,271.7) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (128.6,156.9) -- (106.4,195.1) -- (150.7,195.1) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (261.4,156.9) -- (283.6,195.1) -- (239.3,195.1) -- cycle;
+\draw[line width=0.70pt,line join=round,fill=black!27] (195.0,271.7) -- (150.7,195.1) -- (239.3,195.1) -- cycle;
+\draw[line width=1.20pt,line join=round] (40.0,310.0) -- (350.0,310.0) -- (195.0,42.0) -- cycle;
+\node[inner sep=0pt,font=\footnotesize] at (40.0,328.0) {$(7,0,0)$};
+\node[inner sep=0pt,font=\footnotesize] at (350.0,328.0) {$(0,7,0)$};
+\node[inner sep=0pt,font=\footnotesize] at (195.0,24.0) {$(0,0,7)$};
+\node[inner sep=0pt,font=\footnotesize] at (195.0,220.7) {$(1,2,2)$};
+\node[inner sep=0pt,font=\footnotesize] at (103.1,273.6) {$(3,0,0)$};
+\node[inner sep=0pt,font=\footnotesize] at (286.9,273.6) {$(0,3,0)$};
+\node[inner sep=0pt,font=\footnotesize] at (195.0,114.7) {$(0,0,3)$};
+\draw[line width=0.40pt,line join=round,fill=black!11] (450.0,310.0) -- (627.1,310.0) -- (538.6,156.9) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (760.0,310.0) -- (582.9,310.0) -- (671.4,156.9) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (605.0,42.0) -- (516.4,195.1) -- (693.6,195.1) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (627.1,310.0) -- (582.9,310.0) -- (605.0,271.7) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (538.6,156.9) -- (516.4,195.1) -- (560.7,195.1) -- cycle;
+\draw[line width=0.40pt,line join=round,fill=black!11] (671.4,156.9) -- (693.6,195.1) -- (649.3,195.1) -- cycle;
+\draw[line width=0.70pt,line join=round,fill=black!27] (605.0,271.7) -- (560.7,195.1) -- (605.0,195.1) -- (627.1,233.4) -- cycle;
+\draw[line width=0.70pt,line join=round,fill=black!44] (605.0,195.1) -- (627.1,233.4) -- (649.3,195.1) -- cycle;
+\draw[line width=1.20pt,line join=round] (450.0,310.0) -- (760.0,310.0) -- (605.0,42.0) -- cycle;
+\node[inner sep=0pt,font=\footnotesize] at (450.0,328.0) {$(7,0,0)$};
+\node[inner sep=0pt,font=\footnotesize] at (760.0,328.0) {$(0,-7,0)$};
+\node[inner sep=0pt,font=\footnotesize] at (605.0,24.0) {$(0,0,7)$};
+\draw[line width=0.45pt] (585.7,209.3) -- (493.7,151.3);
+\node[inner sep=0pt,font=\footnotesize,anchor=east] at (489.1,145.3) {$(2,-1,0)$};
+\draw[line width=0.45pt] (628.7,207.0) -- (716.7,145.0);
+\node[inner sep=0pt,font=\footnotesize,anchor=west] at (721.1,139.0) {$(-1,-2,2)$};
+\node[inner sep=0pt,font=\footnotesize] at (513.1,273.6) {$(3,0,0)$};
+\node[inner sep=0pt,font=\footnotesize] at (696.9,273.6) {$(0,-3,0)$};
+\node[inner sep=0pt,font=\footnotesize] at (605.0,114.7) {$(0,0,3)$};
+\end{tikzpicture}

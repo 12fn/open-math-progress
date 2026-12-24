@@ -1,0 +1,12 @@
+truncated tetrahedron         12 vertices, 3 edges at p,  4 distances                   m = 2, u = (1, 0, 0): moments 0..1 vanish, S > 0
+truncated cube                24 vertices, 3 edges at p,  7 distances (the last is -p)  m = 3, u = (-1, 0, 0): moments 0..2 vanish, S > 0
+truncated octahedron          24 vertices, 3 edges at p, 10 distances (the last is -p)  m = 3, u = (0, 1, -1): moments 0..2 vanish, S > 0
+rhombicuboctahedron           24 vertices, 4 edges at p,  7 distances (the last is -p)  m = 3, u = (0, 0, 1): moments 0..2 vanish, S > 0
+truncated cuboctahedron       48 vertices, 3 edges at p, 25 distances (the last is -p)  m = 3, u = (0, -1, 1): moments 0..2 vanish, S > 0
+snub cube                     24 vertices, 5 edges at p, 11 distances                   m = 3, u = (-1, -2, 1): moments 0..2 vanish, S > 0
+truncated dodecahedron        60 vertices, 3 edges at p, 19 distances (the last is -p)  m = 5, u = (-1, 0, 0): moments 0..4 vanish, S > 0
+truncated icosahedron         60 vertices, 3 edges at p, 21 distances (the last is -p)  m = 5, u = (0, -1, 0): moments 0..4 vanish, S > 0
+rhombicosidodecahedron        60 vertices, 4 edges at p, 17 distances (the last is -p)  m = 5, u = (0, 0, -1): moments 0..4 vanish, S > 0
+truncated icosidodecahedron  120 vertices, 3 edges at p, 61 distances (the last is -p)  m = 5, u = (0, 1, 0): moments 0..4 vanish, S > 0
+snub dodecahedron             60 vertices, 5 edges at p, 31 distances                   m = 5, u = (-2, 1, 0): moments 0..4 vanish, S > 0
+exact.py: all 11 solids checked

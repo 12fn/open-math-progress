@@ -1,0 +1,9 @@
+p=3: 24 maps, sharply transitive on ordered triples
+p=5: 120 maps, sharply transitive on ordered triples
+p=7: 336 maps, sharply transitive on ordered triples
+p=11: 1320 maps, sharply transitive on ordered triples
+p=3: sum over the group is 64 for all 15 trees M
+p=3: 6 digraphs with up to 6 arcs, largest and smallest score are m-2b and 2b-m
+p=5: sum over the group is 1600 for all 945 trees M
+p=5: 7 digraphs with up to 20 arcs, largest and smallest score are m-2b and 2b-m
+nearest into farthest: 4 random profiles on 4 to 6 labels, largest total = constant - smallest total

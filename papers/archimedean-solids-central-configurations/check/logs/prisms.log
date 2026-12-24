@@ -1,0 +1,5 @@
+prism: central for the 21 exponents only for n = 4; one sign for all other n up to 399 and n = 1000, 3000; both steps of the proof hold for n < 1200
+antiprism: central for the 21 exponents only for n = 3; one sign for all other n up to 399 and n = 1000, 3000; both steps of the proof hold for n < 1200
+pentagonal prism: central near sigma = 15.08
+square antiprism: central near sigma = 14.96
+prisms.py: all tests passed

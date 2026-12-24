@@ -1,0 +1,33 @@
+51-family: size 51 uniform {5} distinct True property True
+3 of 5 10 True  2 of 3 True
+lex h 2 longest 2; lex h 3 longest 3; lex h 4 longest 4; lex h 5 longest 5; lex h 6 longest 6; 
+s 1 min pair LCS 1
+s 2 min pair LCS 2
+s 3 min pair LCS 2
+s 4 min pair LCS 2
+s 5 min pair LCS 2
+3 random 1000 Lemma 3: 7 2 [(13, 6, {'greedy': 5, 'left': 0, 'kept': 0, 'M': 0}), (20, 6, {'greedy': 7, 'left': 0, 'kept': 0, 'M': 0}), (13, 6, {'greedy': 5, 'left': 0, 'kept': 0, 'M': 0})]
+3 random 8000 Lemma 3: 15 5 [(29, 14, {'greedy': 9, 'left': 6, 'kept': 1, 'M': 0}), (46, 14, {'greedy': 15, 'left': 0, 'kept': 0, 'M': 0}), (29, 6, {'greedy': 9, 'left': 6, 'kept': 0, 'M': 0})]
+3 layers 1000 Lemma 3: 7 2 [(13, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0}), (20, 6, {'greedy': 6, 'left': 1, 'kept': 0, 'M': 0}), (13, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0})]
+3 layers 8000 Lemma 3: 15 5 [(29, 14, {'greedy': 10, 'left': 0, 'kept': 0, 'M': 0}), (46, 14, {'greedy': 15, 'left': 0, 'kept': 0, 'M': 0}), (29, 6, {'greedy': 10, 'left': 0, 'kept': 0, 'M': 0})]
+3 lex 1000 Lemma 3: 7 2 [(13, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0}), (20, 6, {'greedy': 6, 'left': 0, 'kept': 0, 'M': 0}), (13, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0})]
+3 lex 8000 Lemma 3: 15 5 [(29, 14, {'greedy': 9, 'left': 0, 'kept': 0, 'M': 0}), (46, 14, {'greedy': 15, 'left': 0, 'kept': 0, 'M': 0}), (29, 6, {'greedy': 9, 'left': 0, 'kept': 0, 'M': 0})]
+3 nested 1000 Lemma 3: 7 7 [(13, 6, {'greedy': 13, 'left': 0, 'kept': 0, 'M': 0}), (20, 6, {'greedy': 20, 'left': 0, 'kept': 0, 'M': 0}), (13, 6, {'greedy': 13, 'left': 0, 'kept': 0, 'M': 0})]
+3 nested 8000 Lemma 3: 15 15 [(29, 14, {'greedy': 29, 'left': 0, 'kept': 0, 'M': 0}), (46, 14, {'greedy': 46, 'left': 0, 'kept': 0, 'M': 0}), (29, 6, {'greedy': 29, 'left': 0, 'kept': 0, 'M': 0})]
+3 allsame 1000 Lemma 3: 7 7 [(13, 6, {'greedy': 13, 'left': 0, 'kept': 0, 'M': 0}), (20, 6, {'greedy': 20, 'left': 0, 'kept': 0, 'M': 0}), (13, 6, {'greedy': 13, 'left': 0, 'kept': 0, 'M': 0})]
+3 allsame 8000 Lemma 3: 15 15 [(29, 14, {'greedy': 29, 'left': 0, 'kept': 0, 'M': 0}), (46, 14, {'greedy': 46, 'left': 0, 'kept': 0, 'M': 0}), (29, 6, {'greedy': 29, 'left': 0, 'kept': 0, 'M': 0})]
+3 alt 1000 Lemma 3: 7 2 [(13, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0}), (20, 6, {'greedy': 6, 'left': 0, 'kept': 0, 'M': 0}), (13, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0})]
+3 alt 8000 Lemma 3: 15 5 [(29, 14, {'greedy': 9, 'left': 0, 'kept': 0, 'M': 0}), (46, 14, {'greedy': 15, 'left': 0, 'kept': 0, 'M': 0}), (29, 6, {'greedy': 9, 'left': 0, 'kept': 0, 'M': 0})]
+4 random 1000 Lemma 3: 4 2 [(6, 5, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0}), (9, 6, {'greedy': 2, 'left': 1, 'kept': 0, 'M': 0}), (6, 6, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0})]
+4 random 8000 Lemma 3: 7 3 [(11, 5, {'greedy': 3, 'left': 0, 'kept': 0, 'M': 0}), (17, 6, {'greedy': 4, 'left': 2, 'kept': 0, 'M': 0}), (11, 8, {'greedy': 3, 'left': 0, 'kept': 0, 'M': 0})]
+4 layers 1000 Lemma 3: 4 1 [(6, 5, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0}), (9, 6, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0}), (6, 6, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0})]
+4 layers 8000 Lemma 3: 7 2 [(11, 5, {'greedy': 3, 'left': 0, 'kept': 0, 'M': 0}), (17, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0}), (11, 8, {'greedy': 3, 'left': 0, 'kept': 0, 'M': 0})]
+4 lex 1000 Lemma 3: 4 1 [(6, 5, {'greedy': 1, 'left': 0, 'kept': 0, 'M': 0}), (9, 6, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0}), (6, 6, {'greedy': 1, 'left': 0, 'kept': 0, 'M': 0})]
+4 lex 8000 Lemma 3: 7 1 [(11, 5, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0}), (17, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0}), (11, 8, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0})]
+4 nested 1000 Lemma 3: 4 4 [(6, 5, {'greedy': 6, 'left': 0, 'kept': 0, 'M': 0}), (9, 6, {'greedy': 9, 'left': 0, 'kept': 0, 'M': 0}), (6, 6, {'greedy': 6, 'left': 0, 'kept': 0, 'M': 0})]
+4 nested 8000 Lemma 3: 7 7 [(11, 5, {'greedy': 11, 'left': 0, 'kept': 0, 'M': 0}), (17, 6, {'greedy': 17, 'left': 0, 'kept': 0, 'M': 0}), (11, 8, {'greedy': 11, 'left': 0, 'kept': 0, 'M': 0})]
+4 allsame 1000 Lemma 3: 4 4 [(6, 5, {'greedy': 6, 'left': 0, 'kept': 0, 'M': 0}), (9, 6, {'greedy': 9, 'left': 0, 'kept': 0, 'M': 0}), (6, 6, {'greedy': 6, 'left': 0, 'kept': 0, 'M': 0})]
+4 allsame 8000 Lemma 3: 7 7 [(11, 5, {'greedy': 11, 'left': 0, 'kept': 0, 'M': 0}), (17, 6, {'greedy': 17, 'left': 0, 'kept': 0, 'M': 0}), (11, 8, {'greedy': 11, 'left': 0, 'kept': 0, 'M': 0})]
+4 alt 1000 Lemma 3: 4 1 [(6, 5, {'greedy': 1, 'left': 0, 'kept': 0, 'M': 0}), (9, 6, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0}), (6, 6, {'greedy': 1, 'left': 0, 'kept': 0, 'M': 0})]
+4 alt 8000 Lemma 3: 7 1 [(11, 5, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0}), (17, 6, {'greedy': 4, 'left': 0, 'kept': 0, 'M': 0}), (11, 8, {'greedy': 2, 'left': 0, 'kept': 0, 'M': 0})]
+all twin checks passed

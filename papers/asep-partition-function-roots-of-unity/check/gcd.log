@@ -1,0 +1,14 @@
+r = 0, n = 1: gcd of 2 weights = product of alpha + q^k gamma, k = 0..0
+r = 0, n = 2: gcd of 4 weights = product of alpha + q^k gamma, k = 0..0
+r = 0, n = 3: gcd of 8 weights = product of alpha + q^k gamma, k = 0..1
+r = 0, n = 4: gcd of 16 weights = product of alpha + q^k gamma, k = 0..1
+r = 0, n = 5: gcd of 32 weights = product of alpha + q^k gamma, k = 0..2
+r = 1, n = 1: gcd of 4 weights = product of alpha + q^k gamma, k = 1..1
+r = 1, n = 2: gcd of 12 weights = product of alpha + q^k gamma, k = 1..1
+r = 1, n = 3: gcd of 32 weights = product of alpha + q^k gamma, k = 1..2
+r = 1, n = 4: gcd of 80 weights = product of alpha + q^k gamma, k = 1..2
+r = 2, n = 1: gcd of 6 weights = product of alpha + q^k gamma, k = 2..2
+r = 2, n = 2: gcd of 24 weights = product of alpha + q^k gamma, k = 2..2
+r = 2, n = 3: gcd of 80 weights = product of alpha + q^k gamma, k = 2..3
+r = 3, n = 1: gcd of 8 weights = product of alpha + q^k gamma, k = 3..3
+r = 3, n = 2: gcd of 40 weights = product of alpha + q^k gamma, k = 3..3

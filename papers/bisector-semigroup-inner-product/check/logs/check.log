@@ -1,0 +1,24 @@
+ok   l_1 and l_infinity of dimension 3: x and y are closer to a, x + y is closer to 0 (4 examples)
+ok   plane, 150 polygons as unit balls: L_a + L_a in L_a for 60000 pairs of whole points
+ok   flat segments in the unit sphere: x and -x are on the same bisector (226 examples)
+ok   plane, strictly convex: m(-s) = 1 - m(s), m(ks) < k m(s) and m(s+r) < m(s) + m(r); smallest room 0.3931
+ok   inner products in dimension 3: S_a + S_a in L_a for 36000 pairs of whole points
+ok   dimension 3, no inner product: L_a + L_a leaves L_a for l_1, l_inf, l_4, l_6, cylinder, hexagonal prism, fourth powers
+ok   Lemma 3 in the plane, polygonal norms: growth from x and y gives growth from x + y (4005 cases)
+ok   Proposition 4 on a cube and a cylinder: the longest chord of a face gives x, y in L_b with x + y outside
+ok   Lemma 5 for l_4: orthogonality is additive in the plane, but not in dimension 3 (1920 pairs of small whole points)
+ok   Lemma 6, polygonal norms in dimension 3: y is orthogonal to b (2988 cases)
+ok   Proposition 7 and Lemma 8 for inner products: reflections, and an isometry that exchanges u and v (397 cases)
+planted error in hand: noticed (l_1)
+planted error in plane: noticed (a sum leaves the set)
+planted error in flat: noticed (x or -x is not in M_b)
+planted error in bisector: noticed (m(s+r) < m(s) + m(r))
+planted error in euclidean: noticed (a sum leaves the set)
+planted error in others: noticed (no example for Euclidean)
+planted error in grow: noticed (it does not grow from x + y)
+planted error in chord: noticed (p + e*c or q + e*c is in the face)
+planted error in additive: noticed (no pair in dimension 3)
+planted error in slide: noticed (m is not the slope of a line of support)
+planted error in reflection: noticed (the reflection changes the norm)
+planted errors noticed: 11 of 11
+ALL TESTS PASS

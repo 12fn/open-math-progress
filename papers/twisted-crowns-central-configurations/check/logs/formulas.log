@@ -1,0 +1,4 @@
+formulas for n = 3, 4, 5, 8 and p = 0.3, 1, 3, 8: 313 tests pass, 88 tests of wrong versions fail as they should
+estimates of Section 6 for 43 values of n up to 800: 165 tests pass
+the closed form for the force 1/r: 12 tests pass
+FORMULAS: ALL TESTS PASS

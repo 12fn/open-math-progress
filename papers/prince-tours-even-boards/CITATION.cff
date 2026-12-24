@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Mella (2024) for the question."
+title: "Closed tours of the k-prince on square boards of even side"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. A k-prince is a chess piece that moves to any cell at distance exactly k,
+  counted in horizontal and vertical steps. It has a closed tour on the 2n x 2n board if and only if k is odd and
+  k <= 2n - 1. This answers a question of L. Mella (2024).
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/prince-tours-even-boards"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/prince-tours-even-boards"
+license: Apache-2.0
+keywords:
+  - closed tour
+  - knight's tour
+  - Hamiltonian cycle
+  - chessboard
+references:
+  - type: article
+    authors:
+      - family-names: Mella
+        given-names: "L."
+    title: "A solution to the 7-prince's tour problem"
+    journal: "Bulletin of the Institute of Combinatorics and its Applications"
+    volume: 101
+    year: 2024
+    start: 35
+    end: 38
+    url: "https://arxiv.org/abs/2307.16868"

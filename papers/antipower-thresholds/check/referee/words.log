@@ -1,0 +1,7 @@
+selftest ok
+control extra(2p-1) k=5 r=6 power=1 anti=0
+control orig k=4 r=6 power=1 anti=0
+section1: 738 words, 0 fails
+table: 140 words, 0 fails total
+explicit+large table: 160 words, 0 fails total
+random phases, power test: 4000 words, 0 fails total

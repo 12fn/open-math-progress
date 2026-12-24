@@ -1,0 +1,354 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\dtv}{d_{\mathrm{TV}}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+
+\title[Distinct adjacent pairs in geometric words]{Distinct adjacent pairs in geometrically distributed words:\\ a Gaussian limit and asymptotic independence}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/distinct-pairs-geometric-words}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $Z_1,\dots,Z_n$ be independent with $\Pro(Z_t=i)=pq^{i-1}$, $q=1-p$. Louchard, Schachinger and Ward (2023) studied how many different pairs of neighbours $(Z_t,Z_{t+1})$ occur, and stated four conjectures. We prove them. (1) The number of distinct pairs of different neighbours, centred by its mean and divided by its standard deviation, tends to the normal law, with Kolmogorov distance $O((\ln\ln n)^2/\sqrt{\ln n})$. (2) The number of distinct pairs of equal neighbours is close, in total variation and in all central moments, to a sum of independent variables. So two theorems of the source, on the cumulants and on the limiting distribution, hold without a condition. (3) For a fixed number of pairs of letters with disjoint letter sets, the joint law of the events ``the pair occurs'' differs from the product law by $O(1/n)$, for every law of the letters, and this order is best possible. The proofs use two tools: a bound of Chen--Stein type, proved here in full, and a generating function which is a case of a formula of the source.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+Fix $0<p<1$ and put $q=1-p$, $L=\ln(1/q)$. Let $Z_1,Z_2,\dots$ be independent random letters with $\Pro(Z_t=i)=P_i=pq^{i-1}$, $i\ge1$. For a pair $(i,j)$ let $X_{ij}=X_{ij}^{(n)}$ be $1$ if $(Z_t,Z_{t+1})=(i,j)$ for some $1\le t<n$, and $0$ otherwise. We study
+\[
+ X_1=\sum_iX_{ii},\qquad X_3=\sum_{i\ne j}X_{ij},\qquad X_2=X_1+X_3 .
+\]
+So $X_3$ is the number of distinct pairs of different neighbours in the word $Z_1\dots Z_n$, and $X_1$ is the number of distinct pairs of equal neighbours. For example, the word $1\,2\,1\,1\,3\,1\,2\,1$ has the neighbours $12,21,11,13,31,12,21$. Hence $X_1=1$ and $X_3=4$.
+
+These numbers were studied by Archibald et al.\ \cite{A}, who found the means, and by G.~Louchard, W.~Schachinger and M.~D.~Ward \cite{LSW}, who found the variances and much more. We call \cite{LSW} the source, and quote its numbers and pages. It contains four conjectures. This paper proves them.
+
+\subsection*{Different neighbours}
+Conjecture 4.14 of the source (p.~30) reads: ``The asymptotic distribution of $X_3^{(n)}$ is Gaussian''.
+
+\begin{theorem}\label{main}
+Let $0<p<1$ be fixed. There are constants $c,C>0$, depending only on $p$, such that for $n\ge3$:
+\begin{itemize}
+\item[(a)] $c\ln n\le\Var X_3\le C\ln n$, and $(X_3-\E X_3)/\sqrt{\Var X_3}\to N(0,1)$ in distribution.
+\item[(b)] With the distribution function $\Phi$ of $N(0,1)$,
+\[
+ \frac c{\sqrt{\ln n}}\le\sup_x\Bigl|\Pro\Bigl(\frac{X_3-\E X_3}{\sqrt{\Var X_3}}\le x\Bigr)-\Phi(x)\Bigr|\le C\,\frac{(\ln\ln n)^2}{\sqrt{\ln n}} .
+\]
+\item[(c)] Let $h(a)=e^{-a}-e^{-2a}$ and
+\[
+ \mu_n=\sum_{i\ne j}\bigl(1-e^{-nP_iP_j}\bigr),\qquad V_n=\frac{\ln n}L\sum_{k\in\Z}h(np^2q^k).
+\]
+As $n\to\infty$, $\E X_3=\mu_n+O(\ln\ln n)$, $\Var X_3=V_n+O(\sqrt{\ln n}\,\ln\ln n)$, and $(X_3-\mu_n)/\sqrt{V_n}\to N(0,1)$.
+\end{itemize}
+Parts \emph{(a)} and \emph{(b)} also hold with $X_2$ in place of $X_3$.
+\end{theorem}
+
+\emph{How we read the conjecture.} The printed sentence gives no centring and no scale. We take the mean and the true standard deviation of $X_3$. This is our reading. It fits p.~31 of the source, where a related sum is normalised by its own standard deviation.
+
+\emph{The scale.} In a side remark on p.~31 the source writes $\kappa_2^{(n)}\sim S_2^{(n)}=\frac{\ln2}{\ln^2q}\ln n+O(1)$ for a variance of the same size. Formula (2) there is right, and it shows that a periodic function of $\ln n$ is multiplied by $\ln n$ too. This term vanishes exactly if $q=2^{-1/m}$ for an integer $m\ge1$, for example for $p=\frac12$ (Section~\ref{sec:explicit}). For other $p$, $\Var X_3/\ln n$ does not converge, and with the scale $\frac{\ln2}{L^2}\ln n$ the limit would not be $N(0,1)$. For $p=0.9$ the quotient $V_n/(\frac{\ln 2}{L^2}\ln n)$ runs between $0.901$ and $1.097$, for $p=0.99$ between $0.354$ and $1.708$ (Figure~\ref{fig}). For $p\le\frac12$ the periodic term is less than $10^{-5}$ times the main term, so it cannot be seen in numbers such as those of the source for $p=\frac14$. No theorem of the source depends on the remark.
+
+\emph{The heuristic of the source.} The source prints an argument for the conjecture which it calls ``non-rigorous, as it is based on heuristic assumptions'' (p.~30). It treats the $X_{ij}$ as independent. Then the randomness comes only from the levels $i+j=u$ close to $\ln n/L$, and it is a sum of nearly binomial variables. Our proof follows this picture and makes it precise. The pairs with a frequent letter are strongly dependent, but there are few of them, and together they matter little. The source also has a plan (p.~31): compare $X_3$ with a sum of independent copies of the $X_{ij}$, for which a central limit theorem can be proved, by means of cumulants. We too compare with independent variables, but in total variation and only for the pairs in the middle, and we do not use cumulants.
+
+\subsection*{Equal neighbours}
+Let $\eta_1,\eta_2,\dots$ be independent with values in $\{0,1\}$ and $\Pro(\eta_i=0)=e^{-nP_i^2}$, and let $\xi=\xi^{(n)}=\sum\eta_i$.
+
+\begin{theorem}\label{equal}
+Let $0<p<1$ be fixed. Then $\dtv(X_1,\xi)\le C(\ln n)^{3/2}n^{-1/2}$ for $n\ge2$, with $C$ depending only on $p$. For every integer $k\ge1$ the differences
+\[
+ \E|X_1-\E X_1|^k-\E|\xi-\E\xi|^k,\qquad\E(X_1-\E X_1)^k-\E(\xi-\E\xi)^k,\qquad\E X_1-\E\xi
+\]
+tend to $0$ as $n\to\infty$. So all cumulants of $X_1$ and $\xi$ have differences that tend to $0$.
+\end{theorem}
+
+The absolute moments are Conjecture 3.1 of the source (p.~5). Conjecture 3.4 (p.~7) says that $\Pro(X_1\le t)-\Pro(\xi\le t)\to0$ ``for any $t\in\mathbb R$''. For fixed $t$ both probabilities tend to $0$. But the limit law in Theorem 3.5 of the source is for $t$ that move with $n$, and there one needs the statement uniformly in $t$. Theorem~\ref{equal} gives this. Theorem 3.2 (cumulants) and Theorem 3.5 (limiting distribution) of the source are stated under Conjectures 3.1 and 3.4. They concern the law of $\xi$, which the source computes. With Theorem~\ref{equal} they hold without a condition. For cumulants of odd order one needs the signed moments, which is why we list them.
+
+The source came close to this. Its Theorem 2.2 (below) and its Lemma 4.3 give the joint law of any fixed number of the $X_{ii}$. Only a bound for the tails, as in Lemma~\ref{row}, has to be added to get Conjectures 3.1 and 3.4.
+
+\subsection*{Disjoint pairs}
+Theorem 2.2 of the source (p.~4) says that for $k$ letters $i$ the joint law of the $X_{ii}$ differs from the product law by $O(1/n)$, with a constant that depends only on $k$. Conjecture 4.12 (p.~27) reads: ``The same kind of asymptotic independence as in Theorem 2.2 holds for $(X_{k_i,m_i}^{(n)})_{i\ge1}$, when the sets $\{k_i,m_i\}$ are pairwise disjoint.''
+
+\begin{theorem}\label{disjoint}
+Let $(P_i)$ be any probability law on the letters. Let $\alpha_i=(k_i,m_i)$, $1\le i\le k$, be pairs with pairwise disjoint sets $\{k_i,m_i\}$, where $k_i=m_i$ is allowed. For $x\in\{0,1\}^k$ let
+\[
+ \Delta(x)=\Pro(X_{\alpha_i}=x_i\text{ for all }i)-\prod_i\Pro(X_{\alpha_i}=x_i).
+\]
+Then $|\Delta(x)|\le C_k/n$ for $n\ge1$, where $C_k$ depends only on $k$. More precisely, put $\lambda_i=nP_{k_i}P_{m_i}$, $\pi_i(0)=e^{-\lambda_i}$ and $\pi_i(1)=1-e^{-\lambda_i}$. Then
+\begin{equation}\label{first}
+ \Delta(x)=-\frac3n\sum_{i<j}(-1)^{x_i+x_j}\lambda_i\lambda_je^{-\lambda_i-\lambda_j}\prod_{l\ne i,j}\pi_l(x_l)+O_k(n^{-3/2}).
+\end{equation}
+\end{theorem}
+
+So the order $1/n$ is best possible: for two pairs with $\lambda_1=\lambda_2=1$ we get $n\Delta(0,0)\to-3/e^2=-0.406\dots$ It is also best possible for each fixed geometric law, in Theorem 2.2 of the source as well as here (end of Section~\ref{sec:disjoint}).
+
+\subsection*{The extended preprint, and what we have not read}
+The source refers (p.~31) to Section~4.7 of its ``extended preprint'' for first steps towards Conjecture 4.14. We found this section in version~1 of arXiv 2203.14773 (March 2022, pp.~24--28). It computes the first cumulants of the sum as if all $X_{ij}$ were independent, and then states as Conjecture 4.13 that the corrections caused by the dependence are $O(1)$, which would give the Gaussian limit. This is another way than ours, and we do not know whether that conjecture is true.
+
+We know the paper \cite{A} mainly through the source, and have not studied its proofs. The papers \cite{AGG} and \cite{B} are quoted from memory. No proof here depends on them.
+
+\section{Two lemmas}\label{sec:lemmas}
+The symbols $\alpha,\beta$ stand for pairs of letters. For $\alpha=(i,j)$ let $w_\alpha=P_iP_j$ and $a_\alpha=nw_\alpha$. We write $\norm Y_r=(\E|Y|^r)^{1/r}$. The pairs $(Z_1,Z_2),(Z_3,Z_4),\dots$ are independent, and at least $\frac{n-1}2$ of them lie in the word. So, with $(1-w)^{(n-1)/2}\le e^{-(n-1)w/2}\le e^{1/2}e^{-nw/2}$ and the union bound,
+\begin{equation}\label{tail}
+ \Pro(X_\alpha=0)\le2e^{-a_\alpha/2},\qquad\Pro(X_\alpha=1)\le a_\alpha .
+\end{equation}
+By a \emph{row} we mean one of the sets $\{(i,j):j\ne i\}$ and $\{(j,i):j\ne i\}$ with $i$ fixed, or the diagonal $\{(j,j)\}$.
+
+\begin{lemma}\label{row}
+Let $R$ be a subset of a row, and let $y$ be the number of $\alpha\in R$ with $a_\alpha\ge1$. Then $\norm{\sum_{\alpha\in R}X_\alpha-y}_r\le Cr$ for all real $r\ge1$ and all $n\ge2$, where $C$ depends only on $p$. The same holds for any other variables with values in $\{0,1\}$ that satisfy \eqref{tail}.
+\end{lemma}
+\begin{proof}
+By \eqref{tail}, $\norm{1-X_\alpha}_r\le2e^{-a_\alpha/(2r)}$ and $\norm{X_\alpha}_r\le a_\alpha^{1/r}$. We use the first bound if $a_\alpha\ge1$ and the second if $a_\alpha<1$. In a row the numbers $a_\alpha$ are different members of a geometric sequence with ratio $q$. So those $\ge1$ are at least $q^{-k}\ge1+kL$, $k=0,1,\dots$, and those $<1$ are at most $q^k$. By the triangle inequality the norm is at most
+\[
+ \sum_{k\ge0}2e^{-kL/(2r)}+\sum_{k\ge0}e^{-kL/r}\le\frac3{1-e^{-L/(2r)}}\le Cr .\qedhere
+\]
+\end{proof}
+No independence is used here. This is why pairs that share a frequent letter will do no harm.
+
+\begin{lemma}\label{cs}
+Let $(P_i)$ be any probability law on the letters, $n\ge2$, and let $S$ be a finite or infinite set of pairs. Let $X'_\alpha$, $\alpha\in S$, be independent with values in $\{0,1\}$ and $\Pro(X'_\alpha=0)=e^{-(n-1)w_\alpha}$. Then
+\[
+ \dtv\bigl((X_\alpha)_{\alpha\in S},(X'_\alpha)_{\alpha\in S}\bigr)\le3n\Bigl(\sum_{\alpha\in S}w_\alpha\Bigr)^2+2n\sum_{(i,j)\in S,\,(j,k)\in S}P_iP_jP_k .
+\]
+\end{lemma}
+A bound of this form, with other constants, follows from the theorem of Arratia, Goldstein and Gordon \cite{AGG} on Poisson approximation of dependent events. The proof below is the usual one, with the immigration--death process of Barbour \cite{B}. We give it in full, so that nothing rests on a quoted constant.
+
+\begin{proof}
+First let $S$ be finite. Let $\mathcal N$ be the set of all $\nu=(t,\alpha)$ with $1\le t<n$, $\alpha\in S$, and let $I_\nu$ be the indicator of $(Z_t,Z_{t+1})=\alpha$. Put $p_\nu=\E I_\nu=w_\alpha$ and $I=(I_\nu)$. Let $Y=(Y_\nu)$ have independent Poisson coordinates with means $p_\nu$. Let $\varphi$ be the indicator function of a subset of $\{0,1,2,\dots\}^{\mathcal N}$. We show that $|\E\varphi(I)-\E\varphi(Y)|$ is at most the right side. Since $X_\alpha=1$ if and only if $\sum_tI_{(t,\alpha)}\ge1$, and the same function of $Y$ has the law of $(X'_\alpha)$, this proves the lemma for $S$.
+
+\emph{The function $f$.} Let points $\nu\in\mathcal N$ arrive at rate $p_\nu$ and let every point die at rate $1$, all independently. Start with the configuration $x=(x_\nu)$. At time $t$ we have $\hat x_t+Y_t$, where $\hat x_t$ consists of the points of $x$ that are alive, each with probability $e^{-t}$, and $Y_t$ is independent of $\hat x_t$ with independent Poisson coordinates with means $p_\nu(1-e^{-t})$. Put $\varphi_t(x)=\E\varphi(\hat x_t+Y_t)$. We can write $Y=Y_t+Y'_t$ with an independent $Y'_t$ with Poisson coordinates of means $p_\nu e^{-t}$. So $\hat x_t+Y_t$ and $Y$ differ only if $\hat x_t\ne0$ or $Y'_t\ne0$, and
+\[
+ |\varphi_t(x)-\E\varphi(Y)|\le e^{-t}\sum_\nu(x_\nu+p_\nu).
+\]
+Hence $f(x)=-\int_0^\infty(\varphi_t(x)-\E\varphi(Y))\,dt$ converges. Write $e_\nu$ for a single point at $\nu$ and $D_\nu f(x)=f(x+e_\nu)-f(x)$. The backward equation of the process is $\frac d{dt}\varphi_t(x)=\sum_\nu p_\nu(\varphi_t(x+e_\nu)-\varphi_t(x))+\sum_\nu x_\nu(\varphi_t(x-e_\nu)-\varphi_t(x))$. We integrate it over $t$ and get
+\begin{equation}\label{stein}
+ \varphi(x)-\E\varphi(Y)=\sum_\nu p_\nu D_\nu f(x)-\sum_\nu x_\nu D_\nu f(x-e_\nu).
+\end{equation}
+
+Here a term with $x_\nu=0$ in the last sum is $0$.
+
+\emph{Second differences.} We have $|D_\nu D_\kappa f|\le1$ for all $\nu,\kappa\in\mathcal N$, also for $\nu=\kappa$. To see this, start the process with $x$, $x+e_\nu$, $x+e_\kappa$ and $x+e_\nu+e_\kappa$ and use the same arrivals and deaths. If one of the two extra points is dead at time $t$, the four values of $\varphi$ cancel in the second difference. Both are alive with probability $e^{-2t}$, and then the second difference of $\varphi$ is at most $2$ in modulus. So $|D_\nu D_\kappa f|\le\int_0^\infty2e^{-2t}\,dt=1$.
+
+\emph{The comparison.} For $\nu=(t,\alpha)$ let $B_\nu$ be the set of all $(s,\beta)\in\mathcal N$ with $|s-t|\le1$, and let $I^\nu$ be $I$ with all coordinates in $B_\nu$ replaced by $0$. $I^\nu$ depends only on the letters $Z_s$ with $s\ne t,t+1$, so it is independent of $I_\nu$. If $I_\nu=1$, then $I-e_\nu$ is $I^\nu$ with at most $\sum_{\kappa\in B_\nu,\kappa\ne\nu}I_\kappa$ points added. By the bound for second differences, each added point changes $D_\nu f$ by at most $1$. So
+\[
+ \bigl|\E I_\nu D_\nu f(I-e_\nu)-\E I_\nu D_\nu f(I^\nu)\bigr|\le\sum_{\kappa\in B_\nu,\,\kappa\ne\nu}\E I_\nu I_\kappa .
+\]
+By independence $\E I_\nu D_\nu f(I^\nu)=p_\nu\E D_\nu f(I^\nu)$, and in the same way this differs from $p_\nu\E D_\nu f(I)$ by at most $p_\nu\sum_{\kappa\in B_\nu}p_\kappa$. We put $x=I$ in \eqref{stein}, take the mean, and get
+\[
+ |\E\varphi(I)-\E\varphi(Y)|\le\sum_\nu\sum_{\kappa\in B_\nu}p_\nu p_\kappa+\sum_\nu\sum_{\kappa\in B_\nu,\,\kappa\ne\nu}\E I_\nu I_\kappa .
+\]
+In the first sum there are $n-1$ values of $t$ and at most three values of $s$ for each. This gives the first term of the lemma. In the second sum the terms with $s=t$ are $0$, because one place holds only one pair. For $s=t+1$ the product $I_\nu I_\kappa$ is $0$ unless $\alpha=(i,j)$ and $\beta=(j,k)$, and then its mean is $P_iP_jP_k$. The case $s=t-1$ is symmetric. This gives the second term.
+
+If $S$ is infinite, apply the result to finite sets $S_m\uparrow S$. The distance for $S$ is the limit of the distances for $S_m$, because every event is approximated by events that depend on finitely many coordinates.
+\end{proof}
+
+\section{Different neighbours: proof of Theorem~\ref{main}(a), (b)}\label{sec:main}
+Let $\ell=\ln n$. We may assume that $n$ is large. Constants $c,C>0$ depend only on $p$ and may change from line to line. All pairs with $i+j=u$ have the same value $a_\alpha=A_u:=np^2q^{u-2}$. We call them the \emph{level} $u$. There are at most $u-1$ of them. If $A_u\ge\ell^{-4}$, then $u\le C\ell$. Put
+\[
+ A=8\ln\ell,\qquad\delta=\ell^{-4},\qquad K=\lceil(4/L)\ln\ell\rceil,\qquad\text{so }q^K\le\ell^{-4}.
+\]
+We split the pairs $\alpha=(i,j)$, $i\ne j$, into four sets. $M$ (frequent letter) has $\min(i,j)\le K$. The pairs with $\min(i,j)>K$ belong to $F$ if $a_\alpha>A$, to $S$ if $\delta\le a_\alpha\le A$, and to $R$ if $a_\alpha<\delta$. For $X_2$ the diagonal is put into $M$, and the rest of the proof is the same.
+
+\emph{Step 1: $M$.} $M$ is a disjoint union of subsets of at most $2K+1$ rows. Let $y_n$ be the number of $\alpha\in M$ with $a_\alpha\ge1$. By Lemma~\ref{row}
+\begin{equation}\label{M}
+ \Bigl\|\sum_MX_\alpha-y_n\Bigr\|_r\le CKr\le Cr\ln\ell\qquad(r\ge1).
+\end{equation}
+
+\emph{Step 2: $F$ and $R$.} By \eqref{tail}, and since $A_u$ is geometric in $u$,
+\[
+ \sum_F\Pro(X_\alpha=0)\le C\ell\sum_{k\ge0}e^{-Aq^{-k}/2}\le C\ell e^{-A/2}\le\frac C\ell,\qquad
+ \sum_R\Pro(X_\alpha=1)\le\sum_{k\ge0}(C\ell+k)\delta q^k\le\frac C\ell .
+\]
+In the same way, with square roots of the probabilities, $\norm{\sum_F(1-X_\alpha)}_2\le C\ell e^{-A/4}=C/\ell$ and $\norm{\sum_RX_\alpha}_2\le C\ell\delta^{1/2}=C/\ell$.
+
+\emph{Step 3: $S$.} Let $T=\sum_SX_\alpha$ and $T'=\sum_SX'_\alpha$ with the independent variables of Lemma~\ref{cs}. We bound the two terms in that lemma. First,
+\[
+ \sum_Sw_\alpha\le\frac1n\sum_{u:\,\delta\le A_u\le A}(u-1)A_u\le\frac{CA\ell}n ,
+\]
+so the first term is at most $CA^2\ell^2/n$. The set $S$ is symmetric. So the second term is at most $2n\sum_jP_j\bigl(\sum_{i:(i,j)\in S}P_i\bigr)^2$. Let $y_j=nP_j$. If $(i,j)\in S$, then $P_i\le q^K$, because $i>K$, and $P_i\le A/y_j$, because $a_\alpha\le A$. As $P_i$ is geometric in $i$, the inner sum is at most $C\min(q^K,A/y_j)$. The numbers $y_j$ are geometric in $j$ too. Hence the second term is at most
+\[
+ C\sum_j\min\Bigl(y_jq^{2K},\frac{A^2}{y_j}\Bigr)\le C\sum_{j:\,y_j\le Aq^{-K}}y_jq^{2K}+C\sum_{j:\,y_j>Aq^{-K}}\frac{A^2}{y_j}\le CAq^K .
+\]
+Therefore $\dtv\bigl((X_\alpha)_S,(X'_\alpha)_S\bigr)\le C\ell^{-4}\ln\ell$. After enlarging the probability space we can define $T'$ together with all $X_\alpha$ so that $\Pro(T\ne T')\le C\ell^{-4}\ln\ell$: take a maximal coupling of the laws of $T$ and $T'$, and draw $T'$ from its conditional law given $T$. $S$ consists of at most $C\ln\ell$ levels, so $|S|\le C\ell\ln\ell$, and
+\[
+ \norm{T-T'}_2^2\le|S|^2\,\Pro(T\ne T')\le C\ell^{-2}(\ln\ell)^3\to0 .
+\]
+
+\emph{Step 4: summary.} $F$ is finite. Let $c_n=y_n+|F|$. Then
+\begin{equation}\label{split}
+ X_3-c_n-T'=\Bigl(\sum_MX_\alpha-y_n\Bigr)-\sum_F(1-X_\alpha)+\sum_RX_\alpha+(T-T').
+\end{equation}
+By Steps 1 to 3 with $r=2$,
+\begin{equation}\label{L2}
+ \norm{X_3-c_n-T'}_2\le C\ln\ell .
+\end{equation}
+In \eqref{M} we can also take $r=\max(2,\ln\ell)$. By Markov's inequality $|\sum_MX_\alpha-y_n|>e\,Cr\ln\ell$ has probability at most $e^{-r}\le1/\ell$. The other three terms in \eqref{split} are $0$ outside events of probability at most $C/\ell$. So
+\begin{equation}\label{prob}
+ \Pro\bigl(|X_3-c_n-T'|>C(\ln\ell)^2\bigr)\le C/\ell .
+\end{equation}
+
+\emph{Step 5: the variance of $T'$.} We have $\Pro(X'_\alpha=0)=e^{-\lambda}$ with $\lambda=(n-1)w_\alpha\in[a_\alpha/2,a_\alpha]$, so $\Var X'_\alpha=e^{-\lambda}(1-e^{-\lambda})\le\min(a_\alpha,e^{-a_\alpha/2})$. The levels with $a_\alpha\ge\delta$ have at most $C\ell$ elements, and $A_u$ is geometric. So $\Var T'\le C\ell$. On the other hand, exactly one level $u$ has $q<A_u\le1$. It satisfies $u\ge c\ell$, and at least $u-2K-2\ge c\ell$ of its pairs are in $S$. Each of them has $\Var X'_\alpha\ge c$. Hence
+\begin{equation}\label{varT}
+ c\,\ell\le\Var T'\le C\ell .
+\end{equation}
+
+\emph{Step 6: the limit.} Subtracting the mean does not increase the norm in $L^2$. So \eqref{L2} gives
+\begin{equation}\label{centred}
+ \norm{(X_3-\E X_3)-(T'-\E T')}_2\le C\ln\ell,\qquad\Bigl|\sqrt{\Var X_3}-\sqrt{\Var T'}\Bigr|\le C\ln\ell .
+\end{equation}
+With \eqref{varT}, $\Var X_3$ has the order $\ell$, the quotient of the two standard deviations tends to $1$, and the two normalised variables differ by $o(1)$ in $L^2$. $T'$ is a sum of independent variables with values in $\{0,1\}$, and its variance tends to infinity. So Lindeberg's theorem applies to it. This proves (a).
+
+\emph{Step 7: the rate.} Let $s^2=\Var T'$, $\sigma^2=\Var X_3$ and $W'=T'-\E T'$, $W=X_3-\E X_3$. By \eqref{prob} and \eqref{L2}, $|W-W'|\le\eta:=C(\ln\ell)^2$ outside an event of probability $C/\ell$. The summands of $W'$ are bounded by $1$. So the Berry--Esseen theorem gives $|\Pro(W'\le sx)-\Phi(x)|\le C/s\le C/\sqrt\ell$ for all $x$. Hence
+\[
+ \Pro(W\le\sigma x)\le\Pro(W'\le\sigma x+\eta)+\frac C\ell\le\Phi\Bigl(\frac\sigma sx+\frac\eta s\Bigr)+\frac C{\sqrt\ell}\le\Phi(x)+C\,\Bigl|\frac\sigma s-1\Bigr|+\frac\eta s+\frac C{\sqrt\ell},
+\]
+because $|\Phi(\rho x)-\Phi(x)|\le C|\rho-1|$ for $\rho\ge\frac12$. By \eqref{centred} and \eqref{varT} the right side is at most $\Phi(x)+C(\ln\ell)^2/\sqrt\ell$. The lower bound for $\Pro(W\le\sigma x)$ is the same with the other signs.
+
+For the lower bound in (b), Chebyshev's inequality gives $\Pro(|X_3-\E X_3|<2\sigma)\ge\frac34$. There are at most $4\sigma+1$ integers in this interval. So $X_3$ takes one value with probability at least $\frac3{4(4\sigma+1)}$. There its distribution function has a jump of this size, while $\Phi$ is continuous. So the distance is at least half the jump, which is at least $c/\sqrt\ell$. For the finitely many small $n\ge3$ the statements (a) and (b) hold after a change of the constants, since $0<\Var X_3<\infty$. The same holds for $X_2$ (but not for $n=2$, where $X_2=1$). \qed
+
+\section{The mean and the variance: proof of Theorem~\ref{main}(c)}\label{sec:explicit}
+We keep the notation of Section~\ref{sec:main}. We compare sums over all $\alpha=(i,j)$, $i\ne j$, with sums over $S$.
+
+\emph{Mean.} By \eqref{L2}, $\E X_3=y_n+|F|+\E T'+O(\ln\ell)$, and $\E T'=\sum_S(1-e^{-(n-1)w_\alpha})$. In $\mu_n=\sum(1-e^{-a_\alpha})$ the part over $M$ is $y_n+O(\ln\ell)$: in each row the sum of $e^{-a_\alpha}$ over $a_\alpha\ge1$ and the sum of $a_\alpha$ over $a_\alpha<1$ are bounded. The part over $F$ is $|F|+O(1/\ell)$ and the part over $R$ is $O(1/\ell)$, as in Step 2. In the part over $S$, replacing $n$ by $n-1$ costs at most $\sum_Sw_\alpha\le1$. So $\E X_3=\mu_n+O(\ln\ell)$.
+
+\emph{Variance.} By \eqref{centred} and \eqref{varT}, $\Var X_3=\Var T'+O(\sqrt\ell\ln\ell)$. Here $\Var T'=\sum_Sh((n-1)w_\alpha)$, and $|h'|\le1$. So $\Var T'=\sum_Sh(a_\alpha)+O(1)$. Since $0\le h(a)\le\min(a,e^{-a})$, the sum of $h(a_\alpha)$ over $M$ is $O(\ln\ell)$, and over $F$ and $R$ it is $O(1/\ell)$, as before. With $x=np^2$ and $k=u-2$, the level $u$ has $k+O(1)$ pairs $i\ne j$. So
+\[
+ \Var T'=\sum_{k\ge0}(k+O(1))\,h(xq^k)+O(\ln\ell).
+\]
+Let $k_0=\ln x/L$, so $xq^k=q^{k-k_0}$. The sum of $(|k-k_0|+1)h(q^{k-k_0})$ over all $k\in\Z$ is bounded. Hence $\Var T'=k_0\sum_{k\ge0}h(xq^k)+O(\ln\ell)$. The terms with $k<0$ are less than $e^{-xq^k}$ and may be added. Finally $k_0=\ln n/L+O(1)$. So $\Var X_3=V_n+O(\sqrt\ell\ln\ell)$.
+
+The function $Q(x)=\sum_{k\in\Z}h(xq^k)$ is continuous and positive, and $Q(qx)=Q(x)$. So it lies between two positive constants, and $V_n$ has the order $\ell$. Together with (a) this proves (c). \qed
+
+\begin{remark}
+The mean of $Q(e^s)$ over a period in $s$ is $\frac1L\int_0^\infty h(a)\frac{da}a=\frac{\ln2}L$. This is the constant $\frac{\ln 2}{L^2}\ln n$ of the source. The Fourier series of $Q(e^s)$ has the terms $\frac1L\Gamma(\chi_k)(1-2^{-\chi_k})e^{-\chi_ks}$ with $\chi_k=2\pi ik/L$, as in formula (2) of the source. Since $\Gamma$ has no zeros, all of them with $k\ne0$ vanish if and only if $\ln2/L$ is an integer $m$, that is $q=2^{-1/m}$. For every other $q$ the function $Q$ is not constant, and as $\ln n$ is dense modulo $L$, $V_n/\ln n$ does not converge. Our error term is much weaker than formula (6) of the source, which gives $\Var X_3$ up to $O(\ln n/\sqrt n)$. For numbers one should use that formula. It contains bounded terms that $V_n$ leaves out, and for small $p$ they are large. We do not need it for the proof.
+\end{remark}
+
+\section{Equal neighbours: proof of Theorem~\ref{equal}}\label{sec:equal}
+Let $a_i=nP_i^2$, and let $s$ be the largest $i$ with $a_i\ge2\ln n$, or $s=0$ if there is none. As $a_{s-k}\ge2q^{-2k}\ln n\ge2(1+2kL)\ln n$, \eqref{tail} gives
+\[
+ \Pro(X_{ii}=0\text{ for some }i\le s)\le\sum_{k\ge0}2n^{-1-2kL}\le\frac Cn ,
+\]
+and the same holds for $\eta_i$. Outside these events $X_1=s+\sum_{i>s}X_{ii}$ and $\xi=s+\sum_{i>s}\eta_i$. For $i>s$ the numbers $P_i$ are geometric and less than $(2\ln n/n)^{1/2}$. So Lemma~\ref{cs} with $S=\{(i,i):i>s\}$ gives the bound
+\[
+ 3n\Bigl(\sum_{i>s}P_i^2\Bigr)^2+2n\sum_{i>s}P_i^3\le C\,\frac{(\ln n)^2}n+C\,\frac{(\ln n)^{3/2}}{n^{1/2}} .
+\]
+Replacing $e^{-(n-1)P_i^2}$ by $e^{-nP_i^2}$ for all $i>s$ costs at most $\sum_{i>s}P_i^2\le C\ln n/n$. This proves the bound for $\dtv(X_1,\xi)$.
+
+\emph{Moments.} Let $m$ be the number of $i$ with $a_i\ge1$. By Lemma~\ref{row} for the diagonal, applied to the $X_{ii}$ and to the $\eta_i$, for every $k$ the norms $\norm{X_1-m}_k$ and $\norm{\xi-m}_k$ are bounded in $n$. Fix $k$ and $B$. Take a coupling with $\Pro(X_1\ne\xi)=\dtv(X_1,\xi)$. For all functions $f$ with $|f(x)|\le B(1+|x|)^k$, by the Cauchy--Schwarz inequality,
+\[
+ |\E f(X_1-m)-\E f(\xi-m)|\le\E\bigl(|f(X_1-m)|+|f(\xi-m)|\bigr)\one_{X_1\ne\xi}\le C_{k,B}\,\dtv(X_1,\xi)^{1/2}\to0,
+\]
+uniformly in $f$. With $f(x)=x$ we get $\E X_1-\E\xi\to0$. Let $e=\E X_1-m$ and $e'=\E\xi-m$, which are bounded in $n$. With $f(x)=|x-e|^k$ we get $\E|X_1-\E X_1|^k-\E|\xi-\E X_1|^k\to0$. Finally
+\[
+ \bigl||x-e|^k-|x-e'|^k\bigr|\le k|e-e'|\,(|x-e|+|x-e'|)^{k-1},
+\]
+and the mean of the right side at $x=\xi-m$ tends to $0$. This gives the absolute moments. The signed moments follow in the same way with $f(x)=(x-e)^k$. The central moments are bounded in $n$, and cumulants of order $\ge2$ are polynomials in them. So the differences of the cumulants tend to $0$ too. \qed
+
+\section{Disjoint pairs: proof of Theorem~\ref{disjoint}}\label{sec:disjoint}
+\emph{Step 1: only $x=0$.} For $U\subseteq\{1,\dots,k\}$ let $J_U=\Pro(X_{\alpha_i}=0\text{ for }i\in U)$ and $\Delta_U=J_U-\prod_{i\in U}J_{\{i\}}$. Let $U_0$ and $U_1$ be the sets of $i$ with $x_i=0$ and $x_i=1$. By inclusion and exclusion, for the joint law and for the product law,
+\begin{equation}\label{incl}
+ \Delta(x)=\sum_{T\subseteq U_1}(-1)^{|T|}\Delta_{U_0\cup T}.
+\end{equation}
+So for the bound $C_k/n$ it is enough to bound every $\Delta_U$. We write the proof for $U=\{1,\dots,k\}$, and $J$ for $J_U$. Let $w_i=P_{k_i}P_{m_i}$ and $\varepsilon=\sum w_i$.
+
+\emph{Step 2: the generating function.} Let $J^{(n)}$ be the probability that the word $Z_1\dots Z_n$ avoids all $\alpha_i$. Then
+\begin{equation}\label{gf}
+ \sum_{n\ge0}J^{(n)}z^n=\frac1{1-z+g(z)},\qquad g=\sum_ig_i,\qquad
+ g_i(z)=\begin{cases}w_iz^2,&k_i\ne m_i,\\ \dfrac{w_iz^2}{1+\sqrt{w_i}\,z},&k_i=m_i.\end{cases}
+\end{equation}
+This is formula (44) of the source (Theorem 4.13) for disjoint pairs, and its formulas (42) and (43) describe the zero and the residue used in Step 3. Here is a direct proof. By inclusion and exclusion $J^{(n)}$ is the sum, over all words and all sets of marked places $t$ at which $(Z_t,Z_{t+1})$ is one of the $\alpha_i$, of the probability of the word times $(-1)^{\text{number of marks}}$. Cut the word at all places $t$ without a mark. The blocks are single letters, with total weight $z$, and words of length $\ge2$ in which every pair of neighbours is one of the $\alpha_i$. As the letter sets are disjoint, these are the words $k_im_i$ if $k_i\ne m_i$, and the words $k_i^r$, $r\ge2$, if $k_i=m_i$. Their weights are $-w_iz^2$ and $\sum_{r\ge2}(-1)^{r-1}w_i^{r/2}z^r$, that is $-g_i(z)$ in both cases. This proves \eqref{gf}.
+
+\emph{Step 3: small $\varepsilon$.} Let $\varepsilon\le\min(\frac1{64},n^{-1/2})$. If $k_i=m_i$, then $\sqrt{w_i}\le\frac18$. So $g$ is analytic on $|z|\le2$, and $|g(z)|\le6\varepsilon<1$ there. On $|z|=2$ we have $|1-z|\ge1$. By Rouch\'e's theorem $1-z+g(z)$ has exactly one zero $z_0$ in $|z|<2$, and it is simple. We have $z_0=1+g(z_0)$, $|z_0-1|\le6\varepsilon$, and $g'$, $g''$ are $O(\varepsilon)$ on $|z|\le\frac32$. We move the contour of integration from a small circle to $|z|=2$ and get
+\begin{equation}\label{coeff}
+ J=\frac{z_0^{-n-1}}{1-g'(z_0)}+O(\varepsilon2^{-n}).
+\end{equation}
+For the error term note that the integral over $|z|=2$ is $0$ if $g=0$, and that $\frac1{1-z+g}-\frac1{1-z}=O(\varepsilon)$ on this circle. Let $G=g(1)=\sum g_i(1)$. As $\ln z_0=G+O(\varepsilon^2)$,
+\begin{equation}\label{J}
+ J=e^{-nG}\bigl(1+O(\varepsilon+n\varepsilon^2)\bigr)+O(\varepsilon2^{-n}).
+\end{equation}
+The same holds for each single pair, with $g_i$ and $w_i$ instead of $g$ and $\varepsilon$. We multiply the $k$ single formulas and get the same main factor $e^{-nG}$, with errors of the same form and constants that depend on $k$. As $g_i(1)\ge\frac89w_i$, we have $G\ge\varepsilon/2$. So
+\[
+ |\Delta_U|\le C_k(\varepsilon+n\varepsilon^2)e^{-n\varepsilon/2}+C_k2^{-n}\le\frac{C_k}n,
+\]
+since $(y+y^2)e^{-y/2}$ is bounded for $y=n\varepsilon\ge0$.
+
+\emph{Step 4: large $\varepsilon$.} If $\varepsilon>\min(\frac1{64},n^{-1/2})$, then some $w_i\ge n^{-1/2}/(64k)$. By \eqref{tail}, which holds for every law of the letters, $J$ and $\prod J_{\{i\}}$ are both at most $2e^{-nw_i/2}\le2e^{-\sqrt n/(128k)}\le C_k/n$. This proves $|\Delta(x)|\le C_k/n$.
+
+\emph{Step 5: the first-order term.} We show that
+\begin{equation}\label{zero}
+ \Delta_U=-\frac3n\sum_{i<j}\lambda_i\lambda_j\,e^{-\sum_l\lambda_l}+O_k(n^{-3/2}).
+\end{equation}
+In the case of Step 4 all terms are exponentially small in $\sqrt n$. So let $\varepsilon$ be small as in Step 3. From $z_0-1=g(z_0)=g(1)+g'(1)(z_0-1)+O(\varepsilon^3)$ we get
+\[
+ \ln z_0=G+Gg'(1)-\tfrac12G^2+O(\varepsilon^3).
+\]
+Let $z_i$ be the zero for the single pair $\alpha_i$. We have $g_i(1)=w_i(1+O(\sqrt\varepsilon))$ and $g_i'(1)=2w_i(1+O(\sqrt\varepsilon))$. So
+\[
+ \ln z_0-\sum_i\ln z_i=\sum_{i<j}\bigl(g_i(1)g_j'(1)+g_j(1)g_i'(1)-g_i(1)g_j(1)\bigr)+O_k(\varepsilon^3)=3\sum_{i<j}w_iw_j+O_k(\varepsilon^{5/2}).
+\]
+The logarithm of the factor $1/(z_0(1-g'(z_0)))$ in \eqref{coeff} is $-G+g'(1)+O(\varepsilon^2)$. Its first part is additive in the pairs. Hence the quotient of the main term of $J$ and the product of the main terms of the $J_{\{i\}}$ is
+\[
+ e^E,\qquad E=-3n\sum_{i<j}w_iw_j+O_k(n\varepsilon^{5/2}+\varepsilon^2).
+\]
+Here $E$ is bounded, so $e^E=1+E+O(E^2)$. The product of the main terms is $e^{-nG}(1+O_k(\varepsilon+n\varepsilon^2))$, and $|e^{-nG}-e^{-\sum\lambda_l}|\le C_kn\varepsilon^{3/2}e^{-n\varepsilon/2}$. We put $y=n\varepsilon$. Then
+\[
+ \Delta_U=-3n\sum_{i<j}w_iw_j\,e^{-\sum\lambda_l}+O_k\bigl((y^2+y^4)n^{-2}+(y^{5/2}+y^{7/2})n^{-3/2}\bigr)e^{-y/2}+O_k(2^{-n}),
+\]
+and \eqref{zero} follows. We insert \eqref{zero} into \eqref{incl}. For fixed $i<j$ the sum runs over the $T$ with $\{i,j\}\subseteq U_0\cup T$. Each of $i,j$ gives a factor $(-1)^{x}e^{-\lambda}$ with its own $x$ and $\lambda$. Every other $l$ gives the factor $e^{-\lambda_l}$ if $x_l=0$, and $1-e^{-\lambda_l}$ if $x_l=1$. This is \eqref{first}. \qed
+
+\emph{The order $1/n$ for a fixed geometric law.} Let $n$ be large and let $u$ be the level with $q<A_u\le1$. The pairs $(1,u-1)$ and $(2,u-2)$ have disjoint letter sets and $\lambda_1=\lambda_2=A_u$. By \eqref{first}, $-n\Delta(0,0)=3A_u^2e^{-2A_u}+O(n^{-1/2})$, which is at least a positive constant. The same holds for $(i,i)$ and $(i+1,i+1)$, where $i$ is the letter with $q^2<nP_i^2\le1$.
+
+\section{Numbers and programs}\label{sec:numbers}
+\begin{figure}[ht]
+\centering
+\input{../figure/variance.tikz}
+\caption{The exact variance of $X_3$ (solid) for $10^2\le n\le10^8$. The dashed line is the formula of the source without its periodic terms. For $p=\frac12$ the leading periodic term is $0$. For $p=\frac9{10}$ the waves grow like $\ln n$, and the variance is not even monotone in $n$.}\label{fig}
+\end{figure}
+
+No proof depends on a computation. The program \file{check/check.py} tests the formulas and the statements. It has tests with exact fractions for all words of length at most $6$ over four letters. It also gives the numbers in this section. For two pairs the generating functions are those of the source (Section 5 there), so $\Var X_3$ can be computed with small rounding errors only:
+\begin{center}
+\begin{tabular}{c|cccc}
+$\Var X_3$&$n=10^3$&$n=10^4$&$n=10^5$&$n=10^7$\\\hline
+$p=0.25$&66.065&94.472&115.908&154.982\\
+$p=0.5$&15.210&19.125&22.574&29.257\\
+$p=0.75$&4.501&5.392&6.171&7.961\\
+$p=0.9$&2.115&2.277&2.793&3.450
+\end{tabular}
+\end{center}
+For $p=\frac14$ and $n=500000$ the program gives the mean $750.195$ and the variance $129.747$. The source has $750.195$ and, from its asymptotic formula, $129.889$ (p.~7). For $p=\frac12$ the total variation distance of $X_1$ and $\xi$ is $0.0300$, $0.0116$, $0.0038$ for $n=10^2,10^3,10^4$. This is about $0.3$ to $0.4$ times $n^{-1/2}$. So the logarithm in Theorem~\ref{equal} may be unnecessary.
+
+The proof of Theorem~\ref{main} is asymptotic in a strong sense. The set $S$ contains a pair with $q<a_\alpha\le1$ only if $\ln n>8\ln\ln n$ or so, that is for $n$ above about $2\cdot10^{11}$. So no simulation can test the proof with its own parameters, only the statement. The source has a simulation for $p=\frac14$, $n=500000$, and the fit with the normal density is very good (Figure 3 there).
+
+\emph{What we leave open.} The exact order of the distance in Theorem~\ref{main}(b), between $1/\sqrt{\ln n}$ and $(\ln\ln n)^2/\sqrt{\ln n}$. How the constants in Theorem~\ref{main} depend on $p$. They cannot be uniform: for fixed $n$, $\Var X_3$ tends to $0$ as $p\to0$ and as $p\to1$. Other laws of the letters in Theorem~\ref{main}.
+
+\section{Searches and status}\label{sec:status}
+\emph{Searches for earlier work.} On 23 December 2026 we searched DataCite, zbMATH and the web with a few queries, and found no proof of the four conjectures. One query to zbMATH failed. On arXiv we made one query only. We did not search Crossref, MathSciNet or lists of papers that cite the source. Section~\ref{sec:intro} says what we have not read.
+
+\emph{Status.} The proof of Conjectures 3.1 and 3.4 was refereed by a separate AI session, which also found the proofs of Conjectures 4.14 and 4.12. A second AI session refereed these and asked for small corrections, which are included. It also proposed four additions: the full proof of Lemma~\ref{cs}, the centring and the variance in Theorem~\ref{main}(c), the rate in Theorem~\ref{main}(b), and formula \eqref{first}. When this paper was written, each of the four was proved again line by line, the rate for $X_2$ was added, and two proofs were shortened: that of Lemma~\ref{row}, and that of the moments in Theorem~\ref{equal}. A third AI session then refereed the whole text line by line, with its own programs. It found no gap and asked for small corrections, which are included. It is the only reader, apart from the writer, of the rate for $X_2$ and of the two shortened proofs. There has been no peer review, and no human expert has checked this work. Nothing is formalised in a proof assistant.
+
+\emph{Use of AI.} The proofs, the programs, the refereeing, the search for prior work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{A} M. Archibald, A. Blecher, C. Brennan, A. Knopfmacher, S. Wagner, M. Ward, \emph{The number of distinct adjacent pairs in geometrically distributed words}, Discrete Math. Theor. Comput. Sci. \textbf{22}:4 (2021). Known to us mainly through \cite{LSW}.
+\bibitem{AGG} R. Arratia, L. Goldstein, L. Gordon, \emph{Two moments suffice for Poisson approximations: the Chen--Stein method}, Ann. Probab. \textbf{17} (1989), 9--25. Quoted from memory.
+\bibitem{B} A. D. Barbour, \emph{Stein's method and Poisson process convergence}, J. Appl. Probab. \textbf{25A} (1988), 175--184. Quoted from memory.
+\bibitem{LSW} G. Louchard, W. Schachinger, M. D. Ward, \emph{The number of distinct adjacent pairs in geometrically distributed words: a probabilistic and combinatorial analysis}, Discrete Math. Theor. Comput. Sci. \textbf{25}:2 (2023), \#3, doi 10.46298/dmtcs.9293, arXiv 2203.14773.
+\end{thebibliography}
+\end{document}

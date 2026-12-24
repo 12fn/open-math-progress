@@ -1,0 +1,32 @@
+Theorem 1(a), closed product: 240 cases, T <= 8, N <= 30, 40 digits
+   planted error noticed: no factor 2T/M
+   planted error noticed: one factor too many
+Theorem 1(a), exact: 300 cases, T <= 12, N <= 25, each modulo one prime above 10^18
+   planted error noticed: factor T/M
+Theorem 1(b), integral formula: 64 cases, T <= 8, N up to 30, 40 digits
+   planted error noticed: sign
+   planted error noticed: power
+Lemma 4: the integrals (9), 40 digits, and (11), 15 digits
+   planted error noticed: factor 2
+Theorem 1(c) and (d), bounds: 496 cases, T <= 8, all N <= 60 and N = 301, 1000; decreasing, above the limit
+   planted error noticed: upper
+   planted error noticed: lower
+Theorem 1(d), next term: T <= 8, N = 300, 600, 1200; error times M^4 is stable and at most 72
+   planted error noticed: T+1 for T+2
+Theorem 1(e), series: 4 terms, 3 <= T <= 8, M about 3000; largest relative error 5.2e-5
+   planted error noticed: third term
+Theorem 2(a), coefficients: 896 coefficients, T <= 8, N <= 60, 40 digits; delta at most 0.56 of its bound
+   planted error noticed: half of the bound
+Theorem 2(b), fixed index: T <= 6, s <= 5, N = 400, 800; error times M^4 is stable, at most 6.3 (Ts+2)^4
+   planted error noticed: sign
+Theorem 2(c), middle: T <= 6, N = 50, 100, 200, all s; relative error times min(s,N-s) at most 0.25
+   planted error noticed: 3 for pi
+Theorem 2(d), right end: T <= 6, N - s <= 4, N = 400, 800; relative error times M^2 is stable
+   planted error noticed: Tm+1 for Tm+2
+Known cases: N = 2, N = 3, T = 1, T = 2 agree; the lower bound of Section 6 is below the value for T <= 12, N <= 30
+   planted error noticed: T+2 for T+1
+Example: T = 3, N = 3: 1 - 0.40707 + 0.09735 = 0.69028, limit 0.6300; no point of the curve is nearer to 0
+   planted error noticed: two digits exchanged
+Table: the table in the paper
+   planted error noticed: digit
+ALL TESTS PASS

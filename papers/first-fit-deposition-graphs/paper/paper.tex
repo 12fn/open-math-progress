@@ -1,0 +1,329 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=0.93in,vmargin=0.78in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem*{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Prob}{\mathbf P}
+\newcommand{\E}{\mathbf E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[First-fit deposition on finite graphs]{First-fit deposition on finite graphs:\\ the average density of a multilayer parking model}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/first-fit-deposition-graphs}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Cars arrive at random at $n\ge2$ sites in a row. Each car goes to the lowest layer in which its own site and the neighbouring sites are free. Fleurke and van Enter proved for $n=3$ that the density of the centre site tends to $1/2$ in high layers, and asked whether every finite system does the same. We answer the averaged form of the question: for every $n\ge2$ and every site, the mean density of the layers $1,\dots,L$ tends to $1/2$. For single layers the question stays open for $n\ge5$. For $n=4$ we give the exact density of every layer; at the two inner sites it is $\frac12-\binom{2r}r/4^{r+1}$ in layer $r$. The averaged result holds for first fit on every finite graph with local pooling, a condition of Dimakis and Walrand from the theory of scheduling, and so for all chordal graphs. The same proof gives a law of large numbers for first fit with random points on an interval, a model of Fleurke and Dehling, with constant $2\delta$ for uniform points. We compare this with their conjectures, where the order of two limits matters.
+\end{abstract}
+\maketitle
+
+\section{The model and the question}\label{sec:intro}
+\subsection*{What is answered and what is open}
+Cars arrive at the sites $1,\dots,n$ of a row, at each site by an independent Poisson process of rate $1$. A car at $x$ is put into the lowest layer in which $x-1$, $x$ and $x+1$ are free. Nothing blocks its way down. Cars never leave. \emph{Does every finite system with $n\ge2$ fill to density $1/2$ in high layers?} We prove that it does \emph{on average over the layers} (Corollary~\ref{parking}). \emph{For single layers the question is open, as far as we know, for all paths with $n\ge5$ sites.} It was settled for the centre of $n=3$ by Fleurke and van Enter \cite{FE}, and we settle it for $n=4$ (Theorem~\ref{four}).
+
+\emph{Two texts were not available to us} and must be compared with this paper: the thesis of Fleurke \cite{F} (Groningen, 2011), and Fleurke and van Enter, \emph{Time-dependent particle densities in finite particle deposition systems} \cite{FE16} (2016). Either of them may contain some of the results below.
+
+\begin{figure}[ht]
+\centering
+\input{../figure/first-fit.tikz}
+\caption{Left: the cars $1,\dots,8$ arrive at the sites $2,3,1,4,1,4,2,3$. Car $4$ goes to layer $1$, below earlier cars. Right: the final density of the centre site in each layer (for $n=4$: of site $2$ or $3$). For $n=5$ and $25$: means over blocks of layers in $100\,000$ and $20\,000$ runs.}\label{fig}
+\end{figure}
+
+\subsection*{The source}
+The model is a parking or deposition model ``without screening''. Let $\rho(x,r)$ be the probability that site $x$ is finally occupied in layer $r$, the \emph{end-density}. For three sites \cite[Theorem~2]{FE} says that $\rho(2,r)\to\frac12$. Then the authors ask on p.~5:
+\begin{quote}
+``Do systems of bigger sizes also generally have higher end-densities in higher layers than in lower layers, and if so, do those end-densities ultimately approach the maximum value of $\frac12$ as well? We conjecture that this is the case for all finite-sized systems.''
+\end{quote}
+The abstract states this for all $n\ge2$. The end-densities need not increase at every step: Figure~4 of \cite{FE} shows this for $n=5$, and the word ``generally'' allows for it. For the centre of five sites the first four are $\frac7{15}$, $\frac{7283}{16875}$, $\frac{178669}{421875}$, $\frac{1803806401}{4271484375}$ (about $0.467$, $0.432$, $0.424$, $0.422$).
+
+\subsection*{First fit on a graph}
+Let $G$ be a finite graph. Its vertices are the sites, and two sites conflict if they are equal or adjacent. A car at $x$ goes to the lowest layer that contains no car at $x$ or at a neighbour of $x$. This is first-fit colouring, where the layers are the colours. For a path it is the parking model. Let $N_x(t)$ be the number of cars that have arrived at $x$ up to time $t$, and let $H(t)$ be the \emph{height}, the number of layers in use. Three simple facts:
+\begin{enumerate}
+\item[(F1)] The sites occupied in one layer form an independent set of $G$.
+\item[(F2)] When a car at $x$ is put into layer $r$, each of the layers $1,\dots,r-1$ has a car at $x$ or at a neighbour of $x$. So the layers in use are $1,\dots,H(t)$.
+\item[(F3)] $H$ never decreases, and it grows by at most $1$ with each car.
+\end{enumerate}
+The height decides the question. If $H(t)$ is close to $2t$, then the first $2t$ layers contain nearly all of the $t$ cars that came to each site, so each site is occupied in about half of these layers.
+
+\section{Height and average density}\label{sec:height}
+The condition in the next theorem, and the idea of its proof, come from the theory of scheduling. Dimakis and Walrand \cite{DW} study queues at the vertices of a conflict graph, where in each time slot a set of queues without conflicts is served, the longest queues first. They prove stability with the following condition and a fluid limit. First fit is a scheduling rule too: layers are time slots, and cars take slots in the order of their arrival. Only the priority is different. Theorem~\ref{main} does not follow from their theorem, which is about the stability of ``longest queue first'', but its proof adapts theirs: the highest sites play the role of the longest queues.
+
+For a set $B$ of sites let $G[B]$ be the induced subgraph. A maximal independent set of $G[B]$ is an independent set $I\subseteq B$ such that each site of $B$ is in $I$ or has a neighbour in $I$. For weights $w\ge0$ write $w(I)=\sum_{x\in I}w(x)$.
+
+\begin{definition}[Dimakis and Walrand {\cite[Definition~1]{DW}}]
+$G$ satisfies \emph{local pooling} if for every non-empty set $B$ of sites there are weights $w_B\colon B\to[0,\infty)$ with $w_B(I)=1$ for every maximal independent set $I$ of $G[B]$. (In \cite{DW} the constant is any positive number.)
+\end{definition}
+
+For rates $\lambda_x>0$ let $\chi_f(G,\lambda)$ be the weighted fractional chromatic number, that is the minimum of $\sum_Iy_I$ over all $y_I\ge0$, $I$ independent, with $\sum_{I\ni x}y_I\ge\lambda_x$ for every site $x$. We assume that
+\begin{equation}\label{rates}
+ N_x(t)/t\to\lambda_x>0\qquad(t\to\infty)\quad\text{for every site $x$.}
+\end{equation}
+For independent Poisson processes with rates $\lambda_x$ this holds almost surely. Nothing else about the arrivals is used.
+
+\begin{theorem}\label{main}
+Let $G$ be a finite graph with local pooling, and let cars arrive one after another so that \eqref{rates} holds. Then
+\[
+ \frac{H(t)}t\ \longrightarrow\ \Lambda:=\max_{B\ne\emptyset}\ \sum_{x\in B}w_B(x)\lambda_x ,\qquad\text{and}\qquad \Lambda=\chi_f(G,\lambda).
+\]
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} Let $I$ be the set of sites occupied in some layer at time $t$. Then $I\cap B$ is independent in $G[B]$, so it is contained in a maximal independent set, and $w_B(I\cap B)\le1$. We add this over all layers and get $\sum_{x\in B}w_B(x)N_x(t)\le H(t)$. Hence $\liminf H(t)/t\ge\Lambda$.
+
+\emph{Limits of the heights.} Let $H_x(t)$ be the number of the highest layer that has a car at $x$ at time $t$, or $0$ if there is none. So $H=\max_xH_x$, and each $H_x$ is non-decreasing with $0\le H_x(t)\le\sum_yN_y(t)$. Take any sequence $T\to\infty$. By \eqref{rates} the functions $s\mapsto H_x(Ts)/T$ are bounded on bounded sets. By Helly's selection theorem there is a subsequence along which
+\[
+ H_x(Ts)/T\to h_x(s)\quad\text{for all $s\ge0$ and all $x$, so}\quad H(Ts)/T\to h(s):=\max_xh_x(s).
+\]
+The functions $h_x$ and $h$ are non-decreasing, and $h(0)=0$. By (F3) and \eqref{rates}, $h(s')-h(s)\le(s'-s)\sum_x\lambda_x$ for $s<s'$. So $h$ is Lipschitz.
+
+\emph{The slope of $h$.} We show that $h'(s)\le\Lambda$ for almost every $s$. Monotone functions are differentiable almost everywhere. So for almost every $s>0$ all $h_x$ and $h$ are differentiable at $s$. Fix such an $s$, let $c=h'(s)$, and suppose that $c>0$. Let $B$ be the set of all $x$ with $h_x(s)=h(s)$. It is not empty.
+If $x\in B$, then the function $h-h_x\ge0$ is $0$ at $s$, so its derivative there is $0$, and $h_x'(s)=c$. If $x\notin B$, then $h_x(s)<h(s)$. As $h_x$ is continuous at $s$, we have $h_x(s+\delta)<h(s)$ for all small $\delta>0$. Take $\delta>0$ so small that this holds for all $x\notin B$ and that $m:=\min_{x\in B}h_x(s+\delta)>h(s)$. By the first case, $m=h(s)+c\delta+o(\delta)$ as $\delta\to0$. Now look at time $T(s+\delta)$, for a large $T$ of the subsequence, at the layers $r$ with
+\begin{equation}\label{window}
+ \max\Bigl(H(Ts),\ \max_{x\notin B}H_x(T(s+\delta))\Bigr)<r<\min_{x\in B}H_x(T(s+\delta)).
+\end{equation}
+Divided by $T$, the left side tends to $h(s)$ and the right side to $m$. So there are $T(m-h(s))+o(T)$ such layers. Each of them has the following properties.
+\begin{itemize}
+\item It was empty at time $Ts$. So all its cars came after $Ts$ and not later than $T(s+\delta)$.
+\item It has no car at a site outside $B$.
+\item For every $x\in B$ it has a car at $x$ or at a neighbour of $x$. Indeed, there is a car at $x$ in the layer $H_x(T(s+\delta))>r$, and (F2) applies to this car.
+\end{itemize}
+So the sites occupied in this layer form a maximal independent set of $G[B]$, of weight $1$. We add the weights of the cars in all these layers:
+\[
+ T(m-h(s))+o(T)\ \le\ \sum_{x\in B}w_B(x)\bigl(N_x(T(s+\delta))-N_x(Ts)\bigr)\ =\ T\delta\sum_{x\in B}w_B(x)\lambda_x+o(T).
+\]
+Divide by $T$ and let $T\to\infty$, then divide by $\delta$ and let $\delta\to0$. The result is $c\le\sum_{x\in B}w_B(x)\lambda_x\le\Lambda$.
+
+\emph{End of the proof.} A Lipschitz function is the integral of its derivative, so $h(1)\le\Lambda$. Every sequence $T\to\infty$ has a subsequence with $H(T)/T\to h(1)\le\Lambda$. So $\limsup H(t)/t\le\Lambda$.
+
+\emph{The value.} If $y$ is feasible for $\chi_f(G,\lambda)$, then $\sum_{x\in B}w_B(x)\lambda_x\le\sum_Iy_I\,w_B(I\cap B)\le\sum_Iy_I$. So $\Lambda\le\chi_f(G,\lambda)$. Conversely, let $\eps>0$ and let $y_I$ be the number of layers whose set of occupied sites at time $t$ is $I$. Then $\sum_{I\ni x}y_I=N_x(t)\ge(1-\eps)\lambda_xt$ for large $t$, so $H(t)=\sum_Iy_I\ge(1-\eps)\,t\,\chi_f(G,\lambda)$. Hence $\Lambda\ge\chi_f(G,\lambda)$.
+\end{proof}
+
+\begin{remark}
+In this generality the hypothesis cannot be dropped. Let $G$ be the $6$-cycle, and let cars arrive in the periodic order $1,4,2,5,3,6$. Each round fills three new layers $\{1,4\},\{2,5\},\{3,6\}$, which are then closed. So the height is $3$ per round, but $\chi_f=2$. Dimakis and Walrand discuss the same cycle with constant arrivals \cite[Section~2.2]{DW}. Random arrivals may behave better, see Section~\ref{sec:open}.
+\end{remark}
+
+\begin{corollary}[chordal graphs]\label{chordal}
+Every finite chordal graph satisfies local pooling. For such a graph $\Lambda$ is the largest total rate $\sum_{x\in K}\lambda_x$ of a clique $K$.
+\end{corollary}
+\begin{proof}
+Every induced subgraph $G[B]$ is chordal. So it has a simplicial vertex $i$: the set $K_B$ of $i$ and its neighbours in $B$ is a clique. A maximal independent set of $G[B]$ meets $K_B$ in at least one site, because $i$ is in the set or has a neighbour in it, and in at most one, because $K_B$ is a clique. So we can take $w_B=1$ on $K_B$ and $0$ elsewhere. Then $\Lambda$ is the total rate of some clique $K_B$. If $B$ is itself a clique, then $K_B=B$. So every clique occurs.
+\end{proof}
+
+For trees, and so for paths, local pooling is noted by Dimakis and Walrand \cite[Section~4.9]{DW}. Zussman, Brzezinski and Modiano \cite{ZBM} identify further classes of graphs that satisfy it. We know only the abstract of their paper, and Corollary~\ref{chordal} may be in it. The cycles with $4$, $5$ and $7$ sites also satisfy it. For the whole cycle all maximal independent sets have the same size ($2$, $2$ and $3$), so equal weights work, and the proper induced subgraphs are chordal. For equal rates $1$ the constants are $2$, $\frac52$ and $\frac73$. For the cycle with $6$ sites and for all cycles with at least $8$ sites the condition fails \cite{LBX}.
+
+\subsection*{Densities}
+Let $c_x(L)$ be the number of cars that are ever put at $x$ into one of the layers $1,\dots,L$. For random arrivals its mean is $\sum_{r\le L}\rho(x,r)$, where $\rho(x,r)$ is the probability that there is ever a car at $x$ in layer $r$.
+
+\begin{corollary}\label{density}
+In Theorem~\ref{main}, $\liminf_{L\to\infty}c_x(L)/L\ge\lambda_x/\Lambda$ for every site $x$. Suppose that $w\ge0$ are weights on the sites with $w(I)\le1$ for every independent set $I$ and $\sum_xw(x)\lambda_x=\Lambda$. Then $c_x(L)/L\to\lambda_x/\Lambda$ for every $x$ with $w(x)>0$. If the arrivals are random and \eqref{rates} holds almost surely, then for these $x$ also $\frac1L\sum_{r\le L}\rho(x,r)\to\lambda_x/\Lambda$.
+\end{corollary}
+\begin{proof}
+Let $0<\eps<1$ and $t=(1-\eps)L/\Lambda$. By Theorem~\ref{main}, $H(t)\le L$ for all large $L$. Then all cars that came up to time $t$ are in the layers $1,\dots,L$, and $c_x(L)\ge N_x(t)=(1-\eps)\lambda_xL/\Lambda+o(L)$. This is the first claim. By (F1) every layer has weight at most $1$, so $\sum_xw(x)c_x(L)\le L$. As $\sum_xw(x)\lambda_x/\Lambda=1$ and each term has at least the expected lower limit, no term with $w(x)>0$ can have a larger upper limit. The last claim follows by taking expectations, since $0\le c_x(L)/L\le1$.
+\end{proof}
+
+\begin{corollary}[parking]\label{parking}
+On a path with $n\ge2$ sites and arrivals of rate $1$ at each site, almost surely $H(t)/t\to2$ and $c_x(L)/L\to\frac12$ for every site $x$, and $\frac1L\sum_{r\le L}\rho(x,r)\to\frac12$. So if $\rho(x,r)$ converges as $r\to\infty$, then its limit is $\frac12$.
+\end{corollary}
+\begin{proof}
+A path is chordal, and its largest cliques are the pairs of neighbours. So $\Lambda=2$. Every site $x$ is in such a pair. Take $w=1$ on this pair and $0$ elsewhere.
+\end{proof}
+
+The same holds on every finite forest without isolated vertices. If a car blocks all sites at distance less than $k$ on a path with $n\ge k$ sites, then the graph is again chordal, every site is in a clique of $k$ consecutive sites, and the average density tends to $1/k$.
+
+\section{Four sites, and stars: every layer}\label{sec:exact}
+\begin{theorem}\label{four}
+On the path with sites $1,2,3,4$ and equal rates, for every layer $r\ge1$,
+\[
+ \rho(2,r)=\rho(3,r)=\frac12-\frac1{4^{r+1}}\binom{2r}r,\qquad
+ \rho(1,r)=\rho(4,r)=\frac12+\frac1{4^{r+1}}\binom{2r}r .
+\]
+\end{theorem}
+So the density at the inner sites increases strictly with the layer, from $\frac38$ to the limit $\frac12$, and the distance to the limit is about $1/(4\sqrt{\pi r})$. Each layer finally has exactly two cars, so the mean over the four sites is $\frac12$ in every layer.
+
+\begin{proof}
+In the end each layer is $\{1,3\}$, $\{2,4\}$ or $\{1,4\}$. Call cars at $1,2$ \emph{left} and cars at $3,4$ \emph{right}. Each final layer has one left and one right car. A left car can be blocked at $1$ only by left cars, and a right car at $4$ only by right cars. Let $\alpha_j$ be the number of $1$'s among the first $j$ left cars, $\beta_j$ the number of $3$'s among the first $j$ right cars, and $Y_j=\alpha_j-\beta_j$, $Y_0=0$. Let $v(j)$ be the number of final layers $\{1,4\}$ among the layers $1,\dots,j$. This is also the number of $1$'s minus the number of $3$'s in these layers.
+
+\emph{(a) $Y_j\le v(j)$.} If the $m$-th left car is at $1$, it goes to the lowest layer without a left car, so to a layer $\le m$. So all $1$'s among the first $j$ left cars are in the layers $1,\dots,j$, and these layers have at least $\alpha_j$ final $1$'s. In the same way they have at least $j-\beta_j$ final $4$'s, so at most $\beta_j$ final $3$'s.
+
+\emph{(b) If layer $z$ is finally $\{1,4\}$, then $Y_z=v(z)$.} The model has the mirror symmetry $x\mapsto5-x$, which does not change $Y$ and $v$. So we may assume that in layer $z$ the car at $1$ came first, at time $s$, and the car at $4$ later, at time $t$. Before $s$ layer $z$ was empty, and an empty layer is open for every car. So no car was above layer $z$. At time $s$ each lower layer had a left car, since otherwise the new car would have gone there. So the first $z$ left cars fill the layers $1,\dots,z$. Until $t$ layer $z$ was empty or contained only the car at $1$. So it was open for cars at $3$ and at $4$, and no right car was above it. At time $t$ each lower layer had a right car. So the first $z$ right cars fill the layers $1,\dots,z$. Hence these layers finally have $\alpha_z$ cars at $1$ and $\beta_z$ cars at $3$.
+
+From (a), and since $v$ is non-decreasing, $v(j)\ge\max_{0\le i\le j}Y_i$. From (b), applied to the last layer $\{1,4\}$ up to $j$, we get equality. Hence
+\begin{equation}\label{record}
+ \text{layer $r$ is finally $\{1,4\}$}\iff Y_r>\max_{0\le i<r}Y_i .
+\end{equation}
+This holds for every order of arrival in which each site gets infinitely many cars. For equal rates the steps of $Y$ are independent and equal to $+1,0,-1$ with probabilities $\frac14,\frac12,\frac14$. So $Y_j$ has the law of $S_{2j}/2$, where $S$ is the simple random walk. We reverse the order of the first $r$ steps and get
+\[
+ \Prob(\text{layer $r$ is }\{1,4\})=\Prob(Y_1,\dots,Y_r>0)=\Prob(S_1,\dots,S_{2r}>0)=\tfrac12\Prob(S_{2r}=0)=\frac1{2\cdot4^r}\binom{2r}r .
+\]
+The second equality holds because $S_{2i}\ge2$ for $1\le i\le r$ implies $S_{2i\pm1}\ge1$. The third is a classical identity for the simple random walk. By symmetry the types $\{1,3\}$ and $\{2,4\}$ are equally likely, and $\rho(2,r)$ is the probability of $\{2,4\}$.
+\end{proof}
+
+In Figure~\ref{fig} the left cars are $2,1,1,2$ and the right cars are $3,4,4,3$. So $Y_1,\dots,Y_4$ are $-1,0,1,0$. The only strict new maximum is at $r=3$, and layer $3$ is the only layer $\{1,4\}$. The identity \eqref{record} also holds for unequal rates. With $p=\lambda_1/(\lambda_1+\lambda_2)$ and $q=\lambda_3/(\lambda_3+\lambda_4)$, the probability of $\{1,4\}$ in layer $r$ then tends to $\max(p-q,0)$, the probability that $Y$ stays positive for ever after time $0$.
+
+\begin{theorem}\label{stars}
+Let the hub $0$ be joined to the leaves $1,\dots,m$, where $m\ge2$, with equal rates. For $r\ge1$
+\[
+ 0\ \le\ \frac12-\rho(0,r+1)\ \le\ \frac{m(m-1)}{8\sqrt{\mathrm e\,r}},\qquad \rho(i,r+1)=1-\rho(0,r+1)\quad(1\le i\le m).
+\]
+\end{theorem}
+\begin{proof}
+Finally each layer is either $\{0\}$ or the set of all leaves. A hub car is blocked by every other car, so it always opens a new layer. A car at leaf $i$ goes to the lowest layer without the hub and without leaf $i$. So the number of layers without the hub is $\max_iN_i$, and $H=N_0+\max_iN_i$. A car at leaf $i$ opens a new layer exactly if $N_i$ was maximal among $N_1,\dots,N_m$ before it came. Let $K\ge1$ be the number of leaves $i$ with maximal $N_i$. Layer $r+1$ is opened exactly once, and when $H=r$ this happens at rate $1+K$. It is opened by a hub car at rate $1$. So
+\[
+ \int_0^\infty\!\E\bigl[(1+K)\mathbf 1_{\{H=r\}}\bigr]dt=1,\qquad \rho(0,r+1)=\int_0^\infty\!\Prob(H=r)\,dt .
+\]
+We subtract twice the second equation from the first: $1-2\rho(0,r+1)=\int_0^\infty\E[(K-1)\mathbf 1_{\{H=r\}}]\,dt\ge0$.
+Now $K-1\le\binom K2$, the number of pairs of leaves that are both maximal. For one pair, say $1,2$,
+\[
+ \Prob(H=r,\ N_1=N_2=\max_iN_i)\le\sum_k\Prob(N_1=k)\Prob(N_2=k)\Prob(N_0=r-k)\le\frac1{\sqrt{2\mathrm e t}}\,\mathrm e^{-2t}\frac{(2t)^r}{r!} .
+\]
+We used that $\Prob(N_1=k)\le(2\mathrm et)^{-1/2}$ and that $N_2+N_0$ is a Poisson variable with mean $2t$. The integral over $t$ of the right side is $\Gamma(r+\frac12)/(2\sqrt{\mathrm e}\,r!)\le1/(2\sqrt{\mathrm e\,r})$, because $\Gamma(r+\frac12)^2\le\Gamma(r)\Gamma(r+1)$. There are $\binom m2$ pairs. So $1-2\rho(0,r+1)\le m(m-1)/(4\sqrt{\mathrm e\,r})$.
+
+The bound for the Poisson weights is known. A short proof: for fixed $k$ the function $\sqrt{2\mathrm et}\,\mathrm e^{-t}t^k/k!$ is largest at $t=k+\frac12$. Let $a_k$ be this largest value. Then $a_0=1$, and for $k\ge1$ we have $\log(a_k/a_{k-1})=\int_{k-1/2}^{k+1/2}\log u\,du-\log k\le0$, as $\log$ is concave.
+\end{proof}
+
+For $m=2$, the three sites of \cite{FE}, $K-1$ is $1$ if $N_1=N_2$ and $0$ otherwise, and the integral gives
+\[
+ 1-2\rho(0,r+1)=\sum_{k=0}^r\frac{(r+k)!}{k!^2\,(r-k)!\;3^{\,r+k+1}}\qquad(r\ge0).
+\]
+It agrees with all ten values in Table~I of \cite{FE}, where another formula is proved.
+
+\section{Points on an interval}\label{sec:interval}
+Fleurke and Dehling \cite{FD} study first fit for points in space, as a model for the assignment of radio frequencies. Customers $X_1,X_2,\dots$ are independent random points with the same law in a bounded set $S\subset\mathbb R^2$. Each gets the lowest frequency that has not been given to a customer at distance less than $2\delta$. Let $F_n$ be the number of frequencies in use after $n$ customers. They conjecture that there is a constant $\gamma$, ``depending on $S$, on $\delta$ and on the distribution of the locations $X_k$'', with $F_n/n\to\gamma$ (Conjecture~1, p.~282). On an interval this is true for every law without atoms, and the constant is explicit.
+
+\begin{theorem}\label{points}
+Let the $X_k$ be independent with a common law $\mu$ on $[0,1]$ without atoms, and $d=2\delta>0$. Then almost surely $F_n/n\to\gamma=\max_{0\le x\le1}\mu([x,x+d])$. For uniform points and $2\delta\le1$, $\gamma=2\delta$.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} Two points in $[x,x+d)$ are at distance less than $d$, so they are in different layers. By the law of large numbers $\liminf F_n/n\ge\mu([x,x+d))=\mu([x,x+d])$ for each $x$. The maximum exists, since $\mu([x,x+d])$ is continuous in $x$.
+
+\emph{Upper bound.} Let $\eps>0$ and cut $[0,1]$ into cells $C_j=[(j-1)\eps,j\eps)\cap[0,1]$, $j=1,2,\dots$ We repeat the proof of Theorem~\ref{main} with the cells in place of the sites and the number of points in place of the time. Let $H_j(n)$ be the highest layer with a point in $C_j$, so $F_n=\max_jH_j(n)$. We get limits $h_j$ and $h=\max_jh_j$, a time $s$ at which all of them are differentiable, $c=h'(s)>0$, and the set $B$ of all $j$ with $h_j(s)=h(s)$. For $j\in B$ again $h_j'(s)=c$. Let $i$ be the smallest element of $B$ and $a=(i-1)\eps$, so that $C_i$ is the leftmost cell of $B$. For small $\delta'>0$ and large $T$ consider the layers $r$ that are higher than $F_{Ts}$ and than $H_j(T(s+\delta'))$ for all $j\notin B$, and lower than $H_i(T(s+\delta'))$. (We omit the integer parts.) There are $T(c\delta'+o(\delta'))+o(T)$ of them. They were empty at time $Ts$, and they have no point outside the cells of $B$. Let $X\in C_i$ be the point in layer $H_i(T(s+\delta'))$. When it came, each of our layers $r$ had a point $Y$ with $|X-Y|<d$. As $Y$ lies in a cell of $B$, we have $Y\ge a$, and so $Y\in[a,a+\eps+d)$. So each of these layers contains a point of this window that came in the time from $Ts$ to $T(s+\delta')$. The law of large numbers for the finitely many windows of this form gives $c\le\mu([a,a+\eps+d])$. Hence $\limsup F_n/n\le\max_x\mu([x,x+d+\eps])$ for every $\eps>0$. As $\mu$ has no atoms, its distribution function is uniformly continuous, and the right side tends to $\gamma$ for $\eps\to0$.
+\end{proof}
+
+\subsection*{Two limits that do not seem to commute}
+For uniform points on $[0,1]$, Fleurke and Dehling write $\gamma=\gamma(\delta)$ and conjecture that there is an $\alpha\in(0,1)$ with
+\begin{equation}\label{six}
+ \lim_{\delta\to0}\frac{\gamma(\delta)}{2\delta}=\alpha^{-1}\qquad\text{(formula (6), p.~283).}
+\end{equation}
+For $2\delta=0.01$ they find $F_n/(2\delta n)\approx1.31$ at $n=10^5$ (Figure~5, p.~282). In $30$ runs of ours the mean is $1.340$. We cannot explain this small difference. The text on p.~283 describes the same figure with $\delta=0.01$, and not with $2\delta=0.01$. As $\gamma(\delta)$ is defined by the limit $n\to\infty$ for fixed $\delta$, this limit is taken first in \eqref{six}. By Theorem~\ref{points} then $\gamma(\delta)=2\delta$ for all $2\delta\le1$, so the limit in \eqref{six} is $1$, and there is no such $\alpha<1$.
+
+\emph{In the other order the authors may be right.} Let $\delta\to0$ first, while $2\delta n$, the ideal number of layers, stays fixed, and let $2\delta n\to\infty$ afterwards. Then a constant above $1$ is plausible. Table~\ref{tab:points} shows that the ratio stays near $1.3$ for a long time, and longer for smaller $\delta$. For $2\delta=0.01$ it leaves this plateau after about $10^6$ points. The value $1.31$ is close to it. We cannot prove that such a limit exists.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$2\delta$&$n=10^4$&$n=10^5$&$n=10^6$&$n=10^7$\\
+\midrule
+$0.1$&$1.26$ to $1.28$&$1.12$ to $1.13$&$1.057$ to $1.060$&$1.027$\\
+$0.01$&$1.51$ to $1.65$&$1.33$ to $1.35$&$1.291$ to $1.299$&$1.150$ to $1.153$\\
+$0.001$&$2.50$ to $2.90$&$1.54$ to $1.62$&$1.347$ to $1.356$&$1.300$ to $1.304$\\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\caption{Simulation: smallest and largest value of $F_n/(2\delta n)$ in four runs with uniform points. For $n\to\infty$ and fixed $\delta$ the limit is $1$.}\label{tab:points}
+\end{table}
+
+\emph{Two short checks} need no theorem.
+\begin{enumerate}
+\item[(i)] \emph{Pigeonhole.} Let $1/(2\delta)=k$ be an integer, as in all simulations reported in \cite{FD}. Cut $[0,1]$ into $k$ windows of length $2\delta$. One of them contains at least $n/k$ of the points, and these need different frequencies. So $F_n\ge2\delta n$ in every single run.
+\item[(ii)] \emph{Figure~8 of \cite{FD}, p.~284.} It shows the packing density, the part of $[0,1]$ covered by the balls of radius $\delta$ in one layer. In the setting of (i) each layer has at most $k$ points. If $F_n/n\to2\delta$, then the points must be spread evenly, with $k$ points per layer on average. (See the proof of Corollary~\ref{density}.) So the average packing density over the layers tends to $1-\delta/2$, with a loss at the two ends. For $2\delta=0.1$ this is $0.975$, and their curve reaches about $0.97$ at layer $10^4$, read off by eye. For $2\delta=0.01$ it rises to about $0.85$ there. A ratio that stays at $1.31$ would go with a density near $1/1.31\approx0.76$, if few places below the top stay open (their Section~3.3).
+\end{enumerate}
+
+\subsection*{Fluctuations}
+Conjecture~2 of \cite{FD} (formula (7), p.~283) says, without naming a law of the $X_k$, that there is a constant $\sigma^2>0$ with
+\begin{equation}\label{seven}
+ \frac{F_n-n\gamma}{\sqrt n}\longrightarrow N(0,\sigma^2)\quad\text{in distribution}.
+\end{equation}
+
+\begin{proposition}\label{clt}
+\textup{(a)} For uniform points on $[0,1]$ and $0<2\delta<1$, \eqref{seven} is false: $\limsup_n\Prob(F_n\le n\gamma)<\frac14$. If $1/(2\delta)$ is an integer, then even $F_n\ge n\gamma$ always.
+
+\textup{(b)} Let $S=[0,1]$ and $2\delta=0.6$, and let the $X_k$ be uniform on $[0,0.1]\cup[0.45,0.55]\cup[0.9,1]$. Then there are no numbers $a_n$ for which $(F_n-a_n)/\sqrt n$ tends to a normal law with positive variance.
+\end{proposition}
+\begin{proof}
+(a) The second claim is (i) above, since $\gamma=2\delta=d$. For the first, let $U$ and $V$ be the numbers of the first $n$ points in $[0,d)$ and in $(1-d,1]$. Then $F_n\ge\max(U,V)$. The pair $(U-nd,V-nd)/\sqrt n$ tends in distribution to a centred Gaussian pair $(Z_1,Z_2)$ with variances $d(1-d)$ and covariance $\max(0,2d-1)-d^2$. This is $-d^2$ for $d\le\frac12$ and $-(1-d)^2$ for $d\ge\frac12$, so it is negative. Hence $\limsup\Prob(F_n\le nd)\le\Prob(Z_1\le0,Z_2\le0)<\frac14$. But \eqref{seven} would give the limit $\frac12$.
+
+(b) Points in the left and in the right interval have distance at least $0.8$ and never conflict. All other pairs of points have distance at most $0.55$ and conflict. So we have first fit on a star with two leaves, the outer intervals. With the numbers $L,M,R$ of points in the three intervals, $F_n=M+\max(L,R)=n-\min(L,R)$, as in the proof of Theorem~\ref{stars}. Since $\min(L,R)=\frac12(L+R)-\frac12|L-R|$, the central limit theorem gives
+\[
+ \frac{F_n-\frac23n}{\sqrt n}\longrightarrow U+|V|,\qquad U\sim N(0,\tfrac1{18}),\quad V\sim N(0,\tfrac16),\quad U,V\text{ independent.}
+\]
+The third central moment of $U+|V|$ is that of $|V|$, which is positive. If $(F_n-a_n)/\sqrt n$ had a normal limit, then $(a_n-\frac23n)/\sqrt n$ would converge, and $U+|V|$ would be normal. It is not.
+\end{proof}
+
+The normal curves in Figure~6 of \cite{FD} use ``mean and variance estimated from the data''. With such a free centring the question of a normal limit for uniform points stays open.
+
+\section{Open questions and simulations}\label{sec:open}
+The numbers in this section come from simulation, with four runs per case. We give the smallest and the largest value of the four runs. They are not error bounds.
+
+\emph{Single layers.} Does $\rho(x,r)$ converge as $r\to\infty$ for the path with $n\ge5$ sites? By Corollary~\ref{parking} the limit can only be $\frac12$. We know no substitute for the identity \eqref{record} when $n\ge5$.
+
+\emph{Long even cycles.} Even cycles are bipartite, so $\chi_f=2$ for equal rates. But for $n=6$ and for even $n\ge8$ local pooling fails. In Table~\ref{tab:cycles} the $6$-cycle agrees with the density $\frac12$ (a weaker condition for random arrivals in \cite[Theorem~1]{DW} may help), and the $8$-cycle is undecided. (For longest queue first, simulations in \cite[p.~510]{DW} suggest that it may be unstable with random arrivals.) From $n=10$ on the density stays clearly below $\frac12$, near $0.464$, $0.452$ and $0.449$ for $n=10$, $12$ and $40$, and we see no clear trend towards $\frac12$. So Theorem~\ref{main} does not seem to hold for all bipartite graphs, or for all perfect graphs, even with random arrivals. We have no proof.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+cycle, $n$&$\chi_f$&$t$&$H(t)/t$&cars per layer and site&in the layers\\
+\midrule
+$6$&$2$&$4\cdot10^6$&$2.001$ to $2.002$&$0.4996$ to $0.4999$&$2.0$ to $4.1\cdot10^6$\\
+$8$&$2$&$4\cdot10^6$&$2.011$ to $2.022$&$0.494$ to $0.498$&$2.0$ to $4.1\cdot10^6$\\
+$9$&$2.25$&$4\cdot10^6$&$2.276$&$0.4393$&$4.1$ to $8.2\cdot10^6$\\
+$10$&$2$&$4\cdot10^6$&$2.154$ to $2.156$&$0.463$ to $0.465$&$4.1$ to $8.2\cdot10^6$\\
+$12$&$2$&$4\cdot10^6$&$2.211$ to $2.213$&$0.452$ to $0.453$&$4.1$ to $8.2\cdot10^6$\\
+$40$&$2$&$10^6$&$2.226$&$0.449$&$1.0$ to $2.0\cdot10^6$\\
+$1000$&$2$&$2\cdot10^4$&$2.230$ to $2.233$&$0.449$ to $0.450$&$1.6$ to $3.2\cdot10^4$\\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\caption{Simulation of first fit on cycles with rate $1$ at each site, four runs each. The density that belongs to $\chi_f$ is $1/\chi_f$, so $0.5$, and $0.444$ for $n=9$.}\label{tab:cycles}
+\end{table}
+
+\emph{The plateau of long paths.} Theorem~\ref{main} is for a fixed graph. On a path with $1000$ sites the density, averaged over all sites, is $0.449$ to $0.450$ in the layers $1001$ to $2000$, close to the value for long cycles, and still $0.455$ to $0.456$ in the layers $16\,001$ to $32\,000$. With $40$ sites it is $0.498$ to $0.499$ in the layers $512\,001$ to $1\,024\,000$. In Figure~\ref{fig} the density at the centre of $25$ sites is between $0.425$ and $0.45$ in the first $800$ layers and rises later. Fleurke and van Enter saw this in their simulations with $11$ and $25$ sites: ``the bigger the system, the more layers it takes to approach the limit of $1/2$'' \cite[Figure~4]{FE}. So here, too, the order of the limits matters. On the infinite line the second layer is denser than the first, see \cite{FK}. We do not know the limit for $r\to\infty$ of the density in layer $r$ on the infinite line, or whether it exists.
+
+\emph{Other sets of points.} Conjecture~1 of \cite{FD} stays open for general $S\subset\mathbb R^2$ and for the circle. On a circle of length $1$ a layer has at most $\lfloor1/(2\delta)\rfloor$ points, if $2\delta\le1$. So there $\liminf F_n/n\ge1/\lfloor1/(2\delta)\rfloor$, which is larger than $2\delta$ unless $1/(2\delta)$ is an integer.
+
+
+\section{Earlier work, checks and status}\label{sec:prior}
+\emph{Deposition.} In \cite{FE15}, on the model with screening, the statement for larger systems without screening is still called a conjecture. Parida and Dhillon \cite{PD} describe the conjectures of \cite{FD} as based on simulation, and give approximations for a multilayer model. Fleurke, Formentin and K\"ulske \cite{FFK} prove a law of large numbers for the maximal height on finite connected graphs, with screening, or with deposition at most a fixed depth below the top. First fit has no such depth. We know \cite{K,MS} by title or abstract only.
+
+\emph{First-fit colouring in random order.} First fit on $G$ is the first-fit colouring of a graph in which each site is replaced by a clique. There is much recent work on this for vertices in random order, see \cite{YXWZL}. By Theorem~5 there, there are unit interval graphs with cliques of size at most $\omega$ on which it needs $2\omega-1$ colours in expectation, up to an arbitrarily small error. This does not contradict our theorems: there $\omega$ is fixed and the graph grows, here $G$ is fixed and the cliques grow.
+
+\emph{Searches.} Searches of the web, Crossref, zbMATH, DataCite and GitHub on 23 December 2026 found no proof of the statements of this paper about first fit, and no answer to the conjectures of \cite{FD}. Work that uses other terms, or that is not indexed, can be missed. The proofs use no computer. The programs in \file{check/} and \file{long/} only test them and give the numbers of the tables and the figure.
+
+\emph{Status.} The notes behind this paper were refereed by two separate AI sessions, each with its own programs. The present proof of Theorem~\ref{main} and its general form come from the second of these sessions. They were worked out again in full for this text. A third session then refereed this text, with its own programs. It found no error in the proofs and asked for changes in wording and in credit. The changed sentences have not been refereed again. Nothing is checked in Lean. No peer review, no human expert.
+
+\emph{Use of AI.} The proofs, the programs, the refereeing, the prior-work audit and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{DW} A. Dimakis, J. Walrand, \emph{Sufficient conditions for stability of longest-queue-first scheduling: second-order properties using fluid limits}, Adv. Appl. Prob. \textbf{38} (2006), 505--521, \href{https://doi.org/10.1239/aap/1151337082}{doi:10.1239/aap/1151337082}.
+\bibitem{F} S. R. Fleurke, thesis, Groningen, 2011, listed in \cite{FE} as \emph{Multilayer Particle Deposition Models}. Not available to us.
+\bibitem{FD} S. Fleurke, H. Dehling, \emph{The sequential frequency assignment process}, 12th WSEAS Conf. on Appl. Math., Cairo, 2007, 280--285.
+\bibitem{FE} S. Fleurke, A. C. D. van Enter, \emph{Analytical results for a small multiple-layer parking system}, \href{https://arxiv.org/abs/1306.1054v1}{arXiv:1306.1054v1}, 2013. We have not compared the printed version (Springer, 2014, pp.~43--53).
+\bibitem{FE15} S. Fleurke, A. C. D. van Enter, \emph{Multiple-layer parking with screening}, \href{https://arxiv.org/abs/1508.05351}{arXiv:1508.05351}, 2015.
+\bibitem{FE16} S. Fleurke, A. C. D. van Enter, \emph{Time-dependent particle densities in finite particle deposition systems}, Int. J. Math. Comput. Methods \textbf{1} (2016), 268--275. Not available to us.
+\bibitem{FFK} S. R. Fleurke, M. Formentin, C. K\"ulske, \emph{Dependent particle deposition on a graph: concentration properties of the height profile}, \href{https://arxiv.org/abs/1003.4599}{arXiv:1003.4599}.
+\bibitem{FK} S. R. Fleurke, C. K\"ulske, \emph{A second-row parking paradox}, J. Stat. Phys. \textbf{136} (2009), 285--295. Known to us from \cite{FE} only.
+\bibitem{K} P. L. Krapivsky, \emph{Kinetics of multilayer deposition: Models without screening}, J. Chem. Phys., \href{https://doi.org/10.1063/1.463100}{1992}.
+\bibitem{LBX} B. Li, C. Boyaci, Y. Xia, \emph{Performance guarantee under longest-queue-first schedule in wireless networks}, \href{https://arxiv.org/abs/1107.3199}{arXiv:1107.3199}.
+\bibitem{MS} T. S. Mountford, A. Sudbury, \emph{Deposition processes with hardcore behavior}, J. Stat. Phys. \textbf{146} (2012), 687--700.
+\bibitem{PD} P. Parida, H. S. Dhillon, \emph{Multilayer random sequential adsorption}, \href{https://doi.org/10.1007/s10955-022-02896-5}{J. Stat. Phys.}, 2022, \href{https://arxiv.org/abs/2202.10547}{arXiv:2202.10547}.
+\bibitem{YXWZL} X. Ye, Y. Xu, Z. Wang, J. Zheng, Y. Li, \emph{FirstFit online coloring in the random order model}, \href{https://arxiv.org/abs/2608.29603}{arXiv:2608.29603}.
+\bibitem{ZBM} G. Zussman, A. Brzezinski, E. Modiano, \emph{Multihop local pooling for distributed throughput maximization in wireless networks}, INFOCOM 2008. Only its abstract is known to us.
+\end{thebibliography}
+\end{document}

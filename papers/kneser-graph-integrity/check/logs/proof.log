@@ -1,0 +1,5 @@
+E g_2^2 = c_4 s_4 + c_2 A^2: identity in n and k
+the same by listing all k-sets, for six pairs (n, k)
+polynomial for n = 16 + t: identity
+n = 8k: delta = 0.2883, eta < 0.4921 < 17/32, last step 34.4 > 1
+remark, 7.4k <= n < 8k and k >= 5: slack for eta at least 0.0018, last step at least 4.06 > 1

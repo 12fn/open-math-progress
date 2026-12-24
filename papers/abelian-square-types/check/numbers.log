@@ -1,0 +1,7 @@
+9^k first exceeds n_k^(3/2) at k=41, n_k=116056331588058743209996842
+9^k exceeds n^(3/2) for all n < 96*4^k from k=59 on, n_k=7975367762753703861341824790209901442
+9^k/n_k^(3/2) for k = 1 to 7: 0.0331 0.0218 0.0194 0.0190 0.0195 0.0206 0.0221  smallest at k=4
+log_4 9 = 1.584963 > 19/12, log_3 6 = 1.630930, log(27)/log(27/4) = 1.725982
+log_2(2 sqrt 3) = 1.792481 > 1.792
+upper bounds: Eriksson 1.820891, Iqbal 1.820896, Farnamfar 1.826348, Tomar 1.8272962, Katz and Tao 1.833333
+for 96 <= n < 200000 the k in the proof has n_k <= n < 96*4^k

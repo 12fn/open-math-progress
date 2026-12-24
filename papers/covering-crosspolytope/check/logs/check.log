@@ -1,0 +1,15 @@
+ok   the diamond and the octahedron by hand
+ok   2d+3 copies: distances and the graph G_d, d = 2,...,6
+ok   2d+4 copies: distances and the graph H_d, d = 3,...,6
+ok   upper bounds: 96173 points of a facet, d = 3,...,6
+ok   Lemma 1: boundaries of e_1, e_2, e_3 for d = 2,...,9
+ok   Lemma 2: 84 edges
+ok   formula (4): four colours that cross
+ok   Lemma 3: 2652 squares, 1948 of them red and blue
+ok   Section 3: the sum of s over e_2 is 1 for a 4-colouring of G_d, d = 2,...,7
+ok   Lemma 4: a colour on both sides occurs at most 11 times (at most 8 if both sides have two corners)
+ok   Lemma 5, prism over a square: 542748 colourings, 24 of them without a value of u_2
+ok   Lemmas 4 and 5: 1500 random colourings of a 3-face, 4 labels each, 852 sums with terms that are not 0
+ok   complete search: G_2,...,G_5 need 4 colours, H_3 and H_4 need 6; at most 4 vertices of H_4 are pairwise adjacent
+planted errors noticed: 13 of 13
+ALL TESTS PASS

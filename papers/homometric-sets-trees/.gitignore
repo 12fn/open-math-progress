@@ -1,0 +1,6 @@
+check/exact
+check/witnesses.jsonl
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

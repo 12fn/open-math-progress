@@ -1,0 +1,59 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. Please also cite Urban (2024) for the conjectures, and Ráth, Szőke and Warnke (2026) for the limit constants and the spectral criterion."
+title: "Constrained-degree percolation on regular trees: exact critical time and monotonicity"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/constrained-degree-percolation-trees"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/constrained-degree-percolation-trees"
+license: Apache-2.0
+keywords:
+  - constrained-degree percolation
+  - percolation on trees
+  - critical time
+  - multi-type branching process
+  - random d-process
+references:
+  - type: thesis
+    authors:
+      - family-names: Urban
+        given-names: Szymon
+    title: "Constrained-degree percolation on d-ary trees"
+    institution:
+      name: "University of Groningen"
+    year: 2024
+    url: "https://fse.studenttheses.ub.rug.nl/32909/"
+  - type: article
+    authors:
+      - family-names: Ráth
+        given-names: Balázs
+      - family-names: Szőke
+        given-names: Márton
+      - family-names: Warnke
+        given-names: Lutz
+    title: "Local limit of the random degree constrained process"
+    journal: "Electronic Journal of Probability"
+    volume: 31
+    year: 2026
+    doi: "10.1214/25-EJP1471"
+  - type: article
+    authors:
+      - family-names: "de Lima"
+        given-names: "Bernardo N. B."
+      - family-names: Sanchis
+        given-names: Rémy
+      - family-names: "dos Santos"
+        given-names: "Diogo C."
+      - family-names: Sidoravicius
+        given-names: Vladas
+      - family-names: Teodoro
+        given-names: R.
+    title: "The constrained-degree percolation model"
+    journal: "Stochastic Processes and their Applications"
+    volume: 130
+    issue: 9
+    start: "5492"
+    end: "5509"
+    year: 2020

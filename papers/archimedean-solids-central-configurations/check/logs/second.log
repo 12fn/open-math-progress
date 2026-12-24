@@ -1,0 +1,14 @@
+truncated tetrahedron: 12 vertices, faces 3.6.6; 4 distances, m = 2, u = (0, 0, 1): the kernel has one sign
+truncated cube: 24 vertices, faces 3.8.8; 7 distances, m = 3, u = (0, 0, 1): the kernel has one sign
+truncated octahedron: 24 vertices, faces 4.6.6; 10 distances, m = 3, u = (0, 0, 1): the kernel has one sign
+rhombicuboctahedron: 24 vertices, faces 3.4.4.4; 7 distances, m = 3, u = (0, 2, -1): the kernel has one sign
+truncated cuboctahedron: 48 vertices, faces 4.6.8; 25 distances, m = 3, u = (0, 2, -3): the kernel has one sign
+snub cube: 24 vertices, faces 3.3.3.3.4; 11 distances, m = 3, u = (0, 1, -2): the kernel has one sign
+truncated dodecahedron: 60 vertices, faces 3.10.10; 19 distances, m = 5, u = (2, -3, -1): the kernel has one sign
+truncated icosahedron: 60 vertices, faces 5.6.6; 21 distances, m = 5, u = (0, 0, 1): the kernel has one sign
+rhombicosidodecahedron: 60 vertices, faces 3.4.5.4; 17 distances, m = 5, u = (1, 0, 2): the kernel has one sign
+truncated icosidodecahedron: 120 vertices, faces 4.6.10; 61 distances, m = 5, u = (1, 1, -2): the kernel has one sign
+snub dodecahedron: 60 vertices, faces 3.3.3.3.5; 31 distances, m = 5, u = (0, 1, 3): the kernel has one sign
+cuboctahedron: 12 vertices, faces 3.4.3.4; no sideways pull at any distance
+icosidodecahedron: 30 vertices, faces 3.5.3.5; no sideways pull at any distance
+second.py: all 13 solids checked

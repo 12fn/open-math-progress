@@ -1,0 +1,13 @@
+seven overshoots []
+  heights where the running max is too big: phases []
+  rows reaching below previous layer block: 0
+  direct ok
+nine overshoots [(114, 2)]
+  heights where the running max is too big: phases [114]
+  rows reaching below previous layer block: 0
+  phase114 [1141, 1142, 1143, 1144, 1147, 1146, 1145, 1148, 1151] phase115 [1155, 1156, 1149, 1150, 1153, 1158, 1157, 1154, 1159] exit [1149, 1142, 1141, 1140, 1147, 1144, 1143, 1138, 1145]
+  direct ok
+eleven overshoots []
+  heights where the running max is too big: phases []
+  rows reaching below previous layer block: 0
+  direct ok

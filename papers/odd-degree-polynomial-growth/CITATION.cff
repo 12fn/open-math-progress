@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Qazi (2007) for the question."
+title: "The growth of polynomials of odd degree without zeros in the unit disc"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/odd-degree-polynomial-growth"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/odd-degree-polynomial-growth"
+license: Apache-2.0
+keywords:
+  - polynomials
+  - maximum modulus
+  - zeros
+  - extremal problem
+  - odd degree
+references:
+  - type: article
+    authors:
+      - family-names: "Qazi"
+        given-names: "M. A."
+    title: "On the maximum modulus of polynomials. II"
+    journal: "Journal of Inequalities in Pure and Applied Mathematics"
+    volume: 8
+    issue: 3
+    year: 2007
+    notes: "Article 72, 7 pp."

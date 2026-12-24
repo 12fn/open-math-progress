@@ -1,0 +1,359 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,top=0.75in,bottom=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ES}{\mathbb E_S}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\arcosh}{arcosh}
+
+\title[The union of $k$-wise independent events]{The union of $k$-wise independent events:\\ sharp constants against full independence}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs, logs and Lean file:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/k-wise-independent-union-constants}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{6pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $c_k$ be the largest number such that $\PP(\text{at least one event})\ge c_k\bigl(1-\prod(1-p_i)\bigr)$ for all finite families of events with probabilities $p_i$ of which any $k$ are independent. I.~Caragiannis, N.~Gravin, P.~Lu and Z.~Wang (2021) stated $c_2\ge1/1.299$ and gave an example that shows $c_2\le\frac2{3(1-e^{-2})}=0.7710\ldots$; this is the exact value of $c_2=c_3$. We reduce the question for every $k$, exactly and for arbitrary $p_i$, to a moment problem for one integer variable. We then prove $c_4=c_5=\frac4{5(1-e^{-2})}=0.92521\ldots$; the inequality is strict for every finite family with some $p_i>0$. In general $c_{2m+1}=c_{2m}$, and $c_{2m}$ is given by a minimum over $m$ pairs of consecutive integers. This pair structure is classical (Pr\'ekopa; Boros and Pr\'ekopa). We give ten certified decimals up to $k=18$. Finally $1-c_k=\varphi^{-k}k^{O(1)}$ with the golden ratio $\varphi$; the rate function behind this is a limit of one that S.~Chen published in December 2026 for equal $p_i$. The result for $k=4$ and $5$ is also proved in Lean~4.
+\end{abstract}
+\maketitle
+\vspace{-1em}
+
+\section{The question and the answer}\label{sec:intro}
+\textbf{An example.} Five people each toss a fair coin. Four of the coins are ordinary. The fifth one is rigged: it shows heads exactly if the number of heads among the other four is odd. So the total number of heads is always even. Look at any four of the five people. Their coins are independent, and nothing seems wrong. But the chance that nobody has heads is $\frac1{16}$, not $\frac1{32}$. Somebody has heads with probability $\frac{15}{16}$ instead of $\frac{31}{32}$. The quotient is $\frac{30}{31}=0.9677\ldots$
+
+How small can this quotient become, for any number of events with any probabilities, as long as any four of them are independent? We show that it is always larger than
+\[
+c_4=\frac4{5(1-e^{-2})}=0.925214114\ldots,
+\]
+and that no larger number has this property. The worst case is a limit of very many events, each with a very small probability, with two events happening on average. With probability $\frac15$ none happens, with probability $\frac23$ exactly two, and with probability $\frac2{15}$ five at once. The first four factorial moments of this number are $2,4,8,16$, as for a Poisson variable with mean $2$. So a test that looks at four events at a time sees nothing. But at least one event happens only with probability $\frac45$ instead of $1-e^{-2}=0.8647$. Figure~\ref{fig} shows the worst quotient for each average number of events.
+
+\textbf{The constants.} Events $X_1,\dots,X_n$ with probabilities $p_1,\dots,p_n$ are \emph{$k$-wise independent} if any $k$ of them are independent (if $n<k$: if all of them are independent). Let $c_k$ be the largest $c$ such that
+\begin{equation}\label{question}
+\PP(\text{at least one }X_i)\ \ge\ c\,\Bigl(1-\prod_{i=1}^n(1-p_i)\Bigr)
+\end{equation}
+for all finite families of $k$-wise independent events. The bracket is the value for independent events. Clearly $c_1=0$ and $c_2\le c_3\le\dots<1$.
+
+For $S>0$ let $A_k(S)$ be the supremum of $\PP(Z=0)$ over all random variables $Z$ with values in $\NN=\{0,1,2,\dots\}$ and
+\begin{equation}\label{moments}
+\EE(Z)_j=S^j\quad(1\le j\le k),\qquad (z)_j=z(z-1)\cdots(z-j+1).
+\end{equation}
+These are the factorial moments of the Poisson law with mean $S$.
+
+\begin{theorem}[Reduction]\label{thm:red}
+Let $k\ge1$.
+\begin{enumerate}
+\item[(a)] Let $X_1,\dots,X_n$ be $k$-wise independent, all $p_i<1$, not all $p_i=0$. Let $T=-\sum\ln(1-p_i)$, so that $\prod(1-p_i)=e^{-T}$. Then $\PP(\text{no }X_i)\le A_k(T)$.
+\item[(b)] For each $S>0$ and $n\ge n_0(S,k)$ there are $k$-wise independent events $X_1,\dots,X_n$ with $p_i=S/n$, such that $\liminf_{n\to\infty}\PP(\text{no }X_i)\ge A_k(S)$.
+\end{enumerate}
+Hence $\displaystyle c_k=\inf_{S>0}\frac{1-A_k(S)}{1-e^{-S}}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:four}
+$\displaystyle c_2=c_3=\frac2{3(1-e^{-2})}=0.77101\ldots$ and $\displaystyle c_4=c_5=\frac4{5(1-e^{-2})}=0.92521\ldots$ For $k\in\{2,3,4,5\}$ and $c=c_k$ the inequality \eqref{question} is strict for every finite family with not all $p_i=0$.
+\end{theorem}
+
+For $m\ge1$ let $a=(a_1,\dots,a_m)$ be positive integers with $a_{i+1}\ge a_i+2$, and
+\begin{equation}\label{ra}
+r_a(z)=\prod_{i=1}^m\Bigl(1-\frac z{a_i}\Bigr)\Bigl(1-\frac z{a_i+1}\Bigr).
+\end{equation}
+
+\begin{theorem}[Pairs]\label{thm:pairs}
+For $m\ge1$ and $S>0$ we have $A_{2m+1}(S)=A_{2m}(S)=\min_a\ES r_a$, where $\ES$ is the mean under the Poisson law with mean~$S$. In particular $c_{2m+1}=c_{2m}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:golden}
+Let $\varphi=\frac{1+\sqrt5}2$. There is a constant $C$ with $\varphi^{-k}k^{-C}\le1-c_k\le\varphi^{-k}k^{C}$ for all $k\ge2$.
+\end{theorem}
+
+\begin{figure}[t]
+\centering\input{../figure/ratio.tikz}
+\caption{The smallest possible quotient $(1-A_k(S))/(1-e^{-S})$ for very many events with small probabilities and $S$ events on average. The lowest point of each curve is $c_k$. The curves for $k=3$ and $5$ are those for $k=2$ and $4$.}\label{fig}
+\end{figure}
+
+\textbf{What was known.} For $k=2$ the inequality \eqref{question} with $1/1.299=0.7698$ and the example with groups of three, which gives $0.77101$, are due to Caragiannis, Gravin, Lu and Wang \cite[Lemma~1]{CGLW}. (The version that we read omits the proof of the inequality.) They use them for sequential posted pricing. The question about the best constant for pairwise independent events is in a paper by A.~Kontorovich \cite{Ko}, which thanks D.~Berend, A.~Goldenshluger and Y.~Peres for raising it. The exact value of $c_2=c_3$ is proved, also in Lean, on the web page \cite{page}; the short proof below is another one. For equal probabilities $p_i$ and finite $n$, the largest probability that no event happens has been studied for a long time, under the name $M(n,k,p)$. Many facts about $A_k(S)$ below are limits of facts about $M$. This holds for the pair structure in Theorem~\ref{thm:pairs}, for the step from $2m$ to $2m+1$, for the bound in Lemma~\ref{square}, for the function $A_4$ on $[0,2]$, and for the rate function in Theorem~\ref{thm:golden}. Section~\ref{sec:prior} says precisely what is due to whom. We found no earlier proof of the constant for $k=4$ and $5$, and no earlier comparison of $k$-wise independent events with independent ones for $k\ge4$ with a sharp constant.
+
+\begin{corollary}[Expected maximum]
+Let $X_1,\dots,X_n$ be $k$-wise independent, nonnegative and integrable, and let $\tilde X_1,\dots,\tilde X_n$ be independent with the same laws. Then $\EE\max X_i\ge c_k\,\EE\max\tilde X_i$, and $c_k$ is the largest constant with this property.
+\end{corollary}
+\begin{proof}
+For each $t>0$ the events $\{X_i>t\}$ are $k$-wise independent. Integrate \eqref{question} for them over $t$. For variables with values $0$ and $1$ the statement is \eqref{question}. (For $k=2$ this step is in \cite{Ko}.)
+\end{proof}
+
+\section{Reduction to one variable}\label{sec:red}
+A law on $\NN$ is \emph{admissible} (for $k$ and $S$) if it satisfies \eqref{moments}. Then $\EE q(Z)=\ES q$ for all polynomials $q$ of degree at most $k$. We write $w_S(z)=e^{-S}S^z/z!$. We often use three simple facts.
+\begin{itemize}
+\item \emph{Weak duality.} If $q$ is a polynomial of degree at most $k$ with $q\ge0$ on $\NN$ and $q(0)=1$, then $\PP(Z=0)\le\EE q(Z)=\ES q$ for admissible $Z$. So $A_k(S)\le\ES q$.
+\item $A_k(S)$ \emph{does not increase with $S$.} Keep each of the $Z$ points independently with probability $\theta$. Then $\EE(Z)_j$ is multiplied by $\theta^j$, and $\PP(Z=0)$ does not decrease. So $A_k(\theta S)\ge A_k(S)$.
+\item $A_k(S)>e^{-S}$. The function $f(z)=(-1)^z\binom{k+1}z$ on $\NN$ satisfies $f(0)=1$ and $\sum_zf(z)(z)_j=0$ for $0\le j\le k$. So $w_S+\eps f$ is an admissible law for small $\eps>0$.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{thm:red}(a)]
+Events with $p_i=0$ can be left out, so let all $p_i>0$. Let $s_i=-\ln(1-p_i)$. Write $X_i$ also for the indicator of the event. Given all $X_i$, choose numbers $N_1,\dots,N_n$ independently of each other as follows. If $X_i=0$, then $N_i=0$. If $X_i=1$, then $N_i$ is a Poisson variable with mean $s_i$ under the condition that it is positive. Since $p_i=1-e^{-s_i}$ is the probability that such a variable is positive, $N_i$ has the Poisson law with mean $s_i$. Any $k$ of the $N_i$ are independent, because each $N_i$ is a function of $X_i$ and of its own extra randomness.
+
+Let $Z=\sum N_i$. By Vandermonde's identity $(Z)_j$ is a linear combination of products $\prod_i(N_i)_{j_i}$ with $\sum j_i=j$. For $j\le k$ at most $k$ of the $j_i$ are positive. So $\EE(Z)_j$ is the same as for independent $N_i$. In that case $Z$ is a Poisson variable with mean $T$, and $\EE(Z)_j=T^j$. So $Z$ is admissible for $T$, and $Z=0$ exactly if no event happens.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:red}(b)]
+Let $u(z)=((z)_1,\dots,(z)_k)$ and $v=(S,\dots,S^k)$, and let $K$ be the convex hull of all $u(z)$, $z\in\NN$.
+
+\emph{The point $v$ is in the interior of $K$.} Otherwise there is a polynomial $q$ of degree at most $k$, not constant, with $q\ge\ES q$ on $\NN$. As $w_S>0$ everywhere, $q$ is constant on $\NN$. This is a contradiction. So $v$ is an interior point of a simplex with corners in $K$. Hence there are $N$ and $\varrho>0$ such that the ball of radius $2\varrho$ around $v$ lies in the convex hull of $u(0),\dots,u(N)$.
+
+\emph{A law with the right moments.} Let $Z$ be admissible with $\PP(Z=0)>A_k(S)-\eps$. Let $Z_M$ have the law of $Z$ under the condition $Z\le M$, and let $v_M=\EE u(Z_M)$. Then $v_M\to v$ for $M\to\infty$, and $\PP(Z_M=0)\ge\PP(Z=0)$. Let $v_n$ be the vector with the entries $(n)_j(S/n)^j$. Then $v_n\to v$ for $n\to\infty$. Let $|v_M-v|\le\varrho$ and $\theta=|v_n-v_M|/\varrho$, which is less than $1$ for large $M$ and $n$. The point $y=v_M+(v_n-v_M)/\theta$ has distance at most $2\varrho$ from $v$, so it is the mean of $u$ under a law on $\{0,\dots,N\}$. And $v_n=(1-\theta)v_M+\theta y$. (If $\theta=0$, take $v_M$ itself.) So there is a law on $\{0,\dots,\max(M,N)\}$ with the moments $v_n$ that gives at least the mass $(1-\theta)\PP(Z=0)$ to $0$.
+
+\emph{The events.} For $n\ge\max(M,N,k)$ draw a number $Z'$ from this law, and let a uniformly random set of $Z'$ of the $n$ events happen. Any $j\le k$ given events happen together with probability $\EE(Z')_j/(n)_j=(S/n)^j$. So the events are $k$-wise independent with $p_i=S/n$. As $\eps$ and $\theta$ can be made arbitrarily small, (b) follows.
+\end{proof}
+
+\begin{proof}[Proof of the formula for $c_k$]
+By (a), $\PP(\text{at least one})\ge1-A_k(T)$, and $\prod(1-p_i)=e^{-T}$. If some $p_i=1$, then \eqref{question} holds with $c=1$. If all $p_i=0$, both sides are $0$. So $c_k$ is at least the infimum. In (b) we have $\prod(1-p_i)=(1-S/n)^n\to e^{-S}$. So $c_k$ is at most the infimum.
+\end{proof}
+
+\textbf{Remarks.} (1) For equal $p_i=S/n$ let $M_n$ be the largest possible probability that no event happens. Then $M_n\to A_k(S)$. Indeed (b) gives $\liminf M_n\ge A_k(S)$, and (a) gives $M_n\le A_k(-n\ln(1-S/n))\le A_k(S)$ by monotonicity. So $A_k$ is the limit of the finite problem with equal probabilities, and Theorem~\ref{thm:red} says that different probabilities are not worse.
+
+(2) For infinitely many events \eqref{question} follows by a limit, but we do not claim that it is strict.
+
+(3) The inequality $\PP(\text{no }X_i)\le\EE_Tq$ for a test polynomial $q$ can be proved without new random variables. Let $\Delta q(z)=q(z+1)-q(z)$. For polynomials, $e^{s\Delta}q(z)$ is the mean of $q(z+N)$ for a Poisson variable $N$ with mean $s$. So $1+D_i$ with $D_i=(e^{s_i\Delta}-1)/p_i$ is the mean under the condition $N>0$, and it keeps polynomials nonnegative on $\NN$. Leave out the events with $p_i=0$. For a set $U$ of events let $R(U)=\prod_{i\in U}(1+D_i)\,q(0)$. Then $R(U)\ge0$ and $R(\emptyset)=1$. Now expand the product. Each $D_i$ lowers the degree, so products of more than $k$ factors $D_i$ vanish. Therefore the mean of $R(U)$ over the random set $U$ of events that happen is $\prod_i(1+p_iD_i)\,q(0)=e^{T\Delta}q(0)=\EE_Tq$. This is the proof in the Lean file.
+
+\section{The constants for \texorpdfstring{$k\le5$}{k at most 5}}\label{sec:four}
+\begin{lemma}\label{square}
+For $m\ge1$ and $S>0$ we have $A_{2m}(S)\le1/\sigma_m(S)$, where $\sigma_m(S)=\sum_{j=0}^mS^j/j!$.
+\end{lemma}
+\begin{proof}
+Let $C_j(z)=\sum_i(-1)^i\binom ji(z)_iS^{-i}$ be the Charlier polynomials. Then $C_j(0)=1$, $\ES C_iC_j=0$ for $i\ne j$, and $\ES C_j^2=j!/S^j$. Let $p=\sigma_m^{-1}\sum_{j\le m}\frac{S^j}{j!}C_j$. Then $p(0)=1$ and $\ES p^2=\sigma_m^{-2}\sum_{j\le m}\frac{S^j}{j!}=1/\sigma_m$. Use weak duality with $q=p^2$.
+\end{proof}
+For $m=2$ this is $q(z)=\bigl(1-\frac{1+S}{\sigma}z+\frac{z(z-1)}{2\sigma}\bigr)^2$ with $\sigma=1+S+\frac{S^2}2$.
+
+By Theorem~\ref{thm:red}(a) and weak duality, $c_k\ge c$ follows if we find for each $S>0$ a polynomial $q$ of degree at most $k$ with $q\ge0$ on $\NN$, $q(0)=1$ and $1-\ES q\ge c(1-e^{-S})$. The products \eqref{ra} are possible, because no integer lies strictly between $a_i$ and $a_i+1$. Their means are computed with $\ES(Z)_j=S^j$.
+
+\begin{proof}[Proof of $c_2,c_3\ge c:=\frac2{3(1-e^{-2})}$]
+For the pair $\{a,a+1\}$ we have $1-\ES r_a=\frac{S(2a-S)}{a(a+1)}$. Let $f(S)$ be this minus $c(1-e^{-S})$.
+\begin{itemize}
+\item $0<S\le1$, $a=1$: $f''=-1+ce^{-S}<0$, $f(0)=0$ and $f(1)=\frac12-c(1-e^{-1})>0.012$. So $f\ge0$.
+\item $1\le S\le2$, $a=2$: $f''=-\frac13+ce^{-S}<0$, since $c/e<0.29$. As $f(1)=\frac12-c(1-e^{-1})>0$ and $f(2)=0$, $f\ge0$.
+\item $S\ge2$: by Lemma~\ref{square}, $A_2(S)\le\frac1{1+S}$. Let $g(S)=(1-c+ce^{-S})(1+S)$. Then $g(2)=1$ and $g'(S)=1-c-cSe^{-S}\ge1-c-2ce^{-2}>0.02$. So $g\ge1$, that is $1-\frac1{1+S}\ge c(1-e^{-S})$.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of $c_4,c_5\ge c:=\frac4{5(1-e^{-2})}$]
+Let $M=ce^{-2}=c-\frac45$. Then $0.9252<c<0.92522$ and $0.1252<M<0.12522$.
+
+\emph{$0<S\le2$, pairs $\{1,2\},\{4,5\}$.} Here $1-\ES r_a=S-\frac{S^2}2+\frac{3S^3}{20}-\frac{S^4}{40}$. Let $f(S)$ be this minus $c(1-e^{-S})$.
+\begin{itemize}
+\item $S\le1$: by $e^{-S}\ge1-S+\frac{S^2}2-\frac{S^3}6$ we have
+\[
+\frac{f(S)}S\ge(1-c)\Bigl(1-\frac S2\Bigr)-\Bigl(\frac c6-\frac3{20}\Bigr)S^2-\frac{S^3}{40}.
+\]
+The right side decreases, because $\frac c6>\frac3{20}$. At $S=1$ it is $\frac58-\frac{2c}3>0.008$.
+\item $S=2-v$, $0\le v\le1$: here $f=-\frac{v^2}5+\frac{v^3}{20}-\frac{v^4}{40}+M(e^v-1)$. By $e^v-1\ge v+\frac{v^2}2+\frac{v^3}6$ and $v^4\le v^3$ we get $f\ge v\,b(v)$ with
+\[
+b(v)=M-\Bigl(\frac15-\frac M2\Bigr)v+\Bigl(\frac1{40}+\frac M6\Bigr)v^2\ge0.1252-0.1374\,v+0.0458\,v^2\ge0.0336 .
+\]
+\end{itemize}
+
+\emph{$S=2+u$, $0\le u\le0.7$, pairs $\{2,3\},\{5,6\}$.} Here $1-\ES r_a=\frac{7S}9-\frac{5S^2}{18}+\frac{S^3}{18}-\frac{S^4}{180}$. This minus $c(1-e^{-S})$ is
+\[
+\frac{7u}{45}-\frac{7u^2}{90}+\frac{u^3}{90}-\frac{u^4}{180}-M(1-e^{-u})\ \ge\ u\,\bigl(0.0303-0.0152u-0.0098u^2-0.0056u^3\bigr)\ \ge\ 0.012\,u,
+\]
+where we used $1-e^{-u}\le u-\frac{u^2}2+\frac{u^3}6$.
+
+\emph{$S\ge2.7$.} By Lemma~\ref{square}, $A_4(S)\le1/\sigma$ with $\sigma=1+S+\frac{S^2}2$. Let $g(S)=(1-c+ce^{-S})\sigma$. Then
+\[
+g'(S)=(1-c)(1+S)-\frac{cS^2e^{-S}}2\ \ge\ 0.0747\cdot3.7-2ce^{-2}>0.276-0.251>0,
+\]
+because $S^2e^{-S}\le4e^{-2}$. Also $g(2.7)>1.005$. So $g\ge1$, that is $1-\frac1\sigma\ge c(1-e^{-S})$.
+\end{proof}
+
+\begin{proof}[Strictness]
+If some $p_i=1$, then the left side of \eqref{question} is $1$ and $c<1$. Otherwise let $q$ be the polynomial used above for $S=T$, and $Z$ the variable from the proof of Theorem~\ref{thm:red}(a). As some $p_i>0$, $Z$ takes every positive integer value with positive probability, and $q(z)>0$ for large $z$. So $\PP(Z=0)<\EE q(Z)=\EE_Tq\le1-c(1-e^{-T})$.
+\end{proof}
+
+\begin{proof}[The constants are the largest]
+For $k=2$ and $S=2$ the law $\PP(Z=0)=\frac13$, $\PP(Z=3)=\frac23$ is admissible: $\EE Z=2$ and $\EE(Z)_2=4$. So $A_2(2)\ge\frac13$, and $c_2\le\frac23/(1-e^{-2})$ by Theorem~\ref{thm:red}. For $k=3$ we have $c_3=c_2$ by Theorem~\ref{thm:pairs}; an explicit example is in \cite{page}. For $k=4$ and $S=2$ the law $\frac15,\frac23,\frac2{15}$ on $0,2,5$ is admissible. For $k=4$ and $5$ together we give an explicit example that does not need Theorem~\ref{thm:red}. Let $n\ge6$, let $J$ be a random number with the law
+
+\begin{center}\small
+\renewcommand{\arraystretch}{2.3}
+\begin{tabular}{c|c|c|c}
+$j$&$\PP(J=j)$&$j$&$\PP(J=j)$\\ \hline
+$0$&$\dfrac{(n-4)\bigl((n-4)^2(n-2)+4\bigr)}{5(n-2)^4}$&$4$&$\dfrac{4n(n-1)(n-3)}{3(n-2)^4}$\\
+$1$&$\dfrac{2n(n-4)(n-6)}{3(n-2)^4}$&$5$&$\dfrac{2n(n-1)(n-3)(n-4)(n-6)}{15(n-5)(n-2)^4}$\\
+$2$&$\dfrac{2n(n-1)(n-4)(n^2-6n+12)}{3(n-2)^5}$&$n$&$\dfrac{16(n-4)}{(n-5)(n-2)^5}$
+\end{tabular}
+\end{center}
+
+\noindent and let a uniformly random set of $J$ of the $n$ events happen. A direct computation gives $\EE(J)_j=(n)_jp^j$ for $0\le j\le5$ with $p=\frac2{n-2}$. So the events have probability $p$ and are $5$-wise independent. For $n\to\infty$ we have $\PP(J=0)\to\frac15$ and $(1-p)^n\to e^{-2}$. So the quotient of the two sides of \eqref{question} (without $c$) tends to $\frac45/(1-e^{-2})$, and $c_4\le c_5\le\frac4{5(1-e^{-2})}$.
+\end{proof}
+
+For $n=10$, $100$, $1000$ and $10000$ the quotient in this example is $0.96902$, $0.93034$, $0.92573$ and $0.92527$.
+
+\section{Pairs of consecutive integers, odd \texorpdfstring{$k$}{k}, and a table}\label{sec:pairs}
+Theorem~\ref{thm:pairs} is the form for Poisson moments of a classical structure, see Section~\ref{sec:prior}. We give a direct proof, because here the grid $\NN$ is infinite, and for odd $k$ the supremum need not be attained. The first step holds for all $k$.
+
+\begin{lemma}\label{dual}
+For $k\ge1$ and $S>0$ there is a polynomial $q$ of degree at most $k$ with $q\ge0$ on $\NN$, $q(0)=1$ and $\ES q=A_k(S)$.
+\end{lemma}
+\begin{proof}
+Let $A=A_k(S)$, and let $K'$ be the convex hull of the points $(u(z),\mathbf 1[z=0])$, with $u$ and $v$ as in Section~\ref{sec:red}. The point $(v,A)$ lies in the closure of $K'$, but not in the interior, since no admissible law gives more than $A$ to $0$. So there is a supporting hyperplane: there are a number $\mu$ and a polynomial $h$ of degree at most $k$, not both zero, with $\mu\mathbf 1[z=0]\le h(z)$ on $\NN$ and $\ES h=\mu A$. The mean of the inequality is $\mu e^{-S}\le\mu A$. As $A>e^{-S}$, $\mu\ge0$. If $\mu=0$, then $h\ge0$ on $\NN$ and $\ES h=0$, so $h=0$, a contradiction. So we may take $\mu=1$. Then $h(0)\ge1$. If $h(0)>1$, weak duality for $h/h(0)$ gives $A\le A/h(0)<A$. So $h(0)=1$, and $q=h$.
+\end{proof}
+
+As in Section~\ref{sec:four}, the lemma implies that $\PP(\text{no }X_i)<A_k(T)$ for every finite family as in Theorem~\ref{thm:red}(a), and therefore \eqref{question} with $c=c_k$ is strict for all $k\ge2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}, $k=2m$]
+Let $A=A_{2m}(S)$ and $q$ as in Lemma~\ref{dual}.
+
+\emph{An extremal law.} Let $Z_t$ be admissible with $\PP(Z_t=0)\to A$. As $\EE Z_t=S$, a subsequence converges in law to some $Z_0$ on $\NN$, and $\PP(Z_0=0)=A$. From $\EE q(Z_t)=A$ we get $\EE[q(Z_t);Z_t>0]\to0$. So $Z_0$ lives on $\{0\}\cup W$, where $W$ is the finite set of positive integers $z$ with $q(z)=0$. The moments of order $2m$ of the $Z_t$ are bounded. So the lower ones converge, and $\EE(Z_0)_j=S^j$ for $j<2m$.
+
+\emph{Covering by pairs.} Let $b,b+1,\dots,b'$ be a maximal run of consecutive integers in $W$, and $\ell$ its length. We have $q(b-1)>0$ and $q(b'+1)>0$; for $b=1$ this uses $q(0)=1$. So the number of zeros of $q$ in the open interval $(b-1,b'+1)$, counted with multiplicity, is even, and it is at least $\ell$. Cover the run by $\lceil\ell/2\rceil$ pairs $\{a,a+1\}$, starting with $a=b$. If $\ell$ is odd, the last pair contains $b'+1$. The next run starts at $b'+2$ or later. So the pairs of all runs are disjoint, and $q$ has at least two zeros for each pair. Let $d$ be the number of all pairs. Then $2d\le2m$.
+
+\emph{There are exactly $m$ pairs.} Let $r$ be the product \eqref{ra} for these $d$ pairs. Suppose $d<m$. The polynomial $zr(z)$ has degree $2d+1<2m$, so $\ES[Zr(Z)]=\EE[Z_0r(Z_0)]=0$. But $zr(z)\ge0$ on $\NN$, and it is not zero everywhere. This is a contradiction. So $d=m$.
+
+\emph{Conclusion.} Now $q$ has degree $2m$. From $\EE q(Z_0)=\PP(Z_0=0)=A=\ES q$, and since the moments of lower order agree, we get $\EE(Z_0)_{2m}=S^{2m}$. So $Z_0$ is admissible, and $\ES r=\EE r(Z_0)=\PP(Z_0=0)=A$. By weak duality $A\le\ES r_a$ for all $a$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pairs}, $k=2m+1$]
+Clearly $A_{2m+1}\le A_{2m}$. Let $Z_0$ and $r$ be as above. The polynomial $zr(z)$ has degree $2m+1$ and a positive leading coefficient, and $\ES[Zr(Z)]>0=\EE[Z_0r(Z_0)]$. The moments up to order $2m$ agree. So $\EE(Z_0)_{2m+1}<S^{2m+1}$. Let $q$ be the polynomial of Lemma~\ref{dual} for $2m+1$. Its coefficient of $z^{2m+1}$ is not negative, because $q\ge0$ on $\NN$. So $A_{2m+1}(S)=\ES q\ge\EE q(Z_0)\ge\PP(Z_0=0)=A_{2m}(S)$.
+\end{proof}
+
+\textbf{The infimum over $S$ is attained} for $k\ge2$. By Theorem~\ref{thm:pairs}, $A_k$ is a minimum of polynomials in $S$, so $(1-A_k(S))/(1-e^{-S})$ is lower semicontinuous. It tends to $1$ for $S\to0$, since $A_k\le A_2\le1-S+\frac{S^2}2$ (pair $\{1,2\}$), and for $S\to\infty$, since $A_k\le\frac1{1+S}$. It is always less than $1$. So it has a minimum. For $k=4$ the minimum is only at $S=2$, because the estimates in Section~\ref{sec:four} are strict elsewhere.
+
+\textbf{Small and large $S$.} Let $k=2m$, and use the pairs $\{1,2\},\{3,4\},\dots,\{k-1,k\}$. Their product is $r(z)=\prod_{i\le k}(1-\frac zi)=\binom{z-1}k$ for $z\ge1$. By $\binom{z-1}k\le\binom zk$ for $z>k$, and since $r(k)=0$,
+\begin{equation}\label{small}
+A_k(S)-e^{-S}\le\sum_{z>k}w_S(z)\binom zk=\frac{S^k}{k!}-\frac{S^k}{k!}e^{-S}=\frac{S^k}{k!}\,(1-e^{-S}).
+\end{equation}
+So $\frac{1-A_k(S)}{1-e^{-S}}\ge1-\frac{S^k}{k!}$. For large $S$, Lemma~\ref{square} is good enough. Only a bounded interval of $S$ is left. There it is enough to give finitely many intervals and for each of them one test polynomial.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{r|l|l|c|c|l}
+$k$&$c_k=c_{k+1}$&certified&$S$&$(1-c_k)\varphi^k$&first elements of the pairs\\ \hline
+\rule{0pt}{2.5ex}$2$&$2/(3(1-e^{-2}))=0.7710117618\ldots$&by hand, Lean \cite{page}&$2$&$0.599$&$2$\\
+$4$&$4/(5(1-e^{-2}))=0.9252141141\ldots$&by hand, Lean&$2$&$0.513$&$1,4$\\
+$6$&$0.9735080899\ldots$&by program&$3.11714$&$0.475$&$2,4,8$\\
+$8$&$0.9899648256\ldots$&by program&$4.14377$&$0.471$&$2,4,7,12$\\
+$10$&$0.9964380603\ldots$&by program&$5.23808$&$0.438$&$2,4,7,11,15$\\
+$12$&$0.9987068357\ldots$&by program&$6.29164$&$0.416$&$1,4,7,10,14,19$\\
+$14$&$0.9995181818\ldots$&by program&$7.25590$&$0.406$&$1,4,7,10,14,18,23$\\
+$16$&$0.9998162498\ldots$&by program&$7.99332$&$0.406$&$1,4,7,9,13,16,20,26$\\
+$18$&$0.9999317236\ldots$&by program&$9.07293$&$0.395$&$1,4,7,9,12,16,20,24,30$
+\end{tabular}
+\caption{The constants for $k\le19$. The dots mean that the decimals are cut off, not rounded. ``By program'': $c_k$ lies between the ten decimals shown and the same number plus $10^{-10}$. This is proved by \file{check/check.py} with exact rational numbers, and with rigorous rounding for $e^{-S}$. The last three columns are not certified. They show where the bound was found, rounded. At this point one pair can often be exchanged for another one without changing $\ES r_a$ visibly.}\label{tab}
+\end{table}
+
+For $k\ge6$ we do not know a closed form. For $k=6$ the best $S$ seems to be a point where one weight of the extremal law becomes zero. Then $Z$ lives on $\{0,2,4,5,8,9\}$, and $S=3.117135\ldots$ is the only real root of $S^5-13S^4+82S^3-306S^2+672S-672$. We have not proved that this is the best $S$.
+
+\section{The golden ratio}\label{sec:golden}
+In this section we prove Theorem~\ref{thm:golden}. The function $\ell$ below is not new. It is a limit of a rate function of Chen, see Section~\ref{sec:prior}. Our proof is independent of that paper. We need estimates that are uniform in $s=S/k$, and an exact limit $n\to\infty$ first.
+
+As $c_{2m+1}=c_{2m}$, we may assume that $k=2m$ is even. As $c_k<1$ for all $k$, we may assume that $k$ is large. Constants in $O(\cdot)$ do not depend on $k$ and $s$. By Theorem~\ref{thm:red}
+\begin{equation}\label{quot}
+1-c_k=\sup_{S>0}\frac{A_k(S)-e^{-S}}{1-e^{-S}} .
+\end{equation}
+For $0<s\le\frac12$ let $\alpha=1-2s$, $\beta=1+2s$ and
+\[
+\ell(s)=-s-\arcosh\frac1{2s}+\sqrt{1-4s^2},\qquad\ell'(s)=-1+\frac{\sqrt{1-4s^2}}s .
+\]
+The derivative decreases and vanishes where $1-4s^2=s^2$, that is at $s^*=1/\sqrt5$. There $\arcosh\frac{\sqrt5}2=\ln\bigl(\frac{\sqrt5}2+\frac12\bigr)=\ln\varphi$, so $\max\ell=\ell(s^*)=-\ln\varphi$. This is where the golden ratio comes from. Also $\ell(\frac12)=-\frac12<-\ln\varphi=-0.4812\ldots$
+
+\textbf{Step 1: a measure.} Let $Y=1+2s\cos\Theta$ with $\Theta$ uniform on $[0,\pi]$. Let $\nu$ be the mean of the Lebesgue measures on the intervals $[0,Y]$. It has mass $\EE Y=1$ and the density $\PP(Y\ge x)$, which is $1$ on $[0,\alpha]$, decreases on the \emph{band} $[\alpha,\beta]$ and is $0$ beyond. Let $U(x)=\int\ln|x-t|\,d\nu(t)$ and
+\[
+G(x)=x\ln\frac sx+x-s+U(x)-U(0)\quad(x>0),\qquad G(0)=-s .
+\]
+For $x\ge0$ we have $U(x)=\EE\int_0^Y\ln|x-t|\,dt=\EE\bigl[x\ln x-(x-Y)\ln|x-Y|-Y\bigr]$. So $U$ is continuous, with the derivative $\ln x-\EE\ln|x-Y|$ for $x>0$. By the classical integral $\frac1\pi\int_0^\pi\ln|2w-2\cos\theta|\,d\theta=\arcosh\max(|w|,1)$ we get $\EE\ln|x-Y|=\ln s+\arcosh\max\bigl(\frac{|x-1|}{2s},1\bigr)$. Hence
+\[
+G'(x)=-\arcosh\max\Bigl(\frac{|x-1|}{2s},1\Bigr).
+\]
+So $G$ decreases on $[0,\alpha]$, is constant on the band, and decreases on $[\beta,\infty)$. On the band its value is
+\[
+-s-\int_0^\alpha\arcosh\frac{1-x}{2s}\,dx=-s-\Bigl[y\arcosh\frac y{2s}-\sqrt{y^2-4s^2}\Bigr]_{y=2s}^{1}=\ell(s).
+\]
+Therefore $G\ge\ell(s)$ on $[0,\beta]$ and $G\le\ell(s)$ on $[\alpha,\infty)$.
+
+\textbf{Step 2: integers.} Let $S=sk$ and $N(y)=k\nu([0,y/k])$. The function $N$ has slope at most $1$, it increases strictly from $0$ to $k$ on $[0,\beta k]$, and $N(y)=y$ for $y\le\alpha k$. Let $N(t_i)=2i-1$ and $a_i=\lfloor t_i\rfloor$ for $i=1,\dots,m$. Since $t_1\ge1$ and $t_{i+1}-t_i\ge2$, we have $a_1\ge1$ and $a_{i+1}\ge a_i+2$. Let $W$ be the set of the $k$ integers $a_i,a_i+1$, and $n(y)$ the number of $x\in W$ with $x\le y$.
+\begin{itemize}
+\item $|n(y)-N(y)|\le2$ for all $y\ge0$. If $t_i\le y<t_{i+1}$, then both numbers are in $[2i-1,2i+1]$. If $y<t_1$, both are in $[0,1]$. If $y\ge t_m$, both are in $[k-1,k]$.
+\item Every integer $z\ge1$ outside $W$ is larger than $\alpha k$. For $2i-1\le\alpha k$ we have $t_i=2i-1$. So $W$ contains $1,\dots,2I$, where $I$ is the largest such $i$, and $2I+1>\alpha k$.
+\end{itemize}
+
+\textbf{Step 3: products.} \emph{For integers $0\le z\le8k$ and $0.2\le s\le\frac12$ we have}
+\[
+\sum_{x\in W,\,x\ne z}\ln|z-x|=k\ln k+kU(z/k)+O(\ln k).
+\]
+Let $h(y)=\ln\max(|z-y|,1)$. The sum is $\int h\,dn$. On $[0,2k+2]$, which contains $W$ and the support of $dN$, the total variation of $h$ is $O(\ln k)$. The function $n-N$ vanishes at both ends and is at most $2$ in absolute value. So $|\int h\,dn-\int h\,dN|=|\int(n-N)\,dh|=O(\ln k)$. Next, $0\le\int(h(y)-\ln|z-y|)\,dN(y)\le\int_{-1}^1\ln\frac1{|t|}\,dt=2$, as $N$ has slope at most $1$. Finally $\int\ln|z-y|\,dN(y)=k\ln k+kU(z/k)$. This proves the claim.
+
+Take the claim for $z$ and for $0$, and Stirling's formula in the form $\ln z!=z\ln z-z+O(\ln k)$ for $1\le z\le8k$. We get for these $z$
+\begin{equation}\label{prod}
+\ln\Bigl(w_S(z)\prod_{x\in W,\,x\ne z}|z-x|\Big/\prod_{x\in W}x\Bigr)=kG(z/k)+O(\ln k).
+\end{equation}
+
+\textbf{Step 4: the upper bound for $1-c_k$.} Let $r$ be the product \eqref{ra} for the pairs of Step 2, with $0.2\le s\le\frac12$. For $1\le z\le8k$ either $r(z)=0$, or $z\notin W$ and $z>\alpha k$. In the second case \eqref{prod} and $G\le\ell(s)$ give $w_S(z)r(z)\le e^{k\ell(s)}k^{O(1)}$. For $z\ge8k$ the quotient of consecutive terms is
+\[
+\frac S{z+1}\prod_{x\in W}\Bigl(1+\frac1{z-x}\Bigr)\le\frac1{16}\,e^{k/(6k-1)}<\frac12 .
+\]
+So $A_k(sk)-e^{-sk}\le\sum_{z\ge1}w_S(z)r(z)\le e^{k\ell(s)}k^{O(1)}\le\varphi^{-k}k^{O(1)}$. Now consider the quotient in \eqref{quot}.
+\begin{itemize}
+\item $0.2k\le S\le k/2$: the denominator is at least $1-e^{-0.4}$. So the quotient is at most $\varphi^{-k}k^{O(1)}$.
+\item $S\ge k/2$: as $A_k\le1$, the quotient is at most $A_k(S)\le A_k(k/2)\le e^{-k/2}+e^{k\ell(1/2)}k^{O(1)}=e^{-k/2}k^{O(1)}$, and $e^{-1/2}=0.6065\ldots<\varphi^{-1}=0.6180\ldots$
+\item $S\le0.2k$: by \eqref{small} the quotient is at most $S^k/k!\le(eS/k)^k\le(0.2e)^k<0.55^k$.
+\end{itemize}
+
+\textbf{Step 5: the lower bound for $1-c_k$.} Let $s=s^*$, $S=k/\sqrt5$, and $W$ as in Step 2. Let $x'=\max W+1$ and $X=W\cup\{x'\}$. This is a set of $k+1$ positive integers, all at most $\beta k+2$. For $x\in X$ let $L_x=\prod_{y\in X,\,y\ne x}\frac y{y-x}$. By Lagrange's formula $r(0)=\sum_{x\in X}L_xr(x)$ for all polynomials $r$ of degree at most $k$. Let $f(0)=1$, $f(x)=-L_x$ for $x\in X$, and $f=0$ elsewhere. Then $\sum_zf(z)r(z)=0$ for these $r$. Let $\eps=\min_{x\in X}w_S(x)/|L_x|$. Then $w_S+\eps f$ is nonnegative, so it is an admissible law, and $A_k(S)\ge e^{-S}+\eps$.
+
+The number $w_S(x)/|L_x|$ is the one in \eqref{prod} for $z=x$, up to the factor $|x-x'|\,x/x'$ if $x\in W$, and exactly if $x=x'$. This factor changes the logarithm by $O(\ln k)$. So $\ln(w_S(x)/|L_x|)=kG(x/k)+O(\ln k)$. For $x\le\beta k$ we have $G(x/k)\ge\ell(s^*)$. For $\beta k<x\le\beta k+2$ we have $G(x/k)\ge\ell(s^*)-O(1/k)$, since $G'$ is bounded there. So $\eps\ge e^{k\ell(s^*)}k^{-O(1)}=\varphi^{-k}k^{-O(1)}$, and $1-c_k\ge A_k(S)-e^{-S}\ge\eps$ by \eqref{quot}.\qed
+
+That $Z$ is an integer matters. Lemma~\ref{square} alone gives only the weaker upper bound $2^{-k/2}k^{O(1)}$ for $1-c_k$. We do not know the power of $k$ in Theorem~\ref{thm:golden}. The numbers in Table~\ref{tab} suggest that it is small.
+
+\section{Earlier work}\label{sec:prior}
+\textbf{Equal probabilities.} Let $M(n,k,p)$ be the largest probability that $n$ bits are all $1$, if they are $k$-wise independent and each is $1$ with probability $p$. In our language the bits are the complements of the events, $p=1-p_i$. By Remark~(1) in Section~\ref{sec:red}, $A_k(S)=\lim_nM(n,k,1-S/n)$. So the following known facts have limits that we use or prove again.
+\begin{itemize}
+\item \emph{Pairs.} The structure by pairs of consecutive integers is classical: A.~Pr\'ekopa \cite{P} and E.~Boros and A.~Pr\'ekopa \cite{BP}, for arbitrary given moments; see Theorem~2.2 in \cite{PYY} and Theorem~3.3 in \cite{BEKK}. Theorem~\ref{thm:pairs} is its form for the Poisson moments on all of $\NN$.
+\item \emph{From $2m$ to $2m+1$.} $M(n,k,p)=pM(n-1,k-1,p)$ for odd $k$ is (1.1) in R.~Peled, A.~Yadin and A.~Yehudayoff \cite{PYY}. They credit it to I.~Benjamini, O.~Gurel-Gurevich and R.~Peled \cite{BGP}.
+\item \emph{Lemma~\ref{square}} is the limit of $M(n,k,p)\le p^n/\PP(\mathrm{Bin}(n,1-p)\le k/2)$ \cite[Theorem~23]{BGP}. The function $A_2$ is the limit of \cite[Proposition~25]{BGP}.
+\item \emph{Small $S$.} D.~Berend, P.~A.~Ernst, A.~Kontorovich and R.~Kumar \cite{BEKK} give $M$ exactly for $p$ near $0$ and near $1$. For even $k\ge4$ their Theorems 2.3 and 2.7 become $A_k(S)=\sum_{j\le k}(-S)^j/j!$ for $S\le1$, and this plus $2S^{k-1}(1-S)/(k+1)!$ for $1\le S\le2$. So $A_4$ on $[0,2]$, and the value $A_4(2)=\frac15$, are limits of their formulas.
+\item \emph{Size and rate.} S.~Chen \cite{Ch} found, on 19 December 2026, the value of $M(n,k,p)$ up to a universal factor for all $n,k,p$. For fixed $p>\frac12$ and $k/n\to1-\delta$ the paper also gives the exponential rate $I_p(\delta)$ of the excess $M(n,k,p)/p^n-1$ over independence. Our function is a limit of this rate: with $\alpha=k/n$ and $1-p=s\alpha$, $\ell(s)=-s-\lim_{\alpha\to0}I_p(1-\alpha)/\alpha$. So in Theorem~\ref{thm:golden} the rate for equal $p_i$ is not new. What is different here: this rate is for fixed $p$, and the paper does not treat unions or a comparison with $1-\prod(1-p_i)$; we let $n\to\infty$ first, so $p\to1$, prove an estimate that is uniform in $s$, allow different $p_i$, and take the maximum over $s$, which gives the golden ratio. A Lean project by A.~Sinha \cite{Si}, one day later, also treats equal $p$, with a universal factor and an exponential rate for fixed $p$.
+\end{itemize}
+\textbf{Different probabilities.} A.~Gupta, J.~Hu, G.~Kehne and R.~Levin \cite[Lemma~A.5]{GHKL} prove, for even $t$ and $t$-wise independent events with $S=\sum p_i\le1$, that the union has probability at least $\sum_{j=1}^t(-1)^{j-1}S^j/j!$. They use it for contention resolution, and they also give matching examples for $S=1$. T.~Rudd \cite[Theorem~1]{Ru} bounds $|\EE\prod Y_i-\prod\EE Y_i|$ for $k$-wise independent $Y_i$ in the unit disc by $(Cv/k)^{\lfloor k/2\rfloor}$, where $v\le k$ is the sum of the variances and $C$ is not specified. With $Y_i=1-X_i$ this bounds the difference between our two probabilities. It is a bound for the difference, not for the quotient, and it does not give the constants $c_k$. How far two union probabilities can differ if all intersections of few events agree, without any independence, is the question of approximate inclusion-exclusion (N.~Linial and N.~Nisan, Combinatorica 10, 1990, 349--365, not read); \cite{Si} has a section on it.
+
+\textbf{What we did not find elsewhere:} the reduction for different $p_i$ and all $S$, the value of $c_4=c_5$, the numbers in Table~\ref{tab} for $k\ge6$, and Theorem~\ref{thm:golden} as a statement on unions.
+
+\textbf{What was read.} We have read the relevant parts of \cite{CGLW,Ko,PYY,BGP,BEKK,GHKL}, that is the statements that we cite and their context, and Sections 1, 2, 8 and 11 of \cite{Ch}. We have not checked the proofs in \cite{Ch}. Of \cite{Ru} we read the introduction and the main statements, of \cite{Si} the description and the list of the theorems. The papers \cite{P,BP} were not read; we cite them after \cite{PYY,BEKK}. We know only the abstracts of further recent work on the optimal pairs for equal $p$ by R.~Hermann (arXiv 2609.25595), I.~Osmonaj (doi 10.5281/zenodo.25167832), Z.~He (doi 10.5281/zenodo.24803546) and A.~Romman (doi 10.5281/zenodo.25175529). T.~H.~Spencer, \emph{Generalized Bonferroni inequalities} (J. Appl. Probab. 31, 1994), was not read. The search on 23 and 24 December 2026 was limited: a few queries in DataCite, in zbMATH (only one of them was answered) and on the web, and public lists of other projects. If you know an earlier proof, please tell us through the repository.
+
+\section{Programs, Lean, and status}\label{sec:status}
+\begingroup\small
+\emph{Programs.} \file{check/check.py} tests all statements and runs in a few seconds. It checks the examples by summing over all outcomes, solves linear programmes over all $2^n$ outcomes exactly ($n\le6$, different $p_i$), checks the numbers in Section~\ref{sec:four} with rigorous rounding, and tests the steps of Section~\ref{sec:golden} with floating point numbers up to $k=320$. Planted errors must be found. Only the lines ``by program'' in Table~\ref{tab} depend on it.
+
+\emph{Lean.} \file{lean/KWiseUnion.lean} proves in Lean~4 with Mathlib: the inequality $\PP(\text{no }X_i)<\EE_Tq$ for all $k$, all $p_i<1$ (not all $0$) and all test polynomials that are positive for large $z$; the strict inequality for $c_4$; the example with $5$-wise independent events for all $n\ge6$; and that $c_4$ is the largest constant for $k=4$ and for $k=5$. The proof of the first statement is the one in Remark~(3). Not in Lean: Theorem~\ref{thm:red}(b), Theorem~\ref{thm:pairs}, the table and Theorem~\ref{thm:golden}. The case $k=2,3$ is in the Lean file of \cite{page}.
+
+\emph{Open.} A closed form for $c_6$; the power of $k$ in Theorem~\ref{thm:golden}; the best constant for each fixed $n$.
+
+\emph{Status and use of AI.} The proofs, the programs, the search for earlier work and the writing were done by AI agents (Claude models, Anthropic). One session found the results and wrote notes. A second session refereed the notes, proved every step again, found no gap in the four theorems, corrected one side remark, and added most of the credits in Section~\ref{sec:prior}. The session that wrote this paper proved every step again. It changed the proofs in Section~\ref{sec:four} for $S\le2$ and Step~1 in Section~\ref{sec:golden}, and it added the explicit example, the certified table, the Lean file and the references \cite{Ru,Si}. Another session refereed this text, the Lean statements and the table, with its own programs. It found no gap. Its corrections are included here: edge cases, credit, one side remark and two lines of the check program. No human expert has checked this work, and it is not peer reviewed.
+\par\endgroup
+
+\begin{thebibliography}{99}\raggedright\small
+\bibitem{BGP} I. Benjamini, O. Gurel-Gurevich, R. Peled, \emph{On $k$-wise independent distributions and Boolean functions}, preprint, 2012, \href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261}.
+\bibitem{BEKK} D. Berend, P. A. Ernst, A. Kontorovich, R. Kumar, \emph{Exact expressions for the maximal probability that all $k$-wise independent bits are $1$}, J. Theoret. Probab. \textbf{39} (2026), article 58, \href{https://doi.org/10.1007/s10959-026-01487-4}{doi:10.1007/s10959-026-01487-4}. Read and cited as \href{https://arxiv.org/abs/2407.18688v1}{arXiv:2407.18688v1}.
+\bibitem{BP} E. Boros, A. Pr\'ekopa, \emph{Closed form two-sided bounds for probabilities that at least $r$ and exactly $r$ out of $n$ events occur}, Math. Oper. Res. \textbf{14} (1989), 317--342. Cited after \cite{PYY,BEKK}, not read.
+\bibitem{CGLW} I. Caragiannis, N. Gravin, P. Lu, Z. Wang, \emph{Relaxing the independence assumption in sequential posted pricing, prophet inequality, and random bipartite matching}, WINE 2021, 131--148, \href{https://doi.org/10.1007/978-3-030-94676-0_8}{doi:10.1007/978-3-030-94676-0\_8}.
+\bibitem{Ch} S. Chen, \emph{The all-ones probability under limited independence}, preprint, 19 December 2026, \href{https://doi.org/10.5281/zenodo.25415670}{doi:10.5281/zenodo.25415670}.
+\bibitem{GHKL} A. Gupta, J. Hu, G. Kehne, R. Levin, \emph{Pairwise-independent contention resolution}, preprint, 2024, \href{https://arxiv.org/abs/2406.15876}{arXiv:2406.15876}.
+\bibitem{Ko} A. Kontorovich, \emph{Decoupling maximal inequalities}, preprint, 2023, \href{https://arxiv.org/abs/2302.14150}{arXiv:2302.14150}.
+\bibitem{page} F. Norris, \emph{The sharp constant in a union inequality for pairwise independent events}, web page with a Lean file, December 2026, folder \file{research/pairwise-independent-union-constant} in \url{https://github.com/12fn/open-math-progress}.
+\bibitem{PYY} R. Peled, A. Yadin, A. Yehudayoff, \emph{The maximal probability that $k$-wise independent bits are all $1$}, Random Structures Algorithms \textbf{38} (2011), 502--525; \href{https://arxiv.org/abs/0801.0059}{arXiv:0801.0059}.
+\bibitem{P} A. Pr\'ekopa, \emph{Boole--Bonferroni inequalities and linear programming}, Oper. Res. \textbf{36} (1988), 145--162. Cited after \cite{PYY}, not read.
+\bibitem{Ru} T. Rudd, \emph{Sharp product bounds under limited independence and a distance-five threshold for quantum codes}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25442404}{doi:10.5281/zenodo.25442404}.
+\bibitem{Si} A. Sinha, \emph{The all-ones probability under limited independence and sharp approximation of AND (Lean 4 formalization)}, software, December 2026, \href{https://doi.org/10.5281/zenodo.25436811}{doi:10.5281/zenodo.25436811}.
+\end{thebibliography}
+\end{document}

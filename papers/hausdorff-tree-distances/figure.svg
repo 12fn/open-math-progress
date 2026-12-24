@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 225" width="900" height="225" font-family="sans-serif" fill="#222">
+<rect width="100%" height="100%" fill="#fff"/>
+<g stroke="#222" stroke-width="2.2" stroke-linecap="round">
+<line x1="57" y1="124.5" x2="40" y2="150"/>
+<line x1="57" y1="124.5" x2="74" y2="150"/>
+<line x1="74" y1="99" x2="57" y2="124.5"/>
+<line x1="74" y1="99" x2="108" y2="150"/>
+<line x1="91" y1="73.5" x2="74" y2="99"/>
+<line x1="91" y1="73.5" x2="142" y2="150"/>
+<line x1="232" y1="124.5" x2="215" y2="150"/>
+<line x1="232" y1="124.5" x2="249" y2="150"/>
+<line x1="266" y1="73.5" x2="232" y2="124.5"/>
+<line x1="266" y1="73.5" x2="283" y2="150"/>
+<line x1="266" y1="73.5" x2="317" y2="150"/>
+<circle cx="266" cy="73.5" r="5"/>
+<line x1="442" y1="124.5" x2="425" y2="150"/>
+<line x1="442" y1="124.5" x2="459" y2="150"/>
+<line x1="459" y1="99" x2="442" y2="124.5"/>
+<line x1="459" y1="99" x2="493" y2="150"/>
+<line x1="476" y1="73.5" x2="459" y2="99"/>
+<line x1="476" y1="73.5" x2="527" y2="150"/>
+<line x1="607" y1="124.5" x2="590" y2="150"/>
+<line x1="607" y1="124.5" x2="624" y2="150"/>
+<line x1="624" y1="99" x2="607" y2="124.5"/>
+<line x1="624" y1="99" x2="658" y2="150"/>
+<line x1="641" y1="73.5" x2="624" y2="99"/>
+<line x1="641" y1="73.5" x2="692" y2="150"/>
+<line x1="772" y1="124.5" x2="755" y2="150"/>
+<line x1="772" y1="124.5" x2="789" y2="150"/>
+<line x1="840" y1="124.5" x2="823" y2="150"/>
+<line x1="840" y1="124.5" x2="857" y2="150"/>
+<line x1="806" y1="73.5" x2="772" y2="124.5"/>
+<line x1="806" y1="73.5" x2="840" y2="124.5"/>
+<line x1="371" y1="25" x2="371" y2="205" stroke="#aaa" stroke-width="1"/>
+</g>
+<text x="40" y="172" font-size="17" text-anchor="middle">a</text>
+<text x="74" y="172" font-size="17" text-anchor="middle">b</text>
+<text x="108" y="172" font-size="17" text-anchor="middle">c</text>
+<text x="142" y="172" font-size="17" text-anchor="middle">d</text>
+<text x="91.0" y="42" font-size="19" text-anchor="middle" font-weight="bold">A</text>
+<text x="91.0" y="205" font-size="15" text-anchor="middle">binary</text>
+<text x="215" y="172" font-size="17" text-anchor="middle">a</text>
+<text x="249" y="172" font-size="17" text-anchor="middle">c</text>
+<text x="283" y="172" font-size="17" text-anchor="middle">b</text>
+<text x="317" y="172" font-size="17" text-anchor="middle">d</text>
+<text x="266.0" y="42" font-size="19" text-anchor="middle" font-weight="bold">B</text>
+<text x="266.0" y="205" font-size="15" text-anchor="middle">one unresolved node</text>
+<text x="425" y="172" font-size="17" text-anchor="middle">a</text>
+<text x="459" y="172" font-size="17" text-anchor="middle">c</text>
+<text x="493" y="172" font-size="17" text-anchor="middle">b</text>
+<text x="527" y="172" font-size="17" text-anchor="middle">d</text>
+<text x="476.0" y="42" font-size="19" text-anchor="middle" font-weight="bold">R1</text>
+<text x="476.0" y="205" font-size="15" text-anchor="middle">distance 1 from A</text>
+<text x="590" y="172" font-size="17" text-anchor="middle">a</text>
+<text x="624" y="172" font-size="17" text-anchor="middle">c</text>
+<text x="658" y="172" font-size="17" text-anchor="middle">d</text>
+<text x="692" y="172" font-size="17" text-anchor="middle">b</text>
+<text x="641.0" y="42" font-size="19" text-anchor="middle" font-weight="bold">R2</text>
+<text x="641.0" y="205" font-size="15" text-anchor="middle">distance 3 from A</text>
+<text x="755" y="172" font-size="17" text-anchor="middle">a</text>
+<text x="789" y="172" font-size="17" text-anchor="middle">c</text>
+<text x="823" y="172" font-size="17" text-anchor="middle">b</text>
+<text x="857" y="172" font-size="17" text-anchor="middle">d</text>
+<text x="806.0" y="42" font-size="19" text-anchor="middle" font-weight="bold">R3</text>
+<text x="806.0" y="205" font-size="15" text-anchor="middle">distance 3 from A</text>
+</svg>

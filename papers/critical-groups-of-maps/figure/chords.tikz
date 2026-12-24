@@ -1,0 +1,50 @@
+% written by figure/figure.py
+\definecolor{cdbe7f5}{HTML}{DBE7F5}
+\definecolor{ceef3fa}{HTML}{EEF3FA}
+\definecolor{cffffff}{HTML}{FFFFFF}
+\definecolor{c8a8a8a}{HTML}{8A8A8A}
+\definecolor{cb5361c}{HTML}{B5361C}
+\definecolor{c1f5fa8}{HTML}{1F5FA8}
+\begin{tikzpicture}[x=0.0165cm,y=-0.0165cm]
+\draw[line width=0.72pt] (112.0,118.0) circle[radius=82];
+\draw[c1f5fa8,line width=1.35pt] (71.0,47.0) -- (153.0,189.0);
+\node[font=\small,inner sep=0pt,text=c1f5fa8] at (63.5,34.0) {$a$};
+\node[font=\small,inner sep=0pt,text=c1f5fa8] at (160.5,202.0) {$a$};
+\draw[cb5361c,line width=1.35pt] (153.0,47.0) -- (71.0,189.0);
+\node[font=\small,inner sep=0pt,text=cb5361c] at (160.5,34.0) {$b$};
+\node[font=\small,inner sep=0pt,text=cb5361c] at (63.5,202.0) {$b$};
+\draw[c8a8a8a,line width=1.35pt] (194.0,118.0) -- (30.0,118.0);
+\node[font=\small,inner sep=0pt,text=c8a8a8a] at (209.0,118.0) {$c$};
+\node[font=\small,inner sep=0pt,text=c8a8a8a] at (15.0,118.0) {$c$};
+\draw[c8a8a8a,line width=0.99pt] (284.0,70.0) -- (242.0,140.0);
+\draw[c8a8a8a,line width=0.99pt] (326.0,140.0) -- (242.0,140.0);
+\draw[c8a8a8a,line width=0.99pt] (326.0,140.0) -- (284.0,70.0);
+\draw[fill=black,line width=0.72pt] (242.0,140.0) circle[radius=5];
+\node[font=\small,inner sep=0pt] at (226.0,148.0) {$a$};
+\draw[fill=black,line width=0.72pt] (284.0,70.0) circle[radius=5];
+\node[font=\small,inner sep=0pt] at (284.0,52.0) {$b$};
+\draw[fill=black,line width=0.72pt] (326.0,140.0) circle[radius=5];
+\node[font=\small,inner sep=0pt] at (342.0,148.0) {$c$};
+\node[font=\small,inner sep=0pt] at (284.0,176.0) {crossing pairs};
+\node[font=\small,inner sep=0pt] at (198.0,236.0) {$K=\mathbb Z/2\oplus\mathbb Z/2$, four quasi-trees};
+\draw[line width=0.72pt] (512.0,118.0) circle[radius=82];
+\draw[c1f5fa8,line width=1.35pt] (471.0,47.0) -- (594.0,118.0);
+\node[font=\small,inner sep=0pt,text=c1f5fa8] at (463.5,34.0) {$a$};
+\node[font=\small,inner sep=0pt,text=c1f5fa8] at (609.0,118.0) {$a$};
+\draw[cb5361c,line width=1.35pt] (553.0,47.0) -- (471.0,189.0);
+\node[font=\small,inner sep=0pt,text=cb5361c] at (560.5,34.0) {$b$};
+\node[font=\small,inner sep=0pt,text=cb5361c] at (463.5,202.0) {$b$};
+\draw[c8a8a8a,line width=1.35pt] (553.0,189.0) -- (430.0,118.0);
+\node[font=\small,inner sep=0pt,text=c8a8a8a] at (560.5,202.0) {$c$};
+\node[font=\small,inner sep=0pt,text=c8a8a8a] at (415.0,118.0) {$c$};
+\draw[c8a8a8a,line width=0.99pt] (684.0,70.0) -- (642.0,140.0);
+\draw[c8a8a8a,line width=0.99pt] (726.0,140.0) -- (684.0,70.0);
+\draw[fill=black,line width=0.72pt] (642.0,140.0) circle[radius=5];
+\node[font=\small,inner sep=0pt] at (626.0,148.0) {$a$};
+\draw[fill=black,line width=0.72pt] (684.0,70.0) circle[radius=5];
+\node[font=\small,inner sep=0pt] at (684.0,52.0) {$b$};
+\draw[fill=black,line width=0.72pt] (726.0,140.0) circle[radius=5];
+\node[font=\small,inner sep=0pt] at (742.0,148.0) {$c$};
+\node[font=\small,inner sep=0pt] at (684.0,176.0) {crossing pairs};
+\node[font=\small,inner sep=0pt] at (598.0,236.0) {$K=\mathbb Z/3$, three quasi-trees};
+\end{tikzpicture}

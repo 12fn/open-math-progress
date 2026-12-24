@@ -1,0 +1,9 @@
+k=2: false -, open -, true from 6
+k=3: false -, open -, true from 8
+k=4: false [10], open 11..17, true from 18
+k=5: false [12], open 13..22, true from 23
+k=6: false [14, 15], open 16..47, true from 48
+k=7: false [16, 17, 18], open 19..55, true from 56
+k=8: false [18, 19, 20], open 21..63, true from 64
+k=9: false [20, 21, 22, 23], open 24..71, true from 72
+k=10: false [22, 23, 24, 25, 26], open 27..79, true from 80

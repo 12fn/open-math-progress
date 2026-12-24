@@ -1,0 +1,441 @@
+\documentclass{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\xb}{\bar x}
+
+\title[Stable equilibria and eight-cycles]{Stable equilibria and eight-cycles:\\ conjectures of Amleh and Drymonis on a rational recurrence}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/stable-equilibria-and-eight-cycles}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+In 2016 Amleh and Drymonis stated three conjectures and an open problem on the recurrence
+$x_{n+1}=(\alpha x_n+\beta x_nx_{n-1}+\gamma x_{n-1})x_n/(Ax_n+Bx_nx_{n-1}+Cx_{n-1})$ with positive initial values. Conjecture 4.1 says that for seven types of it a locally asymptotically stable equilibrium attracts all solutions. We show that this is true for one type, and false for the other six for some parameters: there is also an attracting cycle of eight numbers. A small example is $x_{n+1}=(2000x_n+x_{n-1})x_n/(x_nx_{n-1}+200x_{n-1})$ with $x_{-1}=2$, $x_0=100$. The cycles come from an area-preserving limit, May's host-parasitoid equation. Conjecture 4.2, on saddle points, is true exactly for $A\le\alpha$. For $A>\alpha$ only the word ``monotonically'' has to be dropped. Conjecture 4.3 is true. The answer to Open Problem 4.4 is that every solution tends to $0$, or every solution tends to infinity, and the parameters alone decide which. We also answer Open Problem 17.2 of Amleh, Camouzis and Ladas (2008). The cycles are proved by computer, with integer interval arithmetic. The other proofs are by hand.
+\end{abstract}
+\maketitle
+
+\section{An example, the conjectures and the answers}\label{sec:intro}
+\subsection*{An example for a calculator} Start with $2$ and $100$, and make each new number from the last two, $x_n$ and $x_{n-1}$, by
+\[
+ x_{n+1}=\frac{(2000\,x_n+x_{n-1})\,x_n}{x_n\,x_{n-1}+200\,x_{n-1}} .
+\]
+The next numbers are about $33\,334$, $662\,698$, $39\,750$, $120.4$, $2.65$, $0.589$. If two neighbours are both $1801$, then all later numbers are $1801$. This equilibrium is locally asymptotically stable: solutions that start close enough to it tend to it. But the solution that starts with $2$, $100$ does not. It tends to a cycle of eight numbers,
+\[
+ 1.578,\quad 7.379,\quad 332.7,\quad 56\,332,\quad 337\,394,\quad 11\,973,\quad 70.79,\quad 3.353,
+\]
+which repeat for ever (Figure~\ref{fig}). With $3000$ in place of $2000$ three attractors exist side by side: the equilibrium $2801$, a cycle of seven numbers (start $2$, $3$) and a cycle of eight numbers (start $5$, $500$). All this is proved in Section~\ref{sec:cycles}.
+
+\begin{figure}[t]
+\centering
+\scalebox{0.95}{\input{../figure/cycles.tikz}}
+\caption{Two solutions of the same recurrence, on a logarithmic scale. Full dots: start $2$, $100$. Open dots: start $1000$, $1000$. The dashed line is the equilibrium $1801$. The picture is computed in floating point; the convergence of the first solution to the $8$-cycle is proved.}\label{fig}
+\end{figure}
+
+\subsection*{The family and the conjectures} Amleh and Drymonis \cite{AD} study
+\begin{equation}\label{family}
+ x_{n+1}=\frac{(\alpha x_n+\beta x_nx_{n-1}+\gamma x_{n-1})\,x_n}{Ax_n+Bx_nx_{n-1}+Cx_{n-1}},\qquad n=0,1,\dots,
+\end{equation}
+where ``the initial conditions are positive and the parameters are nonnegative real numbers such that the denominator is always positive'' \cite[p.~124]{AD}. The equation was introduced by Drymonis \cite{D}. Its special cases have numbers, and Table~\ref{types} lists the ones that we need. The authors scale one or two of the parameters to $1$; this changes nothing below, and all equations in Tables~\ref{six} and~\ref{others} are in their scaled form. The conjectures are \cite[p.~134]{AD}:
+
+\begin{quote}\small
+``\emph{Conjecture 4.1.} The positive equilibrium $\xb$ of each of the difference equations \#13, \#14, \#22, \#23, \#24, \#25, and \#27 (see the Appendix) in the range of their parameters when $\xb$ is locally asymptotically stable is also a global attractor.''
+
+\smallskip
+``\emph{Conjecture 4.2.} For the difference equations \#10, \#21, \#25, and \#27 when the positive equilibrium $\xb$ is a saddle point, every positive solution either converges monotonically to $\xb$, or eventually decreases to zero or increases to infinity.''
+
+\smallskip
+``\emph{Conjecture 4.3.} For the difference equations \#14, \#23, and \#25 in the range of their parameters where each difference equation has infinitely many equilibrium points, every solution converges to a finite limit.''
+
+\smallskip
+``\emph{Open Problem 4.4.} For the difference equations \#22, \#23, \#25, and \#27 in the range of their parameters where there are no equilibrium points, describe the long term behavior of the solutions in terms of the initial conditions.''
+\end{quote}
+
+\begin{table}[b]
+\centering\small
+\begin{tabular}{@{}llcll@{}}
+\toprule
+Type & positive parameters && Type & positive parameters\\
+\midrule
+\#10 & $\alpha,\beta,A,C$ && \#22 & $\alpha,\beta,\gamma,A,B$\\
+\#13 & $\alpha,\gamma,B,C$ && \#23 & $\alpha,\beta,\gamma,B,C$\\
+\#14 & $\alpha,\beta,B,C$ && \#24 & $\alpha,\gamma,A,B,C$\\
+\#21 & $\alpha,\beta,\gamma,A,C$ && \#25 & $\alpha,\beta,A,B,C$\\
+\#8 (May) & $\alpha,B,C$ && \#27 & all six\\
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\caption{The types of \eqref{family} in this paper \cite[p.~135]{AD}. All other parameters are $0$.}\label{types}
+\end{table}
+
+\subsection*{The answers} \emph{Conjecture 4.1} is a natural conjecture. It is true for \#22 for all parameters, and for \#24 and \#27 in a part of the range (Theorem~\ref{t1}). For \#13, \#14, \#23, \#24, \#25 and \#27 it is false in general (Theorem~\ref{t2}). As far as our computations show, it fails only in thin regions, where the equation is close to May's equation (Section~\ref{sec:why}).
+
+\emph{Conjecture 4.2} is true if $A\le\alpha$, and false for every choice of parameters with $A>\alpha$. In all cases every positive solution converges to $\xb$, or eventually decreases to zero, or eventually increases to infinity. So the conjecture is right for all parameters without the word ``monotonically'' (Theorem~\ref{t3}).
+
+\emph{Conjecture 4.3} is true (Theorem~\ref{t4}).
+
+\emph{Open Problem 4.4}: the initial values have no influence on the limit. Every solution tends to $0$ if $\alpha+\gamma\le A+C$ and $\beta\le B$, and to infinity if $\alpha+\gamma\ge A+C$ and $\beta\ge B$, not both with equality (Theorem~\ref{t5}).
+
+\smallskip
+For a neighbouring family, with $\alpha+\beta x_nx_{n-1}+\gamma x_{n-1}$ in the numerator and $A+Bx_nx_{n-1}+Cx_{n-1}$ in the denominator, nine conjectures of Amleh, Camouzis and Ladas on finite limits are proved in the draft \cite{N}. Section~\ref{sec:172} answers one more question on that family.
+
+\section{Reciprocals, equilibria and local stability}\label{sec:set}
+Let $u_n=1/x_n$. We write $u=u_n$, $v=u_{n-1}$ and $u'=u_{n+1}$. Then \eqref{family} becomes
+\begin{equation}\label{u}
+ u'=f(u,v)=\frac{uN}{D},\qquad N=B+Cu+Av,\quad D=\beta+\gamma u+\alpha v .
+\end{equation}
+We always assume $\alpha>0$ and $N,D>0$ for $u,v>0$. Put
+\[
+ S=(A+C)-(\alpha+\gamma),\qquad K=\beta-B,\qquad s_1=C-\gamma,\qquad s_2=A-\alpha,
+\]
+so that $S=s_1+s_2$. From \eqref{u} we get
+\begin{equation}\label{diff}
+ u'-u=\frac{u\,(s_1u+s_2v-K)}{D}.
+\end{equation}
+So $e>0$ is an equilibrium of \eqref{u} if and only if $Se=K$. If $S$ and $K$ are not $0$ and have the same sign, there is exactly one, $e=K/S$, and $\xb=1/e$. If $S=K=0$, every positive number is an equilibrium. In all other cases there is none. We often use this consequence: \emph{if $u_n$ is monotone from some index on and has a limit in $(0,\infty)$, this limit is an equilibrium.}
+
+\subsection*{Local stability} At an equilibrium $e$ let $D_0=\beta+(\alpha+\gamma)e=B+(A+C)e$. In the coordinates $\ln u,\ln v$ the linearised equation at $e$ is $w_{n+1}=pw_n+qw_{n-1}$ with $p=1+s_1e/D_0$ and $q=s_2e/D_0$, and
+\[
+ 1-p-q=-\frac K{D_0},\qquad 1+p-q=\frac{\beta+B+2(\alpha+C)e}{D_0}>0,\qquad 1+q=\frac{\beta+(\gamma+A)e}{D_0}\ge0 .
+\]
+The last number is $0$ only for $\beta=\gamma=A=0$. In all other cases the roots of $\lambda^2-p\lambda-q$ have modulus $<1$ if $K<0$. So \emph{$\xb$ is locally asymptotically stable for $S,K<0$, and it is a saddle for $S,K>0$.} In the original parameters: stable for $\alpha+\gamma>A+C$ and $\beta<B$, a saddle for $\alpha+\gamma<A+C$ and $\beta>B$. For \#10, \#13, \#14, \#21 and \#24 these are the ranges printed in \cite[p.~135]{AD} (for \#14 together with $\alpha=B=1$, where $S=K=0$).
+
+\begin{lemma}[no period two]\label{two}
+If $P,Q>0$, $P=f(Q,P)$ and $Q=f(P,Q)$, then $P=Q$.
+\end{lemma}
+\begin{proof}
+By \eqref{u}, $P(\beta+\gamma Q+\alpha P)=Q(B+CQ+AP)$ and $Q(\beta+\gamma P+\alpha Q)=P(B+CP+AQ)$. The difference of the two equations is $(P-Q)\bigl[(\beta+B)+(\alpha+C)(P+Q)\bigr]=0$, and the bracket is positive.
+\end{proof}
+
+\begin{lemma}[monotonicity]\label{mono}
+$f$ increases strictly in $u$, and the sign of $\partial f/\partial v$ is that of $(A\beta-\alpha B)+(A\gamma-\alpha C)u$.
+\end{lemma}
+\begin{proof}
+These two formulas give the statement:
+\begin{align}
+ \frac{\partial\ln f}{\partial\ln u}&=1+\frac{Cu}N-\frac{\gamma u}D\ge\frac{\beta+\alpha v}D>0,\label{fu}\\
+ D^2\,\frac{\partial}{\partial v}\frac ND&=AD-\alpha N=(A\beta-\alpha B)+(A\gamma-\alpha C)u.\label{fv}
+\end{align}
+\vskip-\baselineskip\leavevmode
+\end{proof}
+
+\section{Where Conjecture 4.1 is true}\label{sec:true}
+\begin{theorem}\label{t1}
+Let $\alpha,\gamma>0$, $A+\beta>0$, $\alpha+\gamma>A+C$ and $\beta<B$, and suppose that
+\[
+ \alpha C\le\gamma A\qquad\text{and}\qquad\beta C\le\gamma B .
+\]
+Then every positive solution of \eqref{family} converges to $\xb$. In particular, Conjecture 4.1 is true for \#22, where $C=0$.
+\end{theorem}
+\begin{proof}
+Here $S,K<0$, so $e=K/S$ exists.
+
+\emph{Case 1: $\beta A\le\alpha B$.} Let $X=\ln(u/e)$, $Y=\ln(v/e)$ and $Z=\ln(u'/e)$, and let
+\[
+ \|(X,Y)\|=\max\bigl(|X|,|Y|,|X-Y|\bigr).
+\]
+We integrate along the segment from $(0,0)$ to $(X,Y)$. This gives $Z=PX+QY$, where $P$ and $Q$ are averages over the segment of
+\[
+ p=1+\frac{Cu}N-\frac{\gamma u}D,\qquad q=\frac{Av}N-\frac{\alpha v}D .
+\]
+We claim that at every point
+\[
+ 0<p<1,\qquad -1<q<1,\qquad 0<p+q<1 .
+\]
+By \eqref{fu}, $p>0$. Next, $p<1$ means $CD<\gamma N$, and $CD-\gamma N=(\beta C-\gamma B)+(\alpha C-\gamma A)v\le0$. Equality would need $\beta C=\gamma B>0$ and $\alpha C=\gamma A$. Then $C>\gamma$, because $\beta<B$, and $\alpha=\gamma A/C<A$. So $S>0$, a contradiction. The bounds for $q$ hold because $Av/N<1$ (here $B>0$ is used) and $\alpha v/D<1$ (here $\gamma>0$ is used). Then
+\[
+ p+q=\frac{Cu+Av}N+\frac\beta D>0,
+\]
+since $A$ or $\beta$ is positive. Finally $p+q<1$ means $\beta N<BD$, that is, $(\beta C-\gamma B)u+(\beta A-\alpha B)v<0$. Both brackets are $\le0$. If both were $0$, then $\beta(A+C)=B(\alpha+\gamma)>0$, and $\beta<B$ would give $A+C>\alpha+\gamma$, a contradiction. This proves the claim.
+
+So $P$, $Q$, $P+Q$, $P-1$ and $P+Q-1$ all lie in $(-1,1)$. The unit ball of the norm is the hexagon with the vertices $\pm(1,0)$, $\pm(0,1)$, $\pm(1,1)$. At these vertices the linear form $PX+QY$ has the values $\pm P$, $\pm Q$, $\pm(P+Q)$, and the form $(P-1)X+QY$ has the values $\pm(P-1)$, $\pm Q$, $\pm(P+Q-1)$. Hence
+\[
+ |Z|<\|(X,Y)\|\quad\text{and}\quad|Z-X|<\|(X,Y)\|\qquad\text{for }(X,Y)\ne(0,0).
+\]
+So one step does not increase the norm: $\|(Z,X)\|\le\|(X,Y)\|$. Let $Z_2$ be the term after $Z$. In the same way $|Z_2|$ and $|Z_2-Z|$ are at most $\|(Z,X)\|$, with strict inequality unless $(Z,X)=(0,0)$. So two steps decrease the norm strictly, except at the origin. The orbit is bounded, and on its set of limit points, which is compact and invariant, the norm is constant. So this set is the origin, and $u_n\to e$.
+
+\emph{Case 2: $\beta A>\alpha B$.} Then $\beta>0$ and $A>\alpha B/\beta>\alpha$. By Lemma~\ref{mono} and $\gamma A\ge\alpha C$, $f$ increases in both variables. Further, $f(s,s)>s$ for $0<s<e$ and $f(s,s)<s$ for $s>e$, by \eqref{diff}. Choose $0<m<e<M$ such that both initial values lie in $[m,M]$. The solution that starts with $(m,m)$ does not decrease, by induction, and it is bounded by $e$. So it tends to an equilibrium, that is, to $e$. In the same way the solution that starts with $(M,M)$ decreases to $e$. The given solution lies between the two.
+\end{proof}
+
+For \#13, \#14, \#23 and \#25 the hypotheses of Theorem~\ref{t1} never hold, because $\gamma=0$ or $\alpha C>0=\gamma A$. For \#24 and \#27 they hold in a part of the stable range.
+
+\section{Attracting cycles: where Conjecture 4.1 is false}\label{sec:cycles}
+\begin{theorem}\label{t2}
+For each of the six equations in Table~\ref{six} the equilibrium $\xb$ is locally asymptotically stable. The equation also has a locally asymptotically stable cycle of least period $8$, and the solution with the printed initial values tends to this cycle. So Conjecture 4.1 is false for \#13, \#14, \#23, \#24, \#25 and \#27.
+\end{theorem}
+
+\begin{table}[t]
+\centering\small\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Type & $x_{n+1}$, with $x=x_n$, $y=x_{n-1}$ & $\xb$ & start $x_{-1},x_0$ & smallest & largest & modulus\\
+\midrule
+\#13 & $\dfrac{(2000x+y)x}{xy+200y}$ & $1801$ & $2,\ 100$ & $1.578$ & $337\,394$ & $0.9479$\\[5pt]
+\#14 & $\dfrac{(6x+xy)x}{2000xy+y}$ & $\frac5{1999}$ & $\frac1{50},\ \frac15$ & $1.409\cdot10^{-5}$ & $0.1226$ & $0.9865$\\[5pt]
+\#23 & $\dfrac{(12000x+xy+y)x}{2000xy+2000y}$ & $\frac{10001}{1999}$ & $1,\ \frac1{100}$ & $0.02834$ & $242.3$ & $0.9838$\\[5pt]
+\#24 & $\dfrac{(4000x+y)x}{x+xy+500y}$ & $3500$ & $10,\ 3$ & $6.918$ & $354\,341$ & $0.9688$\\[5pt]
+\#25 & $\dfrac{(6x+xy)x}{\frac1{2000}x+2000xy+y}$ & $\frac{9999}{3998000}$ & $\frac1{100},\ \frac15$ & $1.425\cdot10^{-5}$ & $0.1201$ & $0.9839$\\[5pt]
+\#27 & $\dfrac{(12000x+xy+y)x}{x+2000xy+2000y}$ & $\frac{10000}{1999}$ & $\frac1{100},\ \frac1{20}$ & $0.02881$ & $235.2$ & $0.9813$\\[5pt]
+\bottomrule
+\end{tabular}\par\vspace{6pt}
+\caption{Six equations with a stable equilibrium and an attracting $8$-cycle. ``Smallest'' and ``largest'' refer to the numbers of the cycle. The last column is the modulus $\sqrt d$ of the two multipliers of the cycle. They are not real: the trace $t$ and the determinant $d$ enclosed by program~2 satisfy $t^2<4d$. All decimals are rounded.}\label{six}
+\end{table}
+
+\begin{proof}
+The equilibrium is locally asymptotically stable by Section~\ref{sec:set}: in each row $\alpha+\gamma>A+C$, $\beta<B$, and $\beta,\gamma,A$ are not all $0$. The rest is computer-assisted. Two programs that were written separately prove the cycle. Both use only integers and exact fractions: an interval is a pair of integers over a fixed power of $10$ or $2$, and every operation rounds outward. Let $F(x,y)=(x',x)$ be one step.
+
+\emph{Program 1} (\file{check/disc.py}, in $x$-coordinates). It takes a rational point $z_0$ close to the cycle, a rational matrix $M$ and the disc $\Delta=\{z_0+Mw:|w|\le r\}$ with $r=10^{-9}$, and it shows
+\[
+ \bigl|M^{-1}\,DF^8(z)\,M\bigr|\le L<1\ \text{ on a box that contains }\Delta,\qquad \bigl|M^{-1}(F^8(z_0)-z_0)\bigr|\le(1-L)\,r .
+\]
+So $F^8$ maps $\Delta$ into itself and is a contraction there. Hence $\Delta$ contains exactly one fixed point of $F^8$, and every solution that starts in $\Delta$ tends to its cycle. The enclosures of the other seven terms are disjoint from that of the first, so the least period is $8$. The enclosures do not contain $\xb$.
+
+\emph{Program 2} (\file{check/krawczyk.py}, in the coordinates \eqref{u}). It applies Krawczyk's test to $F^8-\mathrm{id}$ on a box of relative radius $10^{-30}$, which gives exactly one fixed point in the box. It then shows $|d|<1$ and $|t|<1+d$ for the determinant $d$ and the trace $t$ of $DF^8$ on the whole box, so both multipliers have modulus less than $1$. The least period is checked as before.
+
+\emph{The printed initial values.} Program~1 also follows the solution that starts with the printed values until it is inside $\Delta$. The state after $n$ steps is enclosed in a very small set $\{c+Nw:|w|\le\rho\}$. For the next eight steps the program chooses a new centre $c'$ close to $F^8(c)$ and a new matrix $N'$ close to $DF^8(c)N$. If $|N'^{-1}DF^8(z)N|\le L'$ on a box around the old set, then by the mean value theorem the new radius $\rho'=L'\rho+|N'^{-1}(F^8(c)-c')|$ is sufficient. All this is enclosed with intervals, and $\rho<10^{-60}$ at the end. The solution is inside $\Delta$ after $3056$, $11792$, $10272$, $5072$, $9432$ and $8568$ steps, in the order of the table.
+\end{proof}
+
+All conditions in the proof are strict inequalities between continuous functions of the parameters and the initial values. So for each of the six types Conjecture 4.1 fails on an open set of parameters, and there for an open set of initial values.
+
+\subsection*{Other periods} The same two programs prove the cycles in Table~\ref{others}. In all rows $\xb$ is locally asymptotically stable. The first two rows are the same equation. It has at least three attractors.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Type & parameters & period & start $x_{-1},x_0$ & modulus\\
+\midrule
+\#13 & $\alpha=3000$, $\gamma=B=1$, $C=200$ & $7$ & $2,\ 3$ & $0.9849$\\
+\#13 & $\alpha=3000$, $\gamma=B=1$, $C=200$ & $8$ & $5,\ 500$ & $0.9115$\\
+\#14 & $\alpha=5$, $\beta=C=1$, $B=1200$ & $9$ & $5,\ 10$ & $0.9629$\\
+\#14 & $\alpha=5$, $\beta=C=1$, $B=1500$ & $10$ & $1/1000,\ 50$ & $0.9298$\\
+\#23 & $\alpha=5000$, $\beta=\gamma=1$, $B=2000$, $C=1000$ & $9$ & $2,\ 1/100$ & $0.9661$\\
+\#25 & $\alpha=5$, $\beta=C=1$, $A=1/1000$, $B=2000$ & $9$ & $2,\ 1/10$ & $0.9663$\\
+\#27 & $\alpha=8000$, $\beta=\gamma=A=1$, $B=C=2000$ & $10$ & $1/20,\ 3$ & $0.9583$\\
+\bottomrule
+\end{tabular}\par\vspace{5pt}
+\caption{Attracting cycles of other periods, proved like those in Table~\ref{six}. The solutions with the printed initial values tend to them.}\label{others}
+\end{table}
+
+\emph{How the calculator sees it.} Near the equilibrium $1801$ of the opening example the distance falls only by a factor of $10$ in about $9200$ steps, because the linearised map has the determinant $-q=2000/2001$. So a solution that tends to $1801$ circles around it for a long time. In floating point we followed $169$ solutions with $x_{-1}$ and $x_0$ from $\{1,2,3,5,10,20,50,100,200,500,1000,1500,2500\}$ for $60\,000$ steps. For $\alpha=2000$ there were $161$ close to the equilibrium and $8$ at the $8$-cycle. For $\alpha=3000$ there were $161$ close to the equilibrium, $3$ at the $7$-cycle and $5$ at the $8$-cycle. So the exceptions are easy to miss.
+
+\section{Why: May's equation}\label{sec:why}
+For $\beta=\gamma=A=0$ equation \eqref{family} is \#8,
+\[
+ x_{n+1}=\frac{\alpha x_n^2}{(Bx_n+C)\,x_{n-1}},
+\]
+which \cite[p.~135]{AD} calls ``May's Host Parasitoid Model''. In the coordinates $\ln u,\ln v$ one step of \eqref{u} has the determinant
+\[
+ -q(u,v)=\frac{\alpha v}D-\frac{Av}N .
+\]
+For May's equation it is $1$ at every point: the map preserves area. If $\beta,\gamma,A$ are not all $0$, the determinant lies in $(-1,1)$ at every point: the map contracts area. So the equilibrium of May's equation is not asymptotically stable. But around it there can be \emph{elliptic} cycles, whose multipliers are not real and have modulus $1$. We prove one for $\alpha=6$. A small contraction makes the equilibrium attracting, and it does the same to the elliptic cycles.
+
+\begin{proposition}\label{limit}
+Let $\alpha=6$ and $B=C=1$. There is a $\delta>0$ such that for all $\beta,\gamma,A\in[0,\delta)$, not all $0$, the equilibrium of \eqref{family} is locally asymptotically stable and there is a locally asymptotically stable cycle of least period $8$.
+\end{proposition}
+\begin{proof}
+For $\beta=\gamma=A=0$ program 2 proves that there is a cycle of least period $8$, with $x_n$ from about $0.02748$ to about $250.7$, for which the derivative of the eighth iterate has a trace between $-2$ and $2$. (It is about $1.8234$.) The determinant is $1$, so the multipliers are not real, and in particular they are not $1$. Near the cycle the map is smooth in all variables and in $\beta,\gamma,A$, also for small negative values. So by the implicit function theorem the cycle continues to a cycle for all $(\beta,\gamma,A)$ in a neighbourhood of $(0,0,0)$. By continuity its least period is $8$ and its multipliers are not real. So they are complex conjugates, and the square of their modulus is their product. This is the product of the eight determinants of the single steps. For small $\beta,\gamma,A\ge0$, not all $0$, each of these is less than $1$, and it is close to $1$, so it is positive. Hence the multipliers have modulus less than $1$. The equilibrium is stable by Section~\ref{sec:set}, since $6+\gamma>1+A$ and $\beta<1$.
+\end{proof}
+
+The types \#13, \#14, \#23, \#24, \#25 and \#27 all contain parameters of this kind, so Proposition~\ref{limit} shows once more that Conjecture 4.1 fails for them. In \#22, on the other hand, $C=0$. There the limit $\beta=\gamma=A=0$ is $u'=\mathrm{const}\cdot u/v$. All its solutions repeat after $6$ steps, so all multipliers are $1$ and there are no elliptic cycles. This fits with Theorem~\ref{t1}.
+
+\emph{The cycles of May's equation are known.} W.~S.~Sizer \cite{Sizer} reports, for $x_{n+1}=\alpha x_n^2/((1+x_n)x_{n-1})$ with $\alpha>1$, cycles of every least period $n\ge7$ and none of the periods $2$ to $6$. We know this paper only from the results of a web search, not from its text. We understand it so that every $n\ge7$ occurs for suitable $\alpha$: one turn around the equilibrium, close to it, takes $2\pi/\arccos\frac{1+1/\alpha}2$ steps, and this depends on $\alpha$ (about $6.6$ for $\alpha=6$ and $28.7$ for $\alpha=1.05$). The stability of the equilibrium of May's equation was studied by Ladas, Tzanetopoulos and Tovbis \cite{LTT} (we did not see this paper either). We did not find an attracting cycle of period $3$ to $6$ for the six types.
+
+\emph{How thin is the region?} This is not proved. We continued the $8$-cycle of Proposition~\ref{limit} in floating point, for $\alpha=6$, $B=C=1$, with those of $\beta,\gamma,A$ that are positive in the given type all equal to $\varepsilon$. It stays attracting up to about
+\[
+ \varepsilon=\tfrac1{235}\ (\#13),\quad\tfrac1{1268}\ (\#14),\quad\tfrac1{1503}\ (\#23),\quad\tfrac1{492}\ (\#24),\quad\tfrac1{1523}\ (\#25),\quad\tfrac1{1759}\ (\#27).
+\]
+Other values of $\alpha$ can allow more, for instance about $1/164$ in \#13 for $\alpha=10.7$.
+
+\section{Saddle points: Conjecture 4.2}\label{sec:saddle}
+\begin{theorem}\label{t3}
+Let $\alpha+\gamma<A+C$ and $\beta>B$, so that $\xb$ is a saddle, and let $C+\gamma>0$. This includes \#10, \#21, \#25 and \#27 in the range of Conjecture 4.2.
+\begin{enumerate}
+\item[(i)] If $A\le\alpha$, then every positive solution has $x_n=\xb$ for all $n\ge0$, or converges strictly monotonically to $\xb$, or eventually decreases to $0$, or eventually increases to infinity. So Conjecture 4.2 is true.
+\item[(ii)] If $A>\alpha$, then there are positive solutions that converge to $\xb$ and for which $x_n-\xb$ changes its sign in every step. So Conjecture 4.2 is false for all these parameters.
+\item[(iii)] If $A>\alpha$, then every positive solution converges to $\xb$, or eventually decreases to $0$, or eventually increases to infinity.
+\end{enumerate}
+\end{theorem}
+
+By (i) and (iii) this version of the conjecture is true for all parameters: \emph{every positive solution either converges to $\xb$, or eventually decreases to zero or increases to infinity.}
+
+An example for (ii) is \#10 with $\alpha=\beta=C=1$ and $A=2$, that is, $x_{n+1}=(x_n+x_nx_{n-1})x_n/(2x_n+x_{n-1})$. Here $\xb=2$, and the roots of the linearised equation are $(2\pm\sqrt7)/3$, that is, $1.549$ and $-0.215$. In floating point, one solution that jumps from side to side is $3$, $1.8451$, $2.0355$, $1.9925$, $2.0016$, $1.9997,\dots$
+
+\begin{proof}[Proof of \textup{(i)}]
+We work with $u_n$. Now $S,K>0$, $s_2\le0$ and $s_1=S-s_2>0$. By \eqref{diff}, $u'>u$ if and only if $s_1u+s_2v>K=Se$. (The method is that of \cite[Theorem 2.1]{AD}, with a weaker hypothesis.)
+
+Suppose that $u\le v$ and $u\le e$ at some step. Then $s_1u+s_2v\le Su\le K$, so $u'\le u\le e$, and the same holds at the next step. So the solution does not increase any more. If its limit is positive, it is $e$, and then $u_n=e$ from this step on. Otherwise the solution decreases to $0$. In the same way, if $u\ge v$ and $u\ge e$ at some step, then the solution is $e$ from this step on, or it increases to infinity.
+
+If neither happens at any step, then at every step $v<u<e$ or $e<u<v$. If $v<u<e$, then the next state $(u',u)$ is again of one of these two kinds, and $e<u'<u$ is impossible. So $u<u'<e$. Hence the solution increases strictly from $u_{-1}$ on, and its limit is $e$. In the same way, in the other case it decreases strictly to $e$.
+
+It remains to show that a solution with $u_n=e$ from some index on has $u_n=e$ for all $n\ge0$. Let $N\ge0$ be the smallest index such that $u_n=e$ for all $n\ge N$, and suppose that $N\ge1$. Then $u_{N-1}\ne e$, and $u_{N+1}=u_N=e$ gives $s_2(u_{N-1}-e)=0$ by \eqref{diff}, so $s_2=0$. But then $f(e,v)=e$ for all $v$, and $f$ increases strictly in $u$. So $u_N=f(u_{N-1},u_{N-2})=e$ is possible only for $u_{N-1}=e$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(ii)}]
+Now $s_2>0$, so $q>0$. The polynomial $\lambda^2-p\lambda-q$ is positive at $-1$, negative at $0$ and negative at $1$, by Section~\ref{sec:set}. So one root is larger than $1$ and the other root $\lambda$ lies in $(-1,0)$. Since $q\ne0$, the map $(\ln u,\ln v)\mapsto(\ln u',\ln u)$ is a local diffeomorphism at $(\ln e,\ln e)$. By the stable manifold theorem there is a smooth curve through this point, tangent to the eigenvector $(\lambda,1)$, which the map sends into itself, and on which it acts like $t\mapsto\lambda t+O(t^2)$. A solution that starts on the curve, close to the equilibrium but not at it, converges to $e$, and $\ln u_n-\ln e$ changes its sign in every step.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(iii)}]
+Let $s_2>0$ and $L=s_1u+s_2v$. By \eqref{diff}, $u'>u$ if and only if $L>K$.
+
+\emph{Case $C>\gamma$.} Then $s_1>0$. Suppose that $u\ge v$ and $L>K$ at some step. Then $u'>u$, and the next value of $L$ is $s_1u'+s_2u>s_1u+s_2v=L$. So this repeats, and the solution increases for ever. A finite limit would be $e$, and then $L\to Se=K$, but $L$ increases and is larger than $K$. So $u_n\to\infty$. In the same way, if $u\le v$ and $L<K$ at some step, then $u_n$ decreases to $0$. If $L=K$ at some step, then the next state is $(u,u)$. So $u=e$ and the solution is constant from there on, or one of the two cases applies.
+
+Suppose that none of this ever happens. Then $u<v$ whenever $L>K$, and $u>v$ whenever $L<K$. So the solution goes strictly up and down in turn. Let $h_0,l,h,l'$ be neighbouring terms, where $h_0,h$ are high and $l,l'$ are low. At the state $(l,h_0)$ we have $s_1l+s_2h_0>K$, and at $(h,l)$ we have $s_1h+s_2l<K$. So $Sl<K<Sh_0$, that is, $l<e<h_0$. By \eqref{u}, $f(u,v)-v$ has the sign of
+\[
+ \Phi(u,v)=Bu-\beta v+Cu^2+(A-\gamma)uv-\alpha v^2 .
+\]
+With $\beta=B+K$ one checks the two identities
+\begin{align*}
+ \Phi(l,h_0)&=-h_0\,\bigl(K-s_1h_0-s_2l\bigr)+(l-h_0)\bigl[B+Cl+(\alpha+C-\gamma)h_0\bigr],\\
+ \Phi(h,l)&=\phantom{-}l\,\bigl(s_1l+s_2h-K\bigr)+(h-l)\bigl[B+Ch+(\alpha+C-\gamma)l\bigr].
+\end{align*}
+\emph{The highs fall: $h<h_0$.} Suppose $h\ge h_0$. Then $s_1h_0+s_2l\le s_1h+s_2l<K$, so both terms in the first identity are negative. But $\Phi(l,h_0)<0$ means $h<h_0$. \emph{The lows rise: $l'>l$.} Suppose $l'\le l$. At the state $(l',h)$ we have $K<s_1l'+s_2h\le s_1l+s_2h$, so both terms in the second identity are positive. But $\Phi(h,l)>0$ means $l'>l$.
+
+So the highs decrease and are at least $e$, and the lows increase and are at most $e$. Their limits $P$ and $Q$ are positive and finite, and by continuity $P=f(Q,P)$ and $Q=f(P,Q)$. By Lemma~\ref{two}, $P=Q$. So $u_n\to e$.
+
+\emph{Case $C\le\gamma$.} Then $\gamma>0$, since $C+\gamma>0$. As $\beta>B$, $A>\alpha$ and $\gamma\ge C$, Lemma~\ref{mono} shows that $f$ increases in both variables. Let $d_n=u_{n+1}-u_{n-1}$. If $d_n,d_{n+1}\ge0$, then $d_{n+2}\ge0$, and the same holds with $\le$. So either all $d_n$ have the same weak sign from some step on, or the signs alternate. In both cases the terms with even index are monotone from some step on, and so are those with odd index. Let $P,Q\in[0,\infty]$ be the two limits.
+\begin{itemize}
+\item $P,Q\in(0,\infty)$: then $P=Q=e$ by Lemma~\ref{two}.
+\item One limit is $0$, the other is $Q\in(0,\infty)$: along the states with $u\to0$, $v\to Q$ we have $f(u,v)\to0$, but the next term tends to $Q$. This is impossible.
+\item One limit is $P\in(0,\infty)$, the other is $\infty$: along the states with $u\to P$, $v\to\infty$ we have $f(u,v)\to PA/\alpha$, but the next term tends to $\infty$. This is impossible.
+\item One limit is $0$, the other is $\infty$: since $f(u,v)\le u\max(B/\beta,C/\gamma,A/\alpha)$, the terms after those that tend to $0$ also tend to $0$. This is impossible.
+\item $P=Q=0$: then $N/D\to B/\beta<1$, and the solution eventually decreases to $0$.
+\item $P=Q=\infty$: let $r=u/v$, $w=1/v$ and $r'=u'/u$. Then
+\[
+ r'=\frac{Cr+A+Bw}{\gamma r+\alpha+\beta w},\qquad w\to0 .
+\]
+For $w\le1$ we have $r'\le R=\max\bigl(C/\gamma,(A+B)/\alpha\bigr)$, and therefore the next ratio is at least $A/(\gamma R+\alpha+\beta)>0$. So the ratios stay in a compact subset of $(0,\infty)$. Let $\varphi(r)=(Cr+A)/(\gamma r+\alpha)$. The matrix $\bigl(\begin{smallmatrix}C&A\\\gamma&\alpha\end{smallmatrix}\bigr)$ has entries $\ge0$, and its square is positive. By Perron's theorem $\varphi^n(r)$ tends to $r^*$, uniformly on compact subsets of $(0,\infty)$, where $r^*$ is the positive root of $\gamma r^2+(\alpha-C)r-A$. At $r=1$ this polynomial is $-S<0$, so $r^*>1$. The set of limit points of the ratios is compact and is mapped onto itself by $\varphi$. So it is $\{r^*\}$, and the solution eventually increases to $\infty$.
+\end{itemize}
+In terms of $x_n=1/u_n$ this is (iii).
+\end{proof}
+
+\section{Infinitely many equilibria: Conjecture 4.3}\label{sec:inf}
+\begin{theorem}\label{t4}
+Let $\alpha+\gamma=A+C$ and $\beta=B>0$. Then every positive solution of \eqref{family} has a finite limit, which can be $0$. So Conjecture 4.3 is true.
+\end{theorem}
+\begin{proof}
+Let $s=s_1=-s_2$. By \eqref{diff}, $u'-u=su(u-v)/D$. If $s=0$, the solution is constant from $x_0$ on.
+
+Let $s>0$. (In \#14 and \#23 we have $A=0$ and $s=\alpha$. In \#25 we have $\gamma=0$ and $s=C$.) Then the steps $u_{n+1}-u_n$ all have the same sign, or they are $0$. If $u_n$ does not decrease, then $x_n$ does not increase and has a limit $\ge0$. If $u_n$ decreases, then
+\[
+ 0\le1-\frac{u_{n+1}}{u_n}=\frac{s(u_{n-1}-u_n)}D\le\frac s\beta\,(u_{n-1}-u_n) .
+\]
+The right sides have a finite sum. So the product of the positive factors $u_{n+1}/u_n$ converges to a positive number, $u_n$ has a positive limit, and $x_n$ has a finite one.
+
+Let $s<0$. Then $\gamma\ge|s|>0$, and $|u'-u|\le\theta|u-v|$ with $\theta=\gamma u/(\beta+\gamma u)<1$. The steps alternate in sign, so all terms stay between $u_{-1}$ and $u_0$. Hence $\theta$ is bounded by a constant smaller than $1$, and $u_n$ has a positive limit.
+\end{proof}
+
+\begin{remark}
+The limit $0$ is not an equilibrium of \eqref{family}, but it occurs. For \#14 with $\alpha=\beta=B=C=1$ we have $u_{n+1}=u_n(1+u_n)/(1+u_{n-1})$, so $c=u_{n+1}/(1+u_n)$ does not depend on $n$, and $u_{n+1}=c(1+u_n)$. Hence $x_n\to0$ if $c\ge1$, that is, if $x_0\le x_{-1}/(1+x_{-1})$. Otherwise $x_n\to1/c-1$.
+\end{remark}
+
+\section{No equilibrium: Open Problem 4.4}\label{sec:none}
+By Section~\ref{sec:set} there is no positive equilibrium exactly if $S\ge0\ge K$ or $S\le0\le K$, and not $S=K=0$.
+
+\begin{theorem}\label{t5}
+Let $\alpha>0$, and let $\gamma>0$ or $A,C>0$. This includes \#22, \#23, \#25 and \#27.
+\begin{enumerate}
+\item[(i)] If $\alpha+\gamma\le A+C$ and $\beta\le B$, not both with equality, then $x_n\to0$ for all positive solutions.
+\item[(ii)] If $\alpha+\gamma\ge A+C$ and $\beta\ge B$, not both with equality, then $x_n\to\infty$ for all positive solutions.
+\end{enumerate}
+\end{theorem}
+
+The theorem also holds for \#10, \#13, \#21 and \#24. So in Example~2.5 of \cite{AD} (\#10 with $\alpha\ge1+A$), where solutions are shown to decrease to zero or increase to infinity, only the second case occurs. The same is true for Example~2.4 with $\alpha+1\ge C>1$. The hypothesis on $\gamma,A,C$ is needed: for $x_{n+1}=(x_n+x_nx_{n-1})x_n/x_{n-1}$, which is \cite[Example 2.3]{AD} with $\alpha=1$, we have $u'=u^2/(1+v)$. The start $x_{-1}=x_0=1$ gives $x_n\to\infty$, since $u'<u$ whenever $u\le v$. The start $x_{-1}=1$, $x_0=\frac18$ gives $x_n\to0$. Indeed, $u_n/u_{n+1}=u_{n-1}/u_n+1/u_n$, so by induction $u_{n+1}\ge2u_n$ and $u_n/u_{n+1}\le\frac18+\frac18+\frac1{16}+\frac1{32}+\dots<\frac12$.
+
+\begin{proof}
+Let $r=u/v$, $w=1/v$ and $r'=u'/u$, and let $E=\gamma r+\alpha+\beta w$. Then $r'E=Cr+A+Bw$, and
+\begin{align}
+ (rr'-1)\,E&=(r-1)(Cr+\alpha)+Sr+(Br-\beta)w,\label{six6}\\
+ (r'-1)\,E&=s_1r+s_2-Kw.\label{seven}
+\end{align}
+Note that $u'-v=v(rr'-1)$ and $u'-u=u(r'-1)$. Let also $\varphi(r)=(Cr+A)/(\gamma r+\alpha)$. Then
+\[
+ (\varphi(r)-r)(\gamma r+\alpha)=(1-r)(\gamma r+A)+Sr .
+\]
+
+\emph{Part \textup{(i)}, case $A<\alpha$.} Here $S\ge0\ge K$, and we have to show $u_n\to\infty$. We have $s_2<0$ and $s_1=S-s_2>0$. If $r\ge1$, the right side of \eqref{seven} is at least $S-Kw\ge0$, so $r'\ge1$. Hence, if $r\ge1$ at some step, the solution does not decrease any more, and $u_n\to\infty$, as there is no equilibrium. Suppose that $r<1$ at all steps. Then $u_n$ decreases, $u_n\to0$ and $w\to\infty$. From $r'<1$ and \eqref{seven}, $-Kw<-s_2$. So $K=0$, that is, $\beta=B$, and $S>0$. If $\beta>0$, then $r'\to1$ as $w\to\infty$, so $s_1r+s_2\to S>0$. This contradicts $r'<1$. If $\beta=0$, then $r'=\varphi(r)>r$ for $0<r\le1$. So the ratios increase to a limit in $(0,1]$ that is a fixed point of $\varphi$, but there is none.
+
+\emph{Part \textup{(i)}, case $A\ge\alpha$.} If $r\ge1$, all three terms on the right of \eqref{six6} are $\ge0$, as $B\ge\beta$. So $u'\ge v$. If $r<1$, then the right side of \eqref{seven} is linear in $r$ with the values $s_2-Kw\ge0$ at $r=0$ and $S-Kw\ge0$ at $r=1$. So $u'\ge u$. Hence $m_n=\min(u_n,u_{n-1})$ does not decrease. Suppose that $m_n\to m<\infty$. After a state with $r<1$ comes one with $r\ge1$, so there are infinitely many states with $r\ge1$. For them $v=m_n\to m$ and $\min(u',u)=m_{n+1}\to m$. So $u'\to m$ or $u\to m$ along a subsequence.
+
+(a) Let $u'\to m$. Then $rr'=u'/v\to1$. Suppose that $r\to\infty$ along a subsequence. We divide \eqref{six6} by $E$, where $w\to1/m$. For $C>0$ the quotient tends to $\infty$. For $C=0$ we have $\gamma>0$ and $A\ge\alpha+\gamma$, and the quotient tends to $(A-\gamma+B/m)/\gamma\ge\alpha/\gamma>0$. Both contradict $rr'\to1$. So $r\to r_0\in[1,\infty)$ along a subsequence, and the three non-negative terms in \eqref{six6} tend to $0$. The first one gives $r_0=1$, the second one $S=0$, and the third one $B=\beta$. This was excluded.
+
+(b) Let $u\to m$. Then $(u,v)\to(m,m)$, and by \eqref{seven} $u'\to\rho m$ with $\rho>1$. The next state $(u',u)$ tends to $(\rho m,m)$, and there the first term of \eqref{six6} is positive. So the term $u''$ after $u'$ has a limit larger than $m$. Then $m_{n+2}=\min(u'',u')$ has a limit larger than $m$, a contradiction.
+
+So $m_n\to\infty$ and $u_n\to\infty$.
+
+\emph{Part \textup{(ii)}, case $C>\gamma$.} Here $S\le0\le K$, and we have to show $u_n\to0$. We have $s_1>0$ and $s_2=S-s_1<0$. If $r\le1$, the right side of \eqref{seven} is at most $S-Kw\le0$, so $r'\le1$. Hence, if $r\le1$ at some step, the solution does not increase any more, and $u_n\to0$. Suppose that $r>1$ at all steps. Then $u_n$ increases to infinity and $w\to0$. From $B\le\beta$ and $r'>1$ we get $r'(\gamma r+\alpha)=Cr+A+(B-\beta r')w\le Cr+A$, so $r'\le\varphi(r)\le r$. So the ratios decrease to some $r_0\ge1$ with $r_0\le\varphi(r_0)$. Hence $(r_0-1)(\gamma r_0+A)-Sr_0\le0$. Both terms on the left are $\ge0$, so $S=0$, and $r_0=1$ since $\gamma$ or $A$ is positive. Let $\rho=r-1>0$. With $S=0$, \eqref{seven} reads $\rho'E=s_1\rho-Kw$, where $s_1=\alpha-A$. So
+\[
+ \rho'\le\frac{\alpha-A}{\alpha+\gamma}\,\rho ,
+\]
+and the factor is smaller than $1$. So the sum of all $\rho$ is finite, the product of all $r$ converges, and $u_n$ is bounded, a contradiction.
+
+\emph{Part \textup{(ii)}, case $C\le\gamma$.} Then $\gamma>0$ by the hypothesis. If $r\le1$, all three terms on the right of \eqref{six6} are $\le0$, as $B\le\beta$. So $u'\le v$, and even $u'<v$ if $r<1$. If $r>1$, the right side of \eqref{seven} is at most its value $S-Kw\le0$ at $r=1$, as $s_1\le0$. So $u'\le u$. Hence $M_n=\max(u_n,u_{n-1})$ does not increase. Suppose that its limit $M$ is positive. All states lie in a square $[0,M_0]^2$, and $f$ is continuous there except perhaps at $(0,0)$. For every limit point $(u,v)$ of the states $\max(u,v)=M$, and $(f(u,v),u)$ is again a limit point.
+\begin{itemize}
+\item Suppose $u<v=M$. Then the next limit point $(u',u)$ gives $u'=M=v$. So $u>0$ and $r<1$, but then $u'<v$, a contradiction.
+\item Suppose $u=v=M$. By \eqref{seven}, $u'<u$, since $S-Kw<0$. So the next limit point is of the first kind, a contradiction.
+\item Suppose $u=M>v$. Then $u'\le u$ (by continuity also for $v=0$). So the next limit point $(u',M)$ is of the first or the second kind, a contradiction.
+\end{itemize}
+So $M=0$ and $u_n\to0$.
+\end{proof}
+
+\section{A question from 2008}\label{sec:172}
+In \cite[p.~218]{ACL} Amleh, Camouzis and Ladas consider, as equation (17.1), type \#28 of another family,
+\[
+ x_{n+1}=\frac{\alpha+\beta x_nx_{n-1}+x_{n-1}}{A+x_{n-1}},\qquad\alpha,\beta,A>0,
+\]
+with non-negative initial values. They show that it has unbounded solutions for $\beta>1$ and that all solutions are bounded for $\beta<1$. ``\emph{Open Problem 17.2.} Determine the range of the parameters for which Eq.~(17.1) has unbounded solutions.'' So only $\beta=1$ was left, and this case is easy.
+
+\begin{theorem}\label{t6}
+The equation has unbounded solutions exactly if $\beta>1$, or $\beta=1$ and $A\le1$. For $\beta=1$ and $A\le1$ every solution tends to infinity. For $\beta=1$ and $A>1$ every solution is bounded.
+\end{theorem}
+\begin{proof}
+Let $\beta=1$ and $f(x,y)=(\alpha+xy+y)/(A+y)$. Then $f$ does not decrease in $x$. For fixed $x$ it is a M\"obius function of $y$, so it is monotone in $y$, with $f(x,0)=\alpha/A$ and $f(x,y)\to x+1$ for $y\to\infty$. Also $f(s,s)-s=(\alpha+(1-A)s)/(A+s)$.
+
+Let $A\le1$. All terms are positive from $x_1$ on. For $x,y\ge m>0$,
+\[
+ f(x,y)\ge f(m,y)\ge\min\bigl(f(m,m),m+1\bigr)=m+\delta(m),\qquad\delta(m)=\min\Bigl(1,\frac{\alpha+(1-A)m}{A+m}\Bigr)>0 .
+\]
+Let $m_n=\min(x_n,x_{n-1})$ for $n\ge2$. It does not decrease, and $m_{n+2}\ge m_n+\min(\delta(m_n),\delta(m_{n+1}))$. If $m_n$ had a finite limit, then $\delta(m_n)$ would be bounded from below by a positive constant, a contradiction. So $x_n\to\infty$.
+
+Let $A>1$. Put $e=\alpha/(A-1)$ and $M=\max(x_0,x_{-1},e)$. For $0\le x,y\le M$ we get $f(x,y)\le f(M,y)\le\max(f(M,0),f(M,M))$. Here $f(M,0)=\alpha/A<e\le M$, and $f(M,M)\le M$ since $M\ge e$. So all terms stay in $[0,M]$.
+\end{proof}
+
+\section{What is computed, and what is open}\label{sec:open}
+\emph{Computer-assisted:} the cycles in Theorem~\ref{t2} and Table~\ref{others}, and the elliptic cycle in Proposition~\ref{limit}. The cycles of the two tables are proved by both programs. The elliptic cycle is proved by program~2 only, and the convergence from the printed initial values by program~1 only. \emph{By hand:} everything else. Further programs test the identities with exact fractions at random points and follow many solutions in floating point. No proof depends on them.
+
+\emph{Open questions.} How large can $\beta,\gamma,A$ be, compared with the other parameters, if there is an attracting cycle? Can the region be described where Conjecture 4.1 is true for \#13, \#14, \#23, \#24, \#25 and \#27? Which periods occur for attracting cycles? We have examples with $7$, $8$, $9$ and $10$. How many attractors can exist side by side?
+
+\section{Earlier work, searches and status}\label{sec:prior}
+\begingroup\small
+\emph{Earlier work.} The equation, the numbering and first results are due to Drymonis \cite{D} and to Amleh and Drymonis \cite{AD}. The question when local stability implies global attractivity for rational equations is also the title of a paper of Camouzis and Ladas \cite{CL}, which we did not read. For the equation $z_{n+1}=(a+bz_n+cz_{n-1})/(A+Bz_n+Cz_{n-1})$ the answer is yes, according to the record of a Lean proof by Takeyama \cite{T} from December 2026 (we read only the record). So the products in \eqref{family} make a difference.
+
+\emph{Searches.} We found no earlier answer to the questions in this paper. The web, DataCite, Zenodo and arXiv were searched on 23 December 2026, and code and issues on GitHub were searched by the authors' names on the same day; nothing was found there. Crossref and zbMATH could not be searched. \emph{Not seen:} the paper \cite{D}, from which the numbering comes and which settles some ranges; the papers \cite{Sizer,LTT,CL}; and lists of papers that cite \cite{AD} or \cite{ACL}. An earlier answer could be there.
+
+\emph{Status.} The notes behind this paper were refereed by a separate AI session with programs of its own. Then the paper with Proposition~\ref{limit} and the two programs was refereed by another AI session. It proved the cycles of both tables, the elliptic cycle and the convergence from all printed initial values again, by other methods and with its own programs. Neither found a gap in the proofs. Both asked for corrections, which are made; the last corrections were not refereed again. Nothing is checked in Lean. There was no peer review, and no human expert has read it. The conjectures were compared with images of the printed pages.
+
+\emph{Use of AI.} The proofs, the programs, the refereeing, the prior-work audit and the writing were done by Claude models (Anthropic).
+
+\par\endgroup
+\begin{thebibliography}{99}\raggedright\small
+\bibitem{ACL} A. M. Amleh, E. Camouzis, G. Ladas, \href{https://campus.mst.edu/ijde/contents/v3n2p1.pdf}{\emph{On the dynamics of a rational difference equation, Part 2}}, Int. J. Difference Equ.~\textbf{3} (2) (2008), 195--225.
+\bibitem{AD} A. M. Amleh, E. Drymonis, \href{https://campus.mst.edu/ijde/contents/v11n2p1.pdf}{\emph{Eventual monotonicity in nonlinear difference equations}}, Int. J. Difference Equ.~\textbf{11} (2) (2016), 123--137.
+\bibitem{CL} E. Camouzis, G. Ladas, \emph{When does local stability imply global attractivity in rational equations?}, J. Difference Equ. Appl.~\textbf{12} (8) (2006), 863--885. Not seen, cited from \cite{AD}.
+\bibitem{D} E. Drymonis, \emph{On the global character of the difference equation, Part 1}, Comm. Appl. Nonlinear Anal.~\textbf{21} (4) (2014), 1--15. Not seen, cited from \cite{AD}.
+\bibitem{LTT} G. Ladas, G. Tzanetopoulos, A. Tovbis, \emph{On May's host parasitoid model}, J. Difference Equ. Appl.~\textbf{2} (1996), 195--204. Not seen.
+\bibitem{N} F. Norris, \emph{Nine conjectures of Amleh, Camouzis and Ladas on rational recurrences with finite limits}, draft, December 2026, \url{https://github.com/12fn/open-math-progress/tree/main/papers/rational-recurrences-finite-limits}.
+\bibitem{Sizer} W. S. Sizer, \emph{Periodicity in the May's host parasitoid equation}, Adv. Stud. Pure Math.~\textbf{53} (2009), 333--337, \href{https://doi.org/10.2969/aspm/05310333}{doi:10.2969/aspm/05310333}. Known to us from search results only.
+\bibitem{T} K. Takeyama, \emph{Global attractivity for the general second-order rational difference equation: proof of Conjecture 4 of Ladas, Lugo, and Palladino (Lean 4)}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25543073}{doi:10.5281/zenodo.25543073}. Only the record was read.
+\end{thebibliography}
+\end{document}

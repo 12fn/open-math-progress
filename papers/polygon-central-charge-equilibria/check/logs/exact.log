@@ -1,0 +1,6 @@
+identity (4): exact, for every exponent
+square, beta = 1: r_c^2 = 2 - sqrt 3, q+ = (3 sqrt 3 - 5)/2 = 0.098076, q- = (3 sqrt 3 + 5)/2 = 5.098076
+q = 2/25: the gradient is exactly 0 at (x, x) with x = sqrt(6)/6 = 0.408248, a saddle
+q = -126/25: the gradient is exactly 0 at (x, x) with x = sqrt(6)/2 = 1.224745, a saddle
+q = 2/25: the side ray has equilibria at r = 0.4396 and r = 0.5774
+exact.py: all assertions hold

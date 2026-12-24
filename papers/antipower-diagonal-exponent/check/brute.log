@@ -1,0 +1,4 @@
+2 11 {'avoiders': 23966, 'marks': 107904, 'other bins': 680, 'period checks': 732, 'periodic bins': 88, 'right endpoint': 15680, 'tight width': 86400, 'words': 2048}
+3 7 {'avoiders': 39822, 'marks': 20655, 'period checks': 306, 'right endpoint': 5589, 'tight width': 18711, 'words': 2187}
+extra {'avoiders': 33, 'marks': 47752, 'other bins': 4325, 'packing k<r': 10, 'packing k=r': 15, 'packing k>r': 21, 'period checks': 1557, 'periodic bins': 1347, 'right endpoint': 567, 'tight width': 15601, 'words': 9}
+4,5 length 22 {'words': 42309, 'period checks': 1184652, 'packing': 15}

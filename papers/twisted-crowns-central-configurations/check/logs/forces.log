@@ -1,0 +1,11 @@
+n = 4..50, mass ratios 0.01..40: 90 cases, always 3 radii; for n >= 5 exactly one of them is convex
+three cases with n = 3 (the count is not always 3 there, Barrabes and Cors, Theorem 2):
+  n = 3, m = 1.0005: 3 radii
+  n = 3, m = 2.0: 1 radii
+  n = 3, m = 40.0: 3 radii
+n = 4, m = 1: 0.5861626983 1.0000000000 1.7060109811
+the example of the paper, n = 5, m = 2: radius a, and pull/distance for ring A and for ring B
+  a = 0.584431   A: 12.762802   B: 12.762802
+  a = 1.082655   A: 4.773623   B: 4.773623
+  a = 2.054839   A: 0.972395   B: 0.972395
+FORCES: ALL CASES AS STATED

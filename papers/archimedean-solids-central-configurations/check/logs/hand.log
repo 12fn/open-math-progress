@@ -1,0 +1,8 @@
+truncated octahedron: E = [-1, -4, 6, 4], first moment 0, 3 sign changes
+truncated cube: E = [4-2r, 4-4r, 0-2r], first moment 0, 3 sign changes
+rhombicuboctahedron: E = [0-2r, 4+2r, -4-4r], first moment 0, 5 sign changes
+rhombicuboctahedron: S = 4Z^2 + 8(1+r)Z + 4 with value -8r at both ends, then -4r(Z^2+1); r = sqrt(2)
+truncated tetrahedron: c = 8, -12, -8, 12 at D = 8, 24, 32, 40; S = 0, 128, 96, 0; sums for r^2, r^4, r^6: 0, 0, 4608
+  gravity: +0.35355 -0.10206 -0.04419 +0.04743 = 0.25473
+  sideways 0.05431, towards the centre 0.38397, angle 8.05 degrees
+hand.py: all hand computations agree

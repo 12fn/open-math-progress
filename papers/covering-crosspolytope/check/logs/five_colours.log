@@ -1,0 +1,9 @@
+H_3: 24 vertices, 168 edges, 4 colours: no colouring
+H_3: 24 vertices, 168 edges, 5 colours: no colouring
+H_3: 24 vertices, 168 edges, 6 colours: a colouring exists
+H_4: 64 vertices, 736 edges, 4 colours: no colouring
+H_4: 64 vertices, 736 edges, 5 colours: no colouring
+H_4: 64 vertices, 736 edges, 6 colours: a colouring exists
+H_5: 160 vertices, 2720 edges, 4 colours: no colouring
+H_5: 160 vertices, 2720 edges, 5 colours: no colouring
+solver: CaDiCaL 2.1.2

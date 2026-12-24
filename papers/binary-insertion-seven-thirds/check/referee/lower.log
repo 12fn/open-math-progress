@@ -1,0 +1,18 @@
+procedure = brute force on random strings: 3485 violating, 2376 clean
+I: 28 factor images, all subsets, violating: 0
+S: 29 factor images, 4209 tests, violating: 0
+I prefix 19354 runs, all shifts, all subsets: viol 0
+I inner 19354 runs: viol 0
+  long 892387 bits kind 2 ok
+  long 858482 bits kind 3 ok
+  long 926402 bits kind 4 ok
+  long 851666 bits kind 5 ok
+  long 933406 bits kind 6 ok
+  long 892548 bits kind 7 ok
+  long 878381 bits kind 8 ok
+  long 900000 bits kind 9 ok
+  long 892500 bits kind 10 ok
+  long 892452 bits kind 11 ok
+I subset tests 60 bad 0
+S single tests 549 (long word 707872 bits) bad 0
+S pairs (not claimed) violating: 269 of 48516

@@ -1,0 +1,53 @@
+(15), bound of N                           188301 points, no failure, margin below 0.005
+Lemma 5(a)                                 376602 points, no failure
+Lemma 5(b)                                 753204 points, no failure, margin below 0.005
+Lemma 5(c)                                   3520 points, no failure, margin below 0.005
+Lemma 7: E < 0 for alpha <= 1               76541 points, no failure
+(6)                                         76541 points, no failure, margin below 0.005
+Lemma 7, first case: Q-P < M-C              35777 points, no failure, smallest relative margin 0.07
+Lemma 7, second case: alpha^3 Q < P         40764 points, no failure, margin below 0.005
+Lemma 7: t > beta B - beta^2                40764 points, no failure, smallest relative margin 0.37
+Lemma 6                                    188301 points, no failure, smallest relative margin 0.01
+(5)                                        188301 points, no failure, smallest relative margin 0.02
+Lemma 8: P <= 1/(8 beta^3)                    880 points, no failure, smallest relative margin 0.08
+(13)                                       188301 points, no failure
+(14)                                       188301 points, no failure
+(10)                                       112640 points, no failure
+Lemma 9: bound of y D^(-5/2)               112640 points, no failure, smallest relative margin 0.39
+Lemma 9: bound of R5                          880 points, no failure, smallest relative margin 0.01
+Lemma 9: F_beta < 0                        112640 points, no failure
+Case 1: slope at fixed w                    34320 points, no failure
+(11)                                        34320 points, no failure, margin below 0.005
+(11) is positive                            34320 points, no failure
+Lemma 10                                    78320 points, no failure, smallest relative margin 0.01
+(16)                                         2640 points, no failure, margin below 0.005
+(17)                                        78320 points, no failure, margin below 0.005
+(18)                                        78320 points, no failure, margin below 0.005
+Case 2a: sigma > 0                          35200 points, no failure
+Case 2a: q <= r                             35200 points, no failure, smallest relative margin 0.20
+Case 2a: first fact                         35200 points, no failure, margin below 0.005
+Case 2a: second fact                        35200 points, no failure, margin below 0.005
+Case 2a: third fact                         35200 points, no failure, margin below 0.005
+(22)                                        35200 points, no failure, smallest relative margin 0.04
+Case 2a: term with N                        35200 points, no failure, margin below 0.005
+(23)                                        35200 points, no failure, smallest relative margin 0.20
+(23) is positive                            35200 points, no failure
+Case 2a: growth of H                        35200 points, no failure, smallest relative margin 0.42
+Case 2b: E_0 > 0                            44000 points, no failure
+Case 2b: E > 0                              44000 points, no failure
+Case 2b: |sigma| M/2 <= 1/4                 39273 points, no failure, smallest relative margin 0.24
+Case 2b: E_0 > 0.32 if sigma < 0            39273 points, no failure, smallest relative margin 0.78
+(15), formulas for the circle                 464 points, no failure
+(12)                                       220002 points, no failure, smallest relative margin 0.10
+(19), rewritten                            200000 points, no failure
+(19)                                       200000 points, no failure, margin below 0.005
+(20), bound of S                           200000 points, no failure, margin below 0.005
+(20)                                       200000 points, no failure, smallest relative margin 0.16
+(20), last bound                           200000 points, no failure, smallest relative margin 0.01
+(21)                                       200000 points, no failure, margin below 0.005
+(21), last bound                           200000 points, no failure, smallest relative margin 0.01
+Case 2b: (1+beta^2)^2/(3 pi beta)          200000 points, no failure, margin below 0.005
+Lemma 9: the last comparison               200000 points, no failure, smallest relative margin 0.06
+Lemma 8: G(alpha, 6/5) < Lambda           1160459 points, no failure, smallest relative margin 0.20
+7 wrong versions fail, as they should
+ALL STEPS AS STATED

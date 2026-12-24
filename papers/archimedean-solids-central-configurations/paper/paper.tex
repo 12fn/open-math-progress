@@ -1,0 +1,393 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.86in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Dmin}{D_{\min}}
+\newcommand{\Dmax}{D_*}
+\newcommand{\s}{\sigma}
+\newcommand{\vp}{\varphi}
+
+\title[Archimedean solids as central configurations]{Which Archimedean solids are central configurations?}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs:\hfil\break{\scriptsize\href{https://github.com/12fn/open-math-progress/tree/main/papers/archimedean-solids-central-configurations}{\nolinkurl{github.com/12fn/open-math-progress/tree/main/papers/archimedean-solids-central-configurations}}}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Put equal masses at the vertices of an Archimedean solid with equal edges. The solid is a central configuration if every mass is pulled straight to the centre, in proportion to its distance. Montaldi wrote in 2015 that in all likelihood only the cuboctahedron and the icosidodecahedron have this property for gravity. We prove this, and we settle all pair forces that come from a power $r^\s$ of the distance. The two solids just named are central for every pair force. The other $11$ are central for $r^\s$ exactly when $\s$ is one of $2,4$ (truncated tetrahedron), $2,4,6$ (the five with the symmetry of the cube) or $2,4,6,8,10$ (the five with icosahedral symmetry). They are never central for the logarithm, or if the force factor is a non-constant completely monotone function of the squared distance. That these even exponents work follows from known facts. The rest is proved with one integral formula and the sign of one spline for each solid. For four solids we find the sign by hand, for the others by exact arithmetic. Among prisms and antiprisms with equal edges, only the cube and the octahedron are central for $\s\le4$, $\s\ne2$. A separate section gives a rigorous count of the corrected shapes for gravity. Their existence is due to Montaldi, and the list may be contained in work of Ced\'o and Llibre from 1989 that was not available to us.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $X$ be a finite set of points in $\R^3$, each of mass $1$, with centre of mass $0$. Let $g\colon(0,\infty)\to\R$ and let two points at squared distance $D$ pull each other with the force $g(D)$ times the vector between them. So the pull on $p\in X$ is
+\begin{equation}\label{F}
+F(p)=\sum_{q\in X,\ q\ne p}g(|q-p|^2)\,(q-p).
+\end{equation}
+We call $g$ the \emph{force factor}. The set $X$ is a \emph{central configuration}, or \emph{central}, for $g$ if there is one number $\lambda$ with $F(p)=-\lambda p$ for all $p\in X$. For gravity $g(D)=D^{-3/2}$. Then the configuration, released at rest, shrinks to its centre and keeps its shape, and central configurations are the only ones that do so. The pair potential $r^\s$ with $\s\neq0$ has the force factor $D^{\s/2-1}$, up to a constant. The logarithm has $D^{-1}$, and is the case $\s=0$ of this formula. Gravity is $\s=-1$. For $\s=2$ every configuration is central.
+
+The vertices of a Platonic solid are central for every $g$, by symmetry. Montaldi \cite{Mo} proved that there is a central configuration for every symmetry type and every symmetric choice of masses, and noted that this includes the cuboctahedron and the icosidodecahedron. About the other Archimedean solids Example~8 on p.~9 of \cite{Mo} says:
+\begin{quote}
+``On the other hand, other Archimedean solids do not (in all likelihood) form central configurations. This is because their symmetry group does not determine their shape.''
+\end{quote}
+and, after a numerical discussion of the truncated tetrahedron:
+\begin{quote}
+``It is to be expected that a similar phenomenon happens for the other Archimedean shapes: namely that they fail to be central configurations, except of course the cubeoctahedron and icosidodecahedron discussed above.''
+\end{quote}
+We prove this and determine all exponents. The 13 Archimedean solids are meant with regular faces, so all edges are equal. The elongated square gyrobicupola, sometimes counted as a fourteenth, has two kinds of vertices and is not included.
+
+Let $\Dmin$ be the least squared distance between two vertices of $X$, and let $\Dmax$ be the greatest squared distance between two vertices that are not opposite to each other ($q\ne-p$).
+
+\begin{theorem}\label{main}
+Consider the vertices of an Archimedean solid $X$ with equal edges and equal masses.
+\begin{enumerate}
+\item[(i)] The cuboctahedron and the icosidodecahedron are central for every $g$.
+\item[(ii)] For the other $11$ solids let $m=2$ for the truncated tetrahedron, $m=3$ for the truncated cube, truncated octahedron, rhombicuboctahedron, truncated cuboctahedron and snub cube, and $m=5$ for the truncated dodecahedron, truncated icosahedron, rhombicosidodecahedron, truncated icosidodecahedron and snub dodecahedron. For real $\s\ne0$ the solid $X$ is central for the potential $r^\s$ if and only if $\s\in\{2,4,\dots,2m\}$. It is not central for the logarithm.
+\item[(iii)] Let $X$ be one of these $11$ solids and $g\in C^m(0,\infty)$. If $g^{(m)}$ does not take both signs on $[\Dmin,\Dmax]$ and is not identically zero there, then $X$ is not central for $g$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\input{../figure/solids.tikz}
+\caption{Gravity. Left and middle: a view along the normal of a mirror plane through one vertex (black dot), with the direction of its pull (arrow) and the direction to the centre (dashed). The angles are true. The football is the truncated icosahedron. Right: this angle for all $13$ solids. The angles are computed in floating point.}\label{fig}
+\end{figure}
+
+\begin{remark}
+Part (iii) contains the following cases. A completely monotone $g$, that is, $(-1)^kg^{(k)}\ge0$ for all $k\ge0$, is a Laplace transform $\int_{[0,\infty)}e^{-Dt}d\mu(t)$ of a positive measure, by Bernstein's theorem. If $g$ is not constant, then $g^{(m)}$ has no zero. So none of the $11$ solids is central for such a $g$. Examples are all $r^\s$ with $\s<2$, $\s\ne0$, the logarithm, the Yukawa potential $e^{-\kappa r}/r$, the softened gravity $g(D)=(D+\varepsilon^2)^{-3/2}$ and Gaussians. Nothing changes if a polynomial of degree less than $m$ is added to $g$, for example a constant, or if $g$ is replaced by $-g$.
+\end{remark}
+
+\begin{theorem}\label{prisms}
+Let $n\ge3$. Take equal masses at the vertices of the $n$-gonal prism or of the $n$-gonal antiprism, with all edges equal. Let $g$ or $-g$ be strictly decreasing and convex on $(0,\infty)$. Then the prism is central for $g$ exactly for $n=4$ (the cube), and the antiprism exactly for $n=3$ (the octahedron). In particular this holds for the logarithm and for $r^\s$ with $\s\le4$, $\s\notin\{0,2\}$.
+\end{theorem}
+
+The restriction to equal edges is essential: with a suitable height, prisms and antiprisms are central configurations \cite{Mo}, see also \cite[p.~2]{CoL}. For $\s>4$ further solutions appear. In floating point the pentagonal prism with equal edges is central near $\s=15.08$, and the square antiprism near $\s=14.96$.
+
+\emph{What is known.} The ``if'' half of (ii) follows from two known facts. The vertices form a spherical design of strength $m$, and Nurowski \cite[Theorem 1.3]{Nu} shows that every spherical $k$-design is central for $\s=2k$. We repeat the short argument in Lemma~\ref{design}. Part (i) is in \cite{Mo}, and it is older. Leech \cite{Le} classified in 1957 all configurations on the sphere in $\R^3$ that are in equilibrium under \emph{every} force law. We have not seen \cite{Le} and know it through Cohn, Elkies, Kumar and Sch\"urmann \cite{CEKS}, who write on p.~2864 that all of them are ``group-balanced'': the symmetries that fix a vertex fix no direction except that of the vertex. This holds for the two solids of part (i). It fails for the other $11$, where these symmetries are at most one reflection. So it was known that for each of the $11$ solids there is \emph{some} force law for which it is not central. This does not decide any single force law, such as gravity. We did not find the rest of Theorem~\ref{main}, or Theorem~\ref{prisms}, in the places that we searched (Section~\ref{sec:prior}). Section~\ref{sec:shapes} is of another kind. It treats the corrected shapes for gravity, where existence is known and the full list may be known. If the full list is in \cite{CL}, then the case of gravity in Theorem~\ref{main} can be read off from it by comparing edge lengths.
+
+\section{The proof of Theorem~\ref{main}}\label{sec:proof}
+
+\subsection{One vertex is enough}
+Each Archimedean solid $X$ is the orbit of one point under a finite group $G$ of isometries that fixes only the point $0$: the symmetry group $T_d$, $O_h$ or $I_h$ of the tetrahedron, cube or icosahedron, or for the two snub solids the rotation group $O$ or $I$. So the centre of mass is $0$. Since $F(hp)=hF(p)$ for $h\in G$, the set $X$ is central if and only if $F(p)$ is a multiple of $p$ for \emph{one} vertex $p$.
+
+\begin{proof}[Proof of (i)]
+Take the cuboctahedron with the vertices $(\pm1,\pm1,0)$, $(\pm1,0,\pm1)$, $(0,\pm1,\pm1)$ and $p=(1,1,0)$. The half-turn $(x,y,z)\mapsto(y,x,-z)$ preserves the solid and fixes $p$. So it fixes $F(p)$, which therefore lies on its axis $\R p$. Similarly, each vertex of the icosidodecahedron lies on the axis of a half-turn that preserves the solid.
+\end{proof}
+
+\begin{lemma}[known]\label{design}
+The $11$ solids of (ii) are central for $r^\s$ with $\s=2,4,\dots,2m$. In other words, for $0\le j\le m-1$ the vector $\sum_{q\in X}|q-p|^{2j}(q-p)$ is a multiple of $p$.
+\end{lemma}
+\begin{proof}
+Let $R$ be the rotation group of the tetrahedron, cube or icosahedron in $G$. A polynomial that is invariant under $R$ and has degree at most $m=2$, $3$ or $5$, respectively, is a polynomial in $|x|^2$, because the next invariant has degree $3$, $4$ or $6$. Let $f$ be a polynomial of degree at most $m$. Averaging $f$ over $R$ gives an invariant polynomial of degree at most $m$, which is constant on the sphere through $X$. So the average of $f$ over $X$ is its average over the sphere: $X$ is a spherical $m$-design. With $N=|p|^2$ we have $|q-p|^{2j}(q-p)=(2N-2p\cdot q)^j(q-p)$, a polynomial in $q$ of degree $j+1\le m$. Its average over the sphere does not change under rotations about the axis $\R p$, so it is a multiple of $p$.
+\end{proof}
+
+\subsection{The kernel}
+Fix a vertex $p$, a vector $u$ and $N=|p|^2$, and let
+\[
+e=Nu-(p\cdot u)\,p,\qquad c_D=\sum_{q\in X,\ |q-p|^2=D}(p-q)\cdot e .
+\]
+Then $e\perp p$, and the pull on $p$ in the direction $-e$, times $|e|$, is
+\begin{equation}\label{T}
+T=-F(p)\cdot e=\sum_Dc_D\,g(D).
+\end{equation}
+If $X$ is central, then $T=0$. Lemma~\ref{design} says that
+\begin{equation}\label{mom}
+\sum_Dc_D\,D^j=0\qquad(0\le j\le m-1).
+\end{equation}
+The opposite vertex $q=-p$, if there is one, has $c_D=2p\cdot e=0$. So only distances in $[\Dmin,\Dmax]$ matter. Let
+\begin{equation}\label{S}
+S(y)=\sum_{D<y}c_D\,(y-D)^{m-1}.
+\end{equation}
+The next lemma is Peano's kernel theorem for the functional $g\mapsto T$, which vanishes on polynomials of degree less than $m$ by \eqref{mom}. We include the short proof.
+
+\begin{lemma}\label{kernel}
+We have $S(y)=0$ for $y\le\Dmin$ and for $y\ge\Dmax$. For $g\in C^m(0,\infty)$
+\begin{equation}\label{key}
+T=\frac{(-1)^m}{(m-1)!}\int_{\Dmin}^{\Dmax}S(y)\,g^{(m)}(y)\,dy .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $y\ge\Dmax$ the sum in \eqref{S} runs over all $D$ with $c_D\ne0$, and $(y-D)^{m-1}$ is a polynomial in $D$ of degree $m-1$. So $S(y)=0$ by \eqref{mom}. Taylor's formula at $\Dmax$ gives for $D\le\Dmax$
+\[
+g(D)=P(D)+\int_{\Dmax}^{D}\frac{(D-y)^{m-1}}{(m-1)!}\,g^{(m)}(y)\,dy
+=P(D)+\frac{(-1)^m}{(m-1)!}\int_D^{\Dmax}(y-D)^{m-1}g^{(m)}(y)\,dy
+\]
+with a polynomial $P$ of degree less than $m$. Multiply by $c_D$ and sum. The terms with $P$ cancel by \eqref{mom}.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{The $11$ solids with a vertex $p$ and a direction $u$ for which $S>0$. Here $\vp=(1+\sqrt5)/2$, and $t=1.839\ldots$ and $x=0.943\ldots$ are the real zero of $t^3-t^2-t-1$ and the positive zero of $x^3+2x^2-\vp^2$. The icosahedral solids refer to the group with a five-fold axis through $(0,1,\vp)$, the others to the usual coordinates of the cube. $d$ is the number of different distances from $p$.}\label{tab}
+\small
+\begin{tabular}{lrcllr}
+\toprule
+Solid & vertices & $m$ & $p$ & $u$ & $d$\\
+\midrule
+truncated tetrahedron\,$^*$ & 12 & 2 & $(3,1,1)$ & $(1,0,0)$ & 4\\
+truncated cube\,$^*$ & 24 & 3 & $(\sqrt2-1,1,1)$ & $(-1,0,0)$ & 7\\
+truncated octahedron\,$^*$ & 24 & 3 & $(0,1,2)$ & $(0,1,-1)$ & 10\\
+rhombicuboctahedron\,$^*$ & 24 & 3 & $(1,1,1+\sqrt2)$ & $(0,0,1)$ & 7\\
+truncated cuboctahedron & 48 & 3 & $(1,1+\sqrt2,1+2\sqrt2)$ & $(0,-1,1)$ & 25\\
+snub cube & 24 & 3 & $(1,1/t,t)$ & $(-1,-2,1)$ & 11\\
+truncated dodecahedron & 60 & 5 & $(1/\vp,0,2+\vp)$ & $(-1,0,0)$ & 19\\
+truncated icosahedron & 60 & 5 & $(0,1,3\vp)$ & $(0,-1,0)$ & 21\\
+rhombicosidodecahedron & 60 & 5 & $(1,1,\vp^3)$ & $(0,0,-1)$ & 17\\
+truncated icosidodecahedron & 120 & 5 & $(1/\vp,1/\vp,3+\vp)$ & $(0,1,0)$ & 61\\
+snub dodecahedron & 60 & 5 & $(\vp^2-\vp^2x,\,-\vp^3+\vp x+2\vp x^2,\,x)$ & $(-2,1,0)$ & 31\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+$^*$ also proved by hand in Section~\ref{sec:hand}.
+\end{table}
+
+\begin{proposition}[exact arithmetic]\label{pos}
+For each solid with $p$ and $u$ as in Table~\ref{tab} we have $S(y)>0$ for $\Dmin<y<\Dmax$.
+\end{proposition}
+\begin{proof}
+Let $a<b$ be neighbouring distances in $[\Dmin,\Dmax]$ and $y=(1-t)a+tb$ with $0<t<1$. Since $y-D=(1-t)(a-D)+t(b-D)$, we get
+\begin{equation}\label{bern}
+S(y)=\sum_{k=0}^{m-1}\binom{m-1}k\,t^k(1-t)^{m-1-k}\,\beta_k,\qquad
+\beta_k=\sum_{D\le a}c_D\,(a-D)^{m-1-k}(b-D)^k .
+\end{equation}
+The program \texttt{check/exact.py} computes all $\beta_k$ for all pairs of neighbours without rounding, in $\mathbb Q$, $\mathbb Q(\sqrt2)$, $\mathbb Q(\sqrt5)$, $\mathbb Q(t)$ or $\mathbb Q(\sqrt5,x)$. All are $\ge0$, for each pair at least one is $>0$, and $S(a)=\beta_0>0$ if $a>\Dmin$. A number is accepted as positive if rational bounds prove it, and as zero if all its coefficients are zero. The run takes two seconds. The second program \texttt{check/second.py} was written separately. It builds the solids as orbits of matrix groups, finds the faces at $p$ exactly, uses other number fields and, for the solids whose vertices are not on a mirror plane, another direction $u$. It confirms that $S$ has no zero in the interval.
+\end{proof}
+
+If $p$ lies on a mirror plane of $X$, then all sideways pulls lie in this plane, so $S$ depends on $u$ only through a constant factor. This is the case for all solids in Table~\ref{tab} except the truncated cuboctahedron, the truncated icosidodecahedron and the two snub solids. For these four the choice of $u$ matters.
+
+\begin{proof}[Proof of (iii) and (ii)]
+Let $g^{(m)}\ge0$ on $[\Dmin,\Dmax]$ or $g^{(m)}\le0$ there, and $g^{(m)}\not\equiv0$. By continuity $g^{(m)}\ne0$ on some interval. So the integral in \eqref{key} is not $0$, by Proposition~\ref{pos}. Hence $T\neq0$ and $X$ is not central. This is (iii).
+
+For $g(D)=D^x$ with $x=\s/2-1$ we have $g^{(m)}(D)=x(x-1)\cdots(x-m+1)\,D^{x-m}$. This has one strict sign unless $x\in\{0,1,\dots,m-1\}$, that is, $\s\in\{2,4,\dots,2m\}$. For these $\s$ the solid is central by Lemma~\ref{design}. The logarithm has $x=-1$.
+\end{proof}
+
+\begin{remark}
+In particular the design strength of the $11$ solids is exactly $m$. So each of them is central for $r^\s$ if and only if $\s=2k$ with an integer $k\ge1$ for which the solid is a spherical $k$-design.
+\end{remark}
+
+\section{Four solids by hand}\label{sec:hand}
+
+For the solids with a star in Table~\ref{tab} no computer is needed. For three of them it is enough to count sign changes. The following lemma is a form of Descartes' rule of signs. Sign changes of a finite sequence are counted after dropping zeros.
+
+\begin{lemma}\label{signs}
+Let $m\ge2$, $D_1<\dots<D_r$, and let $c_1,\dots,c_r$ be real numbers with $c_1,c_r\ne0$ and $\sum_ic_iD_i^j=0$ for $0\le j\le m-1$. Let $S(y)=\sum_{D_i<y}c_i(y-D_i)^{m-1}$. If the sequence $c_1,\dots,c_r$ has at most $m$ sign changes, then $S$ has no zero in $(D_1,D_r)$.
+\end{lemma}
+\begin{proof}
+Near $D_1$ on the right $S(y)=c_1(y-D_1)^{m-1}\ne0$. By the moment conditions also $S(y)=-\sum_{D_i\ge y}c_i(y-D_i)^{m-1}$, so near $D_r$ on the left $S(y)=-c_r(y-D_r)^{m-1}\neq0$. Suppose that $S(y_0)=0$ with $D_1<y_0<D_r$. The function $S$ is continuous and piecewise polynomial. It vanishes at $D_1$, $y_0$, $D_r$, but not identically between two of them. So $S'$ takes both signs in $(D_1,y_0)$ and both signs in $(y_0,D_r)$. Hence $S'$ changes its sign at least twice.
+
+If $m\ge3$, then $S',\dots,S^{(m-2)}$ are continuous and vanish at $D_1$ and $D_r$. Let $f$ be one of them. If $f$ has at least $k$ sign changes, then $f'$ has at least $k+1$ by the mean value theorem. So $S^{(m-1)}$ has at least $m$ sign changes. For $m=2$ we have just seen the same. Now $S^{(m-1)}=(m-1)!\,A_i$ on $(D_i,D_{i+1})$ with $A_i=c_1+\dots+c_i$. The sequence $A_0=0,A_1,\dots,A_{r-1},A_r=0$ has at least $m$ sign changes, so its differences $c_i=A_i-A_{i-1}$ have at least $m+1$. This is a contradiction.
+\end{proof}
+
+\emph{Truncated tetrahedron.} The vertices are the permutations of $(3,1,1)$ with an even number of minus signs. Let $p=(3,1,1)$ and $e=(2,-3,-3)$, which is $11u-3p$ for $u=(1,0,0)$. Then:
+\begin{center}\small
+\begin{tabular}{lcccc}
+\toprule
+squared distance $D$ & 8 & 24 & 32 & 40\\
+number of vertices & 3 & 4 & 2 & 2\\
+$c_D$ & $8$ & $-12$ & $-8$ & $12$\\
+$S(D)$ & $0$ & $128$ & $96$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $m=2$ and $S$ is linear between these points, so $S>0$ inside. For gravity
+\begin{equation}\label{tt}
+T=\frac8{8^{3/2}}-\frac{12}{24^{3/2}}-\frac8{32^{3/2}}+\frac{12}{40^{3/2}}=0.2547\ldots\ne0,
+\end{equation}
+whereas $8-12-8+12=0$ and $64-288-256+480=0$ for $\s=2$ and $\s=4$.
+
+\emph{Three solids with the symmetry of the cube.} Here $-p$ is a vertex. For $s$ with $|s|<N$ let $E(s)$ be the sum of $q\cdot e$ over the vertices $q$ with $q\cdot p=s$. The squared distance is $D=2N-2s$, $c_D=-E(s)$, and $E(-s)=-E(s)$. So the following tables with $s\geq0$ contain everything. Their columns are in the order of increasing distance.
+
+For the truncated octahedron let $p=(0,1,2)$ and $e=(0,2,-1)$:
+\begin{center}\small
+\begin{tabular}{lccccc}
+\toprule
+$s$ & 4 & 3 & 2 & 1 & 0\\
+number of vertices & 3 & 1 & 4 & 2 & 2\\
+$E(s)$ & $-1$ & $-4$ & $6$ & $4$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the truncated cube let $p=(a,1,1)$ with $a=\sqrt2-1$. For the rhombicuboctahedron let $p=(a,1,1)$ with $a=\sqrt2+1$, a permutation of the point in Table~\ref{tab}. In both cases let $e=(2,-a,-a)$:
+\begin{center}\small
+\begin{tabular}{lccc@{\hskip3em}ccc}
+\toprule
+& \multicolumn{3}{c@{\hskip3em}}{truncated cube} & \multicolumn{3}{c}{rhombicuboctahedron}\\
+\midrule
+$s$ & $2\sqrt2-1$ & $1$ & $3-2\sqrt2$ & $3+2\sqrt2$ & $1+2\sqrt2$ & $1$\\
+number of vertices & 3 & 4 & 4 & 4 & 3 & 4\\
+$E(s)$ & $4-2\sqrt2$ & $4-4\sqrt2$ & $-2\sqrt2$ & $-2\sqrt2$ & $4+2\sqrt2$ & $-4-4\sqrt2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The moments \eqref{mom} with $m=3$ amount to $\sum_{s>0}s\,E(s)=0$, which is easily checked. The full sequence of the $c_D$ has the signs $(+,+,-,-,0,+,+,-,-)$ for the truncated octahedron and $(-,+,+,-,-,+)$ for the truncated cube. Both have $3=m$ sign changes. So $S$ has no zero inside, by Lemma~\ref{signs}.
+
+For the rhombicuboctahedron there are $5$ sign changes, and we compute $S$. Put $y=2N+2Z$. Then $y-D=2(Z+s)$ and $S(y)=-4R(Z)$ with
+\[
+R(Z)=\sum_{s>-Z}E(s)\,(Z+s)^2 .
+\]
+Adding the terms one after the other gives
+\begin{align*}
+R(Z)&=-2\sqrt2\,(Z+3+2\sqrt2)^2 &&(-3-2\sqrt2\le Z\le-1-2\sqrt2),\\
+R(Z)&=4Z^2+8(1+\sqrt2)Z+4 &&(-1-2\sqrt2\le Z\le-1),\\
+R(Z)&=-4\sqrt2\,(Z^2+1) &&(-1\le Z\le1),
+\end{align*}
+and $R(-Z)=R(Z)$, because $E(-s)=-E(s)$ and $\sum_sE(s)(Z+s)^2=0$. The second function is convex and equals $-8\sqrt2$ at both ends of its interval, so it is negative there. Hence $R<0$ and $S>0$ for $|Z|<3+2\sqrt2$, that is, between $\Dmin$ and $\Dmax$.
+
+\begin{remark}
+A generalised Dirichlet polynomial $\sum_ic_iD_i^x$ that is not identically zero has at most as many real zeros $x$, with multiplicity, as the sequence $c_i$ has sign changes. This is Descartes' rule in its usual form. For the first three solids it gives (ii) at once: the $m$ zeros $x=0,\dots,m-1$ are known, so there are no others. For the rhombicuboctahedron and for the other seven solids there are more than $m$ sign changes in all directions $u$ that we tried (integers up to $3$ in absolute value).
+\end{remark}
+
+\section{Prisms and antiprisms}\label{sec:prisms}
+
+\begin{proof}[Proof of Theorem~\ref{prisms}]
+We may assume that $g$ itself is strictly decreasing and convex. Let the $n$-gons have circumradius $1$ and distance $h$, and let $x=\pi/n$ and $c_k=\cos2kx$. The points in the two planes are equivalent, and the centre of mass is the midpoint of the axis. Let $p=(1,0,h/2)$. By symmetry, $F(p)$ has no second coordinate. So the configuration is central if and only if the third coordinate of $F(p)$, divided by $h/2$, equals the first.
+
+\emph{Prism.} The points in the plane of $p$ have the squared distances $2-2c_k$ from $p$, and the points in the other plane $2-2c_k+h^2$. Comparing the two coordinates gives the condition
+\[
+\sum_{k=0}^{n-1}(1+c_k)\,g(2-2c_k+h^2)=\sum_{k=1}^{n-1}(1-c_k)\,g(2-2c_k).
+\]
+Equal edges mean $h^2=2-2c_1=2\delta$ with $\delta=1-c_1=2\sin^2x$. Let $\phi(t)=g(2-2t)$ for $t<1$. This function is strictly increasing and convex. Let $P$ be the measure with the mass $1+c_k$ at $c_k-\delta$ and $Q$ the measure with the mass $1-c_k$ at $c_k$, for $k=0,\dots,n-1$. Both have total mass $n$, and the condition is $\int\phi\,dP=\int\phi\,dQ$.
+
+For $n=4$ both measures have mass $2$ at $0$ and mass $2$ at $-1$. For $n=3$ the difference $P-Q$ is a mass $1$ at $-2$ and a mass $-1$ at $-\frac12$, so $\int\phi\,d(P-Q)<0$ and the prism is not central. Let $n\ge5$ and
+\[
+\Delta(y)=P(t>y)-Q(t>y),\qquad\text{so that}\qquad \int\phi\,dP-\int\phi\,dQ=\int\Delta(y)\,\phi'(y)\,dy .
+\]
+We show that $\Delta\ge0$ to the right of $y_0=c_M$, where $M=\lfloor n/2\rfloor$, and $\Delta\le0$ to the left. The largest point of $P$ is $1-\delta=c_1$, and so is the largest point of $Q$ with positive mass. So $\Delta(y)=0$ for $y\ge c_1$. For $y<c_M$ we have $Q(t>y)=n$ and $\Delta(y)\le0$. Let $c_M\le y<c_1$, and let $\ell$ be the largest index $\le M$ with $c_\ell>y$. Then $1\le\ell\le M-1$. With $A_\ell=\sum_{|k|\le\ell}c_k=\sin((2\ell+1)x)/\sin x$ we have
+\[
+Q(t>y)=\sum_{|k|\le\ell}(1-c_k)=2\ell+1-A_\ell .
+\]
+Since $x\le(2\ell-1)x\le\pi-x$, we have $c_{\ell-1}-c_\ell=2\sin x\,\sin((2\ell-1)x)\ge2\sin^2x=\delta$. So the points $c_k-\delta$ with $|k|\le\ell-1$ are at least $c_\ell>y$, and $P(t>y)\ge2\ell-1+A_{\ell-1}$. Together
+\[
+\Delta(y)\ge A_\ell+A_{\ell-1}-2=\frac{2\sin(2\ell x)\cos x}{\sin x}-2\ge4\cos^2x-2>0,
+\]
+because $2x\le2\ell x\le\pi-2x$ and $x\le\pi/5$. So $\Delta$ has the signs we claimed.
+
+The slope $\phi'$ is positive and increasing. Hence $\int\Delta\,\phi'\,dy\ge\phi'(y_0)\int\Delta\,dy$, where $\phi'(y_0)$ is the slope on the right. Finally $\int\Delta\,dy$ is the difference of the first moments of $P$ and $Q$. Since $\sum c_k=0$ and $\sum c_k^2=n/2$, it equals $(\frac n2-n\delta)-(-\frac n2)=nc_1>0$. So the prism is not central.
+
+\emph{Antiprism.} Now the points in the other plane have the angles $(2k+1)x$. Let $\gamma_k=\cos((2k+1)x)$ and $\eta=h^2/2$. In the same way the condition is $\int\phi\,dP=\int\phi\,dQ$, where $Q$ is as before and $P$ has the mass $1+\gamma_k$ at $\gamma_k-\eta$. Equal edges mean $\eta=\gamma_0-c_1=2\sin\frac x2\sin\frac{3x}2$. The difference of the first moments is
+\[
+\int\Delta\,dy=n(1-\eta)=n\cos x\,(2\cos x-1).
+\]
+It is $0$ for $n=3$ and positive for $n\ge4$. For $n=3$ the antiprism is the regular octahedron, which is central. Let $n\ge4$. The largest point of $P$ is $\gamma_0-\eta=c_1$, so $\Delta(y)=0$ for $y\ge c_1$. Let $y<c_1$, let again $M=\lfloor n/2\rfloor$, and let $\ell\ge1$ be the largest index $\le M$ with $c_\ell>y$.
+
+If $2\ell\le n-1$, then for $0\le j\le\ell-1$
+\[
+\gamma_j-c_{j+1}=2\sin\tfrac x2\,\sin\tfrac{(4j+3)x}2\ge2\sin\tfrac x2\,\sin\tfrac{3x}2=\eta,
+\]
+because $3\le4j+3\le2n-3$. So the points $\gamma_j-\eta$ with $0\le j\le\ell-1$, each of which occurs for two indices, are at least $c_\ell>y$. This gives
+\[
+P(t>y)\ge2\sum_{j=0}^{\ell-1}(1+\gamma_j)=2\ell+\frac{\sin2\ell x}{\sin x},\qquad
+Q(t>y)=2\ell+1-\frac{\sin((2\ell+1)x)}{\sin x},
+\]
+and
+\[
+\Delta(y)\ge\frac{\sin2\ell x+\sin((2\ell+1)x)-\sin x}{\sin x}\ge0,
+\]
+since $2x\le2\ell x\le\pi-x$ and $(2\ell+1)x\le\pi$. If $2\ell=n$, then $Q(t>y)=n$ and $\Delta(y)\le0$. So $\Delta$ changes its sign at most once, from $+$ to $-$ when $y$ decreases, and $\int\Delta\,\phi'\,dy>0$ follows as for the prism.
+
+For the last statement, $g(D)=D^{\s/2-1}$ is strictly decreasing and convex for $\s<2$, and $-g$ has this property for $2<\s\le4$.
+\end{proof}
+
+\section{The corrected shapes for gravity}\label{sec:shapes}
+
+\emph{This section confirms and counts. We do not claim that its list is new.} The $11$ solids fail for gravity, but Montaldi's theorem \cite{Mo} gives for each of them at least one central configuration of the same symmetry type, that is, with slightly different edge lengths. How many are there? A recent paper of Santos and da Silva \cite[p.~3]{SdS} says about Montaldi's theorem: ``Whether there are more central configurations with the same symmetry properties remains an open question.'' On the other hand, Ced\'o and Llibre \cite{CL} studied in 1989 equal masses on one orbit of a finite group. Their paper was not available to us. Corbera and Llibre \cite[p.~2]{CoL} write that it finds, besides prisms and antiprisms, ``some additional classes of symmetric central configurations for $N=4,6,8,12,20,24,30,48,60,120$, between them the regular polyhedra''. The sizes $24$, $48$, $60$ and $120$ occur below only for the corrected shapes, so at least some of these are in \cite{CL}. Battye, Gibbons and Sutcliffe \cite[p.~36]{BGS} say that \cite{CL} ``list all symmetric (but not necessarily stable) solutions''. So the following list, and also its uniqueness part, may be contained in \cite{CL}. What we offer is a rigorous count by two programs, and a table.
+
+A \emph{type} is given by a group and the position of the orbit. The mirrors of $T_d$, $O_h$, $I_h$ cut the unit sphere into congruent triangles. We use the triangles with the corners
+\[
+(0,0,1),\ (1,1,1),\ (-1,1,1);\qquad (0,0,1),\ (1,1,1),\ (0,1,1);\qquad(0,0,1),\ (0,1,\vp),\ (\tfrac1\vp,0,\vp)
+\]
+(divided by their lengths). A shape of the type of the truncated cube, for example, is the orbit under $O_h$ of a point on the open side between $(0,1,1)$ and $(1,1,1)$. The regular solid is one such shape. The other types are read off in the same way from the last table of this section.
+
+\begin{theorem}[computer-assisted]\label{shapes}
+Let $G$ be one of the seven finite groups of isometries that act irreducibly on $\R^3$, namely $T,T_h,T_d,O,O_h,I,I_h$. Equal masses on an orbit $X\ne\{0\}$ of $G$ are central for gravity exactly in the following cases, up to similarity (mirror images included):
+the five Platonic solids, the cuboctahedron, the icosidodecahedron, and one shape for each type of the $11$ other Archimedean solids, given in Table~\ref{tab:shapes}.
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{The corrected shapes for gravity: one point of the orbit on the unit sphere, and the longest edge if the shortest is $1$. The digits come from Newton's method with $40$ digits. They are not a part of the proof, which places the points in rectangles of width below $10^{-4}$.}\label{tab:shapes}
+\small
+\begin{tabular}{lrlc}
+\toprule
+Type & $N$ & point of the orbit & longest edge\\
+\midrule
+truncated tetrahedron & 12 & $(0.27575204,\ 0.27575204,\ 0.92082660)$ & 1.1697\\
+truncated cube & 24 & $(0.25304968,\ 0.68409278,\ 0.68409278)$ & 1.2045\\
+truncated octahedron & 24 & $(0,\ 0.46917059,\ 0.88310755)$ & 1.1334\\
+rhombicuboctahedron & 24 & $(0.35064131,\ 0.35064131,\ 0.86839009)$ & 1.0441\\
+snub cube & 24 & $(0.25027191,\ 0.44156799,\ 0.86161574)$ & 1.0822\\
+truncated cuboctahedron & 48 & $(0.21232759,\ 0.48937026,\ 0.84583316)$ & 1.2867\\
+truncated dodecahedron & 60 & $(0.15029948,\ 0,\ 0.98864051)$ & 1.2236\\
+truncated icosahedron & 60 & $(0,\ 0.19365865,\ 0.98106897)$ & 1.0655\\
+rhombicosidodecahedron & 60 & $(0.21445948,\ 0.23839488,\ 0.94719323)$ & 1.1116\\
+snub dodecahedron & 60 & $(0.15438373,\ 0.20327641,\ 0.96687350)$ & 1.1762\\
+truncated icosidodecahedron & 120 & $(0.12438851,\ 0.16804082,\ 0.97790070)$ & 1.4297\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Reduction.} Points on the axes of rotations of $G$ give the vertices of the Platonic solids, the cuboctahedron and the icosidodecahedron. All other points on a mirror of $G$ have the same orbit under the rotation group of the same solid ($T$ for $T_d$ and $T_h$, $O$ for $O_h$, $I$ for $I_h$), and under this group their stabiliser is trivial. So it is enough to study, for each of the seven groups, the points $p$ of the unit sphere with trivial stabiliser. Let
+\begin{equation}\label{U}
+U_G(p)=\sum_{h\in G,\ h\ne1}\frac1{|p-hp|}.
+\end{equation}
+The terms of $h$ and $h^{-1}$ are equal, so the derivative of $U_G$ at $p$ in a direction $v\perp p$ is $2F(p)\cdot v$. Hence the orbit is central if and only if $p$ is a critical point of $U_G$ on the sphere. The mirrors of $T_d$, $O_h$, $I_h$ preserve $U_T$, $U_O$, $U_I$ as well, and the group $O_h$ preserves $U_{T_h}$. So it is enough to find the critical points in one closed triangle, without the points with non-trivial stabiliser, where $U_G=\infty$. The result is:
+\begin{center}\small
+\begin{tabular}{lcp{11.2cm}}
+\toprule
+$G$ & number & critical points in the closed triangle\\
+\midrule
+$T$ & 4 & truncated tetrahedron (on two sides), cuboctahedron (third side), icosahedron (inside)\\
+$O$ & 4 & rhombicuboctahedron, truncated octahedron, truncated cube (sides), snub cube (inside)\\
+$I$ & 4 & rhombicosidodecahedron, truncated icosahedron, truncated dodecahedron (sides), snub dodecahedron (inside)\\
+$T_h$ & 2 & rhombicuboctahedron, truncated cube (sides of the triangle of $O_h$)\\
+$T_d$ & 1 & truncated octahedron (inside)\\
+$O_h$, $I_h$ & 1 each & truncated cuboctahedron, truncated icosidodecahedron (inside)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The point inside the triangle for $T$ is $(0,1,\vp)$ divided by its length. Its orbit under $T$ is the regular icosahedron.
+
+\emph{The programs.} Both use interval arithmetic with outward rounding, and they share no code. The first one, \texttt{polar.cpp}, uses polar coordinates about the corners, where the singular terms can be written down exactly. For $T$, $O$, $I$ it proves that the second derivative of $U_G$ along each side is positive. So each side contains exactly one critical point, because $U_G$ tends to infinity at its ends and the derivative across a mirror vanishes. For $T_d$, $O_h$, $I_h$ it proves that the Hessian on the sphere is positive definite in the open triangle. Since $U_G$ tends to infinity at the boundary, there is exactly one critical point. For $T$, $O$, $I$ and $T_h$ it shows that there is no critical point outside a few small discs, and that the matrix of second derivatives is regular in each disc, so that each disc contains at most one. For $T$, $O$, $I$ the points on the sides have a negative determinant and are saddles. So the minimum of $U_G$ over the triangle is inside, and the fourth disc also contains one critical point. For $T_h$ the two discs meet the two sides that are not on mirrors of $T_h$. There $U_G$ is infinite at both ends, so each of these sides contains a critical point.
+
+The second program, \texttt{plane.cpp}, uses a plane chart. It divides the triangle again and again into smaller ones, drops a small triangle if the derivative in one of $13$ directions has one sign, and applies Krawczyk's test to what is left. The test proves that a rectangle contains exactly one critical point. Each side that is not on a mirror of $G$ has a critical point, because $U_G$ is infinite at its ends. So the one point in the rectangle at such a side lies on the side. The two programs find the same $17$ points of the last table. One run of each takes about one and ten seconds.
+
+\emph{Montaldi's number.} For the truncated tetrahedra Montaldi found with Maple one value of the ratio $\rho$ of the two edge lengths, $\rho=0.855$. This is confirmed. We find $\rho=0.85494624$, where $\rho$ is the length of an edge between two hexagons divided by the length of an edge of a triangle, and this value is the only one. (With this definition $\rho\to0$ leads to the octahedron and $\rho\to\infty$ to the tetrahedron. Example~8 of \cite{Mo} states the two limits the other way round, but its remark that the edge between two hexagons is the shorter one fits our definition.)
+
+\emph{Other exponents.} We ran \texttt{plane.cpp} also for the logarithm and for the pair potentials $r^{-2}$ and $r^{-3}$. It gives the same numbers of critical points. Only this one program was used, so we state this as an observation. Other exponents were not examined.
+
+\section{Earlier work, searches, checks}\label{sec:prior}
+
+\emph{Not read.} The paper \cite{CL} should be compared with both theorems by somebody who has access to it. It may contain Theorem~\ref{shapes}, and we cannot exclude a remark on the shapes with equal edges.
+
+\emph{Searches.} On 23 December 2026 we searched Crossref, DataCite, zbMATH and the web for work on Archimedean solids as central configurations. We found nobody who settles the question of \cite{Mo}. GitHub was searched by name and topic, in code and in issues, on the same day, and nothing on this question was found. Work that is not indexed, or that uses other terms, can be missed. The paper \cite{Nu} treats the Platonic solids. We did not find the Archimedean solids in its text.
+
+\emph{Programs.} The script \texttt{check/run.sh} runs \texttt{exact.py} and \texttt{second.py} for Proposition~\ref{pos}, the hand computations of Section~\ref{sec:hand}, and tests of Theorem~\ref{prisms} in floating point for $n<400$. It takes a few seconds. The script \texttt{check/shapes.sh} compiles and runs the two interval programs for Theorem~\ref{shapes}.
+
+\emph{Status.} The notes behind this text were refereed once by a separate AI session with its own programs. That session found that the kernel $S$ also has one sign for the rhombicuboctahedron, where the notes had used a longer argument. It also found that three solids can be treated by Descartes' rule, and it corrected digits and distances. These points were worked out again for this text. Lemma~\ref{signs} was added while the text was written. The text was then refereed once by another AI session, also with its own programs. It found that one direction $u$ in Table~\ref{tab} belonged to the mirrored position of the solid, and it asked for the credit before Lemma~\ref{kernel}. The corrections have not been refereed again. Nothing is checked in Lean. Nothing is peer reviewed, and no human expert has read it.
+
+\subsection*{Use of AI} The proofs, the programs, the refereeing, the search for earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BGS} R. A. Battye, G. W. Gibbons, P. M. Sutcliffe, \emph{Central configurations in three dimensions}, \href{https://arxiv.org/abs/hep-th/0201101v2}{arXiv:hep-th/0201101v2}, 2002. Page numbers refer to this version.
+\bibitem{CEKS} H. Cohn, N. D. Elkies, A. Kumar, A. Sch\"urmann, \emph{Point configurations that are asymmetric yet balanced}, Proc. Amer. Math. Soc. \textbf{138} (2010), 2863--2872, \href{https://arxiv.org/abs/0812.2579}{arXiv:0812.2579}.
+\bibitem{CL} F. Ced\'o, J. Llibre, \emph{Symmetric central configurations of the spatial $n$-body problem}, J. Geom. Phys. \textbf{6} (1989), 367--394, \href{https://doi.org/10.1016/0393-0440(89)90010-7}{doi:10.1016/0393-0440(89)90010-7}. Not available to us.
+\bibitem{CoL} M. Corbera, J. Llibre, \emph{Double-antiprism central configurations of the $3n$-body problem}, Qual. Theory Dyn. Syst. \textbf{12} (2013), 11--24, \href{https://doi.org/10.1007/s12346-012-0076-y}{doi:10.1007/s12346-012-0076-y}. Page numbers refer to the preprint.
+\bibitem{Le} J. Leech, \emph{Equilibrium of sets of particles on a sphere}, Math. Gaz. \textbf{41} (1957), 81--90. Not seen.
+\bibitem{Mo} J. Montaldi, \emph{Existence of symmetric central configurations}, Celestial Mech. Dynam. Astronom. \textbf{122} (2015), 405--418, \href{https://arxiv.org/abs/1408.5854v3}{arXiv:1408.5854v3}. Page and example numbers refer to the arXiv version.
+\bibitem{Nu} P. Nurowski, \emph{Continuous families of central configurations for even-power homogeneous potentials}, \href{https://arxiv.org/abs/2610.04136v1}{arXiv:2610.04136v1}, 2 October 2026.
+\bibitem{SdS} M. P. Santos, L. D. da Silva, \emph{Decomposition of symmetrical classes of central configurations}, \href{https://arxiv.org/abs/2508.02918v1}{arXiv:2508.02918v1}, 4 August 2025.
+\end{thebibliography}
+\end{document}

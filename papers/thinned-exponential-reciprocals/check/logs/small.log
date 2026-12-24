@@ -1,0 +1,10 @@
+1. examples: gap 2 gives 1 1 2 6 23 110 629 4186 and gap 3 gives 1 1 1 0 -7 -40 -151 -224
+2. formula for h: 7796 enclosures contain the exact value from the definition; planted error noticed
+3. c_n >= 1 for N = 2..40 and n <= min(14 N + 20, 330), and for N = 600 and n <= 1760; c_N = 2
+4. 600 random pairs (A, B), n <= 60: all c_n >= 1 if the gap is even; the predicted negative number if it is odd
+5. certificates for N = 2, 4, 6: H = 1 - f G >= 0 and G >= exp(x) exactly, and all printed lower bounds are right
+6. N 600, degrees 0..4199: first claim open at 0 degrees, second claim open at 0
+6. N 602, degrees 0..4213: first claim open at 0 degrees, second claim open at 0
+6. N 1000, degrees 0..6999: first claim open at 0 degrees, second claim open at 0
+   planted error in h noticed
+ALL SMALL TESTS PASS

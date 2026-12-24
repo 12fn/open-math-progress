@@ -1,0 +1,41 @@
+ok   7 vertices: 94 of 128 sets work, 33 of the 35 sets of size 4 (Example 1 of the source)
+ok   planted: factor m left out in the recursion: noticed
+ok   Lemma 1 against the definition, all subsets, (m,h) = [(2, 1), (3, 1), (4, 1), (5, 1), (6, 1), (2, 2), (3, 2), (2, 3)]
+ok   the game of Section 5, all these subsets
+ok   Proposition 1 gives the counts of all sizes for these trees
+ok   planted: three children instead of two in 'bad': noticed
+ok   planted: the condition on the root left out: noticed
+ok   Lemma 1 for random sets in larger trees: 1800 sets, 1624 work
+ok   totals 1, 7, 94, 19192 as printed in the source, then 736100224
+ok   all sets of size n - 2 work, and m^(h-1) C(m,2) sets of size n - 3 fail: 19 trees
+ok   least size m^(h-1); number of optimal placements: 1 for m >= 3, the short recursion for m = 2
+ok   3, 5, 65, 2625, 15290625 optimal placements for m = 2
+ok   Lemma 2: |P(Y = 0) - exp(-lambda')| n^2/u^2, largest value over all u: m = 2: 0.36, m = 3: 0.76, m = 4: 1.03, m = 5: 1.45; with t = 1/2: 0.60
+ok   large obstructions: p <= P(Y = 0), and the difference is at most n (u/n)^11 for h >= 3 in these trees
+ok   planted: lambda twice as large: noticed
+     n - k_alpha exactly, and the main terms of (3):
+     m = 2, n =   511:  alpha = 0.99: 22, 21.9   alpha = 0.9: 48, 47.9   alpha = 0.5: 89, 89.8   alpha = 0.1: 131, 134.0
+     m = 2, n =  2047:  alpha = 0.99: 56, 55.2   alpha = 0.9: 121, 120.9   alpha = 0.5: 226, 226.5   alpha = 0.1: 335, 337.9
+     m = 2, n =  4095:  alpha = 0.99: 88, 87.7   alpha = 0.9: 192, 191.9   alpha = 0.5: 359, 359.6   alpha = 0.1: 534, 536.5
+     m = 3, n =   364:  alpha = 0.99: 13, 12.7   alpha = 0.9: 28, 28.0   alpha = 0.5: 53, 53.3   alpha = 0.1: 78, 80.7
+     m = 3, n =  1093:  alpha = 0.99: 27, 26.4   alpha = 0.9: 58, 58.0   alpha = 0.5: 109, 109.8   alpha = 0.1: 163, 165.6
+     m = 3, n =  3280:  alpha = 0.99: 55, 54.7   alpha = 0.9: 121, 120.3   alpha = 0.5: 227, 227.0   alpha = 0.1: 339, 341.2
+     m = 4, n =   341:  alpha = 0.99: 11, 10.3   alpha = 0.9: 23, 22.8   alpha = 0.5: 43, 43.8   alpha = 0.1: 65, 67.0
+     m = 4, n =  1365:  alpha = 0.99: 26, 25.7   alpha = 0.9: 57, 56.9   alpha = 0.5: 108, 108.3   alpha = 0.1: 162, 164.2
+     m = 4, n =  5461:  alpha = 0.99: 65, 64.7   alpha = 0.9: 143, 142.4   alpha = 0.5: 269, 269.5   alpha = 0.1: 404, 406.4
+     m = 5, n =   781:  alpha = 0.99: 16, 15.9   alpha = 0.9: 36, 35.2   alpha = 0.5: 67, 67.7   alpha = 0.1: 102, 103.6
+     m = 5, n =  3906:  alpha = 0.99: 47, 46.1   alpha = 0.9: 102, 101.9   alpha = 0.5: 193, 193.7   alpha = 0.1: 292, 293.4
+ok   formula (3): the difference is less than 3 in all these cases
+ok   Theorem 1: n^(2/3) times the largest error of (2) for u <= 3 n^(2/3): m = 2: 0.81, 0.81, 0.81; m = 3: 1.03, 1.05, 1.07; m = 4: 1.49, 1.48, 1.49; m = 5: 2.04, 1.97
+ok   without the second term the error is of order n^(-1/3) for m = 3, 4, 5: m = 3: 0.24, 0.25, 0.26; m = 4: 0.43, 0.45, 0.46; m = 5: 0.61, 0.63
+ok   planted: 1/3 instead of 2/3 in (2): noticed
+ok   planted: 1/9 instead of 2/9 in (3): noticed
+ok   n = 2047: k_(1/2) = 1821, share 0.5017, formula 0.5022; next size down 0.4971; k_(99/100) = 1991; best placement 512
+ok   product formula (4), exact fractions, 8 trees, 3 values of x
+ok   Lemma 4: variance at least p^2 q m^h, x = 1/2, 1, 3, nine trees with n <= 2047
+ok   Theorem 2, sqrt(n) times the largest local error: at most 0.35 (m = 2), 0.17 (m = 3), 0.17 (m = 4)
+ok   Theorem 2, sqrt(n) times the largest distance to the normal distribution function: at most 0.63 (m = 2), 0.60 (m = 3), 0.57 (m = 4)
+ok   Theorem 3, n times the relative error, k/n = 0.4, 0.6, 0.9: at most 0.89 (m = 2), 0.92 (m = 3), 0.92 (m = 4)
+ok   planted: variance twice as large in Theorem 3: noticed
+ok   constants G_m of the total number of sets: 3.74126762, 2.56978792, 2.26798745
+ALL TESTS PASS

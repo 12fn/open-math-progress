@@ -1,0 +1,50 @@
+66 nodes, 46 leaves, 339 certificates; splits are exhaustive
+all reasons are valid, and each certificate gives five different blocks in its example words
+leaf 2: covered for all k >= 31
+leaf 4: covered for all k >= 31
+leaf 5: covered for all k >= 31
+leaf 6: covered for all k >= 31
+leaf 7: covered for all k >= 31
+leaf 10: covered for all k >= 31
+leaf 12: covered for all k >= 31
+leaf 13: covered for all k >= 31
+leaf 14: covered for all k >= 31
+leaf 15: covered for all k >= 31
+leaf 17: covered for all k >= 31
+leaf 19: covered for all k >= 31
+leaf 20: covered for all k >= 31
+leaf 21: covered for all k >= 31
+leaf 22: covered for all k >= 31
+leaf 24: covered for all k >= 31
+leaf 26: covered for all k >= 31
+leaf 27: covered for all k >= 31
+leaf 28: covered for all k >= 31
+leaf 29: covered for all k >= 31
+leaf 31: covered for all k >= 31
+leaf 33: covered for all k >= 31
+leaf 34: covered for all k >= 31
+leaf 35: covered for all k >= 31
+leaf 36: covered for all k >= 31
+leaf 38: covered for all k >= 31
+leaf 40: covered for all k >= 31
+leaf 41: covered for all k >= 31
+leaf 42: covered for all k >= 31
+leaf 43: covered for all k >= 31
+leaf 45: covered for all k >= 31
+leaf 47: covered for all k >= 31
+leaf 48: covered for all k >= 31
+leaf 49: covered for all k >= 31
+leaf 50: covered for all k >= 31
+leaf 51: covered for all k >= 31
+leaf 53: covered for all k >= 31
+leaf 55: covered for all k >= 31
+leaf 56: covered for all k >= 31
+leaf 57: covered for all k >= 31
+leaf 58: covered for all k >= 31
+leaf 60: covered for all k >= 31
+leaf 62: covered for all k >= 31
+leaf 63: covered for all k >= 31
+leaf 64: covered for all k >= 31
+leaf 65: covered for all k >= 31
+control: without the certificate 0 of leaf 51 there is an uncovered point, as there should be
+ALL LEAVES COVERED

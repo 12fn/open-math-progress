@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Dudek, Grytczuk and Ruciński (2025) for the problem, the conjecture and the earlier bounds, and Bukh and Rudenko (2020) for the method for permutations."
+title: "Larger twins in ordered uniform matchings"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/twins-ordered-matchings"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/twins-ordered-matchings"
+license: Apache-2.0
+keywords:
+  - combinatorics
+  - ordered matchings
+  - twins
+  - permutations
+references:
+  - type: article
+    authors:
+      - family-names: Dudek
+        given-names: Andrzej
+      - family-names: Grytczuk
+        given-names: Jarosław
+      - family-names: Ruciński
+        given-names: Andrzej
+    title: "Twins in ordered hyper-matchings"
+    journal: "Discussiones Mathematicae Graph Theory"
+    volume: 45
+    start: "377"
+    end: "394"
+    year: 2025
+    doi: "10.7151/dmgt.2535"
+  - type: article
+    authors:
+      - family-names: Bukh
+        given-names: Boris
+      - family-names: Rudenko
+        given-names: Oleksandr
+    title: "Order-isomorphic twins in permutations"
+    journal: "SIAM Journal on Discrete Mathematics"
+    volume: 34
+    start: "1620"
+    end: "1622"
+    year: 2020
+    doi: "10.1137/20M1323357"

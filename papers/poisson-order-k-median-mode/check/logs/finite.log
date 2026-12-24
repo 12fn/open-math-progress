@@ -1,0 +1,4 @@
+median k=2..59: 16501 cases, no failure, smallest relative gap 1.487e-04, largest error bound 1.98e-14
+mode and shape k=2..130: 276705 cases, no failure, smallest relative gap 2.356e-08, largest error bound 3.45e-13
+mode and shape k=131..170: 193960 cases, no failure, smallest relative gap 1.049e-08, largest error bound 7.12e-13
+mode and shape k=171..199: 172637 cases, no failure, smallest relative gap 6.232e-09, largest error bound 1.10e-12

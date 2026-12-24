@@ -1,0 +1,34 @@
+ok   c R <= Z <= C R and homogeneity for the five spreads used below, 20000 samples
+ok   example, n = 2, exponential law: P(M <= m, V <= q) = P(M <= m) q/2
+ok   waits (1,3) and (10,30): means 2 and 20, relative spread 1 both times
+ok   uniform law on (0,1): if the mean is 0.9, the relative spread is at most 2/9
+ok   M and Z/M, laws gamma(1/2) and gamma(2): no dependence seen, 8 tables of 40000 samples
+ok   M and Z, normal law: no dependence seen, 4 tables of 40000 samples
+ok   planted: uniform law, M and Z/M: noticed
+ok   planted: lognormal law, M and Z/M: noticed
+ok   planted: Cantor law (singular), M and Z/M: noticed
+ok   planted: normal law with mean 3, M and Z/M instead of M and Z: noticed
+ok   planted: Laplace law, M and Z: noticed
+ok   planted: Cantor law (singular), M and Z: noticed
+ok   planted: exponential law, M and Z instead of M and Z/M: noticed
+ok   60 random laws with 2 to 4 atoms: P(R = 0) = sum of p^n, and {R = 0} is never independent of M (exact)
+ok   P(M in J_0, R <= kd) <= (2k+1)^n sum of F(cell)^n: 150 finite laws, half of them on Cantor points (exact)
+ok   planted: the factor (2k+1)^n left out: noticed
+ok   inequalities (5) and (6): exponential law on J = [1,2], nu(q) = q/2
+ok   inequalities (5) and (6): normal law on J = [-1,2], nu(q) = erf(q/2)
+ok   planted: (5) for the uniform law, where M and V are dependent, at the end point 1: noticed
+ok   equation (14), gamma laws, shapes 0.4, 1, 3.5: constant in m (n = 2, 3, 4)
+ok   equation (14), normal law: constant in m (n = 2, 3, 4)
+ok   planted: equation (14), lognormal density: noticed
+ok   planted: equation (14), x^2 e^-x (1 + 0.1 cos(6 log x)): noticed
+ok   planted: equation (14), normal density in the gamma equation: noticed
+ok   planted: equation (14), logistic density in the normal equation: noticed
+ok   planted: equation (14), gamma density in the normal equation: noticed
+ok   identity (12), gamma laws, n = 2, 3, 4: x^(n-1) f(x)^n / g(x) is constant
+ok   planted: identity (12) without the factor x^(n-1): noticed
+ok   identity (12), exponential law, n = 2: both sides are 2x e^(-2x)
+ok   identity (12), normal law, n = 3, range: L and beta computed, difference below 1 per cent
+ok   sum version of Lemma 8 with p = 3/2, n = 3: 200 random triples
+ok   planted: exponent p = 2 instead of p = 3/2: noticed
+ok   s(w) < 0 for w not 0, and the mean of exp(a s) decreases in a
+ALL TESTS PASS

@@ -1,0 +1,21 @@
+k=3 n=13: alpha=66, 79 values of s, unresolved 0 PROVED
+k=3 n=14: alpha=78, 89 values of s, unresolved 0 PROVED
+k=3 n=15: alpha=91, 99 values of s, unresolved 0 PROVED
+k=3 n=16: alpha=105, 110 values of s, unresolved 0 PROVED
+k=4 n=18: alpha=680, 854 values of s, unresolved 0 PROVED
+k=4 n=19: alpha=816, 988 values of s, unresolved 0 PROVED
+k=4 n=20: alpha=969, 1138 values of s, unresolved 0 PROVED
+k=4 n=21: alpha=1140, 1303 values of s, unresolved 0 PROVED
+k=4 n=22: alpha=1330, 1484 values of s, unresolved 0 PROVED
+k=4 n=23: alpha=1540, 1682 values of s, unresolved 0 PROVED
+k=4 n=24: alpha=1771, 1898 values of s, unresolved 0 PROVED
+k=4 n=25: alpha=2024, 2133 values of s, unresolved 0 PROVED
+k=4 n=26: alpha=2300, 2386 values of s, unresolved 0 PROVED
+k=4 n=27: alpha=2600, 2660 values of s, unresolved 0 PROVED
+k=4 n=28: alpha=2925, 2954 values of s, unresolved 0 PROVED
+k=4 n=29: alpha=3276, 3269 values of s, unresolved 0 PROVED
+k=4 n=30: alpha=3654, 3606 values of s, unresolved 0 PROVED
+k=4 n=31: alpha=4060, 3967 values of s, unresolved 0 PROVED
+k=4 n=10: alpha=84, 126 values of s, unresolved 116 not decided
+k=5 n=12: alpha=330, 462 values of s, unresolved 447 not decided
+k=4 n=17: alpha=560, 733 values of s, unresolved 314 not decided

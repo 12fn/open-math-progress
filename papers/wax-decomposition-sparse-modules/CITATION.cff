@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Vidal Alegría and Rusek (2023) for the algorithm and the conjecture."
+title: "Sparse combining modules for the WAX decomposition: a proof of a conjecture of Vidal Alegría and Rusek"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. For almost every channel matrix H, for example with independent Gaussian
+  entries, the decomposition H = WAX with the sparse combining matrix of Algorithm 1 of arXiv 2309.04297 exists if and only
+  if L >= K (M_P - T_P)/(M_P - 1). This proves Conjecture 1 of that paper for H with a density. No matrix of the form
+  At (x) I_L does better, and there is a criterion for every At. If only all submatrices of H have full rank, the statement
+  fails; an explicit 8 x 3 integer matrix is given.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/wax-decomposition-sparse-modules"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/wax-decomposition-sparse-modules"
+license: Apache-2.0
+keywords:
+  - WAX decomposition
+  - decentralized processing
+  - massive MIMO
+  - matroid union
+  - Euclidean algorithm
+references:
+  - type: article
+    authors:
+      - family-names: Vidal Alegría
+        given-names: "J."
+      - family-names: Rusek
+        given-names: "F."
+    title: "Trade-Offs in Decentralized Multi-Antenna Architectures: Sparse Combining Modules for WAX Decomposition"
+    year: 2023
+    url: "https://arxiv.org/abs/2309.04297"

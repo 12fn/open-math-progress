@@ -1,0 +1,6 @@
+period three: 9 extensions by 59 letters, all of least period three after the wrong letter
+explicit words avoid both patterns for k = 10..40 and 45 55 65 75 85 95 105
+k = 15: 64 words, all avoid both patterns, none can be extended, least word as stated
+k = 25: 64 words, all avoid both patterns, none can be extended, least word as stated
+k = 35: 64 words, all avoid both patterns, none can be extended, least word as stated
+k = 55: 64 words, all avoid both patterns, none can be extended, least word as stated

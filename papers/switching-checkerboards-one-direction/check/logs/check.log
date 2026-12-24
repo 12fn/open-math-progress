@@ -1,0 +1,8 @@
+Theorem 1: 3480 random pairs from 4 x 4 to 14 x 14, heights up to 14: 14169 discs, 1121 reconnections,
+   30924 switches, every claim of the proof holds; condition (iii) fails for 1037 of the 1160 landscapes
+   planted errors: wrong turn, wrong loop, wrong order of the two parts, wrong sequence: noticed [600, 6, 294, 2400] times
+Theorem 2: for all 256 starts the order of the proof works, and each of the three other orders fails
+Corollary 4: for the ring exactly 2 of 256 starts fail: 0001/1101/1011/1000 and 0111/0100/0010/1110
+paper: the matrices of Theorem 2 and Corollary 4, the two chains and the table of Section 5 agree with the programs
+README: the 5 switches of the examples are right
+ALL TESTS PASS

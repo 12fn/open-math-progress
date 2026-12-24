@@ -1,0 +1,11 @@
+== I runs [49, 18, 49] bits [72, 26, 72] threes [7, 3, 7] no 33 True ends [('1', '2'), ('1', '2'), ('1', '2')]
+factors 28
+squarefree prefix; 0/2 alternate
+contexts 129 labels 67 min interior 366 max window bits 48 <=C True
+ambiguous 0 min separation between different labels 1
+== S runs [29, 51] bits [43, 75] threes [6, 10] no 33 True ends [('1', '2'), ('1', '2')]
+factors 29
+even squares of small root []
+no even-root square, roots<6000 in prefix 1e5; excess {'0': 349526, '1': 349525}
+contexts 138 labels 80 min interior 880 max window bits 120 <=C True
+ambiguous 0 min separation between different labels 2

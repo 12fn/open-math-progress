@@ -1,0 +1,22 @@
+0110 squares: ['11', '0110'] types: [(0, 2), (2, 2)]
+01010 squares: ['0101', '1010'] types: [(2, 2)]
+0000 squares: ['00', '00', '00', '0000'] types: [(2, 0), (4, 0)]
+greatest number of types in a word of 0s and 1s, lengths 1 to 12, with the first word that attains it
+  1   0  0
+  2   1  00
+  3   1  000
+  4   2  0000
+  5   3  00110
+  6   4  001100
+  7   4  0000110
+  8   6  00110011
+        zeros, ones = (2, 0)   0|0
+        zeros, ones = (0, 2)   1|1
+        zeros, ones = (2, 2)   01|10
+        zeros, ones = (4, 2)   001|100
+        zeros, ones = (2, 4)   110|011
+        zeros, ones = (4, 4)   0011|0011
+  9   6  000011000
+ 10   7  0000110000
+ 11   8  00001100011
+ 12  10  000011000011

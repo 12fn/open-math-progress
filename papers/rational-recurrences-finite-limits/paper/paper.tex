@@ -1,0 +1,458 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=0.92in,vmargin=0.66in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\xb}{\bar x}
+
+\title[Rational recurrences with finite limits]{Nine conjectures of Amleh, Camouzis and Ladas\\ on rational recurrences with finite limits}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and Lean file:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/rational-recurrences-finite-limits}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{9pt plus 2pt}\setlength{\intextsep}{8pt plus 2pt}\setlength{\abovecaptionskip}{7pt}\setlength{\belowcaptionskip}{0pt}
+\begin{document}
+\emergencystretch=2em
+\raggedbottom\widowpenalty=150\clubpenalty=150
+\setlength{\abovedisplayskip}{6pt plus 2pt}\setlength{\belowdisplayskip}{6pt plus 2pt}\setlength{\abovedisplayshortskip}{3pt plus 2pt}\setlength{\belowdisplayshortskip}{4pt plus 2pt}
+\begin{abstract}
+In 2008 Amleh, Camouzis and Ladas studied the recurrence
+$x_{n+1}=(\alpha+\beta x_nx_{n-1}+\gamma x_{n-1})/(A+Bx_nx_{n-1}+Cx_{n-1})$ with non-negative parameters. For nine types of it that they left open, and that we did not find settled elsewhere, they conjectured that every solution, or every positive solution, has a finite limit. We prove all nine conjectures, for all values of the parameters. They are special cases of two theorems. If $\beta=0$, $\alpha,B>0$ and $A+\gamma>0$, then all positive solutions tend to the same limit. If $\beta,B>0$, then every positive solution has a finite limit, which may depend on the start. The main tool is a function of two neighbouring terms that decreases along every solution. For $\beta=0$, and in one of four cases for $\beta>0$, its change in one step is a sum of terms of the form $1-s+\ln s\le0$. In a second case the function has to be modified, and an inequality takes the place of the sum. In the other two cases monotonicity is enough. The two theorems on convergence and the nine conjectures are also proved in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{The equation, the conjectures and the results}\label{sec:intro}
+Let $\alpha,\beta,\gamma,A,B,C\ge0$. We study the recurrence
+\begin{equation}\label{eq}
+ x_{n+1}=f(x_n,x_{n-1}),\qquad f(x,y)=\frac{\alpha+\beta xy+\gamma y}{A+Bxy+Cy},\qquad n=0,1,2,\dots
+\end{equation}
+Amleh, Camouzis and Ladas \cite{P1,P2} take non-negative initial values $x_{-1},x_0$ ``such that the denominator is always positive''. We call such a sequence a \emph{solution}, and a \emph{positive solution} if all its terms are positive. If some parameters are zero and the others are positive, one gets $49$ types of equations. The authors list $30$ of them as non-trivial, \#1 to \#30, and prove many results on them. For the types that they could not decide they state conjectures or open problems.
+
+Conjectures 2.3, 4.3 and 7.1 of Part~2 \cite{P2} read ``Every solution of Eq.~(2.1) has a finite limit.'', with the equation numbers (2.1), (4.1) and (7.1). Conjectures 13.1, 14.1, 15.1, 16.1, 18.1 and 19.1 read ``Every positive solution of Eq.~(13.1) has a finite limit.'', with the equation numbers (13.1), (14.1), (15.1), (16.1), (18.1) and (19.1). Table~\ref{tab} lists the equations. All parameters that are printed there are positive.
+
+\begin{table}[t]
+\centering\small\renewcommand{\arraystretch}{1.7}\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Conjecture & Type & $x_{n+1}=$ & Proved before for & Proof here\\
+\midrule\addlinespace[3pt]
+2.3, p.~198 & \#13 & $\dfrac{\alpha+x_nx_{n-1}}{(A+x_n)x_{n-1}}$ & $\alpha\le A$ \cite{P2} & IV\\\addlinespace[2.5pt]
+4.3, p.~202 & \#15 & $\dfrac{\alpha+x_{n-1}}{(1+Bx_n)x_{n-1}}$ & $\alpha B\le1$ \cite{P2} & Theorem \ref{zero}\\\addlinespace[2.5pt]
+7.1, p.~211 & \#18 & $\dfrac{\alpha}{1+x_nx_{n-1}+Cx_{n-1}}$ & $(\alpha-C)^2\le4$ \cite{P2} & Theorem \ref{zero}\\\addlinespace[2.5pt]
+13.1, p.~216 & \#24 & $\dfrac{\alpha+\beta x_nx_{n-1}}{1+Bx_nx_{n-1}+x_{n-1}}$ & three inequalities, \cite[Thm.~3.4]{AB} & III, IV\\\addlinespace[2.5pt]
+14.1, p.~216 & \#25 & $\dfrac{\alpha+\gamma x_{n-1}}{1+Bx_nx_{n-1}+x_{n-1}}$ & \parbox[c]{4.1cm}{\raggedright $\gamma\le\alpha$ and $(\alpha B-1-\gamma)^2$\\ $<4B(1+\gamma)$ \cite[Thm.~2.3]{AB}} & Theorem \ref{zero}\\\addlinespace[2.5pt]
+15.1, p.~217 & \#26 & $\dfrac{\beta x_nx_{n-1}+\gamma x_{n-1}}{1+Bx_nx_{n-1}+x_{n-1}}$ & $\gamma B\le\beta$ \cite{P2} & II, III\\\addlinespace[2.5pt]
+16.1, p.~218 & \#27 & $\dfrac{\alpha+\beta x_nx_{n-1}+x_{n-1}}{A+x_nx_{n-1}}$ & (solutions are bounded \cite{P2}) & I, II\\\addlinespace[2.5pt]
+18.1, p.~219 & \#29 & $\dfrac{\alpha+\beta x_nx_{n-1}+x_{n-1}}{Bx_nx_{n-1}+x_{n-1}}$ & (bounded, locally stable \cite{P2}) & I, IV\\\addlinespace[2.5pt]
+19.1, p.~219 & \#30 & $\dfrac{\alpha+\beta x_nx_{n-1}+x_{n-1}}{A+Bx_nx_{n-1}+x_{n-1}}$ & (solutions are bounded \cite{P2}) & I--IV\\\addlinespace[4pt]
+\bottomrule
+\end{tabular}\par\vspace{7pt}
+\caption{The nine conjectures. The last column gives the theorem, or the cases in the proof of Theorem~\ref{pos}, that are needed.}\label{tab}
+\end{table}
+
+Part~2 contains two more conjectures of this kind, 3.7 on \#14 and 11.1 on \#22. They were proved by Kulenovi\'c and Mehulji\'c \cite{KM}, together with those of Part~1 on \#1, \#7 and \#11. For the nine in the table we found no earlier proof (Section~\ref{sec:prior}).
+
+\begin{theorem}\label{zero}
+Let $\beta=0$, $\alpha,B>0$, $\gamma,A,C\ge0$ and $A+\gamma>0$. Then \eqref{eq} has exactly one positive equilibrium $\xb$, and every solution converges to $\xb$. Moreover, $\xb$ is stable, so it is globally asymptotically stable for positive solutions.
+\end{theorem}
+
+\begin{theorem}\label{pos}
+Let $\beta,B>0$ and $\alpha,\gamma,A,C\ge0$. Then every positive solution of \eqref{eq} converges to a finite limit $L$, and $L(A+BL^2+CL)=\alpha+\beta L^2+\gamma L$. If $\alpha>0$, then every solution converges, and $L$ is a positive equilibrium.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+The nine conjectures in Table~\ref{tab} are true for all positive values of the printed parameters.
+\end{corollary}
+
+\begin{proof}
+All nine equations have $B>0$. Those of 4.3, 7.1 and 14.1 have $\beta=0$, $\alpha>0$ and $A=1$ or $\gamma=1$. The other six have $\beta>0$, and in those with the words ``every solution'' $\alpha>0$.
+\end{proof}
+
+\subsection*{Initial values that are zero}
+Let $\alpha>0$. For every solution, $x_1$ and $x_2$ are quotients of positive numbers. So the solution is positive from $x_1$ on, and it is enough to treat positive solutions. In particular \#24, \#25, \#27, \#29 and \#30 converge for all solutions. This is how the conjectures are stated in the table of \cite[pp.~223--224]{P2}. For $\alpha=0$ it is different. If one initial value of \#26 is $0$, the other one is positive and $\gamma>1$, then every second term is $0$, the other terms tend to $\gamma-1$, and $0,\gamma-1,0,\gamma-1,\dots$ is a solution \cite[pp.~216--217]{P2}. So the word ``positive'' is needed in Conjecture~15.1.
+
+\subsection*{The limit}
+If $x_n\to L$ for a positive solution, then we pass to the limit in $x_{n+1}(A+Bx_nx_{n-1}+Cx_{n-1})=\alpha+\beta x_nx_{n-1}+\gamma x_{n-1}$ and get the equation for $L$ in Theorem~\ref{pos}. For $\alpha>0$ its right side is positive, so $L>0$. Hence only the convergence has to be proved.
+
+
+\section{Two lemmas}\label{sec:lemmas}
+We write $x=x_n$, $y=x_{n-1}$ and $z=f(x,y)=x_{n+1}$. One step maps the pair $(x,y)$ to $(z,x)$. In this section $B>0$ and $\alpha+\beta>0$.
+
+\begin{lemma}[no period two]\label{two}
+If $p,q>0$, $p=f(q,p)$ and $q=f(p,q)$, then $p=q$.
+\end{lemma}
+\begin{proof}
+The hypotheses are $p(A+Bpq+Cp)=\alpha+\beta pq+\gamma p$ and $q(A+Bpq+Cq)=\alpha+\beta pq+\gamma q$. Multiply the first by $q$ and the second by $p$, and subtract. This gives $(p-q)(Cpq+\alpha+\beta pq)=0$. The second factor is positive.
+\end{proof}
+
+\begin{lemma}[a decreasing function]\label{lyap}
+Let $K\subset(0,\infty)$ be compact and let $V$ be a continuous function on $K\times K$. Suppose that for all $x,y\in K$ with $z=f(x,y)\in K$
+\[
+ V(z,x)\le V(x,y),\qquad\text{with equality only if }z=y.
+\]
+If the terms of a solution lie in $K$ from some index on, then the solution converges to a positive equilibrium.
+\end{lemma}
+\begin{proof}
+The numbers $V(x_{n+1},x_n)$ finally do not increase, and they are bounded. So they tend to a number $v$. Let $(p,q)$ be the limit of a subsequence of the pairs $(x_{n+1},x_n)$. By continuity the next pairs tend to $(f(p,q),p)$, and the ones after them to $(f(f(p,q),p),f(p,q))$. All these limits are in $K\times K$, and $V=v$ at all three. So the first step gives $f(p,q)=q$, and the second step, from $(q,p)$, gives $f(q,p)=p$. By Lemma~\ref{two}, $p=q$. So $p$ is an equilibrium, that is, a positive root of $Be^3+(C-\beta)e^2+(A-\gamma)e-\alpha=0$, and there are at most three of them. We have shown that every limit point of the pairs has the form $(e,e)$ with such an $e$. Hence $x_{n+1}-x_n\to0$. The limit points of a bounded sequence with this property form an interval. Here they are finitely many, so there is only one.
+\end{proof}
+
+The rest is to find $V$, or to do without it. We use again and again that
+\begin{equation}\label{log}
+ 1-s+\ln s\le0\quad(s>0),\qquad\text{with equality only for }s=1.
+\end{equation}
+
+\section{The case without the product in the numerator}\label{sec:zero}
+Here we prove Theorem~\ref{zero}. Let $\beta=0$, $\alpha,B>0$ and $A+\gamma>0$. An equilibrium $u>0$ satisfies $Bu^2+Cu+(A-\gamma)-\alpha/u=0$. The left side increases strictly from $-\infty$ to $\infty$, so there is exactly one, $\xb$. For $x,y>0$ let
+\begin{equation}\label{V0}
+ V(x,y)=Bxy+C(x+y)+\alpha\Bigl(\frac1x+\frac1y\Bigr)+(A-\gamma)\ln(xy).
+\end{equation}
+For $A=\gamma=0$ this is, up to scale, the invariant that is given in \cite[p.~8]{P1} for \#2 (for a more general case the authors refer to \cite{GJKL}).
+
+\begin{figure}[t]
+\centering
+\scalebox{0.88}{\input{../figure/orbits.tikz}}
+\caption{The recurrence $x_{n+1}=(12+x_{n-1})/(1+x_nx_{n-1}+x_{n-1})$, a case of \#25. Left: two solutions. Right: $V=xy+x+y+12/x+12/y$ for neighbouring terms $x,y$. The terms go up and down, but $V$ only goes down.}\label{fig}
+\end{figure}
+
+\subsection*{The change of $V$ in one step} Let $z=f(x,y)$ and $t=z/y$. Then
+\begin{equation}\label{dV0}
+ V(z,x)-V(x,y)=A\,(1-t+\ln t)+\gamma\Bigl(1-\frac1t+\ln\frac1t\Bigr).
+\end{equation}
+Indeed, $z(A+Bxy+Cy)=\alpha+\gamma y$ gives $Bx+C=\dfrac{\alpha+\gamma y}{yz}-\dfrac Ay$. We multiply this by $z-y$:
+\[
+ (Bx+C)(z-y)=\alpha\Bigl(\frac1y-\frac1z\Bigr)+\gamma\Bigl(1-\frac1t\Bigr)+A(1-t).
+\]
+Since $V(z,x)-V(x,y)=(Bx+C)(z-y)+\alpha(\frac1z-\frac1y)+(A-\gamma)\ln t$, this proves \eqref{dV0}. By \eqref{log} both terms in \eqref{dV0} are $\le0$. As $A$ or $\gamma$ is positive, their sum is $0$ only for $t=1$, that is $z=y$.
+
+\subsection*{Solutions stay in a compact set} Let $c$ be real. We show that $\{V\le c\}$ is a compact subset of $(0,\infty)^2$. Let $s=xy$. Then $\frac1x+\frac1y\ge2/\sqrt s$, so
+\[
+ V(x,y)\ge Bs+2\alpha/\sqrt s-|A-\gamma|\,|\ln s| .
+\]
+The right side tends to $\infty$ for $s\to0$ and for $s\to\infty$. So $V\le c$ confines $s$ to an interval $[s_1,s_2]$ with $s_1>0$. Then $\alpha(\frac1x+\frac1y)\le c+|A-\gamma||\ln s|$ is bounded, so $x$ and $y$ are bounded below by some $\varepsilon>0$, and $x=s/y$, $y=s/x$ are at most $s_2/\varepsilon$. And $\{V\le c\}$ is closed because $V$ is continuous.
+
+Along a positive solution $V$ does not increase. So all pairs $(x_{n+1},x_n)$ lie in one compact set $\{V\le c\}$, and all terms in a compact set $K\subset(0,\infty)$. Lemma~\ref{lyap} gives the convergence to $\xb$.
+
+\subsection*{Stability} Let $e=(\xb,\xb)$ and let $P=(x,y)$ be a pair of positive numbers. Along the solution through $P$ the function $V$ does not increase and tends to $V(e)$. So $V(P)\ge V(e)$. If $V(P)=V(e)$, then $V$ is constant along this solution, so $z=y$ in every step, and $(x,y),(y,x),(x,y),\dots$ are its pairs. As it converges, $P=e$. So $e$ is the only point at which $V$ is minimal. The sets $S_k=\{V\le V(e)+1/k\}$ are compact and decrease to $\{e\}$, so each neighbourhood of $e$ contains some $S_k$. A solution that starts in $S_k$ stays in $S_k$, and $S_k$ is a neighbourhood of $e$. This proves Theorem~\ref{zero}.\qed
+
+\subsection*{An example} For $\alpha=12$ and $\gamma=A=B=C=1$, a case of \#25, the logarithm in $V$ disappears, $\xb=2$, and $V$ changes by $2-t-1/t=-(t-1)^2/t$. From $x_{-1}=3$, $x_0=2$ one gets $\frac32,\frac73,\frac94,\dots$, and $V$ takes the values $21$, $\frac{41}2$, $\frac{430}{21}$, $\frac{853}{42},\dots$, which decrease to $V(2,2)=20$. See also Figure~\ref{fig}.
+
+\begin{remark}
+The conditions are needed. For $A=\gamma=0$ the function $V$ is constant along every solution, and only the constant solution converges \cite[Theorem~1.5]{KM} (for $C>0$; for $C=0$ every solution has $x_{n+3}=x_n$). For $\alpha=0$, $\gamma=2$, $A=B=1$, $C=0$ the numbers $2,\frac12,2,\frac12,\dots$ form a solution.
+\end{remark}
+
+\section{Product in the numerator: preparations}\label{sec:prep}
+In Sections \ref{sec:prep} to \ref{sec:four} we prove Theorem~\ref{pos}. Let $\beta,B>0$. We divide numerator and denominator by $B$. So let $B=1$, and write $b$ for the new $\beta>0$. Let $x_n$ be a positive solution. As before $z=f(x,y)$, and
+\[
+ D=A+xy+Cy,\qquad a'=\alpha-bA,\qquad c'=\gamma-bC .
+\]
+(The primes are part of the names $a',c'$ and do not mean derivatives.) The number $b$ is the limit of $f(x,y)$ for $xy\to\infty$ and fixed $y$. The signs of $a'$ and $c'$ decide on which side of $b$ the next term lies, because
+\begin{equation}\label{zb}
+ z-b=\frac{a'+c'y}{D}.
+\end{equation}
+There are four cases:
+\begin{center}
+Case I: $a'\ge0$, $c'\ge0$.\quad Case II: $a'<0<c'$.\quad Case III: $a'\le0$, $c'\le0$.\quad Case IV: $a'>0>c'$.
+\end{center}
+In the original parameters $a'$ has the sign of $\alpha B-\beta A$, and $c'$ has the sign of $\gamma B-\beta C$. (For \#13 the printed $A$ is our $C$.) This gives the last column of Table~\ref{tab}: \#13 has $a'>0>c'$; \#24 has $c'<0$; \#26 has $a'<0$; \#27 has $c'>0$; \#29 has $a'>0$.
+
+\subsection*{Identities} Let $Q(s)=Cs^2+(A-\gamma)s-\alpha$ and $E(x)=a'x+\alpha C-\gamma A$. By multiplying out,
+\begin{gather}
+ z-y=-\frac{xy(y-b)+Q(y)}{D},\qquad bQ(y)=(bCy+\alpha)(y-b)-(a'+bc')\,y,\label{zy}\\
+ xy\,(z-b)=\alpha+\gamma y-Az-Cyz,\label{xy}\\
+ \frac{\partial f}{\partial x}=-\frac{y(a'+c'y)}{D^2},\qquad \frac{\partial f}{\partial y}=-\frac{E(x)}{D^2},\qquad \alpha-Az=\frac{y\,E(x)}{D}.\label{mono}
+\end{gather}
+So $f$ is monotone in $x$ for fixed $y$, and in $y$ for fixed $x$.
+
+By the \emph{even class} and the \emph{odd class} of a solution we mean the subsequences $(x_{2k})$ and $(x_{2k+1})$. The \emph{successor} of $x_{n-1}$ in its class is $x_{n+1}$.
+
+\begin{lemma}[limits of the classes]\label{classes}
+Suppose that both classes have finite limits, and that $A>0$ or both limits are positive. Then the solution converges.
+\end{lemma}
+\begin{proof}
+If both limits $p,q$ are positive, then $p=f(q,p)$ and $q=f(p,q)$, so $p=q$ by Lemma~\ref{two}. If $p=q=0$, there is nothing to prove. So let $A>0$, $p=0$ and $q>0$. In $x_{n+1}(A+x_nx_{n-1}+Cx_{n-1})=\alpha+bx_nx_{n-1}+\gamma x_{n-1}$ let first $x_{n-1}\to0$, $x_n\to q$, $x_{n+1}\to0$. This gives $\alpha=0$. Then let $x_{n-1}\to q$, $x_n\to0$, $x_{n+1}\to q$. This gives $q(A+Cq)=\gamma q$, so $\gamma=A+Cq$. But then, for the terms of the first class,
+\[
+ \frac{x_{n+1}}{x_{n-1}}=\frac{bx_n+\gamma}{A+x_nx_{n-1}+Cx_{n-1}}\longrightarrow\frac{bq+\gamma}A>1 ,
+\]
+and positive numbers with this property do not tend to $0$, a contradiction.
+\end{proof}
+
+\begin{lemma}[monotone $f$]\label{monotone}
+Let the terms of the solution be bounded, and let them lie in an interval $J\subseteq(0,\infty)$ from some index on. On $J\times J$ let $f$ be non-decreasing in $y$, and either non-decreasing in $x$ or non-increasing in $x$. Suppose that $A>0$ or that the terms are bounded below by a positive number. Then the solution converges.
+\end{lemma}
+\begin{proof}
+We show that both classes are finally monotone. Then Lemma~\ref{classes} applies. Let $d_n=x_{n+2}-x_n$. Then
+\[
+ d_{n+2}=f(x_{n+3},x_{n+2})-f(x_{n+1},x_n),
+\]
+and here the first argument changes by $d_{n+1}$ and the second by $d_n$.
+
+Let $f$ be non-decreasing in $x$. If $d_n,d_{n+1}\ge0$ for some large $n$, then $d_{n+2}\ge0$, and so on: both classes are finally non-decreasing. The same holds with $\le$. If neither ever happens, the signs of $d_n$ alternate, and each class is monotone.
+
+Let $f$ be non-increasing in $x$. If $d_n\ge0\ge d_{n+1}$ for some large $n$, then $d_{n+2}\ge0$, then $d_{n+3}\le0$, and so on. So one class is finally non-decreasing and the other non-increasing. The same holds with reversed signs. If neither ever happens, all later $d_n$ have the same sign.
+\end{proof}
+This is the argument of \cite[Theorems~1.5 and~1.6]{P1}. Those theorems assume that $f$ maps $J\times J$ into $J$, which is not always true here. We only need that the terms of this one solution lie in $J$.
+
+\begin{lemma}[upper and lower limit]\label{squeeze}
+Let $0<I\le S<\infty$ and $I\ge f(I,S)$. If $S\le f(S,I)$ or $S\le f(I,I)$, then $I=S$.
+\end{lemma}
+\begin{proof}
+The assumption on $I$ is $I(A+SI+CS)\ge\alpha+bSI+\gamma S$. In the first case $S(A+SI+CI)\le\alpha+bSI+\gamma I$. We subtract and get $(S-I)(A+SI+\gamma)\le0$. In the second case $S(A+I^2+CI)\le\alpha+bI^2+\gamma I$, and we get $(S-I)(A+bI+\gamma)\le0$. In both cases the second factor is positive.
+\end{proof}
+We use this for $I=\liminf x_n$ and $S=\limsup x_n$, if $0<I\le S<\infty$. By compactness there are $p,q\in[I,S]$ with $S=f(p,q)$, and $p',q'\in[I,S]$ with $I=f(p',q')$.
+
+\section{Product in the numerator: Cases I, II and III}\label{sec:three}
+\subsection*{Case I: $a'\ge0$, $c'\ge0$}
+\emph{Idea: the function \eqref{V0} has a version for $b>0$, and its change is again a sum of terms as in \eqref{log}.}
+
+If $a'=c'=0$, then $x_n=b$ for $n\ge1$. Otherwise $x_n>b$ for $n\ge1$, by \eqref{zb}. If $x,y>b$, then $z-b\le(a'+c'y)/(xy)\le a'/b^2+c'/b$. So the solution is bounded, and $D$ is bounded. Then $z-b\ge(a'+c'b)/D$ is bounded below by a positive number. So the terms lie finally in a compact set $K\subset(b,\infty)$. For $x,y>b$ let
+\begin{equation}\label{V1}
+ V(x,y)=xy+G(x)+G(y),\qquad G(s)=Cs+A\ln s-c'\ln(s-b)+\frac{a'}b\ln\frac s{s-b}.
+\end{equation}
+For $b\to0$ we have $a'\to\alpha$, $c'\to\gamma$ and $\frac1b\ln\frac s{s-b}\to\frac1s$, so \eqref{V1} becomes \eqref{V0}. Let
+\[
+ t=\frac zy,\qquad u=\frac{z-b}{y-b},\qquad w=\frac tu=\frac{z(y-b)}{y(z-b)} .
+\]
+All three are positive. We claim that
+\begin{equation}\label{dV1}
+ V(z,x)-V(x,y)=A(1-t+\ln t)+c'\Bigl(1-\frac1u+\ln\frac1u\Bigr)+\frac{a'}b(1-w+\ln w).
+\end{equation}
+\emph{Proof.} By \eqref{zb}, $(z-b)(A+xy+Cy)=a'+c'y$, hence $x+C=\dfrac{a'+c'y}{y(z-b)}-\dfrac Ay$. We multiply this by $z-y$ and use
+\[
+ -\frac{z-y}y=1-t,\qquad \frac{z-y}{z-b}=1-\frac1u,\qquad \frac{z-y}{y(z-b)}=\frac1b(1-w).
+\]
+The first two are clear, and the third holds since $y(z-b)-z(y-b)=b(z-y)$. The result is
+\[
+ (x+C)(z-y)=A(1-t)+c'\Bigl(1-\frac1u\Bigr)+\frac{a'}b(1-w).
+\]
+In $V(z,x)-V(x,y)=x(z-y)+G(z)-G(y)$ the terms without logarithms are $(x+C)(z-y)$, and the logarithms give $A\ln t-c'\ln u+\frac{a'}b\ln w$. This proves \eqref{dV1}.
+
+By \eqref{log} all three terms in \eqref{dV1} are $\le0$. If $c'>0$, the sum is $0$ only for $u=1$, and if $a'>0$ only for $w=1$. Both mean $z=y$. Lemma~\ref{lyap} finishes Case~I.
+
+\subsection*{Case II: $a'<0<c'$}
+\emph{Idea: each class finally stays on one side of a threshold. If the classes are on the same side, $f$ is monotone. If not, one class is monotone and pulls the other one along.}
+
+Here $bA>\alpha\ge0$, so $A>0$. Also $\alpha C-\gamma A=a'C-c'A<0$, so $E<0$, and $f$ increases in $y$. Let $y_1=-a'/c'>0$. By \eqref{zb} and \eqref{mono}:
+\begin{itemize}
+\item if $y\le y_1$, then $z\le b$, and $f(\cdot,y)$ is non-decreasing;
+\item if $y>y_1$, then $z>b$, and $f(\cdot,y)$ is decreasing.
+\end{itemize}
+Let $y_1\ge b$. If a term is $\le y_1$, its successor is $\le b\le y_1$, and so on. Let $y_1<b$. If a term is $>y_1$, its successor is $>b>y_1$, and so on. So in both situations each class lies finally in $(0,y_1]$, or finally in $(y_1,\infty)$.
+
+\emph{Both classes in $(0,y_1]$.} Lemma~\ref{monotone} applies with $J=(0,y_1]$.
+
+\emph{Both classes in $(y_1,\infty)$.} Then the terms are finally $>b$, and $z-b\le c'y/(xy)\le c'/b$. So the solution is bounded, and Lemma~\ref{monotone} applies with $J=(y_1,\infty)$.
+
+\emph{Mixed classes.} Let $u$ stand for terms of the class in $(0,y_1]$ and $v$ for terms of the class in $(y_1,\infty)$. By \eqref{zb}, finally $u\le b<v$. We note that $a'+bc'=c'(b-y_1)$.
+
+Let $y_1>b$. By the second identity in \eqref{zy}, $bQ(v)=(bCv+\alpha)(v-b)+c'(y_1-b)v>0$. So the first identity shows that the successor of $v$ is smaller than $v$. Hence the class of $v$ decreases to a limit $\ell\ge y_1>b$. Now \eqref{xy}, with $x=u$ and $y,z$ two neighbours in the class of $v$, gives
+\begin{equation}\label{pull}
+ x=\frac{\alpha+\gamma y-Az-Cyz}{y(z-b)}\longrightarrow\frac{\alpha+\gamma\ell-A\ell-C\ell^2}{\ell(\ell-b)} .
+\end{equation}
+So the other class converges too.
+
+Let $y_1=b$. Then $bQ(y)=(bCy+\alpha)(y-b)$. By \eqref{zy} the class of $v$ is decreasing as before, and the class of $u$ is non-decreasing. Both are bounded, so both converge.
+
+Let $y_1<b$. Then $u\le y_1<b$ and $bQ(u)=-(bCu+\alpha)(b-u)-c'(b-y_1)u<0$. So the class of $u$ increases to a limit $\ell\in(0,y_1]$, and $\ell<b$. Now \eqref{pull}, with $y,z$ in the class of $u$, shows that the class of $v$ has a finite limit.
+
+In all three situations both classes converge, and $A>0$. Lemma~\ref{classes} finishes Case~II.
+
+\subsection*{Case III: $a'\le0$, $c'\le0$}
+\emph{Idea: $f$ is monotone in $x$, and the terms finally stay on one side of the point where the monotonicity in $y$ changes.}
+
+By \eqref{zb}, $x_n\le b$ for $n\ge1$. By \eqref{mono}, $f$ is non-decreasing in $x$.
+
+\emph{$A=0$.} Then $\alpha=a'\le0$, so $\alpha=0$. We cancel $x_{n-1}>0$ and get $x_{n+1}=h(x_n)$ with $h(x)=(bx+\gamma)/(x+C)$. Since $bC-\gamma\ge0$, $h$ is non-decreasing. So $x_n$ is monotone from $x_0$ on, and it is bounded. It converges.
+
+\emph{$A>0$.} Let $m=\alpha C-\gamma A$, so that $E(x)=m-|a'|x$. If $m\le0$, then $f$ is non-decreasing in $y$, and Lemma~\ref{monotone} applies with $J=(0,b]$. Let $m>0$. Then $\alpha>0$, and for $n\ge2$ we have $x_{n+1}\ge\alpha/(A+b^2+Cb)>0$. Let $x^*=m/|a'|$, and $x^*=\infty$ if $a'=0$. Then $E(x)\le0$ exactly for $x\ge x^*$, so $f$ is non-decreasing in $y$ for $x\ge x^*$ and decreasing for $x<x^*$, and by the last identity in \eqref{mono}, $z\ge\alpha/A$ is equivalent to $x\ge x^*$.
+If $x^*\le\alpha/A$ and one term is $\ge x^*$, then the next one is $\ge\alpha/A\ge x^*$, and so on. If $x^*>\alpha/A$ and one term is $<x^*$, then the next one is $<\alpha/A<x^*$, and so on. So finally all terms are $\ge x^*$, or finally all are $<x^*$.
+
+If all are $\ge x^*$, then Lemma~\ref{monotone} applies with $J=[x^*,b]$. If all are $<x^*$, let $I$ and $S$ be the lower and the upper limit. Then $0<I\le S\le x^*$, and on $[I,S]^2$ the function $f$ is non-decreasing in $x$ and non-increasing in $y$. So $S\le f(S,I)$ and $I\ge f(I,S)$, and Lemma~\ref{squeeze} gives $I=S$.
+
+\section{Product in the numerator: Case IV}\label{sec:four}
+\emph{Idea: large terms are handled by upper and lower limits. Otherwise the function of Case~I still works near $b$, and it must be changed near the other end of the interval.}
+
+Let $a'>0>c'$, and put $g=-c'=bC-\gamma>0$ and $y_0=a'/g$. Then $\alpha=a'+bA>0$ and $C>0$. By \eqref{zb}, $z>b$ exactly for $y<y_0$. By \eqref{mono}, $f(\cdot,y)$ is non-increasing for $y\le y_0$ and non-decreasing for $y\ge y_0$. Finally $E(x)=a'(x+C)+gA>0$, so $f$ decreases in $y$.
+
+\subsection*{Bounds} We show that the solution is bounded, and bounded below by a positive number.
+
+\emph{$A>0$.} Here $z$ is a weighted mean of $\alpha/A$, $b$ and $\gamma/C$, with the weights $A$, $xy$ and $Cy$, and $\gamma/C<b<\alpha/A$. So $z\le\alpha/A$. Then $D$ is bounded, and $z\ge\alpha/D$ is bounded below.
+
+\emph{$A=0<\gamma$.} Then $z=\dfrac{bx+\gamma}{x+C}+\dfrac\alpha{(x+C)y}$. The first fraction is between $\gamma/C$ and $b$. So $z\ge\gamma/C$, and from the next step on $z\le b+\alpha/(Cy)\le b+\alpha/\gamma$.
+
+\emph{$A=\gamma=0$.} Then $a'=\alpha$, $g=bC$ and $\alpha/C=by_0$. So $z$ is the weighted mean of $b$ and $by_0/y$, with the weights $x$ and $C$. Let $T\ge\max(b,y_0)$. If $by_0/T\le y\le T$, then $by_0/y$ and $b$ are in $[by_0/T,T]$, and so $z$ is, for every $x>0$. We take $T$ so large that $x_{-1}$ and $x_0$ are in this interval.
+
+So let $I$ and $S$ be the lower and the upper limit. We have shown $0<I\le S<\infty$.
+
+\subsection*{Large terms: $S\ge y_0$} As $f$ decreases in $y$, there are $p,p'\in[I,S]$ with $I\ge f(p',S)$ and $S\le f(p,I)$. Since $S\ge y_0$, $f(\cdot,S)$ is non-decreasing, so $I\ge f(I,S)$. If $I\ge y_0$, then in the same way $S\le f(S,I)$. If $I<y_0$, then $f(\cdot,I)$ is non-increasing, so $S\le f(I,I)$. Lemma~\ref{squeeze} gives $I=S$ in both situations.
+
+\subsection*{The interval $J$} From now on let $S<y_0$. Then finally all terms are smaller than a number $Y_1<y_0$. By \eqref{zb}, $z-b=g(y_0-y)/D$ is finally larger than a positive number. In particular $b<y_0$. By \eqref{mono}, the same holds for $\alpha-Az=yE(x)/D$. So the terms lie finally in a compact subset of the open interval
+\[
+ J=\{s:\ b<s<y_0,\ As<\alpha\}.
+\]
+By Lemma~\ref{lyap} it remains to find $V$ on $J\times J$. We use the notation
+\begin{gather*}
+ k=C+\frac A{y_0},\qquad X=x+k,\qquad \tau(s)=1-\frac s{y_0},\qquad m(s)=\frac{\alpha-As}{a'},\\
+ P(s)=\frac{a'\tau(s)}{s(s-b)},\qquad \pi(s)=m(s)P(s),\qquad \theta(s)=\frac{1-b/s}{\tau(s)} .
+\end{gather*}
+On $J$ all these numbers are positive, and $m\le1$, because $m$ is non-increasing and $m(b)=1$. Note that $a'+c'y=a'\tau(y)$ and $E(x)=a'X$. By multiplying out,
+\begin{gather}
+ D=A\tau(y)+Xy,\qquad z-b=\frac{a'\tau(y)}D,\qquad m(z)=\frac{Xy}D,\qquad \frac{\partial f}{\partial y}=-\frac{a'X}{D^2},\label{four1}\\
+ xs(s-b)+Q(s)=s(s-b)\bigl(X-\pi(s)\bigr),\label{four2}\\
+ by_0-yz=\frac{y_0\tau(y)(Ab+bxy+\gamma y)}D>0\qquad(x,y\in J).\label{four3}
+\end{gather}
+We draw four conclusions.
+
+(i) \emph{If $x,y\in J$, then $z\in J$.} Indeed $z>b$ by \eqref{four1}, $z<by_0/y<y_0$ by \eqref{four3}, and $m(z)>0$.
+
+(ii) By \eqref{zy} and \eqref{four2}, $z-y=y(y-b)(\pi(y)-X)/D$. On $J$ the function $\pi$ decreases strictly from $\infty$ to $0$. So \emph{there is exactly one $\varphi\in J$ with $\pi(\varphi)=X$}, and
+\[
+ y<\varphi\iff\pi(y)>X\iff z>y,\qquad\text{and}\qquad z=y\iff y=\varphi .
+\]
+
+(iii) By \eqref{four3}, $yz<by_0$, and this means
+\begin{equation}\label{less}
+ 1-\frac bz<\tau(y)\qquad\text{and}\qquad1-\frac by<\tau(z).
+\end{equation}
+
+(iv) We have $X>C\ge g/b$. Moreover $P(s)=\dfrac{a'}{s^2\theta(s)}$, and $\theta(s)\ge1$ is the same as $s^2\ge by_0$. Since $a'/(by_0)=g/b$,
+\begin{equation}\label{theta}
+ \theta(s)\ge1\ \Longrightarrow\ \pi(s)\le P(s)\le\frac gb<X .
+\end{equation}
+
+\subsection*{The function $V$} For $s\in J$ let
+\begin{equation}\label{M}
+ M(s)=\pi(s)-\max\bigl(\theta(s)-1,0\bigr)\Bigl(\frac gb-\pi(s)\Bigr),
+\end{equation}
+and let $G$ be a function on $J$ with derivative $-M$. By \eqref{theta}, $M\le\pi$ everywhere, and $M=\pi$ where $\theta\le1$. The function $M$ is continuous. We put
+\[
+ V(x,y)=(x+k)(y+k)+G(x)+G(y)\qquad(x,y\in J).
+\]
+(By \eqref{four2}, for terms $\le\sqrt{by_0}$ this is \eqref{V1} up to a constant. For larger $s$, $G(s)=-\frac gbs+\frac\alpha s+A\ln s-\frac{a'}{y_0}\ln s-\frac{a'}b\bigl(1-\frac b{y_0}\bigr)\ln(y_0-s)$ up to a constant.) Let
+\[
+ H(s)=Xs+G(s),\qquad H'(s)=X-M(s),\qquad\text{so that}\qquad V(z,x)-V(x,y)=H(z)-H(y).
+\]
+Fix $x\in J$ and let $h(y)=H(f(x,y))-H(y)$ for $y\in J$. This is defined by (i), $h(\varphi)=0$, and with $F=a'X/D^2=|\partial f/\partial y|$
+\[
+ h'(y)=-F\,\bigl(X-M(z)\bigr)-\bigl(X-M(y)\bigr).
+\]
+We shall prove the claim
+\begin{equation}\tag{$*$}\label{star}
+ h'(y)>0\ \text{ for }y<\varphi,\qquad h'(y)<0\ \text{ for }y>\varphi .
+\end{equation}
+Then $h(y)<h(\varphi)=0$ for all $y\ne\varphi$, that is, $V(z,x)<V(x,y)$ unless $z=y$. For $z=y$ the two values are equal. So Lemma~\ref{lyap} applies, and Theorem~\ref{pos} is proved.
+
+\subsection*{The distance of $z$ from the balance point} We show that
+\begin{equation}\label{seven}
+ F\,\bigl(\pi(z)-X\bigr)=q\,\bigl(X-\pi(y)\bigr),\qquad q=\frac{m(z)^2(1-b/z)(1-b/y)}{\tau(y)^2}>0 .
+\end{equation}
+Let $R(s)=xs(s-b)+Q(s)=(A+xs+Cs)\bigl(s-f(x,s)\bigr)$. For $s=y$ this gives $y-z=R(y)/D$. As a function of its second argument $f(x,\cdot)$ is a quotient of two linear functions, so
+\[
+ f(x,y)-f(x,z)=-\frac{E(x)(y-z)}{D\,(A+xz+Cz)} .
+\]
+Hence $R(z)=(A+xz+Cz)(f(x,y)-f(x,z))=-E(x)R(y)/D^2=-F\,R(y)$. With \eqref{four2} this is $z(z-b)(X-\pi(z))=-F\,y(y-b)(X-\pi(y))$. We multiply by $-F/(z(z-b))$. This gives \eqref{seven} with $q=F^2y(y-b)/(z(z-b))$. By \eqref{four1}, $F=m(z)(z-b)/(y\tau(y))$, and so $q$ is the number in \eqref{seven}.
+
+By $m(z)\le1$ and \eqref{less},
+\begin{equation}\label{q}
+ q\le\theta(y)\,\frac{1-b/z}{\tau(y)}<\theta(y),\qquad q\,\theta(z)\le\Bigl(\frac{1-b/z}{\tau(y)}\Bigr)^2\frac{1-b/y}{\tau(z)}<1 .
+\end{equation}
+
+\subsection*{Proof of \eqref{star} for $y<\varphi$} Here $\pi(y)>X$. By \eqref{theta}, $\theta(y)<1$, so $M(y)=\pi(y)$, and $q<1$ by \eqref{q}. By \eqref{seven}, $\pi(z)<X$. If $\theta(z)\le1$, then $X-M(z)=X-\pi(z)$. If $\theta(z)>1$, then
+\[
+ X-M(z)=X-\pi(z)+(\theta(z)-1)\Bigl(\frac gb-\pi(z)\Bigr)\le\theta(z)\bigl(X-\pi(z)\bigr),
+\]
+because $g/b<X$. In both situations, by \eqref{seven} and \eqref{q},
+\[
+ F\,(X-M(z))\le\max(1,\theta(z))\,q\,(\pi(y)-X)<\pi(y)-X=M(y)-X ,\qquad\text{that is, }h'(y)>0 .
+\]
+
+\subsection*{Proof of \eqref{star} for $y>\varphi$} Here $\pi(y)<X$. By \eqref{seven}, $\pi(z)>X$, so $\theta(z)<1$ and $M(z)=\pi(z)$ by \eqref{theta}. So $h'(y)<0$ is the inequality
+\begin{equation}\label{goal}
+ q\,\bigl(X-\pi(y)\bigr)<X-M(y).
+\end{equation}
+If $\theta(y)\le1$, then $M(y)=\pi(y)$ and $q<1$, and \eqref{goal} holds. So let $\theta=\theta(y)>1$. Put
+\[
+ \delta=X-\frac gb>0,\qquad \eta=\frac gb-\pi(y)\ge0,\qquad \varepsilon=\frac{b\,\delta\,y}{a'}>0 .
+\]
+Then $X-\pi(y)=\delta+\eta$ and $X-M(y)=\delta+\theta\eta$. Here the bound $q<\theta$ is not enough. By \eqref{four1},
+\[
+ \frac{1-b/z}{\tau(y)}=\frac{a'}{zD},\qquad zD=bD+a'\tau(y)\ge bXy+a'-gy=a'+b\delta y=a'(1+\varepsilon),
+\]
+so \eqref{q} gives $q\le\theta/(1+\varepsilon)$. Hence \eqref{goal} follows from $\theta(\delta+\eta)<(1+\varepsilon)(\delta+\theta\eta)$, that is, from
+\begin{equation}\label{last}
+ \theta\delta<\delta+\varepsilon\delta+\varepsilon\theta\eta .
+\end{equation}
+Now $\eta\ge\frac gb-P(y)$, and by $g=a'/y_0$ and $P(y)=a'\tau(y)/(y(y-b))$
+\[
+ \frac{by}{a'}\Bigl(\frac gb-P(y)\Bigr)=\frac y{y_0}-\frac{b\,\tau(y)}{y-b}=1-\tau(y)\Bigl(1+\frac b{y-b}\Bigr)=1-\frac1\theta .
+\]
+So $\varepsilon\theta\eta=\delta\theta\cdot\frac{by}{a'}\eta\ge\delta(\theta-1)$. The right side of \eqref{last} is at least $\theta\delta+\varepsilon\delta>\theta\delta$. This proves \eqref{star} and Theorem~\ref{pos}.\qed
+
+\section{The Lean file}\label{sec:lean}
+The file \file{lean/RationalRecurrences.lean} proves the following statements in Lean~4 with Mathlib. The proofs use only the three standard axioms \file{propext}, \file{Classical.choice} and \file{Quot.sound}.
+
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Name in the file & Statement\\
+\midrule
+\file{period\_two}, \file{tendsto\_of\_lyapunov} & Lemmas \ref{two} and \ref{lyap} (the second one for more general $f$)\\
+\file{converges\_beta\_zero} & Theorem~\ref{zero} for positive initial values, without stability:\\
+& the limit is the only positive root of $Bt^3+Ct^2+(A-\gamma)t-\alpha$\\
+\file{converges\_of\_parity}, \file{lemma\_M} & Lemmas \ref{classes} and \ref{monotone}\\
+\file{case\_I}, \dots, \file{case\_IV} & the four cases, for $B=1$; \file{star} is the claim \eqref{star}\\
+\file{converges\_beta\_pos} & Theorem~\ref{pos} for positive initial values: the solution tends to\\
+& some $L\ge0$ with the equation for $L$, and $L>0$ if $\alpha>0$\\
+\file{conjecture\_2\_3}, \file{\_4\_3}, \file{\_7\_1} & initial values $\ge0$, all denominators $>0$\\
+\file{conjecture\_13\_1}, \dots, \file{\_19\_1} & the other six; all terms $>0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the nine conjectures the equations are written as in \cite{P2}, the printed parameters are positive, and the conclusion is that the solution has a finite limit. \emph{Not in the file:} the stability in Theorem~\ref{zero}; initial values that are zero, except in 2.3, 4.3 and 7.1; the number of equilibria. The proofs in the file follow the same lines as those in this paper. The closed form \eqref{dV1}, the treatment of the mixed classes in Case~II and the formula \eqref{M} were found when the Lean proof was written.
+
+\section{Remarks and open questions}\label{sec:open}
+\emph{Several equilibria.} In Theorem~\ref{pos} the limit can depend on the start. For $\alpha=\frac6{11}$, $\beta=\frac{17}{11}$ and $B=\frac1{11}$ in \#24 the equation for the equilibria is $e^3-6e^2+11e-6=0$, so $1$, $2$ and $3$ are equilibria. (Lemma 3.2(1) of \cite{AB} says that \#24 has a unique positive equilibrium.) \emph{Which equilibrium attracts which start, if there are several,} is not answered here.
+
+\emph{Limit zero.} If $\alpha=0$, the limit can be $0$, as in \#26 with $\beta,\gamma\le1$, which has no positive equilibrium.
+
+\emph{Slow convergence.} The proofs give no rate, and the convergence can be very slow. At an equilibrium $e>0$ with $B=1$ the linearised equation is $\lambda^2-f_x\lambda-f_y=0$, and by \eqref{mono} the product of its two roots is $-f_y(e,e)=(\alpha-Ae)/(\alpha+be^2+\gamma e)<1$.
+If the roots are not real, this number is $|\lambda|^2$, and it is close to $1$ if $Ae+be^2+\gamma e$ is small compared with $\alpha$. For example, \#13 with $\alpha=10^6$ and $A=1$ in the printed equation has $e=100$ and $|\lambda|^2=1/1.01$. The distance to the limit then falls by a factor of $10$ in about $460$ steps. If $\alpha=0$ and $\gamma=A$, a rough calculation suggests that solutions which tend to $0$ do so only like $1/n$. \emph{Good rates of convergence} are an open question here.
+
+\emph{No product in the denominator.} For $B=0$ and $\beta>0$ solutions can be unbounded. Open Problem 17.2 of \cite[p.~218]{P2} asks when this happens for \#28, $x_{n+1}=(\alpha+\beta x_nx_{n-1}+x_{n-1})/(A+x_{n-1})$.
+
+\section{Earlier work, checks and searches}\label{sec:prior}
+\begingroup\small
+\emph{Earlier work on this family.} The equations, the conjectures and the results without another reference in Table~\ref{tab} are due to Amleh, Camouzis and Ladas \cite{P1,P2}. The first part of \eqref{V0} is their invariant for \#2 with coefficients. Kulenovi\'c and Mehulji\'c \cite{KM} proved the convergence for \#1, \#7, \#11, \#14 and \#22 by another method (for \#1 and \#11 they credit others with proofs by different methods). Drymonis, Kostrov and Kudlak \cite{DKK} also proved it for \#1, and studied five types with periodic coefficients, among them \#15. Anisimova and Bula \cite{AB} treated \#24 and \#25, showed that there is no positive solution of prime period two, proved the limit for a part of the parameters, and repeated Conjectures 13.1 and 14.1 as open. Kostrov and Kudlak \cite{KK} studied $x_{n+1}=(\alpha+\gamma x_{n-1})/(Bx_n+Dx_nx_{n-1}+x_{n-1})$ with positive coefficients. For $B=0$ this would be \#15, up to scale, but they assume and use $B>0$.
+
+\emph{Neighbouring work.} In December 2026 Takeyama \cite{T} published Lean proofs of Conjectures 4, 5 and 7 of Ladas, Lugo and Palladino. Judging by the records, these are on equations without the product $x_nx_{n-1}$. An open pull request on GitHub is on Conjecture~8 of the same list (third order). Hamilton's repository \cite{Ham} has Lean proofs on other rational recurrences, mostly of third order (we read only its catalogue and two descriptions). By its abstract, a paper of Spahn and Zeilberger \cite{SZ} proves conjectures of Amleh and Ladas from the year 2000 on other equations and extends work of Purvine (formerly Hogan) and Zeilberger on proofs of global stability by computer (we have not read the paper itself).
+
+\emph{Searches.} We found no earlier proof of the nine conjectures. We searched the web, zbMATH, DataCite, Crossref, Zenodo and arXiv, and GitHub issues by topic, on 23 December 2026. For $\beta>0$ the search was partly by author names only. \emph{Not seen or not checked:} the book \cite{CL} and its open problems; a paper of E. Drymonis of 2014, by its review on another equation; lists of papers that cite \cite{P2}; MathSciNet; the literature on the planar system in \cite[(1.2)]{P2} from which \eqref{eq} arises; and older general results on attractivity by Kocic and Ladas (J. Math. Anal. Appl. 1993; Comm. Pure Appl. Math. 1995), whose hypotheses we did not compare. An earlier proof could be there.
+
+\emph{Status.} The convergence in both theorems and the nine conjectures are checked in Lean~4. Separate AI sessions refereed the hand proofs, that of Theorem~\ref{zero} twice (the first found an error in one step) and that of Theorem~\ref{pos} once. Then Case~I and the mixed classes in Case~II were rewritten in the shorter form of the Lean proof. After that, one more AI session refereed the text of this paper and found no gap in the proofs. All corrections are included. There was no peer review, and no human expert has read it. The conjectures in Table~\ref{tab} were compared with images of the printed pages. The programs in \file{check/} test the identities and the claim \eqref{star} with exact fractions at random points, and follow solutions of the nine equations. No proof depends on them.
+
+\emph{Use of AI.} The proofs, the Lean proof, the programs, the refereeing, the prior-work audit and the writing were done by Claude models (Anthropic).
+
+\par\endgroup
+\begin{thebibliography}{99}\raggedright
+\bibitem{P1} A. M. Amleh, E. Camouzis, G. Ladas, \href{https://campus.mst.edu/ijde/contents/v3n1p1.pdf}{\emph{On the dynamics of a rational difference equation, Part 1}}, Int. J. Difference Equ.~\textbf{3} (2008), 1--35.
+\bibitem{P2} A. M. Amleh, E. Camouzis, G. Ladas, \href{https://campus.mst.edu/ijde/contents/v3n2p1.pdf}{\emph{On the dynamics of a rational difference equation, Part 2}}, Int. J. Difference Equ.~\textbf{3} (2008), 195--225.
+\bibitem{AB} A. Anisimova, I. Bula, \emph{Some problems of second-order rational difference equations with quadratic terms}, Int. J. Difference Equ.~\textbf{9} (2014), 11--21.
+\bibitem{CL} E. Camouzis, G. Ladas, \emph{Dynamics of third-order rational difference equations with open problems and conjectures}, Chapman \& Hall/CRC, 2008. Not seen.
+\bibitem{DKK} E. Drymonis, Y. Kostrov, Z. Kudlak, \emph{On rational difference equations with nonnegative periodic coefficients}, Int. J. Difference Equ.~\textbf{7} (2012), 19--34.
+\bibitem{GJKL} E. A. Grove, E. J. Janowski, C. M. Kent, G. Ladas, \emph{On the rational recursive sequence $x_{n+1}=(\alpha x_n+\beta)/((\gamma x_n+\delta)x_{n-1})$}, Comm. Appl. Nonlinear Anal. \textbf{1} (1994), no.~3, 61--72. Cited from \cite{P2}.
+\bibitem{Ham} R. Hamilton, \emph{verified-analysis-and-dynamics}, \href{https://github.com/Rob1Ham/verified-analysis-and-dynamics}{github.com/Rob1Ham/verified-analysis-and-dynamics}, 2026.
+\bibitem{KK} Y. Kostrov, Z. Kudlak, \emph{On a second-order rational difference equation with a quadratic term}, Int. J. Difference Equ.~\textbf{11} (2016), 179--202.
+\bibitem{KM} M. R. S. Kulenovi\'c, M. Mehulji\'c, \href{https://campus.mst.edu/ijde/contents/v7n2p3.pdf}{\emph{Global behavior of some rational second order difference equations}}, Int. J. Difference Equ.~\textbf{7} (2012), 153--162.
+\bibitem{SZ} G. Spahn, D. Zeilberger, \emph{Experimenting with discrete dynamical systems}, \href{https://arxiv.org/abs/2306.11929}{arXiv:2306.11929}, 2023.
+\bibitem{T} K. Takeyama, Lean proofs of three conjectures of Ladas, Lugo and Palladino, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25543072}{doi:10.5281/zenodo.25543072}, \href{https://doi.org/10.5281/zenodo.25543084}{25543084}, \href{https://doi.org/10.5281/zenodo.25543093}{25543093}.
+\end{thebibliography}
+\end{document}

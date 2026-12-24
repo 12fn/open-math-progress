@@ -1,0 +1,28 @@
+constant A=10 chunks=60 visits=5554086 survivors=0
+constant A=11 chunks=65 visits=4556680 survivors=0
+constant A=12 chunks=71 visits=3973229 survivors=0
+constant A=13 chunks=77 visits=6008515 survivors=0
+constant A=14 chunks=83 visits=17060713 survivors=0
+constant A=15 chunks=89 visits=29333557 survivors=0
+constant A=16 chunks=95 visits=42641404 survivors=0
+alternating B=20 H=20 chunks=59 nodes=52707 visits=1812434 survivors=34922 least stretch=15
+alternating B=21 H=20 chunks=62 nodes=122224 visits=1686476 survivors=10792 least stretch=13
+alternating B=21 H=21 chunks=62 nodes=60594 visits=1727017 survivors=42524 least stretch=13
+alternating B=22 H=22 chunks=65 nodes=61204 visits=1399620 survivors=7948 least stretch=16
+alternating B=23 H=22 chunks=68 nodes=135441 visits=1442516 survivors=8648 least stretch=19
+alternating B=23 H=23 chunks=68 nodes=66340 visits=1442597 survivors=15756 least stretch=17
+alternating B=24 H=24 chunks=71 nodes=72964 visits=1521111 survivors=5200 least stretch=19
+alternating B=25 H=24 chunks=74 nodes=164589 visits=1651280 survivors=12750 least stretch=17
+alternating B=25 H=25 chunks=74 nodes=81430 visits=1765922 survivors=37151 least stretch=17
+alternating B=26 H=26 chunks=77 nodes=83742 visits=1731117 survivors=3992 least stretch=20
+alternating B=27 H=26 chunks=80 nodes=194494 visits=1848561 survivors=5896 least stretch=23
+alternating B=27 H=27 chunks=80 nodes=95039 visits=3617029 survivors=9604 least stretch=22
+alternating B=28 H=28 chunks=83 nodes=111574 visits=3570349 survivors=7812 least stretch=23
+alternating B=29 H=28 chunks=86 nodes=258180 visits=3979208 survivors=4264 least stretch=23
+alternating B=29 H=29 chunks=86 nodes=128371 visits=4098249 survivors=15912 least stretch=22
+alternating B=30 H=30 chunks=89 nodes=131501 visits=3922864 survivors=4020 least stretch=24
+alternating B=31 H=30 chunks=92 nodes=286508 visits=4026831 survivors=5436 least stretch=27
+alternating B=31 H=31 chunks=92 nodes=140875 visits=3980057 survivors=3512 least stretch=26
+alternating B=32 H=32 chunks=95 nodes=156698 visits=4186210 survivors=5748 least stretch=28
+alternating B=33 H=32 chunks=98 nodes=343739 visits=4257203 survivors=5016 least stretch=27
+alternating B=33 H=33 chunks=98 nodes=171243 visits=4397563 survivors=17712 least stretch=26

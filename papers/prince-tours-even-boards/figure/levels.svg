@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>Levels on the 8 x 8 board, and the four paths of level 2</title>
+<rect width="800" height="380" fill="white"/>
+<rect x="10.0" y="235.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="55.0" y="280.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="100.0" y="325.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="235.0" y="325.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="280.0" y="280.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="325.0" y="235.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="325.0" y="100.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="280.0" y="55.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="235.0" y="10.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="100.0" y="10.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="55.0" y="55.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="10.0" y="100.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="190.0" y="100.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="235.0" y="145.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="100.0" y="145.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="145.0" y="100.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="145.0" y="235.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="100.0" y="190.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="235.0" y="190.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<rect x="190.0" y="235.0" width="45.0" height="45.0" fill="#d1d1d1"/>
+<path d="M10.0,10.0 L370.0,10.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,10.0 L10.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,55.0 L370.0,55.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M55.0,10.0 L55.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,100.0 L370.0,100.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M100.0,10.0 L100.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,145.0 L370.0,145.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M145.0,10.0 L145.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,190.0 L370.0,190.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M190.0,10.0 L190.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,235.0 L370.0,235.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M235.0,10.0 L235.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,280.0 L370.0,280.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M280.0,10.0 L280.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,325.0 L370.0,325.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M325.0,10.0 L325.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M10.0,370.0 L370.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M370.0,10.0 L370.0,370.0" fill="none" stroke="#000000" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,10.0 L790.0,10.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,10.0 L430.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,55.0 L790.0,55.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M475.0,10.0 L475.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,100.0 L790.0,100.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M520.0,10.0 L520.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,145.0 L790.0,145.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M565.0,10.0 L565.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,190.0 L790.0,190.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M610.0,10.0 L610.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,235.0 L790.0,235.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M655.0,10.0 L655.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,280.0 L790.0,280.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M700.0,10.0 L700.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,325.0 L790.0,325.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M745.0,10.0 L745.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M430.0,370.0 L790.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M790.0,10.0 L790.0,370.0" fill="none" stroke="#a6a6a6" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="32.5" y="353.8" font-size="18" text-anchor="middle">0</text>
+<text x="347.5" y="353.8" font-size="18" text-anchor="middle">0</text>
+<text x="347.5" y="38.8" font-size="18" text-anchor="middle">0</text>
+<text x="32.5" y="38.8" font-size="18" text-anchor="middle">0</text>
+<text x="32.5" y="308.8" font-size="18" text-anchor="middle">1</text>
+<text x="77.5" y="353.8" font-size="18" text-anchor="middle">1</text>
+<text x="212.5" y="173.8" font-size="18" text-anchor="middle">1'</text>
+<text x="302.5" y="353.8" font-size="18" text-anchor="middle">1</text>
+<text x="347.5" y="308.8" font-size="18" text-anchor="middle">1</text>
+<text x="167.5" y="173.8" font-size="18" text-anchor="middle">1'</text>
+<text x="347.5" y="83.8" font-size="18" text-anchor="middle">1</text>
+<text x="302.5" y="38.8" font-size="18" text-anchor="middle">1</text>
+<text x="167.5" y="218.8" font-size="18" text-anchor="middle">1'</text>
+<text x="77.5" y="38.8" font-size="18" text-anchor="middle">1</text>
+<text x="32.5" y="83.8" font-size="18" text-anchor="middle">1</text>
+<text x="212.5" y="218.8" font-size="18" text-anchor="middle">1'</text>
+<text x="32.5" y="263.8" font-size="18" text-anchor="middle">2</text>
+<text x="77.5" y="308.8" font-size="18" text-anchor="middle">2</text>
+<text x="122.5" y="353.8" font-size="18" text-anchor="middle">2</text>
+<text x="212.5" y="128.8" font-size="18" text-anchor="middle">2'</text>
+<text x="257.5" y="173.8" font-size="18" text-anchor="middle">2'</text>
+<text x="257.5" y="353.8" font-size="18" text-anchor="middle">2</text>
+<text x="302.5" y="308.8" font-size="18" text-anchor="middle">2</text>
+<text x="347.5" y="263.8" font-size="18" text-anchor="middle">2</text>
+<text x="122.5" y="173.8" font-size="18" text-anchor="middle">2'</text>
+<text x="167.5" y="128.8" font-size="18" text-anchor="middle">2'</text>
+<text x="347.5" y="128.8" font-size="18" text-anchor="middle">2</text>
+<text x="302.5" y="83.8" font-size="18" text-anchor="middle">2</text>
+<text x="257.5" y="38.8" font-size="18" text-anchor="middle">2</text>
+<text x="167.5" y="263.8" font-size="18" text-anchor="middle">2'</text>
+<text x="122.5" y="218.8" font-size="18" text-anchor="middle">2'</text>
+<text x="122.5" y="38.8" font-size="18" text-anchor="middle">2</text>
+<text x="77.5" y="83.8" font-size="18" text-anchor="middle">2</text>
+<text x="32.5" y="128.8" font-size="18" text-anchor="middle">2</text>
+<text x="257.5" y="218.8" font-size="18" text-anchor="middle">2'</text>
+<text x="212.5" y="263.8" font-size="18" text-anchor="middle">2'</text>
+<text x="32.5" y="218.8" font-size="18" text-anchor="middle">3</text>
+<text x="77.5" y="263.8" font-size="18" text-anchor="middle">3</text>
+<text x="122.5" y="308.8" font-size="18" text-anchor="middle">3</text>
+<text x="167.5" y="353.8" font-size="18" text-anchor="middle">3</text>
+<text x="212.5" y="83.8" font-size="18" text-anchor="middle">3'</text>
+<text x="257.5" y="128.8" font-size="18" text-anchor="middle">3'</text>
+<text x="302.5" y="173.8" font-size="18" text-anchor="middle">3'</text>
+<text x="212.5" y="353.8" font-size="18" text-anchor="middle">3</text>
+<text x="257.5" y="308.8" font-size="18" text-anchor="middle">3</text>
+<text x="302.5" y="263.8" font-size="18" text-anchor="middle">3</text>
+<text x="347.5" y="218.8" font-size="18" text-anchor="middle">3</text>
+<text x="77.5" y="173.8" font-size="18" text-anchor="middle">3'</text>
+<text x="122.5" y="128.8" font-size="18" text-anchor="middle">3'</text>
+<text x="167.5" y="83.8" font-size="18" text-anchor="middle">3'</text>
+<text x="347.5" y="173.8" font-size="18" text-anchor="middle">3</text>
+<text x="302.5" y="128.8" font-size="18" text-anchor="middle">3</text>
+<text x="257.5" y="83.8" font-size="18" text-anchor="middle">3</text>
+<text x="212.5" y="38.8" font-size="18" text-anchor="middle">3</text>
+<text x="167.5" y="308.8" font-size="18" text-anchor="middle">3'</text>
+<text x="122.5" y="263.8" font-size="18" text-anchor="middle">3'</text>
+<text x="77.5" y="218.8" font-size="18" text-anchor="middle">3'</text>
+<text x="167.5" y="38.8" font-size="18" text-anchor="middle">3</text>
+<text x="122.5" y="83.8" font-size="18" text-anchor="middle">3</text>
+<text x="77.5" y="128.8" font-size="18" text-anchor="middle">3</text>
+<text x="32.5" y="173.8" font-size="18" text-anchor="middle">3</text>
+<text x="302.5" y="218.8" font-size="18" text-anchor="middle">3'</text>
+<text x="257.5" y="263.8" font-size="18" text-anchor="middle">3'</text>
+<text x="212.5" y="308.8" font-size="18" text-anchor="middle">3'</text>
+<path d="M452.5,257.5 L632.5,122.5 L497.5,302.5 L677.5,167.5 L542.5,347.5" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="round"/>
+<path d="M677.5,347.5 L542.5,167.5 L722.5,302.5 L587.5,122.5 L767.5,257.5" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<path d="M767.5,122.5 L587.5,257.5 L722.5,77.5 L542.5,212.5 L677.5,32.5" fill="none" stroke="#000000" stroke-width="2.6" stroke-linejoin="round" stroke-dasharray="1.5 4"/>
+<path d="M542.5,32.5 L677.5,212.5 L497.5,77.5 L632.5,257.5 L452.5,122.5" fill="none" stroke="#000000" stroke-width="0.9" stroke-linejoin="round"/>
+<circle cx="452.5" cy="257.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="497.5" cy="302.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="542.5" cy="347.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="632.5" cy="122.5" r="5" fill="white" stroke="black" stroke-width="1.2"/>
+<circle cx="677.5" cy="167.5" r="5" fill="white" stroke="black" stroke-width="1.2"/>
+<circle cx="677.5" cy="347.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="722.5" cy="302.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="767.5" cy="257.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="542.5" cy="167.5" r="5" fill="white" stroke="black" stroke-width="1.2"/>
+<circle cx="587.5" cy="122.5" r="5" fill="white" stroke="black" stroke-width="1.2"/>
+<circle cx="767.5" cy="122.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="722.5" cy="77.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="677.5" cy="32.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="587.5" cy="257.5" r="5" fill="white" stroke="black" stroke-width="1.2"/>
+<circle cx="542.5" cy="212.5" r="5" fill="white" stroke="black" stroke-width="1.2"/>
+<circle cx="542.5" cy="32.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="497.5" cy="77.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="452.5" cy="122.5" r="5" fill="black" stroke="black" stroke-width="1.2"/>
+<circle cx="677.5" cy="212.5" r="5" fill="white" stroke="black" stroke-width="1.2"/>
+<circle cx="632.5" cy="257.5" r="5" fill="white" stroke="black" stroke-width="1.2"/>
+</svg>

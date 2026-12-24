@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite S. R. Mane (arXiv 2309.05190) for the two formulas and the conjectures."
+title: "The median and the mode of the Poisson distribution of order k at integer means"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/poisson-order-k-median-mode"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/poisson-order-k-median-mode"
+license: Apache-2.0
+keywords:
+  - Poisson distribution of order k
+  - compound Poisson distribution
+  - median
+  - mode
+  - Edgeworth expansion
+  - computer-assisted proof
+references:
+  - type: article
+    authors:
+      - family-names: Mane
+        given-names: S. R.
+    title: "Asymptotic results for the Poisson distribution of order k"
+    year: 2023
+    url: "https://arxiv.org/abs/2309.05190"
+  - type: article
+    authors:
+      - family-names: Mane
+        given-names: S. R.
+    title: "Analytical proofs for the properties of the probability mass function of the Poisson distribution of order k"
+    year: 2023
+    url: "https://arxiv.org/abs/2310.00827"

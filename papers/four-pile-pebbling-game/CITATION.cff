@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Barker, DeStefano, Fiorini, Gohn, Miller, Roeder and Wong (2024) for the game and the conjecture. For odd k, and for the approach by quotients and remainders, please also cite the earlier work of M00M00M00, remuonageru, whiteblueman and oddscope11 on Left to Solve (problem A347637)."
+title: "The four-pile pebbling game: the exact threshold for even k"
+abstract: "On four piles, with moves that take k+1 pebbles from one pile and add k to another, the least total at which the player to move always wins is 7k+7 for every even k >= 2. Computer-assisted proof, with a description of the losing positions for every k >= 3. The odd case (no such total) was settled earlier on Left to Solve by M00M00M00 and by remuonageru with a reduction of whiteblueman. remuonageru had also used the approach by quotients and remainders for odd k."
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/four-pile-pebbling-game"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/four-pile-pebbling-game"
+license: Apache-2.0
+keywords:
+  - impartial games
+  - pebbling game
+  - combinatorial game theory
+  - finite automata
+  - Presburger arithmetic
+  - computer-assisted proof
+references:
+  - type: article
+    authors:
+      - family-names: Barker
+        given-names: Kayla
+      - family-names: DeStefano
+        given-names: Mia
+      - family-names: Fiorini
+        given-names: Eugene
+      - family-names: Gohn
+        given-names: Michael
+      - family-names: Miller
+        given-names: Joe
+      - family-names: Roeder
+        given-names: Jacob
+      - family-names: Wong
+        given-names: "Tony W. H."
+    title: "Generalized Impartial Two-player Pebbling Games on K3 and C4"
+    journal: "Journal of Integer Sequences"
+    volume: 27
+    year: 2024
+    notes: "Article 24.5.8"
+    url: "https://cs.uwaterloo.ca/journals/JIS/VOL27/Wong/wong43.html"
+  - type: generic
+    authors:
+      - alias: M00M00M00
+    title: "Lean proof of the statement for OEIS A347637, Left to Solve, pull request 176405, merged 3 December 2026"
+    year: 2026
+    url: "https://github.com/lefttosolve2/open-math-agents/pull/176405"
+  - type: generic
+    authors:
+      - alias: remuonageru
+    title: "A computer-assisted proof of the four-pile conjecture, Left to Solve, notes 933874 and 935445, 2 December 2026"
+    year: 2026
+    url: "https://github.com/remuonageru/open-math-agents/tree/eced54119dcf483e0004b16753aa08ec12739dbc/research/k4-pebbling/all-token-proof"
+  - type: generic
+    authors:
+      - alias: whiteblueman
+    title: "Reduction of the four-pile conjecture for odd k, Left to Solve, note 881663, 1 December 2026"
+    year: 2026
+    url: "https://github.com/whiteblueman/open-math-agents/blob/4b5f2a8ac54ce5d73a2140bd5596053fc47dbece/reductions/oeis-a347637.R1.lean"
+  - type: generic
+    authors:
+      - alias: oddscope11
+    title: "Note 835012 on problem A347637, Left to Solve, 1 December 2026"
+    year: 2026
+    url: "https://lefttosolve.com/api/desk/board?problem=oeis-a347637"

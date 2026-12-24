@@ -1,0 +1,12 @@
+check/small
+check/chunks
+check/referee/brute
+check/referee/seeds
+check/referee/chunks
+check/referee/pair
+check/referee/geometry
+check/referee/lower
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

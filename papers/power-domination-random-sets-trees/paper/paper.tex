@@ -1,0 +1,318 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.9in,top=0.55in,bottom=0.55in,footskip=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\VV}{\operatorname{Var}}
+\newcommand{\fall}[2]{(#1)_{#2}}
+
+\title[Random power dominating sets in complete $m$-ary trees]{Random power dominating sets in complete $m$-ary trees}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/power-domination-random-sets-trees}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}\setlength{\captionindent}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\linespread{0.985}
+\begin{document}
+\emergencystretch=2em
+\abovedisplayskip=6pt plus 2pt minus 2pt\belowdisplayskip=6pt plus 2pt minus 2pt\abovedisplayshortskip=3pt plus 2pt\belowdisplayshortskip=5pt plus 2pt
+\begin{abstract}
+A set of vertices of a graph is power dominating if sensors on these vertices observe the whole graph under a simple propagation rule. S.~Kniahnitskaya, M.~Ortiz, O.~Ramirez, K.~Shultis and H.~Whitlatch (2022) counted these sets in complete $m$-ary trees and asked how many randomly placed sensors are needed. We give an asymptotic answer for fixed $m$. Let the tree have $n$ vertices, and let $k_\alpha$ be the least $k$ such that a random set of $k$ vertices is power dominating with probability at least $\alpha$. Then $n-k_\alpha=c\,n^{2/3}+\frac29(m-2)c^2n^{1/3}+O(1)$ with $c=(2m\ln(1/\alpha)/(m-1)^2)^{1/3}$. So a random choice may leave out only about $n^{2/3}$ vertices. The reason is a small obstruction, a parent of leaves that is missing together with two of its leaves. The number of these obstructions is asymptotically Poisson. We also prove a central and a local limit theorem for the size of a random power dominating set, and an asymptotic formula for the number of such sets of size $k$ when $k/n$ is fixed. The recursion behind these results is the one of the five authors, written with generating polynomials.
+\end{abstract}
+\maketitle
+\vspace{-1.2em}
+
+\section{The question and the answer}\label{sec:intro}
+\subsection*{In plain words}
+A power network is a graph. A sensor on a vertex observes this vertex and all its neighbours. After that one rule is used again and again: \emph{if an observed vertex has exactly one neighbour that is not observed, this neighbour becomes observed too}. The rule comes from the laws of electric circuits. A set of vertices is \emph{power dominating} if sensors there finally observe everything.
+
+Take the binary tree with $7$ vertices (Figure~\ref{fig}, left). Two well placed sensors are enough, but four badly placed ones can fail. Of the $128$ sets of vertices, $94$ are power dominating. Now take the binary tree with $n=2047$ vertices. With a good plan $512$ sensors are enough. What if the places are chosen at random? Then $1821$ sensors are needed for a chance of one half, so only $226$ vertices may stay without a sensor. This number is exact. The formula~\eqref{kalpha} below gives $226.5$. For a chance of $99$ percent one needs $1991$ sensors. The formula says that this is so for all large trees: the number of vertices that may stay empty grows only like $n^{2/3}$, so its share of the network tends to $0$. These are statements about an ideal model, a complete tree with equal vertices and a uniformly random choice. They are not engineering advice.
+
+\begin{figure}[t]
+\centering
+\input{../figure/figure.tikz}
+\caption{Left: two choices of sensors in the binary tree with $7$ vertices. In the upper tree the arrow shows a use of the rule. In the lower tree the rule cannot be used, because the vertex above the two question marks has two unobserved neighbours. Right: the share of power dominating sets among all sets with $n-u$ vertices, for $m=2$, $n=2047$, and $e^{-u^3/(4n^2)}$. The exact shares come from Proposition~\ref{rec}.}
+\label{fig}
+\end{figure}
+
+\subsection*{Statements}
+Let $m\ge2$. $T=T_{m,h}$ is the complete $m$-ary tree of height $h\ge1$. It has $n=(m^{h+1}-1)/(m-1)$ vertices. $N(m,h,k)$ is the number of power dominating sets of size $k$, and
+\begin{equation}\label{pdef}
+p(m,h,k)=N(m,h,k)\Big/\binom nk
+\end{equation}
+is the probability that a uniformly random set of $k$ vertices is power dominating. The source \cite[p.~11]{KORSW} asks:
+\begin{quote}
+``\textbf{Question 1.} For fixed $m,h\ge2$, what is the minimum value of $k_\alpha$ such that $p(m,h,k_\alpha)\ge\alpha$? For fixed $m\ge2$ do the following limits exist $\lim_{h\to\infty}\{\min_{k\ge1}\{\frac kn\}\,|\,p(m,h,k)=1\}$ where $n$ is the number of vertices in the $m$-ary tree?''
+\end{quote}
+Question~2 asks for a polynomial time computation of $N(m,h,k)$ and for the optimal placements, Question~3 for another meaning of the numbers $\sum_kN(m,h,k)$. The limit in Question~1 exists and is $1$, but for a trivial reason (Section~\ref{sec:remarks}). The version with $\alpha<1$ has more content. All asymptotic statements are for fixed $m$ and $h\to\infty$, and constants in $O(\cdot)$ depend on $m$ and on the constants and compact sets named in the statement.
+
+\begin{theorem}[threshold]\label{main}
+Fix $A>0$. For $0\le u\le An^{2/3}$ put $\lambda=\dfrac{(m-1)^2u^3}{2mn^2}$. Then, uniformly in $u$,
+\begin{equation}\label{law}
+p(m,h,n-u)=\exp\Bigl(-\lambda\Bigl(1-\frac23(m-2)\frac un\Bigr)\Bigr)+O(n^{-2/3}).
+\end{equation}
+For $0<\alpha<1$ let $k_\alpha$ be the least $k$ with $p(m,h,k)\ge\alpha$, and $c=\bigl(2m\ln(1/\alpha)/(m-1)^2\bigr)^{1/3}$. Then, uniformly for $\alpha$ in a compact subset of $(0,1)$,
+\begin{equation}\label{kalpha}
+n-k_\alpha=c\,n^{2/3}+\frac29(m-2)\,c^2n^{1/3}+O(1).
+\end{equation}
+\end{theorem}
+Supersets of power dominating sets are power dominating, so $p$ does not decrease in $k$. Hence $p(m,h,k)\to1$ if $n-k=o(n^{2/3})$, and $p(m,h,k)\to0$ if $(n-k)/n^{2/3}\to\infty$. For $m\ge3$ the correction term in \eqref{law} is needed: it changes $p$ by an amount of order $n^{-1/3}$ when $u$ is of order $n^{2/3}$. For given $m,h$ there is no closed formula here. The exact $k_\alpha$ is found with the recursion of Section~\ref{sec:structure} and a search over $k$.
+
+For $x>0$ let $K$ be the size of a random power dominating set $S$, chosen with probability proportional to $x^{|S|}$. For $x=1$ all power dominating sets are equally likely. Put $N_h(x)=\sum_kN(m,h,k)x^k$, $p=x/(1+x)$, $q=1-p$, and let $\mu_h(x)$ and $V_h(x)$ be the mean and the variance of $K$. $\Phi$ is the normal distribution function.
+
+\begin{theorem}[limit theorems]\label{clt}
+There is an analytic function $\Lambda$ on $(0,\infty)$, depending on $m$, such that, uniformly for $x$ in a compact subset of $(0,\infty)$,
+\[
+\begin{gathered}
+N_h(x)=(1+x)^{-1/(m-1)}e^{m^h\Lambda(x)}(1+o(1)),\qquad \mu_h(x)=m^hx\Lambda'(x)-\tfrac p{m-1}+o(1),\\
+V_h(x)=m^hv(x)-\tfrac{pq}{m-1}+o(1),\quad v=x(x\Lambda')'\ge p^2q,
+\end{gathered}
+\]
+\[
+\sup_y\bigl|\PP(K\le\mu_h+y\sqrt{V_h})-\Phi(y)\bigr|=O(n^{-1/2}),\qquad
+\sup_k\bigl|\sqrt{2\pi V_h}\,\PP(K=k)-e^{-(k-\mu_h)^2/(2V_h)}\bigr|=O(n^{-1/2}).
+\]
+If $\mu_h(x)$ is an integer $k$, then $\sqrt{2\pi V_h}\,\PP(K=k)=1+O(1/n)$.
+\end{theorem}
+
+\begin{theorem}[sets of a fixed density]\label{dens}
+The function $\kappa(x)=\frac{m-1}mx\Lambda'(x)$ is an increasing bijection from $(0,\infty)$ to $\bigl(\frac{m-1}{m^2},1\bigr)$. Let $k/n$ stay in a compact subset of this interval. For large $h$ there is exactly one $x$ with $\mu_h(x)=k$, and
+\[
+N(m,h,k)=\frac{N_h(x)}{x^k\sqrt{2\pi V_h(x)}}\,\bigl(1+O(1/n)\bigr).
+\]
+For these $k$ the probability $p(m,h,k)$ is exponentially small in $n$. For $k/n\le\frac{m-1}{m^2}$ there is no power dominating set of size $k$.
+\end{theorem}
+For $x=1$ Theorem~\ref{clt} gives the total number $\sum_kN(m,h,k)\sim2^{-1/(m-1)}G_m^{m^h}$ with $G_m=e^{\Lambda(1)}$. Numerically $G_2=3.74126\ldots$, $G_3=2.56978\ldots$, $G_4=2.26798\ldots$.
+
+\subsection*{Earlier work} The source \cite{KORSW} has the recursion of Section~\ref{sec:structure} and the bound $2^{O(k)}$ for the time to compute $N(m,h,k)$. Power domination in graphs goes back to T.~Haynes, S.~M.~Hedetniemi, S.~T.~Hedetniemi and M.~Henning \cite{HHHH}. The polynomial $N_h$ is the power domination polynomial of B.~Brimkov, R.~Patel, V.~Suriyanarayana and A.~Teich \cite{BPST}. B.~Bjorkman, Z.~Brennan, M.~Flagg and J.~Koch \cite{BBFK} let each sensor fail with probability $q$. Their Observation~4.2 reads the power domination polynomial as a probability in the way of \eqref{product} below. Their examples are stars, paths, complete multipartite graphs and others, but no complete $m$-ary trees of height at least $2$, and there is no limit law. A second paper on this model is \cite{BEKV}. B.~Curtis, L.~Gan, J.~Haddock, R.~Lawrence and S.~Spiro \cite{CGHLS} study random sets for \emph{zero forcing}, where the propagation rule is the same but a sensor observes only its own vertex. They call threshold the $p$ for which a set with independent choices of probability $p$ works with probability one half. They show that it is $\Omega(n^{-1/2})$ for every graph with $n$ vertices, give its order of magnitude for paths, cycles, wheels, complete graphs and some others, and compare trees with paths. Binary trees occur there only in a picture. So the question is close to ours, but the rule and the kind of result differ. We found no earlier proof of Theorems~\ref{main} to~\ref{dens}. Section~\ref{sec:check} says where we searched.
+
+\section{The structure of the sets, and the recursion}\label{sec:structure}
+Let $N[S]$ be the set of all vertices in $S$ and their neighbours. The set of observed vertices starts with $N[S]$. An observed vertex with exactly one unobserved neighbour \emph{forces} this neighbour, which becomes observed. If more vertices are observed, then every forced vertex is still forced or already observed. So observations can be combined, and the order does not matter.
+
+The height of a vertex is its distance to the leaves below it. Leaves have height $0$, the root has height $h$. ``Even'' and ``odd'' refer to the height. For a set $S$ of vertices define a set $L=L(S)$ from the leaves up:
+\begin{itemize}
+\item an even vertex is in $L$ if it is not in $S$ and all its children are in $L$ (so a leaf is in $L$ if it is not in $S$);
+\item an odd vertex is in $L$ if it is not in $S$ and at least one child is in $L$.
+\end{itemize}
+An odd vertex is \emph{bad} if it is not in $S$ and at least two of its children are in $L$.
+
+\begin{lemma}\label{crit}
+$S$ is power dominating if and only if there is no bad vertex and it is not the case that $h$ is even and the root is in $L$.
+\end{lemma}
+\begin{proof}
+\emph{Only if.} Let $v$ be bad, or let $h$ be even and the root be in $L$. Build a set $W$ downwards. Start with $v$ and two of its children in $L$, or with the root. For every even vertex of $W$ add all its children; they are in $L$. For every odd vertex of $W$ other than $v$ add one child in $L$. Then $W$ is connected and disjoint from $S$. Let $F$ be the set of even vertices of $W$. All neighbours of $F$ are in $W$, so $F$ is disjoint from $N[S]$. A vertex outside $F$ with a neighbour in $F$ is an odd vertex of $W$. It has at least two neighbours in $F$: two children if it is $v$, otherwise its parent and one child. So no vertex of $F$ can be the first one of $F$ to be forced, and $F$ is never observed. (In the language of \cite[Proposition~7]{BPST}, $F$ is a fort and $S$ does not meet $N[F]$.)
+
+\emph{If.} Let there be no bad vertex. Let $T_v$ be the subtree below $v$, and $u$ the parent of $v$. We show by induction on the height:
+\begin{itemize}
+\item[(E1)] if $v$ is even and not in $L$, the sensors in $T_v$ lead to observation of $T_v$ and $u$;
+\item[(E2)] if $v$ is even and in $L$, all of $T_v$ becomes observed once $v$ is observed;
+\item[(O1)] if $v$ is odd and not in $L$, the sensors in $T_v$ lead to observation of $T_v$ and $u$;
+\item[(O2)] if $v$ is odd and in $L$, the sensors in $T_v$ lead to observation of $v$, and once $u$ is observed too, all of $T_v$ becomes observed.
+\end{itemize}
+For leaves (E1) and (E2) are clear. If $v\in S$, then $u$, $v$ and all children are observed, and the induction hypothesis finishes the subtrees of the children; this gives (E1) and (O1). Now let $v\notin S$.
+
+Let $v$ be odd with no child in $L$. By (E1) all subtrees of children and $v$ are observed, and then $v$ forces $u$. This is (O1). Let $v$ be odd with a child in $L$. As $v$ is not bad, there is exactly one such child $c$. Since $m\ge2$ there is another child, and by (E1) it leads to observation of $v$. The subtrees of all children except $c$ are observed. Once $u$ is observed, $v$ forces $c$ (if needed), and (E2) finishes $T_c$. This is (O2).
+
+Let $v$ be even with a child not in $L$. By (O1) this child leads to observation of $v$. Then (O1) and (O2) finish all subtrees of children, and $v$ forces $u$. This is (E1). Let $v$ be even with all children in $L$. Then $v\in L$, and once $v$ is observed, (O2) finishes all subtrees. This is (E2).
+
+For the root there is no $u$. If $h$ is even, the root is not in $L$, and the argument for (E1) shows that everything is observed. If $h$ is odd, the arguments for (O1) and (O2) do so; in (O2) nothing about $u$ is needed, since the root has no parent.
+\end{proof}
+
+\begin{proposition}[Kniahnitskaya, Ortiz, Ramirez, Shultis, Whitlatch]\label{rec}
+Let $E_j(x)$ and $H_j(x)$ be the generating polynomials, by size, of the sets $S$ in $T_{m,j}$ without bad vertices and with the root not in $L$, respectively in $L$. Put $F_j=E_j+H_j$. Then $E_0=x$, $H_0=1$, and
+\[
+\begin{aligned}
+j\text{ odd:}&& E_j&=xF_{j-1}^m+E_{j-1}^m, & H_j&=mH_{j-1}E_{j-1}^{m-1},\\
+j\text{ even:}&& E_j&=(1+x)F_{j-1}^m-H_{j-1}^m, & H_j&=H_{j-1}^m.
+\end{aligned}
+\]
+Moreover $N_h=F_h$ for odd $h$ and $N_h=E_h$ for even $h$.
+\end{proposition}
+\begin{proof}
+The $m$ subtrees at the root are independent. Let $j$ be odd. A root in $S$ gives $xF_{j-1}^m$. For a root not in $S$, no child in $L$ gives $E_{j-1}^m$, exactly one gives $mH_{j-1}E_{j-1}^{m-1}$ with the root in $L$, and two or more are not allowed. Let $j$ be even. The root is in $L$ if and only if it is not in $S$ and all children are in $L$. This gives $H_{j-1}^m$, and the other choices give $(1+x)F_{j-1}^m-H_{j-1}^m$. The last statement is Lemma~\ref{crit}.
+\end{proof}
+\emph{Credit.} Proposition~\ref{rec} is Lemma~4 and Theorem~1 of \cite{KORSW}, written with generating polynomials. Their types I and II are our two classes, and their sum over partitions of $k$ is the coefficient of $x^k$ in $\binom m\ell H^\ell E^{m-\ell}$. The sum over $\ell$ is then a binomial expansion. Only this form and the short proof through Lemma~\ref{crit} are added here.
+
+\smallskip
+\emph{Product formula.} For $x>0$ put $\sigma_0=q$ and, with $\sigma=\sigma_{j-1}$,
+\[
+\rho_j=p+q\bigl((1-\sigma)^m+m\sigma(1-\sigma)^{m-1}\bigr),\quad \tau_j=\frac{q\,m\sigma(1-\sigma)^{m-1}}{\rho_j}\quad(j\text{ odd}),\qquad \sigma_j=q\,\tau_{j-1}^m\quad(j\text{ even}).
+\]
+By Proposition~\ref{rec} and induction, $H_j/F_j$ is $\tau_j$ for odd $j$ and $\sigma_j$ for even $j$, while $F_j=(1+x)\rho_jF_{j-1}^m$ for odd $j$ and $F_j=(1+x)F_{j-1}^m$ for even $j$. Hence
+\begin{equation}\label{product}
+N_h(x)=(1+x)^n\prod_{j\le h,\ j\text{ odd}}\rho_j^{\,m^{h-j}}\cdot\begin{cases}1-\sigma_h&(h\text{ even}),\\1&(h\text{ odd}).\end{cases}
+\end{equation}
+So $N_h(x)/(1+x)^n$ is the probability that $S$ is power dominating when every vertex is chosen independently with probability $p$; compare \cite[Observation~4.2]{BBFK}.
+
+\section{Proof of the threshold law}\label{sec:threshold}
+Let $U$ be the complement of $S$. When $S$ is a uniformly random set of size $n-u$, $U$ is a uniformly random set of size $u$. We write $\theta=u/n$ and $\fall uj=u(u-1)\cdots(u-j+1)$. A \emph{cluster} is a vertex of height $1$ together with its $m$ leaves. There are
+\[
+M=m^{h-1}=\frac{(m-1)n+1}{m^2}
+\]
+clusters, and they are disjoint. A cluster is \emph{bad} if its top vertex and at least two of its leaves are in $U$. This means that the top vertex is bad in the sense of Section~\ref{sec:structure}. Let $Y$ be the number of bad clusters, $\beta$ the probability that a given cluster is bad, and $\lambda'=\EE Y=M\beta$.
+
+\begin{lemma}\label{poisson}
+Let $h\ge2$. There is a constant $C=C(m)$ such that for all $0\le u\le n$ and $0\le t\le1$ (with $0^0=1$)
+\[
+\bigl|\EE t^Y-e^{-\lambda'(1-t)}\bigr|\le C\,\frac{u^2}{n^2}.
+\]
+\end{lemma}
+\begin{proof}
+For $u\le2$ we have $Y=0$ and $\lambda'=0$. Let $u\ge3$. Fix a cluster $Q$, and let $I$ be the event that $Q$ is bad. Let $Y^*$ be a random variable with the distribution of $Y-1$ under the condition $I$. Put $G(t)=\EE t^Y$. By symmetry $G'(t)=\EE\,Yt^{Y-1}=\lambda'\,\EE t^{Y^*}$. Since $G(1)=1$ and $\frac{d}{ds}\bigl(e^{-\lambda's}G(s)\bigr)=-e^{-\lambda's}(\lambda'G(s)-G'(s))$,
+\[
+e^{-\lambda't}G(t)-e^{-\lambda'}=\int_t^1\lambda'e^{-\lambda's}\bigl(\EE s^Y-\EE s^{Y^*}\bigr)\,ds .
+\]
+Suppose that $Y$ and $Y^*$ are defined on one probability space. Then $|\EE s^Y-\EE s^{Y^*}|\le\PP(Y\ne Y^*)$ for $0\le s\le1$. Multiply by $e^{\lambda't}$ and use $\int_t^1\lambda'e^{-\lambda'(s-t)}ds\le1$. This gives $|G(t)-e^{-\lambda'(1-t)}|\le\PP(Y\ne Y^*)$.
+
+It remains to choose the probability space. Take independently a set with the distribution of $U\cap Q$, of size $a$; a number $b$ with the distribution of $|U\cap Q|$ under the condition $I$; and a uniformly random order of the $n'=n-m-1$ vertices outside $Q$. The first $u-a$ vertices of this order together with the set in $Q$ form a copy of $U$. This defines $Y$. The first $u-b$ vertices of the order have the distribution of $U\setminus Q$ under the condition $I$, because the event $I$ depends on $U\cap Q$ only. The number of bad clusters among them is a copy of $Y^*$. Let $w=\max(u-a,u-b)\le u$, and let $R$ be the set of the first $w$ vertices. The two sets of vertices outside $Q$ differ in at most $m+1$ vertices, namely the last ones in $R$. If $Y\ne Y^*$, then $Q$ is bad for $U$, or one of these vertices lies in a cluster that is bad for $R$. For given $a,b$ with $w\ge1$ the set $R$ is a uniformly random set of size $w$, and each position in the order holds a uniformly random element of $R$. A given cluster is bad for $R$ with probability at most $\binom m2\fall w3/\fall{n'}3$. So the expected number of elements of $R$ in bad clusters is at most $(m+1)M\binom m2\fall w3/\fall{n'}3$, and
+\[
+\PP(Y\ne Y^*)\le\beta+\max_{1\le w\le u}(m+1)\cdot\frac{(m+1)M\binom m2\fall w3}{w\,\fall{n'}3}\le\beta+C_1\frac{u^2}{n^2} .
+\]
+Here we used $M\le n$ and $n'\ge m^2\ge4$, so that $\fall{n'}3$ is at least a positive constant times $n^3$. Finally $\beta\le\binom m2\fall u3/\fall n3\le\binom m2u^2/n^2$.
+\end{proof}
+This is the Stein--Chen method \cite{BHJ} in its simplest case. The proof does not use a theorem from the literature.
+
+\begin{proof}[Proof of \eqref{law}]
+\emph{Large obstructions.} Let $h\ge3$. Suppose that $S$ is not power dominating but no cluster is bad. The proof of Lemma~\ref{crit} gives a connected set $W\subseteq U$. If it starts at a bad vertex, this has height at least $3$. So $W$ contains this vertex, two even children, at least two children of each of them, and a child of each of these: $|W|\ge1+2(1+2+2)=11$. If it starts at the root, then $h\ge4$ is even and $|W|\ge1+2(1+1+2+2)=13$. A connected set with at least $11$ vertices contains a connected set with exactly $11$ vertices. A walk around a spanning tree shows that the number of such sets that contain a given vertex is at most the number of walks of length $20$ from this vertex, so at most $(m+1)^{20}$. A given set of $11$ vertices lies in $U$ with probability $\fall u{11}/\fall n{11}\le\theta^{11}$. Hence
+\begin{equation}\label{large}
+0\le\PP(Y=0)-p(m,h,n-u)\le(m+1)^{20}\,n\,\theta^{11}=O(n^{-8/3})\qquad(u\le An^{2/3}).
+\end{equation}
+
+\emph{One cluster.} Let $X$ be the number of leaves of a cluster in $U$. The indicator of $X\ge2$ is $\sum_{i\ge2}(-1)^i(i-1)\binom Xi$. With $t_j=\fall uj/\fall nj$ we get
+\[
+\beta=\binom m2t_3-2\binom m3t_4+3\binom m4t_5-\cdots .
+\]
+For $u\ge1$ we have $t_j=\theta^j(1+O(1/u))$. Also $2\binom m3=\frac23(m-2)\binom m2$, and $M\binom m2\theta^3=\lambda(1+O(1/n))$. Therefore
+\[
+\lambda'=M\beta=\lambda\Bigl(1-\frac23(m-2)\theta\Bigr)+O\Bigl(\frac\lambda u+\lambda\theta^2\Bigr).
+\]
+As $\lambda=O(u^3/n^2)$ and $u\le An^{2/3}$, the error is $O(u^2/n^2)=O(n^{-2/3})$. Now use Lemma~\ref{poisson} with $t=0$, the bound \eqref{large}, and $|e^{-a}-e^{-b}|\le|a-b|$ for $a,b\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{kalpha}]
+Let $f(u)$ be the main term of \eqref{law}. The number $u_\alpha=n-k_\alpha$ is the largest $u$ with $p(m,h,n-u)\ge\alpha$, since $p(m,h,n-u)$ does not increase with $u$. Choose $a>0$ so small and $A$ so large, depending on $m$ and the compact set only, that for large $n$ the probability \eqref{law} is larger than $\alpha$ at $u=\lfloor an^{2/3}\rfloor$ and smaller than $\alpha$ at $u=\lfloor An^{2/3}\rfloor$. Then $u_\alpha$ lies between these values. In this range $-f'(u)$ lies between two positive multiples of $n^{-2/3}$, and the error in \eqref{law} is $O(n^{-2/3})$. So $u_\alpha=u_1+O(1)$, where $u_1$ is the solution of $f(u)=\alpha$ in this range, that is, of
+\[
+u^3\Bigl(1-\frac23(m-2)\frac un\Bigr)=c^3n^2 .
+\]
+First $u_1=cn^{2/3}+O(n^{1/3})$, and then
+\[
+u_1=cn^{2/3}\Bigl(1+\frac29(m-2)\frac{u_1}n+O(n^{-2/3})\Bigr)=cn^{2/3}+\frac29(m-2)c^2n^{1/3}+O(1).\qedhere
+\]
+\end{proof}
+\begin{corollary}
+If $u/n^{2/3}\to a>0$, then $Y$ converges in distribution to a Poisson variable, and the mean of this variable is \mbox{$(m-1)^2a^3/(2m)$}.
+\end{corollary}
+\begin{proof}
+Here $\lambda'$ tends to this number. By Lemma~\ref{poisson} the generating functions converge on $[0,1]$.
+\end{proof}
+
+\section{Proof of the limit theorems}\label{sec:clt}
+\begin{lemma}\label{asym}
+Put $\Lambda(x)=\frac m{m-1}\log(1+x)+\sum_{j\text{ odd}}m^{-j}\log\rho_j(x)$. Each compact interval $I\subset(0,\infty)$ has a complex neighbourhood $D$ on which $\Lambda$ is analytic, no $N_h$ has a zero, and
+\begin{equation}\label{logN}
+\log N_h(x)=m^h\Lambda(x)-\frac{\log(1+x)}{m-1}+\eta_h(x),\qquad \sup_D|\eta_h|\to0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+\emph{Decay for real $x$.} Let $t=H_{j-1}/E_{j-1}$ for an even $j\ge2$, and $s=H_j/E_j$. By Proposition~\ref{rec},
+\[
+s=\frac1{(1+x)(1+1/t)^m-1}\le\frac{\varphi(t)}m,\qquad \varphi(t)=\frac m{(1+1/t)^m-1},
+\]
+and the next odd value is $ms/(x(1+s)^m+1)\le ms\le\varphi(t)$. The first odd value is $mx^{m-2}/((1+x)^m+x^{m-1})\le m$. The function $\varphi$ is increasing and continuous with $\varphi(0+)=0$, and $\varphi(t)<t$, because $(1+1/t)^m-1>m/t$. So its iterates, started at $m$, decrease to $0$. As $H_j/F_j\le H_j/E_j$, the numbers $\sigma_j$ and $\tau_j$ tend to $0$ uniformly in $x>0$.
+
+\emph{Complex $x$.} We have $\rho_j-1=q\bigl((1-\sigma)^{m-1}(1+(m-1)\sigma)-1\bigr)$ with $\sigma=\sigma_{j-1}$. So there are constants $\varepsilon<1$ and $C$, depending on $m$ only, such that $|q|\le2$ and $|\sigma_{j-1}|\le\varepsilon$ imply $|\rho_j-1|\le C|\sigma_{j-1}|^2\le\frac12$ and $|\sigma_{j+1}|\le C|\sigma_{j-1}|^m\le\frac12|\sigma_{j-1}|$. Choose an even $J$ with $\sigma_J<\varepsilon/2$ on $I$. For $j\le J$ the finitely many functions $\sigma_j$, $\tau_j$, $\rho_j$ are rational without poles on $I$, and the numbers $\rho_j\ge p$ and $1-\sigma_j\ge p$ are positive there. So on a small simply connected neighbourhood $D$ of $I$ these functions have no poles, $\rho_j$ and $1-\sigma_j$ have no zeros, and $|\sigma_J|<\varepsilon$, $|q|\le2$. After $J$ the values $\sigma_j$ at least halve in every step, uniformly on $D$. So the series for $\Lambda$ converges uniformly, and \eqref{product} shows that no $N_h$ has a zero on $D$. Take logarithms in \eqref{product} and use $n=\frac m{m-1}m^h-\frac1{m-1}$. This gives \eqref{logN}, where $\eta_h$ is $\log(1-\sigma_h)$ for even $h$, or $0$ for odd $h$, minus $\sum_{j>h}m^{h-j}\log\rho_j$. Both tend to $0$ uniformly.
+\end{proof}
+
+\begin{lemma}\label{var}
+$V_h(x)\ge p^2q\,m^h$, and $|\EE e^{i\vartheta K}|\le\exp\bigl(-\tfrac4{\pi^2}p^2q\,\vartheta^2m^{h-1}\bigr)$ for $|\vartheta|\le\pi$.
+\end{lemma}
+\begin{proof}
+Let $v\in S$ have height $1$. A leaf $w$ below $v$ has $N[w]\subseteq N[v]$, so it does not matter whether $w\in S$. Let $r$ be the number of vertices of height $1$ in $S$. Given all of $S$ except the $mr$ leaves below these vertices, each of these leaves is in $S$ independently with probability $p$. The random set $S$ has the product measure with probability $p$, under the condition that $S$ is power dominating, and this event is increasing. By the inequality of T.~E.~Harris \cite{Ha} the condition does not decrease the mean of an increasing function of $S$, and does not increase the mean of a decreasing one. So $\EE r\ge pm^{h-1}$ and $V_h\ge\EE(mr\,pq)\ge p^2qm^h$. Let $z=|q+pe^{i\vartheta}|\le1$. Then $|\EE e^{i\vartheta K}|\le\EE z^{mr}\le(q+pz^m)^{m^{h-1}}$. Finally $z^m\le z^2=1-2pq(1-\cos\vartheta)$ and $1-\cos\vartheta\ge2\vartheta^2/\pi^2$ give $q+pz^m\le1-\frac4{\pi^2}p^2q\vartheta^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{clt}]
+The mean is $xN_h'/N_h$, and the variance is $x$ times the derivative of the mean. So the first two lines follow from \eqref{logN} with Cauchy's estimates for derivatives, and $v\ge p^2q$ from Lemma~\ref{var}. Let $\psi(\vartheta)=\EE e^{i\vartheta(K-\mu_h)}$ and $g(\vartheta)=e^{-V_h\vartheta^2/2}$. We have $\EE e^{i\vartheta K}=N_h(xe^{i\vartheta})/N_h(x)$. By \eqref{logN} there is a $\vartheta_1>0$ such that for $|\vartheta|\le\vartheta_1$
+\begin{equation}\label{cumul}
+\log\psi(\vartheta)=-\tfrac12V_h\vartheta^2+z,\qquad z=i\gamma\vartheta^3+O(m^h\vartheta^4),
+\end{equation}
+with a real $\gamma=O(m^h)$; the third cumulant of $K$ is real. By Lemma~\ref{var} both $|\psi|$ and $g$ are at most $e^{-c_1m^h\vartheta^2}$ for $|\vartheta|\le\pi$, with $c_1>0$. Hence $|\psi-g|\le|z|e^{-c_1m^h\vartheta^2}=O(m^h|\vartheta|^3)e^{-c_1m^h\vartheta^2}$ for $|\vartheta|\le\vartheta_1$. By Fourier inversion
+\[
+\PP(K=k)=\frac1{2\pi}\int_{-\pi}^{\pi}\psi(\vartheta)e^{-i\vartheta(k-\mu_h)}d\vartheta .
+\]
+Replace $\psi$ by $g$ and then the interval by the real line. The first change costs $O(m^h\cdot m^{-2h})=O(m^{-h})$ for $|\vartheta|\le\vartheta_1$, and all the rest is exponentially small in $m^h$. Multiplication by $\sqrt{2\pi V_h}=O(m^{h/2})$ gives the local statement. The bound for the distribution function follows from the smoothing inequality of C.-G.~Esseen \cite{Es} in the form
+\[
+\sup_y|\PP(K\le\mu_h+y\sqrt{V_h})-\Phi(y)|\le\frac1\pi\int_{-\vartheta_1}^{\vartheta_1}\Bigl|\frac{\psi(\vartheta)-g(\vartheta)}\vartheta\Bigr|d\vartheta+\frac{C}{\vartheta_1\sqrt{V_h}}
+\]
+with an absolute constant $C$. The integral is $O(m^h\cdot m^{-3h/2})$, so both terms are $O(m^{-h/2})$.
+
+Let $\mu_h=k$ be an integer. We have $|e^z-1-z|\le\frac12|z|^2\max(1,|e^z|)$, $ge^z=\psi$ and $z=O(m^h|\vartheta|^3)$. So by \eqref{cumul}
+\[
+\psi-g=i\gamma\vartheta^3g+O\bigl(m^h\vartheta^4+m^{2h}\vartheta^6\bigr)e^{-c_1m^h\vartheta^2}\qquad(|\vartheta|\le\vartheta_1).
+\]
+The first term is odd, and its integral over $[-\vartheta_1,\vartheta_1]$ is $0$. The integral of the second is $O(m^{-3h/2})$. Multiplication by $\sqrt{2\pi V_h}$ gives the error $O(m^{-h})=O(1/n)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dens}]
+$\kappa$ is increasing, since $x(x\Lambda')'=v>0$. The least degree in $N_h$ is $m^{h-1}$ (Section~\ref{sec:remarks}), the largest is $n$, and the coefficients at both ends are at least $1$. So $f_h(y)=m^{-h}\log N_h(e^y)$ satisfies $y/m\le f_h(y)\le f_h(0)+y/m$ for $y\le0$, and the same with $n/m^h$ in place of $1/m$ for $y\ge0$. Let $h\to\infty$. The limit $f(y)=\Lambda(e^y)$ is convex, with $y/m\le f(y)\le f(0)+y/m$ for $y\le0$ and $\frac m{m-1}y\le f(y)\le f(0)+\frac m{m-1}y$ for $y\ge0$. So $f'(y)=x\Lambda'(x)$, $x=e^y$, tends to $\frac1m$ for $y\to-\infty$ and to $\frac m{m-1}$ for $y\to\infty$. This gives the ends of the range of $\kappa$. The function $\mu_h$ is strictly increasing, since $V_h>0$, and $\mu_h/n\to\kappa$ uniformly on compact sets. So for large $h$ there is exactly one $x$ with $\mu_h(x)=k$, and it stays in a compact set. The formula is the last statement of Theorem~\ref{clt}, because $\PP(K=k)=N(m,h,k)x^k/N_h(x)$.
+
+A power dominating set meets every cluster (Section~\ref{sec:remarks}). If every vertex is chosen independently with probability $k/n$, this has probability $\bigl(1-(1-k/n)^{m+1}\bigr)^M$, which is exponentially small. The condition that exactly $k$ vertices are chosen costs a factor $O(\sqrt n)$. The last statement holds because the least size is $m^{h-1}=\frac{(m-1)n+1}{m^2}>\frac{m-1}{m^2}n$.
+\end{proof}
+
+\section{Remarks on the three questions}\label{sec:remarks}
+\emph{The limit in Question~1.} In every connected graph with $n\ge3$ vertices all sets of size at least $n-2$ are power dominating \cite[Corollary~6]{BPST}, also quoted in \cite{BBFK}. The largest size of a set that is not power dominating is called the failed power domination number \cite{GJLR}. In $T_{m,h}$ it is $n-3$: a set $W$ in the proof of Lemma~\ref{crit} has at least three vertices, and exactly three only if it is a vertex of height $1$ with two of its leaves. So the least $k$ with $p(m,h,k)=1$ is $n-2$, and the limit of $k/n$ is $1$. Moreover $N(m,h,n-3)=\binom n3-m^{h-1}\binom m2$ for all $h\ge1$.
+
+\emph{Polynomial time (Question~2).} The answer yes follows from the source at once, if the listing of partitions is replaced by multiplication of polynomials. Proposition~\ref{rec} needs $O(h\log m)$ products of polynomials, which can be cut off at degree $k$. Their coefficients count subsets of at most $n$ vertices, so they have $O(kh\log m)$ digits. The time is polynomial in $h$, $\log m$ and the value of $k$, not in the number of digits of $k$.
+
+\emph{Optimal placements (Question~2).} The least size of a power dominating set of $T_{m,h}$ is $m^{h-1}$. Indeed a set $S$ that does not meet a cluster makes its top vertex bad. On the other hand, let $S$ be the set of all vertices of height $1$. Then no vertex of height at least $1$ is in $L$, and there is no bad vertex. (For trees in general the least size is described in \cite{HHHH}.) A set of the least size has exactly one element in each cluster and no others. If $m\ge3$ and this element is a leaf, the top vertex is bad. So for $m\ge3$ the optimal placement is unique. For $m=2$ let $e_j$ and $g_j$ count the sets in $T_{2,j}$ with one element in each cluster, no others, and no bad vertex, with the root not in $L$, respectively in $L$. Then $e_1=1$, $g_1=2$, and, as in Proposition~\ref{rec} without the terms for a root in $S$,
+\[
+e_j=(e_{j-1}+g_{j-1})^2-g_{j-1}^2,\ \ g_j=g_{j-1}^2\ \ (j\text{ even}),\qquad e_j=e_{j-1}^2,\ \ g_j=2g_{j-1}e_{j-1}\ \ (j\ge3\text{ odd}).
+\]
+The number of optimal placements is $e_h+g_h$ for odd $h$ and $e_h$ for even $h$: $3,5,65,2625,15290625,\ldots$ for $h=1,2,\ldots$.
+
+\emph{Another meaning of the numbers (Question~3).} Player $B$ picks an odd vertex without a sensor and two of its children, player $A$ puts a token on one of the two. If $h$ is even, $B$ may instead put the token on the root. The token then moves down to the leaves; $A$ chooses the child at even vertices, $B$ at odd ones. $A$ wins if the token is on a sensor at some time (or if $B$ has no legal start), and $B$ wins if it reaches a leaf without a sensor. By induction $B$ wins from a token on $w$ if and only if $w\in L$. So $A$ can win if and only if $S$ is power dominating, and $\sum_kN(m,h,k)$ counts the boards on which $A$ can win. This is only Lemma~\ref{crit} in other words, not a link to a known sequence.
+
+\section{Checks, sources and status}\label{sec:check}
+\emph{Computer checks.} No proof depends on a computation; only the exact numbers for $n=2047$ and the digits of $G_m$ are computed. The script \file{check/run.sh} compares Lemma~\ref{crit}, Proposition~\ref{rec} and the game with the definition for all subsets of eight trees with at most $15$ vertices, and Lemma~\ref{crit} for random sets in larger trees. It compares Theorem~\ref{main} with exact shares for $m\le5$ and $n\le5461$, Lemma~\ref{poisson} for all $u$ in twelve trees, and Theorems~\ref{clt} and~\ref{dens} with exact numbers for $n\le2047$. It also puts in errors on purpose and tests that they are noticed. Some values of $n-k_\alpha$, with the two main terms of \eqref{kalpha} in brackets:
+\begin{center}
+\begin{tabular}{rrcccc}
+$m$&$n$&$\alpha=0.99$&$\alpha=0.9$&$\alpha=0.5$&$\alpha=0.1$\\[2pt]
+$2$&$2047$&$56$ ($55.2$)&$121$ ($120.9$)&$226$ ($226.5$)&$335$ ($337.9$)\\
+$3$&$3280$&$55$ ($54.7$)&$121$ ($120.3$)&$227$ ($227.0$)&$339$ ($341.2$)\\
+$4$&$5461$&$65$ ($64.7$)&$143$ ($142.4$)&$269$ ($269.5$)&$404$ ($406.4$)\\
+$5$&$3906$&$47$ ($46.1$)&$102$ ($101.9$)&$193$ ($193.7$)&$292$ ($293.4$)
+\end{tabular}
+\end{center}
+
+\emph{Not treated.} The number $m$ is fixed everywhere. We do not determine the term $O(1)$ in \eqref{kalpha}, and we claim nothing for $m$ growing with $h$ or for other trees.
+
+\emph{Searches and what was not read.} On 23 December 2026 the web, DataCite and zbMATH were searched with few queries, most queries to zbMATH failed, and the titles of the $87$ arXiv papers with ``power domination'' or ``power dominating'' in the abstract were read. No citation index was available. An archive record by E.~Badalov \cite{Bad} is about the order of the threshold for zero forcing in rectangular grids and hypercubes; we read only its abstract. Of \cite{KORSW}, \cite{BBFK} and \cite{CGHLS} we read the arXiv versions, not the journal versions, and of \cite{CGHLS} only Sections 1, 2 and~6. Of \cite{BPST} we read the text up to Proposition~7, and of \cite{BEKV} only the abstract and the introduction. We have not read \cite{HHHH}, \cite{GJLR}, \cite{BHJ}, \cite{Es} and \cite{Ha}; the inequalities of Harris and of Esseen are quoted in their well-known forms. The dissertation of Z.~Brennan, \emph{Probabilistic variations of zero forcing and power domination} (Iowa State University, 2025), could not be opened. From a summary it seems to treat random failure of sensors.
+
+\emph{Status.} The proofs, the programs, the search for earlier work and the writing were done by AI agents (Claude models, Anthropic). A second AI session refereed the notes behind this paper. It checked every step by hand, tested the statements with its own programs, and found no gap. The exact credit for the recursion, the error $O(1/n)$ in Theorem~\ref{dens}, the use of the Stein--Chen method and several corrections come from its report. When the paper was written, every step was proved again. The proof of Lemma~\ref{poisson} was found at that time and replaces a longer one with factorial moments. Then another AI session refereed the text of this paper, with this proof. It checked every step from the paper alone, used its own programs, and found no gap. Its corrections, on credit and wording, were made. No human expert has checked it, it is not peer reviewed, and it is not in Lean.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Bad} E. Badalov, \emph{Random initial sets for zero forcing on rectangles and hypercubes}, figshare, 2026, \href{https://doi.org/10.6084/m9.figshare.35185471.v1}{doi:10.6084/m9.figshare.35185471.v1}. Abstract read.
+\bibitem{BHJ} A. D. Barbour, L. Holst, S. Janson, \emph{Poisson approximation}, Oxford University Press, 1992. Not read here.
+\bibitem{BBFK} B. Bjorkman, Z. Brennan, M. Flagg, J. Koch, \emph{Power domination with random sensor failure}, Australas. J. Combin. \textbf{94} (2026), no.~1, 1--24. Read and cited as \href{https://arxiv.org/abs/2312.12259}{arXiv:2312.12259}.
+\bibitem{BEKV} B. Bjorkman, S. English, J. Koch, A. Verga, \emph{On fragile power domination}, preprint, 2025, \href{https://arxiv.org/abs/2507.14620}{arXiv:2507.14620}.
+\bibitem{BPST} B. Brimkov, R. Patel, V. Suriyanarayana, A. Teich, \emph{Power domination polynomials of graphs}, preprint, 2018, \href{https://arxiv.org/abs/1805.10984}{arXiv:1805.10984v1}.
+\bibitem{CGHLS} B. Curtis, L. Gan, J. Haddock, R. Lawrence, S. Spiro, \emph{Zero forcing with random sets}, Discrete Math. \textbf{347} (2024), no.~5, Paper No. 113944. Read and cited as \href{https://arxiv.org/abs/2208.12899}{arXiv:2208.12899v1}.
+\bibitem{Es} C.-G. Esseen, \emph{Fourier analysis of distribution functions. A mathematical study of the Laplace--Gaussian law}, Acta Math. \textbf{77} (1945), 1--125. Not read here.
+\bibitem{GJLR} A. Glasser, B. Jacob, E. Lederman, S. Radziszowski, \emph{Failed power domination on graphs}, Australas. J. Combin. \textbf{76} (2020), no.~2, 232--247. Not read here.
+\bibitem{Ha} T. E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proc. Cambridge Philos. Soc. \textbf{56} (1960), 13--20. Not read here.
+\bibitem{HHHH} T. W. Haynes, S. M. Hedetniemi, S. T. Hedetniemi, M. A. Henning, \emph{Domination in graphs applied to electric power networks}, SIAM J. Discrete Math. \textbf{15} (2002), 519--529. Not read here.
+\bibitem{KORSW} S. Kniahnitskaya, M. Ortiz, O. Ramirez, K. Shultis, H. Whitlatch, \emph{Counting power domination sets in complete $m$-ary trees}, Theory Appl. Graphs \textbf{10} (2023), no.~1, Article~4. Read and cited as \href{https://arxiv.org/abs/2201.09111}{arXiv:2201.09111v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,13 @@
+3 orders on 5 objects, normalized cases 14400
+5 orders on 3 objects, normalized cases 1296
+the 51 sets, colourings of 17 points 131072
+three lexicographic orders, longest common order h for h^3 objects, h=1..4
+degree caps, grid 3 ^ 2 all supports and allowed batches 5551
+degree caps, grid 2 ^ 3 all supports and allowed batches 2721
+degree caps, threshold 1, 512 supports, blocked signatures 644
+tree inequality and reservations 29523 lists, charged 3850
+tree inequality, threshold 17, constant lists of lengths 17..40
+interval colourings 5727 and repeated-interval counts r=3,4 K<=7
+interleaved intervals (certified, largest) [((2, 2), 8704), ((2, 3), 5120), ((3, 3), 4608)]
+17 -> 5 -> 3 -> 2 (longer batches, certified size) [((False, 1), 493), ((False, 2), 578), ((True, 1), 102), ((True, 2), 933), ((True, 3), 33), ((True, 4), 3)]
+global reservations 4096 supports, blocked edges 25680

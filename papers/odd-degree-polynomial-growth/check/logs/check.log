@@ -1,0 +1,12 @@
+ok   both forms of the bound, exact: 472 pairs (n, rho)
+ok   Clunie's guess, degree 5 and degree 3, exact: 40 points each
+ok   the extremal cubic of Qazi's Theorem 2.2, exact: 20 values of rho
+ok   four values: coefficients and both sums, exact: 60 cases
+ok   four values: one of the four numbers v_j is negative in 1548 random cases
+ok   one number inside: at most 2 solutions for rho<1, at most 3 for rho>1 (959 times), and then F' has the signs +,-,+
+ok   three values, rho>1: 60000 positions, no violation; inequality (18) of the paper fails by at least 0.377, the last inequality holds with 0.086 to spare
+ok   last family: 40000 cases, never above the bound; s=1, t<0: 3373 critical points, ratio at most 0.863
+ok   the theorem: equality for the stated numbers, and 60000 other choices, none above the bound
+ok   two radii with 1/r1+1/r2 >= 4: the argument increases at all 60000 points tested, slope at least 0.912
+planted errors found: 10 of 10
+ALL TESTS PASS

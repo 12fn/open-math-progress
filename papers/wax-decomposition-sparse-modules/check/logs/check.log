@@ -1,0 +1,29 @@
+ok   matrix of Algorithm 1 = recursion, its transpose, number of ones, continued fraction (all sizes to 24)
+ok   Figure 2 of the source (M_P, T_P) = (12, 9): 10 ones
+ok   planted: number of ones as printed in the source, Phi - gcd: noticed
+ok   Theorem 2, all M_P <= 8, L <= K <= 6: 588 cases, 338 valid, each time W A X = H was multiplied out
+ok   planted: M_P in place of M_P - 1 in the bound: noticed
+ok   planted: a strict inequality in the bound: noticed
+ok   planted: Q_tot read literally when T_P - 1 < Phi: noticed
+ok   planted: the case (4,2,1,2) of the paper: noticed
+ok   larger cases on the border, and L one lower: (9, 6, 3, 8) (6, 3, 3, 5) (12, 9, 3, 11) (11, 4, 7, 10)
+ok   condition (R), Phi >= T_P - 1, on the border: 84 first columns, valid exactly when (R) holds
+ok   (M_P,T_P,L,K) = (9,6,3,8): alpha (1,1,1) and (1,1,0) valid, (0,1,1) and (1,0,1) not
+ok   Theorem 1, criterion (C) against the direct test: 900 random matrices At, 411 valid
+ok   planted: |C| in place of |C| - 1 in (C): noticed
+ok   a dense random At reaches the same bound and no better one
+ok   (M_P,T_P,K) = (4,2,5): L = 3 is not enough, L = 4 is
+ok   Lemma 3, rank formula for every set Z: 120 random families
+ok   planted: only F = empty set and F = Z in the minimum: noticed
+ok   matrix At of the example
+ok   all minors of the 8 x 3 matrix are nonzero: 164 minors, smallest absolute value 1
+ok   its hand proof: common row sum o, kernels n_m, 69 n_3 = 59 n_1 - 116 n_2, o.n_4 = -56
+ok   it has no decomposition, exactly over the rational numbers: possible rows of W_m^-1 have dimensions [2, 2, 2, 1], needed are 2, 2, 2, 2
+ok   planted: one entry of this matrix changed (5 to 6): now it has one: noticed
+ok   the example by hand: V_m H_m = Y_m, Y_3 = Y_1 + Y_2, Y_4 = 2 Y_1 + Y_2, all V_m invertible
+ok   planted: one entry of V_4 changed: noticed
+ok   P equal blocks: valid exactly when L >= K (M_P - T_P)/(M_P - P): 140 cases
+ok   planted: M_P - 1 in place of M_P - P: noticed
+ok   unequal blocks: valid exactly when every block is, and then the same bound holds: 84 cases
+ok   planted: the bound K (M_P - T_P)/(M_P - P) taken as sufficient for unequal blocks: noticed
+ALL TESTS PASS

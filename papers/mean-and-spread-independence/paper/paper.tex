@@ -1,0 +1,444 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}{Corollary}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Ih}[1]{I_{#1}}
+
+\title[Independence of the mean and a measure of spread]{Independence of the sample mean and a homogeneous measure of spread: gamma and normal laws without regularity assumptions}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/mean-and-spread-independence}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $X_1,\dots,X_n$, $n\ge2$, be independent with a common non-degenerate law $F$ and sample mean $M$. Let $Z$ be a measure of spread: a Borel function of the ordered deviations $X_{(i)}-M$, homogeneous of degree one, that lies between two positive multiples of the range. We prove two statements. If $F$ lives on $(0,\infty)$ and $M$ and $Z/M$ are independent, then $F$ is a gamma law. If $F$ lives on $\R$ and $M$ and $Z$ are independent, then $F$ is a normal law. No density, smoothness, moment or non-singularity of $F$ is assumed.
+\emph{Earlier work.} G.~D.~Lin and J.~M.~Stoyanov (gamma) and C.-Y.~Hu and G.~D.~Lin (normal) proved this for laws with a positive continuous density, and asked whether the smoothness is needed. Zixuan He, in two deposits of 14 December 2026, claimed before us: the gamma case for the range and Gini's mean difference without assumptions, which are the two conjectures of Lin and Stoyanov; the gamma case for a further class of statistics, and for every feasible statistic if the law of $M$ has an absolutely continuous component; and the normal case for all monotone rank contrasts, which include the range and Gini's mean difference. We have read only the abstracts of these deposits. What is added here is the general statistic with no condition on the law of $M$, which may be purely singular, and one proof for both laws that does not use Anosov's theorem.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+\subsection*{In plain words}
+Take two waiting times, for example $1$ and $3$ minutes. Their average is $2$ minutes, and their difference is as large as the average. We say that the \emph{relative spread} is $1$. The waits $10$ and $30$ minutes have the average $20$, but again the relative spread $1$. Now suppose that somebody tells us only the average. Do we learn anything about the relative spread?
+
+For most laws we do. Let the two numbers be uniform on $(0,1)$. If their average is $0.9$, both numbers are at least $0.8$. So their difference is at most $0.2$, and the relative spread is at most $2/9$. If the average is $0.2$, the relative spread can be anything up to $2$. The average tells us something about the spread.
+
+For exponential waiting times it does not. Let $X_1,X_2$ have the density $e^{-x}$, $x>0$. Then $B=X_1/(X_1+X_2)$ is uniform on $(0,1)$ and independent of $X_1+X_2$. The relative spread is
+\[
+\frac{\abs{X_1-X_2}}{M}=\frac{2\,\abs{X_1-X_2}}{X_1+X_2}=2\,\abs{2B-1},\qquad M=\tfrac12(X_1+X_2).
+\]
+It is uniform on $(0,2)$, whatever the average is. For instance, it is at most $1$ with probability $\frac12$. In words: in half of all cases the longer wait is at most three times the shorter one, and this is so for short averages and for long ones. Figure~\ref{fig} shows both laws.
+
+\begin{figure}[t]
+\centering\input{../figure/scatter.tikz}
+\caption{Two independent numbers with a common law: their average $m$ and their relative spread $v$ (difference divided by average). Each picture shows $900$ simulated pairs; on the left the pairs with $m\ge3$ are left out. Grey: the possible points. Left: in every vertical strip the heights are spread evenly, so the average says nothing about the relative spread. Right: a large average forces a small relative spread.}\label{fig}
+\end{figure}
+
+The reason is general. If $X_1,\dots,X_n$ have a common gamma law, then the sum is independent of the vector of the shares $X_i/(X_1+\dots+X_n)$; see \cite{Pi,Ma}, as quoted in \cite{LS}. The relative spread depends only on the shares. For normal laws the average is independent of the vector of the differences $X_i-M$, and so of the spread itself, without a division. The question of this paper is the converse. \emph{If the average is independent of the relative spread, must the law be a gamma law? If the average is independent of the spread, must it be a normal law?}
+
+\subsection*{The theorem}
+Let $n\ge2$ and let $X_1,\dots,X_n$ be independent with a common law $F$ on $\R$. We always assume that $F$ is \emph{non-degenerate}, that is, not a point mass. Let $M$ be the mean, $X_{(1)}\le\dots\le X_{(n)}$ the ordered values, and $R=X_{(n)}-X_{(1)}$ the range. Put
+\[
+A=\{l\in\R^n:\ l_1\le\dots\le l_n,\ l_1+\dots+l_n=0\}.
+\]
+Let $U:A\to[0,\infty)$ be Borel, with $U(sl)=s\,U(l)$ for $s>0$, and with constants $0<c\le C$ such that
+\begin{equation}\label{bounds}
+c\,(l_n-l_1)\le U(l)\le C\,(l_n-l_1)\qquad(l\in A).
+\end{equation}
+The \emph{spread} is $Z=U(X_{(1)}-M,\dots,X_{(n)}-M)$. So $cR\le Z\le CR$.
+
+\begin{theorem}\label{main}
+\textup{(G)} Let $F$ be a non-degenerate law on $(0,\infty)$. If $M$ and $Z/M$ are independent, then $F$ is a gamma law.
+
+\textup{(N)} Let $F$ be a non-degenerate law on $\R$. If $M$ and $Z$ are independent, then $F$ is a normal law.
+
+In both cases independence for small values is enough. Write $V=Z/M$ in case \textup{(G)} and $V=Z$ in case \textup{(N)}. It suffices that for some $q_0>0$
+\begin{equation}\label{ind}
+\PP(M\in B,\ V\le q)=\PP(M\in B)\,\PP(V\le q)\qquad\text{for all Borel sets $B$ and all $0<q<q_0$.}
+\end{equation}
+\end{theorem}
+
+The converse holds in both cases, as we said above. So independence for small values of $V$ implies full independence.
+
+Lin and Stoyanov \cite{LS} and Hu and Lin \cite{HL} call $U$ \emph{feasible definite} of degree $p>0$ if it is continuous on $A$, positive outside $0$, and $U(sl)=s^pU(l)$ for $s>0$. Then $U^{1/p}$ is homogeneous of degree one. It satisfies \eqref{bounds}, because it is continuous and positive on the compact set $\{l\in A:l_n-l_1=1\}$. This gives the following.
+
+\begin{corollary}\label{cor}
+Theorem~1 of \cite{LS} and the Theorem of \cite{HL} hold for every non-degenerate law $F$ on $(0,\infty)$ and on $\R$, respectively, and for all $n\ge2$.
+\end{corollary}
+
+Examples are the range, Gini's mean difference $\frac{2}{n(n-1)}\sum_{i<j}\abs{X_i-X_j}$, the standard deviation, $\bigl(\sum a_i\abs{X_{(i)}-M}^p\bigr)^{1/p}$ with $a_1,a_n>0$ and all $a_i\ge0$, or a lopsided spread such as $R+5\,(X_{(2)}-X_{(1)})$.
+
+\subsection*{What was known, and what is added}
+We state this with care, because most of the special cases are not ours.
+
+\emph{The standard deviation.} Here nothing was open. The normal case without any assumption is due to T.~Kawata and H.~Sakamoto (1949) and to A.~A.~Zinger (1951), as reported in \cite{HL}. The gamma case without any assumption is due to T.-Y.~Hwang and C.-Y.~Hu (1999), as reported in \cite{LS}. For $n=2$ every $Z$ is a multiple of $\abs{X_1-X_2}$, and so is the standard deviation. So the case $n=2$ of Theorem~\ref{main} is contained in these results. Lin and Stoyanov remark this for the range and Gini's mean difference \cite[p.~12]{LS}.
+
+\emph{Positive continuous densities.} For $n\ge3$, laws with a positive continuous density and every feasible definite statistic, Theorem~\ref{main} is due to Hu and Lin \cite{HL} in the normal case and to Lin and Stoyanov \cite{LS} in the gamma case. They use a theorem of D.~V.~Anosov (1964) on an integral equation, and a variant of it by Hwang and Hu. Before them Hwang and Hu (2000) \cite{HH00} treated statistics of the form $S\exp(\psi)$, where $S$ is the standard deviation and $\psi$ is a bounded continuous function of the numbers $(X_{(i)}-M)/S$, as reported in \cite[p.~474]{HL}. Every feasible definite statistic of degree one has this form. We have not read \cite{HH00}, so we cannot say how much of these theorems it contains. Lin and Stoyanov ask \cite[p.~12]{LS}: ``Is it possible to relax, or dispose, the smoothness condition on $F$?'' They conjecture that for the range (Conjecture~1) and for Gini's mean difference (Conjecture~2) no condition is needed. Hu and Lin have the same two conjectures for the normal law \cite[p.~486]{HL}.
+
+\emph{The deposits of Zixuan He.} Two records of Zixuan He, both dated 14 December 2026, claim large parts of the answer before us. According to its abstract, the first one \cite{He1} proves the gamma case for $n\ge3$
+\begin{itemize}
+\item[(a)] for the range and Gini's mean difference and every non-degenerate law, that is, both conjectures of \cite{LS};
+\item[(b)] for a further class of continuous statistics, again for every law: on the simplex they are largest exactly at the vertices, and they satisfy a condition near the vertices;
+\item[(c)] for every feasible statistic, if the law of $M$ has a nonzero absolutely continuous component.
+\end{itemize}
+The abstract adds: ``A purely singular mean for an arbitrary feasible $U$ remains outside that general theorem.'' The second one \cite{He2} proves, according to its abstract, the normal case for $n\ge2$, every law, and all $Z=\sum b_iX_{(i)}$ with $b_1\le\dots\le b_n$, $\sum b_i=0$, $b\ne0$. This contains both conjectures of \cite{HL}. The abstract says that the result ``does not cover dependent observations or arbitrary nonmonotone coefficient vectors.'' It describes a proof by exponential tilting and does not mention Anosov's theorem. We have read only these abstracts. We could not get the full texts, so we cannot compare the proofs. We do not claim any of the conjectures.
+
+\emph{What is added.}
+\begin{itemize}
+\item[1.] Theorem~\ref{main} holds for every $U$ with \eqref{bounds}, and also if the law of $M$ is purely singular. A concrete example that is in none of the classes above without a condition on the law of $M$ is $Z=R+5(X_{(2)}-X_{(1)})$ with $n=3$, that is, $b=(-6,5,1)$. These coefficients are not monotone. Class (b) demands that $Z$ is largest at the vertices of the simplex. This $Z$ is not: it is $1$ at the vertex $(0,0,1)$ and $3$ at $(0,\frac12,\frac12)$.
+\item[2.] There is one proof for both laws. It uses only textbook theorems on measures, and not Anosov's theorem or its variant.
+\item[3.] Smaller points: independence is needed only for small values of $V$, and $U$ need not be continuous.
+\end{itemize}
+For gamma laws the identity \eqref{dens} below, which links the density of $M$ with $f^n$, is in the abstract of \cite{He1} too. So is the starting point of our proof, to look at samples in which all values are nearly equal: ``Small tubes around the diagonal first exclude singular mass'', and then they give the identity. We found no earlier proof of the general case in the places searched (Section~\ref{sec:status}).
+
+\subsection*{Why singular laws are the difficulty}
+If $F$ has a continuous density $f$, one can write down the joint density of $M$ and $V$. For small $V$ all $X_i$ are close to $M$, and one gets that the density $g(x)$ of $M$ is proportional to $f(x)^n$ in case (N), and to $x^{n-1}f(x)^n$ in case (G). Together with the joint density this is an equation for $f$ alone, and one solves it.
+
+A general law has no density. It may be spread over a set of length zero without having atoms, as the Cantor law is. Such a law is called \emph{singular}. The mass of a small interval then need not be proportional to its length, and the proportion may change without rule from place to place and from scale to scale. So there is no $f$ to start with, and the usual calculus says nothing.
+
+What remains is a comparison at a fixed small scale. All $X_i$ are in a short interval $I$ of length $h$ with probability $F(I)^n$. Up to constants this is the event that $M$ is in $I$ and $V$ is at most $h$. By independence
+\begin{equation}\label{heur}
+F(I)^n\ \approx\ \PP(V\le h)\cdot\PP(M\in I).
+\end{equation}
+We use \eqref{heur} in three steps. First, it gives a common size for the mass $F(I)$ of intervals of length $h$: an upper bound at typical points of $F$, and a lower bound of the same order at typical points of the law of $M$. Second, as $M$ is an average of the $X_i$, this links the law $F$ with its own translates: for almost all shifts, the shifted and scaled law has a density with respect to $F$. Third, a law on the line with this property has a density in the usual sense. After that, calculus can start.
+
+\section{Notation and tools}\label{sec:tools}
+
+\subsection*{One notation for both cases}
+We treat (G) and (N) together with the following table.
+\begin{center}
+\begin{tabular}{lllll}
+ & $E$ & $\theta(m)$ & $V=Z/\theta(M)$ & $k(x)$\\[2pt]
+case (G) & $(0,\infty)$ & $m$ & $Z/M$ & $\log x$\\
+case (N) & $\R$ & $1$ & $Z$ & $-x^2$
+\end{tabular}
+\end{center}
+The function $k$ is used only in Section~\ref{sec:eq}. We write $F(B)$ for the measure of $B$, $G$ for the law of $M$, $\nu(q)=\PP(V\le q)$, $\Ih h(x)=[x-h,x+h]$, and
+\[
+\omega(h)=\nu(h)^{1/(n-1)}.
+\]
+We assume \eqref{ind}. Letting $q\downarrow0$ we get it for $q=0$ too. Always $\abs{X_i-M}\le R$, and $V=0$ if and only if $R=0$. For a compact interval $J\subset E$ put $c_J=c/\max_J\theta$ and $C_J=C/\min_J\theta$. Then
+\begin{equation}\label{VR}
+c_J\,R\le V\le C_J\,R\qquad\text{whenever }M\in J .
+\end{equation}
+
+\subsection*{Tools}
+\emph{Differentiation of measures.} Let $\mu,\lambda$ be finite Borel measures on $\R$.
+\begin{itemize}
+\item[(D1)] For $\lambda$-almost every $x$ the limit of $\mu(\Ih h(x))/\lambda(\Ih h(x))$ for $h\to0$ exists and is finite.
+\item[(D2)] If $\liminf_{h\to0}\mu(\Ih h(x))/\lambda(\Ih h(x))<\infty$ for $\mu$-almost every $x$, then $\mu\ll\lambda$.
+\end{itemize}
+This holds for all pairs of measures, because the intervals are centred at $x$. It follows from the covering theorem of Besicovitch; see P.~Mattila \cite[Theorem~2.12]{Mat} or L.~C.~Evans and R.~F.~Gariepy \cite[Section~1.6]{EG}. The measures need not be doubling. For $\lambda$ equal to Lebesgue measure on a bounded interval we get Lebesgue's theorem.
+
+\emph{Lusin's theorem.} Let $\Phi$ be a Borel map from $\R$ (or from a Borel set of full $F$-measure) to a separable metric space, and $\eps>0$. Then there is a compact set $K$ with $F(K)>1-\eps$ on which $\Phi$ is continuous; see \cite[Section~17]{Ke}.
+
+\emph{Total variation.} For a finite signed measure $\sigma$ on $\R$ let $\norm\sigma=\sup\abs{\int g\,d\sigma}$ over all Borel $g$ with $\abs g\le1$. The supremum over continuous $g$ with compact support is the same. If $\sigma$ has a density $\varphi$ with respect to $F$, then $\norm\sigma=\int\abs\varphi\,dF$.
+
+\section{No atoms, and inequalities at small scales}\label{sec:local}
+
+\begin{lemma}\label{atoms}
+$F$ has no atoms. So $\nu(0)=0$ and $\nu(q)\to0$ for $q\to0$.
+\end{lemma}
+\begin{proof}
+Let $\kappa=\nu(0)=\PP(R=0)$. This is $\sum_x F(\{x\})^n$ over the atoms $x$ of $F$. Suppose $\kappa>0$. On $\{R=0\}$ all $X_i$ are equal to $M$. By \eqref{ind} for $q=0$,
+\[
+\kappa\,G(B)=\PP(M\in B,\ R=0)=\sum_{x\in B}F(\{x\})^n .
+\]
+So $G$ is purely atomic, and $F(\{y\})^n=\kappa\,G(\{y\})$ for every point $y$. Then $F$ is purely atomic too: otherwise its non-atomic part would give a nonzero non-atomic part of the law of $X_1+\dots+X_n$. As $F$ is non-degenerate, it has at least two atoms. Let $x^*$ be an atom of the largest mass $a$, let $y_0\ne x^*$ be another atom, and
+\[
+y_{j+1}=\frac{(n-1)x^*+y_j}{n}\qquad(j\ge0).
+\]
+The distance to $x^*$ is divided by $n$ in each step, so the $y_j$ are distinct. If one of the $X_i$ is $y_j$ and the others are $x^*$, then $M=y_{j+1}$. So $F(\{y_{j+1}\})^n=\kappa\,G(\{y_{j+1}\})\ge\kappa\,a^{n-1}F(\{y_j\})$. For $r_j=F(\{y_j\})/a$ this says $r_{j+1}^n\ge\kappa\,r_j$. Let $s=\min(r_0,\kappa^{1/(n-1)})>0$. If $r_j\ge s$, then $r_{j+1}\ge(\kappa s)^{1/n}\ge s$, because $\kappa\ge s^{n-1}$. So all $y_j$ have mass at least $as$. This is impossible for infinitely many points.
+\end{proof}
+
+\begin{lemma}\label{local}
+Let $J\subset E$ be a compact interval.
+\begin{itemize}
+\item[(i)] If $I\subset J$ is an interval of length at most $d$ and $C_Jd<q_0$, then
+\begin{equation}\label{up}
+F(I)^n\le\nu(C_Jd)\,G(I).
+\end{equation}
+\item[(ii)] If $\Ih h(y)\subset J$ and $c_Jh<q_0$, then
+\begin{equation}\label{low}
+\nu(c_Jh)\,G(\Ih h(y))\le F(\Ih{2h}(y))^n .
+\end{equation}
+\item[(iii)] For every $K>1$ there are $D_K<\infty$ and $q_K>0$ with $\nu(Kq)\le D_K\,\nu(q)$ for $0<q<q_K$.
+\item[(iv)] There are $c_1>0$ and $q'>0$ with $\nu(q)\ge c_1q^{n-1}$ for $0<q<q'$. In particular $\nu(q)>0$ for all $q>0$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) If all $X_i$ are in $I$, then $M\in I\subset J$ and $R\le d$, so $V\le C_Jd$ by \eqref{VR}. Now use \eqref{ind}.
+
+(ii) If $M\in\Ih h(y)$ and $V\le c_Jh$, then $R\le h$ by \eqref{VR}. So $\abs{X_i-y}\le\abs{X_i-M}+\abs{M-y}\le2h$ for all $i$.
+
+(iii) Choose compact intervals $J_0\subset J\subset E$ with $J_0$ in the interior of $J$, $F(J_0)>0$ and $G(J_0)>0$. Let $k\ge KC_J/c_J$ be an integer. For $d>0$ let $Q_j=[jd,(j+1)d)$, $j\in\mathbb Z$. Suppose that $M\in J_0$ and $R\le kd$, and let $Q_j$ be the cell that contains $M$. Then all $X_i$ are in $Q_{j-k}\cup\dots\cup Q_{j+k}$. So, with sums over all $j$ with $Q_j\cap J_0\ne\emptyset$,
+\[
+\PP(M\in J_0,\ R\le kd)\le\sum_jF(Q_{j-k}\cup\dots\cup Q_{j+k})^n\le(2k+1)^{n-1}\sum_j\sum_{i=-k}^{k}F(Q_{j+i})^n .
+\]
+In the last step we used that $t\mapsto t^n$ is convex. If $d$ is small, then $C_Jd<q_0$ and $c_Jkd<q_0$, all cells that occur are contained in $J$, and each occurs at most $2k+1$ times. By (i) and $\sum_jG(Q_j)\le1$ the right side is at most $(2k+1)^n\,\nu(C_Jd)$. The left side is at least $\PP(M\in J_0,V\le c_Jkd)=G(J_0)\,\nu(c_Jkd)$, by \eqref{VR} and \eqref{ind}. With $q=C_Jd$ we have $c_Jkd\ge Kq$, so
+\[
+\nu(Kq)\le\frac{(2k+1)^n}{G(J_0)}\,\nu(q)\qquad\text{for all small }q .
+\]
+
+(iv) With the same $J_0$, $J$ and cells, let $N$ be the number of cells that meet $J_0$. Then $N\le b/d$ for small $d$, with a constant $b$. By convexity and (i),
+\[
+F(J_0)^n\le N^{n-1}\sum_jF(Q_j)^n\le(b/d)^{n-1}\,\nu(C_Jd).\qedhere
+\]
+\end{proof}
+
+By (iii), $\omega(Kh)\le\mathrm{const}\cdot\omega(h)$ for every $K$ and all small $h$. We call this \emph{doubling}. Now fix $y\in E$ and a compact interval $J\subset E$ with $y$ in its interior. By \eqref{up}, \eqref{low} and doubling there are constants $C',c'>0$ such that for all small $h$
+\begin{equation}\label{two}
+F(\Ih h(y))^n\le C'\,\nu(h)\,G(\Ih h(y)),\qquad F(\Ih{2h}(y))^n\ge c'\,\nu(h)\,G(\Ih h(y)).
+\end{equation}
+This is the exact form of \eqref{heur}. The next two lemmas say that $\omega(h)$ is the typical size of $F(\Ih h)$, from above at $F$-typical points and from below at $G$-typical points.
+
+\begin{lemma}\label{above}
+For $F$-almost every $x$ we have $\limsup_{h\to0}F(\Ih h(x))/\omega(h)<\infty$.
+\end{lemma}
+\begin{proof}
+For $F$-almost every $x$ we have $F(\Ih h(x))>0$ for all $h>0$. By \eqref{two},
+\[
+\Bigl(\frac{F(\Ih h(x))}{\omega(h)}\Bigr)^{n-1}=\frac{F(\Ih h(x))^{n-1}}{\nu(h)}\le C'\,\frac{G(\Ih h(x))}{F(\Ih h(x))}
+\]
+for small $h$. By (D1) the right side has a finite limit for $F$-almost every $x$.
+\end{proof}
+
+\begin{lemma}\label{below}
+For $G$-almost every $y$ we have $\liminf_{h\to0}F(\Ih h(y))/\omega(h)>0$.
+\end{lemma}
+\begin{proof}
+We use (D1) with $\lambda=G$, and for $\mu$ we take $F$ and then Lebesgue measure on bounded intervals. So for $G$-almost every $y$ there are $e>0$ and $h_0>0$ with
+\begin{equation}\label{Gbig}
+G(\Ih h(y))\ge e\,F(\Ih h(y))\qquad\text{and}\qquad G(\Ih h(y))\ge e\,h\qquad(0<h\le h_0).
+\end{equation}
+Fix such a $y$. From now on constants may depend on $y$, but not on $h$. Put $a(h)=F(\Ih h(y))/\omega(h)$. By \eqref{two}, \eqref{Gbig} and doubling, for small $h$,
+\[
+a(2h)^n\ \ge\ \frac{c'\,\omega(h)^{n-1}\,e\,F(\Ih h(y))}{\omega(2h)^n}\ =\ c'e\Bigl(\frac{\omega(h)}{\omega(2h)}\Bigr)^n a(h)\ \ge\ c_2\,a(h)
+\]
+with a constant $c_2>0$. Let $b(h)=a(h)/c_2^{1/(n-1)}$. Then
+\begin{equation}\label{selfimp}
+b(h)\le b(2h)^n\qquad\text{for }0<h\le h_1 .
+\end{equation}
+Suppose that $b(h)\le\frac12$ for some $h\le h_1$. By \eqref{selfimp} and induction $b(2^{-j}h)\le2^{-n^j}$ for all $j\ge0$. This decay is too fast. Indeed \eqref{two}, Lemma~\ref{local}(iv) and the second part of \eqref{Gbig} give, for all small $t$,
+\[
+F(\Ih{2t}(y))^n\ge c'\cdot c_1t^{n-1}\cdot e\,t ,\qquad\text{so}\qquad F(\Ih{2t}(y))\ge c_3\,t .
+\]
+As $\omega\le1$, this gives $b(2^{-j}h)\ge c_4\,2^{-j}h$ for large $j$, with $c_4>0$. But $2^{-n^j}<c_4\,2^{-j}h$ for large $j$, since $n\ge2$. This is a contradiction. So $b(h)>\frac12$ for all $h\le h_1$.
+\end{proof}
+
+\section{Shifted copies of \texorpdfstring{$F$}{F}}\label{sec:shift}
+
+For $u=(u_2,\dots,u_n)\in\R^{n-1}$ let $F_u$ be the law of $(X_1+u_2+\dots+u_n)/n$, that is, the law of the mean if $X_2,\dots,X_n$ are frozen at $u$.
+
+\begin{lemma}\label{shift}
+For $F^{n-1}$-almost every $u$ we have $F_u\ll F$.
+\end{lemma}
+\begin{proof}
+Choose Borel sets $S_1$ with $F(S_1)=1$ and $S_2$ with $G(S_2)=1$ such that Lemma~\ref{above} holds at all points of $S_1$ and Lemma~\ref{below} at all points of $S_2$. For $F^n$-almost every $(x,u)$ we have $x\in S_1$, and $y=(x+u_2+\dots+u_n)/n\in S_2$, because the law of $y$ is $G$. For such a pair and small $h$,
+\[
+F_u(\Ih h(y))=F(\Ih{nh}(x))\le\mathrm{const}\cdot\omega(nh)\le\mathrm{const}\cdot\omega(h)\le\mathrm{const}\cdot F(\Ih h(y)).
+\]
+The first step holds because $\abs{(x'+u_2+\dots+u_n)/n-y}\le h$ means $\abs{x'-x}\le nh$. Then we use Lemma~\ref{above}, doubling, and Lemma~\ref{below}. By Fubini's theorem, for almost every $u$ the quotient $F_u(\Ih h(y))/F(\Ih h(y))$ stays bounded as $h\to0$, for $F_u$-almost every $y$. By (D2), $F_u\ll F$.
+\end{proof}
+
+\section{\texorpdfstring{$F$}{F} has a density}\label{sec:ac}
+
+The next statement is about one law $F$. Independence no longer enters. It is close to the theorem of Mackey and Weil on measures whose null sets do not change under translations, and we do not call it new.
+
+\begin{proposition}\label{ac}
+Let $F$ be a probability measure on $\R$ without atoms, $\rho>0$ and $s\in\R$. For $x\in\R$ let $F^x$ be the law of $\rho(X+x)+s$, where $X$ has the law $F$. If $F^x\ll F$ for $F$-almost every $x$, then $F$ is absolutely continuous with respect to Lebesgue measure.
+\end{proposition}
+\begin{proof}
+Let $N(t)$ be the total variation of the difference of the laws of $X$ and $X+t$. Then $N(-t)=N(t)$ and $N(t+t')\le N(t)+N(t')$. Moreover $N$ is lower semicontinuous, because it is the supremum of the continuous functions $t\mapsto\int(g(x)-g(x+t))\,dF(x)$ over all continuous $g$ with compact support and $\abs g\le1$.
+
+\emph{A compact set.} Let $\Phi(x)=dF^x/dF\in L^1(F)$. It is defined for all $x$ in a Borel set of full measure. It is a Borel map to the separable space $L^1(F)$. This is a case of Pettis' theorem, and it can be seen directly. Let $g_1,g_2,\dots$ be dense, in the supremum norm, in the set of continuous functions with compact support and $\abs g\le1$. For every $\varphi\in L^1(F)$
+\[
+\norm{\Phi(x)-\varphi}_{L^1(F)}=\sup_i\Bigl|\int g_i(\rho(x'+x)+s)\,dF(x')-\int g_i\varphi\,dF\Bigr|
+\]
+is a Borel function of $x$. So preimages of balls are Borel sets, and in a separable space every open set is a countable union of balls. By Lusin's theorem there is a compact set $K$ with $F(K)>\frac34$ on which $\Phi$ is continuous. Scaling and a common shift do not change the total variation. So
+\begin{equation}\label{NPhi}
+N(x-x')=\norm{\Phi(x)-\Phi(x')}_{L^1(F)}\qquad(x,x'\in K).
+\end{equation}
+
+\emph{(a) If $N(t)\le\frac14$, then $t=x-x'$ with $x,x'\in K$.} Indeed $\PP(X+t\in K)\ge\PP(X\in K)-\frac14>\frac12$. The two events $\{X\in K\}$ and $\{X+t\in K\}$ have probabilities with sum larger than $1$, so both can happen at once.
+
+\emph{(b) For every $\eps>0$ there is $\delta>0$ such that $\abs t\le\delta$ and $N(t)\le\frac14$ imply $N(t)\le\eps$.} Otherwise there are $t_j\to0$ with $\eps<N(t_j)\le\frac14$. By (a), $t_j=x_j-x_j'$ with $x_j,x_j'\in K$. After passing to a subsequence $x_j\to x\in K$, and then $x_j'\to x$. By \eqref{NPhi} and the continuity of $\Phi$ on $K$, $N(t_j)\to0$, a contradiction.
+
+\emph{(c) $N(t)\to0$ as $t\to0$.} Let $\delta$ belong to $\eps=\frac18$ in (b). As $F$ has no atoms, $K$ is infinite. So there are $x\in K$ and points $x_j\in K\setminus\{x\}$ with $x_j\to x$. Let $t_j=\abs{x_j-x}$. Then $t_j>0$, $t_j\to0$, and $N(t_j)\to0$ by \eqref{NPhi}. Take $j$ so large that $t_j\le\delta$ and $N(t_j)\le\frac18$. We claim that $N(mt_j)\le\frac18$ for all integers $m\ge1$ with $mt_j\le\delta$. For $m=1$ this is so. If it holds for $m-1$, then $N(mt_j)\le N((m-1)t_j)+N(t_j)\le\frac14$, and (b) gives $N(mt_j)\le\frac18$. Now let $j\to\infty$. The multiples of the $t_j$ in $[-\delta,\delta]$ are dense there. By lower semicontinuity $N\le\frac18$ on $[-\delta,\delta]$. So the condition $N(t)\le\frac14$ in (b) holds for all small $t$, and (b) gives $N(t)\to0$.
+
+\emph{(d) Conclusion.} Let $B$ be a Borel set of Lebesgue measure $0$. By Fubini's theorem $\int F(B-t)\,dt=\int\int\1_B(x+t)\,dt\,dF(x)=0$. So $F(B-t)=0$ for almost every $t$, and for these $t$ we have $F(B)=F(B)-F(B-t)\le N(t)$. With such $t\to0$ we get $F(B)=0$.
+\end{proof}
+
+We apply this with $\rho=1/n$. By Lemma~\ref{shift} and Fubini's theorem we can fix $u_3,\dots,u_n$ such that $F_{(x,u_3,\dots,u_n)}\ll F$ for $F$-almost every $x$. With $s=(u_3+\dots+u_n)/n$ this is the hypothesis of Proposition~\ref{ac}. So \emph{$F$ has a density $f$ on $E$.}
+
+Step (c) uses the line in an essential way: the multiples of a small $t$ fill an interval. A singular law can well have $N(t_j)\to0$ along a special sequence $t_j\to0$. An example is $X=\sum_{j\ge1}d_j/(b_1\cdots b_j)$ with $b_j=j+2$ and independent $d_j$, uniform on $\{0,\dots,b_j-2\}$, and $t_j=1/(b_1\cdots b_j)$: the shift by $t_j$ only moves the digit $d_j$ by one, so $N(t_j)\le2/(b_j-1)$, but the digit value $b_j-1$ never occurs, and $\prod(1-1/b_j)=0$, so $X$ lives on a set of length zero. What a singular law cannot have is a set $K$ as above.
+
+\section{The density is continuous and positive}\label{sec:cont}
+
+Let $H=\{v\in\R^n:v_1+\dots+v_n=0\}$ with its $(n-1)$-dimensional Lebesgue measure. For $v\in H$ let $U(v)$ be the value of $U$ at the sorted vector, and $R(v)=\max v_i-\min v_i$. By \eqref{bounds}, $cR(v)\le U(v)\le CR(v)$. Let
+\[
+D_q=\{w\in H:\ U(w)\le q\},\qquad\beta=\abs{D_1}.
+\]
+Then $D_q=qD_1$, $\abs{w_i}\le R(w)\le q/c$ on $D_q$, and $0<\beta<\infty$. The set $\{U=q\}$ has measure $0$ in $H$ for $q>0$, because each ray from the origin meets it in at most one point.
+
+Write $x_i=m+\theta(m)w_i$ with $w\in H$. Then $m$ is the mean of the $x_i$, the value of $V$ is $U(w)$, and for fixed $m$ the measure $dx$ is $\sqrt n\,\theta(m)^{n-1}\,dm\,dw$. So $M$ has a density $g$ on $E$, and \eqref{ind} says that for $0<q<q_0$ and almost every $m\in E$
+\begin{equation}\label{J}
+J_q(m):=\sqrt n\,\theta(m)^{n-1}\int_{D_q}\prod_{i=1}^nf(m+\theta(m)w_i)\,dw=\nu(q)\,g(m).
+\end{equation}
+Here and below $f=0$ outside $E$.
+
+\begin{lemma}\label{density}
+The limit $L=\lim_{h\to0}h^{1-n}\nu(h)$ exists, $0<L<\infty$, and for almost every $x\in E$
+\begin{equation}\label{dens}
+L\,g(x)=\sqrt n\,\beta\,\theta(x)^{n-1}f(x)^n .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Almost every $x\in E$ is a Lebesgue point of $f$, and $G(\Ih h(x))/(2h)\to g(x)<\infty$. Fix such an $x$. With $x_i=x+hz_i$ and $\bar z=\frac1n\sum z_i$ we get from \eqref{ind}, for small $h$,
+\[
+\nu(h)\,G(\Ih h(x))=\PP(\abs{M-x}\le h,\ V\le h)=h^n\int\1\{\abs{\bar z}\le1,\ U(z-\bar z)\le\theta(x+h\bar z)\}\prod_{i=1}^nf(x+hz_i)\,dz .
+\]
+On the domain $\abs{z_i-\bar z}\le\theta(x+h\bar z)/c$, so it stays in a fixed cube. On this cube $\prod f(x+hz_i)\to f(x)^n$ in $L^1$: replace the factors one after the other and use $\int_{-T}^T\abs{f(x+hz)-f(x)}\,dz\to0$. The indicators converge for almost every $z$, since $\{U(z-\bar z)=\theta(x)\}$ has measure $0$. The measure of $\{\abs{\bar z}\le1,\,U(z-\bar z)\le\theta(x)\}$ is $2\sqrt n\,\beta\,\theta(x)^{n-1}$. So
+\[
+h^{1-n}\nu(h)\cdot\frac{G(\Ih h(x))}{2h}\ \longrightarrow\ \sqrt n\,\beta\,\theta(x)^{n-1}f(x)^n\qquad\text{for almost every }x\in E .
+\]
+Use one such $x$ with $g(x)>0$. It follows that the limit $L$ exists and is finite. By Lemma~\ref{local}(iv), $L>0$. Then \eqref{dens} is the last display.
+\end{proof}
+
+\begin{lemma}\label{holder}
+Let $p=n/(n-1)$ and $f_1,\dots,f_n\in L^p(\R)$. Then for every $m\in\R$
+\[
+\int_H\prod_{i=1}^n\abs{f_i(m+v_i)}\,dv\le\sqrt n\,\prod_{i=1}^n\norm{f_i}_p .
+\]
+\end{lemma}
+\begin{proof}
+This is a case of Young's inequality. For completeness: write $a_i=\abs{f_i(m+v_i)}$. Then $\prod_ia_i=\prod_i\bigl(\prod_{j\ne i}a_j\bigr)^{1/(n-1)}$. By H\"older's inequality with $n$ exponents equal to $n$, the integral is at most $\prod_i\bigl(\int_H\prod_{j\ne i}a_j^p\,dv\bigr)^{1/n}$. For fixed $i$ use the $v_j$ with $j\ne i$ as coordinates on $H$; the measure is $\sqrt n\prod_{j\ne i}dv_j$. So the $i$-th integral is $\sqrt n\prod_{j\ne i}\norm{f_j}_p^p$. In the product over $i$ each $\norm{f_j}_p$ gets the exponent $p(n-1)/n=1$.
+\end{proof}
+
+\begin{lemma}\label{cont}
+$f$ and $g$ have continuous versions on $E$. With these, \eqref{dens} holds for every $x\in E$, and \eqref{J} holds for every $m\in E$ and every $0<q\le q_1:=\min(q_0/2,\,c/2)$. The set $P=\{x\in E:f(x)>0\}$ is an open interval, and not empty.
+\end{lemma}
+\begin{proof}
+\emph{Continuity.} The density $g$ is integrable and $\theta$ is continuous and positive. So by \eqref{dens} $f^n$ is integrable on compact subsets of $E$. As $p=n/(n-1)\le n$, so is $f^p$. Let $J\subset E$ be a compact interval and $0<q\le q_1$. For $m\in J$ and $w\in D_q$ we have $\abs{w_i}\le q/c\le\frac12$. So the points $m+\theta(m)w_i$ lie in a compact set $J'\subset E$, and in \eqref{J} we may replace $f$ by $f\1_{J'}\in L^p$. Choose continuous functions $\varphi_j$ with compact support and $\varphi_j\to f\1_{J'}$ in $L^p$. Replace the factors one after the other. By Lemma~\ref{holder}, with $v=\theta(m)w$, the functions
+\[
+\sqrt n\,\theta(m)^{n-1}\int_{D_q}\prod_{i=1}^n\varphi_j(m+\theta(m)w_i)\,dw
+\]
+converge to $J_q(m)$ uniformly for $m\in J$. They are continuous in $m$. So $J_q$ is continuous on $E$. As $\nu(q)>0$, \eqref{J} shows that $g$ is almost everywhere equal to the continuous function $J_q/\nu(q)$. By \eqref{dens} $f$ also has a continuous version. If $f$ is changed on a set of measure $0$, then $J_q(m)$ does not change for any $m$. So in \eqref{J} and \eqref{dens} both sides are now continuous, and they are equal everywhere on $E$.
+
+\emph{The set $P$.} It is open, and it is not empty since $\int f=1$. We first show:
+\begin{equation}\label{means}
+\text{if }x_1,\dots,x_n\in P\text{, then their mean }x\text{ is in }P .
+\end{equation}
+The product $\prod f(m+v_i)$ is bounded below by a positive constant for $m$ near $x$ and $v\in H$ near $(x_1-x,\dots,x_n-x)$. So the density $g(m)=\sqrt n\int_H\prod f(m+v_i)\,dv$ is bounded below by a positive constant for almost every $m$ near $x$. Hence the continuous version of $g$ is positive at $x$, and $f(x)>0$ by \eqref{dens}.
+
+Suppose that $P$ is not an interval. Let $(\alpha,\gamma)$ be a component of $P$ such that $P$ has points to the right of $\gamma$. Then $\gamma\in E\setminus P$. Let $\gamma'\ge\gamma$ be the infimum of $P\cap(\gamma,\infty)$. If $\gamma'>\gamma$, take $n-1$ points of $P$ just below $\gamma$ and one point of $P$ just above $\gamma'$. Their mean is close to $((n-1)\gamma+\gamma')/n$, so it is in $(\gamma,\gamma')$, where $P$ has no points. This contradicts \eqref{means}. If $\gamma'=\gamma$, take $y\in P$ with $y>\gamma$ and so close to $\gamma$ that $x=\gamma-(y-\gamma)/(n-1)$ is in $(\alpha,\gamma)$. The mean of $n-1$ times $x$ and once $y$ is $\gamma$. By \eqref{means} $\gamma\in P$, a contradiction.
+\end{proof}
+
+\section{The equation and its solutions}\label{sec:eq}
+
+We insert \eqref{dens} in \eqref{J} and cancel $\sqrt n\,\theta(m)^{n-1}$. For every $m\in E$ and $0<q\le q_1$
+\begin{equation}\label{fin}
+\int_{D_q}\prod_{i=1}^nf(m+\theta(m)w_i)\,dw=K_q\,f(m)^n,\qquad K_q=\frac{\beta\,\nu(q)}{L}>0 .
+\end{equation}
+The constant $K_q$ does not depend on $m$. This is, in another notation, an integrated form of the integral equations in \cite{LS} and \cite{HL}. There the equation is solved by the theorem of Anosov and its variant. We use a maximum principle instead. Let
+\[
+s(w)=\sum_{i=1}^n\bigl[k(m+\theta(m)w_i)-k(m)\bigr]\qquad(w\in H,\ \abs{w_i}\le\tfrac12).
+\]
+In case (G), where $k=\log$, this is $\sum\log(1+w_i)$. In case (N), where $k(x)=-x^2$, it is $-\sum w_i^2$, as $\sum w_i=0$. So $s(w)$ \emph{does not depend on $m$}. It is continuous. As $k$ is strictly concave and $\sum w_i=0$, we have $s(w)<0$ for $w\ne0$.
+
+\begin{proposition}\label{solve}
+On $P$ we have $\log f(x)=a\,k(x)-bx+\mathrm{const}$ with real numbers $a,b$.
+\end{proposition}
+\begin{proof}
+Fix $x_1<x_2$ in $P$. Then $[x_1,x_2]\subset P$. In this proof $q\in(0,q_1]$ tends to $0$.
+
+\emph{The right exponent.} The mean over $D_q$ of $e^{a\,s(w)}$ is a continuous and strictly decreasing function of $a\in\R$. It tends to $\infty$ for $a\to-\infty$ and to $0$ for $a\to\infty$, because $s<0$ almost everywhere. So there is exactly one $a_q$ with
+\begin{equation}\label{aq}
+\int_{D_q}e^{a_qs(w)}\,dw=K_q .
+\end{equation}
+Let $\psi_q=\log f-a_q\,k-(\text{an affine function})$ on $[x_1,x_2]$, with the affine function chosen such that $\psi_q(x_1)=\psi_q(x_2)=0$. If all points $m+\theta(m)w_i$ are in $[x_1,x_2]$ for all $w\in D_q$, then \eqref{fin} and \eqref{aq} give
+\begin{equation}\label{maxp}
+\int_{D_q}e^{a_qs(w)}\bigl(e^{\Delta(w)}-1\bigr)\,dw=0,\qquad\Delta(w)=\sum_{i=1}^n\bigl[\psi_q(m+\theta(m)w_i)-\psi_q(m)\bigr].
+\end{equation}
+The affine function has dropped out, because the mean of the points $m+\theta(m)w_i$ is $m$.
+
+\emph{Extrema are near the ends.} Let the core be the set of all $m\in[x_1,x_2]$ with $m+\theta(m)t\in[x_1,x_2]$ for all $\abs t\le q/c$. For $m$ in the core \eqref{maxp} holds. Let $m_0$ be the \emph{smallest} point where $\psi_q$ takes its maximum over $[x_1,x_2]$. Suppose that $m_0$ is in the core. For $m=m_0$ we have $\Delta\le0$, so \eqref{maxp} gives $\Delta=0$ almost everywhere on $D_q$. By continuity $\Delta(w)=0$ for all $w\in H$ with $R(w)<q/C$, as these are inner points of $D_q$. All terms of $\Delta$ are $\le0$, so each of them is $0$. For the vector $w=(-t,\frac t{n-1},\dots,\frac t{n-1})$ with $t=q/(4C)$ we have $R(w)=\frac{n}{n-1}t\le2t<q/C$. Hence $\psi_q(m_0-\theta(m_0)t)=\psi_q(m_0)$. This is a smaller point with the same property, a contradiction. So $m_0$ is not in the core. The same argument with $\Delta\ge0$ works for the minimum. Every point of $[x_1,x_2]$ outside the core has distance at most $\eta_q=\frac qc\max_{[x_1,x_2]}\theta$ from $x_1$ or $x_2$. So the maximum and the minimum of $\psi_q$ are attained within distance $\eta_q$ from the end points, and $\eta_q\to0$.
+
+\emph{The limit.} For a function $u$ on $[x_1,x_2]$ let $\tilde u$ be $u$ minus the affine function that agrees with $u$ at $x_1$ and $x_2$. With $\ell=\log f$ we have $\psi_q=\tilde\ell-a_q\tilde k$. Both $\tilde\ell$ and $\tilde k$ are continuous and vanish at $x_1$ and $x_2$. So their absolute values on the two end pieces are at most $\delta_q$ with $\delta_q\to0$, and by what we have shown
+\begin{equation}\label{psismall}
+\max_{[x_1,x_2]}\abs{\tilde\ell-a_q\tilde k}\le\delta_q\,(1+\abs{a_q}).
+\end{equation}
+At the midpoint $z$ we have $\tilde k(z)>0$, since $k$ is strictly concave. So \eqref{psismall} gives $\abs{a_q}\,\tilde k(z)\le\abs{\tilde\ell(z)}+\delta_q(1+\abs{a_q})$. Hence $a_q$ stays bounded, and the right side of \eqref{psismall} tends to $0$. At $z$ this shows $a_q\to a:=\tilde\ell(z)/\tilde k(z)$, and then $\tilde\ell=a\tilde k$ on $[x_1,x_2]$. So $\log f$ is $a\,k$ plus an affine function on $[x_1,x_2]$.
+
+The functions $1$, $x$ and $k(x)$ are linearly independent on every interval. So $a$ and the affine function are the same for all choices of $x_1<x_2$ in $P$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{main}]
+\emph{$P=E$.} Suppose that the open interval $P$ has an end point $\alpha$ in $E$. Then $\alpha\notin P$, so $f(\alpha)=0$. But $f$ is continuous on $E$, and by Proposition~\ref{solve} $f(x)$ has a positive limit for $x\to\alpha$, $x\in P$. This is a contradiction.
+
+\emph{Case \textup{(G)}.} Now $f(x)=\mathrm{const}\cdot x^a e^{-bx}$ on $(0,\infty)$. This is integrable only if $b>0$ and $a>-1$. So $F$ is a gamma law with shape $a+1$.
+
+\emph{Case \textup{(N)}.} Now $f(x)=\mathrm{const}\cdot e^{-ax^2-bx}$ on $\R$. This is integrable only if $a>0$. So $F$ is a normal law.
+\end{proof}
+
+\section{Remarks}\label{sec:rem}
+
+\emph{Where independence is used.} It enters only through \eqref{ind}, that is, for the events $\{V\le q\}$ with $q<q_0$: in Lemma~\ref{atoms} (after $q\to0$), in Lemma~\ref{local}, in Lemma~\ref{density} for small $h$, and in \eqref{J} for $q\le q_1<q_0$. So the hypothesis concerns only those samples in which all values are close together, compared with their mean in case (G).
+
+\emph{Which steps are simple for nice laws.} If $F$ has a continuous positive density, one can start with Lemma~\ref{density}, and only Section~\ref{sec:eq} remains. This gives a short proof of the theorems in \cite{LS} and \cite{HL} without Anosov's theorem. Anosov's theorem also covers equations other than \eqref{fin}, so Section~\ref{sec:eq} does not replace it.
+
+\emph{What is not treated.} We need both sides of \eqref{bounds}. We say nothing about statistics that can vanish when not all $X_i$ are equal, or about approximate independence. We do not study $X_i$ with different laws.
+
+\section{Programs, earlier work and status}\label{sec:status}
+
+\emph{Programs.} The script \file{check/run.sh} takes a few seconds. It tests, from the definitions: the example in Section~\ref{sec:intro}; the independence, by simulation, for gamma and normal laws and several spreads; Lemma~\ref{atoms} for finite laws; the counting step in Lemma~\ref{local}(iii); the inequalities \eqref{up} and \eqref{low} in two cases with closed formulas; \eqref{dens}, \eqref{fin} and Lemma~\ref{holder}. Wrong laws and wrong formulas are planted and have to be noticed. These are tests, not proofs. The proof does not use the computer. \emph{The steps on singular laws, Lemmas~\ref{above} to~\ref{shift} and Proposition~\ref{ac}, cannot be tested in this way.} Their content is about limits for singular laws, and by the theorem no singular law satisfies \eqref{ind}.
+
+\emph{Searches.} On 23 December 2026 the web, DataCite and zbMATH were searched with few queries. Besides the papers and the two deposits of Section~\ref{sec:intro} we found no proof without a density for a general statistic. The search was not complete.
+
+\emph{What we have not read, and what could matter.}
+\begin{itemize}
+\item[1.] The full texts of the two deposits of Zixuan He. We could not get them. Everything we say about them comes from the abstracts.
+\item[2.] A.~A.~Zinger, \emph{Independence of quasi-polynomial statistics and analytical properties of distributions} (1958) \cite{Zi58}. According to its short abstract it studies the analytical properties of laws of a random vector with independent components that admits two suitable independent statistics, and uses them to characterize the normal law. It may contain cases of part (N) without a density. A look at this paper is needed before anybody claims more for part (N) than we do.
+\item[3.] The book of A.~M.~Kagan, Yu.~V.~Linnik and C.~R.~Rao \cite{KLR}. According to \cite{HL} and \cite{LS} its Chapter~4 contains Anosov's theorem and results on the independence of the mean and quadratic statistics, among them those of R.~G.~Laha (1956).
+\item[4.] T.-Y.~Hwang and C.-Y.~Hu (2000) \cite{HH00}. According to \cite{HL} it contains the normal case for the range, Gini's mean difference and other statistics; according to \cite{LS} also the gamma case for the range and Gini's mean difference. Both reports stand in sections that assume a positive continuous density. Also Hwang and Hu (1999) \cite{HH99}, Anosov \cite{An}, Kawata and Sakamoto \cite{KS}, Zinger (1951) \cite{Zi51}, Pitman \cite{Pi} and Marsaglia \cite{Ma}, all quoted from \cite{HL} or \cite{LS}.
+\item[5.] The journal version of \cite{LS} and the arXiv version of \cite{HL}. We have read the respective other version, and not every proof in it.
+\end{itemize}
+We have not opened the textbooks \cite{Mat,EG,Ke}. The theorem on differentiation and its places in \cite{Mat} and \cite{EG} were compared with the article ``Differentiation of measures'' in the \emph{Encyclopedia of Mathematics}. Lusin's theorem is quoted from memory in its standard form.
+
+\emph{Status and use of AI.} The proof, the programs, the searches and the text were made by AI agents (Claude models, Anthropic). A second AI session refereed the notes behind this paper. It found no gap, asked for corrections, which were made, and contributed the proof for the normal law, a shorter step (c) in Proposition~\ref{ac} and the hypothesis \eqref{ind}. When this text was written, every step was proved again; the common treatment of both laws in Section~\ref{sec:eq} was made at this point. A third AI session then refereed this text line by line. It found no gap in the proof and asked for corrections of the credits and of the wording, which were made. All these sessions used Claude models, so their readings are not fully independent. No human expert has checked the paper, it is not peer reviewed, and it is not in Lean.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{An} D. V. Anosov, \emph{On an integral equation from statistics}, Vestnik Leningrad State Univ., Ser. III Math. Mech. Astron. \textbf{19} (1964), 151--154 (in Russian). Not read here.
+\bibitem{EG} L. C. Evans, R. F. Gariepy, \emph{Measure theory and fine properties of functions}, CRC Press, 1992.
+\bibitem{He1} Zixuan He, \emph{Regularity recovered from independence of relative spread}, Zenodo, 14 December 2026, \href{https://doi.org/10.5281/zenodo.25209933}{doi:10.5281/zenodo.25209933}. Abstract read only.
+\bibitem{He2} Zixuan He, \emph{Gaussian characterisation by independence of the mean and monotone rank contrasts}, Zenodo, 14 December 2026, \href{https://doi.org/10.5281/zenodo.25211505}{doi:10.5281/zenodo.25211505}. Abstract read only.
+\bibitem{HL} C.-Y. Hu, G. D. Lin, \emph{Characterizations of the normal distribution via the independence of the sample mean and the feasible definite statistics with ordered arguments}, Ann. Inst. Statist. Math. \textbf{74} (2022), 473--488; \href{https://arxiv.org/abs/2112.06152}{arXiv:2112.06152}. Page numbers of the journal.
+\bibitem{HH99} T.-Y. Hwang, C.-Y. Hu, \emph{On a characterization of the gamma distribution: the independence of the sample mean and the sample coefficient of variation}, Ann. Inst. Statist. Math. \textbf{51} (1999), 749--753. Not read here.
+\bibitem{HH00} T.-Y. Hwang, C.-Y. Hu, \emph{On some characterizations of population distributions}, Taiwanese J. Math. \textbf{4} (2000), 427--437. Not read here.
+\bibitem{KLR} A. M. Kagan, Yu. V. Linnik, C. R. Rao, \emph{Characterization problems in mathematical statistics}, Wiley, 1973. Not read here.
+\bibitem{KS} T. Kawata, H. Sakamoto, \emph{On the characterization of the normal population by the independence of the sample mean and the sample variance}, J. Math. Soc. Japan \textbf{1} (1949), 111--115. Not read here.
+\bibitem{Ke} A. S. Kechris, \emph{Classical descriptive set theory}, Springer, 1995.
+\bibitem{LS} G. D. Lin, J. M. Stoyanov, \emph{New characterizations of the gamma distribution via independence of two statistics by using Anosov's theorem}, Theory Probab. Appl. \textbf{69} (2025), 592--604. Read and cited as \href{https://arxiv.org/abs/2207.11473}{arXiv:2207.11473v1}.
+\bibitem{Ma} G. Marsaglia, \emph{Extension and applications of Lukacs' characterization of the gamma distribution}, in: Proc. Symp. Statist. Related Topics, Carleton Univ., Ottawa, 1974, 9.01--9.13. Not read here.
+\bibitem{Mat} P. Mattila, \emph{Geometry of sets and measures in Euclidean spaces}, Cambridge Univ. Press, 1995.
+\bibitem{Pi} E. J. G. Pitman, \emph{The ``closest'' estimates of statistical parameters}, Proc. Cambridge Philos. Soc. \textbf{33} (1937), 212--222. Not read here.
+\bibitem{Zi51} A. A. Zinger, \emph{On independent samples from normal populations}, Uspekhi Mat. Nauk \textbf{6} (1951), 172--175 (in Russian). Not read here.
+\bibitem{Zi58} A. A. Zinger, \emph{Independence of quasi-polynomial statistics and analytical properties of distributions}, Teor. Veroyatnost. i Primenen. \textbf{3} (1958), no.~3, 265--284 (in Russian). Abstract read only.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. Please also cite the theses of Zeegers (2016) and Edixhoven (2019) for the question and the earlier results."
+title: "The shortest lost game of 2048 on boards with even sides"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/shortest-lost-game-2048"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/shortest-lost-game-2048"
+license: Apache-2.0
+keywords:
+  - "2048"
+  - sliding puzzles
+  - combinatorial games
+  - shortest games
+  - checkerboard patterns
+  - exhaustive search
+references:
+  - type: thesis
+    thesis-type: "master's thesis"
+    authors:
+      - family-names: Zeegers
+        given-names: Mathé
+    title: "Theoretical properties of 2048"
+    institution:
+      name: "Leiden University"
+    year: 2016
+    url: "https://theses.liacs.nl/pdf/Mathe-Zeegers.pdf"
+  - type: thesis
+    thesis-type: "master's thesis"
+    authors:
+      - family-names: Edixhoven
+        given-names: Luc
+    title: "Checkerboard patterns and binary decision diagrams for the game 2048"
+    institution:
+      name: "Leiden University"
+    year: 2019
+    url: "https://theses.liacs.nl/pdf/2018-2019-EdixhovenLuc.pdf"

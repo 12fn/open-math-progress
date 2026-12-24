@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. Please also cite Amleh, Camouzis and Ladas (2008) for the equations and the conjectures."
+title: "Nine conjectures of Amleh, Camouzis and Ladas on rational recurrences with finite limits"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/rational-recurrences-finite-limits"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/rational-recurrences-finite-limits"
+license: Apache-2.0
+keywords:
+  - rational difference equation
+  - global attractivity
+  - Lyapunov function
+  - convergence
+  - Lean 4
+references:
+  - type: article
+    authors:
+      - family-names: Amleh
+        given-names: "A. M."
+      - family-names: Camouzis
+        given-names: "E."
+      - family-names: Ladas
+        given-names: "G."
+    title: "On the dynamics of a rational difference equation, Part 1"
+    journal: "International Journal of Difference Equations"
+    volume: 3
+    issue: 1
+    start: "1"
+    end: "35"
+    year: 2008
+  - type: article
+    authors:
+      - family-names: Amleh
+        given-names: "A. M."
+      - family-names: Camouzis
+        given-names: "E."
+      - family-names: Ladas
+        given-names: "G."
+    title: "On the dynamics of a rational difference equation, Part 2"
+    journal: "International Journal of Difference Equations"
+    volume: 3
+    issue: 2
+    start: "195"
+    end: "225"
+    year: 2008

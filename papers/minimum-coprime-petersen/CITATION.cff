@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Asplund and Fox (2021) for the conjectures and the lower bounds."
+title: "On three conjectures of Asplund and Fox on minimum coprime labelings"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/minimum-coprime-petersen"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/minimum-coprime-petersen"
+license: Apache-2.0
+keywords:
+  - graph labeling
+  - coprime labeling
+  - prime labeling
+  - generalized Petersen graph
+  - prism graph
+references:
+  - type: article
+    authors:
+      - family-names: Asplund
+        given-names: John
+      - family-names: Fox
+        given-names: "N. Bradley"
+    title: "Minimum coprime labelings of generalized Petersen and prism graphs"
+    journal: "Journal of Integer Sequences"
+    volume: 24
+    notes: "Article 21.3.5"
+    year: 2021
+    url: "https://cs.uwaterloo.ca/journals/JIS/VOL24/Fox/fox11.html"
+  - type: article
+    authors:
+      - family-names: Haxell
+        given-names: Penny
+      - family-names: Pikhurko
+        given-names: Oleg
+      - family-names: Taraz
+        given-names: Anusch
+    title: "Primality of trees"
+    journal: "Journal of Combinatorics"
+    volume: 2
+    start: "481"
+    end: "500"
+    year: 2011

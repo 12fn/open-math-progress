@@ -1,0 +1,423 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{question}{Question}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\n}[1]{\lVert#1\rVert}
+\newcommand{\bd}{\partial}
+\newcommand{\up}[1]{\textup{#1}}
+\newcommand{\N}{\textup{(N)}}
+\newcommand{\pos}[1]{(#1)^+}
+\DeclareMathOperator{\gain}{gain}
+
+\title[Covering the crosspolytope with more copies]{Covering the crosspolytope with more than $2d+4$ smaller copies}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and certificates:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/crosspolytope-more-copies}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{-4pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $\gamma_m(K^d)$ be the least $\lambda$ such that the $d$-dimensional crosspolytope $K^d$ can be covered by $m$ translates of $\lambda K^d$. For every $d\ge3$ we show that $\gamma_m(K^d)=\frac{2d-3}{2d-1}$ for $m=2d+4$ and $m=2d+5$, and that $m=2d+6$ is the first number of copies for which the value is smaller. The upper bounds are explicit covers and are proved by hand, among them $\gamma_{2d+6}(K^d)\le\frac{4d-7}{4d-3}$ for $d\ge4$. The lower bound for $2d+5$ copies is computer-assisted. It says that a certain graph on the $d$-dimensional cube has no proper colouring with five colours. We prove this for all $d$ at once by a topological argument that needs two finite statements; both have been checked by a computer, with certificates. In dimension $3$ we show by hand that $\gamma_{12}(K^3)=\frac47$ and $\gamma_{13}(K^3)=\frac59$. With known results this gives the values for $6$ to $14$ copies, and we add the value $\frac12$ for $18$ copies and computer-checked bounds for $15$ to $17$ copies. We also give a simple rule for adding further copies, a link to covering codes, and bounds for $2d+k$ copies with fixed $k$ and large $d$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Let $\n x=|x_1|+\dots+|x_d|$ and $K^d=\{x\in\mathbb R^d:\n x\le1\}$. For $m\ge1$ let $\gamma_m(K^d)$ be the least $\lambda$ such that $K^d$ is covered by $m$ translates of $\lambda K^d$. It does not increase with $m$. A.~Jo\'os \cite{J} showed that $\gamma_{2d}(K^d)=\frac{d-1}d$ for $d\ge4$ and $\gamma_{2d+4}(K^d)\le\frac{2d-3}{2d-1}$, and conjectured the values for $2d+3$ and $2d+4$ copies. The companion paper \cite{N} proves both conjectures: for all $d\ge3$ the value is $\frac{d-1}d$ for $2d+3$ copies and $\frac{2d-3}{2d-1}$ for $2d+4$ copies. Here we ask what happens next.
+
+\begin{theorem}[the lower bound for $2d+5$ copies is computer-assisted]\label{main}
+Let $d\ge3$. Then $\gamma_{2d+4}(K^d)=\gamma_{2d+5}(K^d)=\dfrac{2d-3}{2d-1}$, and $\gamma_{2d+6}(K^d)<\dfrac{2d-3}{2d-1}$.
+\end{theorem}
+
+\begin{theorem}\label{six}
+If $d\ge4$, then $\gamma_{2d+6}(K^d)\le\dfrac{4d-7}{4d-3}$.
+\end{theorem}
+
+\begin{theorem}[dimension $3$]\label{three}
+\up{(a)} $\gamma_{12}(K^3)=\frac47$. \quad \up{(b)} $\gamma_{13}(K^3)=\frac59$. \quad \up{(c)} $\gamma_{18}(K^3)=\frac12$. \quad
+\up{(d)} \up{(covers checked by computer)} $\gamma_{15}(K^3)\le\frac9{17}$, $\gamma_{16}(K^3)\le\frac{11}{21}$ and $\gamma_{17}(K^3)\le\frac{14}{27}$.
+\end{theorem}
+
+\begin{theorem}\label{fixed}
+Let $k\ge1$. If $d\ge k+2$, then $\gamma_{2d+k}(K^d)\ge1-\dfrac1{d-k}$. If $q=\lfloor k/7\rfloor\ge1$ and $d\ge\max(5q,q+6)$, then $\gamma_{2d+k}(K^d)\le1-\dfrac1{d-q}$.
+\end{theorem}
+
+The lower bound for $2d+5$ copies in Theorem~\ref{main} is \emph{computer-assisted}: it uses two finite statements (Lemma~\ref{sat}) that a SAT solver has decided. The certificates are in the repository, and a short program checks them. A proof in Lean~4 does not use them: there the kernel of Lean evaluates its own search trees (see Section~\ref{sec:status}). Theorem~\ref{six}, Theorem~\ref{three}(a)--(c), Theorem~\ref{fixed} and the upper bounds in Sections~\ref{sec:upper} and~\ref{sec:more} are proved by hand. The covers in Theorem~\ref{three}(d) are only checked by an exact program.
+
+It is convenient to write a ratio as $1-\frac1{d-a}$. We call $a$ its \emph{deficit}; a larger $a$ means smaller copies. So $2d$ copies have the deficit $0$, and $2d+4$ and $2d+5$ copies have the deficit $\frac12$. Theorem~\ref{six} gives the deficit $\frac34$ for $2d+6$ copies.
+
+\subsection*{What comes from where} The upper bound for $2d+4$ copies is due to Jo\'os \cite{J}. The step from covers to colourings, the graph $H_d$ and the topological idea are those of \cite{N}, which has a proof by hand and in Lean for four colours. Lyu, Chen and Wu \cite{LCW} study other numbers of copies, among them $m=14$ for $d=3$, where the value is $\frac7{13}$.
+
+The lower bounds in Theorem~\ref{three}(a) and (b) use finitely many points with weights. Liu, He and Wu \cite{HLW} have shown before that a set of $100$ points of $K^3$ is enough to force the ratio $\frac7{13}$ for $14$ copies. Their proof uses a search tree with rational weights at its leaves. So finite sets of witnesses for this body, and weights on them, are theirs. For $12$ and $13$ copies simple weights are enough, without a tree and without a computer.
+
+\emph{Dimension $3$ in the literature.} Lian and Zhang \cite{LZ} found the values $\frac23$ for $6\le m\le9$ and $\frac35$ for $m=10$. (We have proofs that do not use \cite{LZ}, see Table~\ref{tab3}.) Their Theorem~1.5 also states $\frac35$ for $m=11,12,13$, and their Theorems~1.6 and~1.7 state $\frac47$ for $14\le m\le17$. For $m=11$ this is right. For the other numbers it is not: the covers in Section~\ref{sec:three} have the ratio $\frac47$ for $m=12$ and $\frac59$ for $m=13$, and for $m=14$ Lyu, Chen and Wu \cite{LCW} corrected the value to $\frac7{13}$, so for $15\le m\le17$ it is at most $\frac7{13}<\frac47$. We do not use these values.
+
+\section{Upper bounds for \texorpdfstring{$2d+4$ and $2d+6$}{2d+4 and 2d+6} copies}\label{sec:upper}
+For $y,c\in\mathbb R^n$ let $\gain(y,c)=\n y-\n{y-c}$. This is a sum over the $n$ places. Let $|t|\le1$ and $0\le c\le1$, and let $z=1-|t|$ be the \emph{deficit} of $t$. We write $\pos x=\max(x,0)$. Then
+\begin{equation}\label{gain}
+ |t|-|t-c|=\begin{cases}c-2\pos{z-(1-c)}&\text{if }t\ge0,\\-c&\text{if }t\le0,\end{cases}
+\end{equation}
+and for $-1\le c\le0$ the same holds with $-t,-c$ in place of $t,c$. We say that a finite set $C\subset\mathbb R^n$ \emph{serves} $a$ if for every $y\in[-1,1]^n$ with $\sum(1-|y_i|)\le a$ there is $c\in C$ with $\gain(y,c)\ge1$.
+
+\begin{lemma}\label{serve}
+Let $n\le d$ and $0<a\le d-2$. If a set $C\subset\mathbb R^n$ of $k$ centres serves $a$ and $\n c\le d-a-1$ for all $c\in C$, then $\gamma_{2d+k}(K^d)\le1-\frac1{d-a}$.
+\end{lemma}
+\begin{proof}
+Multiply all lengths by $d-a$. The body has now the radius $d-a$, and the copies have the radius $\varrho=d-a-1\ge1$. Take as centres $\pm e_i$ for the unit vectors $e_i$, and the points of $C$, with zeros in the other places. All copies contain the origin and are convex, so it is enough to cover the points $y$ with $\n y=d-a$. If $|y_i|\ge1$ for some $i$, then $y$ has distance $\n y-1=\varrho$ from $e_i$ or $-e_i$. Otherwise $\sum(1-|y_i|)=d-\n y=a$, and the first $n$ places have a total deficit of at most $a$. So there is $c\in C$ with $\n{y-c}\le\n y-1=\varrho$.
+\end{proof}
+
+\emph{Example: $2d+4$ copies} (Jo\'os). The four centres $(\pm\frac34,\pm\frac34)$ serve $a=\frac12$. For let $c$ have the same signs as $y$. By \eqref{gain} the gain is $\frac32-2\pos{z_1-\frac14}-2\pos{z_2-\frac14}$, and as $z_1+z_2\le\frac12$ this is at least $1$. The norm of the centres is $\frac32\le d-\frac32$ for $d\ge3$. So $\gamma_{2d+4}(K^d)\le1-\frac1{d-1/2}=\frac{2d-3}{2d-1}$.
+
+\begin{proof}[Proof of Theorem~\ref{six}]
+We show that the six centres
+\[
+ X_s=(\tfrac12,\tfrac s2,0,0),\qquad Y_{s,t}=(-\tfrac12,0,\tfrac{3s}4,\tfrac{3t}4)\qquad(s,t=\pm1)
+\]
+serve $a=\frac34$. Their norms are $1$ and $2$, and $d-a-1\ge\frac94$ for $d\ge4$, so Lemma~\ref{serve} gives the ratio $1-\frac1{d-3/4}=\frac{4d-7}{4d-3}$. Let $z_i$ be the deficits of $y\in[-1,1]^4$, with $\sum z_i\le\frac34$. Let $s$ and $t$ be the signs of $y$ in the places in question.
+
+\emph{Case $y_1\ge0$.} By \eqref{gain} the gains for $X_s$ and $Y_{s,t}$ are
+\[
+ 1-\pos{2z_1-1}-\pos{2z_2-1}\qquad\text{and}\qquad-\tfrac12+\tfrac32-\pos{2z_3-\tfrac12}-\pos{2z_4-\tfrac12}.
+\]
+If both are less than $1$, then one of $z_1,z_2$ is more than $\frac12$ and one of $z_3,z_4$ is more than $\frac14$. This contradicts $\sum z_i\le\frac34$.
+
+\emph{Case $y_1\le0$.} The gain for $Y_{s,t}$ is $2-\pos{2z_1-1}-\pos{2z_3-\frac12}-\pos{2z_4-\frac12}$. If one of the three brackets is positive, their sum is at most $2\cdot\frac34-\frac12=1$. So the gain is at least $1$.
+\end{proof}
+
+\section{Dimension \texorpdfstring{$3$}{3}}\label{sec:three}
+In this section we prove Theorem~\ref{three}. Table~\ref{tab3} shows what is known for $6$ to $18$ copies.
+
+\begin{table}[ht]
+\centering\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{c|l|l|l}
+copies $m$&$\gamma_m(K^3)$&source&proof\\\hline
+$6$, $7$, $8$, $9$&$\frac23=0.666\ldots$&\cite{LZ}; \cite{LCW} ($m\le8$); \cite{N}&by hand in \cite{N}\\
+$10$, $11$&$\frac35=0.6$&\cite{LZ}; Theorem~\ref{main}&by hand for $d=3$\\
+$12$&$\frac47=0.571\ldots$&Theorem~\ref{three}(a)&by hand\\
+$13$&$\frac59=0.555\ldots$&Theorem~\ref{three}(b)&by hand\\
+$14$&$\frac7{13}=0.538\ldots$&\cite{LCW}; also \cite{HLW}, Section~\ref{sec:other}&here by computer\\
+$15$&$\frac12\le\gamma_{15}\le\frac9{17}=0.529\ldots$&Theorem~\ref{three}(d)&cover: computer\\
+$16$&$\frac12\le\gamma_{16}\le\frac{11}{21}=0.523\ldots$&Theorem~\ref{three}(d)&cover: computer\\
+$17$&$\frac12\le\gamma_{17}\le\frac{14}{27}=0.518\ldots$&Theorem~\ref{three}(d)&cover: computer\\
+$18$&$\frac12$&Theorem~\ref{three}(c)&by hand
+\end{tabular}
+\smallskip
+\caption{Dimension $3$. The lower bound $\frac12$ for $15$, $16$ and $17$ copies follows from the value for $18$ copies.}\label{tab3}
+\end{table}
+
+\subsection{The free copies}\label{sec:free}
+Let $R>r>0$ and $q=2r-R$. We multiply all lengths by $R$. So the body has the radius $R$, and copies of ratio $\frac rR$ have the radius $r$. For a point $x$ we write $t_i=|x_i|$. An \emph{open copy} is the interior of a copy. Let
+\[
+ U=\{x\in\mathbb R^3:\ \n x\le R,\ \ 2t_i\le\n x-q\ \text{ for }i=1,2,3\}.
+\]
+If $\n x\le R$, then the distance from $x$ to the nearer one of the corners $\pm Re_i$ is $(R-t_i)+(\n x-t_i)$. So $U$ is the set of all points of the body that have distance at least $2r$ from all six corners.
+
+\begin{lemma}\label{free}
+Let $m\ge6$. \up{(a)} If $\gamma_m(K^3)<\frac rR$, then $m-6$ open copies of radius $r$ cover $U$. \up{(b)} If $m-6$ copies of radius $r$ cover $U$, then $\gamma_m(K^3)\le\frac rR$.
+\end{lemma}
+\begin{proof}
+(a) Let $m$ copies of radius $s<r$ cover the body. Two points of one copy have distance at most $2s<2r$. Two corners have distance $2R>2s$, so six different copies contain the six corners. These six copies contain no point of $U$, wherever their centres are. So the other $m-6$ copies cover $U$. Each of them lies in the open copy of radius $r$ with the same centre.
+
+(b) Add the six copies of radius $r$ with the centres $\pm(R-r)e_i$. Let $\n x\le R$ and $x\notin U$, say $2t_i>\n x-q$. The distance from $x$ to the nearer one of $\pm(R-r)e_i$ is $\n x-(R-r)\le r$ if $t_i\ge R-r$. If $t_i<R-r$, it is $\n x+(R-r)-2t_i<(R-r)+q=r$.
+\end{proof}
+
+We use part (a) with \emph{weights}. Give positive weights to finitely many points of $U$. If their total weight is $w$, and if every open copy of radius $r$ contains points of total weight at most $b$ with $(m-6)\,b<w$, then $m-6$ open copies do not cover $U$, and $\gamma_m(K^3)\ge\frac rR$.
+
+\emph{Coordinates.} Let $u_1=x_1+x_2+x_3$, $u_2=x_1-x_2-x_3$, $u_3=-x_1+x_2-x_3$, $u_4=-x_1-x_2+x_3$. Then $u_1+u_2+u_3+u_4=0$ and $\n x=\max|u_j|$. All permutations of $u_1,\dots,u_4$ and the change of all signs come from symmetries of the body.
+
+\begin{lemma}\label{window}
+Let a finite set $S\ne\emptyset$ lie in an open copy of radius $r$, and let $M_j$ and $m_j$ be the maximum and the minimum of $u_j$ on $S$. Then $M_j-m_j<2r$ for each $j$, and $m_1+m_2+m_3+m_4>-4r$.
+\end{lemma}
+\begin{proof}
+If $c$ is the centre, then $u_j(c)-r<m_j\le M_j<u_j(c)+r$. Add the left parts over $j$ and use $\sum u_j(c)=0$.
+\end{proof}
+
+If $q=1$, that is $R=2r-1$, then $U$ is given by $\n x\le R$ and $t_i+1\le t_j+t_k$ for the three choices of $i$. Two of the last three inequalities together give $t_k\ge1$. So for given signs of the $x_i$ the set $U$ is a tetrahedron $T$ in the space of the points $t=(t_1,t_2,t_3)$, with the corners $(1,1,1)$, $(r-1,r-1,1)$, $(r-1,1,r-1)$, $(1,r-1,r-1)$. To show that a copy contains a piece of $T$ it is enough to look at the corners of the piece, because copies are convex.
+
+\subsection{Twelve copies}\label{sec:twelve} Let $R=7$ and $r=4$, so $q=1$.
+
+\begin{proof}[Proof that $\gamma_{12}(K^3)\le\frac47$]
+Take the centres
+\begin{equation}\label{twelve}
+ \pm3e_1,\ \pm3e_2,\ \pm3e_3,\qquad\pm(1,2,2),\quad\pm(1,2,-2),\quad\pm(2,-1,0).
+\end{equation}
+By Lemma~\ref{free}(b) the last six copies have to cover $U$. The set of the centres does not change when $x$ is replaced by $-x$ or when the sign of $x_3$ is changed. So we may assume that $x_1,x_3\ge0$. The corners of $T$ are $(1,1,1)$, $(3,3,1)$, $(3,1,3)$, $(1,3,3)$.
+
+\emph{Case $x_2\ge0$.} The four corners have the distances $2,4,4,2$ from $(1,2,2)$.
+
+\emph{Case $x_2\le0$ and $t_1\ge2$.} As $t_2\ge1$, the distance from $(2,-1,0)$ is $(t_1-2)+(t_2-1)+t_3=\n x-3\le4$.
+
+\emph{Case $x_2\le0$ and $t_1\le2$.} This piece of $T$ has the corners $(1,1,1)$, $(1,3,3)$ and the middle points $(2,2,1)$, $(2,1,2)$, $(2,3,2)$, $(2,2,3)$ of the four edges between $t_1=1$ and $t_1=3$. All six points $(t_1,-t_2,t_3)$ have distance exactly $4$ from $(-1,-2,2)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\input{../figure/facets.tikz}
+\caption{The cover with twelve copies on two faces of the octahedron $\n x\le7$: $x_1,x_2,x_3\ge0$ on the left, $x_1,x_3\ge0\ge x_2$ on the right. The regions are labelled with the centres of the copies that cover them.}\label{fig}
+\end{figure}
+
+\begin{proof}[Proof that $\gamma_{12}(K^3)\ge\frac47$]
+Give the weight $3$ to the $24$ points that come from $(1,3,3)$ by permutations and changes of signs, and the weight $2$ to the $24$ points that come from $(2,2,3)$. They lie in $U$, because $\n x=7$ and $t_i\le3$. The total weight is $72+48=120$. We show that an open copy of radius $4$ contains at most the weight $18$. As $6\cdot18=108<120$, this proves the bound.
+
+In the coordinates $u$ the points are all permutations of $\pm(7,-5,-1,-1)$, of weight $3$, and of $\pm(7,-3,-3,-1)$, of weight $2$. So each point lies on exactly one facet $u_i=7$ or $u_i=-7$, and there the other three coordinates are odd and have the opposite sign. Let $S\ne\emptyset$ be the set of the points in the open copy. By Lemma~\ref{window} we have $M_j-m_j<8$. If $S$ had points on the facets $u_1=7$ and $u_2=7$, then $u_1$ would take the value $7$ and a value $\le-1$ on $S$, a contradiction. So $S$ has points on at most one facet $u_i=7$, and in the same way on at most one facet $u_j=-7$. Here $i\ne j$, since $M_i-m_i<8$.
+
+\emph{One facet.} It has only the weight $3\cdot3+3\cdot2=15$.
+
+\emph{Two facets,} say $S=S^+\cup S^-$ with $S^+$ on $u_1=7$ and $S^-$ on $u_2=-7$. Let $P$ and $Q$ be the maxima of $|u_3|$ and $|u_4|$ on $S^+$, and $P'$ and $Q'$ those on $S^-$. These are odd numbers from $1$ to $5$. As $u_3<0$ on $S^+$ and $u_3>0$ on $S^-$, we have $P+P'<8$ and so $P+P'\le6$. In the same way $Q+Q'\le6$. Let $w(P,Q)$ be the weight of all points with $u_1=7$, $|u_3|\le P$ and $|u_4|\le Q$. By symmetry it is also the weight of all points with $u_2=-7$ and the same bounds, and $w(P,Q)=w(Q,P)$. On $u_1=7$ the triples $(|u_2|,|u_3|,|u_4|)$ are the permutations of $(5,1,1)$ and of $(3,3,1)$. This gives
+\[
+ \begin{array}{c|cccccc}
+ (P,Q)&(1,1)&(1,3)&(1,5)&(3,3)&(3,5)&(5,5)\\\hline
+ w(P,Q)&3&5&8&9&12&15
+ \end{array}
+\]
+As $w$ does not decrease when $P$ or $Q$ grows, the weight of $S$ is at most $w(P,Q)+w(6-P,6-Q)$. This is $3+15$, $5+12$, $8+8$ or $9+9$, so at most $18$.
+\end{proof}
+
+\subsection{Thirteen copies}\label{sec:thirteen} Let $R=9$ and $r=5$, so again $q=1$.
+
+\begin{proof}[Proof that $\gamma_{13}(K^3)\le\frac59$]
+Take the centres
+\begin{equation}\label{thirteen}
+ \pm4e_1,\ \pm4e_2,\ \pm4e_3,\qquad(2,2,0),\quad(-2,-2,\pm2),\quad(-2,3,\pm3),\quad(3,-2,\pm3).
+\end{equation}
+By Lemma~\ref{free}(b) the last seven copies have to cover $U$. The set of the centres does not change when the sign of $x_3$ is changed or when $x_1$ and $x_2$ are exchanged. So we may assume that $x_3\ge0$. The corners of $T$ are $(1,1,1)$, $(4,4,1)$, $(4,1,4)$, $(1,4,4)$.
+
+\emph{Case $x_1,x_2\le0$.} With these signs the four corners have the distances $3,5,5,5$ from $(-2,-2,2)$.
+
+\emph{Case $x_1\le0\le x_2$.} The four corners have the distances $5,5,5,3$ from $(-2,3,3)$. The case $x_2\le0\le x_1$ follows by exchange.
+
+\emph{Case $x_1,x_2\ge2$.} The distance from $(2,2,0)$ is $\n x-4\le5$.
+
+\emph{Case $0\le x_1\le2$, $x_2\ge0$.} (The case $0\le x_2\le2$, $x_1\ge0$ follows by exchange.) The section of $T$ with $t_1=2$ is the rectangle with the corners $(2,2,1)$, $(2,1,2)$, $(2,3,4)$, $(2,4,3)$. We cut the piece $t_1\le2$ of $T$ by the plane $t_2+t_3-t_1=5$. On the edge from $(1,1,1)$ to $(1,4,4)$ the value of $t_2+t_3-t_1$ goes from $1$ to $7$, and it is $5$ at $(1,3,3)$. At the four corners of the rectangle it is $1,1,5,5$. So the part with $t_2+t_3-t_1\le5$ has the corners $(1,1,1)$, $(1,3,3)$, $(2,2,1)$, $(2,1,2)$, $(2,4,3)$, $(2,3,4)$. Their distances from $(2,2,0)$ are $3,5,1,3,5,5$. The other part has the corners $(1,3,3)$, $(1,4,4)$, $(2,4,3)$, $(2,3,4)$. Their distances from $(-2,3,3)$ are $3,5,5,5$.
+\end{proof}
+
+\begin{proof}[Proof that $\gamma_{13}(K^3)\ge\frac59$]
+Give weights to the points that come from the following ones by permutations and changes of signs: the weight $2$ for $(1,4,4)$ ($24$ points), $1$ for $(2,3,4)$ ($48$ points) and $1$ for $(1,1,1)$ ($8$ points). They lie in $U$: in the first two cases $\n x=9$ and $t_i\le4$, in the last case $\n x=3$ and $t_i=1$. The total weight is $48+48+8=104$. We show that an open copy of radius $5$ contains at most the weight $14$. As $7\cdot14=98<104$, this proves the bound.
+
+In the coordinates $u$ the points are the permutations of $\pm(9,-7,-1,-1)$, of weight $2$, those of $\pm(9,-5,-3,-1)$, of weight $1$, and the eight \emph{inner} points $c_j$ and $-c_j$, where $c_j$ has $u_j=3$ and the other three coordinates $-1$. All coordinates are odd. Let $S\ne\emptyset$ be the set of the points in the open copy. Now $M_j-m_j<10$ and $\sum m_j>-20$. As before, $S$ has points on at most one facet $u_i=9$ and on at most one facet $u_j=-9$, and $i\ne j$.
+
+\emph{No facet.} There are only $8$ inner points.
+
+\emph{One facet,} say $u_1=9$. It has the weight $3\cdot2+6\cdot1=12$. As $u_1>-1$ on $S$, the only possible inner points are $c_1,-c_2,-c_3,-c_4$. If only $c_1$ occurs or no inner point, the weight is at most $13$. Otherwise $m_1\le1$, because $u_1=1$ at $-c_2,-c_3,-c_4$. The sum of the four odd numbers $m_j$ is even, so it is at least $-18$, and $m_2+m_3+m_4\ge-19$. So $m_2,m_3,m_4$ are not all $-7$ or less, and at least one of the three points of weight $2$ on the facet is not in $S$. The weight is at most $10+4=14$.
+
+\emph{Two facets,} say $S^+$ on $u_1=9$ and $S^-$ on $u_2=-9$. As $u_1>-1$ and $u_2<1$ on $S$, the only possible inner points are $c_1$ and $-c_2$. Let $P,Q,P',Q'$ be as in Section~\ref{sec:twelve}, now odd numbers from $1$ to $7$. Then $P+P'\le8$ and $Q+Q'\le8$. On $u_1=9$ the triples $(|u_2|,|u_3|,|u_4|)$ are the permutations of $(7,1,1)$, of weight $2$, and of $(5,3,1)$, of weight $1$. This gives, with $w(P,Q)=w(Q,P)$,
+\[
+ \begin{array}{c|cccccccccc}
+ (P,Q)&(1,1)&(1,3)&(1,5)&(1,7)&(3,3)&(3,5)&(3,7)&(5,5)&(5,7)&(7,7)\\\hline
+ w(P,Q)&2&3&4&6&4&6&8&8&10&12
+ \end{array}
+\]
+The points of $S$ on the two facets have at most the weight $w(P,Q)+w(P',Q')$. The change of all signs together with the exchange of $u_1$ and $u_2$ exchanges the two facets, and also $c_1$ and $-c_2$. So we may exchange $(P,Q)$ and $(P',Q')$.
+\begin{itemize}
+\item \emph{$(P,Q)=(7,7)$.} Then $P'=Q'=1$. From $m_2=-9$ and $m_3=m_4=-7$ we get $m_1>-20+23=3$. But $u_1=3$ at $c_1$ and $u_1=1$ at $-c_2$, so $S$ has no inner points. The weight is at most $12+2=14$.
+\item \emph{$(P,Q)=(7,5)$ or $(5,7)$.} Then one of $P',Q'$ is $1$ and the other one is at most $3$. We have $m_1>-20+9+7+5=1$, so $-c_2\notin S$. The weight is at most $10+3+1=14$.
+\item \emph{Neither pair is one of these.} Then $w(P,Q)$ and $w(P',Q')$ are at most $8$. If one of the pairs is $(1,1)$, $(1,3)$ or $(3,1)$, their sum is at most $3+8=11$. Otherwise it is at most $w(P,Q)+w(8-P,8-Q)$, and this is $4+8$, $6+6$, $4+8$, $6+6$, $8+4$, $8+4$ for $(1,5)$, $(1,7)$, $(3,3)$, $(3,5)$, $(3,7)$, $(5,5)$, always $12$. With two inner points the weight is at most $14$.\qedhere
+\end{itemize}
+\end{proof}
+
+\subsection{Other numbers of copies}\label{sec:other}
+\begin{proof}[Eighteen copies]
+Let $R=4$ and $r=2$, so $q=0$. We show that the copies with the twelve centres $(\pm1,\pm1,0)$, $(\pm1,0,\pm1)$, $(0,\pm1,\pm1)$ cover $U$. By symmetry let $x_1\ge x_2\ge x_3\ge0$. In $U$ we have $x_1\le x_2+x_3$. The distance from $(1,1,0)$ is $\n x-2\le2$ if $x_2\ge1$. It is $x_1-x_2+x_3\le2x_3\le2x_2\le2$ if $x_2\le1\le x_1$, and $2-x_1-x_2+x_3\le2$ if $x_1\le1$. So $\gamma_{18}(K^3)\le\frac12$ by Lemma~\ref{free}(b). On the other hand, the $19$ points $0$, $\pm e_i$ and $(\pm\frac12,\pm\frac12,0)$, $(\pm\frac12,0,\pm\frac12)$, $(0,\pm\frac12,\pm\frac12)$ of $K^3$ have pairwise distances of at least $1$. A copy of ratio $\lambda<\frac12$ contains at most one of them. (This value is easy, and it may well be known.)
+\end{proof}
+
+\emph{Fifteen, sixteen and seventeen copies.} For Theorem~\ref{three}(d) take the centres $\pm(R-r)e_i$ and the following ones, with all lengths multiplied by $R$. The program checks these covers exactly; we have no proof by hand.
+
+\smallskip\noindent Ratio $\frac9{17}$: $(7,-4,-5)$, $(5,-7,6)$, $(-7,7,6)$, $(0,1,1)$, $(-7,-6,5)$, $(-\frac{13}2,5,-\frac{13}2)$, $(-4,-6,-6)$, $(5,7,-6)$, $(7,6,7)$.
+
+\noindent Ratio $\frac{11}{21}$: $(9,9,-8)$, $(-9,-9,8)$, $(-7,-7,-8)$, $(0,-\frac72,\frac72)$, $(9,-9,8)$, $(7,-7,-8)$, $(0,2,-2)$, $(-7,7,8)$, $(-9,9,-8)$, $(7,7,8)$.
+
+\noindent Ratio $\frac{14}{27}$: $(-\frac{21}2,-\frac{23}2,8)$, $(-10,\frac{23}2,-\frac{17}2)$, $(-\frac{21}2,\frac{17}2,11)$, $(6,-12,-7)$, $(-2,\frac12,\frac12)$, $(\frac{13}2,12,-\frac{15}2)$, $(\frac92,13,\frac{13}2)$, $(\frac{11}2,-\frac{25}2,7)$, $(-10,-8,-11)$, $(\frac{21}2,\frac32,10)$, $(\frac{13}2,\frac12,-8)$.
+\smallskip
+
+\emph{Fourteen copies.} The known lower bound $\gamma_{14}(K^3)\ge\frac7{13}$ of \cite{LCW} follows with weights too, now with a computer. Let $R=13$, $r=7$, and give the weights $43$, $19$, $15$, $8$, $5$, $8$ to the points that come from $(1,6,6)$, $(2,5,6)$, $(3,4,6)$, $(1,3,3)$, $(1,2,2)$, $(1,1,1)$. The total weight is $3040$. An open copy of radius $7$ contains at most the weight $376$, and $8\cdot376=3008$. The number $376$ comes from an exact check of all cells of centres.
+
+\emph{How the weights were found.} The sets of points that fit into one open copy give a linear program for the best weights. We solved it in floating point and then took small whole numbers. The proofs do not depend on this. For $15$ copies of ratio $\frac9{17}$ the method alone gives no answer: the best weights on the points of $U$ for which all $u_j$ are whole numbers show only that more than $8$ free copies are needed (the bound is about $8.496$; this computation is not a part of the repository).
+
+\section{The lower bound for \texorpdfstring{$2d+5$}{2d+5} copies}\label{sec:lower}
+\subsection{From covers to colourings} The graph $H_d$ $(d\ge3)$ of \cite{N} has as vertices the pairs $(p,l)$ with $p\in\{1,-1\}^d$ and a \emph{label} $l\in\{1,\dots,d\}$. Two vertices $(p,l)$, $(q,m)$ are adjacent if $p$ and $q$ agree in at most one place, or if they agree exactly in two places $a,b$ and $\{l,m\}=\{a,b\}$.
+
+\begin{lemma}[{\cite[Proposition 2]{N}}]\label{reduce}
+If $\gamma_m(K^d)<\frac{2d-3}{2d-1}$ for some $m\ge2d$, then $H_d$ has a proper colouring with $m-2d$ colours.
+\end{lemma}
+\begin{proof}
+Let $K^d$ be covered by $m$ translates of $\lambda K^d$ with $\lambda<\frac{2d-3}{2d-1}$. Two points in one translate have distance at most $2\lambda<2$. So no translate contains two of the $2d$ vertices $\pm e_i$, and we can choose $2d$ different ones, one for each vertex. To $(p,l)$ belongs the point $x$ with $x_i=\frac{2p_i}{2d-1}$ for $i\ne l$ and $x_l=\frac{p_l}{2d-1}$. Its norm is $1$, and its distance from every vertex $\pm e_i$ is at least $2-\frac4{2d-1}=\frac{2(2d-3)}{2d-1}>2\lambda$. So it lies in one of the other $m-2d$ translates, which we take as the colour of $(p,l)$. The points $x,y$ of two vertices have the distance $2-2\sum\min(|x_i|,|y_i|)$, where the sum is over the places in which the signs agree. If the vertices are adjacent, this sum is at most $\frac2{2d-1}$, and the distance is more than $2\lambda$. So the colours are different.
+\end{proof}
+
+\begin{theorem}[computer-assisted]\label{chi}
+The chromatic number of $H_d$ is $6$ for every $d\ge3$.
+\end{theorem}
+
+\begin{lemma}\label{down}
+\up{(a)} There is a homomorphism $H_{d+1}\to H_d$ for $d\ge3$. \up{(b)} $H_3$ has a proper colouring with $6$ colours.
+\end{lemma}
+\begin{proof}
+(a) Leave out the last place and replace the label $d+1$ by $1$. Let two adjacent vertices agree exactly in the places of the set $A$. If $|A|\le1$, this remains true. If $A=\{l,m\}$ for the labels $l,m$ and $d+1\in A$, then one place of agreement remains. If $A=\{l,m\}$ and $d+1\notin A$, nothing changes. (b) Give to the corner $p$ the number $b_1+2b_2+4b_3$ with $b_i=1$ if $p_i=-1$ and $b_i=0$ if $p_i=1$. For the corners $0,1,\dots,7$ the colours of the labels $1,2,3$ are
+\[
+ 555\quad111\quad354\quad333\quad000\quad021\quad444\quad222 .\qedhere
+\]
+\end{proof}
+So the chromatic number does not increase with $d$ and is at most $6$. It remains to show that \emph{$H_d$ has no proper colouring with $5$ colours for $d\ge5$}; then the same holds for $d=3,4$. In these two cases there is a direct way too. The six vertices $({+}{+}{+},1)$, $({+}{+}{-},2)$, $({+}{-}{+},3)$, $({-}{+}{-},3)$, $({-}{-}{+},2)$, $({-}{-}{-},1)$ of $H_3$ are pairwise adjacent, so for $d=3$ no computer is needed. For $H_4$ there is a certificate with $365$ steps.
+
+\emph{Plan.} By the theorem of Borsuk and Ulam there is no continuous map from a sphere of dimension $4$ to a sphere of dimension $3$ that sends opposite points to opposite points. Suppose that $H_d$ has a proper colouring with $5$ colours. We use it to build such a map on the faces of dimension at most $4$ of the cube, or rather an algebraic version of it, with chains in place of points. The target is a complex $B(K_5)$ that is made from the five colours. We go up by dimension. A face can be filled if the image of its boundary is itself a boundary. Up to dimension $3$ this is always possible (Lemmas~\ref{faces} and~\ref{psi}). In dimension $4$ there is one possible obstacle for each face. It is described by an explicit cycle $z_0$, and Lemma~\ref{sat} says that it vanishes. The proof is put together in Section~\ref{sec:end}.
+
+\subsection{Faces and complexes}\label{sec:faces}
+All chains and homology groups have coefficients modulo $2$. Let $d\ge5$. Faces of the cube $[-1,1]^d$ are given by their \emph{free} places and signs in the other places. We say that $(p,l)$ and $(q,m)$ are \emph{near} if $p$ and $q$ are equal or differ in one place, or if they differ exactly in two places $a,b$ and $\{l,m\}=\{a,b\}$. So $(p,l)$ is near $(q,m)$ if and only if $(p,l)$ and $(-q,m)$ are adjacent in $H_d$.
+
+The \emph{box complex} $B(G)$ of a graph $G$ has the vertices $(v,+)$ and $(v,-)$. Its simplices are the sets $(A\times\{+\})\cup(A'\times\{-\})$ in which every vertex of $A$ is adjacent to every vertex of $A'$; if $A$ or $A'$ is empty, the vertices of the other set must have a common neighbour. The exchange $\nu$ of $+$ and $-$ is a free involution. For $G=H_d$ we say that the vertex $(p,l,+)$ lies at the corner $p$ of the cube, and $(p,l,-)$ at the corner $-p$. We speak of \emph{plus vertices} and \emph{minus vertices}, and name them by their corner and label. So plus and minus vertices are joined if they are near, and $\nu$ exchanges a corner with its opposite corner. For a face $F$ let $B(F)$ be the subcomplex of the simplices with all vertices at corners of $F$, where for a simplex with vertices of one kind only we also demand a vertex of the other kind at a corner of $F$ that is near all of them. Then $B(F')\subset B(F)$ for $F'\subset F$, and $\nu B(F)=B(-F)$. Let $D(F)$ be the subcomplex of $B(F)$ of the simplices with plus vertices only, and $D'(F)\subset D(F)$ the subcomplex of those in which all labels are free places of $F$.
+
+\begin{lemma}\label{faces}
+Let $F$ be a face of dimension $t$. \up{(a)} The inclusion $D(F)\subset B(F)$ is a homotopy equivalence, and so is $D'(F)\subset D(F)$ if $t\ge1$. \up{(b)} If $t\le2$, then the reduced homology $\tilde H_r(B(F))$ is $0$ for all $r\le2$.
+\end{lemma}
+\begin{proof}
+(a) Let $P$ and $P_+$ be the sets of the simplices of $B(F)$ and of $D(F)$, ordered by inclusion, and $Q\subset P$ the set of the simplices with vertices of both kinds. We write a simplex as $(A,A')$, where $A$ has the plus vertices. For a simplex $A\in P_+$ let $A^*$ be the set of all minus vertices at $F$ that are near every vertex of $A$. The set $\{(E,E')\in Q:E\supset A\}$ is contractible, because $(E,E')\ge(A,E')\le(A,A^*)$. The same holds for the minus side, and for an element of $Q$ the set of all larger elements has a least one. So by Quillen's fibre lemma \cite{Q} the inclusion $Q\to P$ and the map $Q\to P_+$, $(A,A')\mapsto A$, are homotopy equivalences. The composition $Q\to P_+\to P$ is homotopic to the inclusion, because $(A,\emptyset)\le(A,A')$. So $P_+\to P$ is an equivalence too.
+
+If $l$ is not a free place of $F$ and $i$ is a free place, then every minus vertex at $F$ that is near $(p,l)$ is near $(p,i)$. So the link of $(p,l)$ in $D(F)$ is a cone with the apex $(p,i)$, and we can remove $(p,l)$ without changing the homotopy type. We do this for all labels that are not free, one after the other.
+
+(b) By (a) we can use $D(F)$ or $D'(F)$. The same argument for minus vertices shows that the common near vertex can be chosen with a free label. For $t\le1$ all plus vertices are near all minus vertices, and $D(F)$ is a simplex. For $t=2$ there are $8$ plus and $8$ minus vertices with free labels, and each of them is near all but one of the other kind. So $D'(F)$ is the boundary of a simplex with $8$ vertices, a sphere of dimension $6$.
+\end{proof}
+
+\subsection{An explicit cycle}
+Now let $F$ be a face of dimension $4$. We call its free places $1,2,3,4$. We write the corners of $F$ as elements of $\{0,1\}^4$, with $0$ for the sign $-$. For a face $F'$ of $F$ of dimension $r\le3$ we consider all paths $p_0,p_1,\dots,p_r$ along edges from the lowest to the highest corner of $F'$ which change each free place of $F'$ once from $0$ to $1$. There are $r!$ of them. We write $p$ for the plus vertex $(p,1)$ and $p'$ for $(p,2)$. Let $\Psi(F')$ be the sum over all paths of
+\begin{itemize}
+\item the simplex $\{p_0,\dots,p_r\}$, if $r\le2$, or if $r=3$ and the place $1$ is free in $F'$;
+\item the three simplices $\{p_0',p_0,p_1,p_2\}$, $\{p_0',p_1,p_2,p_3'\}$, $\{p_1,p_2,p_3',p_3\}$, if $r=3$ and the place $1$ is not free in $F'$.
+\end{itemize}
+
+\begin{lemma}\label{psi}
+$\bd\Psi(F')=\Psi(\bd F')$, and $\Psi(F')$ is a chain in $D(F')$.
+\end{lemma}
+\begin{proof}
+\emph{Boundary.} In the first case, consider the boundary of $\{p_0,\dots,p_r\}$. If we leave out an inner vertex, the same set arises from exactly one other path, and the two terms cancel. If we leave out $p_0$ or $p_r$, we get the paths of the faces of $F'$ that contain its highest or its lowest corner. In the second case the two triples $\{p_0',p_1,p_2\}$ and $\{p_1,p_2,p_3'\}$ occur twice and cancel. There remain $\{p_0,p_1,p_2\}$ and $\{p_1,p_2,p_3\}$, whose sum over all paths is $\Psi(\bd F')$, and six triples that contain only one of $p_1$ and $p_2$. Each corner $p_1$ lies on two paths, and also each corner $p_2$. So the sum of these six triples over all paths is $0$.
+
+\emph{Common near vertices.} If $r\le2$, all corners of the path are equal to $p_1$ or neighbours of it (take $p_0$ for $r=0$). The same holds for $\{p_0',p_0,p_1,p_2\}$, and with $p_2$ for $\{p_1,p_2,p_3',p_3\}$. Let $j=1$ for the simplex $\{p_0,p_1,p_2,p_3\}$ and $j=2$ for $\{p_0',p_1,p_2,p_3'\}$, so that $j$ is a free place of $F'$ and the label at $p_0$ and $p_3$. If the last two steps of the path change the places $j$ and $m$, take the minus vertex $(p_1,m)$. It is near the vertices at $p_0,p_1,p_2$ and also near $(p_3,j)$. Otherwise the first two steps change $j$ and some place $m$, and we take $(p_2,m)$.
+\end{proof}
+
+Let $z_0=\Psi(\bd F)$ be the sum of $\Psi(F')$ over the eight faces $F'$ of $F$ of dimension $3$. By Lemma~\ref{psi} this is a cycle. It consists of $6\cdot6+2\cdot18=72$ simplices.
+
+\subsection{Two finite statements}
+Let $F$ be a face, and let $f$ and $g$ be functions with values in the colours $1,\dots,5$, defined for the corners of $F$ and the labels that are free places of $F$. We demand
+\begin{itemize}
+\item[\N] $f(p,l)\ne g(q,m)$ if $(p,l)$ and $(q,m)$ are near.
+\end{itemize}
+
+\begin{lemma}[computer-assisted]\label{sat}
+Let $f$ and $g$ satisfy \N.
+\begin{itemize}
+\item[\up{(a)}] If $\dim F=3$, then some colour is not a value of $f$, or some colour is not a value of $g$.
+\item[\up{(b)}] If $\dim F=4$, then for each colour $b$ the number of the simplices of $z_0$ on which the values of $f$ are exactly the four colours other than $b$ is even.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+The map $f$ sends the cycle $z_0$ to a cycle of dimension $3$ in the boundary of the simplex with the vertices $1,\dots,5$, where a simplex with a repeated colour goes to $0$. Such a cycle is $0$ or the sum of all five simplices of dimension $3$. So the five numbers in (b) are all even or all odd. The negations of (a) and of (b), here with five odd numbers, are finite and do not depend on $d$ or on the signs in the other places. We wrote them as formulas for a SAT solver, with $2250$ and $19233$ clauses. Both formulas do not change when the colours are renamed. So we may demand that in a list of $8$ or $10$ chosen values new colours occur in their natural order. The solver CaDiCaL reports that both formulas are unsatisfiable. After removal of superfluous steps its certificates have $2664$ and $70456$ steps. The program \file{check/lrat.py} checks that each step follows from earlier ones by unit propagation. So (a) holds, and the five numbers in (b) are never all odd. Therefore they are all even.
+\end{proof}
+If the rule for labels in ``near'' is left out, five odd numbers are possible in (b); an example is in the repository.
+
+\subsection{Proof of Theorem~\ref{chi}}\label{sec:end} By Lemma~\ref{down} we have to show that $H_d$ has no proper colouring $c$ with $5$ colours for $d\ge5$. Suppose that there is one. It gives a simplicial map $\varphi$ from $B(H_d)$ to $B(K_5)$ that commutes with $\nu$. Here $K_5$ is the complete graph on the colours. Let $f(p,l)=c(p,l)$ and $g(p,l)=c(-p,l)$ be the colours of the plus and of the minus vertices at the corner $p$. They satisfy \N\ on every face. We write $\varphi_*$ for the map in homology.
+
+\emph{Step 1: $\varphi_*=0$ on $H_3(B(F))$ if $\dim F=3$.} By Lemma~\ref{sat}(a) some colour $b$ is missing among the values of $f$, or of $g$, for free labels. In the first case represent a class by a cycle in $D'(F)$. Its image lies in the set of all plus vertices of $B(K_5)$ except $b$. This is a simplex of $B(K_5)$, as $b$ is a common neighbour. So the image is a boundary. In the second case exchange plus and minus in the definition of $D'(F)$.
+
+\emph{Step 2: a chain map on the $3$-skeleton.} Let $X^r$ be the $r$-skeleton of the boundary of the cube. There is a chain map $\Phi$ from the cellular chains of $X^3$ to the simplicial chains of $B(H_d)$ that commutes with $\nu$, maps a corner to one vertex, and maps each face $F$ to a chain in $B(F)$. We construct it by dimension: $\Phi(\bd F)$ is a cycle in $B(F)$, of augmentation $0$ if $\dim F=1$, and we need that it is a boundary there. For $\dim F\le2$ this is Lemma~\ref{faces}(b). For $\dim F=3$ take a face of dimension $4$ that contains $F$ and number its free places so that the place $1$ is free in $F$. Then $\Psi$ is defined on $F$ and its faces. For the faces $F'$ of $F$ of dimension at most $2$ we find, by dimension, chains $h(F')$ in $B(F')$ with $\bd h(F')=\Phi(F')-\Psi(F')-h(\bd F')$: the right side is a cycle, of augmentation $0$ if $\dim F'=0$, so Lemma~\ref{faces}(b) applies. We add this up over the six faces $F'$ of dimension $2$. The terms $h(\bd F')$ cancel, and with Lemma~\ref{psi} we get $\Phi(\bd F)=\bd\bigl(\Psi(F)+\sum h(F')\bigr)$. So in all cases we can choose $\Phi(F)$. We choose $\Phi(F)$ for one face of each pair $F,-F$ and put $\Phi(-F)=\nu\Phi(F)$.
+
+\emph{Step 3: $\varphi_*[\Phi(\bd F)]=0$ if $\dim F=4$.} On the faces of $F$ of dimension at most $3$ we have the two chain maps $\Phi$ and $\Psi$. Both map $F'$ into $B(F')$, and a corner to one vertex. As in Step~2 we find chains $h(F')$ in $B(F')$ with $\bd h(F')=\Phi(F')-\Psi(F')-h(\bd F')$ for all faces $F'$ of dimension at most $2$. If $\dim F'=3$, the right side is a cycle in $B(F')$, and by Step~1 its image under $\varphi$ is a boundary. We add this up over the eight faces $F'$ of dimension $3$. The terms $h(\bd F')$ cancel, because $\bd\bd F=0$. So $\varphi_*[\Phi(\bd F)]=\varphi_*[\Psi(\bd F)]=\varphi_*[z_0]$. By Lemma~\ref{sat}(b) the chain $\varphi(z_0)$ is $0$.
+
+\emph{Step 4: the end.} As $d\ge5$, a face $F$ of dimension $4$ is different from $-F$. For one face of each pair choose a chain in $B(K_5)$ with the boundary $\varphi\Phi(\bd F)$, and take its image under $\nu$ for $-F$. This extends $\varphi\Phi$ to a chain map from the chains of $X^4$ to the chains of $B(K_5)$ that commutes with $\nu$ and preserves the augmentation. Let $w$ denote the characteristic class modulo $2$ of a space with a free involution, in the first cohomology group of the quotient. Its powers are natural for such chain maps, also if these do not come from maps of spaces. For $w^r$ is the image of the generator of $H^r(\mathbb{RP}^\infty)$ under a chain map to the chains of the sphere $S^\infty$ that commutes with the involutions and preserves the augmentation, and such a chain map exists and is unique up to a chain homotopy that commutes with the involutions. On $X^4$ we have $w^4\ne0$: the quotient is the $4$-skeleton of a cell structure of the real projective space of dimension $d-1\ge4$. But $w^4=0$ on $B(K_5)$. To see this, map the vertices $(i,+)$ and $(i,-)$ to $u_i$ and $-u_i$, where $u_i=e_i-\frac15(e_1+\dots+e_5)$, and extend linearly to simplices. The sets of colours $A$ and $A'$ in a simplex are disjoint, and neither of them contains all five colours. A point of the simplex has positive weights on some of its vertices. Let $x_i$ be the weight of $(i,+)$ if $i\in A$, minus the weight of $(i,-)$ if $i\in A'$, and $0$ otherwise. Then $x\ne0$, and the image of the point is $x-\bar x(e_1+\dots+e_5)$, where $\bar x$ is the mean of the $x_i$. This is not $0$. Otherwise all $x_i$ would be equal and not $0$, so they would have the same sign, and $A$ or $A'$ would contain all five colours. We divide by the Euclidean norm. So there is a continuous map from $B(K_5)$ to a sphere of dimension $3$ that commutes with the involutions, and $w^4=0$. This is a contradiction. \qed
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By the example in Section~\ref{sec:upper} we have $\gamma_{2d+5}(K^d)\le\gamma_{2d+4}(K^d)\le\frac{2d-3}{2d-1}$. If $\gamma_{2d+5}(K^d)$ were smaller, then $H_d$ would have a proper colouring with $5$ colours by Lemma~\ref{reduce}, against Theorem~\ref{chi}. The last statement follows from Theorem~\ref{six} for $d\ge4$, because $\frac{4d-7}{4d-3}=1-\frac1{d-3/4}<1-\frac1{d-1/2}=\frac{2d-3}{2d-1}$, and from $\gamma_{12}(K^3)\le\frac47<\frac35$ for $d=3$.
+\end{proof}
+
+\section{More copies}\label{sec:more}
+\begin{proposition}[covering codes]\label{codes}
+Let $W\subset\{1,-1\}^n$ have $k$ words, and let every element of $\{1,-1\}^n$ differ from some word in at most $R$ places. Let $r=n-2R\ge2$. Then $W$ serves $a=\frac{r-1}2$. So $\gamma_{2d+k}(K^d)\le1-\frac1{d-a}$ if $d\ge n+a+1$.
+\end{proposition}
+\begin{proof}
+Choose a word $w$ that differs in at most $R$ places from the signs of $y$. By \eqref{gain} with $c=1$, a place with the same sign gives $1-2z_i\ge-1$, and any other place gives $-1$. So the gain is at least $(n-R)-2a-R=1$. The norm of $w$ is $n\le d-a-1$.
+\end{proof}
+
+The seven words $00000$, $00001$, $00010$, $01111$, $11100$, $10111$, $11011$ (with $0$ for $1$ and $1$ for $-1$) have $n=5$ and $R=1$. So they serve $a=1$, and $\gamma_{2d+7}(K^d)\le\frac{d-2}{d-1}$ for $d\ge7$. For $d=5,6$ multiply the words by $t=\frac{2d-3}{11}$ and let $a=\frac{1+t}2$. By \eqref{gain} the gain is at least $3t-2\pos{a-(1-t)}=1$, and the norm is $5t=d-a-1$. This gives $\gamma_{17}(K^5)\le\frac{35}{46}$ and $\gamma_{19}(K^6)\le\frac{45}{56}$, which is less than the values for $2d+6$ copies in Theorem~\ref{six}.
+
+\begin{proposition}[adding copies]\label{add}
+If $C_1\subset\mathbb R^{n_1}$ serves $a_1$ and $C_2\subset\mathbb R^{n_2}$ serves $a_2$, then the centres $(c,0)$ with $c\in C_1$ and $(0,c)$ with $c\in C_2$ in $\mathbb R^{n_1+n_2}$ together serve $a_1+a_2$.
+\end{proposition}
+\begin{proof}
+If the total deficit of $y$ is at most $a_1+a_2$, then it is at most $a_1$ in the first block of places or at most $a_2$ in the second one. A centre with zeros in the other block has no gain or loss there.
+\end{proof}
+
+\begin{table}[ht]
+\centering\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{7pt}
+\begin{tabular}{l|ccccccc}
+extra copies $k$&$4$, $5$&$6$&$7$, $8$, $9$&$10$&$11$, $12$&$13$&$14$\\\hline
+deficit $a$&$\frac12$&$\frac34$&$1$&$\frac54$&$\frac32$&$\frac74$&$2$\\
+for $d\ge$&$3$&$4$&$7$&$6$&$8$&$9$&$10$\\
+from&Jo\'os&Theorem~\ref{six}&code&$6+4$&$7+4$&$7+6$&$7+7$
+\end{tabular}
+\smallskip
+\caption{$\gamma_{2d+k}(K^d)\le1-\frac1{d-a}$. For $k=4,5$ this is the exact value (Theorem~\ref{main}). With blocks of Jo\'os's four centres only, the deficit $1$ for $k=8,9$ is reached for all $d\ge4$, and the deficit $\frac32$ for $k=12$ for all $d\ge6$.}\label{tab}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{fixed}]
+\emph{Upper bound.} By Proposition~\ref{add}, $q$ blocks with the seven words serve $q$. They have $5q\le d$ places, and the norm of the centres is $5\le d-q-1$. The other $k-7q$ copies are not needed.
+
+\emph{Lower bound.} Let $2d+k$ copies of ratio $\lambda<1-\frac1{d-k}$ cover $K^d$. As in Lemma~\ref{reduce}, $2d$ different copies contain the vertices $\pm e_i$. Let $u^1,\dots,u^k$ be the centres of the others. The polytope of all $y\in[-1,1]^d$ that are orthogonal to $u^1,\dots,u^k$ contains $0$. Let $y$ be one of its corners. At least $d-k$ of its coordinates are $\pm1$. Let $I$ be the set of these places, and $N=|I|\ge d-k\ge2$. Let $x_i=\frac{y_i}N$ for $i\in I$ and $x_i=0$ for the others. Then $\n x=1$. The distance of $x$ from every vertex $\pm e_i$ is at least $2-\frac2N>2\lambda$, so no copy that contains a vertex contains $x$. For the other centres $u=u^s$ we have
+\[
+ \n{x-u}\ge\sum_{i\in I}\Bigl(\frac1N-y_iu_i\Bigr)+\sum_{i\notin I}|u_i|=1+\sum_{i\notin I}\bigl(y_iu_i+|u_i|\bigr)\ge1>\lambda .
+\]
+Here we used $\sum_iy_iu_i=0$. So $x$ is not covered.
+\end{proof}
+
+So for fixed $k$ and all large $d$ the best deficit for $2d+k$ copies lies between $\lfloor k/7\rfloor$ and $k$.
+
+\emph{Centres with entries $\pm1$ need seven copies.} Theorem~\ref{six} passes the deficit $\frac12$ with six centres, whose entries are $0,\pm\frac12,\pm\frac34$. With entries $\pm1$ in all $n$ places this is not possible. For let $W\subset\{1,-1\}^n$ serve some $a>\frac12$. We may assume that $a\le1$, because $W$ serves all smaller numbers too. If $n$ is odd, let all $n$ deficits of $y$ be $\frac an$. If a word differs from the signs of $y$ in $D$ places, its gain is less than $\max(n-2D,0)$. So $n-2D\ge3$ for some word, and the covering radius of $W$ is at most $R=\frac{n-3}2$. If $n$ is even, put the whole deficit $a$ into the last place. Then for some word $n-2D\ge4$, or $n-2D=2$ and the word differs from $y$ in the last place. In both cases there are at most $R=\frac{n-4}2$ differences in the first $n-1$ places. In particular $R\ge0$. So we always get a code of length $2R+3$ with covering radius at most $R$ and at most $|W|$ words. By a theorem of Cohen, Lobstein and Sloane \cite{CLS} such a code has at least $7$ words if $R\ge1$, and for $R=0$ it has $8$.
+
+\section{Remarks}\label{sec:remarks}
+\begin{question}
+Is $\gamma_{2d+6}(K^d)=\frac{4d-7}{4d-3}$ for all $d\ge4$? What are the values of $\gamma_{15}(K^3)$, $\gamma_{16}(K^3)$ and $\gamma_{17}(K^3)$?
+\end{question}
+For $2d+6$ copies the evidence is weak. A numerical search for better families of six centres, which is not a part of the repository, found nothing for $d=4,5$. For $d=3$ the formula gives $\frac59$. By Theorem~\ref{three} this is the value for $2d+7$ copies and not for $2d+6$. We have not tried the method of weights for $d\ge4$.
+
+\emph{Five colours instead of four.} In \cite[Lemma~4]{N} the statement of Lemma~\ref{sat}(a) for four colours is proved by counting, with $4\cdot11<48$. For five colours $5\cdot11>48$, and we do not know a proof by hand.
+
+\section{Searches, programs and status}\label{sec:status}
+\emph{Related papers.} Xue, Lian and Zhang \cite{X2} cover $K^d$ with copies whose centres form a part of a lattice. In our notation their Corollary~2.4 says $\gamma_m(K^d)\le\frac d{d+j}$ for $m=\sum_i\binom di\binom{i+j}d$ and $j\ge1$. For $j=1$ these are $2d+1$ copies, and the ratio $\frac d{d+1}$ is larger than $\frac{d-1}d$. For $j=2$ these are $2d^2+2d+1$ copies. In the range of Theorem~\ref{fixed} there are always fewer copies than that, so there the corollary gives only $\frac d{d+1}$. For $2d^2+2d+1$ or more copies and $d\ge7$ its ratio $\frac d{d+2}$ is smaller than every upper bound in Theorem~\ref{fixed}. For $d=3$ it gives $\frac35$ for $25$ copies. The other results of \cite{X2} on the crosspolytope, and those of Chen, He and Wu \cite{X1}, are upper bounds for $2^d$ copies, for example $\gamma_{2^d}(K^d)\le\frac56$ for all $d\ge2$ in \cite{X1}. Neither paper gives lower bounds for $2d+k$ copies.
+
+\emph{Not read.} We have not read \cite{X3}. From it \cite{X1} quotes a bound for $2^d$ copies and large $d$. We have also not read a paper of F.~Chen, S.~Gao, X.~Li and S.~Wu (Math. Inequal. Appl. \textbf{28} (2025), 99--119), from which \cite{X1} takes bounds for $2d$ and $2^d$ copies. In both there can be an overlap with Theorem~\ref{fixed}. Of \cite{LZ} we read the introduction and Sections~4 and~5, of \cite{X1} the introduction and Section~3.
+Of \cite{LCW} we read the introduction and the statements of the theorems. Of \cite{HLW} we read the abstract, the introduction and the section on $14$ copies. A search in its text for values for $12$ or $13$ copies in dimension $3$ found none. We know \cite{CLS} from the abstract of \cite{KO}. We have not read \cite{Q}.
+
+\emph{Searches for earlier work.}
+On 23 December 2026 the web was searched, with few queries, for coverings of the crosspolytope by $2d+5$ or more copies, for twelve copies in dimension $3$, and for a link to covering codes. For $12$ and $13$ copies in dimension $3$ there was also one query each to DataCite, Zenodo and zbMATH Open. On arXiv we looked at the titles of all papers in the class math.MG whose abstract mentions the crosspolytope or the octahedron together with covering ($10$ papers), or covering functionals or homothetic copies ($22$ papers). Nothing beyond the papers named here was found. Crossref was not searched.
+We make no claim to be the first.
+
+\emph{Programs.} \file{check/run.sh} takes less than a minute and needs no SAT solver. It checks the three certificates (Lemma~\ref{sat} and $H_4$). It tests the formulas with separate code, from the distances in $K^d$. It also checks Lemmas~\ref{faces} and~\ref{psi}, the weights and the covers. For the largest weight in an open copy ($18$, $14$ and $376$ in Section~\ref{sec:three}) and for the covers with $10$ and $12$ to $18$ copies in dimension $3$ and with $14$ copies in dimension $4$ the check is exact: the space is cut into cells on which nothing changes, and one point is tested in each cell. In higher dimensions only random points are tested. Each test must also notice a planted error.
+
+\emph{Status.} The proofs outside Section~\ref{sec:three} were refereed by a separate AI session with its own programs. It found one serious error, the claim that for $d=3$ fourteen copies are needed for a smaller ratio; twelve are enough. For this paper all steps were proved again, and all programs were written anew. A further AI session refereed that text, with the cover with $12$ copies, and proved all steps again. It confirmed Lemma~\ref{sat} and the covers for $12$ copies in dimension $3$ and for $d=4$ with its own programs and found no gap.
+One more AI session refereed the rest of Section~\ref{sec:three}, which was added later, proved all steps again and found no gap. Its own programs confirmed the covers with $12$ to $18$ copies and the largest weights $18$, $14$ and $376$.
+Theorem~\ref{main}, the bound for $2d+6$ copies and the values for $12$ and $13$ copies in dimension $3$ are proved in Lean~4 with Mathlib, with the three standard axioms only (folder \file{lean}).
+There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the refereeing, the search for prior work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{X1} F. Chen, C. He, S. Wu, \emph{Dimension-free estimates for covering functionals of simplices and $\ell_p$ balls}, \href{https://arxiv.org/abs/2606.01082}{arXiv:2606.01082} (2026), version 2.
+\bibitem{CLS} G. D. Cohen, A. C. Lobstein, N. J. A. Sloane, \emph{Further results on the covering radius of codes}, IEEE Trans. Inform. Theory \textbf{32} (1986), 680--694.
+\bibitem{J} A. Jo\'os, \emph{Covering the crosspolytope with crosspolytopes}, Contrib. Discrete Math. \textbf{20} (2025), no.~2, 300--310; \href{https://arxiv.org/abs/2305.00569}{arXiv:2305.00569}.
+\bibitem{KO} G. K\'eri, P. R. J. \"Osterg\aa rd, \emph{The number of inequivalent $(2R+3,7)R$ optimal covering codes}, J. Integer Seq. \textbf{9} (2006), Article 06.4.7.
+\bibitem{X3} Y. Lian, Y. Xia, F. Xue, Y. Zhang, \emph{On the covering functionals of simplices and cross-polytopes}, Results Math. \textbf{81} (2026), no.~3, Paper 82, \href{https://doi.org/10.1007/s00025-026-02651-2}{doi:10.1007/s00025-026-02651-2}. Not read.
+\bibitem{LZ} Y. Lian, Y. Zhang, \emph{Covering the crosspolytope with its smaller homothetic copies}, \href{https://arxiv.org/abs/2103.10004}{arXiv:2103.10004} (2021), version 2.
+\bibitem{HLW} L. Liu, C. He, S. Wu, \emph{Finite attainment and rationality of homothetic covering functionals}, Mathematics \textbf{14} (2026), no.~23, 4364, \href{https://doi.org/10.3390/math14234364}{doi:10.3390/math14234364}.
+\bibitem{LCW} Y. Lyu, F. Chen, S. Wu, \emph{Homothetic covering of crosspolytopes}, Mathematics \textbf{13} (2025), no.~4, 546, \href{https://doi.org/10.3390/math13040546}{doi:10.3390/math13040546}.
+\bibitem{N} F. Norris, \emph{Covering the crosspolytope with $2d+3$ or $2d+4$ smaller copies: two conjectures of Antal Jo\'os}, draft (2026), \url{https://github.com/12fn/open-math-progress/tree/main/papers/covering-crosspolytope}.
+\bibitem{Q} D. Quillen, \emph{Homotopy properties of the poset of nontrivial $p$-subgroups of a group}, Adv. Math. \textbf{28} (1978), 101--128.
+\bibitem{X2} F. Xue, Y. Lian, Y. Zhang, \emph{On Hadwiger's covering functional for the simplex and the cross-polytope}, \href{https://arxiv.org/abs/2108.13277}{arXiv:2108.13277} (2021).
+\end{thebibliography}
+\end{document}

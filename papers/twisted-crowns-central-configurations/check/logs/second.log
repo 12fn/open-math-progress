@@ -1,0 +1,16 @@
+(C1) n=4: N' > 0 > D' at 1/20; D < 0 < N at 63/100; W > 0 on [1/20,1] (34 boxes)
+(C1) n=5: N' > 0 > D' at 1/20; D < 0 < N at 63/100; W > 0 on [1/20,1] (16 boxes)
+(C1) n=6: N' > 0 > D' at 1/20; D < 0 < N at 63/100; W > 0 on [1/20,1] (14 boxes)
+(C2)-(C4) n=7: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 51/70
+(C2)-(C4) n=8: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 121/160
+(C2)-(C4) n=9: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 47/60
+(C2)-(C4) n=10: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 4/5
+(C2)-(C4) n=11: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 9/11
+(C2)-(C4) n=12: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 199/240
+(C2)-(C4) n=20: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 357/400
+(C2)-(C4) n=40: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 377/400
+(C2)-(C4) n=69: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 1333/1380
+(C2)-(C4) n=130: N(c) > 0, D'(c) > 0, and N' > 0 > D at rho = 2553/2600
+(C2) proved for n = 5..130, (C3) and (C4) for n = 7..130
+N(c) < 0 for n = 4 and D'(c) < 0 for n = 6, so (C2) and (C3) cannot start earlier
+ALL 385 STATEMENTS PROVED

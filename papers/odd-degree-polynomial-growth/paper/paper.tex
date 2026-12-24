@@ -1,0 +1,442 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\bz}{\bar z}
+
+\title[Growth of polynomials of odd degree]{The growth of polynomials of odd degree\\ without zeros in the unit disc}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/odd-degree-polynomial-growth}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $f$ be a polynomial of odd degree $n$ with $f(0)=1$, $f'(0)=0$ and no zeros in the open unit disc. How large can $|f(z)|$ be on the circle $|z|=\rho$? For even degree the answer is known, and M.~A.~Qazi gave it for $n=3$ and $\rho\le1$ in 2007. We give the sharp bound and all extremal polynomials for every odd $n\ge3$ and every $\rho>0$. For $\rho\le(n+1)/(n-1)$ the bound is $\bigl(1+\frac{n-1}{n+1}\rho^2\bigr)^{(n+1)/2}$. The extremal polynomial depends on $\rho$, and for $\rho<(n+1)/(n-1)$ it has exactly one zero off the unit circle. The proof is by hand. We also show that an inequality which J.~Clunie proposed to check, in connection with a question of Q.~I.~Rahman, fails for every odd $n\ge5$ and all radii $0\le r<1$. The question for the quotient of $|f|$ at two radii $0<r_1<r_2\le1$ is left open here. For it we state a conjecture, with numerical evidence and a partial result.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+Let $f$ be a polynomial of degree at most $n$ without zeros in the open unit disc, and let $f(0)=1$. Then
+\begin{equation}\label{f}
+ f(z)=\prod_{\nu=1}^n(1+\zeta_\nu z),\qquad |\zeta_1|\le1,\dots,|\zeta_n|\le1,
+\end{equation}
+where the zeros of $f$ are the numbers $-1/\zeta_\nu$ with $\zeta_\nu\ne0$. The condition $f'(0)=0$ says that $\sum\zeta_\nu=0$. How large can $|f(\rho e^{i\gamma})|$ be?
+
+For even $n$ the polynomial $(1+z^2)^{n/2}$ is best, with the value $(1+\rho^2)^{n/2}$. For odd $n$ two values of $\zeta_\nu$ cannot be used equally often. M.~A.~Qazi \cite{Q} writes about this case that Q.~I.~Rahman had asked James Clunie
+\begin{quote}
+``what kind of a polynomial $f$ of odd degree $n$ would minimize $|f(r)|/|f(1)|$ if \dots''
+\end{quote}
+Here $f$ is as in \eqref{f} with $\sum\zeta_\nu=0$. In a written note Clunie proposed to check, for $n=3$ and $n=5$, an inequality which for $n=2m+1$ takes the form
+\begin{equation}\label{clunie}
+ \frac{|f(r)|}{|f(1)|}\ge\frac{1+r^3}2\Bigl(\frac{1+r^2}2\Bigr)^{m-1}\qquad\text{for }0\le r\le1 ,
+\end{equation}
+and added that ``if above held, it would seem reasonable to conjecture'' \eqref{clunie} for every $m\ge1$. Qazi also asks, for odd $n$, for the best upper bound of $|f(r_2e^{i\gamma})/f(r_1e^{i\gamma})|$ with $0\le r_1<r_2\le1$: ``is the bound attained? If the bound is attained, can we say something about the extremals?'' There $\sum\zeta_\nu=n\lambda$ is any number with $|\lambda|\le1$. We answer this for $\lambda=0$ and $r_1=0$.
+
+\begin{theorem}\label{main}
+Let $n=2m+1\ge3$, $\rho>0$, $|\zeta_\nu|\le1$ for $\nu=1,\dots,n$, $\sum\zeta_\nu=0$ and $f(z)=\prod(1+\zeta_\nu z)$. Put $u=\min\bigl(1,\frac{m\rho}{m+1}\bigr)$. Then for every real $\gamma$
+\begin{equation}\label{bound}
+ |f(\rho e^{i\gamma})|\le(1+\rho u)\Bigl(1+\rho^2-\frac{\rho u}m\Bigr)^m=:B_n(\rho).
+\end{equation}
+Equality holds if and only if the numbers $\zeta_\nu e^{i\gamma}$ are $u$, once, and $-\frac u{2m}\pm i\sqrt{1-\frac{u^2}{4m^2}}$, $m$ times each.
+\end{theorem}
+
+So the extremal polynomial is $f(z)=(1+uz')(1-\frac umz'+z'^2)^m$ with $z'=ze^{-i\gamma}$. In terms of $n$ the bound is
+\begin{equation}\label{two}
+ B_n(\rho)=\begin{cases}\bigl(1+\frac{n-1}{n+1}\rho^2\bigr)^{(n+1)/2}&\text{for }\rho\le\frac{n+1}{n-1},\\[4pt]
+ (1+\rho)\bigl(1+\rho^2-\frac{2\rho}{n-1}\bigr)^{(n-1)/2}&\text{for }\rho\ge\frac{n+1}{n-1}.\end{cases}
+\end{equation}
+For $\rho<\frac{n+1}{n-1}$, so in the whole range $\rho\le1$ of the source, $u<1$. Then exactly one zero of the extremal polynomial, $-e^{i\gamma}/u$, is off the unit circle (Figure~\ref{fig}).
+
+\begin{figure}[ht]
+\centering
+\input{../figure/extremal.tikz}
+\caption{The extremal numbers $\zeta_\nu$ for $n=5$ and $\gamma=0$, with the unit circle. The sum of the five numbers is $0$. For $\rho<\frac32$ one of them lies inside the circle, for $\rho\ge\frac32$ all are on it.}\label{fig}
+\end{figure}
+
+\emph{Example.} Let $n=3$ and $\rho=1$. Then $u=\frac12$, $f(z)=(1+\frac z2)(1-\frac z2+z^2)$, and $f(1)=\frac32\cdot\frac32=\frac94$. The polynomial $1+z^3$, with all zeros on the circle, only gives $2$. For $n=5$ the best value at $\rho=1$ is $(1+\frac23)^3=\frac{125}{27}=4.63$, and $(1+z^3)(1+z^2)$ only gives $4$.
+
+\begin{proposition}\label{cl}
+The inequality \eqref{clunie} fails for every odd $n\ge5$ and every $r$ with $0\le r<1$. For $n=3$ it fails for $0\le r<(1+\sqrt{13})/6=0.767\dots$
+\end{proposition}
+\begin{proof}
+For $n=5$ take $f(z)=(1+z)(1-\frac z2+z^2)^2$. Here $\zeta_\nu$ is $1$, once, and $-\frac14\pm\frac{i\sqrt{15}}4$, twice each. These numbers have modulus $1$ and the sum $0$. We have $f(1)=\frac92$ and
+\[
+ \frac{(1+r^3)(1+r^2)}4-\frac{f(r)}{f(1)}=\frac{(1-r)^2(1+r)(1+r+r^2)}{36}>0\qquad(0\le r<1).
+\]
+For $n=2m+1\ge7$ multiply $f$ by $(1+z^2)^{m-2}$. This keeps $\sum\zeta_\nu=0$ and multiplies both sides of \eqref{clunie} by $((1+r^2)/2)^{m-2}$. For $n=3$ let $f_u(z)=(1+uz)(1-uz+z^2)$. Then $f_1(z)=1+z^3$ gives equality in \eqref{clunie}, and
+\[
+ \frac{d}{du}\ln\frac{f_u(1)}{f_u(r)}\Big|_{u=1}=-\frac12-\frac r{1+r}+\frac r{1-r+r^2}=\frac{(1-r)(3r^2-r-1)}{2(1+r^3)},
+\]
+which is negative for $r<(1+\sqrt{13})/6$. So $f_u(r)/f_u(1)<f_1(r)/f_1(1)$ for some $u<1$.
+\end{proof}
+For $n=3$ and larger $r$ our numerical search agrees with \eqref{clunie}, but we have no proof. Clunie offered the inequality as something to check, not as a claim.
+
+\subsection*{What was known}
+\emph{Even $n$.} For all $n$ and $0\le r_1<r_2\le1$,
+\begin{equation}\label{even}
+ \left|\frac{f(r_2e^{i\gamma})}{f(r_1e^{i\gamma})}\right|\le\left(\frac{1+2|\lambda|r_2+r_2^2}{1+2|\lambda|r_1+r_1^2}\right)^{n/2},\qquad\lambda=\frac1n\sum\zeta_\nu .
+\end{equation}
+Qazi \cite{Q1} proved this for the maximum of $|f|$ on the two circles, and Qazi and Rahman \cite{QR} in the form \eqref{even}. We quote both from \cite{Q}. For even $n$ equality occurs. For odd $n$ and $|\lambda|<1$ the bound is not sharp. (For $|\lambda|=1$ all $\zeta_\nu$ are equal, and equality occurs for every $n$.) Earlier results without the condition on $f'(0)$, or with weaker bounds, are due to Rivlin \cite{R} and Govil \cite{G}. For $r_1=0$ and $\lambda=0$ the bound $(1+\rho^2)^{n/2}$ holds for every $\rho>0$, because $\sum|1+\rho\zeta_\nu|^2\le n(1+\rho^2)$ and by the inequality of the means.
+
+\emph{Odd $n$.} Qazi \cite{Q} proves that the supremum of the quotient is attained, that an extremal polynomial has at least $n-1$ zeros on the unit circle (Theorem~2.1, for every $n$ and $\lambda$), and the sharp bound $|f(\rho e^{i\gamma})|\le(4+4\rho^2+\rho^4)/4$ for $n=3$, $\lambda=0$ and $0<\rho\le1$ (Theorem~2.2). This is Theorem~\ref{main} for $n=3$ and $\rho\le1$. So \eqref{clunie} fails for $n=3$ and $r=0$, as is said there (Remark~2.3). For \eqref{clunie} in general the source only states that ``the same can be said''. This is right. It follows from the case $n=3$ with the factor $(1+z^2)^{m-1}$.
+
+\emph{A small correction.} The bound in Theorem~2.2 of \cite{Q} is right, but the extremal cubic printed after it has two misprints. Under the two roots $4-\rho^2$ should read $16-\rho^2$, and in the last factor $e^{-i\gamma}$ is missing. The cubic is
+\[
+ \Bigl(1-\tfrac{\rho+i\sqrt{16-\rho^2}}4\,ze^{-i\gamma}\Bigr)\Bigl(1-\tfrac{\rho-i\sqrt{16-\rho^2}}4\,ze^{-i\gamma}\Bigr)\Bigl(1+\tfrac\rho2\,ze^{-i\gamma}\Bigr).
+\]
+As printed, the first two numbers have modulus $\frac12$ and not $1$. The proof in \cite{Q} leads to the cubic above.
+
+\emph{What we have not read.} We know \cite{Q1}, \cite{QR}, \cite{R} and \cite{G} only through \cite{Q}. We have not read a paper of Qazi of 2013 \cite{Q13}, and we do not know whether it treats odd degrees. The same holds for the book of Rahman and Schmeisser \cite{RS}, of which \cite{Q} quotes one theorem, for a paper of Qazi and Rahman of 2009 \cite{QR9}, and for another paper of Qazi of 2013 \cite{Q13b}. From the publication list of Q.~I.~Rahman we know the titles of two more papers that are close to our question, by Govil, Qazi and Rahman (2003) \cite{GQR} and by Dryanov and Rahman (1998) \cite{DR}. We have not read them either. So parts of what follows may be known. Section~\ref{sec:status} says where we searched.
+
+\section{Conditions for a maximum}\label{sec:cond}
+We replace $\zeta_\nu$ by $\zeta_\nu e^{i\gamma}$ and assume $\gamma=0$. We fix $\rho>0$ and $n=2m+1\ge3$, and write $N=1+\rho^2$. For $-1/\rho<x\le1$ let
+\[
+ G(x)=\ln(1+\rho x)+m\ln\Bigl(N-\frac{\rho x}m\Bigr),\qquad\text{so }B_n(\rho)=e^{G(u)} .
+\]
+Here $N-\rho x/m\ge1+\rho^2-\rho>0$, and $G'(x)=\frac{\rho}{1+\rho x}-\frac{\rho}{N-\rho x/m}$ has the sign of $\frac{m\rho}{m+1}-x$. So
+\begin{equation}\label{G}
+ G(x)<G(u)\qquad\text{for all }x\in[0,1],\ x\ne u .
+\end{equation}
+The numbers in Theorem~\ref{main} have modulus at most $1$ and sum $0$, and they give $f(\rho)=e^{G(u)}$. By compactness $|f(\rho)|$ has a maximum over all admissible $(\zeta_\nu)$. \textbf{From now on $(\zeta_\nu)$ is a maximal choice.} Then $|f(\rho)|\ge B_n(\rho)>0$, so no $1+\rho\zeta_\nu$ is $0$. We have to show that $(\zeta_\nu)$ is the choice in the theorem.
+
+\begin{lemma}\label{inside}
+At most one of the numbers $\zeta_\nu$ lies in the open unit disc.
+\end{lemma}
+\begin{proof}
+This is the argument of \cite[Theorem~2.1]{Q}. If $|\zeta_1|,|\zeta_2|<1$, replace them by $\zeta_1-w$ and $\zeta_2+w$. The product $f(\rho)$ becomes a polynomial in $w$ of degree $2$. So its modulus has no local maximum at $w=0$.
+\end{proof}
+
+So there are two cases.
+\begin{itemize}
+\item[(I)] One number $\zeta_0$ has $|\zeta_0|<1$, and the other $2m$ lie on the unit circle.
+\item[(II)] All $n$ numbers lie on the unit circle.
+\end{itemize}
+By a \emph{value} we mean a point of the circle at which at least one $\zeta_\nu$ lies. It is \emph{used $k$ times} if it occurs $k$ times. For a constant $c\in\C$ let
+\[
+ \Lambda(t)=\ln|1+\rho e^{it}|-\re(ce^{it}).
+\]
+
+\begin{lemma}\label{order}
+\emph{(a)} In case \emph{(I)}, every value $z$ satisfies
+\begin{equation}\label{neg}
+ \frac{(z-\zeta_0)(z+\rho)}{1+\rho\zeta_0}<0\qquad\text{(the left side is real and negative)},
+\end{equation}
+and with $c=\rho/(1+\rho\zeta_0)$ we have $\Lambda'(t)=0$ for each value $e^{it}$.
+
+\emph{(b)} In case \emph{(II)} the $\zeta_\nu$ do not all lie on one line through $0$. There is a $c\in\C$ such that $\Lambda'(t)=0$ for each value $e^{it}$.
+
+\emph{(c)} In both cases, with this $c$, a value $e^{it}$ that is used at least twice has $\Lambda''(t)\le0$.
+\end{lemma}
+\begin{proof}
+(a) Replace one $z$ by $z+h$ and $\zeta_0$ by $\zeta_0-h$. The derivative of $\ln|f(\rho)|$ is $\re(hq)$ with
+\[
+ q=\frac\rho{1+\rho z}-\frac{\rho}{1+\rho\zeta_0}=\frac{\rho^2(\zeta_0-z)}{(1+\rho z)(1+\rho\zeta_0)}\ne0 .
+\]
+The move is allowed for small $h$ with $\re(h\bz)<0$. So $\re(hq)\le0$ for all these $h$, and $q$ is a positive multiple of $\bz$. Hence $zq>0$. As $z/(1+\rho z)=(z+\rho)/|1+\rho z|^2$ for $|z|=1$, this is \eqref{neg}. And $\Lambda'(t)=\re(izq)=0$.
+
+(b) If all are $\pm w$ with $|w|=1$, their sum is an odd multiple of $w$ and not $0$. So the sum, as a map of the $n$ angles to $\C$, has a derivative of rank $2$, and there is a Lagrange multiplier. This is $c$.
+
+(c) Replace two copies of $z=e^{it}$ by $ze^{\pm i\delta}$. The sum changes by $-2(1-\cos\delta)z$. In case (I) we add $2(1-\cos\delta)z$ to $\zeta_0$. In case (II) the other $n-2$ numbers do not all lie on one line through $0$. Otherwise their sum would be an odd multiple of some $w$ with $|w|=1$, and $2z$ would be the opposite, so all numbers would lie on one line. So we can restore the sum by moving two of them along the circle by $O(\delta^2)$. As the sum is constant, $\ln|f(\rho)|$ changes by the same amount as $\sum(\ln|1+\rho\zeta_\nu|-\re(c\zeta_\nu))$. This function has the derivative $0$ at $\zeta_0$ in case (I), and along the circle at all values. So the numbers that restore the sum contribute $O(\delta^4)$, and the total change is $\Lambda''(t)\delta^2+O(\delta^4)$. Hence $\Lambda''(t)\le0$.
+\end{proof}
+
+\begin{lemma}\label{parity}
+In case \emph{(I)} there are at least two values. If there are exactly two, each is used $m$ times.
+\end{lemma}
+\begin{proof}
+Let $z_a$ and $z_b$ be used $p$ and $q$ times, $p+q=2m$, where $q=0$ if there is only one value. Then $|p-q|\le|pz_a+qz_b|=|\zeta_0|<1$, and $p-q$ is even. So $p=q=m$.
+\end{proof}
+This step uses that $n$ is odd: the number of the $\zeta_\nu$ on the circle is even.
+
+\section{One number inside, $\rho\le1$}\label{sec:small}
+\begin{lemma}\label{small}
+In case \emph{(I)} with $\rho\le1$ there are exactly two values, used $m$ times each.
+\end{lemma}
+\begin{proof}
+Let $z=e^{it}$ run round the circle and let
+\begin{equation}\label{F}
+ F(t)=\arg(z-\zeta_0)+\arg(z+\rho).
+\end{equation}
+By \eqref{neg}, $F=\arg(1+\rho\zeta_0)+\pi$ modulo $2\pi$ at each value. For $|a|<1$ we have $\frac{d}{dt}\arg(e^{it}-a)=\re\frac z{z-a}=\frac12\bigl(1+\frac{1-|a|^2}{|z-a|^2}\bigr)>0$, and the total change in one turn is $2\pi$. So for $\rho<1$ the function $F$ increases strictly, by $4\pi$ in one turn, and takes a given value modulo $2\pi$ exactly twice. For $\rho=1$ the point $z=-1$ is not a value, because $1+\rho\zeta_\nu\ne0$. On the circle without this point $\arg(z+1)=t/2$ with $-\pi<t<\pi$. So $F$ increases strictly over an open interval of length $3\pi$, and there are at most two solutions. Now use Lemma~\ref{parity}.
+\end{proof}
+
+\section{All numbers on the circle, any $\rho>0$}\label{sec:circle}
+\begin{lemma}\label{circle}
+In case \emph{(II)} two values are used $m$ times each, and one other value is used once.
+\end{lemma}
+\begin{proof}
+Let $c$ be as in Lemma~\ref{order}(b) and let $D(t)=|1+\rho e^{it}|^2\Lambda'(t)$. With $z=e^{it}$,
+\begin{align}
+ 2iz^2D&=(cz^2-\bar c)(\rho z^2+Nz+\rho)-\rho(z^3-z)\notag\\
+ &=c\rho z^4+(cN-\rho)z^3+\rho(c-\bar c)z^2+(\rho-\bar cN)z-\bar c\rho .\label{quartic}
+\end{align}
+All values are zeros of $D$. If $c=0$, then $D=-\rho\sin t$, and all values are $\pm1$, against Lemma~\ref{order}(b). So $c\ne0$, and there are at most four values.
+
+\emph{Four values are impossible.} Suppose that $z_1,\dots,z_4$ are four different values. They are the roots of \eqref{quartic}. Let $A=\rho+1/\rho=N/\rho\ge2$. The elementary symmetric functions of the roots satisfy
+\begin{equation}\label{sym}
+ e_1=\frac1c-A,\qquad e_4=-\frac{\bar c}c=-\frac{e_1+A}{\bar e_1+A},\qquad e_2=1+e_4,\qquad e_3=e_4\bar e_1 ,
+\end{equation}
+the last one because the roots have modulus $1$. Take three of the values, $z,z',z''$, with the sum $\sigma$ and the product $e$. As $zz'+zz''+z'z''=\bar\sigma e$, we have
+\[
+ (1+\rho z)(1+\rho z')(1+\rho z'')=1+\rho\sigma+\rho^2(\bar\sigma+\rho)e .
+\]
+Move the three points along the circle and keep $\sigma$. This is possible, since three different points of the circle do not lie on one line through $0$. The speeds of the angles are proportional to the sines of the differences of the two other angles, and $\sin a+\sin b+\sin c'=-4\sin\frac a2\sin\frac b2\sin\frac{c'}2$ for $a+b+c'=0$. So the sum of the speeds is not $0$, and $e$ turns on the unit circle. The modulus of $1+\rho\sigma+\rho^2(\bar\sigma+\rho)e$ has a local maximum in $e$. Therefore
+\[
+ v:=e(\bar\sigma+\rho)(1+\rho\bar\sigma)\quad\text{is real and }\ge0 .
+\]
+Let $v_j$ be this number for the triple without $z_j$. Then $e=e_4\bz_j$ and $\bar\sigma=\bar e_1-\bz_j$, so
+\[
+ v_j=\rho e_4\bz_j(\bar e_1+\rho-\bz_j)(\bar e_1+\tfrac1\rho-\bz_j)
+ =\rho e_4\bigl(\bz_j^3-(2\bar e_1+A)\bz_j^2+(\bar e_1^2+A\bar e_1+1)\bz_j\bigr).
+\]
+The power sums $p_k=\sum\bz_j^k$ are $p_1=\bar e_1$, $p_2=\bar e_1^2-2\bar e_2$ and $p_3=\bar e_1^3-3\bar e_1\bar e_2+3\bar e_3$. We insert them, and $\bar e_2=1+\bar e_4$, $\bar e_3=\bar e_4e_1$, $e_4\bar e_4=1$ and $e_4(\bar e_1+A)=-(e_1+A)$. With $e_1=x+iy$ this gives
+\begin{align}
+ \sum v_j&=\rho e_4\bigl(2(\bar e_1+A)+\bar e_4(\bar e_1+2A+3e_1)\bigr)=\rho(e_1+\bar e_1)=2\rho x,\label{sum0}\\
+ \sum v_jz_j&=\rho e_4\bigl(3\bar e_1^2+3A\bar e_1+2-2\bar e_4\bigr)=-\rho\Bigl(3\bar e_1(e_1+A)+2+2\,\frac{e_1+A}{\bar e_1+A}\Bigr).\label{sum1}
+\end{align}
+The real part of the last bracket is $3(x^2+y^2+Ax)+4(x+A)^2/|e_1+A|^2$, because $2+2\re(w/\bar w)=4(\re w)^2/|w|^2$. If $x<0$, then some $v_j<0$ by \eqref{sum0}. If $x\ge0$, then, as $A\ge2$,
+\[
+ \sum v_j(1+\re z_j)\le2\rho x-3\rho Ax-4\rho\,\frac{(x+A)^2}{|e_1+A|^2}<0,
+\]
+so again some $v_j<0$. This is a contradiction.
+
+\emph{Three values.} One value alone, used $n$ times, does not have the sum $0$. Two values $z,z'$ with $pz+qz'=0$ have $p=q$, and $n$ would be even. So there are exactly three values. They are zeros of $D$, and $D$ has at most four zeros on the circle, counted with multiplicity. This number is even, so it is $4$. At a value, $1+\rho z\ne0$ and $\Lambda''$ has the sign of $D'$.
+
+If one zero is double and two are simple, then $D'>0$ at one simple zero and $D'<0$ at the other, because $D$ changes its sign only there. By Lemma~\ref{order}(c) the first one is used once. The other two values $z,z'$ are used $p+q=2m$ times, and $|p-q|\le|pz+qz'|=1$. As $p-q$ is even, $p=q=m$.
+
+If the four zeros are simple, the signs of $D'$ alternate. So one or two of the three values have $D'>0$, and these are used once. If it is one, we get $p=q=m$ as before. If there are two, $z$ and $z'$, the third is used $2m-1$ times and $2m-1=|z+z'|\le2$. So $m=1$, and all three are used once.
+\end{proof}
+
+\section{The remaining family}\label{sec:family}
+\begin{proposition}\label{family}
+If the maximal choice consists of two different values, used $m$ times each, and one more number $\zeta_0$, then it is the one in Theorem~\ref{main}.
+\end{proposition}
+\begin{proof}
+Let $s=|\zeta_0|\in[0,1]$. The two values have the sum $-\zeta_0/m$ and modulus $1$. So there is a $w$ with $|w|=1$ such that
+\[
+ \zeta_0=sw,\qquad\text{and the two values are }w\Bigl(-\frac s{2m}\pm ib\Bigr),\quad b=\sqrt{1-\frac{s^2}{4m^2}} .
+\]
+Hence $f(\rho)=(1+s\rho w)(1-\frac s m\rho w+\rho^2w^2)^m$. If $s=0$, then $|f(\rho)|\le N^m=e^{G(0)}<e^{G(u)}$, so the choice is not maximal. Let $s>0$. With $\tau=\re w$ we have $|f(\rho)|^2=LQ^m$, where
+\begin{equation}\label{LQ}
+ L=1+s^2\rho^2+2s\rho\tau,\qquad Q=\Bigl(N-\frac{\rho s\tau}m\Bigr)^2-\rho^2\Bigl(4-\frac{s^2}{m^2}\Bigr)(1-\tau^2).
+\end{equation}
+All $w$ with $|w|=1$ give admissible choices. So $LQ^m$, as a function of $\tau\in[-1,1]$, is maximal at our $\tau$. Moreover $L,Q>0$ there.
+
+\emph{$0<\tau<1$ is impossible.} At a critical point $Q=-mLQ'/L'$. Here $L'=2s\rho$ and $Q'=8\rho^2\tau-2N\rho s/m$, so $Q=LK/s$ with $K=Ns-4m\rho\tau>0$. As $Q''=8\rho^2$ and $Q'/Q=-L'/(mL)$, the second derivative of $\ln(LQ^m)$ is
+\[
+ -\Bigl(1+\frac1m\Bigr)\Bigl(\frac{L'}L\Bigr)^2+\frac{8m\rho^2}Q,
+\]
+and this has the sign of
+\[
+ 2m^2L-(m+1)sK=\bigl(2m^2-(m+1)s^2\bigr)+s^2\rho^2(2m^2-m-1)+4ms\rho\tau(2m+1).
+\]
+The first two terms are $\ge0$, the last one is positive. So the point is a strict local minimum.
+
+\emph{$\tau\le0$ and $s<1$ is impossible.} This is case (I). Divide all points by $w$. The two values become $z_\pm=-\frac s{2m}\pm ib$, and by \eqref{neg}
+\[
+ \sum_{a}\bigl(\arg(z_+-a)-\arg(z_--a)\bigr)\equiv0\pmod{2\pi},\qquad a\in\{s,-\rho/w\}.
+\]
+Both points $a$ have real part $\ge0$, since $\re(-\rho/w)=-\rho\tau$. So they lie to the right of the vertical line through $z_+$ and $z_-$, and each difference of arguments can be taken in $(-\pi,0)$. Their sum lies in $(-2\pi,0)$, a contradiction.
+
+\emph{$\tau\le0$ and $s=1$.} If $m=1$, then $f(z)=1+(zw)^3$, so $|f(\rho)|\le1+\rho^3$ with equality only for $w^3=1$. All three $w$ with $w^3=1$ give the same set, the cube roots of $1$. It is also given by $w=1$.
+
+Let $m\ge2$ and $T=-\tau\in[0,1]$. Put $\kappa=2\rho/N\le1$ and $\theta=\kappa T$. Then $L=N(1-\theta)$ and $Q\le N^2(1+\frac\theta{2m})^2$. For $w=1$ we have $L=N(1+\kappa)$ and $Q=N^2(1-\frac\kappa{2m})^2$. So the quotient of $|f(\rho)|^2$ at $w$ and at $1$ is at most
+\begin{equation}\label{quot}
+ \frac{1-\theta}{1+\kappa}\left(\frac{1+\theta/(2m)}{1-\kappa/(2m)}\right)^{2m}.
+\end{equation}
+For $T=1$, that is $\theta=\kappa$, this is $<1$, because $2m\artanh\frac\kappa{2m}<\artanh\kappa$ (for $\kappa=1$ it is $0$). For $T<1$ our point is critical. In $Q=LK$, with $K=N+4m\rho T$, we divide by $N^2$:
+\[
+ 1+\frac\theta m+\frac{\kappa^2}{4m^2}-\kappa^2+\theta^2=(1-\theta)(1+2m\theta),
+ \quad\text{that is}\quad \theta^2-\frac{m-1}m\theta=\frac{2m-1}{4m^2}\,\kappa^2 .
+\]
+So $\theta\ne0$, and $\theta>\frac{m-1}m$. As $\kappa\ge\theta$, also $\theta\bigl(1-\frac{2m-1}{4m^2}\bigr)\ge\frac{m-1}m$. By $(1+\frac\theta{2m})^{2m}<e^\theta$, the quotient \eqref{quot} is less than
+\[
+ (1-\theta)e^\theta\cdot h(\kappa),\qquad h(\kappa)=\frac{(1-\kappa/(2m))^{-2m}}{1+\kappa} .
+\]
+The first factor decreases for $\theta>0$. The function $h$ increases in $\kappa$ and decreases in $m$, so $h\le\frac12(\frac43)^4<1.581$.
+\begin{itemize}\setlength{\itemsep}{4pt}
+\item If $\theta\ge\frac34$, the product is less than $\frac14e^{3/4}\cdot1.581<0.84$. This covers $m\ge4$, where $\theta>\frac{m-1}m\ge\frac34$, and $m=3$, where $\theta\ge\frac{24}{31}$.
+\item If $m=2$, then $\theta\ge\frac8{13}$ and $\kappa^2=\frac{16}3\theta(\theta-\frac12)$. For $\theta\ge0.69$ the product is less than $0.31\,e^{0.69}\cdot1.581<0.98$. For $\frac8{13}\le\theta<0.69$ we have $\kappa<0.837$, and the product is less than $\frac5{13}e^{8/13}\cdot h(0.837)<0.712\cdot1.393<0.993$.
+\end{itemize}
+In all cases $w=1$ gives a larger value, a contradiction.
+
+So $\tau=1$, or $m=1$, $s=1$ and the choice is the same as for $w=1$. Then $w=1$ and $|f(\rho)|=e^{G(s)}\le e^{G(u)}$ by \eqref{G}, with equality only for $s=u$.
+\end{proof}
+
+This proves Theorem~\ref{main} for $\rho\le1$, the range of \cite{Q}: Lemma~\ref{small} or Lemma~\ref{circle} gives the hypothesis of Proposition~\ref{family}. In case (II) with $\rho>1$ the proof is also complete. Only case (I) with $\rho>1$ remains.
+
+\section{One number inside, $\rho>1$}\label{sec:large}
+\begin{lemma}\label{large}
+In case \emph{(I)} with $\rho>1$ there are exactly two values, used $m$ times each.
+\end{lemma}
+With Proposition~\ref{family} this completes the proof of Theorem~\ref{main}. The proof of the lemma takes the rest of this section.
+
+\subsection*{At most three values}
+Let $F$ be as in \eqref{F}, and
+\[
+ P=\frac{1-|\zeta_0|^2}{|z-\zeta_0|^2}>0,\qquad R=\frac{\rho^2-1}{|z+\rho|^2}>0,\qquad\text{so that }F'=\tfrac12(2+P-R).
+\]
+The integral of the Poisson kernel $R$ over the circle is $2\pi$. In one turn $F$ increases by $2\pi$, because $\zeta_0$ is inside the circle and $-\rho$ is outside. Let $\varepsilon=\arg(1+\rho\zeta_0)$. The zeros of $\sin(F-\varepsilon)$ are the points where $(z-\zeta_0)(z+\rho)/(1+\rho\zeta_0)$ is real. So they are the zeros of a real trigonometric polynomial of degree $2$, which is not identically $0$, and there are at most $4$, with multiplicity. At one of them at least, $F\equiv\varepsilon$ modulo $2\pi$. At the values $F\equiv\varepsilon+\pi$. So there are at most three values. If there are two, Lemma~\ref{parity} gives the claim. \textbf{Suppose that there are three.} We derive a contradiction.
+
+All four zeros are simple. Start at the zero with $F\equiv\varepsilon$, say $F=\varepsilon$ there, and go round once. $F-\varepsilon$ starts at $0$, ends at $2\pi$, is an odd multiple of $\pi$ at the three values, and is not a multiple of $\pi$ in between. So it is $\pi$ at all three. Hence $F'$ is positive at the first value $z_1$, negative at the second value $z_2$, and positive at the third value $z_3$. In Lemma~\ref{order}(a), $\Lambda'(t)$ is a positive function times $\sin(F-\varepsilon)$. So $\Lambda''>0$ at $z_2$, and by Lemma~\ref{order}(c) $z_2$ is used once. Let $z_1$ and $z_3$ be used $p$ and $q$ times. Then $p+q=2m-1$ and $|p-q|\le|pz_1+qz_3|=|\zeta_0+z_2|<2$, so $\{p,q\}=\{m,m-1\}$ and $m\ge2$. By conjugation we may assume that $z_1$ is used $m$ times.
+
+\subsection*{The position of $z_1$ and $z_3$}
+On the arc from $z_1$ over $z_2$ to $z_3$ write
+\[
+ z_1=e^{i(\mu-\varphi)},\qquad z_2=e^{i(\mu+\omega)},\qquad z_3=e^{i(\mu+\varphi)},\qquad 0<\varphi<\pi,\ |\omega|<\varphi,
+\]
+and $C=\cos\varphi$, $S=\sin\varphi$. Let
+\[
+ H(\nu)=\arg(\rho-e^{-i\nu})=\arctan\frac{\sin\nu}{\rho-\cos\nu}=\frac12\int_0^\nu(R-1),
+\]
+where $R$ is taken at the point $-e^{it}$, $0\le t\le\nu$. There $R=(\rho^2-1)/(\rho^2+1-2\rho\cos t)$, which is even in $t$ and decreases on $[0,\pi]$. Let $\psi$ be the increase of $\arg(z-\zeta_0)$ on the arc. Its derivative is $\frac12(1+P)>\frac12$, so $\psi>\varphi$. As $F(z_1)=F(z_3)$,
+\[
+ \varphi<\psi=\frac12\int_{\text{arc}}(R-1)=\frac12\int_{\text{arc}}R-\varphi<\pi-\varphi .
+\]
+So $\varphi<\frac\pi2$ and $C>0$. The integral of $R$ over an arc of length $2\varphi$ is largest if the arc has its centre at $-1$. So $\varphi<\psi\le2H(\varphi)$, and $\frac S{\rho-C}>\tan\frac\varphi2=\frac S{1+C}$. Hence
+\begin{equation}\label{rho}
+ 1<\rho<1+2C .
+\end{equation}
+
+\subsection*{The position of $\zeta_0$ and $z_2$}
+From $\zeta_0=-mz_1-(m-1)z_3-z_2$ we get
+\[
+ \zeta_0=e^{i\mu}(-X+iY),\qquad X=(2m-1)C+\cos\omega,\qquad Y=S-\sin\omega .
+\]
+As $|\omega|<\varphi<\frac\pi2$, we have $Y>0$ and $\cos\omega>C$. So $1>|\zeta_0|\ge X>4C$, and $0<C<\frac14$. As $X\ge3C+\cos\omega$, the inequality $X^2+Y^2<1$ implies $(3C+\cos\omega)^2+(S-\sin\omega)^2<1$, that is
+\[
+ S\sin\omega-3C\cos\omega>\tfrac12(1+8C^2).
+\]
+Let $\chi=\arctan(3C/S)$. As $S^2+9C^2=1+8C^2$, this says $\sin(\omega-\chi)>\frac12\sqrt{1+8C^2}\ge\frac12$. Here $-\pi<\omega-\chi<\frac\pi2$. Hence
+\begin{equation}\label{omega}
+ \omega>\frac\pi6+\chi .
+\end{equation}
+Write $z_2=-e^{i\nu_2}$ with $-\pi<\nu_2\le\pi$. As $F'<0$ at $z_2$, we have $R>2$ there, that is $\cos\nu_2>\frac{\rho^2+3}{4\rho}$. The right side decreases in $\rho$ for $\rho<\sqrt3$, so by \eqref{rho}
+\begin{equation}\label{nu}
+ \cos\nu_2>\frac{1+C+C^2}{1+2C}\ge\frac78>\cos\frac\pi6 ,\qquad |\nu_2|<\frac\pi6 ,
+\end{equation}
+because the fraction decreases in $C$ on $[0,\frac14]$.
+
+\subsection*{The condition at $z_1$}
+Let $\beta=\omega-\nu_2$. By \eqref{omega} and \eqref{nu}, $0<\beta<\frac{2\pi}3$. From $e^{i(\mu+\omega)}=z_2=-e^{i\nu_2}$ we get $e^{i\mu}=-e^{-i\beta}$. Let
+\[
+ \xi=\arctan\frac YX,\qquad\alpha=\arctan\frac{S+Y}{C+X},\qquad\eta=\beta+\xi,\qquad k=-\arg(1+\rho\zeta_0).
+\]
+Then $\zeta_0=|\zeta_0|e^{-i\eta}$. As $Y\le1-\sin\omega$ and $X\ge\cos\omega$, we have $\xi\le\frac\pi4-\frac\omega2$. So $0<\eta\le\frac\omega2-\nu_2+\frac\pi4<\frac{2\pi}3$. For fixed $\eta\in(0,\pi)$ the argument of $1+re^{i\eta}$ increases with $r\ge0$. As $0<\rho|\zeta_0|<\rho$,
+\[
+ 0<k<\arg(1+\rho e^{i\eta})=\eta+\arg(\rho-e^{i(\pi-\eta)})=\eta-H(\pi-\eta).
+\]
+Next, $z_1-\zeta_0=e^{i\mu}\bigl(C+X-i(S+Y)\bigr)$ and $z_1+\rho=\rho-e^{-i(\varphi+\beta)}$. So $\arg(z_1-\zeta_0)=\pi-\beta-\alpha$ and $\arg(z_1+\rho)=H(\varphi+\beta)$, and \eqref{neg} gives
+\[
+ k\equiv\beta+\alpha-H(\varphi+\beta)\pmod{2\pi}.
+\]
+The left side lies in $(0,\frac{2\pi}3)$, because $H(\pi-\eta)>0$. The right side lies in $(-\frac\pi2,\frac{5\pi}3)$. So the two sides are equal, and with the bound for $k$
+\begin{equation}\label{key}
+ \alpha-\xi<H(\varphi+\beta)-H(\pi-\eta)=\frac12\int_{\pi-\eta}^{\varphi+\beta}(R-1).
+\end{equation}
+
+\subsection*{Two estimates}
+Since $0<X<1$ and $Y>0$, $\tan\alpha>\frac S{1+C}$, so $\alpha>\frac\varphi2$. Moreover
+\[
+ \tan(\alpha-\xi)=\frac{SX-CY}{X^2+CX+SY+Y^2}.
+\]
+Here $C<\frac X4$, and $Y<1-\frac12=\frac12$ by \eqref{omega}, and $S>\sqrt{15}/4>0.968$. Also $Y(S+\sin\omega)=S^2-\sin^2\omega\le\cos^2\omega\le X^2$, so $Y\le X^2/1.468$. The numerator is at least $(0.968-0.125)X=0.843X$, and the denominator is at most $\frac54X^2+\frac32Y\le2.273X^2$. As $X<1$, $\tan(\alpha-\xi)>0.37>\tan\frac\pi9$. So
+\begin{equation}\label{two-est}
+ \alpha>\frac\varphi2,\qquad\alpha-\xi>\frac\pi9 .
+\end{equation}
+
+\subsection*{The contradiction}
+We have $R<1$ at the points $-e^{it}$ with $\cos t<1/\rho$, and $1/\rho>\frac23$ by \eqref{rho}. Both limits in \eqref{key} lie in $[\frac\pi3,\frac{7\pi}6]$, because $\varphi>\frac\pi3$. In this interval $\cos t\le\frac12$, so $-1<R-1<0$. If $\varphi+\beta\ge\pi-\eta$, the right side of \eqref{key} is $\le0$, against \eqref{two-est}. So $\varphi+\beta<\pi-\eta$, and the right side of \eqref{key} is less than $\frac12(\pi-\eta-\varphi-\beta)=\frac12(\pi-\xi-\varphi-2\beta)$. Hence $\alpha+(\alpha-\xi)+\varphi+2\beta<\pi$, and by \eqref{two-est}
+\[
+ 2\beta<\frac{8\pi}9-\frac32\varphi=\frac{5\pi}{36}+\frac32\arcsin C .
+\]
+With $\nu_2=\omega-\beta$ and \eqref{omega} this gives
+\[
+ \nu_2>\frac\pi6+\chi-\frac{5\pi}{72}-\frac34\arcsin C=\frac{7\pi}{72}+\chi-\frac34\arcsin C .
+\]
+On $[0,\frac14]$ the function $\arctan(3C)$ is concave and $\arcsin C$ is convex. So $\chi\ge\arctan(3C)\ge4C\arctan\frac34>2.57C$ and $\arcsin C\le4C\arcsin\frac14<1.02C$. As $\frac{7\pi}{72}>0.3$, we get
+\[
+ \nu_2>x:=0.3+1.8C,\qquad 0<x\le\tfrac34 .
+\]
+But $1-\cos x\ge\frac{x^2}2-\frac{x^4}{24}\ge x^2\bigl(\frac12-\frac{9}{384}\bigr)>0.47x^2$, and $x^2\ge4\cdot0.3\cdot1.8\,C=2.16C$. So
+\[
+ 1-\cos\nu_2>1-\cos x>0.47\cdot2.16\,C>C>\frac{C(1-C)}{1+2C}=1-\frac{1+C+C^2}{1+2C},
+\]
+against \eqref{nu}. So three values are impossible. This proves Lemma~\ref{large} and Theorem~\ref{main}.\qed
+
+\section{Two radii: an open problem}\label{sec:two}
+Let $0<r_1<r_2\le1$ and $\sum\zeta_\nu=0$ with $n=2m+1$. What is the largest value of $|f(r_2e^{i\gamma})/f(r_1e^{i\gamma})|$?
+
+\begin{conjecture}\label{conj}
+The largest value is
+\[
+ \max_{0\le u\le1}\ \frac{1+r_2u}{1+r_1u}\left(\frac{1+r_2^2-r_2u/m}{1+r_1^2-r_1u/m}\right)^m,
+\]
+and the numbers $\zeta_\nu e^{i\gamma}$ of an extremal polynomial are $u$, once, and $-\frac u{2m}\pm i\sqrt{1-\frac{u^2}{4m^2}}$, $m$ times each, where $u$ is a place of the maximum.
+\end{conjecture}
+
+The numbers in the conjecture are admissible, so the largest value is at least the expression above. For $r_1\to0$ we get Theorem~\ref{main} for $\rho\le1$. For $r_2=1$ the conjecture says what could replace \eqref{clunie}.
+
+\emph{Evidence.} We searched for better numbers $\zeta_\nu$ by local optimisation from many random starts, for $2000$ random pairs $r_1<r_2\le1$ and $n=3,5,7,9,11$. We compared the logarithms. In each case the search reached the conjectured value up to a relative $10^{-8}$ and never exceeded it by more than $10^{-10}$, the size of the numerical error (\file{search/search.log}). In $565$ of the pairs the best $u$ was $1$, so all zeros were on the unit circle. An earlier search with $2616$ random pairs, not included, had the same result.
+
+\emph{The condition $r_2\le1$.} Beyond it the formula can fail. For $n=3$, $r_1=0.9$ and $r_2=5$ the polynomial $1-z^3$ gives the quotient $457.6$, and the expression in the conjecture is $72.9$.
+
+\begin{proposition}\label{partial}
+Let $0<r_1<r_2\le1$ and $\frac1{r_1}+\frac1{r_2}\ge4$, for example $r_1\le\frac13$. If an extremal choice for these radii has a number $\zeta_0$ with $|\zeta_0|<1$, then the other numbers take exactly two values on the unit circle, $m$ times each.
+\end{proposition}
+\begin{proof}
+Let $\gamma=0$. By \cite[Theorem~2.1]{Q}, or as in Lemma~\ref{inside}, the other numbers have modulus $1$. Let $z$ be one of them, and let $g(z)=\frac{r_2}{1+r_2z}-\frac{r_1}{1+r_1z}=\frac{r_2-r_1}{(1+r_1z)(1+r_2z)}$. As in Lemma~\ref{order}(a), $z(g(z)-g(\zeta_0))$ is real and $\ge0$. With $\zeta_*=-\frac1{r_1}-\frac1{r_2}-\zeta_0$ it is a constant that does not depend on $z$, times
+\[
+ \frac{z(z-\zeta_0)(z-\zeta_*)}{(1+r_1z)(1+r_2z)} .
+\]
+Here $|\zeta_*|>4-1=3$. So this number is not $0$, and its argument is fixed modulo $2\pi$. The derivative of the argument along the circle is
+\[
+ 1+\tfrac12(1+P_0)+\tfrac12(1-P_*)-\tfrac12(1-P_1)-\tfrac12(1-P_2)=1+\tfrac12(P_0+P_1+P_2-P_*),
+\]
+with $P_0=\frac{1-|\zeta_0|^2}{|z-\zeta_0|^2}>0$, $P_j=\frac{1-r_j^2}{|1+r_jz|^2}\ge0$ and $P_*=\frac{|\zeta_*|^2-1}{|z-\zeta_*|^2}\le\frac{|\zeta_*|+1}{|\zeta_*|-1}<2$. So it is positive. For $r_2<1$ the total change is $4\pi$. For $r_2=1$ the point $z=-1$ is not a value, and on the rest of the circle the change is $3\pi$. As in Lemma~\ref{small} there are at most two values, and Lemma~\ref{parity} applies.
+\end{proof}
+
+Three steps are missing for these radii: the case that all numbers are on the circle, the analogue of Proposition~\ref{family}, and the radii with $\frac1{r_1}+\frac1{r_2}<4$. If both radii are close to $1$, the argument in the proof is not always increasing. The question of Qazi for odd $n$ and $\lambda\ne0$ is also open here, even for $r_1=0$.
+
+\section{A second proof, programs, searches and status}\label{sec:status}
+\emph{A second proof with a computer.} There is a separate proof of Theorem~\ref{main}, found before the one above. It orders the $\zeta_\nu$ by imaginary part, uses the middle one, and gives the inequality of the means a remainder term. It needs one inequality in the real variables $1/m$, $\rho$ and $\zeta_0$, which is proved by interval arithmetic on small boxes, with two separate programs, and one polynomial inequality in two variables, proved with exact fractions. It confirms the bound, the sharpness and all cases of equality. The proof is written out in \file{certificate/README.md}, and the programs and their stored output are in the same folder. They need less than a minute. The proof in this paper does not use them.
+
+\emph{Programs.} \file{check/run.sh} takes a few seconds and tests the formulas and the main estimates of Sections~\ref{sec:cond} to \ref{sec:large} and Proposition~\ref{partial}: the identities with exact fractions, the estimates at random points. In particular it tests \eqref{sum0} and \eqref{sum1}, all estimates of Section~\ref{sec:large} at $60{,}000$ random positions, and the theorem for $60{,}000$ random choices of the $\zeta_\nu$. Each test is repeated with a planted error and has to notice it. \file{search/search.py} is the numerical search. These are tests, not proofs.
+
+\emph{Searches for earlier work.} On 23 December 2026 we searched zbMATH, DataCite, Zenodo and the web, and the publication list of Q.~I.~Rahman, and found no treatment of odd $n\ge5$. The search was small. We did not search MathSciNet or lists of papers that cite \cite{Q}, and Section~\ref{sec:intro} names papers that we have not read.
+
+\emph{Status.} The notes behind this paper contained the second proof. They were refereed once by a separate AI session with its own programs. It found that proof correct, asked for small corrections of the text, which are included, and found the proof by hand given here. That proof was gone through again step by step when this paper was written, and two of its estimates were simplified. A further separate AI session then read the whole paper, checked the proof in this form line by line and compared the text with \cite{Q}. It found no gap and asked for small corrections, which are included. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the refereeing, the search for prior work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{DR} D. Dryanov, Q. I. Rahman, \emph{On the growth of polynomials}, Proc. Amer. Math. Soc. \textbf{126} (1998), 1415--1423. Not read by us.
+\bibitem{G} N. K. Govil, \emph{On the maximum modulus of polynomials}, J. Math. Anal. Appl. \textbf{112} (1985), 253--258.
+\bibitem{GQR} N. K. Govil, M. A. Qazi, Q. I. Rahman, \emph{Inequalities describing the growth of polynomials not vanishing in a disk of prescribed radius}, Math. Inequal. Appl. \textbf{6} (2003), 453--467. Not read by us.
+\bibitem{Q1} M. A. Qazi, \emph{On the maximum modulus of polynomials}, Proc. Amer. Math. Soc. \textbf{115} (1992), 337--343.
+\bibitem{Q} M. A. Qazi, \emph{On the maximum modulus of polynomials. II}, J. Inequal. Pure Appl. Math. \textbf{8} (2007), no.~3, Art.~72, 7~pp.
+\bibitem{Q13} M. A. Qazi, paper in Ann. Univ. Mariae Curie-Sk\l odowska Sect.~A \textbf{67} (2013), no.~2, 59--64, Zbl 1293.30002. Not read by us.
+\bibitem{Q13b} M. A. Qazi, \emph{Remarks on two recent results about polynomials with prescribed zeros}, Sarajevo J. Math. \textbf{9(22)} (2013), no.~2, 217--220. Not read by us.
+\bibitem{QR} M. A. Qazi, Q. I. Rahman, \emph{On the growth of polynomials not vanishing in the unit disc}, Ann. Univ. Mariae Curie-Sk\l odowska Sect.~A \textbf{54} (2000), 107--115.
+\bibitem{QR9} M. A. Qazi, Q. I. Rahman, \emph{A question concerning a polynomial inequality and an answer}, Nonlinear Anal. \textbf{71} (2009), e2710. Not read by us.
+\bibitem{RS} Q. I. Rahman, G. Schmeisser, \emph{Analytic Theory of Polynomials}, London Math. Soc. Monographs New Series 26, Clarendon Press, Oxford, 2002. Not read by us.
+\bibitem{R} T. J. Rivlin, \emph{On the maximum modulus of polynomials}, Amer. Math. Monthly \textbf{67} (1960), 251--253.
+\end{thebibliography}
+\end{document}

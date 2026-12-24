@@ -1,0 +1,425 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\w}[1]{\mathtt{#1}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\I}{\mathrm I}
+\newcommand{\Sg}{\mathrm S}
+\newcommand{\F}[1]{\textup{(F#1)}}
+
+\title[Binary insertions at exponent 7/3]{Inserting letters into binary words\\ at the exponent $7/3$}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed.\newline\hspace*{\parindent}Programs and data: \url{https://github.com/12fn/open-math-progress/tree/main/papers/binary-insertion-seven-thirds}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+The exponent of a word is its length divided by its least period. We insert letters into binary words and require that both the old and the new word respect a bound on the exponents of their factors.
+If only exponents greater than $7/3$ are forbidden, then for every $n\ge1$ some word of length $n$ has at least $\ce{(n-1)/10}$ internal gaps, each with a prescribed bit, such that \emph{every} subset of these bits can be inserted at the same time. Let $M(n)$ be the largest possible number of such gaps. The limit of $M(n)/n$ exists and lies in $[1/10,\,3/29]$. If each gap is tested on its own, the limit lies in $[16/59,\,376/1379]$. We also give upper bounds for larger caps below $5/2$.
+In contrast, if exponents equal to $7/3$ are forbidden as well, insertions are possible only near an end. This restriction is known. We add the exact constant: at most four of the old letters lie on one side, and four is attained in every length from $8$ on.
+The proofs combine arguments by hand with finite computations that can be repeated in under two minutes.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+Words are binary unless another alphabet is named. A \emph{factor} is a contiguous subword. A word $x_1\cdots x_L$ has \emph{period} $p\ge1$ if $x_i=x_{i+p}$ for $1\le i\le L-p$, and its \emph{exponent} is $L$ divided by its least period. So $\w{0110110}$ has exponent $7/3$, and every word that contains the same block three times in a row has a factor of exponent $3$. We compare two rules.
+\begin{itemize}
+\item A word is \emph{legal} if no factor has exponent greater than $7/3$. Exponent $7/3$ itself is allowed.
+\item A word is \emph{strictly legal} if no factor has exponent greater than or equal to $7/3$.
+\end{itemize}
+In the literature these words are called $(7/3)^+$-free and $7/3$-free. A word with a factor of length $L$ and \emph{any} period $p<3L/7$ is not legal, since the least period is at most $p$. Hence a word is legal if and only if for each $p$ no factor of length $\fl{7p/3}+1$ has period $p$, and strictly legal if and only if for each $p$ no factor of length $\ce{7p/3}$ has period $p$.
+
+A word of length $n$ has $n-1$ \emph{internal gaps}. Gap $g$ lies after the first $g$ letters. We ask how many gaps can accept a letter, and \emph{both the old and the new word have to obey the rule}. There are two ways to count for a legal word $w$.
+\begin{itemize}
+\item[$\Sg$:] The number of internal gaps $g$ such that some bit can be inserted at $g$ and the result is legal. Each gap is tested on its own.
+\item[$\I$:] The largest size of a set $G$ of internal gaps, with one prescribed bit for each $g\in G$, such that for \emph{every} subset $A\subseteq G$ the word is legal after the insertion of the prescribed bits at all gaps of $A$.
+\end{itemize}
+Let $M_\Sg(n)$ and $M_\I(n)$ be the largest values of these numbers over all legal words of length $n$. Clearly $M_\I(n)\le M_\Sg(n)$. We count gaps and not resulting words. For example, in $\w{010}$ the bit $\w1$ can be inserted at both gaps with the same result $\w{0110}$. Both insertions together give $\w{01110}$, which is not legal.
+
+\begin{theorem}\label{main}
+For every $n\ge1$,
+\begin{equation}\label{mainbounds}
+ \Bigl\lceil\frac{n-1}{10}\Bigr\rceil\le M_\I(n)\le\frac{3n+138}{29},\qquad
+ \Bigl\lceil\frac{16(n-1)}{59}\Bigr\rceil\le M_\Sg(n)\le\frac{376n+14720}{1379}.
+\end{equation}
+The limits $D_X=\lim_{n\to\infty}M_X(n)/n$ exist for $X=\I,\Sg$, and
+\[
+ \frac1{10}\le D_\I\le\frac3{29}=0.1034\ldots,\qquad 0.2711\ldots=\frac{16}{59}\le D_\Sg\le\frac{376}{1379}=0.2726\ldots
+\]
+\end{theorem}
+
+\begin{theorem}\label{strict}
+Let $w=xy$ and $w'=xay$ with a letter $a$. If both words are strictly legal, then $\min(|x|,|y|)\le4$. For every $n\ge8$ there is an example with $|w|=n$, $|x|=4$ and $|y|\ge4$.
+\end{theorem}
+
+So a strictly legal word of any length has at most eight internal gaps that accept a letter under the strict rule, while under the rule of Theorem~\ref{main} some long words have more than $n/4$ of them, and some have about $n/10$ that can be used in any combination.
+
+\subsection*{What is new and what is not} The restriction to the ends in Theorem~\ref{strict} is \emph{not} new. Zixuan He \cite{He} stated it earlier in December 2026, also for a whole inserted block: if $xy$ is strictly legal, $z$ has length $d\ge1$, and $x$ and $y$ both have length at least $32d$, then $xzy$ is not strictly legal. The same paper gives an infinite set of insertions into the Thue--Morse word with greatest exponent exactly $7/3$. That set is sparse, with $O(\log N)$ insertions up to position $N$. Moreover, Lemma~6 of Mol, Rampersad and Shallit \cite{MRS} already does most of the work for the constant four, and a bounded flank follows from the structure theorem of Karhum\"aki and Shallit \cite{KS} (Section~\ref{sec:strict}). What we add is the number four in Theorem~\ref{strict}, and Theorem~\ref{main}: positive density with every subset allowed, and narrow bounds on both densities. Section~\ref{sec:prior} says more about earlier work, and how we know of it.
+
+\subsection*{The base word has to obey the rule} Without this condition Theorem~\ref{strict} is false at every depth: remove a letter from the middle of a long strictly legal word and put it back. For instance $\w{0010010010}$ is not even legal, but it becomes strictly legal if a $\w1$ is inserted in the middle.
+
+\subsection*{Kind of proof} The arguments by hand reduce both theorems to finite computations, which are stated as Lemma~\ref{ten}, the check of two short prefixes in Section~\ref{sec:strict}, the facts \F1 to \F5 and Proposition~\ref{cert}. Each was done with at least two programs. Nothing has been checked in Lean or another proof assistant. Section~\ref{sec:check} says what was checked, and by whom.
+
+\section{The strict rule: at most four letters on one side}\label{sec:strict}
+\begin{lemma}[finite computation]\label{ten}
+There are $48$ strictly legal words of length ten. Inserting any bit in the middle of any of them gives a word that is not strictly legal.
+\end{lemma}
+\begin{proof}
+A program tries all $1024$ words. For $44$ of the $48$ words no computation is needed here. They are overlap-free, that is, no factor has length $2p+1$ and period $p$, and for overlap-free words the claim is Lemma~6 of Mol, Rampersad and Shallit \cite{MRS}. The other four are
+\[
+ \w{0011001101},\quad\w{1011001100},\quad\w{1100110010},\quad\w{0100110011}.
+\]
+The second is the reversal of the first, and the last two arise by exchanging $\w0$ and $\w1$. In the first, a new $\w0$ in the middle gives $\w{000}$ and a new $\w1$ gives $\w{10101}$, with exponents $3$ and $5/2$. By symmetry this settles all four.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{strict}]
+Factors of strictly legal words are strictly legal. If $|x|,|y|\ge5$, then the last five letters of $x$ and the first five of $y$ contradict Lemma~\ref{ten}.
+
+For the examples let $T=\w{0110100110010110}\ldots$ be the Thue--Morse word, the fixed point of $\mu$ with $\mu(\w0)=\w{01}$ and $\mu(\w1)=\w{10}$. By a theorem of Thue \cite{Thue} it is overlap-free. Consider
+\[
+ \w{001}T=\w{0010}\,\w{11010011}\ldots\qquad\text{and}\qquad \w{0010}T=\w{0010}\,\w0\,\w{11010011}\ldots
+\]
+The second arises from the first by inserting $\w0$ after four letters. We show that both are strictly legal. Let $\delta$ be $\w{001}$ or $\w{0010}$, and suppose that a factor of $\delta T$ has length $\ce{7p/3}$ and period $p$. At most $|\delta|$ of its letters lie in $\delta$, and the others form a factor of $T$ with period $p$. This has at most $2p$ letters, so $\ce{7p/3}\le2p+|\delta|$ and $p\le3|\delta|$. The factor is not contained in $T$, so it starts in $\delta$ and lies in the first $|\delta|+7|\delta|$ letters of $\delta T$. These are $24$ or $32$ letters, and a direct check of both prefixes finds no such factor. For $n\ge8$ take the prefix of length $n$ of $\w{001}T$.
+\end{proof}
+
+\begin{remark}
+\emph{Gaps and words.} In these examples the new $\w0$ stands next to an old $\w0$, so gap $3$ gives the same word as gap $4$. This is always so. A finite check of the lengths $8$ and $9$ shows: if $\min(|x|,|y|)=4$ in Theorem~\ref{strict}, then the new bit doubles a run of length one that is one of the four letters. So \emph{four} is the exact number for gaps, and every new word can be obtained at a gap with at most \emph{three} letters on one side.
+\end{remark}
+
+\begin{remark}
+\emph{A bounded flank without computation.} Karhum\"aki and Shallit \cite{KS} show that every strictly legal word has the form $u\mu(v)u'$ with $|u|,|u'|\le2$. Suppose that $xy$ and $xay$ are strictly legal with $|x|,|y|\ge7$. A strictly legal word of length five contains $\w{00}$ or $\w{11}$. So such a pair occurs among the last five letters of $x$, and another one among the first five of $y$. In both words the pairs lie inside the part $\mu(v)$. There a pair of equal letters is never a block $\mu(c)$, so it starts at the second letter of a block. Therefore the starting positions of the two pairs have the same parity in $xy$, and also in $xay$. But the insertion moves the second pair by one place, a contradiction. So $\min(|x|,|y|)\le6$.
+\end{remark}
+
+\section{Limits exist}\label{sec:limits}
+From now on we use the rule of Theorem~\ref{main}. The Thue--Morse word shows that there are legal words of every length, so $M_\I$ and $M_\Sg$ are defined.
+
+\begin{lemma}\label{sub}
+For $X\in\{\I,\Sg\}$ put $F_X(n)=M_X(n+1)$, the maximum over words with $n\ge0$ internal gaps. Then $F_X(m+n)\le F_X(m)+F_X(n)$. Hence $D_X=\lim M_X(n)/n$ exists, and $M_X(n)\ge D_X\,(n-1)$ for every $n\ge1$.
+\end{lemma}
+\begin{proof}
+A word with $m+n$ internal gaps has a prefix with $m$ and a suffix with $n$ internal gaps that share one letter. Each internal gap of the word is internal in exactly one of them. If a set of insertions gives a legal word, then the insertions inside the prefix alone, or inside the suffix alone, also give legal words, because these are factors of the edited word in which the other insertions are left out. For $\I$ this uses that every subset is allowed. For $\Sg$ there is only one insertion at a time. This proves the inequality. By Fekete's lemma, $F_X(n)/n$ converges to $\inf_{n\ge1}F_X(n)/n$. So $D_X$ exists and $F_X(n)\ge D_Xn$.
+\end{proof}
+
+Therefore the lower bounds in \eqref{mainbounds} follow for \emph{every} $n$ as soon as we know $D_\I\ge1/10$ and $D_\Sg\ge16/59$. For this it suffices to give good words of arbitrarily large lengths.
+
+\section{The lower bounds}\label{sec:lower}
+The words are built in two steps. An infinite word over a small alphabet gives the order of blocks, and each block is a binary word with marked runs.
+
+\subsection*{Two sources}
+Let $U$ and $V$ be the fixed points that start with $0$ of the substitutions
+\[
+ f:\ 0\mapsto012,\quad1\mapsto02,\quad2\mapsto1\qquad\text{and}\qquad h:\ 0\mapsto001,\quad1\mapsto00111 .
+\]
+So $U=012021012102\ldots$ and $V=00100100111\ldots$ The word $U$ is a classical one, the ternary Thue--Morse word. It is squarefree by a theorem of Thue \cite{Thue}, that is, it has no factor $xx$ with $x$ nonempty.
+
+\begin{lemma}\label{U}
+$U$ is squarefree. If all letters $1$ are erased from $U$, the letters $0$ and $2$ alternate.
+\end{lemma}
+\begin{proof}
+Without the letters $1$, the images under $f$ are $02$, $02$ and the empty word. Since $U=f(U)$, this gives the alternation. Let $\gamma(0)=\w{011}$, $\gamma(1)=\w{01}$, $\gamma(2)=\w0$. Then $\gamma(f(c))=\mu(\gamma(c))$ for each letter $c$: both sides are $\w{011010}$, $\w{0110}$, $\w{01}$ for $c=0,1,2$. So $\gamma(U)$ is a fixed point of $\mu$ that starts with $\w0$, and $\gamma(U)=T$. If $U$ had a square $xx$, followed by a letter $c$, then $T$ would contain $\gamma(x)\gamma(x)\w0$, because all images start with $\w0$. This is a factor of length $2p+1$ with period $p=|\gamma(x)|$, but $T$ is overlap-free.
+\end{proof}
+
+\begin{lemma}\label{V}
+$V$ has no factor $xx$ with $|x|$ positive and even.
+\end{lemma}
+(The word $V$ contains $111$, so squares with $|x|$ odd do occur.)
+\begin{proof}
+For $|x|\le8$ this is part of the finite check \F1 below. Suppose that there is such a square, and take one with the least even length $e=|x|\ge10$. Every factor of $V$ is contained in some $h^j(0)$. Since $V=h^j(V)$ and $V$ contains infinitely many letters $0$, every factor occurs arbitrarily far to the right. So we may assume that the square starts at a position $i\ge5e$ of $V=V_0V_1V_2\cdots$. This means that $V_j=V_{j+e}$ for $i\le j<i+e$.
+
+\emph{Going back one step.} Let $s_m$ be the position where the image $h(V_m)$ starts in $V=h(V)$. The word $\w{00}$ occurs in $V$ exactly at the positions $s_m$, and consecutive ones differ by $3$ or $5$. So some $m$ satisfies $i\le s_m$ and $s_m+1<i+e$. Then $\w{00}$ also occurs at $s_m+e$, so $s_m+e=s_{m+k}$ for some $k>0$. The number $e$ is the sum of $k$ odd lengths, each at least $3$. So $k$ is even and $k<e$. Also $m\ge i/5\ge e>k$.
+
+\emph{Extending.} Let $a\le m\le b$ be such that $V_j=V_{j+k}$ for $a\le j<b$, with $b-a$ as large as possible ($a=b=m$ is allowed). Put $\ell=b-a$ and $u=V_a\cdots V_{b-1}$. If $\ell\ge k$, then $V$ has a square with $|x|=k$, which contradicts the choice of $e$. So $\ell<k$, and $a>m-k>0$. Hence there are mismatches on both sides: $V_{a-1}\ne V_{a-1+k}$ and $V_b\ne V_{b+k}$. Now compare $V$ with itself at distance $e$ around $s_m$. We have $s_{j+k}=s_j+e$ for $a\le j\le b$. To the left of $s_a$ and $s_{a+k}$ stand the two different images, $001$ and $00111$. They agree in the last letter and differ in the one before. To the right of $s_b$ and $s_{b+k}$ stand $001$, followed by a $0$ from the next image, and $00111$. They agree in three letters and then differ. So the stretch around $s_m$ on which $V$ agrees with itself at distance $e$ has exactly $|h(u)|+4$ letters. It contains the positions $i,\dots,i+e-1$. Therefore
+\[
+ e\le|h(u)|+4 .
+\]
+
+\emph{The remaining case.} On the other hand $e=s_{a+k}-s_a=|h(u)|+|h(y)|$ with $y=V_b\cdots V_{a+k-1}$, which is nonempty. From $|h(y)|\le4$ we get $y=0$. So $k=\ell+1$ and $V_b=V_{a-1+k}=0$. The two mismatches give $V_{a-1}=1$ and $V_{b+k}=1$. Thus $V$ contains
+\[
+ 1\,u\,0\,u\,1,\qquad |u|=k-1\ge1 .
+\]
+All images start with $00$ and end with $1$, so the letters $0$ in $V$ occur in runs of exactly two. If $u$ starts with $0$, then the first $u$, which stands after $1$, must continue with a second $0$, and the second $u$, which stands after $0$, must continue with $1$. This is a contradiction, also for $u=0$, where three letters $0$ would be adjacent. If $u$ ends with $0$, the same argument works from right to left. If $u$ starts and ends with $1$, the $0$ in the middle is isolated.
+\end{proof}
+
+\subsection*{Five blocks}
+A \emph{run} is a maximal block of equal letters. We write a binary word as the list of its run lengths. Runs alternate between $\w0$ and $\w1$. The symbol $3$ stands for a run of length one that \emph{may be doubled}. Table~\ref{blocks} gives three blocks $B_0,B_1,B_2$ for $\I$ and two blocks $C_0,C_1$ for $\Sg$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}c>{\ttfamily}lrrr@{}}
+\toprule
+block&\normalfont list of runs&runs&letters&symbols $3$\\
+\midrule
+$B_0$&1122213211231221321122211231221321122213211231222&49&72&7\\
+$B_1$&112312213211231222&18&26&3\\
+$B_2$&1122211231221321123122211231221321122213211231222&49&72&7\\\addlinespace
+$C_0$&13231221221323122213211231222&29&43&6\\
+$C_1$&132312212213231222132112312221321123122213211231222&51&75&10\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The blocks. The letters are counted with every $3$ as a run of length one. No block begins or ends with a $3$, and no two symbols $3$ are adjacent.}\label{blocks}
+\end{table}
+
+Let $\mathcal B$ be the binary word whose runs are given by $B_{U_0}B_{U_1}B_{U_2}\cdots$, and $\mathcal C$ the one given by $C_{V_0}C_{V_1}C_{V_2}\cdots$, both starting with the letter $\w0$. The bits continue to alternate where two blocks meet. For example, if $B_1$ starts with $\w0$, it stands for the word
+\[
+ \w{0\;1\;00\;\hat1\;0\;11\;00\;1\;\hat0\;11\;0\;1\;00\;\hat1\;0\;11\;00\;11},
+\]
+where a hat marks the runs that may be doubled. Doubling a run is the insertion of one letter. For $\I$ we use the gap in front of each symbol $3$, so there is one gap for each of them. For $\Sg$ we use the gaps in front of it and behind it, two for each symbol $3$. By the last line of the caption all these gaps are internal and distinct.
+
+\begin{proposition}\label{constr}
+Every word that arises from $\mathcal B$ by doubling any set of runs marked $3$ is legal. Every word that arises from $\mathcal C$ by doubling at most one run marked $3$ is legal.
+\end{proposition}
+
+\begin{proof}[The lower bounds in Theorem~\ref{main}, given Proposition~\ref{constr}]
+The word $f(0)=012$ has each letter once, and the three images together contain each letter twice. So $f^j(0)$ contains each letter equally often for $j\ge1$, say $q$ times. The corresponding prefix of $\mathcal B$ has $(72+26+72)q=170q$ letters and $(7+3+7)q=17q$ usable gaps, so $D_\I\ge1/10$.
+In $h^j(0)$ the letter $0$ occurs exactly once more than the letter $1$, since this holds for $j=0$, and the images of $0$ and $1$ have the excess $1$ and $-1$. With $q$ letters $0$ the prefix of $\mathcal C$ has $43q+75(q-1)$ letters and $2(6q+10(q-1))$ usable gaps, so $D_\Sg\ge32/118=16/59$. Lemma~\ref{sub} gives the bounds for each $n$.
+\end{proof}
+
+In $\mathcal B$ different sets of doubled runs give different words, since the lists of run lengths differ. The two gaps at one symbol $3$ in $\mathcal C$ give the same word. Two marks in $\mathcal C$ cannot be used together in general, so the two constructions are really different.
+
+\subsection*{The finite facts}
+We treat both constructions together, with the following parameters.
+\begin{center}\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+&source&length $k$&factors&radius $r$&bound $C$&\\
+\midrule
+$\I$&$U$, blocks $B_c$&$9$&$28$&$14$&$48$&\\
+$\Sg$&$V$, blocks $C_c$&$18$&$29$&$39$&$120$&\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Editing} means doubling any set of marked runs in $\mathcal B$, or at most one marked run in $\mathcal C$. A \emph{window} is a list of $2r+1$ consecutive symbols. The \emph{label} of a symbol in $\mathcal B$ or $\mathcal C$ is the pair consisting of the source letter modulo $2$ and the place of the symbol inside its block. So in $\mathcal B$ corresponding places in $B_0$ and $B_2$ have the same label.
+\begin{enumerate}
+\item[\F1] The source has exactly $28$, respectively $29$, factors of length $k$. In $V$ none of them begins with a square $xx$ with $|x|\in\{2,4,6,8\}$.
+\item[\F2] For each of these factors the images of its middle $k-2$ letters have together more than $7C$ letters and more than $2r+1$ runs. The least number of letters is $366$, respectively $880$.
+\item[\F3] Every window has at most $C$ letters, also after editing.
+\item[\F4] If two windows have different labels at their central symbols, then for $\I$ there is a place where one has the symbol $1$ and the other $2$. For $\Sg$ the lists of run lengths before editing differ in at least two places.
+\item[\F5] The image of each factor of length $k$ is legal, after every editing.
+\end{enumerate}
+For \F1 a program collects the factors of length $k$ of an iterate of $0$ and adds those of the images of the collected factors until nothing new appears. This finds all of them: images are nonempty, so a factor of length $k$ in an image comes from at most $k$ source letters. By \F2 a window meets at most $k$ blocks. So \F3 and \F4 cover all windows of $\mathcal B$ and $\mathcal C$ if they are checked inside the images of the listed factors. There are $129$ different windows for $\I$ and $138$ for $\Sg$.
+
+For $\Sg$ the fact \F5 is a direct test of $4209$ words. For $\I$ the image of a factor of length nine has up to $55$ marks, so trying all subsets is out of the question. The following lemma replaces them by a small number of cases.
+
+\begin{lemma}\label{test}
+Let $\sigma_0\cdots\sigma_{N-1}$ be a list of symbols from $\{1,2,3\}$. Suppose that for some choice of doubled runs the word has a factor of exponent greater than $7/3$. Then there are an even $d\ge2$, a number $m$ with $2d+1\le m\le3d+1$, a list of $m$ consecutive symbols $\tau_0,\dots,\tau_{m-1}$, and lengths $b_0,\dots,b_{d-1}\in\{1,2\}$ with the following properties. For $0<j<m-1$ the symbol $\tau_j$ is $3$ or equal to $b_{j\bmod d}$. And
+\begin{equation}\label{score}
+ 3\sum_{j=0}^{m-1}\ell_j>7\sum_{j=0}^{d-1}b_j,
+\end{equation}
+where $\ell_j=b_{j\bmod d}$ for $0<j<m-1$, while for the two end runs $\ell_j=1$ if $\tau_j=1$ and $\ell_j=b_{j\bmod d}$ otherwise.
+\end{lemma}
+\begin{proof}
+Let $z=z_0\cdots z_{L-1}$ be a factor with period $p$ and $L=\fl{7p/3}+1$. All runs have length at most two, so $p\ge2$, and then $2p<L\le3p$. Continue $z$ periodically. Three consecutive letters of the continuation already occur in $z$, up to a shift by a multiple of $p$, because $L\ge p+2$. So all runs of the continuation have length one or two. Let $d$ be the number of changes of letter from $z_i$ to $z_{i+1}$ with $0\le i<p$. Since $z_p=z_0$, it is even, and $d\ge2$ because $z$ is not constant. There are $2d$ changes between $z_0$ and $z_{2p}$, and at most $3d$ in $z$. So $z$ meets $m$ runs with $2d+1\le m\le3d+1$. Let $b_0,\dots,b_{d-1}$ be the lengths of $d$ consecutive runs of the continuation, starting with the run of $z_0$. Then $\sum b_j=p$. The inner runs of $z$ are complete and have the lengths $b_{j\bmod d}$. The two end runs may be cut off, so in $z$ they have at most $\ell_j$ letters. Hence $\sum\ell_j\ge L>7p/3$.
+\end{proof}
+
+(The converse is also true, but it is not needed.) For given $d$ and $\tau$, the greatest value of the left side minus the right side of \eqref{score} is a sum over the residues $j$ modulo $d$, and for each residue there are only the two choices $b_j=1,2$. So the test is fast and uses only small integers. One program does exactly this. A second one tabulates the greatest value of $\sum\ell_j$ for each value of $\sum b_j$, and was compared with a trial of all subsets for all lists of at most eight symbols.
+
+\subsection*{From the finite facts to all lengths}
+\begin{proof}[Proof of Proposition~\ref{constr}]
+Suppose that an edited word $\mathcal E$ contains a factor $z=z_0\cdots z_{L-1}$ with period $p$ and $L=\fl{7p/3}+1$.
+
+\emph{Short periods.} Let $p<3C$. Then $L\le7C$. If $z$ met more than $k$ blocks, it would contain the complete images of the middle $k-2$ letters of a factor of length $k$ of the source. This contradicts \F2, since editing only adds letters. So $z$ lies in the edited image of a factor of length $k$ of the source. This contradicts \F5. (If that image starts with $\w1$, exchange the two letters.)
+
+\emph{Long periods.} Let $p\ge3C$. We have $z_i=z_{i+p}$ for $0\le i<L-p$, and
+\begin{equation}\label{room}
+ L-p=\fl{4p/3}+1\ge p+C+1 .
+\end{equation}
+Define $d$ as in the proof of Lemma~\ref{test}. It is even, and $p\le2d$ because all runs have at most two letters. Let $q_0<q_1<q_2<\cdots$ be the positions $i\ge1$ in $z$ at which a new run starts, that is, $z_{i-1}\ne z_i$. By periodicity $q_{j+d}=q_j+p$ as long as $q_j<L-p$. In particular $q_d=q_0+p$. The first $q_0$ letters of $z$ appear again just before position $q_d$. So the $q_0$ letters of $z$ before $q_d$ and the $2r$ runs from $q_d$ on lie in $2r+1$ consecutive runs of $\mathcal E$. By \F3
+\[
+ q_0+(q_{d+2r}-q_d)\le C,\qquad\text{so}\qquad q_{d+2r}\le p+C<L-p .
+\]
+Therefore all runs that start at $q_0,\dots,q_{d+2r-1}$ are complete, and they are repeated at distance $p$. Let $R_j$ be the length of the run that starts at $q_j$. Then (see Figure~\ref{fig:sync})
+\begin{equation}\label{twolists}
+ R_j=R_{j+d}\qquad\text{for }0\le j<d+2r .
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.88cm,y=.8cm]
+\draw[thick] (0,0) rectangle (14,.55);
+\fill[black!18] (.3,0) rectangle (7.3,.55);
+\foreach \x in {.3,6.3,7.3,12.3,13.3}{\draw[thick] (\x,0)--(\x,.55);}
+\draw[thick] (0,0) rectangle (14,.55);
+\node at (3.3,.27) {\small $d$ runs};\node at (6.8,.27) {\small $2r$};
+\node at (9.8,.27) {\small $d$ runs};\node at (12.8,.27) {\small $2r$};
+\node[above] at (.3,.55) {\small $q_0$};
+\node[above] at (6.3,.55) {\small $q_d$};
+\node[above] at (7.3,.55) {\small $q_{d+2r}$};
+\node[above] at (12.3,.55) {\small $q_{2d}$};
+\node[above] at (13.35,.55) {\small $q_{2d+2r}$};
+\draw[<->] (.3,-.3)--(6.3,-.3) node[midway,below]{\small $p$};
+\draw[<->] (6.3,-.3)--(12.3,-.3) node[midway,below]{\small $p$};
+\node[left] at (0,.27) {\small $z$};
+\end{tikzpicture}
+\caption{A long factor $z$ with period $p$ (not to scale). The shaded list of $d+2r$ complete runs is repeated $d$ runs later. A window needs $r$ runs on each side of its centre, so the labels of $d$ consecutive centres are repeated.}\label{fig:sync}
+\end{figure}
+
+\emph{Equal labels.} For $0\le t<d$ compare the window $R_t,\dots,R_{t+2r}$ with the window $d$ runs later. By \eqref{twolists} the lists of edited run lengths are equal. For $\I$, a symbol $1$ or $2$ keeps its length under editing, so by \F4 the central labels are equal. For $\Sg$, note that $d\ge p/2\ge3C/2>2r$. So the two windows are disjoint, and the single edit changes at most one run in one of them. Before editing the lists differ in at most one place, and by \F4 the central labels are equal again. Number the symbols of $\mathcal B$ or $\mathcal C$ such that the run at $q_r$ has the number $A$, and let $\lambda_j$ be the label of symbol $j$. We have shown
+\begin{equation}\label{labels}
+ \lambda_j=\lambda_{j+d}\qquad\text{for }A\le j<A+d .
+\end{equation}
+
+\emph{A repetition in the source.} The symbols $A$ and $A+d$ have the same place $o$ in their blocks. So these blocks start at the numbers $A-o$ and $A-o+d$. Let $c_1,\dots,c_a$ with $a\ge1$ be the source letters of the blocks from the first one up to, but not including, the second. These blocks have together exactly $d$ runs. Now look at the block starts, which are the labels with place $0$. By \eqref{labels} the block starts among the numbers $A,\dots,A+d-1$ are repeated $d$ later, with the same source letters modulo $2$. If $o=0$, these are the starts of the blocks of $c_1,\dots,c_a$. If $o>0$, the first of these starts is missing and that of the block of $A+d$ is there instead. In both cases there are $a$ of them. So the source has $2a$ consecutive letters $x_1\cdots x_a\,y_1\cdots y_a$ with $x_j\equiv y_j\pmod2$, where $x_1\cdots x_a$ is $c_1\cdots c_a$ or $c_2\cdots c_{a+1}$, and $c_{a+1}\equiv c_1\pmod2$.
+
+\emph{Conclusion for $\Sg$.} The source letters are $0$ and $1$, so $x_1\cdots x_a=y_1\cdots y_a$, and $V$ contains a square. Both blocks $C_0,C_1$ have an odd number of runs, and $a$ of them have $d$ runs together. As $d$ is even, $a$ is even. This contradicts Lemma~\ref{V}.
+
+\emph{Conclusion for $\I$.} The letters $x_j$ and $y_j$ are both $1$ or both in $\{0,2\}$. The blocks $B_0,B_2$ have an odd number of runs, and $B_1$ has an even number. As $d$ is even, an even number of the letters $c_1,\dots,c_a$ are in $\{0,2\}$, and because of $c_{a+1}\equiv c_1$ the same holds for $x_1,\dots,x_a$. By Lemma~\ref{U} the letters $0$ and $2$ alternate in $U$ when the letters $1$ are left out. After an even number of them the alternation is in the same phase again. So $x_j=y_j$ for all $j$, and $U$ contains a square. This contradicts Lemma~\ref{U}.
+\end{proof}
+
+The two different ways to conclude are the reason for the two sources. The parity of the number of runs gives information that no window can see.
+
+\section{The upper bounds}\label{sec:upper}
+We now show that no legal word can do much better. Every legal word, with its marks, is read as a path in a finite graph. The graph checks only some necessary conditions, so it may accept too much, but never too little. An upper bound for all paths is then a list of integers that anybody can test.
+
+\subsection*{Tokens} Let $w$ be a legal word. No letter occurs three times in a row, since $\w{000}$ and $\w{111}$ have exponent $3$. This also holds after an insertion. So an insertion at an internal gap is of one of two kinds. Between two different letters the new bit equals one of them, and it doubles a run of length one. Between two equal letters $cc$ the new bit is the other letter $\bar c$, and the run of length two is split into $c\bar cc$.
+
+Suppose that gaps with bits are marked as in $\I$ or $\Sg$. For $\Sg$ we choose one possible bit for each gap that accepts one. We read $w$ run by run and write one \emph{token} for each run.
+\begin{center}\small
+\begin{tabular}{@{}cclcc@{}}
+\toprule
+token&run&meaning&credit for $\I$&credit for $\Sg$\\
+\midrule
+$1$&$c$&not marked&$0$&$0$\\
+$2$&$cc$&not marked&$0$&$0$\\
+$3$&$c$&marked, becomes $cc$&$1$&$2$\\
+$4$&$cc$&marked, becomes $c\bar cc$&$1$&$1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{lemma}\label{credit}
+The sum of the credits is at least the number of marked gaps.
+\end{lemma}
+\begin{proof}
+Each marked gap belongs to exactly one run, the one that is doubled or split by the prescribed bit. A run of length two has one inner gap. A run of length one can be doubled at its two ends only, which gives at most two gaps. For $\I$ it is at most one gap, since both insertions together would give $ccc$.
+\end{proof}
+For $\I$, inserting the bits at a subset of the marked gaps means to replace the corresponding runs, and all words obtained in this way are legal. For $\Sg$ the word $w$ and each word with one replacement are legal.
+
+\subsection*{Forbidden patterns} The graph uses two lists for each of the two problems.
+\begin{itemize}
+\item \emph{Bit words} (\file{words\_I.txt}, \file{words\_S.txt}; $200$ and $196$ lines). Each has exponent greater than $7/3$. So it occurs neither in $w$ nor in any of the edited words. Examples are $\w{000}$ and $\w{00100100}$.
+\item \emph{Run lists} (\file{runs\_I.txt}, \file{runs\_S.txt}; $82$ and $35$ lines). A line contains five entries $s,u,l,r,p$. The claim is that the token list $s\in\{1,2,3\}^*$ does not occur in the token list of $w$. The other entries are the reason: $u$ arises from $s$ by replacing each $3$ by $1$ or $2$, that is, by leaving or doubling the run. For $\Sg$ at most one $3$ is replaced by $2$. If we expand $u$ into a binary word and remove $l$ letters on the left and $r$ on the right, the rest has period $p$, and its length divided by $p$ is greater than $7/3$. If $s$ occurred, this word would be a factor of $w$ or of a word that must be legal.
+\end{itemize}
+For example, the first line of \file{runs\_I.txt} has a list $s$ of $42$ tokens and $l=r=0$, $p=27$. Its $u$ has $64$ letters, and $64/27>7/3$. Each line can be checked in this way without knowing where it comes from, and it does not matter whether the lists are complete. The smallest ratio in any line is $397/170$ for $\I$ and $1541/660$ for $\Sg$.
+
+\subsection*{The graph} A state contains (i) the bit of the next run, (ii) the longest suffix of the tokens read so far that is a proper prefix of a listed run list, (iii) the longest suffix of $w$ so far that is a proper prefix of a listed bit word, and (iv) the \emph{set} of the corresponding suffixes for the edited words. The set (iv) grows by editing: when the token $3$ or $4$ is read, the replaced run is appended to $w$ and, for $\I$, also to every edited word so far. The original run is appended to $w$ and to every edited word. A transition is rejected if a listed pattern is completed in any of these words. The suffixes (iii) and (iv) decide whether a pattern is completed later, so equal suffixes can be merged. An edited word with the same suffix as $w$ can be dropped, since the same tests are made for $w$. We start with the empty word and, by exchanging the letters if necessary, with the bit $\w0$. By induction over the runs, the token list of every legal word with marks is a path in this graph.
+
+\begin{proposition}[finite computation]\label{cert}
+Take $(a,b,H)=(3,29,138)$ for $\I$ and $(a,b,H)=(376,1379,14720)$ for $\Sg$. There is a function $\varphi$ from the states to the integers $0,1,\dots,H$ such that for every transition from $v$ to $v'$ that reads a run with $t\in\{1,2\}$ letters and has credit $c$
+\begin{equation}\label{pot}
+ \varphi(v')\ge\varphi(v)+bc-at .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[The upper bounds in Theorem~\ref{main}]
+Let $w$ have length $n$ and let its path go from $v_0$ to $v_1$. Add \eqref{pot} along the path. With Lemma~\ref{credit} we get $bM_X(n)-an\le\varphi(v_1)-\varphi(v_0)\le H$ for an optimal word.
+\end{proof}
+
+The function $\varphi$ is found by starting with $0$ everywhere and raising values until \eqref{pot} holds. If this stops, all inequalities are tested once more. One program merges states of the suffix automaton with the same future and has $74\,003$ states for $\I$ and $79\,611$ for $\Sg$. A second program does not merge, also keeps the edited words with the same suffix as $w$, has $102\,246$ and $120\,358$ states, and works backwards. Its function bounds the score of the rest of a path and has the same greatest value $H$. A third program, by the first referee, keeps the suffixes as plain strings and has $74\,484$ and $80\,349$ states.
+
+\subsection*{The limit of these lists} The files \file{cycle\_I.txt} and \file{cycle\_S.txt} contain token lists that can be read again and again in the graphs. Their credit per letter is exactly $3/29$ and $376/1379$. So these numbers are the exact answers for the two graphs, and a better upper bound needs further forbidden patterns. The cycles do not give good legal words. A legal word cannot contain the same block three times in a row.
+
+\section{Larger caps, and small lengths}\label{sec:caps}
+\subsection*{Caps between $7/3$ and $5/2$} For a real number $\beta\ge7/3$ let $M_X(n,\beta)$ be the same maximum when exactly the exponents greater than $\beta$ are forbidden, and let $D_X(\beta)$ be its limit. Lemma~\ref{sub} holds without change. The function $D_X$ is nondecreasing: a word or a set of gaps that is allowed for $\beta$ is allowed for every larger cap. So the lower bounds $1/10$ and $16/59$ hold for all $\beta\ge7/3$. If all listed patterns have exponent at least $\beta_0$, then the upper bound holds for all $\beta<\beta_0$, as long as $\beta_0\le3$, because the tokens need only that $\w{000}$ and $\w{111}$ are forbidden. We go up to $\beta_0=5/2$. Leaving out patterns with small exponents gives Table~\ref{caps}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lc@{\qquad\qquad}lc@{}}
+\toprule
+\multicolumn{2}{@{}l}{all subsets, $\I$}&\multicolumn{2}{@{}l}{single gaps, $\Sg$}\\
+$\beta<\beta_0$&$D_\I(\beta)\le$&$\beta<\beta_0$&$D_\Sg(\beta)\le$\\
+\midrule
+$397/170=2.3352\ldots$&$3/29=0.1034\ldots$&$1541/660=2.3348\ldots$&$376/1379=0.2726\ldots$\\
+$61/26=2.3461\ldots$&$4/37=0.1081\ldots$&$33/14=2.3571\ldots$&$12/43=0.2790\ldots$\\
+$12/5=2.4$&$3/26=0.1153\ldots$&$12/5=2.4$&$8/27=0.2962\ldots$\\
+$17/7=2.4285\ldots$&$1/7=0.1428\ldots$&$17/7=2.4285\ldots$&$1/3=0.3333\ldots$\\
+$5/2=2.5$&$1/6=0.1666\ldots$&$5/2=2.5$&$4/11=0.3636\ldots$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Upper bounds for all caps $7/3\le\beta<\beta_0$. The first line uses both lists. The others use only the bit words with exponent at least $\beta_0$.}\label{caps}
+\end{table}
+
+These are steps of our \emph{bounds}. We do not know whether $D_\I$ or $D_\Sg$ is constant on an interval to the right of $7/3$, or where they jump. What can be said by hand is that both functions are continuous from the right. For fixed $n$ only finitely many exponents occur in words of length at most $2n$, so $\beta\mapsto M_X(n,\beta)$ is a step function that is constant on some interval $[\beta,\beta+\varepsilon)$. Given $\eta>0$, choose $n\ge2$ with $M_X(n,\beta)/(n-1)<D_X(\beta)+\eta$. Then also $D_X(\beta')\le M_X(n,\beta')/(n-1)<D_X(\beta)+\eta$ for all $\beta'$ slightly above $\beta$.
+
+At $7/3$ there is a jump from the left. If the exponents greater than or equal to $7/3$ are forbidden, the limit is $0$ by Theorem~\ref{strict}.
+
+\subsection*{Small lengths} Table~\ref{small} lists the exact maxima for $n\le46$, computed from the definitions without any theory. They are not used in the proofs. The values for $n\le10$ were found with two programs in the repository and the others with one, the first referee's. The second referee computed all of them again and got the same values. They are still far from the asymptotic slope, because the ends of a word allow more insertions. The functions are not monotone. For example, $M_\I(12)=5$ and $M_\I(13)=4$.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}rr@{\quad}*{12}{r}@{}}
+\toprule
+$n$&&$+0$&$+1$&$+2$&$+3$&$+4$&$+5$&$+6$&$+7$&$+8$&$+9$&$+10$&$+11$\\
+\midrule
+1&$M_\I$&0&1&2&3&3&3&4&4&4&4&4&5\\
+&$M_\Sg$&0&1&2&3&3&4&5&6&5&6&6&7\\\addlinespace
+13&$M_\I$&4&4&4&5&5&5&5&5&5&6&6&6\\
+&$M_\Sg$&7&7&7&7&7&8&9&10&9&10&10&10\\\addlinespace
+25&$M_\I$&6&6&6&6&6&7&7&7&7&7&7&7\\
+&$M_\Sg$&11&11&11&11&11&12&12&12&13&13&14&14\\\addlinespace
+37&$M_\I$&7&8&8&8&7&8&8&8&8&8&&\\
+&$M_\Sg$&14&14&14&15&15&15&15&15&16&17&&\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact values of $M_\I(n)$ and $M_\Sg(n)$ for $n\le46$.}\label{small}
+\end{table}
+
+\section{How it was checked}\label{sec:check}
+A first AI referee checked the notes behind this paper step by step, with programs written before looking at ours. It found the mathematics correct and asked for corrections of credit and wording, which are made here. The most important one was the credit to Zixuan He. The present text differs from the notes in some places: the examples of every length in Theorem~\ref{strict}, both remarks in Section~\ref{sec:strict} and the proof of Lemma~\ref{sub} are new, and other steps were written out again. A second AI referee then read the present text line by line and tested it with programs of its own, which are not in the repository. It found no error in the proofs and asked for corrections of wording, which are made here. Nothing has been checked in Lean, and no human expert has reviewed the work.
+
+The repository contains the programs, the data and the saved output.
+\begin{itemize}
+\item \emph{Lemma~\ref{ten} and Theorem~\ref{strict}:} the enumeration was done by three programs. The two prefixes are checked by \file{flank.py} and \file{brute.py}. The lengths $8$ and $9$ and the factorization of \cite{KS}, which are used only in the remarks, are checked by \file{flank.py}. The second referee confirmed both remarks for all strictly legal words of length at most $34$.
+\item \emph{Facts \F1 to \F5:} \file{lower.py} and \file{verify.cpp} use different methods for \F5, as explained after Lemma~\ref{test}. The first referee's programs confirm all five facts. In addition they test two stretches of $\mathcal B$ with $19\,354$ runs each for all subsets, words of about $900\,000$ letters for selected subsets, and a word with $707\,872$ letters from $\mathcal C$, and find no violation. Of $48\,516$ pairs of marks in a stretch of $\mathcal C$, $269$ do give a violation. This confirms that $\mathcal C$ is good for single gaps only.
+\item \emph{Proposition~\ref{cert} and Table~\ref{caps}:} three programs, as described. They read the same lists, and each of them tests every line that it uses. The first referee also confirmed on all legal words of length at most $26$ that the graph accepts them with enough credit. For $\I$ this was done with one largest set of marks for each word. From lists that were generated independently, from the definition alone, the same referee got the bounds $3/26$ for $\I$ and $8/27$ for $\Sg$ for the cap $7/3$. The better bounds rest on our lists.
+\item \emph{Damaged data:} exchanged runs in a block, a wrong period, a legal word in the list of forbidden ones and a shortened cycle are noticed by both of our programs.
+\end{itemize}
+What has to be trusted is the argument by hand, the programs, Python and the C++ compiler. How the blocks, the lists and the cycles were found plays no role.
+
+\section{Earlier work}\label{sec:prior}
+\subsection*{Zixuan He} The closest work is the preprint \emph{The exact exponent $7/3$ under sparse least-frequency insertion into Thue--Morse} of 12 December 2026 \cite{He}. Our description comes from an AI audit of the literature that read the manuscript. It was not read again for this paper. According to the audit, Theorem~2 of that paper says that $xzy$ has a factor of exponent at least $7/3$ whenever $xy$ avoids such factors, $|z|=d>0$, and $x$ and $y$ have length at least $32d$. This contains the restriction to the ends in Theorem~\ref{strict} qualitatively, with $31$ in place of four, and also for blocks, about which we say nothing. Theorem~1 of that paper gives one prescribed infinite sequence of insertions into the Thue--Morse word with greatest exponent exactly $7/3$, with $O(\log N)$ insertions up to position $N$. The audit found no statement there about positive density or about arbitrary subsets. The version on Zenodo has been removed. The DataCite record remains, and the manuscript is still in the author's public catalogue on GitHub.
+
+\subsection*{Extremal words} Mol, Rampersad and Shallit \cite{MRS} study words into which \emph{no} letter can be inserted. Their Lemma~6 covers $44$ of the $48$ words in Lemma~\ref{ten}. It was compared with the arXiv version, arXiv:2006.10152, where it is Lemma~2.1. They show that for all caps from overlap-freeness up to $8/3$ there are arbitrarily long words without any allowed insertion, and they conjecture that there are none for large caps. We ask for the other extreme, words with as many insertions as possible, and our results say nothing about this conjecture.
+
+\subsection*{The number $7/3$} Karhum\"aki and Shallit \cite[Theorems 6, 7 and 11, numbered as in the arXiv version]{KS} describe the structure of strictly legal words and show that the number of words of length $n$ grows polynomially for the strict rule and exponentially if exponent $7/3$ is allowed. So a change of behaviour at $7/3$ was to be expected. A large number of words does not by itself give many insertions into one word, and their exponential family uses exchanges of images of equal length. As shown in Section~\ref{sec:strict}, their factorization already gives a bounded flank. The three theorems were compared with the arXiv version: Theorem~6 is the factorization, Theorem~7 the polynomial bound for all caps up to $7/3$, and Theorem~11 the exponential growth. The factorization was also confirmed by program for all strictly legal words of length at most $14$.
+
+\subsection*{Methods} That long repetitions in an image come from repetitions in the source, once windows are recognizable, is a standard idea. See Ochem \cite{Ochem} and Lemma~23 of \cite{MRS} for blocks of equal length. Here the lengths differ, also through the insertions. The companion paper \cite{sq} determines the density of single insertions for squarefree words over three letters. It has the same plan, with a substitution for the lower bound and a weighted finite search for the upper bound. There the two bounds meet, and here they do not.
+
+\subsection*{Novelty} AI sessions searched arXiv, zbMATH Open, DataCite, Zenodo, OEIS, citation lists, and public lists of open problems and of AI-assisted results on 22 December 2026. They found no earlier bound on $D_\I$ or $D_\Sg$, and no earlier family of insertions of positive density at this exponent for which all subsets are allowed. These searches have limits. Some services refused or limited the queries, one long list of hits was read only in part, and work that is not indexed can be missed. The search made during the work did not find \cite{He}. Only the later audit did. That nothing was found does not prove priority.
+
+\section{Open questions}\label{sec:open}
+\begin{itemize}
+\item What are $D_\I$ and $D_\Sg$ exactly? The gaps between our bounds are $1/290$ and $120/81361<0.0015$.
+\item Are the two functions $D_X(\beta)$ constant on an interval to the right of $7/3$, and where are their jumps?
+\item How many different \emph{words} can arise by one insertion? Our construction for single gaps gives each word twice.
+\item Is there a proof of any of the upper bounds without a computer?
+\end{itemize}
+
+\subsection*{Use of AI} The question was found, and the proofs, programs and text were written, by AI systems under the direction of the author.
+
+\begin{thebibliography}{9}
+\bibitem{He} Zixuan He, \emph{The exact exponent $7/3$ under sparse least-frequency insertion into Thue--Morse}, preprint, 12 December 2026, DataCite record \href{https://api.datacite.org/dois/10.5281/zenodo.25117633}{10.5281/zenodo.25117633} (the Zenodo version was removed). Manuscript in the author's catalogue: \url{https://github.com/eli3360593302-hue/published-preprints}.
+\bibitem{KS} J. Karhum\"aki, J. Shallit, \emph{Polynomial versus exponential growth in repetition-free binary words}, J. Combin. Theory Ser. A \textbf{105} (2004), 335--347, \href{https://doi.org/10.1016/j.jcta.2003.12.004}{doi:10.1016/j.jcta.2003.12.004}, \href{https://arxiv.org/abs/math/0304095}{arXiv:math/0304095}.
+\bibitem{MRS} L. Mol, N. Rampersad, J. Shallit, \emph{Extremal overlap-free and extremal $\beta$-free binary words}, Electron. J. Combin. \textbf{27}(4) (2020), P4.42, \href{https://doi.org/10.37236/9703}{doi:10.37236/9703}, \href{https://arxiv.org/abs/2006.10152}{arXiv:2006.10152}.
+\bibitem{sq} F. Norris, \emph{The maximum density of squarefree insertions in ternary words}, draft, December 2026, \url{https://github.com/12fn/open-math-progress/tree/main/papers/squarefree-insertion-density}.
+\bibitem{Ochem} P. Ochem, \emph{A generator of morphisms for infinite words}, RAIRO Theoret. Inform. Appl. \textbf{40} (2006), 427--441.
+\bibitem{Thue} A. Thue, \emph{\"Uber die gegenseitige Lage gleicher Teile gewisser Zeichenreihen}, Norske Vid. Selsk. Skr. I. Mat. Nat. Kl. Christiania \textbf{1} (1912), 1--67.
+\end{thebibliography}
+\end{document}

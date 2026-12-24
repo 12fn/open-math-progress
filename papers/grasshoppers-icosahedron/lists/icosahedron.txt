@@ -1,0 +1,48 @@
+# icosahedron: start positions and jumps
+# p is the golden ratio (1 + sqrt 5)/2 and q = 1/p = p - 1
+# vertex NUMBER X Y Z
+vertex 0 0 1 p
+vertex 1 p 0 1
+vertex 2 1 p 0
+vertex 3 0 1 -p
+vertex 4 -p 0 1
+vertex 5 1 -p 0
+vertex 6 0 -1 p
+vertex 7 p 0 -1
+vertex 8 -1 p 0
+vertex 9 0 -1 -p
+vertex 10 -p 0 -1
+vertex 11 -1 -p 0
+# jump I J: grasshopper I jumps over grasshopper J
+jump 8 6
+jump 6 2
+jump 8 10
+jump 2 4
+jump 6 5
+jump 9 1
+jump 9 3
+jump 2 3
+jump 3 7
+jump 3 10
+jump 3 9
+jump 9 4
+jump 9 5
+jump 1 4
+jump 1 5
+jump 4 10
+jump 4 7
+jump 4 11
+jump 7 0
+jump 9 0
+jump 9 11
+jump 7 8
+jump 7 3
+jump 5 0
+jump 5 2
+jump 5 7
+jump 11 0
+jump 10 0
+jump 10 6
+jump 11 1
+jump 11 5
+jump 10 11

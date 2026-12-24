@@ -1,0 +1,28 @@
+example, limit 2: open pipes 1 2 3 4 7 8
+example, limit 3: open pipes 1 2 3 4 5 6 7
+d = 3, k = 3, depth 4, t = 0.36, 9000 runs
+  distance 1: theory 1.0676   simulation 1.0682 +- 0.0087
+  distance 2: theory 1.0797   simulation 1.0790 +- 0.0119
+  distance 3: theory 1.0920   simulation 1.0878 +- 0.0146
+  distance 4: theory 1.1163   simulation 1.1091 +- 0.0171
+d = 3, k = 3, depth 4, t = 0.9, 6000 runs
+  distance 1: theory 2.3196   simulation 2.3237 +- 0.0095
+  distance 2: theory 4.2790   simulation 4.2837 +- 0.0192
+  distance 3: theory 7.6412   simulation 7.6540 +- 0.0362
+  distance 4: theory 15.0222   simulation 15.0590 +- 0.0713
+d = 4, k = 3, depth 4, t = 0.5, 2500 runs
+  distance 1: theory 1.7994   simulation 1.7964 +- 0.0184
+  distance 2: theory 2.7112   simulation 2.6596 +- 0.0327
+  distance 3: theory 4.0599   simulation 3.9800 +- 0.0531
+  distance 4: theory 6.4700   simulation 6.3340 +- 0.0886
+d = 4, k = 4, depth 3, t = 0.6, 6000 runs
+  distance 1: theory 2.3413   simulation 2.3373 +- 0.0126
+  distance 2: theory 5.1545   simulation 5.1438 +- 0.0322
+  distance 3: theory 11.6088   simulation 11.5430 +- 0.0765
+d = 3, k = 2, depth 5, t = 0.8, 3000 runs
+  distance 1: theory 1.5275   simulation 1.5333 +- 0.0118
+  distance 2: theory 1.3586   simulation 1.3673 +- 0.0128
+  distance 3: theory 1.2376   simulation 1.2370 +- 0.0131
+  distance 4: theory 1.0340   simulation 1.0417 +- 0.0133
+  distance 5: theory 1.0220   simulation 1.0273 +- 0.0133
+largest difference: 1.6 standard errors

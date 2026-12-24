@@ -1,0 +1,8 @@
+words of a line in a block of parallel slides: as stated, all lengths 4 to 9
+types of columns: complete for the lengths 4, 6, 8
+Lemma M: 952 positions of four columns with 4, 6 or 8 rows, no exception
+positions before the last block: the search gives exactly the families of the paper, 18 searches
+  left over: III, 6 x 6, first slide R, P' packed down, drop (0, 2), P' = .2.2.3/21.1.1/121212/212121/121212/212121
+  left over: III, 6 x 8, first slide R, P' packed down, drop (0, 4), P' = .212.2.3/2121.1.1/12121212/21212121/12121212/21212121
+  left over: III, 8 x 6, first slide R, P' packed down, drop (0, 2), P' = .2.2.3/21.1.1/121212/212121/121212/212121/121212/212121
+positions before the block of horizontal slides: nothing left except this pattern, which has no room for the second drop

@@ -1,0 +1,57 @@
+% written by figure/figure.py
+\begin{tikzpicture}[font=\small]
+\begin{scope}[xshift=0.0cm]
+\draw[black!40,densely dotted] (0,0) circle(1.750);
+\draw[black!70] (0.000,1.750)--(-1.664,0.541)--(-1.029,-1.416)--(1.029,-1.416)--(1.664,0.541)--cycle;
+\draw[black!40,densely dotted] (0,0) circle(1.023);
+\draw[black!70,dashed] (-0.601,0.827)--(-0.973,-0.316)--(-0.000,-1.023)--(0.973,-0.316)--(0.601,0.827)--cycle;
+\draw (-.06,0)--(.06,0) (0,-.06)--(0,.06);
+\fill (0.000,1.750) circle(2.9pt);
+\fill (-1.664,0.541) circle(2.9pt);
+\fill (-1.029,-1.416) circle(2.9pt);
+\fill (1.029,-1.416) circle(2.9pt);
+\fill (1.664,0.541) circle(2.9pt);
+\filldraw[fill=white,line width=.9pt] (-0.601,0.827) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (-0.973,-0.316) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (-0.000,-1.023) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (0.973,-0.316) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (0.601,0.827) circle(4.1pt);
+\node[anchor=base] at (0,2.15) {$a=0.5844$}; \node[anchor=base] at (0,-2.4) {heavy ring inside};
+\end{scope}
+\begin{scope}[xshift=5.1cm]
+\draw[black!40,densely dotted] (0,0) circle(1.616);
+\draw[black!70] (0.000,1.616)--(-1.537,0.499)--(-0.950,-1.308)--(0.950,-1.308)--(1.537,0.499)--cycle;
+\draw[black!40,densely dotted] (0,0) circle(1.750);
+\draw[black!70,dashed] (-1.029,1.416)--(-1.664,-0.541)--(-0.000,-1.750)--(1.664,-0.541)--(1.029,1.416)--cycle;
+\draw (-.06,0)--(.06,0) (0,-.06)--(0,.06);
+\fill (0.000,1.616) circle(2.9pt);
+\fill (-1.537,0.499) circle(2.9pt);
+\fill (-0.950,-1.308) circle(2.9pt);
+\fill (0.950,-1.308) circle(2.9pt);
+\fill (1.537,0.499) circle(2.9pt);
+\filldraw[fill=white,line width=.9pt] (-1.029,1.416) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (-1.664,-0.541) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (-0.000,-1.750) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (1.664,-0.541) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (1.029,1.416) circle(4.1pt);
+\node[anchor=base] at (0,2.15) {$a=1.0827$}; \node[anchor=base] at (0,-2.4) {almost one circle};
+\end{scope}
+\begin{scope}[xshift=10.2cm]
+\draw[black!40,densely dotted] (0,0) circle(0.852);
+\draw[black!70] (0.000,0.852)--(-0.810,0.263)--(-0.501,-0.689)--(0.501,-0.689)--(0.810,0.263)--cycle;
+\draw[black!40,densely dotted] (0,0) circle(1.750);
+\draw[black!70,dashed] (-1.029,1.416)--(-1.664,-0.541)--(-0.000,-1.750)--(1.664,-0.541)--(1.029,1.416)--cycle;
+\draw (-.06,0)--(.06,0) (0,-.06)--(0,.06);
+\fill (0.000,0.852) circle(2.9pt);
+\fill (-0.810,0.263) circle(2.9pt);
+\fill (-0.501,-0.689) circle(2.9pt);
+\fill (0.501,-0.689) circle(2.9pt);
+\fill (0.810,0.263) circle(2.9pt);
+\filldraw[fill=white,line width=.9pt] (-1.029,1.416) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (-1.664,-0.541) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (-0.000,-1.750) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (1.664,-0.541) circle(4.1pt);
+\filldraw[fill=white,line width=.9pt] (1.029,1.416) circle(4.1pt);
+\node[anchor=base] at (0,2.15) {$a=2.0548$}; \node[anchor=base] at (0,-2.4) {heavy ring outside};
+\end{scope}
+\end{tikzpicture}

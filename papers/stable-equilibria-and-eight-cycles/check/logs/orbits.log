@@ -1,0 +1,23 @@
+x' = (2000x + y)x/(xy + 200y), equilibrium 1801; x' = (3000x + y)x/(xy + 200y), equilibrium 2801
+  alpha = 2000: after 60000 steps, 169 starts from (1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000, 1500, 2500): {'8-cycle': 8, 'equilibrium': 161}
+    8-cycle: starts (x_-1, x_0) = [(2, 100), (5, 200), (10, 500), (20, 2500), (50, 3), (500, 5), (1000, 5), (1500, 10)]
+  alpha = 3000: after 60000 steps, 169 starts from (1, 2, 3, 5, 10, 20, 50, 100, 200, 500, 1000, 1500, 2500): {'7-cycle': 3, '8-cycle': 5, 'equilibrium': 161}
+    7-cycle: starts (x_-1, x_0) = [(2, 3), (2, 100), (20, 2)]
+    8-cycle: starts (x_-1, x_0) = [(3, 1500), (5, 500), (10, 2500), (1500, 3), (2500, 10)]
+8-cycles that are continued from May's equation in small steps of eps, for B = C = 1; beta, gamma, A are 0 or eps
+  #13, alpha = 6: attracting for 0 < eps <= 0.004254 = 1/235; there trace 1.956, det 0.956
+  #14, alpha = 6: attracting for 0 < eps <= 0.000789 = 1/1268; there trace 1.959, det 0.959
+  #23, alpha = 6: attracting for 0 < eps <= 0.000665 = 1/1503; there trace 1.958, det 0.958
+  #24, alpha = 6: attracting for 0 < eps <= 0.002033 = 1/492; there trace 1.958, det 0.958
+  #25, alpha = 6: attracting for 0 < eps <= 0.000657 = 1/1523; there trace 1.959, det 0.959
+  #27, alpha = 6: attracting for 0 < eps <= 0.000569 = 1/1759; there trace 1.958, det 0.959
+  #13, alpha = 10.7: attracting for 0 < eps <= 0.006096 = 1/164; there trace 1.875, det 0.875
+Theorem 1: 165 parameter sets, all solutions tend to the equilibrium
+Theorem 3: 311 parameter sets, one solution each: {'slow': 2, 'x -> 0': 161, 'x -> infinity': 148}
+Theorem 4: 113 parameter sets, all solutions seem to have a finite limit
+Theorem 5: 587 parameter sets, 0 still slow after 3000 steps, all others go to the predicted limit
+Theorem 3 (ii), #10 with alpha = 1, A = 2: 3.0000000 1.8451027 2.0354556 1.9924712 2.0016253 1.9996504 2.0000753 1.9999838 2.0000035
+Open Problem 17.2, beta = 1, A = 0.5, alpha = 1.0: after 20000 steps x = 10011.1, largest term 10011.1
+Open Problem 17.2, beta = 1, A = 1.0, alpha = 1.0: after 20000 steps x = 198.083, largest term 198.083
+Open Problem 17.2, beta = 1, A = 1.5, alpha = 1.0: after 20000 steps x = 2, largest term 2.46154
+Open Problem 17.2, beta = 1, A = 3.0, alpha = 2.0: after 20000 steps x = 1, largest term 1.76786

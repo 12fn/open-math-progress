@@ -1,0 +1,6 @@
+1 length 42 chosen types 9
+2 length 240 chosen types 81
+3 length 1122 chosen types 729
+4 length 4920 chosen types 6561
+5 length 20922 chosen types 59049
+first k with 9^k>n_k^1.5: 41 n_k=1.161e+26

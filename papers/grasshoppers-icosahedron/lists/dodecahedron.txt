@@ -1,0 +1,67 @@
+# dodecahedron: start positions and jumps
+# p is the golden ratio (1 + sqrt 5)/2 and q = 1/p = p - 1
+# vertex NUMBER X Y Z
+vertex 0 1 1 1
+vertex 1 1 -1 1
+vertex 2 1 1 -1
+vertex 3 1 -1 -1
+vertex 4 -1 1 1
+vertex 5 -1 -1 1
+vertex 6 -1 1 -1
+vertex 7 -1 -1 -1
+vertex 8 0 p q
+vertex 9 p q 0
+vertex 10 q 0 p
+vertex 11 0 -p q
+vertex 12 -p q 0
+vertex 13 q 0 -p
+vertex 14 0 p -q
+vertex 15 p -q 0
+vertex 16 -q 0 p
+vertex 17 0 -p -q
+vertex 18 -p -q 0
+vertex 19 -q 0 -p
+# jump I J: grasshopper I jumps over grasshopper J
+jump 2 10
+jump 2 13
+jump 10 8
+jump 6 4
+jump 10 16
+jump 15 0
+jump 6 17
+jump 15 19
+jump 4 9
+jump 4 12
+jump 16 9
+jump 16 5
+jump 14 1
+jump 14 19
+jump 1 8
+jump 1 11
+jump 13 7
+jump 13 15
+jump 7 5
+jump 7 9
+jump 7 15
+jump 15 6
+jump 9 5
+jump 9 17
+jump 5 12
+jump 5 3
+jump 12 8
+jump 12 11
+jump 5 12
+jump 8 11
+jump 8 18
+jump 11 12
+jump 12 0
+jump 12 8
+jump 3 6
+jump 6 0
+jump 6 8
+jump 19 15
+jump 19 3
+jump 17 2
+jump 17 13
+jump 18 14
+jump 18 6

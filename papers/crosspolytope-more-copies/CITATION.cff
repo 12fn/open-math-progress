@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Joós (2025), where the question comes from."
+title: "Covering the crosspolytope with more than 2d+4 smaller copies"
+type: software
+abstract: >-
+  Draft paper, not peer reviewed. For every d >= 3 the least ratio for covering the d-dimensional crosspolytope by
+  2d+4 or 2d+5 smaller copies is (2d-3)/(2d-1), and 2d+6 is the first number of copies with a smaller ratio.
+  The upper bounds are explicit covers. The lower bound for 2d+5 copies is computer-assisted (two finite statements
+  with certificates and a topological argument) and is also proved in Lean 4. In dimension 3 the values for 12 and 13 copies are 4/7 and 5/9, proved by hand.
+  Also bounds for 2d+k copies.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/crosspolytope-more-copies"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/crosspolytope-more-copies"
+license: Apache-2.0
+keywords:
+  - crosspolytope
+  - covering functional
+  - homothetic covering
+  - chromatic number
+  - box complex
+  - covering code
+references:
+  - type: article
+    authors:
+      - family-names: "Joós"
+        given-names: "A."
+    title: "Covering the crosspolytope with crosspolytopes"
+    journal: "Contributions to Discrete Mathematics"
+    volume: 20
+    issue: 2
+    year: 2025
+    start: 300
+    end: 310
+    notes: "arXiv:2305.00569"
+  - type: software
+    authors:
+      - family-names: Norris
+        given-names: Finnegan
+    title: "Covering the crosspolytope with 2d+3 or 2d+4 smaller copies: two conjectures of Antal Joós"
+    year: 2026
+    url: "https://github.com/12fn/open-math-progress/tree/main/papers/covering-crosspolytope"

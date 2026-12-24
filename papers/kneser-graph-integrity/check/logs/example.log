@@ -1,0 +1,16 @@
+K(10,4), at least 3 of 6: kept 95, deleted 115, largest component 8, integrity <= 123, conjecture 127  COUNTEREXAMPLE
+K(10,4), at least 2 of 4: kept 115, deleted 95, largest component 30, integrity <= 125, conjecture 127  COUNTEREXAMPLE
+K(12,5), at least 3 of 6: kept 396, deleted 396, largest component 30, integrity <= 426, conjecture 463  COUNTEREXAMPLE
+K(12,5), at least 2 of 4: kept 456, deleted 336, largest component 112, integrity <= 448, conjecture 463  COUNTEREXAMPLE
+K(14,6), at least 3 of 6: kept 1589, deleted 1414, largest component 112, integrity <= 1526, conjecture 1717  COUNTEREXAMPLE
+K(14,6), at least 2 of 4: kept 1785, deleted 1218, largest component 420, integrity <= 1638, conjecture 1717  COUNTEREXAMPLE
+K(15,6), at least 3 of 6: kept 2275, deleted 2730, largest component 168, integrity <= 2898, conjecture 3004  COUNTEREXAMPLE
+K(15,6), at least 2 of 4: kept 2695, deleted 2310, largest component 660, integrity <= 2970, conjecture 3004  COUNTEREXAMPLE
+K(11,4), at least 3 of 6: kept 115, deleted 215, largest component 10, integrity <= 225, conjecture 211
+K(11,4), at least 2 of 4: kept 155, deleted 175, largest component 42, integrity <= 217, conjecture 211
+K(13,5), at least 3 of 6: kept 531, deleted 756, largest component 42, integrity <= 798, conjecture 793
+K(13,5), at least 2 of 4: kept 657, deleted 630, largest component 168, integrity <= 798, conjecture 793
+K(10,4), at least 3 of 6: component sizes {1: 15, 8: 10}
+K(9,4), at least 3 of 6: kept 75, integrity <= 57
+K(9,4), the same with {1,7,8,9}: kept 76, component sizes {1: 10, 6: 11} integrity <= 56
+K(10,4), lower bound 422/5 so integrity >= 85

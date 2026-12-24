@@ -1,0 +1,114 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Merino, Moffatt and Noble for the critical group of a map and the question, and Nifa for the results on graphs."
+title: "Finite abelian groups that are not critical groups of non-separable maps"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. C. Merino, I. Moffatt and S. Noble asked whether every finite abelian group is
+  the critical group of a non-separable map. The answer is no: (Z/3)^r and (Z/5)^r with r >= 2, and (Z/3)^r + Z/2 with r >= 3,
+  never occur. Z/d + Z/d occurs exactly for d not 3 and not 5, and every group whose last invariant factor is large
+  compared with the others occurs. Up to order 180 exactly seven groups are missing. The list of graphs of exponent 5 that is
+  used as a tool is contained in a classification announced by A. Nifa, and the graphs with Jacobian (Z/8)^r are due to Nifa.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/critical-groups-of-maps"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/critical-groups-of-maps"
+license: Apache-2.0
+keywords:
+  - Jacobian of a graph
+  - critical group
+  - sandpile group
+  - spanning trees
+  - combinatorial maps
+  - chord diagrams
+references:
+  - type: article
+    authors:
+      - family-names: Merino
+        given-names: Criel
+      - family-names: Moffatt
+        given-names: Iain
+      - family-names: Noble
+        given-names: Steven
+    title: "The critical group of a combinatorial map"
+    journal: "Combinatorial Theory"
+    volume: 5
+    issue: 3
+    year: 2025
+    url: "https://arxiv.org/abs/2308.13342"
+  - type: article
+    authors:
+      - family-names: Nifa
+        given-names: Anass
+    title: "Homocyclic Jacobians of planar biconnected graphs"
+    journal: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.22859833"
+  - type: article
+    authors:
+      - family-names: Nifa
+        given-names: Anass
+    title: "Prime-order complements in planar graph Jacobians"
+    journal: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.22865118"
+  - type: article
+    authors:
+      - family-names: Nifa
+        given-names: Anass
+    title: "Realization and rigidity of finite discriminant pairings"
+    journal: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.23224615"
+  - type: article
+    authors:
+      - family-names: Nifa
+        given-names: Anass
+    title: "Finiteness thresholds and surface bounds for graph Jacobians"
+    journal: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.23622186"
+  - type: article
+    authors:
+      - family-names: Nifa
+        given-names: Anass
+    title: "Sharp defect bounds for regular-matroid Jacobians"
+    journal: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.23548043"
+  - type: article
+    authors:
+      - family-names: Lheem
+        given-names: Hahn
+      - family-names: Li
+        given-names: Deyuan
+      - family-names: Quines
+        given-names: "Carl Joshua"
+      - family-names: Zhang
+        given-names: Jessica
+    title: "Exponents of Jacobians of graphs and regular matroids"
+    journal: "Rose-Hulman Undergraduate Mathematics Journal"
+    volume: 21
+    issue: 2
+    year: 2020
+    url: "https://arxiv.org/abs/1910.06442"
+  - type: article
+    authors:
+      - family-names: Gaudet
+        given-names: Louis
+      - family-names: Jensen
+        given-names: David
+      - family-names: Ranganathan
+        given-names: Dhruv
+      - family-names: Wawrykow
+        given-names: Nicholas
+      - family-names: Weisman
+        given-names: Theodore
+    title: "Realization of groups with pairing as Jacobians of finite graphs"
+    journal: "Annals of Combinatorics"
+    volume: 22
+    year: 2018
+    start: 781
+    end: 801
+    url: "https://arxiv.org/abs/1410.5144"

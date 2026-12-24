@@ -1,0 +1,9 @@
+r=4 p=2 k=60 runs=0 longest=0, 2pk=240, over the bound: 0
+r=4 p=2 k=150 runs=60 longest=599, 2pk=600, over the bound: 0
+r=4 p=2 k=220 runs=60 longest=879, 2pk=880, over the bound: 0
+r=5 p=3 k=60 runs=0 longest=0, 2pk=360, over the bound: 0
+r=5 p=3 k=150 runs=60 longest=899, 2pk=900, over the bound: 0
+r=5 p=3 k=220 runs=60 longest=1319, 2pk=1320, over the bound: 0
+r=6 p=4 k=60 runs=0 longest=0, 2pk=480, over the bound: 0
+r=6 p=4 k=150 runs=60 longest=1199, 2pk=1200, over the bound: 0
+r=6 p=4 k=220 runs=60 longest=1759, 2pk=1760, over the bound: 0

@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Barrabés and Cors (2019) for the conjecture and for the cases n = 3 and n = 4."
+title: "The number of central configurations of two twisted rings"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/twisted-crowns-central-configurations"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/twisted-crowns-central-configurations"
+license: Apache-2.0
+keywords:
+  - n-body problem
+  - central configurations
+  - relative equilibria
+  - twisted crowns
+  - regular polygons
+  - interval arithmetic
+references:
+  - type: article
+    authors:
+      - family-names: Barrabés
+        given-names: Esther
+      - family-names: Cors
+        given-names: Josep Maria
+    title: "On central configurations of the κn-body problem"
+    journal: "Journal of Mathematical Analysis and Applications"
+    volume: 476
+    year: 2019
+    start: "720"
+    end: "736"
+    doi: "10.1016/j.jmaa.2019.04.010"

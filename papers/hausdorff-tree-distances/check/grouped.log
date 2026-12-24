@@ -1,0 +1,11 @@
+n=3 labels, k=1 copies: 3 random profiles, 3 refinements each, constant 0: ok
+n=3 labels, k=2 copies: 3 random profiles, 3 refinements each, constant 16: ok
+n=3 labels, k=3 copies: 3 random profiles, 3 refinements each, constant 64: ok
+n=3 labels, k=6 copies: 3 random profiles, 3 refinements each, constant 560: ok
+n=4 labels, k=2 copies: 3 random profiles, 15 refinements each, constant 40: ok
+n=4 labels, k=3 copies: 3 random profiles, 15 refinements each, constant 160: ok
+n=4 labels, k=5 copies: 3 random profiles, 15 refinements each, constant 800: ok
+n=5 labels, k=2 copies: 3 random profiles, 105 refinements each, constant 80: ok
+n=5 labels, k=3 copies: 3 random profiles, 105 refinements each, constant 320: ok
+n=5 labels, k=4 copies: 3 random profiles, 105 refinements each, constant 800: ok
+n=6 labels, k=2 copies: 3 random profiles, 945 refinements each, constant 140: ok

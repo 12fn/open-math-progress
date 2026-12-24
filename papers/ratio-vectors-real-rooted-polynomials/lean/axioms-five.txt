@@ -1,0 +1,5 @@
+'RatioFive.existsUnique_ratioVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioFive.shape_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioFive.ratio_vector_five_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioFive.ratio_vector_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RatioFive.conjecture_2_2_five' depends on axioms: [propext, Classical.choice, Quot.sound]

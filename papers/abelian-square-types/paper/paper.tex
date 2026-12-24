@@ -1,0 +1,411 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\w}[1]{\mathtt{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+
+\title[Inequivalent abelian squares]{Words with more than $n^{3/2}$ inequivalent abelian squares}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/abelian-square-types}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+An abelian square is a word $xy$ in which $y$ is a rearrangement of $x$. Two abelian squares are equivalent if one is a rearrangement of the other. Kociumaka, Radoszewski, Rytter and Wale\'n conjectured in 2014 that a binary word of length $n$ contains at most $O(n^{3/2})$ inequivalent abelian squares. Fici, Mignosi and Shallit later stated this for all words. We show that it is false, already for binary words: an explicit binary word of length $24\cdot4^k-15\cdot3^k-9$ contains at least $9^k$ of them, so that for every $n\ge96$ the maximum is at least $(n/96)^{\log_49}$, where $\log_49=1.5849\ldots$
+In general the maximum is $n^{C+o(1)}$, for binary words and for every larger alphabet, where $C$ is the exponent of a known problem on sums and differences, which goes back to Bourgain and for which $C>3/2$ was known. The upper half of this statement is due to Kociumaka, Radoszewski, Rytter and Wale\'n as well. The disproof is asymptotic: for the explicit words the bound $9^k$ exceeds $n^{3/2}$ itself for the first time at $k=41$, where $n$ is about $1.2\cdot10^{26}$.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:results}
+An \emph{abelian square} is a nonempty word $xy$ in which $x$ and $y$ contain each letter equally often. For example $\w{01}\,\w{10}$ is one, since both halves have one $\w0$ and one $\w1$. The \emph{type} of an abelian square is the list of its letter counts. Two abelian squares are \emph{inequivalent} if their types differ. The word $\w{01010}$ contains the two abelian squares $\w{0101}$ and $\w{1010}$ as contiguous subwords (\emph{factors}). They are different words of the same type, two $\w0$s and two $\w1$s, and so they count once here.
+Let $F_q(n)$ be the greatest number of inequivalent abelian squares in a word of length $n$ over an alphabet with $q$ letters. We allow $q=\infty$. Clearly $F_q(n)\ge F_2(n)$ for $q\ge2$.
+
+Tomasz Kociumaka, Jakub Radoszewski, Wojciech Rytter and Tomasz Wale\'n conjectured in 2014 that $F_2(n)=O(n^{3/2})$ \cite[Conjecture 1]{DLT}, and later that $F_q(n)=\Theta(n^{3/2})$ for all $q\ge2$ \cite[Hypothesis 7.1]{KRRW}. Gabriele Fici, Filippo Mignosi and Jeffrey Shallit \cite[Conjecture 28]{FMS} took this up in the form ``every word of length $n$ contains at most $\Theta(n\sqrt n)$ inequivalent abelian squares''.
+
+\begin{theorem}\label{direct}
+For every $k\ge1$ there is a binary word of length $24\cdot4^k-15\cdot3^k-9$ that contains at least $9^k$ inequivalent abelian squares. Consequently
+\[
+ F_2(n)>\Bigl(\frac n{96}\Bigr)^{\log_49}\quad\text{for all }n\ge96,\qquad \log_49=\log_23=1.5849\ldots,
+\]
+and $F_q(n)$ is not $O(n^{3/2})$ for any $q\ge2$. So all these statements are false.
+\end{theorem}
+
+\subsection*{What was known, and what is new} The authors of \cite{KRRW} proved $F_2(n)=\Omega(n^{3/2})$ and $F_q(n)\le(n-1)^{11/6}$. \emph{They already connected the question with sums and differences.} Their upper bound applies an inequality of Katz and Tao to the prefixes of a word. For the other direction they remark that an example based on a construction of Ruzsa ``does not seem to adapt to the setting of Abelian squares''.
+
+\emph{For sets of numbers in place of words, it was known that the exponent $3/2$ fails.} Erd\H os Problem 1097 \cite{Bloom} asks how many numbers can be common differences of three-term arithmetic progressions in a set of $n$ integers, and whether $O(n^{3/2})$ is an upper bound. On 2 December 2025 Koishi Chan proposed in the discussion of this problem \cite{Chan} that it is equivalent to Bourgain's sums-differences question from the arithmetic approach to the Kakeya problem. For that question exponents above $3/2$ are known, by examples of Ruzsa, Lemm and others.
+\emph{Also the numbers in Theorem~\ref{direct} have a precedent for sets.} On 28 November 2026 the contributor EmadY \cite{EmadY} gave sets of at most $3\cdot4^k$ integers whose three-term progressions have at least $9^k$ common differences, built from ternary Cantor sets in three translated blocks. Our construction makes the same three choices for each digit. So the additive core of Theorem~\ref{direct} was known, and neither it nor the exponent $C$ below is ours.
+
+\emph{What is new, as far as we know,} is a binary word whose path of prefix counts carries such a set of progressions, with a length of order $4^k$ as well, and more generally the step from sums and differences back to words. An abelian square gives a progression, formed by the letter counts of three prefixes. For the converse, all the progressions must lie on one monotone path, and this path must be short.
+
+\subsection*{The word} The word in Theorem~\ref{direct} is explicit. Start with the empty word $x_0$ and put
+\begin{equation}\label{rec}
+ x_{i+1}=x_i\,s_i\,x_i\,t_i\,x_i\,s_i\,x_i,\qquad s_i=\w0^{(3^i+1)/2}\,\w1,\qquad t_i=\w0^{(3^i+1)/2}\,\w1^{3^i+1}.
+\end{equation}
+Then write $x_k$ with every letter doubled, then $x_k$, then all $\w0$s and all $\w1$s of $x_k$ in this order, then again $x_k$ with every letter doubled. The proof takes about a page (Section~\ref{sec:direct}).
+
+\subsection*{The exponent} The second result gives the exponent in terms of a constant from additive combinatorics. For a finite nonempty set $G\subset\R\times\R$ of pairs let
+\[
+ m(G)=\max\bigl(|\{a\}|,\,|\{b\}|,\,|\{a+b\}|\bigr),\qquad D(G)=|\{b-a\}|,
+\]
+where $(a,b)$ runs through $G$ in each of the four sets. Let
+\[
+ C=\sup_{m(G)>1}\frac{\log D(G)}{\log m(G)}.
+\]
+So few first entries, second entries and sums \emph{along the given pairs} allow at most $m^C$ differences along these pairs. The supremum is at most $2$, since $D\le|\{a\}|\cdot|\{b\}|$. The $t$-th power of $G$ consists of all sequences of $t$ pairs from $G$, each read as a pair of vectors. It has $m(G)^t$ and $D(G)^t$ in place of $m(G)$ and $D(G)$. So a bound $D\le Km^c$ with a constant $K$ for all finite sets of pairs of integers already implies $D\le m^c$ (Lemma~\ref{ambient} turns the vectors into integers). Hence $C$ is the same constant as in the usual form of the problem, which allows a constant factor.
+
+\begin{theorem}\label{transfer}
+For $q=2,3,\ldots$ and $q=\infty$ we have
+\[
+ \lim_{n\to\infty}\frac{\log F_q(n)}{\log n}=C .
+\]
+More precisely, $F_q(n)\le(n-1)^C$ for all $n\ge2$, and for every $\varepsilon>0$ we have $F_2(n)\ge n^{C-\varepsilon}$ for all sufficiently large $n$.
+\end{theorem}
+
+\subsection*{Details on earlier work} The proof of the upper bound in \cite{KRRW} (Lemma 3.1 and Theorem 3.3) applies a theorem of Katz and Tao, which says $C\le11/6$, to the vectors of letter counts of the prefixes. With $C$ in place of $11/6$ it gives the upper half of Theorem~\ref{transfer}, so this half is due to Kociumaka, Radoszewski, Rytter and Wale\'n. The example in their Remark 3.4, quoted above, is the one with which Katz and Tao show $C\ge\log_36=1.630\ldots$ Theorem~\ref{transfer} says that such examples do adapt, up to a factor $n^{\varepsilon}$.
+
+The question for the value of $C$ is the \emph{sums-differences problem}, which Bourgain introduced as a tool for the Kakeya problem. Section~\ref{sec:records} lists known bounds. We have not read Bourgain's paper and take its description from the introduction of Lemm's paper \cite{Lemm}, which we have read. We read the page of Problem 1097 \cite{Bloom} on 22 December 2026. It credits Chan with noticing the equivalence, in the sense that the two exponents are equal. It gives $1.77898\ldots\le C\le11/6$ as the best known bounds, the lower one due to Lemm, with a very small improvement in \cite{GGTW}, and the upper one due to Katz and Tao. Under recent developments, which it lists without endorsing them, it gives the records $1.7924\ldots\le C\le1.8208\ldots$ It says that the correct order of magnitude for sets of integers remains open.
+
+Theorem~\ref{direct} does not have the best exponent. The number $\log_49$ is smaller than $\log_36$ and was chosen because it allows a short proof that uses no result on sums and differences. Section~\ref{sec:prior} describes the searches for earlier work and their limits.
+
+\subsection*{The history of the conjecture} Conjecture 1 of \cite{DLT} concerns binary words. Hypothesis 7.1 of the extended version \cite{KRRW} concerns all alphabets with at least two letters. Conjecture 2 of Fici and Mignosi \cite{FM} says $O(n\sqrt n)$ for all words and refers to \cite{DLT}. Conjecture 28 of \cite{FMS} refers to both \cite{DLT} and \cite{KRRW}. The first arXiv version of \cite{FMS} has $O(n\sqrt n)$ and the second and third have ``at most $\Theta(n\sqrt n)$''; we have not seen the wording in the journal. Jamie Simpson's survey \cite{Simpson} has the bound for binary words as Conjecture 0.2 and attributes it to the authors of \cite{DLT}. The survey of Fici and Puzynina \cite[Section 4.3]{FP} also mentions the conjecture.
+
+Theorem~\ref{direct} refutes all these statements about types of abelian squares. It does not touch the statements on order-preserving and parameterized squares, which are also part of Conjecture 1 of \cite{DLT} and of Hypothesis 7.1. It does not touch the conjectures that compare binary words with other words for \emph{different} abelian squares instead of types (Section~\ref{sec:open}). The theorems of \cite{FMS} on the Thue--Morse word and on Sturmian words count different factors, not types, and are not affected either.
+
+\subsection*{Where the conjectured bound holds} Kociumaka, Radoszewski, Rytter and Wale\'n proved that a word of length $n$ with $m$ runs, that is, maximal blocks of equal letters, contains at most $nm/2$ inequivalent abelian squares \cite[Theorem 3.6]{KRRW}. So the bound $O(n^{3/2})$ is true for words with $O(\sqrt n)$ runs, and a counterexample needs many runs. Our words have about $n/4$ of them (Section~\ref{sec:direct}).
+
+\section{Proof of Theorem~\ref{direct}}\label{sec:direct}
+\subsection*{Paths} The \emph{path} of a binary word $w$ consists of the points $(|u|_{\w0},|u|_{\w1})$ for all prefixes $u$ of $w$, where $|u|_c$ is the number of letters $c$ in $u$. It starts at $(0,0)$ and takes a unit step to the right for each $\w0$ and up for each $\w1$. We compare points coordinatewise. If three points $z<z'<z''$ of the path satisfy $z'-z=z''-z'$, then the factor between $z$ and $z''$ is an abelian square with middle $z'$, because both halves have the same number of $\w0$s and of $\w1$s. Its type is $z''-z$.
+Conversely, given points $(0,0)=z_0\le z_1\le\cdots\le z_l$ with integer coordinates, there is a word whose path contains them all and ends in $z_l$: for each step $z_{j}-z_{j-1}=(g,h)$ write $\w0^g\w1^h$. Its length is the sum of the coordinates of $z_l$.
+So we look for few points on an increasing path that contain many progressions with different steps.
+
+\subsection*{The word $x_k$} Let $r_i=(3^i+1)/2$ and $A_i=2\cdot4^i-3^i$, and let $T_i$ be the end point of the path of $x_i$. Then
+\begin{equation}\label{T}
+ T_i=(A_i-r_i,\;A_i-1).
+\end{equation}
+Indeed $T_0=(0,0)$. By \eqref{rec}, $T_{i+1}=4T_i+(3r_i,\,3^i+3)=(4A_i-r_i,\;4A_i+3^i-1)$, and this is \eqref{T} for $i+1$, since $A_{i+1}=4A_i+3^i$ and $r_{i+1}=r_i+3^i$.
+
+The word $x_{i+1}$ contains four copies of $x_i$. The path of $x_{i+1}$ enters them at the points $0$, $u_i$, $v_i$, $u_i+v_i$, where
+\begin{equation}\label{uv}
+ u_i=T_i+(r_i,1)=(A_i,A_i),\qquad v_i=u_i+T_i+(r_i,3^i+1)=(2A_i,\;2A_i+3^i).
+\end{equation}
+For the fourth copy note that the step from $v_i$ is again $T_i+(r_i,1)=u_i$. Now unfold the recursion. For a number $0\le c<4^k$ write $c=\sum_{i<k}(\sigma_i+2\tau_i)4^i$ with binary digits $\sigma_i,\tau_i\in\{0,1\}$, and let
+\[
+ p(c)=\sum_{i<k}(\sigma_iu_i+\tau_iv_i).
+\]
+Then the path of $x_k$ contains all points $p(c)$, and it visits them in the order of $c$. The last one is the end point, $p(4^k-1)=\sum_{i<k}(u_i+v_i)=T_k$. We write $T=T_k$.
+
+\subsection*{The word $w_k$} Let $\overline{x_k}$ be $x_k$ with every letter doubled, and let
+\[
+ w_k=\overline{x_k}\;x_k\;\w0^{A_k-r_k}\w1^{A_k-1}\;\overline{x_k}.
+\]
+By \eqref{T} the third part has the same letter counts as $x_k$. The four parts lead from $0$ to $2T$, to $3T$, to $4T$ and to $6T$. Hence the path of $w_k$ contains, for all $0\le c<4^k$, the points
+\begin{equation}\label{three}
+ 2p(c),\qquad 2T+p(c),\qquad 4T+2p(c),
+\end{equation}
+and the length of $w_k$ is $6(2A_k-r_k-1)=24\cdot4^k-15\cdot3^k-9$.
+
+\subsection*{The squares} Call $a,b\in\{0,\ldots,4^k-1\}$ \emph{disjoint} if they have no binary digit $1$ in the same place. For each of the $2k$ binary places there are three choices, so there are $3^{2k}=9^k$ disjoint pairs. For such a pair the addition $a+b$ has no carries. So $a+b<4^k$ and $p(a+b)=p(a)+p(b)$. Therefore the three points
+\begin{equation}\label{prog}
+ 2p(a),\qquad 2T+p(a+b),\qquad 4T+2p(b)
+\end{equation}
+of \eqref{three} form an arithmetic progression with step $d=2T+p(b)-p(a)$. Since $0\le p(a),p(b)\le T$, we have $d\ge T>0$ in both coordinates. So \eqref{prog} gives an abelian square of type $2d$ in $w_k$.
+
+\subsection*{The types are different} From $d$ we find $p(b)-p(a)=\sum_{i<k}(\delta_iu_i+\varepsilon_iv_i)$, where $\delta_i,\varepsilon_i\in\{-1,0,1\}$ are the differences of the binary digits of $b$ and $a$. By \eqref{uv} the second coordinate minus the first is $\sum\varepsilon_i3^i$. This number determines the $\varepsilon_i$: if two sequences differ and $i$ is the last place where they do, then the sums differ by at least $3^i-2\sum_{j<i}3^j=1$. We subtract the terms $\varepsilon_iv_i$ and are left with the first coordinate $\sum\delta_iA_i$. It determines the $\delta_i$ for the same reason, because
+\[
+ 2\sum_{j<i}A_j\le3\sum_{j<i}A_j=A_i-r_i<A_i .
+\]
+Here $3\sum_{j<i}A_j$ is the first coordinate of $\sum_{j<i}(u_j+v_j)=T_i$, and \eqref{T} gives its value. Finally, since $a$ and $b$ are disjoint, a digit difference $1$, $0$ or $-1$ says that the digits of $(a,b)$ are $(0,1)$, $(0,0)$ or $(1,0)$. So $d$ determines $(a,b)$, and the $9^k$ squares have $9^k$ different types.
+
+\subsection*{All lengths} Let $n\ge96$ and $k=\lfloor\log_4(n/24)\rfloor\ge1$. Then $|w_k|<24\cdot4^k\le n<96\cdot4^k$. Append $\w0$s to $w_k$ up to length $n$. This does not destroy any square, and so
+$F_2(n)\ge9^k=(4^k)^{\log_49}>(n/96)^{\log_49}$. The exponent is larger than $3/2$, because $9^2>4^3$. This proves Theorem~\ref{direct}.\qed
+
+\subsection*{The number of runs} By \eqref{rec}, $x_k$ is a sequence of $4^k-1$ words $s_i$ and $t_i$, each of which consists of a run of $\w0$s and a run of $\w1$s. So $x_k$ and $\overline{x_k}$ have $2(4^k-1)$ runs each. All four parts of $w_k$ start with $\w0$ and end with $\w1$, and so $w_k$ has $3\cdot2(4^k-1)+2=6\cdot4^k-4$ runs. By the theorem quoted in Section~\ref{sec:results}, a word of length $n=|w_k|$ with $9^k$ types must have at least $2\cdot9^k/n$ runs. This number is only of order $(9/4)^k$, so there is no conflict.
+
+\subsection*{The case $k=1$} Here $u_0=(1,1)$, $v_0=(2,3)$, and $p(0),\ldots,p(3)$ are $(0,0)$, $(1,1)$, $(2,3)$, $(3,4)=T$. We have $s_0=\w{01}$, $t_0=\w{011}$, $x_1=\w{01\,011\,01}$, and
+\[
+ w_1=\w{0011\,001111\,0011}\;\;\w{01\,011\,01}\;\;\w{000\,1111}\;\;\w{0011\,001111\,0011}
+\]
+has $42$ letters. Figure~\ref{fig:path} shows its path, and Figure~\ref{fig:nine} its nine squares.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.36cm,y=.262cm]
+\foreach \a/\b/\c/\d in {0/0/6/8,6/8/9/12,12/16/18/24}{\fill[black!9] (\a,\b) rectangle (\c,\d);}
+\draw[->] (0,0)--(19.5,0) node[right]{\small $\w0$s};
+\draw[->] (0,0)--(0,25.5) node[above]{\small $\w1$s};
+\draw[thick] (0,0)--(2,0)--(2,2)--(4,2)--(4,6)--(6,6)--(6,8)--(7,8)--(7,9)--(8,9)--(8,11)--(9,11)--(9,12)--(12,12)--(12,16)--(14,16)--(14,18)--(16,18)--(16,22)--(18,22)--(18,24);
+\draw[dashed] (2,2)--(16,22);
+\foreach \x/\y in {0/0,2/2,4/6,6/8,7/9,8/11,9/12,12/16,14/18,16/22,18/24}{\fill (\x,\y) circle (2pt);}
+\foreach \x/\y in {2/2,9/12,16/22}{\draw[fill=white,thick] (\x,\y) circle (3pt);}
+\node[left] at (6,8.4) {\small $2T$};
+\node[left] at (9,12.6) {\small $3T$};
+\node[left] at (12,16.4) {\small $4T$};
+\node[left] at (18,24.4) {\small $6T$};
+\node[right] at (6.4,4) {\small $2p(c)$};
+\node[right] at (9.4,10) {\small $2T+p(c)$};
+\node[right] at (18.4,20) {\small $4T+2p(c)$};
+\end{tikzpicture}
+\caption{The path of $w_1$. The points \eqref{three} are marked. The grey boxes contain the first, second and last part of the word. The three white points are the progression \eqref{prog} for $a=1$, $b=2$. Its step is $(7,10)$, so there is an abelian square whose halves have seven $\w0$s and ten $\w1$s. All nine progressions use the same path.}\label{fig:path}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.285cm,y=.52cm]
+\node[left] at (-.6,1.1) {\small $a$\quad$b$};
+\node[right] at (42.6,1.1) {\small $\w0$s, $\w1$s};
+\node at (0.5,1.1) {\small\texttt{0}};
+\node at (1.5,1.1) {\small\texttt{0}};
+\node at (2.5,1.1) {\small\texttt{1}};
+\node at (3.5,1.1) {\small\texttt{1}};
+\node at (4.5,1.1) {\small\texttt{0}};
+\node at (5.5,1.1) {\small\texttt{0}};
+\node at (6.5,1.1) {\small\texttt{1}};
+\node at (7.5,1.1) {\small\texttt{1}};
+\node at (8.5,1.1) {\small\texttt{1}};
+\node at (9.5,1.1) {\small\texttt{1}};
+\node at (10.5,1.1) {\small\texttt{0}};
+\node at (11.5,1.1) {\small\texttt{0}};
+\node at (12.5,1.1) {\small\texttt{1}};
+\node at (13.5,1.1) {\small\texttt{1}};
+\node at (14.5,1.1) {\small\texttt{0}};
+\node at (15.5,1.1) {\small\texttt{1}};
+\node at (16.5,1.1) {\small\texttt{0}};
+\node at (17.5,1.1) {\small\texttt{1}};
+\node at (18.5,1.1) {\small\texttt{1}};
+\node at (19.5,1.1) {\small\texttt{0}};
+\node at (20.5,1.1) {\small\texttt{1}};
+\node at (21.5,1.1) {\small\texttt{0}};
+\node at (22.5,1.1) {\small\texttt{0}};
+\node at (23.5,1.1) {\small\texttt{0}};
+\node at (24.5,1.1) {\small\texttt{1}};
+\node at (25.5,1.1) {\small\texttt{1}};
+\node at (26.5,1.1) {\small\texttt{1}};
+\node at (27.5,1.1) {\small\texttt{1}};
+\node at (28.5,1.1) {\small\texttt{0}};
+\node at (29.5,1.1) {\small\texttt{0}};
+\node at (30.5,1.1) {\small\texttt{1}};
+\node at (31.5,1.1) {\small\texttt{1}};
+\node at (32.5,1.1) {\small\texttt{0}};
+\node at (33.5,1.1) {\small\texttt{0}};
+\node at (34.5,1.1) {\small\texttt{1}};
+\node at (35.5,1.1) {\small\texttt{1}};
+\node at (36.5,1.1) {\small\texttt{1}};
+\node at (37.5,1.1) {\small\texttt{1}};
+\node at (38.5,1.1) {\small\texttt{0}};
+\node at (39.5,1.1) {\small\texttt{0}};
+\node at (40.5,1.1) {\small\texttt{1}};
+\node at (41.5,1.1) {\small\texttt{1}};
+\fill[black!14] (0,-0.3) rectangle (14,0.3);\draw (0,-0.3) rectangle (28,0.3);\draw[very thick] (14,-0.4)--(14,0.4);
+\node[left] at (-.6,-0.0) {\small $0$\quad$0$};\node[right] at (42.6,-0.0) {\small $6$,\ $8$};
+\fill[black!14] (0,-1.3) rectangle (16,-0.7);\draw (0,-1.3) rectangle (32,-0.7);\draw[very thick] (16,-1.4)--(16,-0.6);
+\node[left] at (-.6,-1.0) {\small $0$\quad$1$};\node[right] at (42.6,-1.0) {\small $7$,\ $9$};
+\fill[black!14] (0,-2.3) rectangle (19,-1.7);\draw (0,-2.3) rectangle (38,-1.7);\draw[very thick] (19,-2.4)--(19,-1.6);
+\node[left] at (-.6,-2.0) {\small $0$\quad$2$};\node[right] at (42.6,-2.0) {\small $8$,\ $11$};
+\fill[black!14] (0,-3.3) rectangle (21,-2.7);\draw (0,-3.3) rectangle (42,-2.7);\draw[very thick] (21,-3.4)--(21,-2.6);
+\node[left] at (-.6,-3.0) {\small $0$\quad$3$};\node[right] at (42.6,-3.0) {\small $9$,\ $12$};
+\fill[black!14] (4,-4.3) rectangle (16,-3.7);\draw (4,-4.3) rectangle (28,-3.7);\draw[very thick] (16,-4.4)--(16,-3.6);
+\node[left] at (-.6,-4.0) {\small $1$\quad$0$};\node[right] at (42.6,-4.0) {\small $5$,\ $7$};
+\fill[black!14] (4,-5.3) rectangle (21,-4.7);\draw (4,-5.3) rectangle (38,-4.7);\draw[very thick] (21,-5.4)--(21,-4.6);
+\node[left] at (-.6,-5.0) {\small $1$\quad$2$};\node[right] at (42.6,-5.0) {\small $7$,\ $10$};
+\fill[black!14] (10,-6.3) rectangle (19,-5.7);\draw (10,-6.3) rectangle (28,-5.7);\draw[very thick] (19,-6.4)--(19,-5.6);
+\node[left] at (-.6,-6.0) {\small $2$\quad$0$};\node[right] at (42.6,-6.0) {\small $4$,\ $5$};
+\fill[black!14] (10,-7.3) rectangle (21,-6.7);\draw (10,-7.3) rectangle (32,-6.7);\draw[very thick] (21,-7.4)--(21,-6.6);
+\node[left] at (-.6,-7.0) {\small $2$\quad$1$};\node[right] at (42.6,-7.0) {\small $5$,\ $6$};
+\fill[black!14] (14,-8.3) rectangle (21,-7.7);\draw (14,-8.3) rectangle (28,-7.7);\draw[very thick] (21,-8.4)--(21,-7.6);
+\node[left] at (-.6,-8.0) {\small $3$\quad$0$};\node[right] at (42.6,-8.0) {\small $3$,\ $4$};
+\end{tikzpicture}
+\caption{The nine disjoint pairs for $k=1$ and their abelian squares in $w_1$. The first half is grey. On the right are the numbers of $\w0$s and $\w1$s in each half. These nine pairs of numbers are different.}\label{fig:nine}
+\end{figure}
+
+\section{Proof of Theorem~\ref{transfer}}\label{sec:transfer}
+We first note that $C$ does not depend on where the entries of the pairs live.
+
+\begin{lemma}\label{ambient}
+Let $\Gamma$ be a torsion-free abelian group and $G\subset\Gamma\times\Gamma$ finite and nonempty. Define $m(G)$ and $D(G)$ as before. Then $D(G)\le m(G)^C$, and there is a finite set $G'\subset\Z\times\Z$ with $m(G')=m(G)$ and $D(G')=D(G)$.
+\end{lemma}
+\begin{proof}
+The entries of the pairs in $G$ generate a finitely generated torsion-free group, which is isomorphic to some $\Z^d$. So let $\Gamma=\Z^d$. Let $h$ bound the absolute values of the coordinates of all $a$, $b$, $a+b$ and $b-a$ with $(a,b)\in G$, and let $M>2h$ be an integer. The linear map $\lambda(z)=\sum_iz_iM^{i-1}$ is injective on the vectors with coordinates in $[-h,h]$. Indeed, let $z$ be the difference of two such vectors and $\lambda(z)=0$. Then $z_1\equiv0\pmod M$ and $|z_1|\le2h<M$, so $z_1=0$. Divide by $M$ and repeat. Hence $G'=\{(\lambda(a),\lambda(b)):(a,b)\in G\}$ has the same four numbers of values as $G$. If $m(G')>1$, the inequality is the definition of $C$. If $m(G')=1$, then $D(G')=1$.
+\end{proof}
+
+\subsection*{Upper bound (Kociumaka, Radoszewski, Rytter and Wale\'n \cite[Theorem 3.3]{KRRW})} Let $w$ be a word of length $n\ge2$ over any alphabet, and let $P_h$ be the vector of letter counts of its prefix of length $h$. If $w$ contains no abelian square, there is nothing to prove. Otherwise let $G$ be the set of all pairs $(P_i,P_j)$ such that the factor from position $i$ to position $j$ is an abelian square. Its middle $h=(i+j)/2$ satisfies $P_i+P_j=2P_h$. Since $0\le i\le n-2$, $2\le j\le n$ and $1\le h\le n-1$, we have $m(G)\le n-1$. The differences $P_j-P_i$ are exactly the types. So there are at most $(n-1)^C$ types by Lemma~\ref{ambient}.
+
+\subsection*{Lower bound: selection} For the lower bound we start with a set $G$ of pairs of integers with a large ratio $\log D/\log m$ and build words from it. The idea is to take a large power of $G$, which has the same ratio, and to map it to the plane, with small coordinates and such that the first coordinate of a point determines the point.
+
+\begin{lemma}\label{select}
+Let $G\subset\Z\times\Z$ be finite with $m_0=m(G)>1$ and $D_0=D(G)$. Let $H\ge1$ be an integer that bounds $|2a|$, $|a+b|$ and $|2b|$ for all $(a,b)\in G$. Let $t\ge1$, $m=m_0^t$ and $R=8mtH$. Then there is a set $\mathcal T$ of at least $\frac12D_0^t$ triples $(q_0,q_1,q_2)$ of points of $\Z^2$ with coordinates in $[-R,R]$ such that
+\begin{enumerate}
+\item[(i)] $q_1-q_0=q_2-q_1$ for each triple,
+\item[(ii)] for each $j\in\{0,1,2\}$, if the points $q_j$ of two triples have the same first coordinate, then they are equal,
+\item[(iii)] the differences $q_2-q_0$ of different triples are different.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Remove pairs from $G$ until there is exactly one for each difference. This does not increase $m(G)$, and $D_0$ stays the same. For each sequence of $t$ pairs from $G$ let $a,b\in\Z^t$ be the vectors of the first and of the second entries, and consider the triple $(z_0,z_1,z_2)=(2a,\,a+b,\,2b)$. There are $D=D_0^t$ such triples. The differences $z_2-z_0=2(b-a)$ are all different. For each $j$ the set $Z_j$ of all $z_j$ has at most $m$ elements, and $D\le m^2$ since $z_0$ and $z_2$ determine the triple.
+
+Let $\varphi_1,\varphi_2:\Z^t\to\Z$ be linear forms whose $2t$ coefficients are chosen independently and uniformly from $\{0,1,\ldots,8m-1\}$, and let $\varphi=(\varphi_1,\varphi_2)$. For a fixed $z\ne0$ we have $\varphi_1(z)=0$ with probability at most $1/(8m)$. To see this, fix all coefficients except one that is multiplied by a nonzero coordinate of $z$. By independence, $\varphi(z)=0$ has probability at most $1/(8m)^2$.
+Call a triple \emph{bad} if for some $j$ another element $z$ of $Z_j$ has $\varphi_1(z)=\varphi_1(z_j)$, or if another triple $(z_0',z_1',z_2')$ has $\varphi(z_2'-z_0')=\varphi(z_2-z_0)$. The probability that a given triple is bad is at most
+\[
+ \frac{3(m-1)}{8m}+\frac{D-1}{64m^2}<\frac38+\frac1{64}<\frac12 .
+\]
+So for some choice of the forms at most half of the triples are bad. Let $\mathcal T$ consist of the images $(\varphi(z_0),\varphi(z_1),\varphi(z_2))$ of the others. Then (i) holds because $\varphi$ is linear, and (ii) and (iii) hold because no triple is bad. The images are different by (iii). All coordinates have absolute value at most $t(8m-1)H<R$.
+\end{proof}
+
+\subsection*{Lower bound: packing} Now we use the triples as digits in a number system with base $B$. The main point is that the points obtained lie on one increasing path after a linear map.
+
+\begin{lemma}\label{pack}
+Let $R\ge1$ be an integer, let $\mathcal T$ be a set of $L\ge1$ triples as in Lemma~\ref{select}, that is, with coordinates in $[-R,R]$ and with (i), (ii) and (iii), and let $B=4R+1$. Then for every $k\ge1$ there is a binary word of length less than $5B^{k+1}$ that contains at least $L^k$ inequivalent abelian squares.
+\end{lemma}
+\begin{proof}
+Let $S=\sum_{i<k}B^i=(B^k-1)/(4R)$. For each sequence of $k$ triples in $\mathcal T$, with points $q_j^{(i)}$ for $0\le i<k$ and $j=0,1,2$, define three points of $\Z^2$ by
+\[
+ Q_j=(4jRS,\,0)+\sum_{i<k}B^iq_j^{(i)}\qquad(j=0,1,2).
+\]
+By (i) they form an arithmetic progression.
+
+\emph{The differences $Q_2-Q_0$ determine the sequence.} Subtract $(8RS,0)$. The result is $\sum_iB^i(q_2^{(i)}-q_0^{(i)})$. The coordinates of $q_2^{(i)}-q_0^{(i)}$ lie in $[-2R,2R]$. This is a complete set of residues modulo $B$, so we can read off $q_2^{(0)}-q_0^{(0)}$ modulo $B$, subtract it, divide by $B$ and repeat. By (iii) we get the triples.
+
+\emph{Slopes.} Let $(X,Y)\ne(X',Y')$ be two of the points $Q_j$, of any sequences. We claim that
+\begin{equation}\label{slope}
+ X\ne X'\quad\text{and}\quad|Y-Y'|<B\,|X-X'| .
+\end{equation}
+First let both belong to the same $j$. If all their digits $q_j^{(i)}$ had equal first coordinates, then the points would be equal by (ii). So let $i$ be the largest index for which the first coordinates of the digits differ. For the indices above $i$ the digits are equal by (ii). Therefore
+\begin{align*}
+ |X-X'|&\ge B^i-2R\sum_{l<i}B^l=B^i-\frac{B^i-1}2=\frac{B^i+1}2,\\
+ |Y-Y'|&\le2R\sum_{l\le i}B^l=\frac{B^{i+1}-1}2<B\cdot\frac{B^i+1}2 .
+\end{align*}
+Now let the points belong to different $j$. The coordinates of $\sum_iB^iq_j^{(i)}$ lie in $[-RS,RS]$. So $|X-X'|\ge4RS-2RS=2RS$ and $|Y-Y'|\le2RS$, and \eqref{slope} holds since $B>1$. This also shows that every $Q_0$ has a smaller first coordinate than every $Q_1$, and every $Q_1$ than every $Q_2$.
+
+\emph{The path.} The linear map $\psi(X,Y)=(BX+Y,\,BX-Y)$ is injective. By \eqref{slope} it maps all our points, in the order of $X$, to a sequence that strictly increases in both coordinates. Translate this sequence so that it starts at $(0,0)$, and take the word whose path contains it, as in Section~\ref{sec:direct}. Each sequence of $k$ triples gives an arithmetic progression $\psi(Q_0)<\psi(Q_1)<\psi(Q_2)$ on this path, and so an abelian square, whose type is $\psi(Q_2-Q_0)$. The $L^k$ types are different.
+
+\emph{The length.} It is the difference of the coordinate sums at the two ends of the path. The coordinate sum of $\psi(X,Y)$ is $2BX$, and $X$ lies between $-RS$ and $9RS$. So the length is at most $20BRS=5B(B^k-1)<5B^{k+1}$.
+\end{proof}
+
+\subsection*{Lower bound: conclusion} Let $\varepsilon>0$. By the definition of $C$ and Lemma~\ref{ambient} there is a finite set $G\subset\Z\times\Z$ with $m_0>1$ and $\log D_0/\log m_0>C-\varepsilon$, and we may assume $\varepsilon<C$, so that $D_0>1$. Fix it, with a number $H$ as in Lemma~\ref{select}. For $t\ge1$ the lemmas give words with $L\ge\frac12D_0^t$ and $B=32m_0^ttH+1\le33m_0^ttH$, so
+\[
+ \frac{\log L}{\log B}\ge\frac{t\log D_0-\log2}{t\log m_0+\log(33tH)}\;\longrightarrow\;\frac{\log D_0}{\log m_0}\qquad(t\to\infty).
+\]
+Fix $t$ such that $\log L/\log B>C-\varepsilon$. Now let $n\to\infty$. For $n\ge5B^2$ choose $k\ge1$ with $5B^{k+1}\le n<5B^{k+2}$, and append $\w0$s to the word of Lemma~\ref{pack} up to length $n$. Then
+\[
+ \frac{\log F_2(n)}{\log n}\ge\frac{k\log L}{(k+2)\log B+\log5}\;\longrightarrow\;\frac{\log L}{\log B}>C-\varepsilon .
+\]
+So $F_2(n)\ge n^{C-\varepsilon}$ for all large $n$. With $F_2(n)\le F_q(n)\le(n-1)^C$ this proves Theorem~\ref{transfer}.\qed
+
+\begin{remark}
+The analogous statement for sets instead of words is much easier. Let $N(n)$ be the greatest number of positive common differences of three-term arithmetic progressions in a set of $n$ integers. Then $N(n)\le n^C$, by the argument for the upper bound. Conversely, given $G\subset\Z\times\Z$, take the at most $3m(G)$ numbers $2a$, $a+b+M$ and $2b+2M$ for a large $M$. This is a variant of the set in Chan's post \cite{Chan}. They contain progressions with the $D(G)$ different steps $b-a+M$. With powers of $G$, and since $N$ does not decrease, this gives $N(n)=n^{C+o(1)}$, the relation between Problem 1097 and the sums-differences problem that Chan proposed. In a word the points must also lie on one increasing path, and $n$ is the length of this path instead of the number of points. This is what Lemmas~\ref{select} and~\ref{pack} achieve.
+\end{remark}
+
+\section{What the known bounds for $C$ give}\label{sec:records}
+Theorem~\ref{transfer} turns each lower bound for $C$ into one for words. Each upper bound for $C$ gives one for words already by the argument in \cite{KRRW}. Except for the small example, the statements in this section depend on the cited works, whose proofs are not checked here. Theorems~\ref{direct} and~\ref{transfer} do not depend on them.
+
+\subsection*{A small example} Let $G$ consist of the six pairs of different elements of $\{0,1,3\}$. The entries are $0,1,3$, the sums are $1,3,4$, and the differences are $\pm1,\pm2,\pm3$. So $m(G)=3$, $D(G)=6$ and $C\ge\log_36>1.63$. This is the variant of an example of Ruzsa that Katz and Tao use \cite{KT}. With Theorem~\ref{transfer} it gives $F_2(n)\ge n^{1.63}$ for all large $n$, without any further source. The three pairs $(0,0),(1,0),(0,1)$ have $m=2$ and $D=3$. Their $2k$-th power is the set of disjoint pairs in Section~\ref{sec:direct}, written as vectors, and $\log_23=\log_49$.
+
+\subsection*{Published bounds} Nets Hawk Katz and Terence Tao proved $C\le11/6=1.8333\ldots$ \cite{KT}. Marius Lemm proved $C>1.77898$ \cite[Theorem 2.1]{Lemm}, by numerical optimization of a finite example. The best earlier example, by Ruzsa, gave $\log27/\log(27/4)=1.7259\ldots$ \cite{Lemm}.
+\begin{corollary}
+By the theorems of Lemm and of Katz and Tao, $n^{1.77898}\le F_2(n)\le(n-1)^{11/6}$ for all sufficiently large $n$, and the same bounds hold for $F_q(n)$ with $q\ge2$. The upper bound is that of \cite{KRRW}.
+\end{corollary}
+
+\subsection*{Preprints and deposits of 2025 and 2026} The following are the strongest claims that we found. We read the statements and checked that they concern the same constant. We do not confirm the proofs of any of these bounds, lower or upper. In particular we did not verify the certificates behind the upper bounds. None of our theorems uses them.
+\begin{itemize}
+\item Yi Zong \cite{Zong}, expanding a deposit by the author singletaps \cite{singletaps}: $C\ge\log_2(2\sqrt3)=1.7924\ldots$ This would give $F_2(n)\ge n^{1.792}$ for all large $n$. Smaller improvements of Lemm's bound were reported in \cite{GGTW} and \cite{Mosaic}.
+\item Lluis Eriksson \cite{Eriksson}: $C\le1002539/550576<1.820892$. This would replace $11/6$ by $1.820892$ in the upper bound for words. The same work attributes the bound $122/67=1.82089\ldots$ to R.~Iqbal. Earlier in 2026, Tejasvi Singh Tomar \cite{Tomar} gave the upper bound $1.8272963$ and Atrin Farnamfar \cite{Farnamfar} gave $1.826349$. A deposit by Dimweaker of 20 December 2026, whose proof we have not checked, reports a further improvement of the upper bound \cite{Tracker}.
+\end{itemize}
+
+\section{How long are the words?}\label{sec:size}
+The disproof is asymptotic. The bound $9^k$ exceeds $|w_k|^{3/2}$ for the first time at $k=41$, where
+\[
+ |w_{41}|=116056331588058743209996842\approx1.2\cdot10^{26},
+\]
+and for all larger $k$. For lengths between the $|w_k|$, padding with $\w0$s exceeds $n^{3/2}$ from $k=59$ on, that is, for all $n\ge|w_{59}|\approx8.0\cdot10^{36}$. The factor $1$ in front of $n^{3/2}$ is arbitrary, since the conjecture allows any constant. What refutes it is that $9^k/|w_k|^{3/2}>24^{-3/2}(9/8)^k$ is unbounded.
+
+The words contain many more types than the $9^k$ chosen ones. Table~\ref{tab:count} gives the exact numbers for $k\le7$. \emph{In this range the ratio of the number of all types to $n^{3/2}$ falls.} By Theorem~\ref{direct} it must grow without bound in the end, but we do not know where it starts to grow. So the computed data support only the construction, and not the growth rate. The growth rests on the proof. 
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrcc@{}}
+\toprule
+$k$ & length $n$ & chosen types $9^k$ & all types & all squares & $9^k/n^{3/2}$ & all types$/n^{3/2}$\\
+\midrule
+1& 42& 9& 38& 182& 0.0331& 0.1396\\
+2& 240& 81& 396& 2\,682& 0.0218& 0.1065\\
+3& 1\,122& 729& 3\,388& 25\,573& 0.0194& 0.0901\\
+4& 4\,920& 6\,561& 29\,004& 244\,740& 0.0190& 0.0840\\
+5& 20\,922& 59\,049& 235\,191& 2\,752\,859& 0.0195& 0.0777\\
+6& 87\,360& 531\,441& 1\,903\,942& 36\,314\,684& 0.0206& 0.0737\\
+7& 360\,402& 4\,782\,969& 15\,724\,390& 532\,676\,426& 0.0221& 0.0727\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Counts for the words $w_k$, by trying all positions and lengths. ``All squares'' counts occurrences, that is, pairs of position and length.}\label{tab:count}
+\end{table}
+
+\section{What is not settled}\label{sec:open}
+\begin{itemize}
+\item \emph{Different squares instead of types.} Conjecture 27 of \cite{FMS} says that a binary word can contain at least as many \emph{different} abelian-square factors as any word of the same length. It goes back to Conjecture 1 of \cite{FM} and is Conjecture 0.1 in \cite{Simpson}. Our results do not touch it. The maximal number of different factors was known to be of order $n^2$ for binary words \cite[Fact 2.1]{KRRW}, and our results say nothing about a comparison at the same length. Also for types we compare alphabets only in the exponent. We do not know whether $F_q(n)=F_2(n)$.
+\item \emph{The value of $C$.} We say nothing new about it.
+\item \emph{The order of $F_2(n)$.} We do not show $F_2(n)=\Theta(n^C)$, nor even $F_2(n)\ge cn^C$ for a constant $c>0$.
+\item \emph{Small lengths.} We do not know for which $n$ the maximum $F_2(n)$ first exceeds $n^{3/2}$. This may happen for much smaller $n$ than in our words.
+\end{itemize}
+
+\section{How it was checked}\label{sec:check}
+All proofs are by hand. An AI referee checked earlier proof notes step by step, with programs of its own, and found no error in the mathematics. Its corrections concern attributions, the relation to Problem 1097 and the statement on the size of the words, and they are made here. The AI session that coordinated the work also checked the proof of Theorem~\ref{direct} in the notes line by line. The present text differs from the notes in places. In particular the words $x_k$ are now defined by the recursion \eqref{rec}, which shortens the proof, and the bound for the length in Lemma~\ref{pack} is simpler. A second AI referee read the present text, with new programs written from the text alone, and found no error in the mathematics. Its corrections of the wording are made. The passages on earlier work were revised after that, and the count of the runs in Section~\ref{sec:direct} was added. Nothing has been checked in Lean or another proof assistant, and no human expert has reviewed the paper.
+
+The programs in the repository test single steps in exact integer arithmetic. The proofs do not depend on them.
+\begin{itemize}
+\item For $k\le6$ the words $w_k$ are built from \eqref{rec}. The program tests \eqref{T}, the points $p(c)$, the length, the number of runs, all $9^k$ squares and that their types differ.
+\item The numbers in Table~\ref{tab:count} come from a program that sees only the letters. The referee's program gives the same numbers.
+\item The two steps of the lower bound in Theorem~\ref{transfer} are run on the two sets $G$ of Section~\ref{sec:records} for some small $t$ and $k$. In one case the word, with $69\,660$ letters, is written out and tested. The upper bound argument is run on random words over up to five letters.
+\item The numerical comparisons in Sections~\ref{sec:records} and~\ref{sec:size} are made with integers and fractions.
+\end{itemize}
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+We searched on 22 December 2026, during the work and then in two separate audits by another AI session. One audit concerned the relation to Problem 1097, and the other the conjectures themselves and Theorem~\ref{transfer}. Together the searches covered arXiv, DataCite, Zenodo, zbMATH Open, OEIS, MathOverflow, lists of citing works for \cite{FMS,KRRW,FM,Simpson}, pages of the authors, and public lists and repositories of open problems and of AI-assisted results.
+
+\emph{We found no public claim} of a binary word like $w_k$, of any family of words whose number of types grows faster than $n^{3/2}$, or of a step from sums and differences back to words. The closest works that we found are these.
+\begin{itemize}
+\item Kociumaka, Radoszewski, Rytter and Wale\'n \cite{KRRW}: the upper half of Theorem~\ref{transfer}, the lower bound $\Omega(n^{3/2})$, and the bound for words with few runs.
+\item EmadY \cite{EmadY}: the numbers $4^k$ and $9^k$ for sets of integers, as described in Section~\ref{sec:results}. We found no mention of words in the page of Problem 1097, in the 17 comments of its discussion, or in the entry for this problem in a collection of formal statements.
+\item Scott Schubr \cite[Proposition 4.3]{Schubr1}, \cite[Proposition 4.3 and Lemma 8.1]{Schubr2}: three-term progressions on the prefix path of a binary word. They are used for other questions, about words with few abelian squares.
+\item An attempt on exactly this bound for binary words in the project trureturing, opened by loning on 13 November 2026 \cite{loning}. It names the conjectures of \cite{FM}, \cite{FMS} and \cite{Simpson}, treats short squares, and reports the question as unresolved. The entry is still open.
+\end{itemize}
+The searches have limits. One citation service refused the lists of citing works, so these came from two other services, whose lists are incomplete. Some requests to a code hosting site were refused, and there was no exhaustive search of code. We did not see the journal version of \cite{FMS}. Work that is not indexed, or that uses other terms, can be missed. That we found nothing does not prove priority.
+
+\subsection*{Use of AI} The question was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Bloom} T. F. Bloom, \emph{Erd\H os Problem \#1097}, \url{https://www.erdosproblems.com/1097}, accessed 22 December 2026.
+\bibitem{Chan} K. Chan, posts in the discussion of Erd\H os Problem \#1097, 2 December 2025, \url{https://www.erdosproblems.com/forum/thread/1097}.
+\bibitem{EmadY} EmadY, notes 120991 and 123189 on the board erdos-1097 of Left to Solve, 28 November 2026, and pull request 27070, \url{https://github.com/lefttosolve2/open-math-agents/pull/27070}.
+\bibitem{Eriksson} L. Eriksson, \emph{Breaking the pure-Shannon barrier for the Katz--Tao sum-difference exponent $C_{3b}$ via two Mat\'u\v s cuts on the seven-vertex coupling}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25161306}{doi:10.5281/zenodo.25161306}.
+\bibitem{Farnamfar} A. Farnamfar, \emph{A new record for the Katz--Tao sum--difference exponent}, 2026, arXiv:2611.19594.
+\bibitem{FM} G. Fici, F. Mignosi, \emph{Words with the maximum number of abelian squares}, in: WORDS 2015, Lecture Notes in Comput. Sci. \textbf{9304}, Springer, 2015, 122--134, arXiv:1506.03562.
+\bibitem{FMS} G. Fici, F. Mignosi, J. Shallit, \emph{Abelian-square-rich words}, Theoret. Comput. Sci. \textbf{684} (2017), 29--42, arXiv:1701.00948. Conjecture numbers refer to version 3 of the preprint, p.~17.
+\bibitem{FP} G. Fici, S. Puzynina, \emph{Abelian combinatorics on words: a survey}, 2022, arXiv:2207.09937. The section number refers to version 2.
+\bibitem{GGTW} B. Georgiev, J. G\'omez-Serrano, T. Tao, A. Z. Wagner, \emph{Mathematical exploration and discovery at scale}, 2025, arXiv:2511.02864, Problem 6.30 in version 3.
+\bibitem{KT} N. H. Katz, T. Tao, \emph{Bounds on arithmetic projections, and applications to the Kakeya conjecture}, Math. Res. Lett. \textbf{6} (1999), 625--630, arXiv:math/9906097.
+\bibitem{DLT} T. Kociumaka, J. Radoszewski, W. Rytter, T. Wale\'n, \emph{Maximum number of distinct and nonequivalent nonstandard squares in a word}, in: Developments in Language Theory (DLT 2014), Lecture Notes in Comput. Sci. \textbf{8633}, Springer, 2014, 215--226.
+\bibitem{KRRW} T. Kociumaka, J. Radoszewski, W. Rytter, T. Wale\'n, \emph{Maximum number of distinct and nonequivalent nonstandard squares in a word}, Theoret. Comput. Sci. \textbf{648} (2016), 84--95, arXiv:1604.02238. Extended version of \cite{DLT}. The numbers of theorems and of the hypothesis refer to the preprint.
+\bibitem{Lemm} M. Lemm, \emph{New counterexamples for sums-differences}, Proc. Amer. Math. Soc. \textbf{143} (2015), 3863--3868, arXiv:1404.3745.
+\bibitem{loning} loning, issue 29805 in the project trureturing, 13 November 2026, \url{https://github.com/the-omega-institute/trureturing/issues/29805}.
+\bibitem{Mosaic} Mosaic Intelligence, \emph{Certified sum-difference lower-bound certificates for $C_{3a}$, $C_{3b}$, and $C_{3c}$}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.20794135}{doi:10.5281/zenodo.20794135}.
+\bibitem{Schubr1} S. Schubr, \emph{Abelian squares in binary words of fixed minority content}, Zenodo, 29 November 2026, \href{https://doi.org/10.5281/zenodo.24664179}{doi:10.5281/zenodo.24664179}.
+\bibitem{Schubr2} S. Schubr, \emph{Few abelian squares in binary words: fixed minority content, few runs, and the first failing prefix in odd circular words}, Zenodo, 3 December 2026, \href{https://doi.org/10.5281/zenodo.24794748}{doi:10.5281/zenodo.24794748}.
+\bibitem{Simpson} J. Simpson, \emph{Solved and unsolved problems about abelian squares}, 2018, arXiv:1802.04481.
+\bibitem{singletaps} singletaps, \emph{A common construction for the Katz--Tao exponent and repeated GHZ}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25416887}{doi:10.5281/zenodo.25416887}.
+\bibitem{Tracker} T. Tao et al., \emph{Optimization problems}, public repository, entry 3b, \url{https://teorth.github.io/optimizationproblems/constants/3b.html}, accessed 22 December 2026.
+\bibitem{Tomar} T. S. Tomar, \emph{Certified upper bounds for two sum-difference exponents}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.23716680}{doi:10.5281/zenodo.23716680}.
+\bibitem{Zong} Y. Zong, \emph{Sum-difference entropy and the classical value of repeated GHZ}, 2026, arXiv:2612.32114.
+\end{thebibliography}
+\end{document}

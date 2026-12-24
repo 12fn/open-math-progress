@@ -1,0 +1,27 @@
+1. Examples (exact)
+   five coins with even parity: 4-wise and not 5-wise independent, ratio 30/31
+   the 5-wise independent law, all outcomes for n = 6..9, moments for n = 6..50; ratios n=6: 0.98413, n=10: 0.96902, n=20: 0.94945, n=50: 0.93534, n=100: 0.93034, n=1000: 0.92573, n=10000: 0.92527
+   planted error found: one weight changed by 1e-9
+2. Exact linear programmes over all 2^n outcomes, different probabilities p_i
+   88 cases, n = 4, 5, 6 and k = 2, ..., 5: Theorem 1(a) and the constants hold. Smallest ratios: k=2: 0.8602, k=3: 0.9462, k=4: 0.9667, k=5: 0.9936
+   planted error found: the constant of k = 4 for seven events that are only 3-wise independent (ratio 0.9053)
+3. Theorem 2: polynomials and inequalities (exact or with rigorous rounding)
+   c_2 = [0.77101176, 0.77101176], c_4 = [0.92521411, 0.92521411]; all estimates of the proof hold, and the inequalities also hold directly
+   planted error found: a constant that is larger by 0.2 per cent
+4. The table: c_k lies between the number shown and the number shown + 1e-10 (proved with rigorous rounding)
+   k =  4: 0.9252141141  at S = 2.000000, S/k = 0.500, (1-c_k) phi^k = 0.513, 61 intervals, pairs start at [1, 4]
+   k =  6: 0.9735080899  at S = 3.117135, S/k = 0.520, (1-c_k) phi^k = 0.475, 57 intervals, pairs start at [2, 4, 8]
+   k =  8: 0.9899648256  at S = 4.143771, S/k = 0.518, (1-c_k) phi^k = 0.471, 57 intervals, pairs start at [2, 4, 7, 12]
+   k = 10: 0.9964380603  at S = 5.238079, S/k = 0.524, (1-c_k) phi^k = 0.438, 63 intervals, pairs start at [2, 4, 7, 11, 15]
+   k = 12: 0.9987068357  at S = 6.291643, S/k = 0.524, (1-c_k) phi^k = 0.416, 71 intervals, pairs start at [1, 4, 7, 10, 14, 19]
+   k = 14: 0.9995181818  at S = 7.255901, S/k = 0.518, (1-c_k) phi^k = 0.406, 71 intervals, pairs start at [1, 4, 7, 10, 14, 18, 23]
+   k = 16: 0.9998162498  at S = 7.993319, S/k = 0.500, (1-c_k) phi^k = 0.406, 83 intervals, pairs start at [1, 4, 7, 9, 13, 16, 20, 26]
+   k = 18: 0.9999317236  at S = 9.072927, S/k = 0.504, (1-c_k) phi^k = 0.395, 87 intervals, pairs start at [1, 4, 7, 9, 12, 16, 20, 24, 30]
+   planted error found: a value of c_6 that is larger by 2e-10
+5. Theorem 4 (floating point tests)
+   the function G is constant on the band, with the value l(s), and l(1/sqrt 5) = -ln phi
+   (1/k) ln of the lower and upper bound for A_k(S) - e^(-S) at S = k/sqrt 5; the limit is -0.4812
+   k=10: -0.8966, -0.5534; k=20: -0.7574, -0.5018; k=40: -0.6300, -0.4859; k=80: -0.5720, -0.4824; k=160: -0.5320, -0.4797; k=320: -0.5105, -0.4805
+   l(s) agrees with the limit p -> 1 of the rate of S. Chen
+   planted error found: l(s) with the wrong sign of the square root
+ALL TESTS PASS

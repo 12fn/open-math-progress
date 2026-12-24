@@ -1,0 +1,13 @@
+kappa = (K^2-1)/8: true
+sigma^2 = L K^2 c/24: true
+g^2 = 6c/(64L): true
+a = (6-1/kappa)/(40L): true
+h/g = (4-1/kappa)/(20L): true
+e = 1/(L K^2 c): true
+g sigma = K c/16: true
+bound for a6: true
+bound for h7/g: true
+gamma for the median: true
+   median: C(xi0) tends to -11/80; gamma at kappa = 1, 3: 8/405, 8/625; kappa gamma = 11*kappa/1280 + 69/5120 + O(1/kappa)
+gamma for the mode: true
+   mode: C(xi0) tends to -15/16; gamma at kappa = 1, 3: 0, 24/625; kappa gamma = 15*kappa/256 - 63/1024 + O(1/kappa)

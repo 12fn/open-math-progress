@@ -1,0 +1,11 @@
+  n 3 m 3 fas 0 max shift 3 ok True
+  n 4 m 6 fas 1 max shift 4 ok True
+  n 4 m 8 fas 2 max shift 4 ok True
+  n 4 m 12 fas 6 max shift 0 ok True
+  n 5 m 5 fas 0 max shift 5 ok True
+  n 5 m 8 fas 2 max shift 4 ok True
+  n 5 m 10 fas 3 max shift 4 ok True
+  n 5 m 13 fas 4 max shift 5 ok True
+  n 5 m 16 fas 7 max shift 2 ok True
+  n 5 m 20 fas 10 max shift 0 ok True
+p=5 failures 0

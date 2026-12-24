@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>Two different sets of twelve pairs of points with the same sums, and the distances inside the pairs</title>
+<rect width="760" height="490" fill="white"/>
+<text x="190.0" y="20.9" font-size="14" text-anchor="middle">First configuration</text>
+<path d="M288.0,252.5 L212.1,147.9" stroke="black" stroke-width="1.6"/>
+<path d="M173.7,222.1 L117.3,36.2" stroke="black" stroke-width="1.6"/>
+<path d="M264.6,270.0 L171.5,190.5" stroke="black" stroke-width="1.6"/>
+<path d="M164.8,60.6 L260.0,91.0" stroke="black" stroke-width="1.6"/>
+<path d="M187.9,168.9 L114.6,240.3" stroke="black" stroke-width="1.6"/>
+<path d="M215.0,127.9 L229.1,98.9" stroke="black" stroke-width="1.6"/>
+<path d="M268.1,106.2 L206.7,202.5" stroke="black" stroke-width="1.6"/>
+<path d="M71.5,186.9 L176.5,42.6" stroke="black" stroke-width="1.6"/>
+<path d="M348.2,210.7 L199.1,156.7" stroke="black" stroke-width="1.6"/>
+<path d="M120.7,248.1 L67.6,252.4" stroke="black" stroke-width="1.6"/>
+<path d="M133.4,59.8 L228.9,199.7" stroke="black" stroke-width="1.6"/>
+<path d="M202.9,285.9 L137.8,269.7" stroke="black" stroke-width="1.6"/>
+<circle cx="288.0" cy="252.5" r="3.6"/>
+<circle cx="212.1" cy="147.9" r="3.6"/>
+<circle cx="173.7" cy="222.1" r="3.6"/>
+<circle cx="117.3" cy="36.2" r="3.6"/>
+<circle cx="264.6" cy="270.0" r="3.6"/>
+<circle cx="171.5" cy="190.5" r="3.6"/>
+<circle cx="164.8" cy="60.6" r="3.6"/>
+<circle cx="260.0" cy="91.0" r="3.6"/>
+<circle cx="187.9" cy="168.9" r="3.6"/>
+<circle cx="114.6" cy="240.3" r="3.6"/>
+<circle cx="215.0" cy="127.9" r="3.6"/>
+<circle cx="229.1" cy="98.9" r="3.6"/>
+<circle cx="268.1" cy="106.2" r="3.6"/>
+<circle cx="206.7" cy="202.5" r="3.6"/>
+<circle cx="71.5" cy="186.9" r="3.6"/>
+<circle cx="176.5" cy="42.6" r="3.6"/>
+<circle cx="348.2" cy="210.7" r="3.6"/>
+<circle cx="199.1" cy="156.7" r="3.6"/>
+<circle cx="120.7" cy="248.1" r="3.6"/>
+<circle cx="67.6" cy="252.4" r="3.6"/>
+<circle cx="133.4" cy="59.8" r="3.6"/>
+<circle cx="228.9" cy="199.7" r="3.6"/>
+<circle cx="202.9" cy="285.9" r="3.6"/>
+<circle cx="137.8" cy="269.7" r="3.6"/>
+<text x="250.1" y="204.7" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">1</text>
+<text x="145.5" y="133.7" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">2</text>
+<text x="218.1" y="234.8" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">3</text>
+<text x="212.4" y="80.3" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">4</text>
+<text x="151.3" y="209.1" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">5</text>
+<text x="222.1" y="117.9" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">6</text>
+<text x="237.4" y="158.9" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">7</text>
+<text x="124.0" y="119.3" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">8</text>
+<text x="273.7" y="188.2" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">9</text>
+<text x="94.1" y="254.8" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">10</text>
+<text x="181.1" y="134.3" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">11</text>
+<text x="170.3" y="282.4" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">12</text>
+<text x="570.0" y="20.9" font-size="14" text-anchor="middle">Second configuration</text>
+<path d="M679.4,264.9 L570.1,148.6" stroke="black" stroke-width="1.6"/>
+<path d="M557.8,225.9 L492.0,60.3" stroke="black" stroke-width="1.6"/>
+<path d="M624.9,223.8 L536.9,224.9" stroke="black" stroke-width="1.6"/>
+<path d="M548.7,59.3 L653.1,92.8" stroke="black" stroke-width="1.6"/>
+<path d="M573.0,170.5 L497.1,226.4" stroke="black" stroke-width="1.6"/>
+<path d="M591.9,128.0 L618.5,96.6" stroke="black" stroke-width="1.6"/>
+<path d="M703.4,83.7 L571.6,213.2" stroke="black" stroke-width="1.6"/>
+<path d="M429.7,203.3 L559.1,38.3" stroke="black" stroke-width="1.6"/>
+<path d="M731.8,212.7 L576.4,155.1" stroke="black" stroke-width="1.6"/>
+<path d="M492.6,243.5 L440.1,239.9" stroke="black" stroke-width="1.6"/>
+<path d="M506.8,80.1 L628.7,186.8" stroke="black" stroke-width="1.6"/>
+<path d="M594.1,281.8 L502.4,267.7" stroke="black" stroke-width="1.6"/>
+<circle cx="679.4" cy="264.9" r="3.6"/>
+<circle cx="570.1" cy="148.6" r="3.6"/>
+<circle cx="557.8" cy="225.9" r="3.6"/>
+<circle cx="492.0" cy="60.3" r="3.6"/>
+<circle cx="624.9" cy="223.8" r="3.6"/>
+<circle cx="536.9" cy="224.9" r="3.6"/>
+<circle cx="548.7" cy="59.3" r="3.6"/>
+<circle cx="653.1" cy="92.8" r="3.6"/>
+<circle cx="573.0" cy="170.5" r="3.6"/>
+<circle cx="497.1" cy="226.4" r="3.6"/>
+<circle cx="591.9" cy="128.0" r="3.6"/>
+<circle cx="618.5" cy="96.6" r="3.6"/>
+<circle cx="703.4" cy="83.7" r="3.6"/>
+<circle cx="571.6" cy="213.2" r="3.6"/>
+<circle cx="429.7" cy="203.3" r="3.6"/>
+<circle cx="559.1" cy="38.3" r="3.6"/>
+<circle cx="731.8" cy="212.7" r="3.6"/>
+<circle cx="576.4" cy="155.1" r="3.6"/>
+<circle cx="492.6" cy="243.5" r="3.6"/>
+<circle cx="440.1" cy="239.9" r="3.6"/>
+<circle cx="506.8" cy="80.1" r="3.6"/>
+<circle cx="628.7" cy="186.8" r="3.6"/>
+<circle cx="594.1" cy="281.8" r="3.6"/>
+<circle cx="502.4" cy="267.7" r="3.6"/>
+<text x="624.8" y="211.3" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">1</text>
+<text x="524.9" y="147.6" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">2</text>
+<text x="580.9" y="228.9" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">3</text>
+<text x="600.9" y="80.6" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">4</text>
+<text x="535.1" y="203.0" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">5</text>
+<text x="605.2" y="116.8" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">6</text>
+<text x="637.5" y="153.0" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">7</text>
+<text x="494.4" y="125.4" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">8</text>
+<text x="654.1" y="188.5" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">9</text>
+<text x="466.3" y="246.2" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">10</text>
+<text x="567.7" y="138.0" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">11</text>
+<text x="548.2" y="279.3" font-size="13" text-anchor="middle" stroke="white" stroke-width="4" paint-order="stroke">12</text>
+<text x="380.0" y="331.9" font-size="14" text-anchor="middle">Distance between the two points of each pair (black: first, white: second configuration)</text>
+<rect x="80.0" y="385.3" width="16" height="69.7" fill="black" stroke="black"/>
+<rect x="99.0" y="379.5" width="16" height="75.5" fill="white" stroke="black"/>
+<text x="97.5" y="475.6" font-size="13" text-anchor="middle">1</text>
+<rect x="134.0" y="397.8" width="16" height="57.2" fill="black" stroke="black"/>
+<rect x="153.0" y="402.5" width="16" height="52.5" fill="white" stroke="black"/>
+<text x="151.5" y="475.6" font-size="13" text-anchor="middle">2</text>
+<rect x="188.0" y="419.0" width="16" height="36.0" fill="black" stroke="black"/>
+<rect x="207.0" y="428.6" width="16" height="26.4" fill="white" stroke="black"/>
+<text x="205.5" y="475.6" font-size="13" text-anchor="middle">3</text>
+<rect x="242.0" y="416.2" width="16" height="38.8" fill="black" stroke="black"/>
+<rect x="261.0" y="416.2" width="16" height="38.8" fill="white" stroke="black"/>
+<text x="259.5" y="475.6" font-size="13" text-anchor="middle">4</text>
+<rect x="296.0" y="423.5" width="16" height="31.5" fill="black" stroke="black"/>
+<rect x="315.0" y="425.9" width="16" height="29.1" fill="white" stroke="black"/>
+<text x="313.5" y="475.6" font-size="13" text-anchor="middle">5</text>
+<rect x="350.0" y="430.4" width="16" height="24.6" fill="black" stroke="black"/>
+<rect x="369.0" y="426.6" width="16" height="28.4" fill="white" stroke="black"/>
+<text x="367.5" y="475.6" font-size="13" text-anchor="middle">6</text>
+<rect x="404.0" y="421.4" width="16" height="33.6" fill="black" stroke="black"/>
+<rect x="423.0" y="392.1" width="16" height="62.9" fill="white" stroke="black"/>
+<text x="421.5" y="475.6" font-size="13" text-anchor="middle">7</text>
+<rect x="458.0" y="361.6" width="16" height="93.4" fill="black" stroke="black"/>
+<rect x="477.0" y="359.5" width="16" height="95.5" fill="white" stroke="black"/>
+<text x="475.5" y="475.6" font-size="13" text-anchor="middle">8</text>
+<rect x="512.0" y="408.3" width="16" height="46.7" fill="black" stroke="black"/>
+<rect x="531.0" y="405.3" width="16" height="49.7" fill="white" stroke="black"/>
+<text x="529.5" y="475.6" font-size="13" text-anchor="middle">9</text>
+<rect x="566.0" y="423.0" width="16" height="32.0" fill="black" stroke="black"/>
+<rect x="585.0" y="426.7" width="16" height="28.3" fill="white" stroke="black"/>
+<text x="583.5" y="475.6" font-size="13" text-anchor="middle">10</text>
+<rect x="620.0" y="383.0" width="16" height="72.0" fill="black" stroke="black"/>
+<rect x="639.0" y="384.5" width="16" height="70.5" fill="white" stroke="black"/>
+<text x="637.5" y="475.6" font-size="13" text-anchor="middle">11</text>
+<rect x="674.0" y="434.7" width="16" height="20.3" fill="black" stroke="black"/>
+<rect x="693.0" y="427.1" width="16" height="27.9" fill="white" stroke="black"/>
+<text x="691.5" y="475.6" font-size="13" text-anchor="middle">12</text>
+<path d="M66.0,455.0 L728.0,455.0" stroke="black" stroke-width="1.0"/>
+<path d="M61.0,455.0 L66.0,455.0" stroke="black" stroke-width="1.0"/>
+<text x="51.0" y="459.6" font-size="13" text-anchor="middle">0</text>
+<path d="M61.0,435.0 L66.0,435.0" stroke="black" stroke-width="1.0"/>
+<path d="M61.0,415.0 L66.0,415.0" stroke="black" stroke-width="1.0"/>
+<text x="51.0" y="419.6" font-size="13" text-anchor="middle">2</text>
+<path d="M61.0,395.0 L66.0,395.0" stroke="black" stroke-width="1.0"/>
+<path d="M61.0,375.0 L66.0,375.0" stroke="black" stroke-width="1.0"/>
+<text x="51.0" y="379.6" font-size="13" text-anchor="middle">4</text>
+<path d="M61.0,355.0 L66.0,355.0" stroke="black" stroke-width="1.0"/>
+<path d="M66.0,455.0 L66.0,350.0" stroke="black" stroke-width="1.0"/>
+</svg>

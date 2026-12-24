@@ -1,0 +1,6 @@
+claim (*) holds, strictly, at 60000 random points
+  part y < phi, theta(z) <= 1: 14306
+  part y < phi, theta(z) > 1: 1997
+  part y > phi, theta(y) <= 1: 19114
+  part y > phi, theta(y) > 1: 24583
+largest ratio of the two sides, rounded down: 0.999999

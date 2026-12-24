@@ -1,0 +1,328 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\br}[1]{\langle#1\rangle}
+\newcommand{\cle}{\preccurlyeq}
+\newcommand{\cge}{\succcurlyeq}
+\newcommand{\ff}[2]{#1^{(#2)}}
+\newcommand{\step}[1]{\smallskip\noindent\textbf{#1.}\ }
+\input{constants.tex}
+
+\title[Reciprocals of thinned exponential series]{Reciprocals of thinned exponential series:\\ the case of an even first gap}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/thinned-exponential-reciprocals}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{6pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $A$ be a set of odd and $B$ a set of even positive integers with $1\in A$, and suppose that the smallest positive integer outside $A\cup B$ (the first gap) exists and is even. We show that every coefficient of
+\[1\Big/\Bigl(1-\sum_{a\in A}\frac{x^a}{a!}+\sum_{b\in B}\frac{x^b}{b!}\Bigr)\]
+is at least as large as the corresponding coefficient of $e^x$. In particular no coefficient is negative, which J.~Engbers, D.~Galvin and C.~Smyth conjectured in 2023. The proof is computer-assisted. For first gaps from $600$ on it is by hand. For each of the first gaps $2,4,\dots,598$ a finite list of inequalities between integers, checked by a program in about a minute, covers all coefficients.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+For a set $A$ of odd positive integers and a set $B$ of even positive integers let
+\[ f_{A,B}(x)=1-\sum_{a\in A}\frac{x^a}{a!}+\sum_{b\in B}\frac{x^b}{b!},\qquad \frac1{f_{A,B}(x)}=\sum_{n\ge0}c_n\frac{x^n}{n!}. \]
+If $A$ and $B$ contain all odd and all even positive integers, then $f_{A,B}=e^{-x}$ and all $c_n$ are $1$. J.~Engbers, D.~Galvin and C.~Smyth \cite{EGS} call the other cases \emph{thinned exponential series}. They ask for which $A$, $B$ all $c_n$ are nonnegative. I.~Gessel \cite{Ge} had shown this for the partial sums of $e^{-x}$ that end with an odd power. We call the smallest positive integer outside $A\cup B$, if there is one, the \emph{first gap}. For formal power series we write $u\cle v$ if no coefficient of $u$ is larger than the coefficient of $v$ at the same degree.
+
+\begin{theorem}\label{main}
+Let $A$ be a set of odd and $B$ a set of even positive integers. Suppose that $1\in A$, that $A\cup B$ does not contain all positive integers, and that the smallest positive integer outside $A\cup B$ is even. Then $1/f_{A,B}\cge e^x$. In other words, $c_n\ge1$ for all $n\ge0$.
+\end{theorem}
+
+\begin{corollary}[Conjecture 1.7 of \cite{EGS}]\label{conj}
+Under the same hypotheses all coefficients of $1/f_{A,B}$ are nonnegative.
+\end{corollary}
+
+In \cite{EGS}, where $\mathcal O$ and $\mathcal E$ are the sets of odd and of even positive integers, the conjecture reads:
+\begin{quote}
+``Suppose that $A\subseteq\mathcal O$ and $B\subseteq\mathcal E$ with $1\in A$. Define $(c_n)_{n\ge0}$ via
+\[\Bigl(1-\sum_{a\in A}\frac{x^a}{a!}+\sum_{b\in B}\frac{x^b}{b!}\Bigr)^{-1}=\sum_{n\ge0}c_n\frac{x^n}{n!}.\]
+If the smallest positive number in $\{1,2,3,\dots\}\setminus(A\cup B)$ is $2m$, then all coefficients $c_n$ are non-negative.''
+\end{quote}
+
+\emph{The condition cannot be dropped.} Let $1\in A$, and let the smallest positive integer outside $A\cup B$ be an odd number $a\ge3$. Then $f_{A,B}=e^{-x}+x^a/a!+\varepsilon x^{a+1}+\cdots$, where $\varepsilon=0$ if $a+1\in B$ and $\varepsilon=-1/(a+1)!$ if not. Since $2a>a+1$, this gives $1/f_{A,B}=e^x-e^{2x}(x^a/a!+\varepsilon x^{a+1})+\cdots$ up to degree $a+1$, and
+\[ c_{a+1}=1-2(a+1)-(a+1)!\,\varepsilon\le-2a<0 .\]
+Engbers, Galvin and Smyth proved this direction, with the same two values of $c_{a+1}$, by a combinatorial argument (Theorem~1.6 of \cite{EGS} and its proof in Section~5.1). So for $1\in A$ and $A\cup B$ not everything, all $c_n$ are nonnegative if and only if the first gap is even.
+
+\emph{Reduction to one series for each gap.} Let $m\ge1$ and $N=2m$, and let $f=f_m$ be the series with $A=\{1,3,\dots,N-1\}$ and $B=\{2,4,6,\dots\}\setminus\{N\}$. If $N$ is the smallest positive integer outside $A\cup B$, then $f_{A,B}=f_m-g$, where
+\[ g=\sum_{a\in A,\ a>N}\frac{x^a}{a!}+\sum_{b\notin B,\ b>N\text{ even}}\frac{x^b}{b!}\cge0,\qquad \frac1{f_{A,B}}=\frac1{f_m}\sum_{i\ge0}\Bigl(\frac g{f_m}\Bigr)^i\cge\frac1{f_m}\quad\text{if }\frac1{f_m}\cge0 . \]
+So it is enough to show $1/f_m\cge e^x$ for every $m\ge1$. This reduction is also due to \cite{EGS} (Lemma~5.1 and Corollary~5.2, stated there for nonnegative coefficients).
+
+\emph{Known before.} Engbers, Galvin and Smyth give combinatorial proofs for a large set of conditions, among them, in the words of their abstract, ``whenever $1\in A$ and the endpoints of the maximal consecutive intervals in $A\cup B$ are odd integers'' (Theorem~1.4). They prove the conjecture for the first gaps $2$ and $4$ ($m=1,2$, Theorems~5.3 and~5.4), and they report a computation that shows $c_n\ge0$ for $m\le250$ and $n\le2500$. They also explain why three methods do not reach the whole conjecture. An involution that keeps the underlying permutation cannot work, because for $A\cup B=\{1,4,6,8,\dots\}$ and $n=5$ a single permutation has a negative count (Section~5.2). Their analytic argument for $m=1,2$ finds no suitable parameter for $m=5$ (Section~5.3). And the Run Theorem of Gessel does not apply, because the ordinary power series that belong to it often have negative coefficients (Section~6).
+
+\emph{Two remarks.} The bound is sharp: by \eqref{ef} below, $1/f_m$ agrees with $e^x$ up to degree $2m-1$, and $c_{2m}=2$. For the sets $A\cup B$ of their Theorem~1.4 the authors of \cite{EGS} also give the $c_n$ a combinatorial meaning: they count certain ordered set partitions of $\{1,\dots,n\}$, or permutations with weights that depend on the lengths of the increasing runs. For the conjecture they give no such meaning, and our proof gives none either. It leads to a new form of the question: what do the numbers $c_n-1\ge0$ count?
+
+\section{The idea}\label{sec:idea}
+Write $e^xf=1-h$. Then $h$ starts with $x^N/N!$, and
+\[ \frac1f=\frac{e^x}{1-h}=\sum_{k\ge0}D_k,\qquad D_k=e^xh^k . \]
+Up to a small error $h=e^xp\,(1-s)$ with $p=x^N/N!$, where $s(x)$ is close to $y/(1-y^2)$ for $y=x/N<1$. The coefficient of $D_k$ at degree $kN+j$ behaves like the one of $p^ke^{(k+1)x}$, multiplied by $(1-s)^k$ at the point $x=j/(k+1)$. This factor is positive as long as $y<\frac12(\sqrt5-1)$, where $s$ reaches $1$. \emph{So for $k\ge1$ the term $D_k$ has negative coefficients, but only for large degrees.} For $D_1$ they start near $n=\sqrt5N$. But $D_2$ starts at $n=2N$ and grows with $3^n$ instead of $2^n$. At $n=\sqrt5N$ it is already larger than $|D_1|$. The next terms continue in this way (Figure~\ref{fig:terms}).
+
+\begin{figure}[ht]
+\centering\input{../figure/terms.tikz}
+\caption{The size of the terms $D_k=e^xh^k$ at degree $n$, divided by the coefficient of $1/f$, for $N=40$ (logarithmic scale). Solid: positive. Dotted: negative. At each degree one or two terms carry almost everything, and these are positive.}\label{fig:terms}
+\end{figure}
+
+A direct proof along this picture would need a comparison for every $k$, and the signs of $D_k$ far to the right are irregular. We avoid this with two steps. First we take three terms together. For $V=1+h+h^2-t$, with a small correction $t\cge0$, we get $1/f=e^xV/(1-K)$, where $K=h^3+t(1-h)$. Then we choose a series $q\cge0$, about half of the positive part of $K$, and divide $e^xV$ and $1-K$ by $1-q$:
+\begin{equation}\label{GH0}
+ \frac1f=\frac G{1-H},\qquad G=\frac{e^xV}{1-q},\qquad H=\frac{K-q}{1-q}.
+\end{equation}
+If $G\cge0$ and $H\cge0$, then $1/f\cge G\cge0$. Now $e^xV$ and $K-q$ still have negative coefficients at large degrees. But the factor $1/(1-q)=\sum_rq^r$ contains positive terms of all orders $r$. After multiplication with $n!$, the coefficients of $q^r$, which start at degree $2Nr$, grow with $(2r)^n$, while those of $e^xV$ and of $K-q$ grow at most with $6^n$. \emph{So this one factor collects the compensation that the terms $D_3,D_4,\dots$ would have to give one by one}, and only a few ranges of degrees remain, the last of which is crude. For large $N$ the estimates can be done by hand. For small $N$ there is not enough room for them. There we take the same identity \eqref{GH0} with polynomials $V$ and $q$, and a program checks $G\cge0$ and $H\cge0$.
+
+\section{The identity and the plan}\label{sec:plan}
+From now on $N=2m$, $P=N+1$, $f=f_m$, and
+\[ p=\frac{x^N}{N!},\quad \sigma_l=\frac{N!}{(N+l)!}\ (l\text{ odd}),\quad \sigma_l=0\ (l\text{ even}),\quad s=\sum_{l\ge1}\sigma_lx^l,\quad h=e^xp(1-s). \]
+Here $ps=\sum_{i>N,\ i\text{ odd}}x^i/i!$, so $f=e^{-x}-p+ps$ and
+\begin{equation}\label{ef}
+ e^xf=1-h .
+\end{equation}
+
+\begin{lemma}\label{claims}
+Let $t,q\cge0$ be series with $t(0)=q(0)=0$, and put
+\[ U=\frac1{1-q},\quad V=1+h+h^2-t,\quad K=t+h^3-ht,\quad G=e^xVU,\quad H=(K-q)U . \]
+Then $1/f=G/(1-H)$. Suppose moreover that, with $R=K-2q$,
+\begin{align}
+ R&\cge-\sum_{r\ge2}2^{1-r}q^r,\tag{A}\label{A}\\
+ e^xh+e^x(h^2-t)&\cge-\sum_{r\ge1}2^{-r}e^xq^r.\tag{B}\label{B}
+\end{align}
+Then $H\cge0$ and $1/f\cge G\cge e^x$.
+\end{lemma}
+\begin{proof}
+Direct multiplication gives $(1-h)V=1-h^3-(1-h)t=1-K$. Hence $fG=(1-h)VU=(1-K)U$. Since $(1-q)U=1$, this is $1-(K-q)U=1-H$. The constant term of $H$ is $0$, so $1/f=G/(1-H)$.
+
+For $r\ge1$ we have $q^rU=U-(1+q+\dots+q^{r-1})\cle U-1$, and $qU=U-1$. We multiply \eqref{A} by $U\cge0$ and use $\sum_{r\ge2}2^{1-r}=1$:
+\[ H=qU+RU\cge(U-1)-\sum_{r\ge2}2^{1-r}(U-1)=0 . \]
+In the same way \eqref{B} and $\sum_{r\ge1}2^{-r}=1$ give $G\cge e^xU-\sum_{r\ge1}2^{-r}e^x(U-1)=e^x$. Finally $1/f=G\sum_iH^i\cge G$.
+\end{proof}
+
+All terms on the right-hand sides of \eqref{A} and \eqref{B} are $\cle0$. So \emph{at each degree it is enough to compare the negative part of the left-hand side with a single $r$ of our choice}. For $N\ge600$ we take
+\begin{equation}\label{choice}
+ \tau=c=\tfrac1{100},\quad J=\lfloor1.53P\rfloor,\quad t=\tau p^2e^{2x},\quad \kappa=c\,p^3\sum_{l=0}^{J}\frac{(3x)^l}{l!},\quad q=\frac{t+\kappa}2 .
+\end{equation}
+Note that $N\le J\le1.53N+1.53$. Table~\ref{tab:ranges} is the plan of Sections~\ref{sec:A} and \ref{sec:B}, where the two claims are proved.
+
+\begin{table}[ht]
+\small\centering\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{llll}
+step&degrees&compared with&main estimate\\\hline
+\multicolumn{4}{l}{\emph{Claim \eqref{A}}, degree $i$ of $R$}\\
+H1&$3N\le i\le3N+J$&nothing, $R_i\ge0$&$\br{(1-s)^3}\ge\tau+c$, by Lemma~\ref{loss}\\
+H2&$3N+J<i\le3N+2.4P$&$r=2$&$s\le a(.8)$ against $R_3(j)$\\
+H3&$3N+2.4P<i<7N$&$r=2$&$s\le s(4N/3)$ against $R_3(j)$\\
+H4&$i\ge7N$&$r=\lfloor i/2N\rfloor$&$|h|\cle e^{2x}$ and Stirling's formula\\\hline
+\multicolumn{4}{l}{\emph{Claim \eqref{B}}, degree $n$; $D_1=e^xh$, $D_2'=e^x(h^2-t)$}\\
+G1&$n\le N+(\sqrt5-1)P$&nothing&$D_1$ and $D_2'$ are $\ge0$\\
+G2&$N+(\sqrt5-1)P<n\le N+1.5P$&nothing&$D_2'$ against $D_1$, convexity of $a$\\
+G3&$N+1.5P<n\le2N+J$&nothing&$D_2'$ against $D_1$\\
+G4&$2N+J<n\le3N+J$&$r=1$, part $\kappa$ of $q$&$R_3(j')$\\
+G5&$3N+J<n<7N$&$r=2$, part $t$ of $q$&$R_3(j')\,R_4(j'-N)$\\
+G6&$n\ge7N$&$r=\lfloor n/2N\rfloor$&as in H4
+\end{tabular}\par\vspace{3pt}
+\caption{The ranges of degrees for $N\ge600$, and what is used in each. Here $i=3N+j$ in (A) and $n=N+j=2N+j'$ in (B). The brackets, the function $a$ and the quotients $R_k(j)$ are defined in Section~\ref{sec:lemmas}.}\label{tab:ranges}
+\end{table}
+
+\section{Three lemmas and the constants}\label{sec:lemmas}
+Let $\ff jl=j(j-1)\cdots(j-l+1)$. For integers $k\ge2$, $j\ge0$ and a series $\varphi=\sum\varphi_lx^l$ let
+\[ \br\varphi=\sum_l\varphi_l\,\ff jl\,k^{-l},\qquad\text{so that}\quad [x^j]\,e^{kx}\varphi=\frac{k^j}{j!}\br\varphi . \]
+The numbers $k$ and $j$ will be clear from the context. If $\varphi,\psi\cge0$, then $0\le\br\varphi\le\varphi(j/k)$ because $\ff jl\le j^l$, and $\br{\varphi\psi}\le\br\varphi\br\psi$ because $\ff j{a+b}\le\ff ja\ff jb$. We use the functions
+\[ a(y)=\frac y{1-y^2}=\sum_{l\text{ odd}}y^l,\qquad g(v)=v-1-\log v . \]
+On $[0,1)$ the function $a$ is increasing and convex, and $a(y)=1$ for $y=\frac12(\sqrt5-1)$. For $v\ge1$ the function $g$ is increasing.
+
+\begin{lemma}[Size of $s$]\label{size}
+The function $s$ is increasing on $[0,\infty)$. We have $s(x)\le a(x/P)$ for $0\le x<P$, and $s(vN)\le e\sqrt N\,e^{g(v)N}$ for $v>0$.
+\end{lemma}
+\begin{proof}
+The first bound follows from $\sigma_l\le P^{-l}$. For the second, $x^Ns(x)/N!$ is a part of the series $e^x$, so $s(x)\le N!\,x^{-N}e^x$. Insert $N!\le e\sqrt N(N/e)^N$ and $x=vN$.
+\end{proof}
+
+\begin{lemma}[Small loss]\label{loss}
+Let $A_1=\br s$, $A_2=\br{s^2}$, $A_3=\br{s^3}$, and $y=j/(kP)<1$. Then $A_3\le A_1A_2$ and
+\[ 0\le A_1^2-A_2\le\delta(y),\qquad \delta(y)=\frac{y(1+y^2)^2}{kP(1-y^2)^4} . \]
+If $k=3$, $N\ge600$ and $0\le j\le J$, then
+\begin{align}
+ \br{(1-s)^2}&\ge(1-A_1)^2-\delta(y)\ge.09,\label{sq}\\
+ \br{(1-s)^3}&\ge(1-A_1)^3-3\delta(y)\ge.02.\label{cube}
+\end{align}
+\end{lemma}
+\begin{proof}
+For $j=0$ all $A_i$ are $0$. Let $j\ge1$. For integers $u,v\ge1$ with $u\le j$,
+\[ \ff jv-\ff{(j-u)}v=\sum_{i=0}^{u-1}v\,\ff{(j-i-1)}{v-1}\le uv\,\ff{(j-1)}{v-1}=\frac{uv}j\,\ff jv . \]
+Multiply by $\ff ju$. Since $\ff ju\ff{(j-u)}v=\ff j{u+v}$, we get $0\le\ff ju\ff jv-\ff j{u+v}\le\frac{uv}j\ff ju\ff jv$. For $u>j$ all these terms are $0$. The sum over $u,v$ with the weights $\sigma_u\sigma_vk^{-u-v}$ is
+\[ 0\le A_1^2-A_2\le\frac1j\Bigl(\sum_uu\,\sigma_u\ff juk^{-u}\Bigr)^2\le\frac1j\Bigl(\sum_{u\text{ odd}}uy^u\Bigr)^2=\frac1j\Bigl(\frac{y(1+y^2)}{(1-y^2)^2}\Bigr)^2=\delta(y), \]
+because $j=kPy$. The bound $A_3\le A_1A_2$ is a case of $\br{\varphi\psi}\le\br\varphi\br\psi$.
+
+Now let $k=3$, $N\ge600$, $j\le J$. Then $y\le.51$, so $A_1\le a(.51)\le.6893$ and $\delta(y)\le\delta(.51)\le.0015$. (For fixed $y$, $\delta$ decreases when $N$ grows.) So $\br{(1-s)^2}=1-2A_1+A_2\ge(1-A_1)^2-\delta(y)$. With $0\le A_1\le3$,
+\[ \br{(1-s)^3}=1-3A_1+3A_2-A_3\ge1-3A_1+(3-A_1)A_2\ge(1-A_1)^3-(3-A_1)\delta(y). \]
+The numbers are in Table~\ref{tab:const}.
+\end{proof}
+
+Terms with different $k$ are compared with the following quotient. (It is always written with its argument $j$. Without an argument, $R$ is the series $K-2q$ of Lemma~\ref{claims}, and $R_i$ is its coefficient.) For $j\ge N$ and $k\ge2$ let
+\[ R_k(j)=\frac{[x^j]\;p\,e^{(k+1)x}}{[x^j]\;e^{kx}}=\binom jN\Bigl(\frac{k+1}k\Bigr)^j(k+1)^{-N} . \]
+\begin{lemma}[Quotients]\label{quot}
+$R_k(j)$ increases with $j$, and $\log R_k(j)\ge N\,F_k(j/N)-\log(j+1)$, where
+\begin{gather*}
+ F_k(w)=w\log\tfrac{k+1}k-\log(k+1)+w\log w-(w-1)\log(w-1),\\
+ F_k'(w)=\log\tfrac{k+1}k+\log\tfrac w{w-1}>0\ \text{ decreases with }w .
+\end{gather*}
+\end{lemma}
+\begin{proof}
+We have $R_k(j+1)/R_k(j)=\frac{k+1}k\cdot\frac{j+1}{j+1-N}>1$. In the binomial expansion of $1=\bigl(\frac Nj+\frac{j-N}j\bigr)^j$ the term with $\binom jN$ is the largest of $j+1$ terms. So $\binom jN\ge\frac1{j+1}\cdot\frac{j^j}{N^N(j-N)^{j-N}}$. Take logarithms and put $j=wN$.
+\end{proof}
+
+\emph{The constants.} Table~\ref{tab:const} contains all numerical constants. If an entry depends on $N$, it is given for $N=600$, and the inequality is then true for all larger $N$, because the left-hand side moves away from the bound. At the end of a step two quantities of different growth are compared. Every such comparison has the form
+\begin{equation}\label{EN}
+ E(N)=\alpha N-\sum_i\beta_i\log(c_iN+d_i)-\gamma\ge0\qquad(\beta_i\ge0,\ c_i>0,\ d_i\ge0),
+\end{equation}
+and $E'(N)\ge\alpha-\frac1{600}\sum\beta_i$ for $N\ge600$. If this slope and $E(600)$ are positive, then $E(N)>0$ for all $N\ge600$. The seven comparisons are in Table~\ref{tab:comp}. The program \file{check/constants.py} recomputes both tables with intervals that have rational end points, and it writes the rows printed here.
+
+\begin{table}[ht]
+\small\centering\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lll@{\qquad}lll}
+quantity&bound&used in&quantity&bound&used in\\\hline
+\constantrows
+\end{tabular}\par\vspace{3pt}
+\caption{The constants. In entries with $N$ or $P$ the value is that for $N=600$, $P=601$.}\label{tab:const}
+\end{table}
+
+\begin{table}[ht]
+\small\centering\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lllll}
+&$E(N)$&$E(600)\ge$&slope $\ge$&used in\\\hline
+\comparerows
+\end{tabular}\par\vspace{3pt}
+\caption{The comparisons of the form \eqref{EN}.}\label{tab:comp}
+\end{table}
+
+\section{Claim (A) for \texorpdfstring{$N\ge600$}{N>=600}}\label{sec:A}
+Write $M_k(j)=k^j/j!$. By \eqref{choice}, $K-q=\frac12(t+\kappa)+h^3-ht-\kappa$, so $R=h^3-ht-\kappa$. It has no terms below degree $3N$. At degree $i=3N+j$, with $k=3$ in the brackets,
+\[ R_i=\frac{M_3(j)}{N!^3}\Bigl[\br{(1-s)^3}-\tau\br{1-s}-c\cdot1_{j\le J}\Bigr]. \]
+
+\step{H1: $j\le J$} Since $\br{1-s}=1-A_1\le1$, the bracket is at least $.02-\tau-c=0$ by \eqref{cube}.
+
+\step{H2 and H3: preparation} Let $j>J$ and $i<7N$, so $N\le J<j<4N$. The absolute value of the bracket is at most $1.01\,(1+s(j/3))^3$. We compare with $r=2$. Since $q\cge\frac12t$,
+\[ \tfrac12[q^2]_i\ge\frac{\tau^2}8\cdot\frac{M_4(j-N)}{N!^4}=\frac{\tau^2}8\cdot\frac{M_3(j)}{N!^3}\,R_3(j) . \]
+So it is enough that $R_3(j)\ge80000\cdot1.01\,(1+s(j/3))^3$.
+
+\step{H2: $J<j\le2.4P$} Here $s(j/3)\le a(.8)$, so the right-hand side is at most $80000\cdot33.8\le e^{14.82}$. The smallest $j$ satisfies $1.53N<1.53P<j\le1.53N+2.53$. By Lemma~\ref{quot}, $\log R_3(j)\ge.0410N-\log(1.53N+3.53)$ for this $j$ and thus for all larger ones. This is at least $14.82$ by $E_1$.
+
+\step{H3: $2.4P<j<4N$} Now $1+s(j/3)\le1+s(\frac43N)\le2e\sqrt N\,e^{.0457N}$. The logarithm of the right-hand side is at most $11.31+3\log(2e)+\frac32\log N+.1371N$. The smallest $j$ is at most $2.4N+3.4$, so $\log R_3(j)\ge.93N-\log(2.4N+5)$. Use $E_2$.
+
+\step{H4: $i\ge7N$} Every coefficient of $p+ps$ is a coefficient of $e^x$ or $0$, so $|h|\cle e^x(p+ps)\cle e^{2x}$. (Here $|h|$ is the series of the absolute values.) Also $p^2\cle e^{2x}$. The degree of $\kappa$ is $3N+J<7N$. So $|R_i|\le1.01\cdot6^i/i!$. Let $r=\lfloor i/2N\rfloor\ge3$ and $w=i-2rN$, so $0\le w<2N$. Since $q\cge\frac12t$,
+\[ 2^{1-r}[q^r]_i\ge2\Bigl(\frac\tau4\Bigr)^r\frac{(2r)^w}{w!\,N!^{2r}}=2\cdot400^{-r}\,\frac{(2r)^w}{w!\,N!^{2r}} . \]
+We use $i!\ge(i/e)^i$, $N!\le e\sqrt N(N/e)^N$ and $w!\le e\sqrt{2N}(w/e)^w$, with $0^0=1$. The terms $-i+w+2rN$ cancel. The logarithm of the right-hand side divided by $6^i/i!$ is at least
+\begin{align*}
+ &i\log\tfrac iN+w\log\tfrac{2rN}w-i\log6-r(2+\log N+\log400)-1-\tfrac12\log(2N)\\
+ &\qquad\ge i\log\tfrac76-r(8+\log N)-1-\tfrac12\log(2N)\ \ge\ r(.308N-8-\log N)-1-\tfrac12\log(2N),
+\end{align*}
+because $i\ge7N$, $w<2rN$ and $i\ge2rN$. (For $w=0$ read $w\log(2rN/w)$ as $0$.) By $E_3$ the last expression is at least $506$ for $r=3$, so $.308N-8-\log N>0$ and it is at least $506$ for all $r\ge3$. Since $e^{506}>1.01$, this proves the claim, with a large reserve.\hfill$\square$
+
+\section{Claim (B) for \texorpdfstring{$N\ge600$}{N>=600}}\label{sec:B}
+Let $D_1=e^xh=pe^{2x}(1-s)$ and $D_2'=e^x(h^2-t)=p^2e^{3x}\bigl((1-s)^2-\tau\bigr)$. At degree $n=N+j=2N+j'$, so $j'=j-N$, their coefficients are
+\[ [D_1]_n=\frac{M_2(j)}{N!}\bigl(1-\br s_2\bigr),\qquad [D_2']_n=\frac{M_3(j')}{N!^2}\bigl(\br{(1-s)^2}_3-\tau\bigr), \]
+where the index is the value of $k$; the first bracket belongs to $j$, the second to $j'$. For $j\ge N$,
+\begin{equation}\label{R2}
+ \frac{M_3(j')}{N!^2}=\frac{M_2(j)}{N!}\,R_2(j).
+\end{equation}
+
+\step{G1: $j\le(\sqrt5-1)P$} Then $\br s_2\le a(j/(2P))\le1$, so $[D_1]_n\ge0$. If $n\ge2N$, then $j'\le J$, and $[D_2']_n\ge0$ by \eqref{sq}. If $n<2N$, then $[D_2']_n=0$. This step contains all $n<2N$.
+
+\step{G2: $(\sqrt5-1)P<j\le1.5P$} Put $u=j-(\sqrt5-1)P>0$. Since $a$ is convex, on $[\frac12(\sqrt5-1),.75]$ it lies below its chord, and so $\br s_2-1\le a(j/(2P))-1\le2.7065\,u/P$. On the other side $j'\le.5P+1$, so $j'/(3P)\le.17$ and $\br{(1-s)^2}_3-\tau\ge1-2a(.17)-.01\ge.63$. For $w\le1.5P/N$ we have $F_2'(w)\ge\log1.5+\log\frac{1.5P}{1.5P-N}\ge1.5$. Since $j-(\sqrt5-1)N\ge u$, this gives $N\,F_2(j/N)\ge N\,F_2(\sqrt5-1)+1.5u\ge.0053N+1.5u$, and $R_2(j)\ge e^{.0053N+1.5u}/(1.5P+1)$. By \eqref{R2} it is enough that
+\[ \frac{2.7065\,u\,(1.5P+1)}P\,e^{-1.5u}\le.63\,e^{.0053N} . \]
+The left-hand side is at most $4.07\,ue^{-1.5u}\le4.07/(1.5e)\le1$, and the logarithm of the right-hand side is at least $2.7$.
+
+\step{G3: $1.5P<j\le N+J$} Now $\br s_2-1\le s(j/2)$, and $j/2\le\frac12(N+1.53P)\le1.2672N$, so $s(j/2)\le e\sqrt N\,e^{.031N}$. By \eqref{sq}, $\br{(1-s)^2}_3-\tau\ge.08$, and $.08\,R_2(j)\ge.08\,e^{.46N}/(2.53N+3)$. Use $E_4$.
+
+\step{G4 and G5: preparation} For $n>2N+J$ the negative part of $[D_1+D_2']_n$ is at most
+\begin{equation}\label{neg}
+ \frac{M_2(j)}{N!}\bigl(1+s(j/2)\bigr)+1.01\,\frac{M_3(j')}{N!^2}\bigl(1+s(j'/3)\bigr)^2 .
+\end{equation}
+
+\step{G4: $J<j'\le N+J$} We compare with $r=1$ and the part $\frac12\kappa$ of $q$. Since $j'>J\ge N$ and $j'-N\le J$, the cut in $\kappa$ plays no role at this degree, and
+\[ \tfrac12[e^xq]_n\ge\frac c4\cdot\frac{M_4(j'-N)}{N!^3}=\frac1{400}\cdot\frac{M_3(j')}{N!^2}\,R_3(j') . \]
+In \eqref{neg}, $j'/3\le2.53P/3\le.8434P$, so the second term is at most $15.6\,M_3(j')/N!^2$. For the first term, $j/2\le\frac12(2N+1.53P)\le1.7663N$ (here $N\ge590$ is needed), so $1+s(j/2)\le2e\sqrt N\,e^{.198N}$. Moreover $j>2.53N$ and $j+1\le3.54N+3$, so $R_2(j)\ge e^{1.62N}/(3.54N+3)$, which is larger by $E_5$. By \eqref{R2} the first term is at most $M_3(j')/N!^2$. So it is enough that $R_3(j')\ge400\cdot16.6=6640$. This is true, since $\log R_3(j')\ge14.82\ge8.81$, as in H2.
+
+\step{G5: $N+J<j'<5N$} We compare with $r=2$ and the part $\frac12t$ of $q$:
+\[ \tfrac14[e^xq^2]_n\ge\frac{\tau^2}{16}\cdot\frac{M_5(j'-2N)}{N!^4}=\frac1{160000}\cdot\frac{M_3(j')}{N!^2}\,R_3(j')\,R_4(j'-N) . \]
+Both quotients increase with $j'$. The smallest $j'$ satisfies $2.53N<j'\le2.53N+2.53$. There
+\[ \log\bigl(R_3(j')R_4(j'-N)\bigr)\ge(1.03-.281)N-2\log(2.53N+4)\ge.749N-2\log(2.6N) . \]
+In \eqref{neg}, $j'/3<\frac53N$ gives $(1+s(j'/3))^2\le4e^2N\,e^{.312N}$. For the first term, $3.53N<j<6N$, so $1+s(j/2)\le2e\sqrt N\,e^{.902N}$, and $R_2(j)\ge e^{2.43N}/(3.53N+4)$ is larger by $E_6$. Again the first term is at most $M_3(j')/N!^2$. So \eqref{neg} is at most $(1+4.04e^2N)\,e^{.312N}M_3(j')/N!^2$, and $E_7$ finishes the step.
+
+\step{G6: $n\ge7N$} By $|h|\cle e^{2x}$ we have $|D_1|\cle e^{3x}$ and $|D_2'|\cle1.01\,e^{5x}$, so $|[D_1+D_2']_n|\le2.01\cdot6^n/n!$. With $r=\lfloor n/2N\rfloor$ we have $2^{-r}[e^xq^r]_n\ge2^{-r}[q^r]_n$. Compared with H4 the requirement is stronger by a factor below $4$, and the reserve there was $e^{506}$.\hfill$\square$
+
+\smallskip
+With Lemma~\ref{claims} we have proved $1/f_m\cge e^x$ for all $m\ge300$, without a computer except for the constants.
+
+\section{Small \texorpdfstring{$m$}{m}: certificates}\label{sec:cert}
+For a fixed $N$ the following lemma turns the statement for all $n$ into finitely many inequalities.
+
+\begin{lemma}[Certificate]\label{cert}
+Let $V=\sum_{l=0}^DV_lx^l$ and $q=\sum_{k=1}^Qq_kx^k$ be real polynomials with $V_0=1$ and all $q_k\ge0$. Put
+\[ K=1-(1-h)V,\qquad G=\frac{e^xV}{1-q},\qquad H=\frac{K-q}{1-q} . \]
+Let $I\ge\max(D,Q)$ and $\lambda>0$ satisfy the following conditions.
+\begin{enumerate}
+\item[(i)] $H_i\ge0$ and $G_i\ge0$ for $0\le i\le I$, and $G_i\ge1/i!$ for $N\le i\le I$.
+\item[(ii)] $\sum_{k=1}^Qq_k\lambda^k\ge2$.
+\item[(iii)] $w\ge T$ and $I+2-D\ge2\lambda$, where $w$ is the smallest of the numbers $\lambda^iH_i$ and $\lambda^iG_i$ with $I-Q\le i\le I$, and $T=\lambda^{I+1}\sum_{l=0}^D|V_l|\,2^{I+1-l}/(I+1-l)!$.
+\end{enumerate}
+Then $1/f\cge e^x$.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{claims}, $fG=(1-h)V/(1-q)=(1-K)/(1-q)=1-H$, and $H$ has constant term $0$. So $1/f=G/(1-H)$ for every choice of $V$ and $q$. We show $H_i\ge0$ and $G_i\ge1/i!$ for $i>I$ as well. For $i>I$ let $T_i=\lambda^i\sum_l|V_l|\,2^{i-l}/(i-l)!$, so $T=T_{I+1}$. From $T_i$ to $T_{i+1}$ the term with index $l$ is multiplied by $2\lambda/(i+1-l)\le2\lambda/(I+2-D)\le1$. Hence $T_i\le T\le w$. For $i>I$ the polynomials $V$ and $q$ have no terms. Since $|h|\cle e^{2x}$ (step H4, valid for all $N$),
+\[ \lambda^i|K_i|=\lambda^i\Bigl|\sum_lV_lh_{i-l}\Bigr|\le T_i\le w,\qquad \lambda^i\bigl|[e^xV]_i\bigr|\le T_i\le w . \]
+The definitions of $H$ and $G$ give $H_i=K_i-q_i+\sum_kq_kH_{i-k}$ and $G_i=[e^xV]_i+\sum_kq_kG_{i-k}$. By induction over $i>I$, all $\lambda^{i-k}H_{i-k}$ and $\lambda^{i-k}G_{i-k}$ with $1\le k\le Q$ are at least $w$. So
+\[ \lambda^iH_i\ge-w+\sum_kq_k\lambda^k\cdot\lambda^{i-k}H_{i-k}\ge-w+2w=w, \]
+and the same for $G_i$. In particular $H_i\ge0$. The term $l=0$ of $T_i$ shows $\lambda^iG_i\ge w\ge T_i\ge\lambda^i2^i/i!$, so $G_i\ge1/i!$.
+
+Now $H\cge0$ and $G\cge0$, so $1/f\cge G$, and the coefficients of $1/f$ at the degrees $i\ge N$ are at least $1/i!$. For $i<N$ they are equal to $1/i!$ by \eqref{ef}, because $h$ starts at degree $N$.
+\end{proof}
+
+\emph{Why the conditions can be checked with integers.} We take numbers $V_l$, $q_k$, $\lambda$ of the form $a\cdot2^b$ with integers $a,b$. The numbers $h_i$ are rational:
+\begin{equation}\label{hi}
+ i!\,h_i=\binom iN-\sum_{o>N,\ o\text{ odd}}\binom io=\binom iN-\sum_{k\ge N}\binom{i-1}k\qquad(i\ge1).
+\end{equation}
+The first equation is $h=e^x(p-ps)$, the second is Pascal's rule, since $N$ is even. So (i)--(iii) are finitely many inequalities between rational numbers. The program does not compute $H_i$ and $G_i$ exactly, but \emph{lower bounds} $\underline H_i,\underline G_i$. It uses the recursions
+\[ H_i=(K_i-q_i)+\sum_{k}q_kH_{i-k},\qquad G_i=[e^xV]_i+\sum_kq_kG_{i-k} \]
+with lower bounds of $K_i$ and $[e^xV]_i$. Since $q_k\ge0$, lower bounds on the right-hand side give a lower bound on the left. It does not matter how $V$ and $q$ were found: if they are badly chosen, the check fails.
+
+\begin{proposition}[computer-assisted]\label{comp}
+For every even $N$ with $2\le N\le640$ there are $V,q,I,\lambda$ that satisfy the conditions of Lemma~\ref{cert}. Hence $1/f_m\cge e^x$ for $1\le m\le320$.
+\end{proposition}
+
+\emph{What was run.} For $N\ge42$, $V$ is the polynomial $1+h+h^2-\frac{20}{1024}p^2e^{2x}$, cut at degree $D=3.5N$; $q$ is half of the positive part of $K$ up to degree $Q=5N$; and $I=14N$. For $N\le40$, $V$ is $1/(1-h)$ up to degree $2N$ and then multiplied by a weight that falls to $0$ at about $3.5N$; $q$ is about $.7$ of the positive part of $K$; and $I=16N+50$. All coefficients are numbers $a\cdot2^b$ in which $a$ has at most $62$ binary digits. The number $\lambda$ is found by bisection. For $N=640$ we have $D=2240$, $Q=3200$, $I=8960$, $\lambda\approx179.3$, $w\approx2^{-98}$, while $T<2^{-19228}$. All sums use $128$-bit integers in which each term is rounded down explicitly, and condition (iii) uses integers of $300$ bits. There is no floating-point number in any bound. All $320$ certificates are good.
+
+\emph{Checks of the program.} The certificate cannot notice a wrong formula for $h$, because it would then prove a statement about another series. So the enclosures of $h_i$ were compared with $1-e^xf$, computed exactly from the definition of $f$: for all $N\le40$ at all degrees used, and for eight larger $N$ at a sample of degrees. For $N=2,4,6$ the numbers $H_i$ and $G_i$ were also computed as exact fractions from $f$, and they are not below the bounds of the program. Several planted errors are refused, for example $s$ replaced by $2s$. A wrong direction of rounding can go unnoticed in these tests, because it changes the numbers only by a relative error of about $2^{-60}$. This point rests on reading the few lines of the program that round. In a second, older program all bounds are computed in floating-point numbers with directed rounding, and $V$ and $q$ are chosen differently. It also shows $G\cge0$ and $H\cge0$ for all $320$ values of $N$. It does not compare $G_i$ with $1/i!$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By the reduction in Section~\ref{sec:intro} it is enough to show $1/f_m\cge e^x$ for all $m\ge1$. For $m\le299$ this is Proposition~\ref{comp}, for $m\ge300$ it is Lemma~\ref{claims} with Sections~\ref{sec:A} and~\ref{sec:B}. For $300\le m\le320$ we have both proofs.
+\end{proof}
+
+\section{Programs, earlier work and status}\label{sec:status}
+\emph{Programs.} \file{check/run.sh} takes about a minute. It checks the constants, all $320$ certificates and the planted errors, and it runs some direct tests: $c_n\ge1$ with exact integers for $N\le40$, $n\le\min(14N+20,330)$, and for $N=600$, $n\le1760$; $600$ random pairs $(A,B)$ with even and odd first gap; and the claims \eqref{A} and \eqref{B} themselves, with the choice \eqref{choice}, at every degree below $7N$ for $N=600,602,1000$. The last test says little about the choice of $J$: for these $N$ both claims also hold with $J=\lfloor.5P\rfloor$ and $J=\lfloor2.5P\rfloor$. The value $1.53P$ is needed for the estimates by hand. The direct tests are not a part of the proof. \file{check/second.sh} runs the second program.
+
+\emph{Earlier work.} The question, the conjecture, the necessity of the condition, the reduction to $f_m$ and the cases $m=1,2$ are due to Engbers, Galvin and Smyth \cite{EGS}, who continue work of Gessel \cite{Ge}. A public collection of Google DeepMind \cite{DM} contains a version of \cite{EGS} in Lean~4. Its description lists Conjecture~1.7 as open, with proofs for $m=1,2$. Of \cite{EGS} we have read version~2 on arXiv, of 24 May 2023: Sections 1, 5 and 6, but not the details of the combinatorial proofs in Sections 2 to 4. The quotation and the numbers of results in Section~\ref{sec:intro} are from this version. We have not compared it with the version in the journal. Of \cite{Ge} we have read only the abstract; what we say about it is from \cite{EGS}. Y.~Feng, W.~Gao, M.~Li and M.~Shao \cite{FGLS} prove that the reciprocals of the denominators of certain Pad\'e approximants of $e^x$ have positive coefficients. According to the abstract, which is all we have read, they also expand the reciprocal in powers of an error term, and then use contour integrals. Their theorem is a different one. On 23 December 2026 DataCite, zbMATH, Zenodo and the web were searched with few queries, and no proof of the conjecture was found. Crossref could not be searched on that day, arXiv was not searched systematically, and we have no list of papers that cite \cite{EGS}. We do not claim to be the first.
+
+\emph{Status.} The notes behind this paper were refereed by another AI session. It proved every step of the hand part again, and before it had seen the older program it wrote its own program for the certificates, with integers. (The program \file{check/cert.cpp} is a tidied version of that one.) It found no error. It noticed that the proof gives $1/f_m\cge e^x$ for all $m$, and not only for $m\ge300$, and it asked for small additions to the text, which have been made. When the paper was written, every step was checked again, and no step failed. The text of the paper and the programs were then refereed by a third AI session. It checked every step again, recomputed Tables~\ref{tab:const} and~\ref{tab:comp}, and confirmed the certificates for $70$ values of $N$ with its own program. It found no gap in the proof. It asked for corrections to the text, which have been made. The theorem is not proved in Lean. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the search for earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{EGS} J. Engbers, D. Galvin, C. Smyth, \emph{Reciprocals of thinned exponential series}, Australas. J. Combin. \textbf{89} (2024), 61--96, \href{https://arxiv.org/abs/2303.14057}{arXiv:2303.14057v2}. The numbers of results refer to the arXiv version.
+\bibitem{FGLS} Y. Feng, W. Gao, M. Li, M. Shao, \emph{Positivity of odd diagonal Pad\'e reciprocal coefficients}, preprint, 2026, \href{https://arxiv.org/abs/2612.16407}{arXiv:2612.16407}. Only the abstract was read here.
+\bibitem{Ge} I. M. Gessel, \emph{Reciprocals of exponential polynomials and permutation enumeration}, Australas. J. Combin. \textbf{74} (2019), 364--370, \href{https://arxiv.org/abs/1807.09290}{arXiv:1807.09290}. Only the abstract was read here.
+\bibitem{DM} Google DeepMind, a version of \cite{EGS} in Lean~4, folder \file{arxiv/2303.14057} of \href{https://github.com/google-deepmind/formal-papers-2023}{\texttt{github.com/google-deepmind/\allowbreak formal-papers-2023}}. Only the description was read here.
+\end{thebibliography}
+\end{document}

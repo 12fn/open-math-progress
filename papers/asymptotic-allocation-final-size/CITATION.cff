@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Gavish and Katriel (2022) for the model, the asymptotic allocation and the conjecture."
+title: "The asymptotic allocation at high reproductive numbers: exactly optimal for distinct exposure indices, not always for equal ones"
+type: software
+abstract: >-
+  Draft paper with programs and Lean files, not peer reviewed. N. Gavish and G. Katriel conjectured that at high reproductive
+  numbers an explicit asymptotic allocation of a leaky vaccine is exactly optimal in the final size equations. This is true
+  if the exposure indices of the groups are positive and distinct. With equal indices the explicit formula can fail. This is a statement
+  about the equations of a model and no advice on vaccination.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/asymptotic-allocation-final-size"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/asymptotic-allocation-final-size"
+license: Apache-2.0
+keywords:
+  - final size equations
+  - epidemic model
+  - leaky vaccine
+  - optimal allocation
+  - asymptotic analysis
+references:
+  - type: article
+    authors:
+      - family-names: Gavish
+        given-names: "N."
+      - family-names: Katriel
+        given-names: "G."
+    title: "Optimal vaccination at high reproductive numbers: sharp transitions and counterintuitive allocations"
+    journal: "Proceedings of the Royal Society B"
+    volume: 289
+    year: 2022
+    start: 20221525
+    url: "https://arxiv.org/abs/2202.03909"

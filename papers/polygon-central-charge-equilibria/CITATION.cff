@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. For the square with a positive central charge please cite the public repository Foundation-0/math0, pull request 225."
+title: "All equilibria of a regular polygon of equal charges with a charge at the centre"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/polygon-central-charge-equilibria"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/polygon-central-charge-equilibria"
+license: Apache-2.0
+keywords:
+  - point charges
+  - equilibrium points
+  - Riesz potential
+  - regular polygon
+  - central charge
+  - Maxwell's problem
+references:
+  - type: generic
+    authors:
+      - name: "Foundation-0/math0"
+    title: "Centrally charged cross-polytopes (pull request 225)"
+    year: 2026
+    url: "https://github.com/Foundation-0/math0/pull/225"
+  - type: generic
+    authors:
+      - family-names: Norris
+        given-names: Finnegan
+    title: "The equilibria of equal charges at the corners of a regular polygon"
+    year: 2026
+    url: "https://github.com/12fn/polygon-charge-equilibria"

@@ -1,0 +1,4 @@
+(E1), (E2), (E4) follow from the residue formula: correct
+the three identities with A = (s + sigma2)/(s + z + 1): correct
+the three formulas on 100 random cases: largest error below 1e-25: True
+with (E2), (E4) fixed and z growing: A, s, q, (E1) grow and w, v fall in 1518 of 1518 steps

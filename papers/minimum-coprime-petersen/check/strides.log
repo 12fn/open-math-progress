@@ -1,0 +1,4 @@
+s=1: complete cycles for n = 3 to 249, starting pieces for r = 40 to 249, block and joins, 1040 matching problems for each m from 1 to 511: ok
+s=3: complete cycles for n = 7 to 249, starting pieces for r = 40 to 249, block and joins, 1031 matching problems for each m from 1 to 511: ok
+s=5: complete cycles for n = 11 to 249, starting pieces for r = 40 to 249, block and joins, 1052 matching problems for each m from 1 to 511: ok
+s=7: complete cycles for n = 15 to 249, starting pieces for r = 40 to 249, block and joins, 1041 matching problems for each m from 1 to 511: ok

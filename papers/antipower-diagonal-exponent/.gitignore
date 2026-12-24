@@ -1,0 +1,8 @@
+check/referee/exact
+check/referee/mark
+check/referee/sieve
+check/referee/chk
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

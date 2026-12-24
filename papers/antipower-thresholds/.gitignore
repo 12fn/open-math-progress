@@ -1,0 +1,10 @@
+check/referee/adv
+check/referee/cells
+check/referee/exact
+check/referee/ext
+check/referee/runs
+check/referee/words
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

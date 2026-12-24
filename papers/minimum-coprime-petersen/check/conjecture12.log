@@ -1,0 +1,2 @@
+table: 30 rows, 405 pairs inside and between columns, differences 1 to 10 and 90 closing pairs: all coprime
+whole graphs GP(3k,k) for k = 1 to 500: 1127250 edges, all coprime, largest label as claimed

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Horwitz (2008) for the conjecture and for the cases of three and four zeros."
+title: "When does the ratio vector determine a real-rooted polynomial?"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/ratio-vectors-real-rooted-polynomials"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/ratio-vectors-real-rooted-polynomials"
+license: Apache-2.0
+keywords:
+  - real-rooted polynomials
+  - hyperbolic polynomials
+  - critical points
+  - ratio vector
+  - counterexample
+  - Lean 4
+references:
+  - type: article
+    authors:
+      - family-names: Horwitz
+        given-names: Alan
+    title: "Ratio vectors of polynomial-like functions"
+    journal: "Journal of Inequalities in Pure and Applied Mathematics"
+    volume: 9
+    issue: 3
+    year: 2008
+    notes: "Article 76"
+  - type: article
+    authors:
+      - family-names: Horwitz
+        given-names: Alan
+    title: "Ratio vectors of fourth degree polynomials"
+    journal: "Journal of Mathematical Analysis and Applications"
+    volume: 313
+    start: "132"
+    end: "141"
+    year: 2006

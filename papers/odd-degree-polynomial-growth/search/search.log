@@ -1,0 +1,4 @@
+r1=0, n=3..15, rho from 0.01 to 100: 70 cases; relative excess below 1e-10: True; formula reached up to 1e-8: True
+0<r1<r2<=1, n=3..11: 2000 random pairs; relative excess below 1e-10: True; formula reached up to 1e-8: True; best u is 1 in 565
+n=3, r2=1, 40 values of r1 from (1+sqrt 13)/6 to 0.999: Clunie's value (1+r^3)/2 is not beaten by more than 1e-10: True
+outside the range, n=3, r1=0.9, r2=5: found 457.6, formula 72.9; f=1-z^3 gives 457.6

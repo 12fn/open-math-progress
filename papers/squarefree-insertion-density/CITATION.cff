@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Grytczuk, Kordulewski and Pawlik (2021) for the problem."
+title: "The maximum density of squarefree insertions in ternary words"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/squarefree-insertion-density"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/squarefree-insertion-density"
+license: Apache-2.0
+keywords:
+  - combinatorics on words
+  - squarefree words
+  - word extension
+  - ternary alphabet
+references:
+  - type: article
+    authors:
+      - family-names: Grytczuk
+        given-names: Jarosław
+      - family-names: Kordulewski
+        given-names: Hubert
+      - family-names: Pawlik
+        given-names: Bartłomiej
+    title: "Squarefree Extensions of Words"
+    journal: "Journal of Integer Sequences"
+    volume: 24
+    year: 2021
+    notes: "Article 21.8.7"
+    url: "https://cs.uwaterloo.ca/journals/JIS/VOL24/Grytczuk/grytczuk7.pdf"

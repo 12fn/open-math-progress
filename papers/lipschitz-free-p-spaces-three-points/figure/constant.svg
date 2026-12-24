@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 330" width="780" height="330" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>Left: a star with arms 1, 1, 10 and masses 1, 1, -2. Right: the constant for metric spaces as a function of p</title>
+<rect width="780" height="330" fill="white"/>
+<polyline points="92.00,150.00 48.00,106.00" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<polyline points="92.00,150.00 48.00,194.00" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<polyline points="92.00,150.00 300.00,150.00" fill="none" stroke="#1f5fa8" stroke-width="2.2"/>
+<polyline points="48.00,106.00 300.00,150.00" fill="none" stroke="#777777" stroke-width="1.0" stroke-dasharray="6 5"/>
+<polyline points="48.00,194.00 300.00,150.00" fill="none" stroke="#777777" stroke-width="1.0" stroke-dasharray="6 5"/>
+<polyline points="48.00,106.00 48.00,194.00" fill="none" stroke="#777777" stroke-width="1.0" stroke-dasharray="6 5"/>
+<circle cx="48.00" cy="106.00" r="5" fill="black" stroke="black" stroke-width="1.6"/>
+<circle cx="48.00" cy="194.00" r="5" fill="black" stroke="black" stroke-width="1.6"/>
+<circle cx="300.00" cy="150.00" r="5" fill="black" stroke="black" stroke-width="1.6"/>
+<circle cx="92.00" cy="150.00" r="5" fill="white" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="92.00" y="175.00" font-size="15" text-anchor="middle" fill="#1f5fa8"><tspan font-style="italic">z</tspan></text>
+<text x="48.00" y="89.00" font-size="15" text-anchor="middle" fill="black">mass 1</text>
+<text x="48.00" y="223.00" font-size="15" text-anchor="middle" fill="black">mass 1</text>
+<text x="300.00" y="131.00" font-size="15" text-anchor="middle" fill="black">mass −2</text>
+<text x="60.00" y="139.00" font-size="15" text-anchor="middle" fill="#1f5fa8">1</text>
+<text x="60.00" y="172.00" font-size="15" text-anchor="middle" fill="#1f5fa8">1</text>
+<text x="150.00" y="144.00" font-size="15" text-anchor="middle" fill="#1f5fa8">10</text>
+<text x="190.00" y="110.00" font-size="15" text-anchor="middle" fill="#777777">11</text>
+<text x="190.00" y="201.00" font-size="15" text-anchor="middle" fill="#777777">11</text>
+<text x="34.00" y="155.00" font-size="15" text-anchor="middle" fill="#777777">2</text>
+<text x="170.00" y="267.00" font-size="15" text-anchor="middle" fill="black">a star with junction <tspan font-style="italic">z</tspan></text>
+<polyline points="415.00,262.00 420.00,262.00" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="411.00" y="267.00" font-size="13" text-anchor="end" fill="black">0.90</text>
+<polyline points="415.00,196.71 420.00,196.71" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="411.00" y="201.71" font-size="13" text-anchor="end" fill="black">0.95</text>
+<polyline points="415.00,131.41 420.00,131.41" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="411.00" y="136.41" font-size="13" text-anchor="end" fill="black">1.00</text>
+<polyline points="415.00,66.12 420.00,66.12" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="411.00" y="71.12" font-size="13" text-anchor="end" fill="black">1.05</text>
+<polyline points="420.00,262.00 420.00,267.00" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="420.00" y="284.00" font-size="13" text-anchor="middle" fill="black">0.5</text>
+<polyline points="486.00,262.00 486.00,267.00" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="486.00" y="284.00" font-size="13" text-anchor="middle" fill="black">0.6</text>
+<polyline points="552.00,262.00 552.00,267.00" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="552.00" y="284.00" font-size="13" text-anchor="middle" fill="black">0.7</text>
+<polyline points="618.00,262.00 618.00,267.00" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="618.00" y="284.00" font-size="13" text-anchor="middle" fill="black">0.8</text>
+<polyline points="684.00,262.00 684.00,267.00" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="684.00" y="284.00" font-size="13" text-anchor="middle" fill="black">0.9</text>
+<polyline points="750.00,262.00 750.00,267.00" fill="none" stroke="black" stroke-width="1.0"/>
+<text x="750.00" y="284.00" font-size="13" text-anchor="middle" fill="black">1.0</text>
+<polyline points="420.00,40.00 420.00,262.00 750.00,262.00" fill="none" stroke="black" stroke-width="1.0"/>
+<polyline points="423.96,261.17 424.62,259.68 425.28,258.20 425.94,256.72 426.60,255.25 427.26,253.79 427.92,252.33 428.58,250.88 429.24,249.43 429.90,247.99 430.56,246.56 431.22,245.13 431.88,243.71 432.54,242.30 433.20,240.89 433.86,239.49 434.52,238.09 435.18,236.70 435.84,235.32 436.50,233.94 437.16,232.57 437.82,231.20 438.48,229.84 439.14,228.49 439.80,227.14 440.46,225.80 441.12,224.46 441.78,223.13 442.44,221.81 443.10,220.49 443.76,219.18 444.42,217.87 445.08,216.57 445.74,215.28 446.40,213.99 447.06,212.71 447.72,211.43 448.38,210.16 449.04,208.90 449.70,207.64 450.36,206.39 451.02,205.14 451.68,203.90 452.34,202.66 453.00,201.43 453.66,200.21 454.32,198.99 454.98,197.78 455.64,196.57 456.30,195.37 456.96,194.18 457.62,192.99 458.28,191.80 458.94,190.63 459.60,189.45 460.26,188.29 460.92,187.13 461.58,185.97 462.24,184.82 462.90,183.68 463.56,182.54 464.22,181.41 464.88,180.28 465.54,179.16 466.20,178.04 466.86,176.93 467.52,175.83 468.18,174.73 468.84,173.63 469.50,172.55 470.16,171.46 470.82,170.39 471.48,169.31 472.14,168.25 472.80,167.19 473.46,166.13 474.12,165.08 474.78,164.04 475.44,163.00 476.10,161.97 476.76,160.94 477.42,159.92 478.08,158.90 478.74,157.89 479.40,156.88 480.06,155.88 480.72,154.88 481.38,153.89 482.04,152.91 482.70,151.93 483.36,150.95 484.02,149.98 484.68,149.02 485.34,148.06 486.00,147.11 486.66,146.16 487.32,145.22 487.98,144.28 488.64,143.35 489.30,142.42 489.96,141.50 490.62,140.58 491.28,139.67 491.94,138.77 492.60,137.87 493.26,136.97 493.92,136.08 494.58,135.19 495.24,134.31 495.90,133.44 496.56,132.57 497.22,131.70 497.44,131.41" fill="none" stroke="#c2571a" stroke-width="1.6" stroke-dasharray="6 5"/>
+<polyline points="420.00,131.41 497.44,131.41 499.20,129.14 502.50,124.97 505.80,120.93 509.10,117.01 512.40,113.22 515.70,109.55 519.00,106.00 522.30,102.57 525.60,99.27 528.90,96.08 532.20,93.02 535.50,90.07 538.80,87.24 542.10,84.53 545.40,81.93 548.70,79.45 552.00,77.08 555.30,74.83 558.60,72.69 561.90,70.66 565.20,68.74 568.50,66.94 571.80,65.24 575.10,63.66 578.40,62.18 581.70,60.82 585.00,59.56 588.30,58.41 591.60,57.36 594.90,56.43 598.20,55.60 601.50,54.87 604.80,54.25 608.10,53.74 611.40,53.33 614.70,53.02 618.00,52.82 621.30,52.72 624.60,52.73 627.90,52.84 631.20,53.05 634.50,53.36 637.80,53.78 641.10,54.30 644.40,54.92 647.70,55.65 651.00,56.47 654.30,57.40 657.60,58.43 660.90,59.56 664.20,60.79 667.50,62.13 670.80,63.57 674.10,65.11 677.40,66.75 680.70,68.50 684.00,70.35 687.30,72.31 690.60,74.37 693.90,76.54 697.20,78.81 700.50,81.19 703.80,83.68 707.10,86.28 710.40,88.99 713.70,91.82 717.00,94.76 720.30,97.81 723.60,100.99 726.90,104.29 730.20,107.72 733.50,111.29 736.80,114.99 740.10,118.83 743.40,122.84 746.70,127.02 749.67,130.96 750.00,131.41" fill="none" stroke="#1f5fa8" stroke-width="2.4"/>
+<circle cx="497.44" cy="131.41" r="4" fill="#1f5fa8" stroke="#1f5fa8" stroke-width="1.6"/>
+<text x="506.44" y="150.41" font-size="15" text-anchor="start" fill="black"><tspan font-style="italic">p</tspan>* = 0.61734</text>
+<text x="538.80" y="61.98" font-size="15" text-anchor="middle" fill="#1f5fa8">constant</text>
+<text x="489.30" y="208.24" font-size="14" text-anchor="start" fill="#c2571a">bound of Cúth and Raunig</text>
+<text x="585.00" y="305.00" font-size="15" text-anchor="middle" fill="black">exponent <tspan font-style="italic">p</tspan></text>
+</svg>

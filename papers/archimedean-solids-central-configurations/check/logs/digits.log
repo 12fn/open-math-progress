@@ -1,0 +1,13 @@
+truncated tetrahedron         12  0.27575204 0.27575204 0.92082660  edges at a vertex, shortest = 1: 1.0 1.1697 1.1697
+    edge between two hexagons / edge of a triangle = 0.85494624
+truncated cube                24  0.25304968 0.68409278 0.68409278  edges at a vertex, shortest = 1: 1.0 1.2045 1.2045
+truncated octahedron          24  0.00000000 0.46917059 0.88310755  edges at a vertex, shortest = 1: 1.0 1.1334 1.1334
+rhombicuboctahedron           24  0.35064131 0.35064131 0.86839009  edges at a vertex, shortest = 1: 1.0 1.0 1.0441 1.0441
+snub cube                     24  0.25027191 0.44156799 0.86161574  edges at a vertex, shortest = 1: 1.0 1.0 1.0672 1.0672 1.0822
+truncated cuboctahedron       48  0.21232759 0.48937026 0.84583316  edges at a vertex, shortest = 1: 1.0 1.0839 1.2867
+rhombicosidodecahedron        60  0.21445948 0.23839488 0.94719323  edges at a vertex, shortest = 1: 1.0 1.0 1.1116 1.1116
+truncated icosahedron         60  0.00000000 0.19365865 0.98106897  edges at a vertex, shortest = 1: 1.0 1.0655 1.0655
+truncated dodecahedron        60  0.15029948 0.00000000 0.98864051  edges at a vertex, shortest = 1: 1.0 1.2236 1.2236
+snub dodecahedron             60  0.15438373 0.20327641 0.96687350  edges at a vertex, shortest = 1: 1.0 1.0 1.1401 1.1401 1.1762
+truncated icosidodecahedron  120  0.12438851 0.16804082 0.97790070  edges at a vertex, shortest = 1: 1.0 1.0583 1.4297
+digits.py: all digits agree with the paper

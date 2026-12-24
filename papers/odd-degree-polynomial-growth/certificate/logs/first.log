@@ -1,0 +1,10 @@
+Lemma A, first program
+PROVED mode a, mu in [0,1/2]: boxes 73004647, depth 34; pieces T 1806262, F3 31718465, E 2977597
+PROVED mode b, mu in [0,1/2]: boxes 8666059, depth 31; pieces T 284705, F3 3566860, E 481465
+PROVED mu in [0.5,0.5]: boxes 131285, depth 26; pieces T 1, F3 448, f~(Theta<=1) 15110, E 49946, E/v 37, N 101
+PROVED mu in [0,0.33333333333333337]: boxes 3277309, depth 31; pieces T 22, F3 101094, f~(Theta<=1) 497593, E 1023057, E/v 2753, N 14136
+with a planted error
+FAIL mu[0.00516415,0.00516462] t[0.499999,0.5] x[-0.125001,-0.125]
+NOT PROVED mode a, mu in [0,1/2]: boxes 23698795, depth 61; pieces T 126591, F3 1614986, E 10107804
+FAIL mu[0.5,0.5] t[0,9.31323e-10] v[0,9.31323e-10]
+NOT PROVED mu in [0.5,0.5]: boxes 123, depth 61; pieces T 0, F3 0, f~(Theta<=1) 0, E 0, E/v 0, N 0

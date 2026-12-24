@@ -1,0 +1,343 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\RE}{Re}
+\DeclareMathOperator{\IM}{Im}
+
+\title[Fold symmetric polynomials: boundary value and coefficients]{The boundary value and the coefficients of the fold symmetric polynomials of Dmitrishin, Gray, Stokolos and Tarasenko}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/fold-symmetric-polynomials-boundary-value}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+D.~Dmitrishin, D.~Gray, A.~Stokolos and I.~Tarasenko (2022) proposed polynomials $F(z)=z+\sum_{j=2}^Na_jz^{T(j-1)+1}$ as extremal polynomials in a covering problem for univalent polynomials with $T$-fold symmetry. Their Problem~1 asks for the asymptotics of the coefficients and of $|F(e^{i\pi/T})|$. We answer it for all $T$. The value $|F(e^{i\pi/T})|$ is a finite product of sines. It also equals $4^{-1/T}\sec^2(\pi/M)\,e^{\eps}$, where $M=TN+2$ and $\eps\ge0$ is an explicit integral. It decreases strictly to $4^{-1/T}$, the covering radius of all $T$-fold symmetric univalent functions, and the next term is $4^{-1/T}\pi^2(T+1)(T+2)/(6TM^2)$. For the coefficients we give a uniform formula and the asymptotics for a fixed index, in the middle, and at the right end. For $T\ge3$ and $N\ge4$ it is only a conjecture of the authors that $F$ is univalent and extremal. We do not prove it.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+Let $T,N\ge1$ be integers. The paper \cite[Section~4]{DGST} considers polynomials $\sum_{j=1}^Na_jz^{T(j-1)+1}$ with real coefficients and $a_1=1$ that are univalent (one-to-one) in the unit disc, and asks for the least possible value of $|F(e^{i\pi/T})|$. As a candidate the authors propose
+\begin{equation}\label{F}
+F(z)=z+\sum_{j=2}^Na_jz^{T(j-1)+1},\qquad
+a_j=\frac{U'_{T(N-j+1)}\bigl(\cos\frac{\pi}{TN+2}\bigr)}{U'_{TN}\bigl(\cos\frac{\pi}{TN+2}\bigr)}\prod_{k=1}^{j-1}\frac{\sin\frac{\pi(2+T(k-1))}{TN+2}}{\sin\frac{\pi Tk}{TN+2}} .
+\end{equation}
+Here $U_n(\cos t)=\sin((n+1)t)/\sin t$ is the Chebyshev polynomial of the second kind. The paper writes $F^{(0)}$ and $a_j^{(0)}$. It continues \cite[p.~14]{DGST}:
+\begin{quote}
+``\textbf{Problem 1.} \emph{Determine the asymptotics of the coefficients of $F^{(0)}(z)$ and the quantity $\bigl|F^{(0)}(e^{\frac{i\pi}{T}})\bigr|$.}''
+\end{quote}
+
+\emph{What is not proved here.} Conjecture~1 of \cite{DGST} says that $F$ is univalent and solves the extremal problem. Conjecture~2 says that the image of the unit disc under every polynomial of the class contains the disc of radius $|F(e^{i\pi/T})|$, and that this radius is sharp. We prove neither of them. Our results are about the explicit polynomial \eqref{F}, univalent or not. For Conjecture~2 they give the exact value of the conjectured radius (Section~\ref{sec:koebe}).
+
+\emph{Notation.} Throughout, $M=TN+2$, $\theta=\pi/M$, $\omega=T/M$, $\alpha=T\theta=\pi\omega$, $\beta=1-2/T$, and $S_N=|F(e^{i\pi/T})|$. Constants in $O_T(\cdot)$ depend only on $T$. Empty products are $1$.
+
+\begin{theorem}\label{main}
+Let $T,N\ge1$.
+\begin{enumerate}
+\item[(a)] $F(e^{i\pi/T})=e^{i\pi/T}S_N$, and
+\begin{equation}\label{product}
+S_N=\prod_{\substack{1\le l\le N-2\\ l\text{ odd}}}4\sin^2\frac{\pi Tl}{2M}\quad(N\text{ odd}),\qquad
+S_N=\frac{2T}{M}\prod_{r=1}^{N/2-1}4\sin^2\frac{\pi Tr}{M}\quad(N\text{ even}).
+\end{equation}
+\item[(b)] For both parities
+\begin{equation}\label{integral}
+S_N=4^{-1/T}\sec^2\Bigl(\frac{\pi}{M}\Bigr)\,e^{\eps},\qquad
+\eps=\int_0^\infty\Bigl(\beta-\frac{\sinh(\beta\omega s)}{\sinh(\omega s)}\Bigr)\frac{ds}{s\sinh s}.
+\end{equation}
+\item[(c)] If $T\le2$, then $\eps=0$. If $T\ge3$, then $\eps>0$ and
+\[
+\frac{\pi^2(T-1)(T-2)}{6TM^2}-\frac{\pi^4T(T-1)(T-2)}{80M^4}\ \le\ \eps\ \le\ \frac{\pi^2(T-1)(T-2)}{6TM^2}.
+\]
+\item[(d)] For fixed $T$ the sequence $S_N$ is strictly decreasing, $S_N>4^{-1/T}$, and
+\[
+S_N=4^{-1/T}\Bigl(1+\frac{\pi^2(T+1)(T+2)}{6TM^2}+O_T(M^{-4})\Bigr).
+\]
+\item[(e)] For fixed $T\ge3$ there is a full asymptotic series $\eps\sim\sum_{m\ge1}e_m\omega^{2m}$ as $N\to\infty$, with
+\[
+e_m=\frac{2^{2m+1}(2^{2m}-1)\pi^{2m}\,|B_{2m}|\,B_{2m+1}(1/T)}{2m\,(2m+1)!},
+\]
+where $B_k$ are the Bernoulli numbers and $B_k(x)$ the Bernoulli polynomials.
+\end{enumerate}
+\end{theorem}
+
+The number $4^{-1/T}$ is the radius in Koebe's theorem for $T$-fold symmetric functions. It is attained by $z(1-z^T)^{-2/T}=\sum_{s\ge0}c_sz^{Ts+1}$, where
+\[
+c_s=\prod_{k=1}^s\frac{2+T(k-1)}{Tk}=\frac{\Gamma(s+2/T)}{\Gamma(2/T)\,s!}.
+\]
+We now write $s=j-1$ and $n=Ts+1$, so $a_{s+1}$ is the coefficient of $z^n$, and define
+\begin{align}
+P_s&=\prod_{k=1}^s\frac{\sin((N-k+1)\alpha)}{\sin(k\alpha)}&&(0\le s\le N),\label{P}\\
+L_s&=\Bigl(1-\frac nM\Bigr)\frac{\cos(n\theta)}{\cos\theta}+\frac{\sin(n\theta)}{M\sin\theta}&&(0\le s\le N-1).\label{L}
+\end{align}
+
+\begin{theorem}\label{coeff}
+Let $T,N\ge1$ and $0\le s\le N-1$. Then $a_{s+1}=P_sL_s$. Moreover $P_s=P_{N-s}$, and $L_s$ decreases in $s$ from $L_0=1$, with $L_s>0$.
+\begin{enumerate}
+\item[(a)] \emph{(Uniform.)} For $0\le s\le N/2$
+\[
+P_s=c_s\Bigl(\frac{\sin(n\theta)}{n\sin\theta}\Bigr)^{2/T-1}e^{-\delta_s},\qquad 0\le\delta_s\le\frac{2(T-2)T^2s(Ts+T+2)}{3M^4}=O_T(M^{-2})\quad(T\ge3),
+\]
+and $\delta_s=0$ for $T\le2$.
+\item[(b)] \emph{(Fixed index.)} For fixed $T$ and $s$, as $N\to\infty$,
+\[
+a_{s+1}=c_s\Bigl(1-\frac{\pi^2(T+1)s(Ts+2)}{3M^2}+\frac{\pi^2Ts(Ts+1)(Ts+2)}{3M^3}+O(M^{-4})\Bigr).
+\]
+\item[(c)] \emph{(Middle.)} Let $x=n/M$. For $1\le s\le N-1$, with a constant that depends only on $T$,
+\[
+a_{s+1}=\frac1{\Gamma(2/T)}\Bigl(\frac{M\sin\pi x}{\pi T}\Bigr)^{2/T-1}\Bigl((1-x)\cos\pi x+\frac{\sin\pi x}{\pi}\Bigr)\Bigl(1+O_T\Bigl(\frac1{\min(s,N-s)}\Bigr)\Bigr).
+\]
+\item[(d)] \emph{(Right end.)} For fixed $T$ and $m=N-s\ge1$, as $N\to\infty$,
+\[
+a_{N-m+1}=c_m\,\frac{\pi^2\,Tm(Tm+1)(Tm+2)}{3M^3}\,\bigl(1+O(M^{-2})\bigr).
+\]
+In particular the last coefficient is $a_N\sim2\pi^2(T+1)(T+2)/(3M^3)$.
+\end{enumerate}
+\end{theorem}
+
+So if $j$ and $N-j$ are both of order $N$, the coefficient $a_j$ is of order $N^{2/T-1}$, with an explicit function of $x\in(0,1)$ as a factor. The proofs use the finite $q$-binomial theorem and classical integrals.
+
+\begin{figure}[ht]
+\centering\input{../figure/image.tikz}
+\caption{Left: the image of the unit circle under $F$ for $T=3$, $N=3$, here $F(z)\approx z+0.4071\,z^4+0.0973\,z^7$. The circle of radius $S_3=4\sin^2(3\pi/22)\approx0.6903$ touches it at three points. The dashed circle has the limit radius $4^{-1/3}\approx0.6300$. Right: the small square, enlarged.}\label{fig}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ccccccc@{}}
+$T$ & $S_3$ & $S_{10}$ & $S_{100}$ & $S_{1000}$ & limit $4^{-1/T}$ & $\pi^2(T+1)(T+2)/(6T)$\\\hline\noalign{\smallskip}
+% table of values
+$1$ & 0.381966 & 0.267949 & 0.250237 & 0.250002 & 0.250000 & 9.8696 \\
+$2$ & 0.585786 & 0.510336 & 0.500121 & 0.500001 & 0.500000 & 9.8696 \\
+$3$ & 0.690279 & 0.636750 & 0.630036 & 0.629961 & 0.629961 & 10.9662 \\
+$4$ & 0.753020 & 0.712069 & 0.707161 & 0.707107 & 0.707107 & 12.3370 \\
+$5$ & 0.794731 & 0.761738 & 0.757900 & 0.757859 & 0.757858 & 13.8174 \\
+$6$ & 0.824429 & 0.796873 & 0.793734 & 0.793701 & 0.793701 & 15.3527 \\
+% end of table
+\end{tabular}
+\caption{Values of $S_N$, rounded. The last column is the factor of $M^{-2}$ in Theorem~\ref{main}(d).}\label{table}
+\end{table}
+
+\emph{Known before.} For $T=1$ the polynomial and the value $\frac14\sec^2\frac{\pi}{N+2}$ are due to M.~Brandt (1987, cited in \cite{DGST}). For $T=2$ the value is $\frac12\sec^2\frac\pi{2N+2}$, by \cite[Theorem~1]{DGST}, where the case $T=2$ of Conjecture~1 is proved. For $N=3$ and all $T$, Dmitrishin, Gray and Stokolos \cite{DGS} proved that $F$ is univalent and that both conjectures hold, with the radius $4\cos^2\frac{\pi(1+T)}{2+3T}$. This is \eqref{product} for $N=3$, because $\frac{\pi T}{2(3T+2)}=\frac\pi2-\frac{\pi(1+T)}{2+3T}$. More on earlier work is in Section~\ref{sec:status}.
+
+\section{The coefficients as products}\label{sec:product}
+\begin{lemma}\label{factors}
+$a_{s+1}=P_sL_s$ for $0\le s\le N-1$. Moreover $P_s=P_{N-s}>0$ for $0\le s\le N$, and for every complex $w$
+\begin{equation}\label{G}
+G(w):=\sum_{s=0}^NP_sw^s=\prod_{m=1}^N\bigl(1+w\,e^{i\alpha(N+1-2m)}\bigr).
+\end{equation}
+Put $V_s=\cos\theta\sin(n\theta)+(M-n)\sin\theta\cos(n\theta)$ with $n=Ts+1$, for $0\le s\le N$. Then
+\begin{equation}\label{V}
+L_s=V_s/V_0,\qquad V_0=M\sin\theta\cos\theta,\qquad V_N=0,
+\end{equation}
+and $V_0>V_1>\dots>V_{N-1}>0$.
+\end{lemma}
+\begin{proof}
+Since $TN=M-2$, we have $N\alpha=\pi-2\theta$. So $\sin((2+T(k-1))\theta)=\sin(\pi-(N-k+1)\alpha)=\sin((N-k+1)\alpha)$, and the product in \eqref{F} is $P_s$. The angles $k\alpha$, $1\le k\le N$, lie in $(0,\pi)$. With $[k]=\sin(k\alpha)$ we get $P_s=\prod_{k\le N}[k]\big/\bigl(\prod_{k\le s}[k]\prod_{k\le N-s}[k]\bigr)$, which is positive and symmetric. This is the Gaussian binomial coefficient for $q=e^{2i\alpha}$, multiplied by $q^{-s(N-s)/2}$. The $q$-binomial theorem $\prod_{m=0}^{N-1}(1+yq^m)=\sum_sq^{s(s-1)/2}\binom Ns_qy^s$, with $y=we^{-i\alpha(N-1)}$, gives \eqref{G}.
+
+Differentiate $U_k(\cos t)\sin t=\sin((k+1)t)$ and multiply by $\sin t$. This gives
+\[
+\sin^3t\;U_k'(\cos t)=\cos t\,\sin((k+1)t)-(k+1)\sin t\,\cos((k+1)t).
+\]
+For $t=\theta$ and $k=T(N-s)$ we have $k+1=M-n$ and $(k+1)\theta=\pi-n\theta$. So the right side is $V_s$. Hence the quotient in \eqref{F} is $V_s/V_0$, and $V_0=\cos\theta\sin\theta+(M-1)\sin\theta\cos\theta$. Division gives \eqref{L}. For $s=N$ we have $n=M-1$ and $V_N=\cos\theta\sin\theta-\sin\theta\cos\theta=0$.
+
+Put $\psi=(M-n)\theta=\pi-n\theta$ and regard $V=\cos\theta\sin\psi-\frac{\sin\theta}\theta\psi\cos\psi$ as a function of real $\psi\in[\theta,\pi-\theta]$. Then
+\[
+\frac{dV}{d\psi}=\frac{\sin\theta}{\theta}\,\psi\sin\psi-\Bigl(\frac{\sin\theta}{\theta}-\cos\theta\Bigr)\cos\psi .
+\]
+Here $0<\theta\le\pi/3$, and the bracket is positive. If $\psi\ge\pi/2$, the derivative is positive. If $\psi<\pi/2$, multiply it by $\theta/\cos\psi$. Then $\psi\tan\psi\ge\theta\tan\theta$, and $\sin\theta\cdot\theta\tan\theta-(\sin\theta-\theta\cos\theta)=\theta/\cos\theta-\sin\theta>0$. So it is positive too. Hence $V$ increases with $\psi$, from $V=0$ at $\psi=\theta$. This is the last claim, since $\psi$ decreases in $s$ and equals $\theta$ for $s=N$.
+\end{proof}
+
+\section{The closed product}\label{sec:closed}
+\begin{proof}[Proof of Theorem~\ref{main}(a)]
+For $z=e^{i\pi/T}$ we have $z^{Ts+1}=(-1)^se^{i\pi/T}$. So $F(e^{i\pi/T})=e^{i\pi/T}S$ with $S=\sum_{s=0}^{N}(-1)^sP_sV_s/V_0$. The term $s=N$ may be included because $V_N=0$. Put
+\[
+E=e^{i\theta},\qquad H=G(-e^{i\alpha})=\sum_s(-1)^sP_se^{is\alpha},\qquad D=wG'(w)\big|_{w=-e^{i\alpha}}=\sum_s(-1)^ssP_se^{is\alpha}.
+\]
+Since $n\theta=\theta+s\alpha$ and $M-n=M-1-Ts$,
+\begin{equation}\label{key}
+M\sin\theta\cos\theta\cdot S=\cos\theta\,\IM(EH)+\sin\theta\,\bigl((M-1)\RE(EH)-T\RE(ED)\bigr).
+\end{equation}
+By \eqref{G}, $H=\prod_{m=1}^N(1-e^{i\alpha(N+2-2m)})$. The numbers $N+2-2m$ are $N,N-2,\dots,-(N-2)$. The factor for the number $N$ is $1-e^{iN\alpha}=1+e^{-2i\theta}=2\cos\theta\,e^{-i\theta}$. The factors for $l$ and $-l$ together give $4\sin^2(l\alpha/2)$.
+
+\emph{Let $N$ be odd.} The numbers are $N$ and the pairs $\pm l$ with $l=1,3,\dots,N-2$. So $EH=2\cos\theta\,\Pi$, where $\Pi>0$ is the first product in \eqref{product}. No factor vanishes, so with $\varphi_m=\alpha(N+2-2m)$
+\[
+\frac DH=\sum_{m=1}^N\frac{-e^{i\varphi_m}}{1-e^{i\varphi_m}}=\sum_{m=1}^N\frac1{1-e^{-i\varphi_m}} .
+\]
+Every term has real part $\frac12$. As $EH$ is real, $\RE(ED)=\frac N2EH$. Since $TN=M-2$, the large bracket in \eqref{key} is $EH(M-1-\frac{M-2}2)=\frac M2EH$. Hence $S=EH/(2\cos\theta)=\Pi$.
+
+\emph{Let $N$ be even.} The numbers are $N$, the pairs $\pm2r$ with $r=1,\dots,N/2-1$, and $0$. So $H=0$. In $D$ only the term remains in which the derivative falls on the vanishing factor. This factor is $1+we^{-i\alpha}$, and $w\frac d{dw}(1+we^{-i\alpha})=we^{-i\alpha}=-1$ at $w=-e^{i\alpha}$. The product of the other factors is $2\cos\theta\,e^{-i\theta}\Pi$ with $\Pi=\prod_{r=1}^{N/2-1}4\sin^2(r\alpha)$. So $ED=-2\cos\theta\,\Pi$, and \eqref{key} gives $M\sin\theta\cos\theta\cdot S=2T\sin\theta\cos\theta\,\Pi$, that is, $S=2T\Pi/M$.
+
+In both cases $S>0$, so $S=S_N$.
+\end{proof}
+
+\section{The integral formula}\label{sec:integral}
+\begin{lemma}\label{integrals}
+Let $0<u<1$ and $\omega>0$. Then
+\begin{align}
+\ln\sin(\pi u)&=-\int_0^\infty\frac{\cosh((1-2u)s)-1}{s\sinh s}\,ds,\label{I1}\\
+\int_0^\infty\bigl(g(\omega s)-g(s)\bigr)\frac{ds}s&=\ln\omega\qquad\text{for }g(s)=\coth s-\tfrac1s,\label{I2}\\
+\int_0^\infty\Bigl(\frac1s-\frac1{\sinh s}\Bigr)\frac{ds}s&=\ln2,\label{I3}\\
+\int_0^\infty\Bigl(\frac1{\sinh(\omega s)}-\frac1{\omega s}\Bigr)\frac{ds}s&=-\ln2.\label{I4}
+\end{align}
+\end{lemma}
+\begin{proof}
+Both sides of \eqref{I1} vanish at $u=\frac12$. The derivative of the right side is $2\int_0^\infty\frac{\sinh((1-2u)s)}{\sinh s}ds=\pi\tan\frac{\pi(1-2u)}2=\pi\cot(\pi u)$, by the classical integral $\int_0^\infty\frac{\sinh(as)}{\sinh s}ds=\frac\pi2\tan\frac{\pi a}2$ for $|a|<1$. The integrals converge locally uniformly in $u$. Next, $g$ is continuous with $g(0)=0$ and $g(s)\to1$ as $s\to\infty$, so \eqref{I2} is Frullani's integral. Since $\frac1{\sinh s}=\coth\frac s2-\coth s$, we have $\frac1s-\frac1{\sinh s}=g(s)-g(\frac s2)$, and \eqref{I2} with $\omega=\frac12$ gives \eqref{I3}. Substituting $s\mapsto s/\omega$ reduces \eqref{I4} to \eqref{I3}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(b)]
+Put $q(y)=\sinh(\beta y)/\sinh y$ and $q(0)=\beta$. Then $|\beta|\le1$, and $q$ is bounded with $\beta-q(y)=O(y^2)$ at $0$. So the integral $\eps$ converges. We use $M/T=N+2/T$, that is,
+\begin{equation}\label{book}
+N=\frac1\omega-1+\beta,\qquad\frac2M=\omega-\beta\omega,\qquad N\omega=1-\frac2M,
+\end{equation}
+and the telescoping sum
+\begin{equation}\label{tele}
+2\sum_{j=0}^{J-1}\cosh(A+2j\omega s)=\frac{\sinh(A+(2J-1)\omega s)-\sinh(A-\omega s)}{\sinh(\omega s)} .
+\end{equation}
+We take $A=2s/M$. Then $A-\omega s=-\beta\omega s$.
+
+\emph{Let $N$ be even.} The factor with $r=N/2$ would be $4\sin^2(N\alpha/2)=4\cos^2\theta$. So \eqref{product} becomes $S_N=\frac\omega2\sec^2(\theta)R$ with $R=\prod_{r=1}^{N/2}4\sin^2(\pi r\omega)$. The numbers $1-2r\omega$ for $r=N/2,\dots,1$ are $\frac2M+2j\omega$ for $j=0,\dots,\frac N2-1$. In \eqref{tele} we have $J=N/2$ and $\frac2M+(N-1)\omega=1-\omega$. The numerator is $\sinh((1-\omega)s)+\sinh(\beta\omega s)$, and $\sinh((1-\omega)s)=\sinh s\cosh(\omega s)-\cosh s\sinh(\omega s)$. So by \eqref{I1} and \eqref{book}
+\[
+2\sum_{r=1}^{N/2}\ln\sin(\pi r\omega)=-\int_0^\infty\Bigl\{\coth(\omega s)-\coth s-\frac{\frac1\omega-1}{\sinh s}+\frac{q(\omega s)-\beta}{\sinh s}\Bigr\}\frac{ds}s .
+\]
+The first three terms are $g(\omega s)-g(s)+(\frac1\omega-1)(\frac1s-\frac1{\sinh s})$. By \eqref{I2} and \eqref{I3} they contribute $\ln\omega+(\frac1\omega-1)\ln2$ to the integral, and the last one contributes $-\eps$. Hence $R=2^N\omega^{-1}2^{1-1/\omega}e^\eps=\omega^{-1}2^\beta e^\eps$, and $S_N=2^{\beta-1}\sec^2(\theta)e^\eps$. This is \eqref{integral}, because $\beta-1=-2/T$.
+
+\emph{Let $N$ be odd.} The factor with $l=N$ would again be $4\cos^2\theta$. So $S_N=\frac14\sec^2(\theta)R$ with $R=\prod4\sin^2(\pi l\omega/2)$ over $l=1,3,\dots,N$, which are $\frac{N+1}2$ factors. The numbers $1-l\omega$ are $\frac2M+2j\omega$ for $j=0,\dots,\frac{N-1}2$. Now $J=\frac{N+1}2$ and $\frac2M+N\omega=1$, so the numerator in \eqref{tele} is $\sinh s+\sinh(\beta\omega s)$. As $N+1=\frac1\omega+\beta$,
+\[
+2\sum_l\ln\sin\frac{\pi l\omega}2=-\int_0^\infty\Bigl\{\frac1{\sinh(\omega s)}-\frac{1/\omega}{\sinh s}+\frac{q(\omega s)-\beta}{\sinh s}\Bigr\}\frac{ds}s .
+\]
+The first two terms are $\bigl(\frac1{\sinh(\omega s)}-\frac1{\omega s}\bigr)+\frac1\omega\bigl(\frac1s-\frac1{\sinh s}\bigr)$ and contribute $(\frac1\omega-1)\ln2$ by \eqref{I4} and \eqref{I3}. So $R=2^{N+1}2^{1-1/\omega}e^\eps=2^{1+\beta}e^\eps$, and $S_N=2^{\beta-1}\sec^2(\theta)e^\eps$ again.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}(c), (d), (e)]
+For $T=1$ we have $\beta=-1$ and $q=-1$. For $T=2$ we have $\beta=0$ and $q=0$. So $\eps=0$ in both cases. Let $T\ge3$, so $0<\beta<1$, and put $v=1-\beta^2$ and $x_k=y^2/(k^2\pi^2)$. The product formula for $\sinh$ gives
+\begin{equation}\label{q}
+q(y)=\beta\prod_{k\ge1}\frac{1+\beta^2x_k}{1+x_k}=\beta\prod_{k\ge1}\Bigl(1-\frac{vx_k}{1+x_k}\Bigr),\qquad\sum_kx_k=\frac{y^2}6,\quad\sum_kx_k^2=\frac{y^4}{90}.
+\end{equation}
+Every factor is less than $1$ for $y>0$ and strictly decreasing in $y>0$. So $\beta-q(y)$ is positive and strictly increasing. This gives $\eps>0$, and $\eps$ strictly decreases when $N$ grows, because $\omega=T/M$ does.
+
+\emph{Upper bound.} We have $\prod_k(1-t_k)\ge1-\sum_kt_k$ for $0\le t_k\le1$. With $t_k=vx_k/(1+x_k)\le vx_k$ this gives $\beta-q(y)\le\beta vy^2/6$. Since $\int_0^\infty\frac{s\,ds}{\sinh s}=\frac{\pi^2}4$, we get $\eps\le\beta v\omega^2\pi^2/24$. This is the claimed bound, because $\beta v=4(T-1)(T-2)/T^3$.
+
+\emph{Lower bound.} From $\ln(1-t)\le-t$ and $\frac x{1+x}\ge x-x^2$ we get $q(y)\le\beta e^{-A}$ with $A=v\bigl(\frac{y^2}6-\frac{y^4}{90}\bigr)$. We claim that
+\[
+q(y)\le\beta\Bigl(1-\frac{vy^2}6+\frac{vy^4}{40}\Bigr).
+\]
+If $A\ge0$, then $A\le vy^2/6$ and $e^{-A}\le1-A+\frac{A^2}2\le1-\frac{vy^2}6+vy^4\bigl(\frac1{90}+\frac1{72}\bigr)$, and $\frac1{90}+\frac1{72}=\frac1{40}$. If $A<0$, then $y^2>15$, the bracket in the claim is greater than $1$, and $q\le\beta$. Since $\int_0^\infty\frac{s^3ds}{\sinh s}=\frac{\pi^4}8$, we get $\eps\ge\frac{\beta v\omega^2\pi^2}{24}-\frac{\beta v\omega^4\pi^4}{320}$. This proves (c).
+
+\emph{Part} (d). The factor $\sec^2(\pi/M)$ is greater than $1$ and strictly decreases to $1$ as $N$ grows. With (b) and the monotonicity of $\eps$ this gives the first two claims, for all $T$. The expansion follows from (c), $\sec^2(\pi/M)=1+\pi^2/M^2+O(M^{-4})$ and $1+\frac{(T-1)(T-2)}{6T}=\frac{(T+1)(T+2)}{6T}$.
+
+\emph{Part} (e). From $\frac{te^{xt}}{e^t-1}=\sum_kB_k(x)\frac{t^k}{k!}$ with $t=2y$ we get $\frac{\sinh((2x-1)y)}{\sinh y}=\sum_{m\ge0}\frac{2^{2m+1}B_{2m+1}(x)}{(2m+1)!}y^{2m}$. Take $x=1-\frac1T$ and use $B_{2m+1}(1-x)=-B_{2m+1}(x)$. So $\beta-q(y)$ has the Taylor coefficients $2^{2m+1}B_{2m+1}(1/T)/(2m+1)!$ for $m\ge1$. All derivatives of the even function $q$ are bounded on $[0,\infty)$, so the remainder after the term $y^{2m}$ is $O(y^{2m+2})$ on $[0,\infty)$. Integrate term by term with
+\[
+\int_0^\infty\frac{s^{2m-1}}{\sinh s}\,ds=2(1-2^{-2m})(2m-1)!\,\zeta(2m)=\frac{(2^{2m}-1)\pi^{2m}|B_{2m}|}{2m}.\qedhere
+\]
+\end{proof}
+For $m=1$ we have $e_1=\pi^2B_3(1/T)/3$, and $e_1\omega^2$ is the upper bound in (c).
+
+\section{The coefficients}\label{sec:coeff}
+\begin{proof}[Proof of Theorem~\ref{coeff}]
+The first claims are in Lemma~\ref{factors}.
+
+(a) Let $h(y)=\ln(\sin(y)/y)$ for $0<y<\pi$ and $h(0)=0$. By \eqref{F} and the formula for $c_s$,
+\[
+\ln\frac{P_s}{c_s}=\sum_{k=1}^s\bigl(h((T(k-1)+2)\theta)-h(Tk\theta)\bigr)=-\sum_{k=1}^s\bigl(h(y_k+d)-h(y_k-d)\bigr),
+\]
+where $y_k=(Tk+1-\frac T2)\theta$ and $d=\frac{T-2}2\theta$. Put $e=\frac T2\theta$. Then $y_k+e=(Tk+1)\theta=y_{k+1}-e$ and $y_1-e=\theta$. So a telescoping sum gives
+\[
+\Bigl(\frac2T-1\Bigr)\ln\frac{\sin(n\theta)}{n\sin\theta}=-\frac de\bigl(h(n\theta)-h(\theta)\bigr)=-\frac de\sum_{k=1}^s\bigl(h(y_k+e)-h(y_k-e)\bigr).
+\]
+Let $\Phi_k(t)=\bigl(h(y_k+t)-h(y_k-t)\bigr)/(2t)$, an even function of $t$. The difference of the two formulas is
+\[
+\delta_s=2d\sum_{k=1}^s\bigl(\Phi_k(d)-\Phi_k(e)\bigr).
+\]
+For $T=1$ we have $d=-e$, and for $T=2$ we have $d=0$. So $\delta_s=0$ in these cases. Let $T\ge3$, so $0<d<e$. From $h(y)=-\sum_{j\ge1}\zeta(2j)y^{2j}/(j\pi^{2j})$ we see that all derivatives of $h$ are $\le0$ on $(0,\pi)$. Let $s\le N/2$. Then $y_k-e>0$ and $y_k+e\le(\frac{TN}2+1)\theta=\frac\pi2$. In particular $e<\pi-y_k$, so the Taylor series of $h$ about $y_k$, whose radius of convergence is at least $\min(\pi-y_k,\pi+y_k)=\pi-y_k$, converges at $y_k\pm t$ for $0\le t\le e$. Hence $\Phi_k(t)=\sum_{i\ge0}h^{(2i+1)}(y_k)\,t^{2i}/(2i+1)!$ decreases in $t$, and $\delta_s\ge0$. For the upper bound, Taylor's formula with remainder gives
+\[
+\Phi_k(d)-\Phi_k(e)\le h'(y_k)-\Phi_k(e)=-\tfrac{e^2}6h'''(\xi)\qquad\text{with }0<\xi<y_k+e .
+\]
+By the power series $|h'''(y)|/y$ is increasing. Its value at $\frac\pi2$ is $\frac{16}{\pi^3}\cdot\frac2\pi$, since $h'''(y)=2\cot y\,(1+\cot^2y)-2y^{-3}$. So $|h'''(\xi)|\le32\xi/\pi^4\le32(Tk+1)\theta/\pi^4$, and
+\[
+\delta_s\le(T-2)\theta\cdot\frac{T^2\theta^2}{24}\cdot\frac{32\,\theta}{\pi^4}\sum_{k=1}^s(Tk+1)=\frac{4(T-2)T^2}{3M^4}\cdot\frac{s(Ts+T+2)}2 .
+\]
+
+(b) For fixed $s$ we have $\delta_s=O(M^{-4})$ and $\frac{\sin(n\theta)}{n\sin\theta}=1-\frac{(n^2-1)\theta^2}6+O(\theta^4)$. So $P_s=c_s\bigl(1+\frac{T-2}{6T}(n^2-1)\theta^2+O(M^{-4})\bigr)$. By \eqref{L}
+\[
+L_s=\Bigl(1-\frac nM\Bigr)\Bigl(1-\frac{(n^2-1)\theta^2}2\Bigr)+\frac nM\Bigl(1-\frac{(n^2-1)\theta^2}6\Bigr)+O(M^{-4})=1-\frac{(n^2-1)\theta^2}2+\frac{n(n^2-1)\theta^2}{3M}+O(M^{-4}).
+\]
+Multiply, and use $\frac{T-2}{6T}-\frac12=-\frac{T+1}{3T}$ and $n^2-1=Ts(Ts+2)$.
+
+(c) Let first $1\le s\le N/2$. We have $c_s=\frac{s^{2/T-1}}{\Gamma(2/T)}(1+O_T(\frac1s))$ and $n\sin\theta=\frac{\pi Ts}M(1+O(\frac1s))$, and $\delta_s=O_T(M^{-2})$. With $n\theta=\pi x$, part (a) gives
+\begin{equation}\label{Pmid}
+P_s=\frac1{\Gamma(2/T)}\Bigl(\frac{M\sin\pi x}{\pi T}\Bigr)^{2/T-1}\Bigl(1+O_T\Bigl(\frac1{\min(s,N-s)}\Bigr)\Bigr).
+\end{equation}
+For $s>N/2$ use $P_s=P_{N-s}$. This replaces $n$ by $T(N-s)+1=M-n$, and $\sin((M-n)\theta)=\sin(n\theta)$. So \eqref{Pmid} holds for $1\le s\le N-1$.
+
+For $L_s$ care is needed near $x=1$, where the bracket in the claim is small. Put $\psi=(M-n)\theta=\pi(1-x)$ and $f(\psi)=\sin\psi-\psi\cos\psi$. Then $f(\psi)/\pi$ is this bracket, and
+\[
+V_s=\cos\theta\,f(\psi)+\psi\cos\psi\Bigl(\cos\theta-\frac{\sin\theta}\theta\Bigr),\qquad0\le\frac{\sin\theta}\theta-\cos\theta\le\frac{\theta^2}2 .
+\]
+On $(0,\pi]$ we have $f(\psi)\ge\psi^3/\pi^2$. Indeed $f(\psi)/\psi^3$ equals $1/\pi^2$ at $\pi$, and it is decreasing: its derivative is $\psi^{-4}\bigl((\psi^2-3)\sin\psi+3\psi\cos\psi\bigr)$, where the bracket vanishes at $0$ and has the derivative $\psi(\psi\cos\psi-\sin\psi)<0$. So the second term of $V_s$ is at most $\frac{\pi^2\theta^2}{2\psi^2}f(\psi)=\frac{\pi^2}{2(M-n)^2}f(\psi)$ in absolute value. Since $V_0=M\sin\theta\cos\theta$ and $\cos\theta\ge\frac12$,
+\[
+L_s=\frac{V_s}{V_0}=\frac{f(\psi)}\pi\cdot\frac\theta{\sin\theta}\,(1+\rho),\qquad|\rho|\le\frac{\pi^2}{(M-n)^2} .
+\]
+Here $M-n=T(N-s)+1>N-s$ and $\frac\theta{\sin\theta}=1+O(M^{-2})$. Together with \eqref{Pmid} this proves (c).
+
+(d) Let $m=N-s$ be fixed and $n'=M-n=Tm+1$. Then $n\theta=\pi-n'\theta$, and
+\[
+V_s=\cos\theta\sin(n'\theta)-n'\sin\theta\cos(n'\theta)=\frac{n'^3-n'}3\,\theta^3+O(\theta^5),\qquad V_0=M\theta\,(1+O(\theta^2)).
+\]
+For $N\ge2m$ part (a) gives $P_s=P_m=c_m(1+O(M^{-2}))$. The product $P_sV_s/V_0$ is the claim, since $n'^3-n'=Tm(Tm+1)(Tm+2)$. For $m=1$ use $c_1=2/T$.
+\end{proof}
+
+\section{What this says about Conjecture 2}\label{sec:koebe}
+Let $\varrho_{T,N}$ be the largest radius such that every univalent polynomial $\sum_{j=1}^Na_jz^{T(j-1)+1}$ with real coefficients and $a_1=1$ maps the unit disc onto a set that contains the disc of this radius about $0$. Conjecture~2 says that $\varrho_{T,N}=S_N$. The words ``degree $N$'' in \cite{DGST} have to be read as ``with $N$ terms''. In \cite[p.~2--3]{DGS} the same conjecture is stated with the degree $1+T(N-1)$; see also \cite{DM}.
+
+\emph{Upper bound, under a condition.} If $F$ is univalent, then its boundary value $F(e^{i\pi/T})$ is not in the image of the open disc, so $\varrho_{T,N}\le S_N$. By \cite{DGST} and \cite{DGS} this applies for $T=2$ and for $N=3$. For $T\ge3$ and $N\ge4$, univalence is part of Conjecture~1.
+
+\emph{Lower bound.} A.~Solyanik \cite{So} and D.~Gushchin \cite{Gu} proved in December 2026 that $\varrho_{1,N}=\frac14\sec^2\frac\pi{N+2}$, which is Conjecture~2 for $T=1$. This gives a bound for all $T$ by the usual root transformation. If $Q(z)=\sum_ja_jz^{T(j-1)+1}$ is univalent, then so is $p(w)=w\bigl(\sum_ja_jw^{j-1}\bigr)^T$, since $p(z^T)=Q(z)^T$ and $Q(\eta z)=\eta Q(z)$ for $\eta^T=1$. The degree of $p$ is at most $T(N-1)+1$. If the image of $p$ contains the disc of radius $\varrho$, then the image of $Q$ contains the disc of radius $\varrho^{1/T}$. Hence, given the theorem of \cite{So,Gu},
+\[
+\varrho_{T,N}\ \ge\ 4^{-1/T}\sec^{2/T}\frac\pi{T(N-1)+3}=4^{-1/T}\Bigl(1+\frac{\pi^2}{TM^2}+O_T(M^{-3})\Bigr).
+\]
+So if $F$ is univalent, then $\varrho_{T,N}$ lies between this number and $S_N$. The two differ by $O_T(M^{-2})$. For $T\ge2$ the factors of $M^{-2}$ are different, $\frac{\pi^2}T$ and $\frac{\pi^2}T\cdot\frac{(T+1)(T+2)}6$, so this does not decide Conjecture~2.
+
+\emph{Real coefficients matter.} For $T=1$ and complex coefficients the radius is strictly smaller for all $N\ge3$ \cite{So,Gu}; a cubic example was announced by A.~Ziegler \cite{Zi}. The problem in \cite[Section~4]{DGST} is stated for real coefficients.
+
+\section{Programs, earlier work and status}\label{sec:status}
+\emph{Programs.} The proofs are by hand and use no computer. \file{check/run.sh} takes less than a minute. It computes the coefficients from the printed formula \eqref{F} and compares the alternating sum with \eqref{product} and \eqref{integral} to $40$ digits. For $T\le12$, $N\le25$ it also tests \eqref{product} in exact arithmetic modulo large primes, with $e^{i\theta}$ replaced by an element of order $2M$. It tests the bounds of Theorems~\ref{main}(c) and \ref{coeff}(a), all expansions, and Table~\ref{table}. Each test is repeated with planted errors, which it has to notice. These are tests, not proofs.
+
+\emph{Earlier work.} The polynomials \eqref{F}, the problem and the conjectures are due to the authors of \cite{DGST}. The same polynomials, with the same conjecture for all $T$, are in \cite[p.~2--3]{DGS}. The product in \eqref{F} was taken there from polynomials that generalise those of Suffridge \cite{DSST}, because it tends to $c_s$ \cite[p.~14]{DGST}. The same product is in a paper of 2020 by J.~Dillies, D.~Dmitrishin and A.~Stokolos \cite[Section~9]{DDS}. They study
+\[
+G_{K,\mu}(z)=z+\sum_{k=2}^K\Bigl(1-\frac{k-1}K\Bigr)\prod_{j=1}^{k-1}\frac{\sin\frac{\pi(j+\mu)}{K+\mu}}{\sin\frac{\pi j}{K+\mu}}\,z^k .
+\]
+For $K=N+1$ and $\mu=\frac2T-1$ the product is $P_{k-1}$. They note that without the sines it is a normalised binomial coefficient, which is $c_{k-1}$, and they speak of generalised binomial coefficients. Lemma~\ref{factors} makes this precise for the sine. We did not find there the $q$-binomial theorem, the factor $L_s$, a boundary value of $G_{K,\mu}$, or fold symmetry for $T\ge3$.
+
+For related polynomials $s^{(T)}$ an analogous limit was known. According to \cite[p.~16]{DGS2}, it was shown in \cite{DST} that $|s^{(T)}(e^{i\pi/T})|/s^{(T)}(1)\sim c_TN^{-2/T}$, and in \cite{DSST} that $s^{(T)}(1)\sim N^{2/T}/(c_T2^{2/T})$, with an explicit constant $c_T$. In the preprint of \cite{DST} (Sections 6 and 9) the first quotient is written as a finite product of squared cotangents, and its asymptotics are found from inequalities between such products. So the idea of a finite product for the value at this point is there, for the related polynomials. Together this gives $4^{-1/T}$ for $s^{(T)}$ too. By \cite[p.~5 and~16]{DGS2} it is a conjecture, proved in special cases, that $s^{(T)}$ is the polynomial with the coefficients $P_s\bigl(1-\frac{Ts}{TN+1}\bigr)$, $0\le s\le N$. This is another factor in place of $L_s$, so these statements do not cover \eqref{F}. A public collection of Google DeepMind \cite{DM} contains a version of \cite{DGST} in Lean~4. Its description says that $a_{s+1}\to c_s$ is proved for all $T$ and that $S_N\to4^{-1/T}$ is proved for $T=1,2$, ``while general $T\ge3$ boundary-norm convergence remains open''.
+
+\emph{What we have read.} Of \cite{DGST} we have read version~1 on arXiv, but not the journal version. Of \cite{DGS} and \cite{DGS2} we have read the introductions, the statements and the discussions in the arXiv versions. Of \cite{DDS} we have read Sections 1 to 6 and~9, and searched the rest. Of \cite{So} and \cite{Gu} we have read the introductions and the statements, and searched the rest for passages on fold symmetry; both treat $T=1$ only. We have not checked the proofs in these papers. Of \cite{DST} we have read Sections 5, 6, 8 and~9 of the arXiv version. We have not read \cite{DSST}. It may contain formulas close to Lemma~\ref{factors}. Of \cite{Zi} we have read only the abstract, and of \cite{DM} only the description. On 23 December 2026 zbMATH, DataCite and the web were searched with few queries, and no answer to Problem~1 for $T\ge3$ was found. We do not claim to be the first.
+
+\emph{Status.} When this paper was written, every step of the notes behind it was proved again from the beginning. No step failed. Then a second AI session, also a Claude model, refereed the draft. It checked every step of the proofs by hand, compared \eqref{F} and Problem~1 with the page image of \cite{DGST}, and tested the theorems with its own programs. It found no gap in the proofs; it asked for corrections in the text, above all on earlier work. After this report a part of Theorem~\ref{main} was proved in Lean~4 with Mathlib (folder \file{lean}): part~(a), the limit in part~(d) for every $T\ge1$, the inequality $S_N>4^{-1/T}$, the values for $T\le2$, and the next term in the form $M^2(4^{1/T}S_N-1)\to\pi^2(T+1)(T+2)/(6T)$. The limit is proved there without the integral formula: up to simple factors $S_N$ is a product of sines that makes sense for every real $m=M/T$ in $[N,N+2]$, it is known exactly for $m=N,N+1,N+2$, and between these points the third derivative of its logarithm is $O(N^{-2})$. The integral formula, the strict decrease in~$N$, the error term in~(d), Theorem~\ref{coeff} and Section~\ref{sec:koebe} are not in Lean. We have not compared our Lean statement with that of \cite{DM}. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the search for earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{DDS} J. Dillies, D. Dmitrishin, A. Stokolos, \emph{On Suffridge polynomials}, preprint, 2020, \href{https://arxiv.org/abs/2007.09255}{arXiv:2007.09255v3}.
+\bibitem{DGS} D. Dmitrishin, D. Gray, A. Stokolos, \emph{On the Koebe quarter theorem for trinomials with fold symmetry}, Proc. Amer. Math. Soc. \textbf{151} (2023), 4229--4247. Read as \href{https://arxiv.org/abs/2206.01697}{arXiv:2206.01697v1}.
+\bibitem{DGS2} D. Dmitrishin, D. Gray, A. Stokolos, \emph{Some extremal problems for trinomials with fold symmetry}, Anal. Math. Phys. \textbf{12} (2022), Paper No.~88. Read as \href{https://arxiv.org/abs/2202.12125}{arXiv:2202.12125v3}.
+\bibitem{DGST} D. Dmitrishin, D. Gray, A. Stokolos, I. Tarasenko, \emph{An extremal problem for odd univalent polynomials}, preprint, 2022, \href{https://arxiv.org/abs/2208.02054}{arXiv:2208.02054v1}. Journal version: Comput. Methods Funct. Theory \textbf{24} (2024), 83--100, \href{https://doi.org/10.1007/s40315-023-00487-3}{doi:10.1007/s40315-023-00487-3}, not read here.
+\bibitem{DSST} D. Dmitrishin, A. Smorodin, A. Stokolos, M. Tohaneanu, \emph{Symmetrization of Suffridge polynomials and approximation of $T$-symmetric Koebe functions}, J. Math. Anal. Appl. \textbf{503} (2021), Article 125350. Not read here.
+\bibitem{DST} D. Dmitrishin, A. Stokolos, M. Tohaneanu, \emph{Searching for cycles in non-linear autonomous discrete dynamical systems}, New York J. Math. \textbf{25} (2019), 603--626; \href{https://arxiv.org/abs/1805.00554}{arXiv:1805.00554}.
+\bibitem{DM} Google DeepMind, a version of \cite{DGST} in Lean~4, folder \file{arxiv/2208.02054} of \href{https://github.com/google-deepmind/formal-papers-2022}{\texttt{github.com/google-deepmind/formal-papers-2022}}.
+\bibitem{Gu} D. Gushchin, \emph{The Koebe radius for univalent polynomials with real and complex coefficients}, preprint, 2026, \href{https://arxiv.org/abs/2612.13098}{arXiv:2612.13098v1}.
+\bibitem{So} A. Solyanik, \emph{Koebe radius for typically real and complex univalent polynomials}, preprint, 2026, \href{https://arxiv.org/abs/2612.10241}{arXiv:2612.10241v1}.
+\bibitem{Zi} A. Ziegler, \emph{A counterexample to the complex polynomial Koebe radius conjecture}, 2026, \href{https://doi.org/10.5281/zenodo.23293630}{doi:10.5281/zenodo.23293630}. Abstract read only.
+\end{thebibliography}
+\end{document}

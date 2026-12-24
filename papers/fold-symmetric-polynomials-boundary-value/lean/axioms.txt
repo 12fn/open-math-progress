@@ -1,0 +1,8 @@
+'FoldSymmetric.boundaryValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldSymmetric.boundaryNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldSymmetric.limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldSymmetric.aboveLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldSymmetric.exactSmallT' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldSymmetric.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldSymmetric.upperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FoldSymmetric.nextTerm' depends on axioms: [propext, Classical.choice, Quot.sound]

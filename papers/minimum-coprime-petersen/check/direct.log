@@ -1,0 +1,7 @@
+s=1: whole graphs for n = 250 to 500 and n = [670, 999, 2026, 107560, 107731] ok
+s=3: whole graphs for n = 250 to 500 and n = [670, 999, 2026, 107560, 107731] ok
+s=5: whole graphs for n = 250 to 500 and n = [670, 999, 2026, 107560, 107731] ok
+s=7: whole graphs for n = 250 to 500 and n = [670, 999, 2026, 107560, 107731] ok
+w=7: whole graphs for heights 1 to 130 and [1154, 1155, 1156, 1269, 1270, 1271, 2311] ok
+w=9: whole graphs for heights 1 to 130 and [230, 231, 232, 345, 346, 347, 463] ok
+w=11: whole graphs for heights 1 to 130 and [714, 715, 716, 829, 830, 831, 1431] ok

@@ -1,0 +1,7 @@
+__pycache__/
+check/referee/strides
+check/referee/indep
+check/referee/small
+paper/*.aux
+paper/*.log
+paper/*.out

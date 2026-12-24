@@ -1,0 +1,509 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\pr}{\operatorname{\mathfrak{pr}}}
+\newcommand{\GP}{\operatorname{GP}}
+\newcommand{\Z}{\mathbb Z}
+\renewcommand{\square}{\mathbin{\Box}}
+\newcommand{\ro}[1]{\splitro#1}
+\newcommand{\splitro}[6]{\texttt{#1#2#3\,#4#5#6}}
+
+\title[Minimum coprime labelings]{On three conjectures of Asplund and Fox on minimum coprime labelings}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/minimum-coprime-petersen}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+A coprime labeling of a graph gives different positive integers to the vertices such that adjacent vertices get coprime numbers. The minimum coprime number $\pr(G)$ is the smallest possible value of the largest label. Asplund and Fox conjectured in 2021 that the generalized Petersen graph $\GP(3k,k)$ has $\pr=7k$ for odd $k$ and $\pr=7k+1$ for even $k$, for all $k\ge2$ (Conjecture 12). We prove this by a periodic labeling with a table of $30$ rows, which can be checked by hand. The lower bound was known.
+
+We also prove, with computer-checked certificates, their formulas $\pr(\GP(n,1))=2n+1$ for all odd $n\ge3$ (Conjecture 8) and $\pr(\GP(n,3))=2n+3$ for all odd $n\ge7$ (Conjecture 11). Here much was known: all the lower bounds, Conjecture 8 for all $n<2.468\cdot10^9$, and results of Haxell, Pikhurko and Taraz that cover all sufficiently large even $n$ and can be adapted to large odd $n$. We add an explicit elementary matching lemma with a small threshold and finite certificates below it, and so reach all $n$. The same argument treats the strides $5$ and $7$ and all even $n$ at the strides $1,3,5,7$. Finally we give the minimum for stacked prisms of circumference $7$, $9$ and $11$ at all heights, a part of Conjecture 15.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:results}
+\subsection*{Definitions} A \emph{coprime labeling} of a finite graph $G$ assigns different positive integers to the vertices such that the two labels on each edge are coprime. The \emph{minimum coprime number} $\pr(G)$ is the smallest possible value of the largest label. If $G$ has $N$ vertices, then $\pr(G)\ge N$, and $G$ is called \emph{prime} if $\pr(G)=N$.
+For $n\ge3$ and $1\le s\le(n-1)/2$ the \emph{generalized Petersen graph} $\GP(n,s)$ has the $2n$ vertices $v_i,u_i$ and the $3n$ edges
+\[
+ v_iv_{i+1},\qquad u_iu_{i+s},\qquad v_iu_i\qquad(i\in\Z/n).
+\]
+We call the $v_i$ the outer and the $u_i$ the inner vertices, the edges $v_iu_i$ \emph{spokes}, and $s$ the \emph{stride}. The graph $\GP(n,1)$ is a prism, and $\GP(5,2)$ is the Petersen graph.
+
+Two even numbers are never coprime, so no two vertices with even labels are adjacent. This gives the usual lower bound.
+
+\begin{lemma}\label{parity}
+Let $G$ have $N$ vertices, and let every independent set of $G$ have at most $\alpha$ elements. Then $\pr(G)\ge2(N-\alpha)-1$.
+\end{lemma}
+\begin{proof}
+At least $N-\alpha$ labels are odd, and the largest of $h$ different positive odd integers is at least $2h-1$.
+\end{proof}
+
+John Asplund and N.~Bradley Fox \cite{AF} determined $\pr$ for $\GP(n,2)$ and other families and posed four numbered conjectures. We begin with the one on which our result adds most.
+
+\begin{theorem}[Conjecture 12 of \cite{AF}]\label{twelve}
+For all $k\ge2$,
+\[
+ \pr(\GP(3k,k))=\begin{cases}7k,&k\text{ odd},\\7k+1,&k\text{ even}.\end{cases}
+\]
+\end{theorem}
+
+The proof is in Section~\ref{sec:twelve}. It takes about two pages, and the labelings come from a table with $30$ rows. Figure~\ref{fig:small} shows the labelings for $k=2$ and $k=3$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.84,
+  p/.style={circle,draw,inner sep=0pt,minimum size=5mm,fill=white,font=\footnotesize},
+  e/.style={p,fill=black!18}]
+\begin{scope}
+\foreach \i in {0,...,5}{\coordinate (v\i) at (90-60*\i:2.75);\coordinate (u\i) at (90-60*\i:1.55);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/0}{\draw (v\i)--(v\j);}
+\foreach \i/\j in {0/2,1/3,2/4,3/5,4/0,5/1}{\draw (u\i)--(u\j);}
+\foreach \i in {0,...,5}{\draw (v\i)--(u\i);}
+\foreach \i/\l/\s in {0/2/e,1/9/p,2/1/p,3/8/e,4/3/p,5/11/p}{\node[\s] at (v\i) {\l};}
+\foreach \i/\l/\s in {0/5/p,1/13/p,2/4/e,3/15/p,4/7/p,5/14/e}{\node[\s] at (u\i) {\l};}
+\node at (0,-3.65) {\small $\GP(6,2)$, largest label $15$};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\foreach \i in {0,...,8}{\coordinate (v\i) at (90-40*\i:2.9);\coordinate (u\i) at (90-40*\i:1.9);}
+\foreach \i/\j in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/8,8/0}{\draw (v\i)--(v\j);}
+\foreach \i/\j in {0/3,1/4,2/5,3/6,4/7,5/8,6/0,7/1,8/2}{\draw (u\i)--(u\j);}
+\foreach \i in {0,...,8}{\draw (v\i)--(u\i);}
+\foreach \i/\l/\s in {0/2/e,1/9/p,2/16/e,3/1/p,4/10/e,5/17/p,6/3/p,7/8/e,8/15/p}{\node[\s] at (v\i) {\l};}
+\foreach \i/\l/\s in {0/5/p,1/14/e,2/21/p,3/4/e,4/11/p,5/20/e,6/7/p,7/13/p,8/19/p}{\node[\s] at (u\i) {\l};}
+\node at (0,-3.65) {\small $\GP(9,3)$, largest label $21$};
+\end{scope}
+\end{tikzpicture}
+\caption{The labelings of Section~\ref{sec:twelve} for $k=2$ and $k=3$. The vertices $v_0$ and $u_0$ are at the top, and the index increases clockwise. Even labels are grey. No two of them are adjacent. The largest labels $15$ and $21$ cannot be improved.}\label{fig:small}
+\end{figure}
+
+\begin{theorem}[Conjectures 8 and 11 of \cite{AF}, and even lengths]\label{main}
+For $s=1$ and all $n\ge3$, and for $s=3$ and all $n\ge7$,
+\[
+ \pr(\GP(n,s))=\begin{cases}2n,&n\text{ even},\\2n+s,&n\text{ odd}.\end{cases}
+\]
+\end{theorem}
+
+The next statement follows by exchanging the two rings (Lemma~\ref{swap}). Together with Theorem~\ref{twelve} it covers three consecutive lengths for each stride $k\ge3$.
+
+\begin{corollary}\label{neighbours}
+Let $k\ge3$ and $n=3k-1$ or $n=3k+1$. Then $\pr(\GP(n,k))=2n$ if $k$ is odd, and $\pr(\GP(n,k))=2n+3$ if $k$ is even.
+\end{corollary}
+
+Theorem~\ref{larger} in Section~\ref{sec:larger} gives the values for the strides $5$ and $7$. They follow the pattern $2n$ and $2n+s$, with two exceptions at stride $7$. Theorem~\ref{stacked} in Section~\ref{sec:stacked} determines $\pr(C_w\square P_h)$ for $w=7,9,11$ and all $h$, which is a part of Conjecture 15.
+
+\subsection*{What was known, and what is added}
+Table~\ref{tab:known} gives a summary, and Section~\ref{sec:prior} more details.
+
+\emph{Conjecture 12.} Known were the case $k=2$ \cite[Theorem 10]{AF} and a remark that small cases had been checked. We found no earlier construction for all $k$.
+
+\emph{Conjecture 8.} Asplund and Fox prove it for many families of $n$, and \emph{they already report it for all odd} $n<2.468\cdot10^9$, by combining their Theorem 7 with a computation of Schluchter, Schroeder, Cokus, Ellingson, Harris, Rarity and Wilson \cite{Sch}. The same computation shows that $\GP(n,1)$ is prime for all even $n$ up to $2.468\cdot10^9$. An unproved conjecture on pairs of primes in \cite{Sch} would imply all cases.
+
+\emph{Large $n$ at a fixed odd stride.} Haxell, Pikhurko and Taraz \cite[Theorem 2 and Corollary 3]{HPT} proved that all sufficiently large bipartite graphs without a $K_h$-minor are prime, for each fixed $h$. This contains $\GP(n,s)$ for each fixed odd $s$ and all sufficiently large \emph{even} $n$. For odd $n$ the graph is not bipartite, and their theorem does not apply directly. But the bound $\pr(\GP(n,s))\le2n+s$ for all sufficiently large \emph{odd} $n$ can be derived from Lemmas 6 and 7 of \cite{HPT}. Our prior-work audit found this derivation, which is outlined in Section~\ref{sec:prior}. It found nobody who states it. No usable threshold comes from this route.
+
+\emph{So what our argument adds to Theorem~\ref{main}} is an explicit and elementary matching lemma that works from $m=512$ blocks of $210$ columns on, that is, for $n\ge107\,560$, and finite certificates for all smaller $n$. Together they give all $n$, with no unproved hypothesis on primes.
+
+\emph{Lower bounds.} The lower bounds in Theorems~\ref{twelve} and~\ref{main} were known. They follow from Lemma~\ref{parity} and published independence numbers: for $\GP(3k,k)$ those of Fox, Gera and St\u anic\u a \cite{FGS}, see also Besharati, Ebrahimi and Azadi \cite{BEA}, and for the stride $3$ those of Xu, Yang, Xia and Tian \cite{XYXT}. Asplund and Fox state the lower bounds or the independence numbers for all four conjectures. We include short proofs.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}p{.255\textwidth}p{.415\textwidth}p{.25\textwidth}@{}}
+\toprule
+Graphs&Known before&Added here\\\midrule
+$\GP(3k,k)$, $k\ge2$\newline(Conjecture 12)&lower bound; $k=2$; small cases reported&labelings for all $k$, by hand\\\addlinespace
+$\GP(n,1)$, $n$ odd\newline(Conjecture 8)&lower bound; many families; reported for all $n<2.468\cdot10^9$; large $n$ derivable from \cite{HPT}&all $n$\\\addlinespace
+$\GP(n,3)$, $n\ge7$ odd\newline(Conjecture 11)&lower bound; $n=7$; small cases reported; large $n$ derivable from \cite{HPT}&all $n$\\\addlinespace
+$\GP(n,s)$, $n$ even,\newline$s=1,3,5,7$&all large $n$ by \cite{HPT}; $s=1$ for $n\le2.468\cdot10^9$; $s=3,5,7$ reported for $n\le9000$&all $n$\\\addlinespace
+$\GP(n,5)$, $\GP(n,7)$, $n$ odd&lower bound for $s=5$ and in part for $s=7$; $(n,s)=(11,5),(15,7)$; upper bound for large $n$ derivable from \cite{HPT}&all $n$\\\addlinespace
+$C_w\square P_h$, $w$ odd\newline(Conjecture 15)&lower bound; $w=3,5$; $h=1$; $h=2$ is Conjecture 8&$w=7,9,11$ for all $h$; $h=2$ for all odd $w$\\\bottomrule
+\end{tabular}
+\vskip6pt
+\caption{What was known, as far as we found, and what this paper adds.}\label{tab:known}
+\end{table}
+
+\emph{Status of the proofs.} Theorem~\ref{twelve} has a proof that can be checked by hand. The other theorems are computer-assisted: the reductions are proved by hand, and a program checks finite lists of numbers. Section~\ref{sec:check} says exactly what a reader has to trust.
+
+\section{The graphs \texorpdfstring{$\GP(3k,k)$}{GP(3k,k)}}\label{sec:twelve}
+\subsection*{Lower bound} The edges $u_iu_{i+k}$ form $k$ disjoint triangles $\{u_t,u_{t+k},u_{t+2k}\}$, $0\le t<k$. An independent set contains at most one vertex of each triangle and at most $\lfloor3k/2\rfloor$ vertices of the outer cycle.
+
+Let $k$ be odd. Then an independent set has at most $k+(3k-1)/2=(5k-1)/2$ elements, and Lemma~\ref{parity} gives $\pr\ge2\cdot(7k+1)/2-1=7k$.
+
+Let $k$ be even. Then an independent set has at most $5k/2$ elements. Suppose that it has exactly $5k/2$. Then it contains every second vertex of the outer cycle and one vertex of each triangle. Let $v_t$ with $t<k$ be one of its outer vertices. Since $k$ is even, it also contains $v_{t+k}$ and $v_{t+2k}$. But then no vertex of the triangle $\{u_t,u_{t+k},u_{t+2k}\}$ is in the set, a contradiction. So there are at most $5k/2-1$ elements, and $\pr\ge2(7k/2+1)-1=7k+1$.
+
+\subsection*{Labeling} We divide the vertices into $k$ \emph{columns}. Column $t$, for $0\le t<k$, consists of
+\[
+ (v_t,\;v_{t+k},\;v_{t+2k},\;u_t,\;u_{t+k},\;u_{t+2k}).
+\]
+Table~\ref{tab:rows} has a row for each residue $t$ modulo $30$. Column $t$ gets the labels $7t+d_1,\ldots,7t+d_6$, where $d_1\ldots d_6$ are the six digits in the row of $t$ modulo $30$. We use the \emph{regular} digits. Only the last column $t=k-1$ uses the digits under \emph{last}, if there are any.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrcc@{\hspace{2.2em}}rrcc@{\hspace{2.2em}}rrcc@{}}
+\toprule
+$t$&$7t$&regular&last&$t$&$7t$&regular&last&$t$&$7t$&regular&last\\\midrule
+0&0&\ro{213547}&--&10&70&\ro{213745}&--&20&140&\ro{231576}&--\\
+1&7&\ro{231746}&\ro{214687}&11&77&\ro{213564}&\ro{234168}&21&147&\ro{251746}&\ro{214568}\\
+2&14&\ro{231765}&--&12&84&\ro{213547}&--&22&154&\ro{213745}&--\\
+3&21&\ro{251746}&\ro{412568}&13&91&\ro{213746}&\ro{214368}&23&161&\ro{213564}&\ro{234168}\\
+4&28&\ro{271345}&--&14&98&\ro{231576}&--&24&168&\ro{213547}&--\\
+5&35&\ro{213564}&\ro{234168}&15&105&\ro{231546}&\ro{214568}&25&175&\ro{213746}&\ro{214368}\\
+6&42&\ro{213547}&--&16&112&\ro{413567}&--&26&182&\ro{231576}&--\\
+7&49&\ro{213746}&\ro{214386}&17&119&\ro{413526}&\ro{234568}&27&189&\ro{251764}&\ro{254687}\\
+8&56&\ro{231576}&--&18&126&\ro{215347}&--&28&196&\ro{213745}&--\\
+9&63&\ro{231546}&\ro{214568}&19&133&\ro{217346}&\ro{214368}&29&203&\ro{213564}&\ro{234168}\\
+\bottomrule
+\end{tabular}
+\vskip6pt
+\caption{The $30$ rows. The first three digits belong to the outer vertices $v_t,v_{t+k},v_{t+2k}$, the last three to the inner vertices $u_t,u_{t+k},u_{t+2k}$.}\label{tab:rows}
+\end{table}
+
+For $k=2$ the columns are $(2,1,3,5,4,7)$ and $(9,8,11,13,15,14)$. For $k=3$ they are
+\[
+ (2,1,3,5,4,7),\quad(9,10,8,14,11,13),\quad(16,17,15,21,20,19).
+\]
+These are the labelings in Figure~\ref{fig:small}.
+
+\subsection*{The labels are different and have the right maximum} The regular digits in a row are different numbers from $1$ to $7$, and the last digits are different numbers from $1$ to $8$. So the labels of a column $t<k-1$ lie in $[7t+1,7t+7]$, and those of the last column lie above $7(k-1)$. Hence all labels are positive and different. Last digits occur only for odd $t=k-1$, that is, for even $k$. So the largest label is at most $7(k-1)+7=7k$ for odd $k$ and at most $7(k-1)+8=7k+1$ for even $k$.
+
+\subsection*{The edges} Let $(x,y,z,p,q,r)$ be the labels of a column $t$, and for $t\ge1$ let $a,b,c$ be the three outer labels of column $t-1$. The edges inside a column and between consecutive columns have the nine label pairs
+\begin{equation}\label{nine}
+ (x,p),\;(y,q),\;(z,r),\;(p,q),\;(q,r),\;(r,p),\;(a,x),\;(b,y),\;(c,z).
+\end{equation}
+The first six are the spokes and the triangle. The last three are the edges $v_{t-1}v_t$, $v_{t+k-1}v_{t+k}$ and $v_{t+2k-1}v_{t+2k}$. Three edges remain. They join the last column to the first one, whose outer labels are $(2,1,3)$. With $(x,y,z)$ from the last column their label pairs are
+\begin{equation}\label{closing}
+ v_{k-1}v_k:\;(x,1),\qquad v_{2k-1}v_{2k}:\;(y,3),\qquad v_{3k-1}v_0:\;(z,2).
+\end{equation}
+Altogether these are $6k+3(k-1)+3=9k$ edges, and so all edges.
+
+\begin{lemma}\label{shift}
+Let $A$ and $B$ be integers with $1\le|A-B|\le10$, and let $j\in\Z$. Then $A$ and $B$ are coprime if and only if $A+210j$ and $B+210j$ are coprime.
+\end{lemma}
+\begin{proof}
+A common prime factor of either pair divides $A-B$. So it is $2$, $3$, $5$ or $7$ and divides $210$. Hence it divides both pairs.
+\end{proof}
+
+\subsection*{The finite check} For each $t=1,2,\ldots,30$ take the regular column $t-1$, and take column $t$ in its regular form and, if $t$ is odd, also in its last form. (The rows for $t=30$ and $t=0$ agree.) \emph{In each of these $45$ cases the nine pairs \eqref{nine} are coprime and differ by at most $10$. In the $30$ cases in which column $t$ is in the form for a last column the pairs \eqref{closing} are coprime.} These are $405$ pairs and $90$ very easy ones. In a pair with difference at most $10$ only the primes $2$, $3$, $5$, $7$ matter, and at most two of them divide the difference. So the check can be done by hand. As an example take $t=27$ in its last form. Here $7t=189$, the preceding outer labels are $184,185,183$, and the column is $(191,194,193,195,197,196)$. The differences in \eqref{nine} are $4,3,3,2,1,1,7,9,10$. No pair has two even numbers. Of the numbers in question $183$ and $195$ are divisible by $3$, $185$ and $195$ by $5$, and $196$ by $7$. No pair in \eqref{nine} contains two numbers that are divisible by the same one of these primes. In \eqref{closing} we need that $194$ is not divisible by $3$ and that $193$ is odd.
+
+\subsection*{Conclusion} Let $k\ge2$, and take one of the pairs \eqref{nine} in the labeling of $\GP(3k,k)$. Suppose first that it involves a column $t\ge1$ and possibly column $t-1$. Write $t=t'+30j$ with $1\le t'\le30$ and $j\ge0$. The labels are those of the checked case $t'$, shifted by $7\cdot30j=210j$. By Lemma~\ref{shift} they are coprime. The six pairs inside column $0$ are those of the case $t'=30$, shifted by $-210$. In \eqref{closing} the labels $x,y,z$ are those of a checked case, increased by $210j$, and the other label is $1$, $3$ or $2$. Since these numbers divide $210$, the shift does not change the greatest common divisor. So all edges have coprime labels, and $\pr(\GP(3k,k))$ is at most $7k$ or $7k+1$ according to the parity of $k$. With the lower bound this proves Theorem~\ref{twelve}.\qed
+
+\begin{remark}
+For $k=1$ the construction gives the labels $2,1,3$ and $5,4,7$ on the triangular prism $\GP(3,1)$, with largest label $7$. The rows with an even number $t$ have two even labels and the regular rows with an odd $t$ have three. So two consecutive columns contain five even labels, as many as the lower bound permits. For even $k$ one even label must be given up. This happens in the last column.
+\end{remark}
+
+The table was found by a search through the $30$ columns that keeps all possible outer triples. It is one of many solutions.
+
+\section{Lower bounds for a fixed odd stride}\label{sec:lower}
+If $n$ is even, then $\pr(\GP(n,s))\ge2n$ is trivial. Let $n$ and $s$ be odd. An independent set $I$ contains at most one end of each spoke. We say that it \emph{misses} a spoke if it contains neither end. If it misses $h$ spokes, it has $n-h$ elements. So if every independent set misses at least $h$ spokes, then Lemma~\ref{parity} gives
+\begin{equation}\label{fromh}
+ \pr(\GP(n,s))\ge2(n+h)-1.
+\end{equation}
+
+\begin{lemma}\label{lower}
+Let $s$ and $n$ be odd, $n\ge2s+1$ and $n>(s-1)(2s-3)$. Then every independent set of $\GP(n,s)$ misses at least $(s+1)/2$ spokes, and therefore $\pr(\GP(n,s))\ge2n+s$.
+\end{lemma}
+\begin{proof}
+Suppose that $I$ misses $h\le(s-1)/2$ spokes. Let $V$ and $U$ be the numbers of its outer and inner vertices, so $h=n-V-U$. Let $b_i=1$ if $u_i\in I$, and $b_i=0$ otherwise, for $i\in\Z/n$.
+
+\emph{Few equal neighbours.} If $b_i=b_{i+1}=0$, then $I$ misses the spoke at $i$ or at $i+1$, because $v_i$ and $v_{i+1}$ are adjacent. Hence there are at most $2h$ indices $i$ with $b_i=b_{i+1}=0$. The number of these indices minus the number of indices with $b_i=b_{i+1}=1$ is the number of zeros minus the number of ones, $n-2U$. No two ones are at distance $s$, so $2U\le n$, and $n-2U\ge1$ since $n$ is odd. Therefore at most $2h+(2h-1)\le2s-3$ indices $i$ have $b_i=b_{i+1}$.
+
+\emph{An alternating interval.} There are $n$ cyclic intervals of $s$ consecutive indices. An index $i$ with $b_i=b_{i+1}$ spoils the $s-1$ intervals that contain both $i$ and $i+1$. Since $n>(s-1)(2s-3)$, there is an interval $J=\{g,\ldots,g+s-1\}$ on which $b$ alternates.
+
+\emph{Walks of step $s$.} Now read the indices as integers, with $b_{i+n}=b_i$. From each of the $s$ elements of $J$ walk in steps of length $s$ until the walk enters $J+n$. Each integer in $[g,g+n-1]$ is in the residue class modulo $s$ of exactly one element of $J$, so it is the start of exactly one step. So the $n$ steps of all walks together correspond to the $n$ inner edges, once each. No step goes from $1$ to $1$. We claim that each walk contains a step from $0$ to $0$. Otherwise $b$ changes in every step. The sequence $\beta_i$ that agrees with $b$ on $J$ and alternates on all integers also changes in every step, because $s$ is odd. So at its end point $e\in J+n$ the walk has $b_e=\beta_e$. But $b_e=b_{e-n}=\beta_{e-n}\ne\beta_e$, because $n$ is odd. This is a contradiction.
+
+So there are at least $s$ inner edges without an end in $I$. The vertices of $I$ cover $2U$ inner edges, hence $n-2U\ge s$. On the outer cycle $n-2V\ge1$. Addition gives $2h=2n-2U-2V\ge s+1$, a contradiction. The bound for $\pr$ is \eqref{fromh}.
+\end{proof}
+
+For $s=1$ and $s=3$ the condition $n>(s-1)(2s-3)$ says $n>0$ and $n>6$. So Lemma~\ref{lower} contains the lower bounds in Theorem~\ref{main} completely.
+
+\begin{lemma}\label{swap}
+Let $1\le s,t\le(n-1)/2$ and $st\equiv\pm1\pmod n$. Then $\GP(n,s)$ and $\GP(n,t)$ are isomorphic.
+\end{lemma}
+\begin{proof}
+Map the outer vertex $v_i$ of $\GP(n,t)$ to the inner vertex $u_{si}$ of $\GP(n,s)$, and the inner vertex $u_i$ to $v_{si}$. This is a bijection, since $s$ is invertible modulo $n$. The edge $v_iv_{i+1}$ goes to $u_{si}u_{si+s}$, the edge $u_iu_{i+t}$ goes to $v_{si}v_{si\pm1}$, and spokes go to spokes.
+\end{proof}
+
+This well-known fact proves Corollary~\ref{neighbours} from Theorem~\ref{main} with the stride $3$, since $3k\equiv\pm1\pmod{3k\mp1}$. For $k\ge3$ we have $n\ge8$, and $n$ is even exactly if $k$ is odd.
+
+\section{Labelings for a fixed odd stride}\label{sec:upper}
+Let $s\in\{1,3,5,7\}$ and $n\ge2s+1$. We construct a coprime labeling of $\GP(n,s)$ with largest label at most
+\[
+ M(n)=\begin{cases}2n,&n\text{ even},\\2n+s,&n\text{ odd}.\end{cases}
+\]
+This proves the upper bounds of Theorem~\ref{main}, and we use it again in Section~\ref{sec:larger}.
+
+\subsection*{Why not a table again?} In Theorem~\ref{twelve} all edges but three have label differences at most $10$. This cannot work here. Suppose that $\GP(n,s)$ has coprime labelings with largest label $2n+O(1)$ for infinitely many $n$, in which all but $O(1)$ edges have a difference at most $B$. There are at least $n-O(1)$ even labels, and their $3n-O(1)$ edges all lead to odd labels. So all but $O(1)$ vertices with odd labels have three neighbours with even labels. Let $Q$ be the product of the odd primes up to $B$. If $x$ is an odd label divisible by $Q$ and $y$ is an even label coprime to $x$ with $|x-y|\le B$, then $x-y$ is odd and has no prime factor, so $y=x\pm1$. Hence such an $x$ cannot have three even neighbours within distance $B$. But almost all of the about $n/Q$ odd multiples of $Q$ up to $2n$ are used as labels. This is a contradiction for large $n$. So a fixed pattern that is shifted along the graph is not enough. We fix only the even labels by a pattern and choose the odd ones by a matching.
+
+\subsection*{Division into a starting piece and blocks} For $n<250$ the repository contains complete labelings. Now let $n\ge250$. Write
+\[
+ n=r+210m,\qquad40\le r\le249,\quad m\ge1,\qquad C=M(r).
+\]
+This is possible in exactly one way, and $M(n)=C+420m$. A \emph{column} is a pair $v_i,u_i$. The columns $0,\ldots,r-1$ form the starting piece. The other columns form $m$ \emph{blocks} of $210$ columns (Figure~\ref{fig:blocks}). Block $j$, for $0\le j<m$, has the columns $r+210j+i$ with the \emph{places} $0\le i<210$. The starting piece gets different labels in $[1,C]$, and the blocks get exactly the labels in $[C+1,C+420m]$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[fill=black!12] (0,0) rectangle (2.4,.9);
+\node at (1.2,.45) {\small starting piece};
+\foreach \x/\t in {2.8/{block $0$},5.4/{block $1$},9.4/{block $m-1$}}{\draw (\x,0) rectangle (\x+2.2,.9);\node at (\x+1.1,.45) {\small \t};}
+\node at (8.5,.45) {$\cdots$};
+\foreach \y in {.2,.7}{\draw[very thick] (2.4,\y)--(2.8,\y);\draw (5,\y)--(5.4,\y);\draw (7.6,\y)--(8,\y);\draw (9,\y)--(9.4,\y);}
+\draw[very thick] (11.6,.2)--(12,.2)--(12,-.6)--(-.4,-.6)--(-.4,.2)--(0,.2);
+\draw[very thick] (11.6,.7)--(12.2,.7)--(12.2,-.8)--(-.6,-.8)--(-.6,.7)--(0,.7);
+\node[above] at (1.2,.95) {\small $r$ columns};
+\node[above] at (7.2,.95) {\small $m$ blocks of $210$ columns};
+\node[below] at (1.2,0) {\footnotesize labels in $[1,C]$};
+\node[below] at (7.2,0) {\footnotesize labels in $[C+1,C+420m]$};
+\end{tikzpicture}
+\caption{The division of $\GP(n,s)$. At the two thick joins the labels of the starting piece have only the prime factors $2,3,5,7$.}\label{fig:blocks}
+\end{figure}
+
+\subsection*{The block} The certificate contains numbers $E_0,\ldots,E_{209}$, which are the even numbers in $[1,420]$ in some order, and $O_0,\ldots,O_{209}$, the odd numbers in $[1,420]$ in some order. In each column of a block one vertex gets an even label and one an odd label. At place $i$ the \emph{even vertex} is the outer one if $i$ is even and the inner one if $i$ is odd. The other one is the \emph{odd vertex}. Since the stride $s$ and the step $1$ are odd and the block length is even, every edge between two vertices of the blocks joins an even vertex to an odd vertex. For an integer $x$ let
+\[
+ f_x(j)=x+420\bigl(j+1+\lfloor(C-x)/420\rfloor\bigr),\qquad j\in\Z.
+\]
+So $f_x(0)$ is the first number above $C$ that is congruent to $x$ modulo $420$. For $x\in[1,420]$ and $0\le j<m$ these numbers run through $[C+1,C+420m]$, each once.
+
+The even vertex at place $i$ of block $j$ gets the label $f_{E_i}(j)$. The $m$ odd vertices at place $i$ of all blocks together get the labels $f_{O_i}(0),\ldots,f_{O_i}(m-1)$, \emph{in an order that we still can choose}, for each $i$ separately. In any case the odd vertices at place $i$ have labels congruent to $O_i$ modulo $420$, and all labels are different and at most $M(n)$.
+
+\subsection*{What the certificate satisfies} Let $d_i=1$ if $i$ is odd and $d_i=s$ if $i$ is even. The odd vertex at place $i$ is outer for odd $i$ and inner for even $i$. So its three neighbours are in its own column and in the columns at distance $d_i$ on both sides. A program checks the following conditions.
+\begin{enumerate}
+\item[(a)] For $n<250$: the complete labelings have different positive labels up to $M(n)$, and every edge is coprime.
+\item[(b)] For each $r$ from $40$ to $249$: the starting piece has different positive labels up to $C=M(r)$. Every edge between two of its columns $i<i'$ with $i'-i=1$ (outer) or $i'-i=s$ (inner) is coprime. The vertices $v_0$, $v_{r-1}$ and $u_i$ with $i<s$ or $i\ge r-s$ have labels with no prime factors other than $2,3,5,7$.
+\item[(c)] $\gcd(O_i,E_b,105)=1$ for each $i$ and for $b\equiv i,\,i-d_i,\,i+d_i\pmod{210}$.
+\item[(d)] The numbers $E_i$ or $O_i$ that belong to the outer vertices at the places $0$ and $209$ and to the inner vertices at the places $i<s$ and $i\ge210-s$ are coprime to $105$. For each edge between the starting piece and a block, the label in the starting piece or the number $E_i$ or $O_i$ in the block is odd.
+\end{enumerate}
+
+\subsection*{Edges at the starting piece} Edges inside the starting piece are covered by (b). (Since $r\ge40$ and $m\ge1$, no other edge joins two of its columns.) An edge between the starting piece and a block goes from column $i\ge r-d$ to place $i+d-r$ of block $0$, or from place $210+i-r$ of block $m-1$ to column $i+d-r$, where $r-d\le i<r$ and $d=1$ or $d=s$ is the step of the ring. By (b) and (d) one end has a label with only the prime factors $2,3,5,7$, the label at the other end is not divisible by $3$, $5$ or $7$, and not both are even. So the labels are coprime, \emph{for every order of the odd labels}.
+
+\subsection*{Edges in the blocks} Consider the odd vertex at place $i$ in block $j$. For $t\in\{i,\,i-d_i,\,i+d_i\}$ write $t=210z+b$ with $0\le b<210$ and $z\in\{-1,0,1\}$. If $0\le j+z<m$, then the neighbour in the direction of $t$ is the even vertex at place $b$ of block $j+z$, with the label $f_{E_b}(j+z)$. Otherwise it lies in the starting piece and has been treated. By (c) and by parity the two labels have no common prime factor up to $7$. So for each $i$ we need the following: a bijection between the $m$ labels $f_{O_i}(0),\ldots,f_{O_i}(m-1)$ and the $m$ blocks such that no label shares a prime $p\ge11$ with one of the at most three numbers $f_{E_b}(j+z)$ at its block $j$. This is a perfect matching in a bipartite graph with $m+m$ vertices. The problems for different $i$ do not influence each other.
+
+\subsection*{\texorpdfstring{At least $512$ blocks}{At least 512 blocks}} We have $C\le2\cdot249+7=505$, and so all labels are at most $505+420m<430m$ for $m\ge51$. For $m\ge512$ the matching exists by Lemma~\ref{matching} below.
+
+\subsection*{\texorpdfstring{At most $511$ blocks}{At most 511 blocks}} For given $s$ and $i$ the matching problem depends on $r$ only through the four numbers $f_{O_i}(0)$ and $f_{E_b}(z)$. For all $i$ and $r$ together there are $1040$, $1031$, $1052$ and $1041$ different problems for $s=1,3,5,7$. For each of them the program treats $m=1,2,\ldots,511$ one after the other and keeps a perfect matching between the first $m$ labels and the first $m$ blocks. In each step it gives the new label to the new block if this is permitted. Otherwise it exchanges it with an earlier label, or it looks for an augmenting path. The program tests one more condition than needed: in the last block it also uses the number $f_{E_b}(j+1)$ that would belong to block $m$. So one run settles all $m\le511$. The run succeeds in all cases. This completes the proof of Theorem~\ref{main}, up to Lemma~\ref{matching}.
+
+\section{A matching lemma for arithmetic progressions}\label{sec:matching}
+\begin{lemma}\label{matching}
+Let $m\ge512$. Let $m$ labels be given that form an arithmetic progression with difference $420$, and $m$ positions $0,\ldots,m-1$. Let at most three further progressions of $m$ integers with difference $420$ be given. The entries with index $j$ belong to position $j$, but any entries may be deleted. Suppose that all labels and all remaining entries are positive and at most $430m$. A label is \emph{permitted} at a position if it shares no prime $p\ge11$ with any remaining entry there. Then there is a bijection between labels and positions such that each label is permitted at its position.
+\end{lemma}
+
+In Section~\ref{sec:upper} the entries of the progressions are $f_{E_b}(j+z)$, $0\le j<m$, and those with $j+z=-1$ or $j+z=m$ are deleted.
+
+\begin{proof}
+Let $p_1,p_2,p_3,\ldots=11,13,17,\ldots$ be the primes from $11$ on, and let $P_r=p_1\cdots p_r$. In this proof $p$ is always such a prime. Since $p$ does not divide $420$, the indices of the multiples of $p$ in one of our progressions lie in one residue class modulo $p$. Decimals in the inequalities, such as $0.031$, are exact numbers. The numerical inequalities in \eqref{L1}, \eqref{L2} and \eqref{L3} to \eqref{L7} are checked in exact rational arithmetic.
+
+Suppose that there is no such bijection. By Hall's theorem there is a set $X$ of labels such that the set of positions at which some label in $X$ is permitted has fewer than $|X|$ elements. Let $Y$ be the set of all other positions. Then no label in $X$ is permitted at a position in $Y$, and $|X|+|Y|>m$. Let $\alpha m$ be the size of the smaller of the two sets. The \emph{degree} of a label or position is the number of its permitted partners divided by $m$. A member of the smaller set has its partners outside the larger set, so its degree is less than $\alpha$:
+\begin{equation}\label{small}
+ \text{the smaller set has }\alpha m\text{ members, and each has degree less than }\alpha.
+\end{equation}
+
+\emph{Step 1: $\alpha<0.138$.} We count the pairs of a label and a position that are not permitted. We use
+\begin{equation}\label{L1}
+ \sum_i\frac1{p_i^2}<0.031,\qquad\sum_{p_i\le512}\frac1{p_i}<1 .
+\end{equation}
+(For the first sum add the terms up to $10\,000$ and then $1/10\,000$ for all others.) Fix one of the three further progressions. For $p\le m$ there are at most $m/p+1$ labels and at most $m/p+1$ entries divisible by $p$, hence at most $(m/p+1)^2$ pairs. We have $\sum_{p\le m}1/p\le1+(m-512)/512=m/512$, and there are at most $m/2$ primes $p\le m$. So all $p\le m$ together contribute at most
+\[
+ m^2\Bigl(0.031+\frac2m\cdot\frac m{512}+\frac1{2m}\Bigr)
+\]
+pairs. A label has at most one prime factor $p>m$, because $m^2>430m$. Such a prime divides at most one entry of the progression. This contributes at most $m$ pairs. For three progressions the share of pairs that are not permitted is therefore at most
+\begin{equation}\label{L2}
+ 3\Bigl(0.031+\frac2{512}+\frac1{2m}\Bigr)+\frac3m<0.114 .
+\end{equation}
+On the other hand all $|X|\cdot|Y|$ pairs are not permitted. If $\alpha>1/2$, this is more than $m^2/4$ pairs, a contradiction. So $\alpha\le1/2$, and $|X|\cdot|Y|>\alpha(1-\alpha)m^2$. Since $0.138\cdot0.862>0.114$, we get $\alpha<0.138$.
+
+\emph{Step 2: a bound for the degrees.} Consider a label, and the primes $p$ that divide it. For each of them the entries divisible by $p$ exclude at most three residue classes of positions modulo $p$. Now consider a position, and the primes $p$ that divide one of its remaining entries. Each of them excludes one residue class of (indices of) labels. We treat both cases together with $\delta=3$ for a label and $\delta=1$ for a position. Let $q_1<\cdots<q_l$ be the primes in question. Then the degree is at least
+\begin{equation}\label{sieve}
+ \prod_{i=1}^{l}\Bigl(1-\frac\delta{q_i}\Bigr)-\frac{(1+\delta)^l-1}m .
+\end{equation}
+To see this, use inclusion and exclusion over the excluded classes. Let $\delta_i\le\delta$ classes be excluded modulo $q_i$. A choice of one class for each prime in a nonempty set of these primes is a single residue class modulo their product, by the Chinese remainder theorem. The number of its members in $[0,m)$ differs from the expected number by at most $1$. There are $\prod(1+\delta_i)-1$ such choices, and the main terms add up to $m\prod(1-\delta_i/q_i)$.
+We may also apply this to the first $k$ primes only and subtract $\delta/q_i+\delta/m$ for each of the others.
+
+\emph{Step 3: $512\le m<2^{24}$.} Let $2^j\le m<2^{j+1}$ with $9\le j\le23$. We show that all degrees are greater than $0.138$. This contradicts \eqref{small}, because $\alpha<0.138$.
+
+Let $r$ be the largest number with $P_r\le430\cdot2^{j+1}$. A label is at most $430m$, so at most $r$ primes $p$ divide it. The bound decreases if we replace the $i$-th prime factor by $p_i$ and add further primes until there are $r$. Put $k=2,3,3,4,4$ for $j=9,10,11,12,13$, and $k=r$ for $j\ge14$. Then the degree of a label is at least
+\begin{equation}\label{L3}
+ \prod_{i=1}^k\Bigl(1-\frac3{p_i}\Bigr)-\sum_{i=k+1}^r\frac3{p_i}-\frac{4^k-1+3(r-k)}{2^j}>0.138 .
+\end{equation}
+These are $15$ inequalities. The smallest of the left sides is $0.13869\ldots$ for $j=11$.
+
+The product of the entries at a position is at most $(430m)^3<(430\cdot2^{24})^3<P_{19}$. So at most $18$ primes $p$ divide it, and the degree of the position is at least
+\begin{equation}\label{L4}
+ 1-\sum_{i=1}^{18}\frac1{p_i}-\frac{18}{512}>0.138 .
+\end{equation}
+
+\emph{Step 4: $m\ge2^{24}$, the error term.} For a label or position with the primes $q_1<\cdots<q_l$ as in Step 2 put $D=\prod_i(1-\delta/q_i)$. We show that its degree is at least $0.9D$. By \eqref{sieve} it is enough that $10(1+\delta)^l<mD$. Let $D_l=\prod_{i=1}^l(1-\delta/p_i)$, so that $D\ge D_l$. Let $c=1$ for a label and $c=3$ for a position. Then $P_l\le(430m)^c$. Let $R=7$ for a label and $R=18$ for a position. In both cases
+\begin{equation}\label{L5}
+ 10(1+\delta)^R<2^{24}D_R,\qquad\bigl(4300(1+\delta)^{R+1}\bigr)^c<P_{R+1}D_{R+1}^c .
+\end{equation}
+If $l\le R$, then the first inequality is enough, since $(1+\delta)^l/D_l$ increases with $l$. The second one says for $l=R+1$ that
+\[
+ \bigl(4300(1+\delta)^l\bigr)^c<P_lD_l^c .
+\]
+From $l$ to $l+1$ the left side is multiplied by $(1+\delta)^c$ and the right side by $p(1-\delta/p)^c$ with $p=p_{l+1}$. The second factor is larger: for a label $p-3>4$, and for a position $p(1-1/p)^3\ge11(10/11)^3>8$. So the inequality holds for all $l>R$. With $P_l\le(430m)^c$ it gives $4300(1+\delta)^l<430mD_l$, and this is what we need.
+
+\emph{Step 5: $m\ge2^{24}$, the mean of $D^{-2}$.} For a positive integer $x$ let $F(x)=\prod_{p\mid x}(1+10/p)$. For $p\ge11$ we have
+\begin{equation}\label{L6}
+ (1-3/p)^{-2}\le1+10/p,\qquad(1-1/p)^{-6}\le1+10/p .
+\end{equation}
+Indeed, subtract $1$ and multiply by $p$. The left sides become power series in $1/p$ with positive coefficients, so it is enough to look at $p=11$. There they are less than $10$.
+For a label $x$ this gives $D^{-2}\le F(x)$. For a position with the entries $y_1,y_2,y_3$ (put $y_i=1$ if there is none) we count common prime factors several times and use the inequality between the arithmetic and the geometric mean:
+\[
+ D^{-2}\le\prod_{i=1}^3\prod_{p\mid y_i}(1-1/p)^{-2}\le\frac13\sum_{i=1}^3\prod_{p\mid y_i}(1-1/p)^{-6}\le\frac13\sum_{i=1}^3F(y_i).
+\]
+So it is enough to bound the mean of $F$ over the $m$ entries of one progression, where deleted entries count as $1$. Let $\omega(q)$ be the number of prime factors of $q$, and let $q$ run through the squarefree numbers all of whose prime factors are at least $11$. Then $F(x)=\sum_{q\mid x}10^{\omega(q)}/q$. For $q>1$ the share of entries divisible by $q$ is at most $1/q+1/m$, and it is $0$ for $q>430m$. For $q\le430m$ we have $1\le(430m/q)^{1/2}$. So the mean of $F$ is at most
+\[
+ \sum_q\frac{10^{\omega(q)}}{q^2}+\frac1m\sum_{q}\frac{10^{\omega(q)}}q\Bigl(\frac{430m}q\Bigr)^{1/2}
+ =\prod_i\Bigl(1+\frac{10}{p_i^2}\Bigr)+\frac{\sqrt{430}}{\sqrt m}\prod_i\Bigl(1+\frac{10}{p_i^{3/2}}\Bigr).
+\]
+The function $x^{-3/2}$ is convex, so its value at an odd integer $a$ is at most half of its integral from $a-1$ to $a+1$. Hence $\sum_ip_i^{-3/2}\le\frac12\int_{10}^\infty x^{-3/2}dx=1/\sqrt{10}<1/3$. With \eqref{L1}, $\sqrt{430}<21$ and $\sqrt m\ge4096$ the mean is at most
+\begin{equation}\label{L7}
+ e^{0.31}+\frac{21}{4096}e^{10/3}<1.37+\frac{21\cdot30}{4096}<1.54 .
+\end{equation}
+
+\emph{Step 6: conclusion for $m\ge2^{24}$.} By Steps 4 and 5 the mean of (degree)$^{-2}$ is less than $1.54/0.81<2$, over all labels as well as over all positions. So the share of labels, or of positions, with degree less than $\alpha$ is less than $2\alpha^2$. By \eqref{small} this share is at least $\alpha$ on the side of the smaller set. Hence $\alpha>1/2$, which contradicts Step 1.
+\end{proof}
+
+Two of the inequalities are close: the left side of \eqref{L2} is $0.11351$ at $m=512$, and the smallest value in \eqref{L3} is $0.13869$.
+
+\section{The strides \texorpdfstring{$5$ and $7$}{5 and 7}}\label{sec:larger}
+\begin{theorem}\label{larger}
+Let $s=5$ and $n\ge11$, or $s=7$ and $n\ge15$. Then $\pr(\GP(n,s))=2n$ if $n$ is even. If $n$ is odd, then $\pr(\GP(n,s))=2n+s$, except that
+\[
+ \pr(\GP(15,7))=35\qquad\text{and}\qquad\pr(\GP(17,7))=39 .
+\]
+\end{theorem}
+\begin{proof}
+The labelings of Section~\ref{sec:upper} give the upper bounds $2n$ and $2n+s$. For the lower bounds let $n$ be odd. Lemma~\ref{lower} covers $n>28$ for $s=5$ and $n>66$ for $s=7$. For the remaining $n$, from $11$ to $27$ and from $15$ to $65$, a program computes the least number $h$ of spokes that an independent set misses. It goes around the graph column by column. Its state consists of the choices at the last $s$ inner vertices and the last outer vertex, and for each starting state it finds the longest closed walk of length $n$. The result is $h=(s+1)/2$, except that $h=3$ for $(n,s)=(15,7)$ and $(17,7)$. Now \eqref{fromh} gives the lower bounds $2n+s$ and, in the exceptional cases, $2n+5$.
+
+The two exceptional values are attained. For $\GP(15,7)$ with largest label $35$:
+
+\smallskip\noindent\hspace*{1.5em}$v_0,\ldots,v_{14}$:
+% labels 15 35 v
+20, 3, 1, 8, 13, 18, 5, 29, 22, 35, 16, 17, 25, 34, 27;
+
+\noindent\hspace*{1.5em}$u_0,\ldots,u_{14}$:
+% labels 15 35 u
+21, 32, 4, 15, 19, 23, 28, 26, 31, 33, 7, 2, 14, 9, 11.
+
+\smallskip\noindent For $\GP(17,7)$ with largest label $39$:
+
+\smallskip\noindent\hspace*{1.5em}$v_0,\ldots,v_{16}$:
+% labels 17 39 v
+23, 25, 22, 17, 3, 26, 31, 27, 14, 11, 24, 5, 39, 20, 37, 35, 38;
+
+\noindent\hspace*{1.5em}$u_0,\ldots,u_{16}$:
+% labels 17 39 u
+15, 32, 21, 10, 28, 7, 34, 8, 19, 16, 29, 33, 4, 1, 9, 2, 13.
+
+\smallskip\noindent The two graphs have $45$ and $51$ edges, which can be checked by hand.
+\end{proof}
+
+The exceptions have a simple reason. By Lemma~\ref{swap}, $\GP(15,7)$ is isomorphic to $\GP(15,2)$, for which $\pr=35$ is contained in Theorem 10 of \cite{AF}. And $\GP(17,7)$ is isomorphic to $\GP(17,5)$, where the general value for the stride $5$ is $2\cdot17+5=39$. For the stride $5$ the independence number $n-3$, and with it the lower bound, is due to Xu, Yang, Xia and Tian \cite[Theorem 2.5]{XYXT}. For the stride $7$ Besharati, Ebrahimi and Azadi \cite{BEA} have the independence number for odd multiples of $7$ and a table for small $n$, which contains the two exceptions. As in Corollary~\ref{neighbours}, Lemma~\ref{swap} transfers all values to the inverse strides.
+
+\section{Stacked prisms}\label{sec:stacked}
+Let $w\ge3$ and $h\ge1$. The stacked prism $C_w\square P_h$ consists of $h$ layers, each a cycle of length $w$, and equal places in consecutive layers are adjacent. Conjecture 15 of \cite{AF} says that $\pr(C_w\square P_h)=(w+1)h-1$ for all odd $w$. The lower bound is due to Asplund and Fox: at most $(w-1)/2$ vertices of each layer have even labels, and Lemma~\ref{parity} gives $2\cdot h(w+1)/2-1$. They prove the conjecture for $w=3$ and $w=5$ \cite[Theorems 13 and 14]{AF}. For $h=1$ the labels $1,2,\ldots,w$ around the cycle are enough. For $h=2$ the graph is $\GP(w,1)$, and the conjecture is Conjecture 8. So \emph{Theorem~\ref{main} gives the height $2$ for all odd} $w$.
+
+\begin{theorem}\label{stacked}
+For $w=7,9,11$ and all $h\ge1$ we have $\pr(C_w\square P_h)=(w+1)h-1$.
+\end{theorem}
+\begin{proof}
+Only labelings are needed. Let $D=w+1$. The repository contains for each $w$ a table with a period of $L$ layers:
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$w$&$L$&$DL$&prime factors of $DL$\\\midrule
+$7$&$1155$&$9240$&$2,3,5,7,11$\\
+$9$&$231$&$2310$&$2,3,5,7,11$\\
+$11$&$715$&$8580$&$2,3,5,11,13$\\\bottomrule
+\end{tabular}
+\end{center}
+The row for a layer $t$ depends on $t$ modulo $L$. It consists of a turn $\rho_t=\pm1$ and of integers $a_{t,0},\ldots,a_{t,w-1}$. Layer $t=0,\ldots,h-1$ gets the labels $Dt+a_{t,j}$, in this cyclic order, with $a_{t,j}$ at the place $j+\rho_0+\cdots+\rho_t$ modulo $w$. So the label with number $j$ in layer $t$ lies over the label with number $j+\rho_t$ modulo $w$ in layer $t-1$. For $w=9$ there is an additional row. It is used instead of the regular one for the last layer $t=h-1$ if $t\equiv114\pmod{231}$.
+
+The program checks the following for the layers $0,\ldots,L$ of the regular rows and for the additional row after layer $113$.
+\begin{itemize}
+\item The labels of the first $L$ layers are different numbers in $[1,DL]$. The labels in layer $t$ are at most $D(t+1)-1$. The only exception is $w=9$, $t=114$, where the regular row has the label $1151$ instead of at most $1149$. The labels in the additional row are at most $1149$ and different from all labels in the layers $0,\ldots,113$.
+\item The two labels on each edge inside a layer or between consecutive layers are coprime, and their difference is not $0$ and has only prime factors of $DL$.
+\end{itemize}
+The rows repeat after $L$ layers with all labels shifted by $DL$. As in Lemma~\ref{shift}, a common prime factor of two adjacent labels divides $DL$, and so the shift does not matter. Therefore all edges are coprime. The labels in different periods lie in disjoint intervals. The largest label is at most $Dh-1$. For $w=9$ this holds also if $h-1>t$ for a layer $t\equiv114$, since the exception exceeds the bound $D(t+1)-1$ only by $2$ and there is at least one more layer.
+\end{proof}
+
+Our method is a search for each $w$ separately. We did not find a table for $w=13$, in limited searches, and have no construction for all odd $w$.
+
+\section{How it was checked}\label{sec:check}
+\subsection*{What a reader has to trust} \emph{Theorem~\ref{twelve}:} no program. Table~\ref{tab:rows} is printed, and the check can be done by hand. The program in the repository repeats it, and tests all edges of the graphs for all $k\le500$.
+
+\emph{Theorem~\ref{main}, Corollary~\ref{neighbours} and Theorem~\ref{larger}:} the hand proofs in Sections~\ref{sec:lower}, \ref{sec:upper} and~\ref{sec:matching}, and one short program that reads four files and tests the conditions (a) to (d) and the matchings for $m\le511$. For each stride a file contains the $249-2s$ complete labelings for $n<250$, the $210$ starting pieces, and the $420$ numbers $E_i$ and $O_i$. The program uses only greatest common divisors and comparisons of integers. It does not matter how the files were found. A second program tests the numerical inequalities in \eqref{L1}, \eqref{L2} and \eqref{L3} to \eqref{L7}. For Theorem~\ref{larger} there is also the computation of $h$ for $35$ odd values of $n$.
+
+\emph{Theorem~\ref{stacked}:} the hand argument in Section~\ref{sec:stacked} and a program that tests three files with $1155$, $232$ and $715$ rows.
+
+\subsection*{Tests of whole graphs} In addition, a second set of programs, written by the first referee mentioned below, put together complete labelings for each of the four strides and tested every edge from the definition of the graph: for all $n\le2500$, for all $n$ from $107\,350$ to $107\,979$ (these are $m=511,512,513$ with all $r$), for $24$ values near $10^6$ and $40$ random ones up to $10^6$. These tests use a matching routine to construct the labelings. The final test of a labeling is independent of it. To test the referee's checking program itself, two entries of a certificate file were exchanged at random, $400$ times. It rejected $297$ of the changed files, and the other $103$ turned out to be valid certificates as well. For small graphs a search without any theory confirmed $\pr(\GP(n,1))=7,8,11,12,15$ for $n=3,\ldots,7$, $\pr(\GP(7,3))=17$ and $\pr(\GP(8,3))=16$.
+
+\subsection*{Review} An AI referee read the proof notes on which this paper is based and checked each step. It wrote its own programs from the text and the certificate files before it saw ours, and found no error in the mathematics. Its programs also found perfect matchings for all $m\le640$, which overlaps with the range of Lemma~\ref{matching}. Its corrections concerned credit and wording and are made here. The labelings of the two exceptional graphs in Section~\ref{sec:larger} were produced in this review. The present text was written after that review. A second AI referee read it, again with separate programs, and found no error in the theorems or in their proofs. The corrections of this second report are also made here. Nothing has been checked in Lean or another proof assistant, and no human expert has reviewed the paper.
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+\subsection*{The conjectures} All four conjectures are in \cite{AF}: Conjecture 8 on p.~6, Conjectures 11 and 12 on p.~14, and Conjecture 15 on p.~18. For Conjectures 11 and 12 the authors say that they verified them for small values, without a bound. Their Theorem 10 on $\GP(n,2)$ contains $\GP(6,2)$ and, with Lemma~\ref{swap}, also $\GP(7,3)$, $\GP(11,5)$ and $\GP(15,7)$. Their Theorem 7 gives Conjecture 8 for $n$ if there is a number $t$ with $3\le t\le n-1$ such that $n+t+1$ and $2n+t+2$ are primes. Our labelings for the prism do not prove the conjecture on such pairs of primes in \cite{Sch}. The thesis of Komarullah \cite{Kom} from 2022 lists the formula of Conjecture 8 among the results of the preprint of \cite{AF}. In the preprint it is a conjecture. The thesis itself is about other graphs.
+
+\subsection*{Independence numbers} For $\GP(3k,k)$ see \cite{FGS} and \cite{BEA}, for the strides $1$, $2$, $3$ and $5$ see \cite{XYXT}, and for the stride $2$ also \cite{BHM}. The parity argument of Lemma~\ref{parity} goes back to Fu and Huang \cite{FH}. Haque, Lin, Yang and Zhao proved that $\GP(n,3)$ is not prime for odd $n$ \cite{Haque3}.
+
+\subsection*{Even lengths} It is a known conjecture that $\GP(n,s)$ is prime for all even $n$ and odd $s$ \cite{Sch}. Haque, Lin, Yang and Zhao treated the strides $1$ \cite{Haque1} and $3$, the latter with all even $n\le100$ \cite{Haque3}. Prajapati and Gajjar \cite{PG} have further families. Berliner, Dean, Hook, Marr, Mbirika and McBee \cite{Ber} studied prime labelings of ladders and coprime labelings of complete bipartite graphs. Schluchter and Wilson \cite{SW} report all odd strides for even $n\le9000$. Schroeder \cite{Schroeder} stated in 2019 that every cubic bipartite graph except $K_{3,3}$ is prime, which would contain all even lengths. In the correction \cite{SchroederC} of 2022 the theorem is restricted to graphs with $2n$ vertices for $4\le n\le32$, because the algorithm did not exclude larger common prime factors, such as $11$ in $33$ and $110$. The correction says that the question for generalized Petersen graphs is open again. We use neither version.
+
+\subsection*{Large lengths} We come back to the results of Haxell, Pikhurko and Taraz \cite{HPT}. For fixed $s$ the graphs $\GP(n,s)$ can be cut into two halves by $O(s)$ vertices, and for odd $s$ and even $n$ they are bipartite. So Theorem 2 of \cite{HPT} applies. Here is an outline for odd $s$ and odd $n$, from our prior-work audit. The set of all $v_i$ with even $i\le n-3$ and all $u_i$ with odd $i\le n-s-1$ is independent and has $n-(s+1)/2$ elements. Add $s+1$ isolated vertices to it, so that the graph has $2n+s+1$ vertices and the set contains half of them. Remove the vertices outside this set that are near the join of the last and the first columns, and near equally spaced further cuts. The rest consists of small bipartite pieces. By Lemma 6 of \cite{HPT} the removed vertices can get large primes as labels, and by Lemma 7 the pieces can be labeled with the other numbers such that all even labels are in the independent set. The largest label is kept for a vertex near a cut whose neighbours are all removed. Their labels are primes larger than half the number of vertices, so any other label is permitted at this vertex, and it can exchange labels with an isolated vertex. Finally the isolated vertices are deleted. This gives $\pr(\GP(n,s))\le2n+s$ for all large $n$. This is only an outline, and nothing in our proofs depends on it. The method does not apply to $\GP(3k,k)$ or to $C_w\square P_h$ with $w$ fixed and odd, since these graphs contain many disjoint odd cycles.
+
+\subsection*{Stacked prisms and related labelings} Two works deposited on 20 December 2026 are close to Section~\ref{sec:stacked}. Chen, Cole, Li, Mackey, Reed and Weber \cite{Chen} prove that every stacked prism has a coprime labeling with the first $wh$ odd numbers, a conjecture of Carter and Fox \cite{CF}. The certificates are in \cite{Li}. The largest label is $2wh-1$ there. Rinehart \cite{Rinehart} gives the bound $\pr(C_w\square P_h)\le2wh-w-1$ as part of a result on total prime labelings, and says explicitly that this does not settle the questions on minimum labels in \cite{AF}. Neither gives the value $(w+1)h-1$ for $w=7,9,11$. Fox and Spaeth \cite{FS} studied total prime labelings of prisms before. Serraj \cite{Serraj} proved that all planar grids are prime, with even labels on one colour class and Hall's theorem for the odd ones. This is the same general plan as in our Section~\ref{sec:upper}. Pomerance \cite{Pomerance} and Bohman and Peng \cite{BP} have coprime matchings between intervals.
+
+In an earlier paper \cite{AFops} Asplund and Fox also posed conjectures on coronas of complete graphs and on joins of paths. These were settled by Catherine Lee \cite{Lee}. We add nothing to them.
+
+\subsection*{The searches} We searched on 22 December 2026, during the work and in a separate audit by another AI session. The searches covered arXiv, aiXiv, DataCite, Zenodo, zbMATH Open, OEIS, MathOverflow, Gallian's survey \cite{Gallian}, lists of works that cite \cite{AF}, pages of the authors, and public lists and repositories of open problems and of AI-assisted results. We found no public proof or claim that covers one of the conjectures 8, 11, 12 completely, no labelings for $\GP(3k,k)$ for all $k$, and no result for stacked prisms with $w=7$, $9$ or $11$ at all heights.
+The searches have limits. One citation service refused the list of citing works, and another list is known to differ from it. Search in source code was incomplete, and some sites did not admit automated queries. Work that is not indexed, or that uses other terms, can be missed. That we found nothing does not prove priority.
+
+\section{What is not settled}\label{sec:open}
+\begin{itemize}
+\item \emph{Conjecture 15} for odd $w\ge13$ and $h\ge3$.
+\item \emph{Stacked prisms with even $w$.} Asplund and Fox hope for prime labelings and leave this open \cite[p.~18]{AF}.
+\item \emph{Even $n$ and all odd strides $s$.} Our certificates are for four strides. The matching argument is the same for every fixed odd $s$, but the starting pieces and the block have to be found for each $s$. A stride that grows with $n$ needs another idea.
+\item \emph{A proof of Theorem~\ref{main} without large certificates.}
+\end{itemize}
+
+\subsection*{Use of AI} The proofs, programs and text were written by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AFops} J. Asplund, N. B. Fox, \emph{Minimum coprime labelings for operations on graphs}, Integers \textbf{19} (2019), Article A24, arXiv:1707.04471.
+\bibitem{AF} J. Asplund, N. B. Fox, \emph{Minimum coprime labelings of generalized Petersen and prism graphs}, J. Integer Seq. \textbf{24} (2021), Article 21.3.5, \url{https://cs.uwaterloo.ca/journals/JIS/VOL24/Fox/fox11.html}, arXiv:1908.06051.
+\bibitem{BHM} B. Behsaz, P. Hatami, E. S. Mahmoodian, \emph{On minimum vertex covers of generalized Petersen graphs}, Australas. J. Combin. \textbf{40} (2008), 253--264.
+\bibitem{BEA} N. Besharati, J. B. Ebrahimi, A. Azadi, \emph{Independence number of generalized Petersen graphs}, Ars Combin. \textbf{124} (2016), 239--255, arXiv:1008.2583.
+\bibitem{Ber} A. H. Berliner, N. Dean, J. Hook, A. Marr, A. Mbirika, C. D. McBee, \emph{Coprime and prime labelings of graphs}, 2016, arXiv:1604.07698.
+\bibitem{BP} T. Bohman, F. Peng, \emph{Coprime mappings and lonely runners}, 2021, arXiv:2109.09860.
+\bibitem{CF} H. Carter, N. B. Fox, \emph{Odd prime graph labelings}, 2022, arXiv:2208.08488.
+\bibitem{Chen} Q. Chen, K. D. Cole Jr., Y. Li, C. V. Mackey Jr., M. A. Reed, V. A. Weber, \emph{Odd prime labelings of Cartesian products and a proof of the Carter--Fox conjecture}, 20 December 2026, arXiv:2612.33488.
+\bibitem{FGS} J. Fox, R. Gera, P. St\u anic\u a, \emph{The independence number for the generalized Petersen graphs}, Ars Combin. \textbf{103} (2012), 439--451.
+\bibitem{FS} N. B. Fox, J. Spaeth, \emph{Total prime labelings of various graphs}, 2026, arXiv:2601.14535.
+\bibitem{FH} H.-L. Fu, K.-C. Huang, \emph{On prime labellings}, Discrete Math. \textbf{127} (1994), 181--186.
+\bibitem{Gallian} J. A. Gallian, \emph{A dynamic survey of graph labeling}, Electron. J. Combin., Dynamic Survey DS6, 29th edition, 6 November 2026.
+\bibitem{Haque1} Kh. Md. M. Haque, X. Lin, Y. Yang, P. Zhao, \emph{On the prime labeling of generalized Petersen graph $P(n,1)$}, Util. Math. \textbf{83} (2010), 95--106.
+\bibitem{Haque3} Kh. Md. M. Haque, X. Lin, Y. Yang, P. Zhao, \emph{On the prime labeling of generalized Petersen graphs $P(n,3)$}, Int. J. Contemp. Math. Sci. \textbf{6} (2011), 1783--1800.
+\bibitem{HPT} P. Haxell, O. Pikhurko, A. Taraz, \emph{Primality of trees}, J. Comb. \textbf{2} (2011), 481--500.
+\bibitem{Kom} H. Komarullah, thesis, Universitas Jember, 2022, Table 2.2 on p.~12, \url{https://repository.unej.ac.id/xmlui/handle/123456789/105971}.
+\bibitem{Lee} C. Lee, \emph{Minimum coprime graph labelings}, J. Integer Seq. \textbf{23} (2020), Article 20.11.4, arXiv:1907.12670.
+\bibitem{Li} Y. Li, \emph{Computational certificates for ``Odd prime labelings of Cartesian products and a proof of the Carter--Fox conjecture''}, Zenodo, December 2026, \href{https://doi.org/10.5281/zenodo.25431820}{doi:10.5281/zenodo.25431820}.
+\bibitem{Pomerance} C. Pomerance, \emph{Coprime matchings}, 2021, arXiv:2111.07157.
+\bibitem{PG} U. M. Prajapati, S. J. Gajjar, \emph{Prime labeling of generalized Petersen graph}, Int. J. Math. Soft Comput. \textbf{5} (2015), 65--71.
+\bibitem{Rinehart} R. Rinehart, \emph{Total prime labelings of cylinders and tori}, 20 December 2026, aiXiv 2612.07850 (not arXiv), \url{https://aixiv.online/pdf/2612.07850}.
+\bibitem{Sch} S. A. Schluchter, J. Z. Schroeder, K. Cokus, R. Ellingson, H. Harris, E. Rarity, T. Wilson, \emph{Prime labelings of generalized Petersen graphs}, Involve \textbf{10} (2017), 109--124.
+\bibitem{SW} S. A. Schluchter, T. W. Wilson, \emph{Prime labelings of bipartite generalized Petersen graphs and other prime cubic bipartite graphs}, Congr. Numer. \textbf{226} (2016), 227--241. We know the range $n\le9000$ from Gallian's survey and a talk abstract.
+\bibitem{Schroeder} J. Z. Schroeder, \emph{Every cubic bipartite graph has a prime labeling except $K_{3,3}$}, Graphs Combin. \textbf{35} (2019), 119--140.
+\bibitem{SchroederC} J. Z. Schroeder, \emph{Correction to: Every cubic bipartite graph has a prime labeling except $K_{3,3}$}, Graphs Combin. \textbf{38} (2022), Article 148.
+\bibitem{Serraj} K. Serraj, \emph{Every planar grid graph admits a prime labeling}, 2026, arXiv:2612.12601.
+\bibitem{XYXT} L.-C. Xu, Y.-S. Yang, Z.-Q. Xia, J.-X. Tian, \emph{On the independence number of the generalized Petersen graph $P(n,k)$}, in: Operations Research and Its Applications (ISORA 2009), Lecture Notes in Operations Research \textbf{10}, 2009, \url{https://www.aporc.org/LNOR/10/ISORA2009F06.pdf}.
+\end{thebibliography}
+\end{document}

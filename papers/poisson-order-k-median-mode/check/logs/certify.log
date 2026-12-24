@@ -1,0 +1,7 @@
+median, k = 2..59, lambda >= 1 + 18/k: 58 cases
+   smallest margin of (5) 0.0604 at k = 10, of Lemmas 9, 10 0.8376 at k = 2, of the decay 4.9
+median, all k >= 60, lambda >= 1: margin of (5) 0.0811, of Lemmas 9, 10 0.9873, of the decay 6.3
+mode, k = 2..199, lambda >= 2 + 64/k: 198 cases
+   smallest margin of (5) 0.0448 at k = 49, of Lemmas 9, 10 0.0790 at k = 2, of the decay 16.4
+mode, all k >= 200, lambda >= 2: margin of (5) 0.0517, of Lemmas 9, 10 0.1194, of the decay 47.1
+ALL INEQUALITIES CERTIFIED

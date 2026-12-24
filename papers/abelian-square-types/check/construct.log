@@ -1,0 +1,16 @@
+k=1: length 42, 9 chosen squares, all of different type, 20 runs
+001100111100110101101000111100110011110011
+  a=00 b=00  cuts  0 14 28  half has  6 zeros  8 ones  00110011110011|01011010001111
+  a=00 b=01  cuts  0 16 32  half has  7 zeros  9 ones  0011001111001101|0110100011110011
+  a=00 b=10  cuts  0 19 38  half has  8 zeros 11 ones  0011001111001101011|0100011110011001111
+  a=00 b=11  cuts  0 21 42  half has  9 zeros 12 ones  001100111100110101101|000111100110011110011
+  a=01 b=00  cuts  4 16 28  half has  5 zeros  7 ones  001111001101|011010001111
+  a=01 b=10  cuts  4 21 38  half has  7 zeros 10 ones  00111100110101101|00011110011001111
+  a=10 b=00  cuts 10 19 28  half has  4 zeros  5 ones  001101011|010001111
+  a=10 b=01  cuts 10 21 32  half has  5 zeros  6 ones  00110101101|00011110011
+  a=11 b=00  cuts 14 21 28  half has  3 zeros  4 ones  0101101|0001111
+k=2: length 240, 81 chosen squares, all of different type, 92 runs
+k=3: length 1122, 729 chosen squares, all of different type, 380 runs
+k=4: length 4920, 6561 chosen squares, all of different type, 1532 runs
+k=5: length 20922, 59049 chosen squares, all of different type, 6140 runs
+k=6: length 87360, 531441 chosen squares, all of different type, 24572 runs

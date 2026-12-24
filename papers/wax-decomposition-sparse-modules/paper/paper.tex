@@ -1,0 +1,303 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.9in,top=0.55in,bottom=0.5in,footskip=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\At}{\widetilde{A}}
+\newcommand{\MP}{M_{\mathrm P}}
+\newcommand{\TP}{T_{\mathrm P}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\T}{^{\mathsf T}}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\spn}{span}
+
+\title[Sparse combining modules for the WAX decomposition]{Sparse combining modules for the WAX decomposition: a proof of a conjecture of Vidal Alegr\'ia and Rusek}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/wax-decomposition-sparse-modules}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}\setlength{\captionindent}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\linespread{0.985}
+\begin{document}
+\emergencystretch=2em
+\abovedisplayskip=6pt plus 2pt minus 2pt\belowdisplayskip=6pt plus 2pt minus 2pt\abovedisplayshortskip=3pt plus 2pt\belowdisplayshortskip=5pt plus 2pt
+\begin{abstract}
+The WAX decomposition $H=WAX$ describes when antenna panels can process their signals separately without loss of information. Here $W$ is block diagonal and $A$ is a fixed combining matrix. J.~Vidal Alegr\'ia and F.~Rusek (2023) gave an algorithm for a sparse matrix $\At$ with entries $0$ and $1$ outside one column, and took $A=\At\otimes I_L$. They conjectured that almost every channel matrix $H$ has a decomposition if $L\ge K(\MP-\TP)/(\MP-1)$. We prove this for every $H$ with a density, for example with independent Gaussian entries. The bound is exact, and no other matrix of the form $\At\otimes I_L$ does better. More generally we give a criterion for every $\At$ in terms of the ranks of sets of its rows. The word ``random'' matters. The source only asks that all submatrices of $H$ have full rank with probability~$1$. Under this weaker condition the statement fails, and we give an explicit $8\times3$ integer matrix. The tools are standard: matroid union, duality, and an induction along the Euclidean algorithm.
+\end{abstract}
+\maketitle
+\vspace{-1.2em}
+
+\section{The question and the answer}\label{sec:intro}
+A base station has $M=\MP L$ antennas in $\MP$ panels of $L$ antennas each, and serves $K$ users. The channel is an $M\times K$ matrix $H$ with blocks $H_1,\dots,H_{\MP}$ of size $L\times K$. Panel $m$ multiplies its signals by an $L\times L$ matrix. A fixed module then combines the $M$ results to $T=\TP L$ numbers for the central processor. By \cite[Lemma~1]{VRE}, as quoted in \cite[p.~4]{VR}, no information is lost if and only if
+\begin{equation}\label{wax}
+H=WAX,\qquad W=\operatorname{diag}(W_1,\dots,W_{\MP}),\quad A\text{ of size }M\times T,\quad X\text{ of size }T\times K .
+\end{equation}
+Here $A$ is fixed, while $W$ and $X$ may depend on $H$. As in \cite[(12)]{VR} we take $A=\At\otimes I_L$ with $\At$ of size $\MP\times\TP$, and $L\le K$. Row $m$ of $\At$ belongs to panel $m$. We put $\Phi=\MP-\TP$.
+
+Vidal Alegr\'ia and Rusek \cite[Algorithm~1]{VR} construct a sparse $\At$. Its top part is $I_{\TP}$. The bottom part $\At_{\mathrm B}$ has a first column $(\alpha_1,\dots,\alpha_\Phi)\T$, and the other $\TP-1$ columns are filled with identity matrices, always the largest that fits (Figure~\ref{fig}). They write \cite[p.~8]{VR}:
+\begin{quote}
+\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}``\emph{Conjecture 1:} Let $\boldsymbol A$ be given by (12), with $\widetilde{\boldsymbol A}_{\mathrm T}=\mathbf I_{\TP}$, and $\widetilde{\boldsymbol A}_{\mathrm B}$ constructed through Algorithm~1. A randomly chosen matrix $\boldsymbol H$ admits WAX decomposition with probability 1 for the given $\boldsymbol A$ if
+\[
+L\ge\frac{K}{1+Q_{\mathrm{tot}}},\tag*{(30)}
+\]
+where, given $Q_i$ for $i=1,\dots,N_{\mathrm Q}$, which are defined in Algorithm~1, and $N_{\mathrm Q}$, corresponding to the iteration $i$ where dimensions are exhausted, we have
+\[
+Q_{\mathrm{tot}}=Q_1+\frac1{Q_2+\frac1{\ddots+\frac1{Q_{N_{\mathrm Q}}}}}.\tag*{(31)}
+\]
+Furthermore, in the regime $\TP<\MP/2+1$, the first column of $\widetilde{\boldsymbol A}_{\mathrm B}$, given by $[\alpha_1,\dots,\alpha_\Phi]^{\mathrm T}$, should fulfill the same restrictions as in Proposition~4.''
+\end{quote}
+Since $Q_{\mathrm{tot}}=(\TP-1)/\Phi$, as the authors say on p.~8 (see Section~\ref{sec:reading}), condition (30) is $L\ge K\Phi/(\MP-1)$. This is \cite[(23)]{VR}. Their Propositions 3 to 5 prove it when the Euclidean algorithm for $\TP-1$ and $\Phi$ stops early. For the general case ``a formal proof \dots\ has not been found'' \cite[p.~8]{VR}. In their simulations $\At$ was valid if and only if the bound holds.
+
+\begin{figure}[t]
+\centering\input{../figure/matrix.tikz}
+\caption{Algorithm~1 for $(\MP,\TP)=(9,6)$. A dot is a zero. Left: the matrix $\At$. On top is $I_6$, below are the first column $(\alpha_i)$ and the $3\times5$ matrix $P(3,5)$. Right: $P(3,5)$ cut into squares, as in the Euclidean algorithm for $5$ and $3$. Each square is an identity matrix. By Theorem~\ref{alg} the smallest possible $L$ for $K=8$ is $3$. This case is not covered by Propositions 3 to 5 of \cite{VR}.}\label{fig}
+\end{figure}
+
+\emph{What ``random'' means.} We say that \emph{almost every} $H$ has a property if it holds for all $H$ outside the zero set of one nonzero polynomial in the entries of $H$. Then it holds with probability~$1$ for every $H$ that has a density, in particular for independent Gaussian entries. The matrix $\At$ is \emph{valid} (for given $L,K$) if almost every $H$ has a decomposition \eqref{wax} with $A=\At\otimes I_L$. All matrices are over the field $\F=\mathbb C$, or all over $\F=\mathbb R$.
+
+The definition in the source is weaker \cite[p.~3]{VR}: ``In this paper, a randomly chosen matrix corresponds to a realization of a random matrix where any submatrix of it is full-rank with probability 1, e.g., a realization of an independent and identically distributed (IID) Gaussian matrix.'' Taken literally, with only this property, the conjecture is false. Proposition~\ref{counter} in Section~\ref{sec:example} gives a counterexample with $(\MP,\TP,L,K)=(4,2,2,3)$. The authors use more: in the proof of Proposition~3 (p.~7) certain sums of blocks also have full rank with probability~$1$. For their example, the Gaussian matrix, the conjecture is true. This is Theorem~\ref{alg}.
+
+For a set $C$ of rows of $\At$ let $r(C)$ be its rank and $|C|$ the number of rows, counted with their indices, so equal rows count separately.
+
+\begin{theorem}[criterion for every $\At$]\label{crit}
+Let $1\le L\le K$ and let $\At$ be any $\MP\times\TP$ matrix. If
+\begin{equation}\label{C}
+K\,(r(C)-1)\ \ge\ (K-L)\,(|C|-1)\qquad\text{for every nonempty set $C$ of rows of $\At$,}
+\end{equation}
+then almost every $H$ has a decomposition \eqref{wax}. If \eqref{C} fails, almost every $H$ has none.
+\end{theorem}
+
+\begin{corollary}\label{conv}
+Let $\MP\ge2$. (a) If $\At$ is valid, then $L\ge K(\MP-\TP)/(\MP-1)$. (b) If $\At$ is valid, it has no zero row. If also $L<K$, no two rows are parallel. (c) For $\TP\le\MP$, almost every $\MP\times\TP$ matrix $\At$ is valid if and only if $L\ge K(\MP-\TP)/(\MP-1)$.
+\end{corollary}
+\begin{proof}
+(a) For the set $C$ of all rows, $r(C)\le\TP$ and \eqref{C} give $K(\TP-1)\ge(K-L)(\MP-1)$. (b) Take $|C|=1$, $r(C)=0$, and $|C|=2$, $r(C)=1$. (c) Almost every $\At$ has $r(C)=\min(|C|,\TP)$ for all $C$. If $|C|\le\TP$, then \eqref{C} holds. For $|C|>\TP$ it is strongest when $C$ has all rows.
+\end{proof}
+
+Part (c) says that a dense random $\At$ reaches the same bound. So the merit of Algorithm~1 is not a better trade-off. It is that $\At$ is sparse, with entries $0$ and $1$ outside the first column, and loses nothing.
+
+For $p,q\ge1$ let $P(q,p)$ be the $q\times p$ matrix of the algorithm: if $q\ge p$, stack $\lfloor q/p\rfloor$ copies of $I_p$ and put $P(q\bmod p,\,p)$ below them; if $q<p$, put $\lfloor p/q\rfloor$ copies of $I_q$ side by side and $P(q,\,p\bmod q)$ to their right. Empty parts are left out. Then
+\begin{equation}\label{At}
+\At=\begin{pmatrix}I_{\TP}\\[2pt] \alpha\ |\ P(\Phi,\TP-1)\end{pmatrix},\qquad \alpha=(\alpha_1,\dots,\alpha_\Phi)\T .
+\end{equation}
+
+\begin{theorem}[the conjecture and its converse]\label{alg}
+Let $\TP\ge2$, $\Phi\ge1$, $1\le L\le K$, let $\At$ be the matrix \eqref{At}, and assume
+\begin{itemize}
+\item[\textup{(R)}] if $\Phi\le\TP-1$: all $\alpha_i$ are nonzero. If $\Phi>\TP-1$: put $N=\lfloor\Phi/(\TP-1)\rfloor(\TP-1)$; then $\alpha_i\ne0$ for $i\le N$, and $\alpha_i\ne\alpha_k$ whenever $i,k\le N$, $i\ne k$ and $i\equiv k\pmod{\TP-1}$.
+\end{itemize}
+If $L\ge K\Phi/(\MP-1)$, then almost every $H$ has a decomposition \eqref{wax}. If $L<K\Phi/(\MP-1)$, almost every $H$ has none. If $\Phi\ge\TP-1$ and $L<K$, then \textup{(R)} is also necessary for $\At$ to be valid.
+\end{theorem}
+
+\emph{Remarks.} For $\TP=1$ we have $\At=(1,\alpha\T)\T$. If all $\alpha_i\ne0$, then \eqref{C} says $L=K$, which is the same bound. For $\Phi=0$ we have $\At=I$, and every $H$ has a decomposition. As in the source, one invertible $W_m$ can be prescribed: for invertible $G$ of size $L\times L$, the blocks $W_mG^{-1}$ and $(I_{\TP}\otimes G)X$ give another decomposition.
+
+\section{Three points of reading}\label{sec:reading}
+We read three places of \cite{VR} by their evident meaning. The first two are small slips of notation. The third can be read in two ways.
+
+(a) \emph{$Q_{\mathrm{tot}}$ when $\TP-1<\Phi$.} Algorithm~1 then starts with $Q_1=\lfloor\Phi/(\TP-1)\rfloor$, and (31) as printed gives $\Phi/(\TP-1)$. The authors say on p.~8 that $Q_{\mathrm{tot}}$ is the continued fraction of $(\TP-1)/\Phi$, and on p.~9 they get (23) from it. They also note that Proposition~4 is the case $Q_1=0$, $N_{\mathrm Q}=2$. So a quotient $0$ has to be put in front. Without it the statement would fail: for $(\MP,\TP,L,K)=(4,2,1,2)$ it would give $Q_{\mathrm{tot}}=2$ and allow $L=1$, but Corollary~\ref{conv}(a) needs $L\ge4/3$. We use $Q_{\mathrm{tot}}=(\TP-1)/\Phi$ throughout.
+
+(b) \emph{Exchanged stacks in Algorithm~1.} The numbers $R_{\mathrm{row}}=\TP-1$ and $R_{\mathrm{col}}=\Phi$ count the rows and columns that are left in the transpose of $\At_{\mathrm B}$, and the products $\mathbf 1_{1\times Q_i}\otimes\mathbf I$ and $\mathbf 1_{Q_i\times1}\otimes\mathbf I$ fit the transpose. For $\At_{\mathrm B}$ itself they have to be exchanged. The result is \eqref{At}. It agrees with Figure~2 of \cite{VR}, which is $P(3,8)$. Up to the order of the columns it also agrees with (24) and (27) there, whenever no identity matrix is cropped in them.
+
+(c) \emph{The first column.} In Proposition~4, $\alpha$ is constant on blocks of $\TP-1$ rows, nonzero, and different in different blocks. One can also read the restriction as: all $\Phi$ numbers are nonzero and different. Condition (R) follows from either reading. For $\TP\ge\MP/2+1$ the conjecture does not mention $\alpha$, and the authors choose $\alpha_i=1$; we assume $\alpha_i\ne0$. Something is needed: if $\Phi$ divides $\TP-1$ and $\alpha_i=0$, then row $f_i$ of $\At$ is the sum of $Q=(\TP-1)/\Phi$ unit rows. These $Q+1$ rows have rank $Q$, and \eqref{C} fails for $L=K\Phi/(\MP-1)$. In general ``all nonzero'' is more than necessary: for $(\MP,\TP,L,K)=(9,6,3,8)$ the column $(1,1,0)$ is valid (we checked \eqref{C} for all sets $C$ by computer), and $(0,1,1)$ is not.
+
+\section{One case by hand}\label{sec:example}
+Take $(\MP,\TP,L,K)=(4,2,2,3)$ and $\alpha=(1,2)$. This is an instance of the conjecture and of Proposition~4 of \cite{VR}, with equality in the bound: $2=3\cdot2/3$. The rows of $\At$ are $(1,0),(0,1),(1,1),(2,1)$. Put $Y_m=W_m^{-1}H_m$. Then $H=WAX$ says
+\begin{equation}\label{Y}
+Y_3=Y_1+Y_2,\qquad Y_4=2Y_1+Y_2,
+\end{equation}
+where $Y_1$ and $Y_2$ are the two blocks of $X$. If $H_m$ has rank $2$, its kernel is a line, spanned by a vector $n_m\in\F^3$. For any $2\times3$ matrix $Y_m$ of rank $2$, we have $Y_m=V_mH_m$ with $V_m$ invertible if and only if $Y_mn_m=0$. So we look for $2\times3$ matrices of rank $2$ with \eqref{Y} and $Y_mn_m=0$.
+
+\emph{Almost every $H$ has a decomposition.} Let $n_1,n_2,n_3$ be linearly independent and $n_4=c_1n_1+c_2n_2+c_3n_3$ with all $c_i\ne0$. This holds for the example below, and so for almost every $H$. A $2\times3$ matrix is given by its three values at $n_1,n_2,n_3$, which are columns in $\F^2$. The conditions for $m=1,2,3$ hold if we take, with any $x,y,z\in\F^2$,
+\[
+Y_1:(0,x,y),\qquad Y_2:(z,0,-y),\qquad Y_3:(z,x,0),\qquad Y_4:(z,2x,y).
+\]
+The condition $Y_4n_4=0$ is $c_1z+2c_2x+c_3y=0$. Take $x=(1,0)\T$ and $y=(0,1)\T$ and solve for $z$. Since $c_2,c_3\ne0$, $z$ is not parallel to $x$ or to $y$, and all $Y_m$ have rank~$2$. For instance, let
+\[
+H_1=\begin{pmatrix}0&1&0\\0&0&1\end{pmatrix},\quad
+H_2=\begin{pmatrix}1&0&0\\0&0&1\end{pmatrix},\quad
+H_3=\begin{pmatrix}1&0&0\\0&1&0\end{pmatrix},\quad
+H_4=\begin{pmatrix}1&0&-1\\0&1&-1\end{pmatrix}.
+\]
+The kernels are spanned by the three unit vectors and $(1,1,1)\T$, so $z=(-2,-1)\T$ and
+\[
+Y_1=H_1,\quad
+Y_2=\begin{pmatrix}-2&0&0\\-1&0&-1\end{pmatrix},\quad
+Y_3=\begin{pmatrix}-2&1&0\\-1&0&0\end{pmatrix},\quad
+Y_4=\begin{pmatrix}-2&2&0\\-1&0&1\end{pmatrix}.
+\]
+One sees $Y_3=Y_1+Y_2$ and $Y_4=2Y_1+Y_2$. The matrices $W_m^{-1}$ are $I$, $\bigl(\begin{smallmatrix}-2&0\\-1&-1\end{smallmatrix}\bigr)$, $\bigl(\begin{smallmatrix}-2&1\\-1&0\end{smallmatrix}\bigr)$ and $\bigl(\begin{smallmatrix}-2&2\\-1&0\end{smallmatrix}\bigr)$.
+
+\emph{Smaller $L$ is impossible.} For $L=1$, criterion \eqref{C} with all four rows reads $3\cdot1\ge2\cdot3$, which is false.
+
+\emph{Full rank of all submatrices is not enough.} The argument above needs $n_1,n_2,n_3$ to be independent. This is a condition on $H_1,H_2,H_3$ together. It does not follow from the ranks of the submatrices of $H$.
+
+\begin{proposition}\label{counter}
+Let $(\MP,\TP,L,K)=(4,2,2,3)$, $\alpha=(1,2)$, and let $H$ have the blocks
+\[
+H_1=\begin{pmatrix}3&7&4\\1&-5&1\end{pmatrix},\quad
+H_2=\begin{pmatrix}3&4&7\\1&-2&-2\end{pmatrix},\quad
+H_3=\begin{pmatrix}5&3&1\\-1&-1&4\end{pmatrix},\quad
+H_4=\begin{pmatrix}2&6&7\\4&6&3\end{pmatrix}.
+\]
+Every square submatrix of the $8\times3$ matrix $H$ has a nonzero determinant, so every submatrix has full rank. But $H$ has no WAX decomposition for $A=\At\otimes I_2$.
+\end{proposition}
+\begin{proof}
+The $24+84+56=164$ determinants were computed exactly by the program. The rest is by hand. In each of $H_1,H_2,H_3$ the two rows add up to $o=(4,2,5)$. So $n_1,n_2,n_3$ lie in the plane $\{v:o\cdot v=0\}$. They are $n_1=(27,1,-22)$, $n_2=(6,13,-10)$, $n_3=(13,-21,-2)$, and
+\[
+n_3=a\,n_1+b\,n_2,\qquad a=\tfrac{59}{69},\quad b=-\tfrac{116}{69}.
+\]
+Suppose $H=WAX$. All $H_m$ have rank $2$, so all $W_m$ are invertible, and $Y_m=W_m^{-1}H_m$ has rank $2$ and satisfies \eqref{Y}. From $Y_1n_1=0$, $Y_2n_2=0$ and $Y_3n_3=0$ we get
+\[
+0=(Y_1+Y_2)(a\,n_1+b\,n_2)=b\,Y_1n_2+a\,Y_2n_1 .
+\]
+So $Y_4n_1=Y_2n_1$ and $Y_4n_2=2Y_1n_2$ are parallel. Also $Y_4n_4=0$, with $n_4=(-12,11,-6)$. Since $o\cdot n_4=-56\ne0$, the vectors $n_1,n_2,n_4$ are a basis. Hence $Y_4$ has rank at most~$1$, a contradiction.
+\end{proof}
+
+There are also examples that are not constant. Draw $o$, the first rows of $H_1,H_2,H_3$ and both rows of $H_4$ from a density, and let the second rows of $H_1,H_2,H_3$ be $o$ minus the first. Each of the $164$ determinants is a polynomial in the numbers drawn, not the zero polynomial by Proposition~\ref{counter}. So with probability~$1$ every submatrix has full rank, and the proof above works again. Hence in the conjecture, and in Proposition~4 of \cite{VR}, ``randomly chosen'' has to mean more than full rank. A density is enough.
+
+\section{Proof of Theorem \ref{crit}}\label{sec:crit}
+Let $E=\{1,\dots,\MP\}$ and $q=\MP-\rk\At$. If $q=0$, the rows of $\At$ are independent. Then $AX=H$ has a solution for every $H$, with $W=I$, and \eqref{C} holds because $r(C)=|C|$. Let $q\ge1$ from now on. Let $B$ be an $\MP\times q$ matrix whose columns are a basis of $\{x:x\T\At=0\}$, and let $b_m\in\F^q$ be row $m$ of $B$. For $S\subseteq E$ let $r_b(S)$ be the rank of $\{b_m:m\in S\}$.
+
+\begin{lemma}\label{tensor}
+Let all $H_m$ have rank $L$. Then $H$ has a decomposition \eqref{wax} if and only if there are invertible $L\times L$ matrices $V_1,\dots,V_{\MP}$ with $\sum_m(V_mH_m)\otimes b_m=0$.
+\end{lemma}
+\begin{proof}
+If $H=WAX$, then $H_m=W_mZ_m$ for some $L\times K$ matrix $Z_m$. As $H_m$ has rank $L$, $W_m$ is invertible. So we look for invertible $V_m=W_m^{-1}$ such that the matrix with blocks $V_mH_m$ is $(\At\otimes I_L)X$ for some $X$. For each of the $LK$ positions $(l,k)$ this means that the vector $\bigl((V_mH_m)_{lk}\bigr)_{m\in E}$ is in the column space of $\At$, which is the set of $y\in\F^{\MP}$ with $B\T y=0$.
+\end{proof}
+
+This is Corollary~1 of \cite{VR}, here also for $\At$ with a singular top part. Let $U_m\subseteq\F^K$ be the row space of $H_m$, and for $Z\subseteq E$ let $R(Z)=\sum_{m\in Z}U_m\otimes b_m\subseteq\F^K\otimes\F^q$.
+
+\begin{lemma}\label{drop}
+Let all $H_m$ have rank $L$. Then $H$ has a decomposition \eqref{wax} if and only if $\dim R(E\setminus m)=\dim R(E)$ for every $m\in E$.
+\end{lemma}
+\begin{proof}
+Let $S$ be the space of all $(v_1,\dots,v_{\MP})\in(\F^L)^{\MP}$ with $\sum_m(v_m\T H_m)\otimes b_m=0$. Matrices $V_m$ as in Lemma~\ref{tensor}, not necessarily invertible, are the same as $L$ elements of $S$: element number $l$ consists of the rows number $l$ of all $V_m$. If all $V_m$ are invertible, then for each $m$ the projection $S\to\F^L$, $v\mapsto v_m$, is onto. Conversely let all these projections be onto. Then for each $m$ the polynomial $\det V_m$ on $S^L$ is not zero. The product of these $\MP$ polynomials is not zero either, so at some point of $S^L$ all $V_m$ are invertible. Finally, the projection to $v_m$ is onto if and only if $(v\T H_m)\otimes b_m\in R(E\setminus m)$ for all $v\in\F^L$, that is, $U_m\otimes b_m\subseteq R(E\setminus m)$.
+\end{proof}
+
+\begin{lemma}\label{union}
+For every $H$ and every $Z\subseteq E$
+\[
+\dim R(Z)\ \le\ \rho(Z):=\min_{S\subseteq Z}\bigl(K\,r_b(S)+L\,|Z\setminus S|\bigr),
+\]
+and for almost every $H$ equality holds for all $Z$.
+\end{lemma}
+\begin{proof}
+\emph{Bound.} The part of $R(Z)$ from $S$ lies in $\F^K\otimes\spn\{b_m:m\in S\}$, and each other $m$ adds at most $L$ dimensions.
+
+\emph{Equality.} $R(Z)$ is spanned by the vectors $h\otimes b_m$, where $m\in Z$ and $h$ is a row of $H_m$. These are linear in $H$. So it is enough to find, for each of the finitely many $Z$, one $H$ with $\dim R(Z)\ge\rho(Z)$; then some minor of size $\rho(Z)$ is a nonzero polynomial. Let each $b_m$, $m\in Z$, have $L$ copies $(m,1),\dots,(m,L)$. By the matroid union theorem of Edmonds and Nash-Williams \cite{Ox}, the largest total size of $K$ disjoint independent sets of copies is the minimum, over all sets $G$ of copies, of $K\rk(G)$ plus the number of copies outside $G$. Adding to $G$ all copies of its elements does not raise this number, so the minimum is $\rho(Z)$. Let $I_1,\dots,I_K$ be such sets. Let row $l$ of $H_m$ be the unit vector $e_i$ if $(m,l)\in I_i$, and $0$ if $(m,l)$ is in none of them. For each $i$ the vectors $e_i\otimes b_m$ with $(m,l)\in I_i$ are independent, and different $i$ give independent subspaces. So $\dim R(Z)\ge\sum_i|I_i|=\rho(Z)$.
+\end{proof}
+
+\emph{Credit.} Lemma~\ref{union} is not a new idea. The vectors $h\otimes b_m$ are generic points of the subspaces $\F^K\otimes b_m$, each subspace taken $L$ times. A theorem of L.~Lov\'asz on generic points in subspaces \cite{Lo} gives the rank of such points by a minimum of this kind, as far as we know. We have not read \cite{Lo}; we know of it from search summaries and the abstract of \cite{RW}. So we give a proof, which uses only the matroid union theorem.
+
+\begin{proof}[Proof of Theorem \ref{crit}]
+For almost every $H$ all $H_m$ have rank $L$ (here $L\le K$ is used) and Lemma~\ref{union} holds with equality for all $Z$. For such $H$, Lemma~\ref{drop} says: $H$ has a decomposition if and only if $\rho(E\setminus m)=\rho(E)$ for all $m$. This does not depend on $H$. We show that it is equivalent to
+\begin{equation}\label{Cstar}
+K\,r_b(S)+L\,(|E\setminus S|-1)\ \ge\ Kq\qquad\text{for every }S\subsetneq E .
+\end{equation}
+Assume \eqref{Cstar}. For $S\subseteq E\setminus m$ we have $|(E\setminus m)\setminus S|=|E\setminus S|-1$, so $\rho(E\setminus m)\ge Kq$. Always $\rho(E\setminus m)\le\rho(E)\le K\,r_b(E)=Kq$. So all are equal.
+
+Conversely assume $\rho(E\setminus m)=\rho(E)$ for all $m$. Let $S$ attain the minimum $\rho(E)$. If $S\ne E$, take $m\notin S$. Then $\rho(E\setminus m)\le K\,r_b(S)+L(|E\setminus S|-1)=\rho(E)-L$, a contradiction. So $S=E$ and $\rho(E)=Kq=\rho(E\setminus m)$ for all $m$. Now let $S\subsetneq E$ be arbitrary and $m\notin S$. Then $K\,r_b(S)+L(|E\setminus S|-1)\ge\rho(E\setminus m)=Kq$.
+
+It remains to translate \eqref{Cstar}. Let $C=E\setminus S$, a nonempty set. The vectors $x$ with $x\T\At=0$ that vanish outside $C$ form a space of dimension $|C|-r(C)$. They are the vectors $By$ with $b_m\cdot y=0$ for all $m\in S$, so the dimension is also $q-r_b(S)$. Hence
+\begin{equation}\label{dual}
+q-r_b(S)=|C|-r(C),
+\end{equation}
+and \eqref{Cstar} becomes $L(|C|-1)\ge K(|C|-r(C))$, which is \eqref{C}.
+\end{proof}
+
+\section{Proof of Theorem \ref{alg}}\label{sec:alg}
+Write $p=\TP-1$, $q=\Phi$ and $n=p+q=\MP-1$. By the definition of $P$ and induction, $P(q,p)\T=P(p,q)$. If $s=0$, then $P(s,p)$ is empty.
+
+\begin{lemma}\label{dense}
+Let $p,q\ge1$. Every set $D$ of rows of $\bigl(\begin{smallmatrix}I_p\\P(q,p)\end{smallmatrix}\bigr)$ has $(p+q)\,r(D)\ge p\,|D|$.
+\end{lemma}
+\begin{proof}
+Induction on $p+q$.
+
+\emph{Case $q\ge p$.} Let $q=Qp+s$ with $0\le s<p$. The rows are $Q+1$ copies of each unit vector $e_j$ and the rows of $P(s,p)$. Let $J$ be the set of all $j$ for which $D$ contains a copy of $e_j$, and let $D''$ be the part of $D$ in $P(s,p)$. Then $J$ and $D''$ give a set of $|J|+|D''|$ rows of $\bigl(\begin{smallmatrix}I_p\\P(s,p)\end{smallmatrix}\bigr)$ with the same span as $D$. So $(p+s)\,r(D)\ge p(|J|+|D''|)$, by induction, or trivially if $s=0$. Also $r(D)\ge|J|$ and $|D|\le(Q+1)|J|+|D''|$. Hence
+\[
+p|D|\le pQ|J|+p(|J|+|D''|)\le(pQ+p+s)\,r(D)=(p+q)\,r(D).
+\]
+
+\emph{Case $q<p$.} The left kernel of $\bigl(\begin{smallmatrix}I_p\\P(q,p)\end{smallmatrix}\bigr)$ has as a basis the columns of $\bigl(\begin{smallmatrix}-P(q,p)\T\\I_q\end{smallmatrix}\bigr)$. Up to signs and the order of the rows this is $\bigl(\begin{smallmatrix}I_q\\P(p,q)\end{smallmatrix}\bigr)$, to which the first case applies: a set $S$ of its rows has rank $r^*(S)$ with $(p+q)\,r^*(S)\ge q|S|$. Let $S$ be the complement of $D$. As in \eqref{dual}, $r(D)=|D|-q+r^*(S)$, so
+\[
+(p+q)\,r(D)\ge(p+q)|D|-(p+q)q+q(p+q-|D|)=p|D|.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{alg}]
+If $L<Kq/n$, Corollary~\ref{conv}(a) and Theorem~\ref{crit} show that almost every $H$ has no decomposition. If $q\ge p$ and (R) is violated, then a row $f_i=(\alpha_i\,|\,P_i)$ of the bottom part is equal to a row $e_j$ of the top part or to another row $f_k$. By Corollary~\ref{conv}(b), $\At$ is not valid for $L<K$.
+
+Now let $L\ge Kq/n$, that is, $(K-L)/K\le p/n$. We number the top rows $e_0,\dots,e_p$ and the coordinates $0,\dots,p$, so that $\alpha$ is in coordinate $0$.
+
+\emph{Case $q\ge p$.} It is enough to show $n(r(C)-1)\ge p(|C|-1)$ for every nonempty $C$. Let $D$ be the set of rows of $C$ other than $e_0$, and let $r'$ be the rank of $D$ after coordinate $0$ is deleted. After the deletion $D$ is a set of rows of $\bigl(\begin{smallmatrix}I_p\\P(q,p)\end{smallmatrix}\bigr)$, so $n r'\ge p|D|$ by Lemma~\ref{dense}.
+
+(i) If $e_0\in C$, then $r(C)=1+r'$ and $|C|-1=|D|$.
+
+(ii) If $e_0\notin C$ and $r(C)=r'+1$, then $n(r(C)-1)=nr'\ge p|C|>p(|C|-1)$.
+
+(iii) If $e_0\notin C$ and $r(C)=r'$, then deleting coordinate $0$ is injective on the span of $C$. So rows of $C$ that become equal were equal before. Let $q=Qp+s$ with $0\le s<p$; here $Q\ge1$. For fixed $j\in\{1,\dots,p\}$, the rows $e_j,f_j,f_{j+p},\dots,f_{j+(Q-1)p}$ all become the unit vector $e_j$, and their coordinates $0$ are $0,\alpha_j,\alpha_{j+p},\dots,\alpha_{j+(Q-1)p}$. By (R) these are different. So $C$ contains at most one of them. Hence $C$, after the deletion, is a set of $|C|$ rows of $\bigl(\begin{smallmatrix}I_p\\P(s,p)\end{smallmatrix}\bigr)$. By Lemma~\ref{dense}, or trivially if $s=0$, $p|C|\le(p+s)r'$. No row of $\At$ is zero, so $r'\ge1$. If $r'=1$, then $|C|\le(p+s)/p<2$, so $|C|=1$ and there is nothing to show. If $r'\ge2$, then
+\[
+n(r'-1)-p(|C|-1)\ \ge\ (Qp+p+s)(r'-1)-(p+s)r'+p\ =\ Qp(r'-1)-s\ >\ 0 .
+\]
+
+\emph{Case $q<p$.} We show \eqref{Cstar}. It has the form $r_b(S)+\frac LK(|E\setminus S|-1)\ge q$, so we may put $\frac LK=\frac qn$. As $|E|=n+1$, we need
+\[
+q\,|S|\le n\,r_b(S)\qquad\text{for every }S\subsetneq E .
+\]
+The columns of $\bigl(\begin{smallmatrix}-(\alpha|P(q,p))\T\\I_q\end{smallmatrix}\bigr)$ are a basis of the left kernel of $\At$. So, up to signs, the vectors $b_m$ are $\alpha$, the $p$ rows of $P(p,q)$ and the $q$ unit vectors. If $r_b(S)=q$, the claim is $|S|\le n$, which is true. Otherwise let $Y\ne\F^q$ be the span of $\{b_m:m\in S\}$ and $r=\dim Y$. Enlarge $S$ to the set of all $m$ with $b_m\in Y$; it is still not $E$.
+
+(i) If $\alpha\notin Y$, then $S$ is a set of rows of $\bigl(\begin{smallmatrix}I_q\\P(p,q)\end{smallmatrix}\bigr)$, and Lemma~\ref{dense} gives $q|S|\le nr$.
+
+(ii) Let $\alpha\in Y$. Write $p=Qq+s$ with $Q\ge1$ and $0\le s<q$. The rows of $\bigl(\begin{smallmatrix}I_q\\P(p,q)\end{smallmatrix}\bigr)$ are $Q+1$ copies of each unit vector and the rows of $P(s,q)$. Let $I$ be the set of all $i$ with $e_i\in Y$, and let $N$ be the number of rows of $P(s,q)$ in $Y$. Then $|S|=1+(Q+1)|I|+N$, and $q(|I|+N)\le(q+s)r$ by Lemma~\ref{dense}, or trivially if $s=0$. If $|I|=r$, then $Y$ is spanned by the $e_i$ with $i\in I$. As $Y$ contains $\alpha$, which has no zero coordinate, $I=\{1,\dots,q\}$ and $Y=\F^q$, a contradiction. So $|I|\le r-1$, and
+\[
+q|S|=q+qQ|I|+q(|I|+N)\le q+qQ(r-1)+(q+s)r=nr+q-qQ\le nr.\qedhere
+\]
+\end{proof}
+
+\emph{How sparse is $\At$?} By induction along the algorithm, $P(q,p)$ has $p+q-\gcd(p,q)$ ones. So the last $\TP-1$ columns of $\At_{\mathrm B}$ contain $\MP-1-\gcd(\TP-1,\Phi)$ ones. On p.~9 of \cite{VR} this number is printed as $\Phi-\gcd(\TP-1,\Phi)$, but Figure~2 there has $10=12-1-1$ ones.
+
+\emph{The price of $\At\otimes I_L$.} For a random dense $A$ without this structure, and $T\ge K$, the source has the bound $L>K\Phi/\MP$ \cite[(7)]{VR}. With $A=\At\otimes I_L$ it cannot always be reached: for $(\MP,\TP,K)=(4,2,5)$ it allows $L=3$ (then $T=6$), while $\At\otimes I_L$ needs $L\ge10/3$, so $L=4$, by Corollary~\ref{conv}(a).
+
+\section{Hard boundaries}\label{sec:hard}
+In \cite{VVE} the panels form $P$ groups that do not cooperate, so $\At$ is block diagonal up to reordering.
+
+\begin{corollary}\label{hard}
+Let $\At$ be, up to the order of its rows and columns, a direct sum of blocks $\At_1,\dots,\At_P$ of sizes $M_i\times T_i$ with $M_i,T_i\ge1$. Then $\At$ is valid if and only if every $\At_i$ is valid. If $\At$ is valid, then $L\ge K(\MP-\TP)/(\MP-P)$, provided $\MP>P$. If all blocks have the same size $M_1\times T_1$ with $1\le T_1<M_1$ and come from Algorithm~1 with \textup{(R)} (for $T_1=1$: with all $\alpha_i\ne0$), this condition is also sufficient.
+\end{corollary}
+\begin{proof}
+The equation $H=WAX$ splits into $P$ separate equations of the same kind, one for each block. This gives the first claim. If all blocks are valid, then $L(M_i-1)\ge K(M_i-T_i)$ by Corollary~\ref{conv}(a), or trivially if $M_i=1$, and the sum over $i$ is the second claim. For equal blocks, $(\MP-\TP)/(\MP-P)=(M_1-T_1)/(M_1-1)$, and Theorem~\ref{alg} applies, or the first remark after it if $T_1=1$.
+\end{proof}
+
+J.~Vidal Alegr\'ia, J.~Vieira and O.~Edfors \cite{VVE} use the bound $L\ge K(\MP-\TP)/(\MP-1)$ in their (8). They say that the constructions of \cite{VR} ``led to an achievable trade-off'' given by it. For $P$ equal groups they get $L\ge K(\MP-\TP)/(\MP-P)$ in their (16). For general $\MP$ and $\TP$ this rests on Conjecture~1 of \cite{VR}, which is not mentioned there. We add the following. Theorem~\ref{alg} proves that (8) is achievable for all $\MP$ and $\TP$, and Corollary~\ref{hard} proves this for (16), when $H$ has a density. Both bounds are also necessary, (8) for all $A=\At\otimes I_L$ and (16) for all such $A$ with $P$ separate groups, equal or not. For unequal groups (16) is in general not sufficient, because each group has its own bound. We say nothing about channels with a special structure.
+
+\section{Programs, earlier work and status}\label{sec:status}
+\begingroup\small
+\emph{Programs.} \file{check/run.sh} takes a few seconds. It solves $H=WAX$ as a linear system for $W^{-1}$ and $X$, with random $H$ modulo the prime $2^{61}-1$, and multiplies out the result. This does not use the formulas of the proof. It agrees with Theorem~\ref{alg} for all $\MP\le8$ and $L\le K\le6$ and with Theorem~\ref{crit} for $900$ random matrices~$\At$. It also tests Lemma~\ref{union}, condition (R), Corollary~\ref{hard} and Section~\ref{sec:example}. Planted errors have to be noticed. The proofs use the computer only for the $164$ determinants in Proposition~\ref{counter} and for one remark in Section~\ref{sec:reading}(c). All else are tests, not proofs.
+
+\emph{Earlier work.} The decomposition is due to \cite{VRE}, the algorithm and the conjecture to \cite{VR}. On 23 December 2026 the web, DataCite and zbMATH were searched with few queries. We found no earlier proof of the conjecture, and we did not find Theorem~\ref{crit} in this form. It is an application of known matroid theory.
+
+\emph{What we have not read.} Of \cite{VR} we have read the arXiv version, but not the version in the IEEE Transactions, which may differ, for example in the three points of Section~\ref{sec:reading}. We have not checked the proofs of its Propositions 3 to~5, and we do not use them. We have not read \cite{VRE}; what we say about it is taken from \cite{VR}. We have not read \cite{Lo}, and of \cite{RW} only the abstract. The matroid union theorem is quoted in its textbook form, without a look into \cite{Ox} or the original papers. Of papers that cite \cite{VR} we know only \cite{VVE}.
+
+\emph{Status.} The proofs, the programs, the search for earlier work and the writing were done by AI agents (Claude models, Anthropic). A second AI session refereed the notes behind this paper. It checked every step by hand, tested the statements with its own programs, and found no gap in the proofs. The counterexample in Proposition~\ref{counter}, the short proof of Lemma~\ref{union}, the extension to unequal groups in Corollary~\ref{hard} and several corrections come from this report. When the paper was written, every step was proved again. A third AI session refereed this text by hand and with its own programs. It found no gap in the proofs, but a wrong example in a side remark. This and other points were corrected. No human expert has checked it, it is not peer reviewed, and it is not in Lean.
+
+\par\endgroup
+\begin{thebibliography}{99}\raggedright
+\bibitem{Lo} L. Lov\'asz, \emph{Flats in matroids and geometric graphs}, in: Combinatorial Surveys (Proc. Sixth British Combinatorial Conf.), Academic Press, 1977, 45--86. Not read here.
+\bibitem{Ox} J. Oxley, \emph{Matroid theory}, 2nd ed., Oxford University Press, 2011, Section~11.3 (matroid union). Not read here.
+\bibitem{RW} O. E. Raz, A. Wigderson, \emph{Subspace arrangements, graph rigidity and derandomization through submodular optimization}, in: Building Bridges II, Bolyai Soc. Math. Stud. \textbf{28}, Springer, 2019, 377--415; \href{https://arxiv.org/abs/1901.09423}{arXiv:1901.09423}. Abstract read only.
+\bibitem{VR} J. Vidal Alegr\'ia, F. Rusek, \emph{Trade-offs in decentralized multi-antenna architectures: Sparse combining modules for WAX decomposition}, IEEE Trans. Signal Process. \textbf{71} (2023), 2879--2894. Read and cited as \href{https://arxiv.org/abs/2309.04297}{arXiv:2309.04297v1}.
+\bibitem{VRE} J. Vidal Alegr\'ia, F. Rusek, O. Edfors, \emph{Trade-offs in decentralized multi-antenna architectures: The WAX decomposition}, IEEE Trans. Signal Process. \textbf{69} (2021), 3627--3641; \href{https://arxiv.org/abs/2012.00572}{arXiv:2012.00572}. Not read here.
+\bibitem{VVE} J. Vidal Alegr\'ia, J. Vieira, O. Edfors, \emph{Trade-offs in decentralized gigantic MIMO with hard-boundary constraints}, preprint, 2026, \href{https://arxiv.org/abs/2606.31911}{arXiv:2606.31911v1}.
+\end{thebibliography}
+\end{document}

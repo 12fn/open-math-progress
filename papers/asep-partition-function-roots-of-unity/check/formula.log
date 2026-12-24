@@ -1,0 +1,11 @@
+(4) agrees with the tableaux in all 39 cases, n + r <= 5, two thirds of them with xi not 1
+(4) agrees at q = -1 in all 13 cases, xi not 1
+(S) xi = 1, (abcdq; q), a^(-2j): agrees in 0 of 10 cases
+(S) xi = 1, (abcdq; q), (a^2/xi)^(-j): agrees in 0 of 10 cases
+(S) xi = 1, (abcd; q), a^(-2j): agrees in 10 of 10 cases
+(S) xi = 1, (abcd; q), (a^2/xi)^(-j): agrees in 10 of 10 cases
+(S) xi not 1, (abcdq; q), a^(-2j): agrees in 0 of 10 cases
+(S) xi not 1, (abcdq; q), (a^2/xi)^(-j): agrees in 0 of 10 cases
+(S) xi not 1, (abcd; q), a^(-2j): agrees in 0 of 10 cases
+(S) xi not 1, (abcd; q), (a^2/xi)^(-j): agrees in 10 of 10 cases
+(I) first moment, r = 0: with a sqrt(xi), b/sqrt(xi), ... as printed 0 of 10, with a/sqrt(xi), b sqrt(xi), ... 10 of 10

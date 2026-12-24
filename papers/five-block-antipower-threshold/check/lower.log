@@ -1,0 +1,15 @@
+k = 0 mod 10: no five-antipower for any k >= 14
+k = 1 mod 10: no five-antipower for any k >= 14
+k = 2 mod 10: no five-antipower for any k >= 14
+k = 3 mod 10: no five-antipower for any k >= 14
+k = 4 mod 10: no five-antipower for any k >= 14
+k = 5 mod 10: no five-antipower for any k >= 14
+k = 6 mod 10: no five-antipower for any k >= 14
+k = 7 mod 10: no five-antipower for any k >= 14
+k = 8 mod 10: no five-antipower for any k >= 14
+k = 9 mod 10: no five-antipower for any k >= 14
+64 words, a = 1: no five-antipower for any k = 5 mod 10, k >= 15
+64 words, a = 2: no five-antipower for any k = 5 mod 10, k >= 15
+64 words, a = 3: no five-antipower for any k = 5 mod 10, k >= 15
+64 words, a = 4: no five-antipower for any k = 5 mod 10, k >= 15
+control: one more zero at the end of the word for k = 0 mod 10 gives a five-antipower, as it should

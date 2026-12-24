@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Engbers, Galvin and Smyth (2024) for the conjecture."
+title: "Reciprocals of thinned exponential series: the case of an even first gap"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. Let A be a set of odd and B a set of even positive integers, 1 in A, and let
+  the smallest positive integer outside A and B exist and be even. Then every coefficient of the reciprocal of
+  1 - sum_A x^a/a! + sum_B x^b/b! is at least the coefficient of exp(x). This proves Conjecture 1.7 of J. Engbers, D. Galvin
+  and C. Smyth. The proof is computer-assisted.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/thinned-exponential-reciprocals"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/thinned-exponential-reciprocals"
+license: Apache-2.0
+keywords:
+  - exponential series
+  - reciprocal power series
+  - nonnegative coefficients
+  - computer-assisted proof
+references:
+  - type: article
+    authors:
+      - family-names: Engbers
+        given-names: "J."
+      - family-names: Galvin
+        given-names: "D."
+      - family-names: Smyth
+        given-names: "C."
+    title: "Reciprocals of thinned exponential series"
+    journal: "Australasian Journal of Combinatorics"
+    volume: 89
+    year: 2024
+    start: 61
+    end: 96
+    url: "https://arxiv.org/abs/2303.14057"

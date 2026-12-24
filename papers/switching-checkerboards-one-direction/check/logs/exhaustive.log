@@ -1,0 +1,11 @@
+4 x 4 search: 588 matrices M with (i), 348735 pairs; (ii) holds for 587, some start fails for 0 of them; (ii) fails for 1, all starts succeed for 0 of them
+   T = 111/101/111: 254 of 256 starts reach the target
+4 x 4 table: 588 matrices M with (i), 348735 pairs; (ii) holds for 587, some start fails for 0 of them; (ii) fails for 1, all starts succeed for 0 of them
+   T = 111/101/111: 254 of 256 starts reach the target
+4 x 5 search: 6160 matrices M with (i), 13583920 pairs; (ii) holds for 6115, some start fails for 0 of them; (ii) fails for 45, all starts succeed for 40 of them
+   T = 0111/1101/0111: 256 of 256 starts reach the target
+4 x 5 table: 6160 matrices M with (i), 13583920 pairs; (ii) holds for 6115, some start fails for 0 of them; (ii) fails for 45, all starts succeed for 40 of them
+   T = 0111/1101/0111: 256 of 256 starts reach the target
+4 x 6 table: 71243 matrices M with (i), 577938905 pairs; (ii) holds for 70069, some start fails for 0 of them; (ii) fails for 1174, all starts succeed for 1130 of them
+   T = 12221/12121/12221: 4094 of 4096 starts reach the target
+5 x 5 table: 148798 matrices M with (i), 1628788160 pairs; (ii) holds for 144841, some start fails for 0 of them; (ii) fails for 3957, all starts succeed for 3892 of them

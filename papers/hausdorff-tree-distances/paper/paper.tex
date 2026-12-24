@@ -1,0 +1,345 @@
+\documentclass[10pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Haus}{d_{\mathrm{Haus}}}
+\newcommand{\dQ}{d_{\mathrm Q}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\NP}{\mathrm{NP}}
+\newcommand{\coNP}{\mathrm{coNP}}
+\newcommand{\Fp}{\mathbb F_p}
+
+\title[Hausdorff triplet and quartet distances]{Hausdorff triplet and quartet distances between partially resolved trees are NP-hard}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/hausdorff-tree-distances}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+A partially resolved phylogenetic tree stands for the set of all its full refinements. Bansal, Dong and Fern\'andez-Baca (2011) asked whether the Hausdorff distance between two such sets, for the triplet or the quartet distance, can be computed in polynomial time, and suspected NP-hardness. We prove that both distances are NP-hard to compute. Deciding ``distance at least $t$'' is NP-complete already if one tree is binary and the other has a single unresolved node, and ``distance at most $t$'' is coNP-hard. The general problem lies in $\Sigma_2^p$. Whether it is complete for this class stays open. In the restricted case the Hausdorff distance is the distance to the \emph{farthest} refinement. Hardness of the \emph{nearest} refinement is a consequence of known work: for the trees used here it is the median tree problem, which Lafond and Scornavacca proved NP-hard in 2017. The step that we did not find in print is an exact balancing by a finite group, which turns nearest into farthest. The proof is self-contained, by reduction from Feedback Arc Set. These are worst-case statements. They do not say that instances from real data are difficult.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:results}
+\subsection*{The question} In the discussion of \cite[p.~29]{BDF} Mukul Bansal, Jianrong Dong and David Fern\'andez-Baca write: ``Another natural question is whether or not the Hausdorff triplet (quartet) distance between two partially-resolved trees can be computed in polynomial time.'' The next sentence begins: ``While we suspect that the problem is NP hard''. We confirm this suspicion for both distances (Theorem~\ref{main}).
+
+\subsection*{What was known} \emph{Nearest refinement.} Manuel Lafond and Celine Scornavacca \cite[Theorem 11]{LS} proved that it is NP-hard to find a median tree for a list of binary trees under the triplet distance. Lemma~\ref{grouped} below writes this problem as a nearest refinement problem for a single pair of trees. So hardness of the nearest refinement follows from their theorem. We claim no novelty for it.
+
+\emph{Orders.} For a total order against a partial order, under the Kendall tau distance, Brandenburg, Glei\ss ner and Hofmeier \cite{BGH} proved that the nearest version is NP-complete (Theorem 2) and that ``Hausdorff distance at most $k$'' is coNP-complete (Theorem 3). This is the closest published pattern that we found. They pass from nearest to farthest by reversing the total order. A triplet has three resolutions and no reversal, so trees need another idea.
+
+\emph{The two tools.} Reading an order of the vertices of a digraph from the path between the root and a special leaf goes back to Bryant \cite{Br} and Wu \cite{Wu}, according to van Iersel, Kelk and Mnich \cite[p.~11]{IKM}, who use it too. Byrka, Guillemot and Jansson \cite[Theorem 5]{BGJ} make copies of the labels and balance them with an algebraic construction. They build on work of Ailon and Alon. Their balance is approximate, and their triplets need not come from one tree.
+
+\subsection*{What is new, as far as we found} The answer to the question for both distances, already with one binary tree and one unresolved node; the exact balancing inside one tree that turns nearest into farthest (Lemma~\ref{balance} and Proposition~\ref{flip}); and a complete proof from Feedback Arc Set that treats the nearest and the farthest refinement together. For triplets, balancing and \cite[Theorem 11]{LS} already give the answer (end of Section~\ref{sec:balance}). We found no earlier proof of the hardness of the Hausdorff distances (see Section~\ref{sec:prior}).
+
+\subsection*{Status} The proof is by hand. One AI referee checked the notes behind this paper, and a second one checked the present text. Neither found an error in the proof. Nothing has been checked in Lean or another proof assistant, there was no peer review, and no human expert has reviewed it.
+
+\subsection*{Definitions} We follow \cite[pp.~6--8]{BDF}. The leaves of a tree carry different labels. In a rooted tree each internal node has at least two children, and it is \emph{resolved} if it has exactly two. In an unrooted tree each internal node has degree at least three, and it is resolved if the degree is three. A tree is \emph{binary}, or fully resolved, if all its internal nodes are resolved. A \emph{full refinement} of $T$ is a binary tree from which $T$ arises by contracting internal edges, and $\F(T)$ is the set of all full refinements.
+
+A binary rooted tree displays for three leaves $a,b,c$ exactly one of $ab|c$, $ac|b$, $bc|a$. Here $ab|c$ means that the lowest common ancestor of $a$ and $b$ lies strictly below that of all three. We say that the tree \emph{pairs} $a$ and $b$. The \emph{triplet distance} $d(S,T)$ of two binary rooted trees with the same leaves is the number of three-element sets of leaves for which they display different triplets. For binary unrooted trees the \emph{quartet distance} $\dQ$ counts the four-element sets with different topologies $ab|cd$, $ac|bd$ or $ad|bc$. For arbitrary trees $T_1,T_2$ with the same leaves, the Hausdorff distance is
+\begin{equation}\label{haus}
+ \Haus(T_1,T_2)=\max\Bigl\{\max_{t_1\in\F(T_1)}\min_{t_2\in\F(T_2)}d(t_1,t_2),\ \max_{t_2\in\F(T_2)}\min_{t_1\in\F(T_1)}d(t_1,t_2)\Bigr\},
+\end{equation}
+and in the same way with $\dQ$. If $T_1=A$ is binary, then $\F(A)=\{A\}$. The first term of \eqref{haus} is then the distance from $A$ to the nearest refinement of $T_2=B$, the second is the distance to the farthest one, and
+\begin{equation}\label{far}
+ \Haus(A,B)=\max_{R\in\F(B)}d(A,R).
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.62cm,y=.62cm,thick]
+\tikzset{l/.style={below,font=\small,inner sep=2.5pt}}
+\newcommand{\cat}[5]{\begin{scope}[xshift=#1]
+ \draw (0,0)--(1.5,1.5)--(3,0) (.5,.5)--(1,0) (1,1)--(2,0);
+ \node[l] at (0,0){$#2$};\node[l] at (1,0){$#3$};\node[l] at (2,0){$#4$};\node[l] at (3,0){$#5$};\end{scope}}
+\cat{0cm}abcd \node at (1.5,2.1){$A$};
+\begin{scope}[xshift=3cm]\draw (0,0)--(1.5,1.5)--(3,0) (.5,.5)--(1,0) (1.5,1.5)--(2,0);\fill (1.5,1.5) circle(2.2pt);
+ \node[l] at (0,0){$a$};\node[l] at (1,0){$c$};\node[l] at (2,0){$b$};\node[l] at (3,0){$d$};\node at (1.5,2.1){$B$};\end{scope}
+\draw[thin,gray] (8.8,-.6)--(8.8,2.3);
+\cat{6.4cm}acbd \cat{9.4cm}acdb
+\begin{scope}[xshift=6.4cm]\node at (1.5,2.1){$R_1$};\end{scope}
+\begin{scope}[xshift=9.4cm]\node at (1.5,2.1){$R_2$};\end{scope}
+\begin{scope}[xshift=12.4cm]\draw (0,0)--(1.5,1.5)--(3,0) (.5,.5)--(1,0) (2.5,.5)--(2,0);
+ \node[l] at (0,0){$a$};\node[l] at (1,0){$c$};\node[l] at (2,0){$b$};\node[l] at (3,0){$d$};\node at (1.5,2.1){$R_3$};\end{scope}
+\end{tikzpicture}
+
+\medskip
+\begin{tabular}{l@{\qquad}cccc@{\qquad}c}
+\toprule
+tree& $\{a,b,c\}$& $\{a,b,d\}$& $\{a,c,d\}$& $\{b,c,d\}$& distance from $A$\\
+\midrule
+$A$& $ab|c$& $ab|d$& $ac|d$& $bc|d$\\
+$B$& $ac|b$& unresolved& $ac|d$& unresolved\\
+\midrule
+$R_1$& $\boldsymbol{ac|b}$& $ab|d$& $ac|d$& $bc|d$& $1$\\
+$R_2$& $\boldsymbol{ac|b}$& $\boldsymbol{ad|b}$& $ac|d$& $\boldsymbol{cd|b}$& $3$\\
+$R_3$& $\boldsymbol{ac|b}$& $\boldsymbol{bd|a}$& $ac|d$& $\boldsymbol{bd|c}$& $3$\\
+\bottomrule
+\end{tabular}
+\caption{An example that can be checked by hand. The binary tree $A$ and the tree $B$, whose root is unresolved. $B$ has the three full refinements $R_1,R_2,R_3$. Triplets that differ from those of $A$ are bold. The nearest refinement has distance $1$ and the farthest has distance $3$, so $\Haus(A,B)=\max\{1,3\}=3$.}\label{fig:example}
+\end{figure}
+
+\begin{theorem}\label{main}
+Consider pairs $(A,B)$ of trees with the same leaves, where $A$ is binary and $B$ has exactly one unresolved node, together with an integer $t$. The following holds for rooted trees with the triplet distance and for unrooted trees with the quartet distance.
+\begin{enumerate}
+\item[(a)] Deciding whether $\Haus(A,B)\ge t$ is $\NP$-complete, and deciding whether $\Haus(A,B)\le t$ is $\coNP$-complete.
+\item[(b)] Deciding whether $B$ has a full refinement at distance at most $t$ from $A$ is $\NP$-complete.
+\end{enumerate}
+\end{theorem}
+
+Part (b) is not new in substance. For triplets it is a consequence of \cite[Theorem 11]{LS} (Corollary~\ref{median}), and Lemma~\ref{new} transfers it to quartets. We include it because the same construction proves both parts.
+
+\begin{corollary}\label{general}
+For two arbitrary partially resolved trees, computing the Hausdorff triplet distance is $\NP$-hard, and so is computing the Hausdorff quartet distance. Deciding whether the distance is at least $t$ is $\NP$-hard and lies in $\Sigma_2^p$. Deciding whether it is at most $t$ is $\coNP$-hard and lies in $\Pi_2^p$.
+\end{corollary}
+\begin{proof}
+Hardness follows from Theorem~\ref{main}(a). By \eqref{haus}, the distance is at least $t$ if and only if there is a $t_1\in\F(T_1)$ with $d(t_1,t_2)\ge t$ for all $t_2\in\F(T_2)$, or the same holds with the two trees exchanged. Full refinements have polynomial size, and distances of binary trees can be computed in polynomial time by looking at all triplets or quartets. So this is a $\Sigma_2^p$ statement. The other claim is the complement.
+\end{proof}
+
+\emph{We leave open whether the general problem is $\Sigma_2^p$-complete, and whether it lies in $\NP$.} The result is about the worst case. It does not show that typical or real instances are difficult.
+
+\section{Grouped trees: the nearest refinement is the median tree}\label{sec:grouped}
+Let $R_1,\dots,R_k$ be binary rooted trees whose leaves are labelled by the same set $X$ of $n\ge3$ labels. Repetitions are allowed. Let $J$ be any binary rooted tree with the leaves $1,\dots,k$. We form two trees whose $kn$ leaves are the pairs $(i,x)$ with $1\le i\le k$ and $x\in X$.
+\begin{itemize}
+\item $A$ is \emph{grouped by copies}. Replace each leaf $i$ of $J$ by a copy of $R_i$ in which $x$ is renamed $(i,x)$.
+\item $B$ is \emph{grouped by labels}. For each $x\in X$ let $J_x$ be a copy of $J$ in which $i$ is renamed $(i,x)$. Attach the $n$ roots of the trees $J_x$ to a new common root.
+\end{itemize}
+$A$ is binary, and the root of $B$ is its only unresolved node. For a binary rooted tree $M$ with leaf set $X$ let $B_M$ be the tree that arises from $M$ if each leaf $x$ is replaced by $J_x$. A full refinement of $B$ keeps the binary subtrees $J_x$ and arranges their $n$ roots in a binary tree. So the full refinements of $B$ are exactly the trees $B_M$, each for one $M$. Figure~\ref{fig:grouped} shows an example.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.72cm,thick]
+\tikzset{l/.style={below,font=\small,inner sep=2.5pt}}
+\begin{scope}
+\draw (0,0)--(1,1)--(2,0) (.5,.5)--(1,0) (3,0)--(4,1)--(5,0) (3.5,.5)--(4,0) (1,1)--(2.5,2.2)--(4,1);
+\foreach \x/\t in {0/{x_1},1/{y_1},2/{z_1},3/{x_2},4/{z_2},5/{y_2}}{\node[l] at (\x,0){$\t$};}
+\node[left] at (.85,1.15){$R_1$};\node[right] at (4.15,1.15){$R_2$};\node at (2.5,2.75){$A$: by copies};
+\end{scope}
+\begin{scope}[xshift=6.6cm]
+\draw (0,0)--(.5,.6)--(1,0) (2,0)--(2.5,.6)--(3,0) (4,0)--(4.5,.6)--(5,0) (.5,.6)--(2.5,2.2)--(4.5,.6) (2.5,.6)--(2.5,2.2);
+\fill (2.5,2.2) circle(2.2pt);
+\foreach \x/\t in {0/{x_1},1/{x_2},2/{y_1},3/{y_2},4/{z_1},5/{z_2}}{\node[l] at (\x,0){$\t$};}
+\node at (2.5,2.75){$B$: by labels};
+\end{scope}
+\end{tikzpicture}
+\caption{Grouped trees for $R_1=((x,y),z)$ and $R_2=((x,z),y)$, with $x_i$ for $(i,x)$. Here $n=3$ and $k=2$, so the constant in Lemma~\ref{grouped} is $6\cdot24/9=16$. The distances from $A$ to $B_M$ are $17$ for $M=R_1$ and $M=R_2$, and $18$ for $M=((y,z),x)$.}\label{fig:grouped}
+\end{figure}
+
+\begin{lemma}\label{grouped}
+For every binary rooted tree $M$ with leaf set $X$,
+\[
+ d(A,B_M)=\frac{(k^3-k)(n^3-n)}9+\sum_{i=1}^kd(R_i,M).
+\]
+\end{lemma}
+\begin{proof}
+We divide the triplets of leaves according to their labels.
+
+\emph{Three different labels $x,y,w$.} There are $k^3$ such triplets, one for each choice of the three copies. In all of them $B_M$ pairs the two labels that $M$ pairs.
+\begin{itemize}
+\item All three leaves in one copy $i$. Then $A$ behaves like $R_i$. Over all label sets these triplets contribute $\sum_id(R_i,M)$.
+\item Exactly two leaves in one copy. Then $A$ pairs these two. Each of the three pairs of labels is in one copy for $k(k-1)$ choices, and $B_M$ agrees for one of the three pairs. This gives $2k(k-1)$ differences.
+\item Three different copies. Then $A$ pairs the two leaves whose copies are paired in $J$. A set of three copies can be assigned to $x,y,w$ in six ways, and each pair of labels gets the paired copies in two of them. So four of the six triplets differ. This gives $4\binom k3$ differences.
+\end{itemize}
+The last two items give $2k(k-1)+\frac23k(k-1)(k-2)=\frac23(k^3-k)$ for each of the $\binom n3$ label sets.
+
+\emph{Two leaves with label $x$ and one with label $y\ne x$.} Let them be $(i,x),(j,x),(l,y)$ with $i\ne j$. Then $B_M$ pairs the two leaves with label $x$. If $l=i$ or $l=j$, then $A$ pairs the two leaves in the same copy, so the triplets differ. There are $k(k-1)$ such cases. If $l\ne i,j$, then $A$ agrees with $B_M$ if and only if $J$ pairs $i$ and $j$. For each set of three copies this holds for one of the three choices of $l$. This gives $2\binom k3$ differences. Together these are $k(k-1)+\frac13k(k-1)(k-2)=\frac13(k^3-k)$ for each of the $n(n-1)$ ordered pairs $(x,y)$.
+
+\emph{Three leaves with the same label.} Both trees behave like $J$, and there is no difference.
+
+So the terms that do not depend on the $R_i$ and $M$ add up to
+\[
+ \frac{k^3-k}3\Bigl(2\binom n3+n(n-1)\Bigr)=\frac{k^3-k}3\cdot\frac{n(n-1)(n+1)}3. \qedhere
+\]
+\end{proof}
+
+A \emph{median tree} of $R_1,\dots,R_k$ is a binary tree $M$ that minimises $\sum_id(R_i,M)$. Lafond and Scornavacca look for a binary tree $M$ that maximises the number of triplets which $M$ shares with the trees $R_i$, summed over $i$. For binary $R_i$ this number is $k\binom n3-\sum_id(R_i,M)$, so this is the same problem. The trees in their proof are binary.
+
+\begin{corollary}\label{median}
+The full refinements of $B$ that are nearest to $A$ are the trees $B_M$ for the median trees $M$ of $R_1,\dots,R_k$. Hence for triplets the $\NP$-hardness in Theorem~\ref{main}(b) is a consequence of \cite[Theorem 11]{LS}.
+\end{corollary}
+
+We did not find this remark in print. By Lemma~\ref{grouped} the farthest refinement belongs to a tree that \emph{maximises} the sum of the distances, and \cite{LS} does not treat this.
+
+\section{Balancing: from nearest to farthest}\label{sec:balance}
+Let $p\ge3$ be a prime, $q=p+1$ and $L=q(q-1)(q-2)=p^3-p$. Let $Y=\Fp\cup\{\infty\}$, a set of $q$ labels. We use a standard fact.
+
+\begin{lemma}\label{pgl}
+The maps $x\mapsto\frac{\alpha x+\beta}{\gamma x+\delta}$ with $\alpha,\beta,\gamma,\delta\in\Fp$ and $\alpha\delta-\beta\gamma\ne0$ form a group $G$ of $L$ permutations of $Y$. For any two ordered triples of different elements of $Y$, exactly one $g\in G$ maps the first to the second.
+\end{lemma}
+\begin{proof}
+With the usual rules for $\infty$ these maps are permutations, and composition corresponds to the product of matrices. So they form a group. For different $r,s,t$ the map $x\mapsto\frac{(x-s)(t-r)}{(x-r)(t-s)}$ sends $r,s,t$ to $\infty,0,1$. If one of $r,s,t$ is $\infty$, the two factors that contain it are omitted. A map in $G$ that fixes $\infty$ has the form $x\mapsto\alpha x+\beta$, and if it also fixes $0$ and $1$ it is the identity. This gives existence and uniqueness. Hence $|G|$ is the number of ordered triples of different elements, which is $L$.
+\end{proof}
+
+We obtain the list $G$ in polynomial time from all $p^4$ quadruples. For a tree $R$ with leaf set $Y$ let $gR$ be the tree in which each label $x$ is replaced by $g(x)$.
+
+\begin{lemma}\label{balance}
+For any two binary rooted trees $R,M$ with leaf set $Y$ we have
+\[
+ \sum_{g\in G}d(gR,M)=\frac23L\binom q3=\frac{L^2}9 .
+\]
+\end{lemma}
+\begin{proof}
+Let $M$ display $xy|w$. The tree $gR$ displays $xy|w$ if and only if $R$ pairs $g^{-1}(x)$ and $g^{-1}(y)$ among $g^{-1}(x),g^{-1}(y),g^{-1}(w)$. When $g$ runs through $G$, this ordered triple runs once through all ordered triples of different elements, by Lemma~\ref{pgl}. For each three-element set, two of its six orders have the paired elements in the first two places. So exactly $\frac L3$ of the trees $gR$ agree with $M$ on $\{x,y,w\}$, and $\frac23L$ differ. Finally $\binom q3=\frac L6$.
+\end{proof}
+
+So the list of all $gR$ has the same total distance to every tree. If one takes $R$ itself out of this list, the total distance of the others is a constant \emph{minus} $d(R,M)$. This is the step from nearest to farthest.
+
+\begin{proposition}\label{flip}
+Let $R_1,\dots,R_k$ be binary rooted trees with the same leaf set $X$ of $n\ge3$ labels. In polynomial time one can construct a list $\mathcal P$ of binary rooted trees with a common leaf set $Y\supseteq X$, and a number $c$, such that
+\[
+ \max_{M'}\sum_{R\in\mathcal P}d(R,M')=c-\min_M\sum_{i=1}^kd(R_i,M),
+\]
+where $M'$ and $M$ run through the binary rooted trees with leaf set $Y$ and $X$.
+\end{proposition}
+\begin{proof}
+Let $p\ge3$ be the smallest prime with $p+1\ge n$. By Bertrand's postulate $p<2n$. Let $Y$ be as above, and choose $X\subseteq Y$ in any way. For a tree $M$ with leaf set $X$ let $M^+$ be the tree with leaf set $Y$ that arises by attaching the labels in $Y\setminus X$ one after another, in a fixed order, above the root. Let $\mathcal P$ be the list of all $gR_i^+$ with $1\le i\le k$ and $g\in G$, $g\ne1$. By Lemma~\ref{balance}, $\sum_{R\in\mathcal P}d(R,M')=\frac{kL^2}9-\sum_id(R_i^+,M')$.
+
+So we take $c=\frac{kL^2}9$. It remains to see that $\min_{M'}\sum_id(R_i^+,M')=\min_M\sum_id(R_i,M)$. A triplet with a label outside $X$ has the same topology in $M^+$ and all $R_i^+$. So $M'=M^+$ gives the same value as $M$. Conversely, restricting $M'$ to $X$ does not increase any of the distances.
+\end{proof}
+
+Together with Lemma~\ref{grouped}, Proposition~\ref{flip} reduces the median tree problem to the farthest refinement of a single pair. With \cite[Theorem 11]{LS} this already proves Theorem~\ref{main} for triplets. The published proof of that theorem is a sketch: its authors ``give the main idea'' \cite[p.~28:14]{LS} and ``omit the details'' \cite[p.~28:15]{LS}. We therefore give a direct proof that does not depend on it.
+
+\section{Complete proof for triplets}\label{sec:triplets}
+We start from \textsc{Feedback Arc Set}: given a digraph $D=(V,E)$ and an integer $\kappa$, are there at most $\kappa$ arcs whose removal leaves an acyclic digraph? This is $\NP$-complete \cite{Karp}. We may assume that $D$ has no loops, since they belong to every solution, and no parallel arcs, and that $0\le\kappa\le|E|$. Arcs in both directions between two vertices are allowed. Let $m=|E|$, and let $b(D)$ be the smallest number of arcs whose removal leaves an acyclic digraph. An arc $u\to v$ is \emph{backward} in a linear order of $V$ if $v$ comes before $u$. Then $b(D)$ is the smallest number of backward arcs in a linear order of $V$. Indeed, removing the backward arcs leaves an acyclic digraph, and an acyclic digraph has an order without backward arcs.
+
+\subsection*{Scores} Let $z\notin V$, and let $M$ be a binary rooted tree whose leaf set contains $V\cup\{z\}$. Its \emph{score} is
+\[
+ s_D(M)=\#\{u\to v:\ M\text{ displays }zu|v\}-\#\{u\to v:\ M\text{ displays }zv|u\}.
+\]
+Arcs $u\to v$ for which $M$ displays $uv|z$ do not count.
+
+\begin{lemma}\label{score}
+Let $Y$ be a set that contains $V\cup\{z\}$. Over all binary rooted trees $M$ with leaf set $Y$, the largest score is $m-2b(D)$ and the smallest is $-(m-2b(D))$.
+\end{lemma}
+\begin{proof}
+For $u\in V$ let $h(u)$ be the depth of the lowest common ancestor of $z$ and $u$. These ancestors all lie on the path from the root to $z$. So $M$ displays $zu|v$ if $h(u)>h(v)$, it displays $zv|u$ if $h(v)>h(u)$, and it displays $uv|z$ if $h(u)=h(v)$. An arc $u\to v$ counts $+1$, $-1$ and $0$ in these cases.
+
+Arrange $V$ by decreasing $h$, and put vertices with the same $h$ in random order, uniformly and independently for each value. In the resulting linear order count $+1$ for each forward arc and $-1$ for each backward arc. An arc with $h(u)\ne h(v)$ counts as before, and an arc with $h(u)=h(v)$ has expected value $0$. So the expected value of the sum is $s_D(M)$, and there are linear orders with a sum at least $s_D(M)$ and at most $s_D(M)$. A linear order with $\beta$ backward arcs has the sum $m-2\beta$, where $\beta\ge b(D)$. The reversed order has $m-\beta$ backward arcs, so also $m-\beta\ge b(D)$. Hence $|s_D(M)|\le m-2b(D)$.
+
+Conversely, let $v_1,v_2,\dots$ be a linear order of $V$ with $\beta$ backward arcs. The caterpillar $(((z,v_1),v_2),\dots)$, with the other elements of $Y$ attached above in any order, has the score $m-2\beta$. An order with $\beta=b(D)$ and its reversed order give the two extreme values.
+\end{proof}
+
+\subsection*{The construction} Let $p$ be the smallest prime with $p\ge\max\{3,|V|\}$. By Bertrand's postulate $p<2\max\{3,|V|\}$. Let $q$, $L$, $Y$ and $G$ be as in Section~\ref{sec:balance}. Choose different elements of $Y$ as names for $z$ and the vertices of $D$. The other elements of $Y$ are not used in the score. Let $R=((((r_1,r_2),r_3),r_4),\dots,r_q)$ be a caterpillar with leaf set $Y$.
+
+For each arc $e=(u\to v)$ let $g_e\in G$ be the map with $g_e(r_1)=z$, $g_e(r_2)=u$, $g_e(r_3)=v$. Different arcs have different $g_e$. The tree $g_eR$ contains the subtree $((z,u),v)$. Let $R_e$ be the tree in which it is replaced by $((z,v),u)$. Let $\mathcal P_D$ be the list of the $L$ trees $gR$, $g\in G$, in which $g_eR$ is replaced by $R_e$ for each arc $e$.
+
+The trees $g_eR$ and $R_e$ differ only in the triplet $\{z,u,v\}$, since a triplet with a leaf outside this subtree is not affected. The first displays $zu|v$ and the second $zv|u$. So
+\[
+ d(R_e,M)-d(g_eR,M)=\begin{cases}1&\text{if }M\text{ displays }zu|v,\\-1&\text{if }M\text{ displays }zv|u,\\0&\text{if }M\text{ displays }uv|z.\end{cases}
+\]
+Summing over all arcs and using Lemma~\ref{balance} we get $\sum_{R'\in\mathcal P_D}d(R',M)=\frac{L^2}9+s_D(M)$. Now let $A$ and $B$ be the grouped trees of Section~\ref{sec:grouped} for the list $\mathcal P_D$, with $k=L$, $n=q$ and any fixed $J$. Put
+\begin{equation}\label{C}
+ C=\frac{(L^3-L)(q^3-q)+L^2}9 .
+\end{equation}
+
+\begin{proposition}\label{values}
+For every binary rooted tree $M$ with leaf set $Y$ we have $d(A,B_M)=C+s_D(M)$. Consequently
+\[
+ \max_{R\in\F(B)}d(A,R)=C+m-2b(D),\qquad\min_{R\in\F(B)}d(A,R)=C-m+2b(D).
+\]
+\end{proposition}
+\begin{proof}
+The first statement follows from Lemma~\ref{grouped} and the sum just computed. The second follows with Lemma~\ref{score}.
+\end{proof}
+
+For example, if $D$ is a directed triangle, then $p=3$, $q=4$, $L=24$ and $C=92\,064$. The trees have $96$ leaves. With $m=3$ and $b=1$ the farthest of the $15$ refinements has distance $92\,065$ and the nearest $92\,063$.
+
+\begin{proof}[Proof of Theorem~\ref{main} for triplets]
+A full refinement $R$ of $B$ with $d(A,R)\ge t$, or with $d(A,R)\le t$, is a certificate that can be checked in polynomial time. By \eqref{far}, the first problem in (a) and the problem in (b) lie in $\NP$. The trees $A$ and $B$ have $qL=O(|V|^4)$ leaves and are constructed in polynomial time, together with the number $C$. By \eqref{far} and Proposition~\ref{values},
+\[
+ \Haus(A,B)\ge C+m-2\kappa\iff b(D)\le\kappa\iff\min_{R\in\F(B)}d(A,R)\le C-m+2\kappa .
+\]
+This reduces \textsc{Feedback Arc Set} to both problems. The second problem in (a) is the complement of the first, with $t+1$ in place of $t$.
+\end{proof}
+
+\section{Quartets}\label{sec:quartets}
+Let $T$ be a rooted tree with leaf set $X$, $|X|=N\ge3$, and let $W$ be a binary rooted tree with $s$ new leaves, $s\ge1$. Let $T^W$ be the unrooted tree that arises if we join the root of $T$ and the root of $W$ by an edge and forget the directions. If $s=1$, then $W$ is a single leaf.
+
+If $T$ is binary, then $T^W$ is binary, since the two old roots now have degree three. If the root of $B$ is its only unresolved node and has $r\ge3$ children, then this node has degree $r+1\ge4$ in $B^W$ and is the only unresolved node there. In a full refinement of $B^W$ it is replaced by an unrooted binary tree that connects $r+1$ branches. Orient this tree away from the branch $W$. Then it is a binary rooted tree on the $r$ other branches, and each such tree occurs once. So
+\begin{equation}\label{same}
+ \F(B^W)=\{R^W:R\in\F(B)\}.
+\end{equation}
+
+\begin{lemma}\label{new}
+Let $S,T$ be binary rooted trees with the same $N$ leaves. Then
+\[
+ \dQ(S^W,T^W)=s\cdot d(S,T)+e\qquad\text{with}\quad0\le e\le\binom N4 .
+\]
+\end{lemma}
+\begin{proof}
+There are five kinds of quartets, by the number of new leaves.
+\begin{itemize}
+\item \emph{No new leaf}: $\binom N4$ quartets. Let $e$ be the number of those that differ.
+\item \emph{One new leaf $w$ and old leaves $a,b,c$}: $s\binom N3$ quartets. From $w$ one enters $S$ through its root. So $S^W$ displays $wa|bc$ if and only if $S$ displays $bc|a$, and the same holds for $T$. The quartet differs if and only if the triplet $\{a,b,c\}$ differs. This gives $s\cdot d(S,T)$ differences.
+\item \emph{Two new leaves $w,w'$ and old leaves $a,b$}: $\binom s2\binom N2$ quartets. The edge between the two roots separates $w,w'$ from $a,b$. Both trees display $ww'|ab$.
+\item \emph{Three new leaves and one old}: $\binom s3N$ quartets. By the same argument as for one new leaf, the topology is determined by the triplet of new leaves in $W$. It is the same in both trees.
+\item \emph{Four new leaves}: $\binom s4$ quartets. The topology is the one in $W$, in both trees.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for quartets]
+Membership in $\NP$ and $\coNP$ is seen as before. Let $A,B$ be rooted trees with $N$ leaves, $A$ binary and the root of $B$ its only unresolved node. Take $s=\binom N4+1$ and any $W$ with $s$ leaves. Let $R\in\F(B)$ and let $t\ge0$ be an integer. By Lemma~\ref{new},
+\begin{align*}
+ d(A,R)\ge t&\ \Longrightarrow\ \dQ(A^W,R^W)\ge st,\\
+ d(A,R)\le t-1&\ \Longrightarrow\ \dQ(A^W,R^W)\le s(t-1)+(s-1)<st.
+\end{align*}
+With \eqref{same} it follows that
+\begin{align*}
+ \max_{Q\in\F(B^W)}\dQ(A^W,Q)\ge st&\iff\max_{R\in\F(B)}d(A,R)\ge t,\\
+ \min_{Q\in\F(B^W)}\dQ(A^W,Q)\le st+s-1&\iff\min_{R\in\F(B)}d(A,R)\le t .
+\end{align*}
+For the second line use the implications with $t+1$ in place of $t$. So the restricted triplet problems, which are hard by Section~\ref{sec:triplets}, reduce to the quartet problems. The new trees have $N+\binom N4+1$ leaves, which is polynomial in $N$. For the trees of Section~\ref{sec:triplets} this is $O(|V|^{16})$.
+\end{proof}
+
+\section{Remarks and open questions}\label{sec:remarks}
+\emph{Size and approximation.} For $|V|=3$ the proof gives rooted trees with $96$ leaves, for $|V|=5$ with $720$ leaves. For $|V|=3$ the quartet version has $3\,322\,057$ leaves. The reduction is of theoretical use only. The number $m-2b(D)$ is tiny compared with $C$, so the proof says nothing about approximation. It does not affect the approximation results under a density condition in \cite[Section 6]{BDF}.
+
+\emph{Degree.} A single unresolved root with $r$ children has $1\cdot3\cdot5\cdots(2r-3)$ full refinements. For bounded $r$ one can try all of them in polynomial time.
+
+\emph{A second proof for the median tree.} By Section~\ref{sec:triplets} the minimum of $\sum_{R'\in\mathcal P_D}d(R',M)$ over $M$ is $\frac{L^2}9-m+2b(D)$. So that section also contains a complete proof of \cite[Theorem 11]{LS}, different from the one sketched there. The result is due to Lafond and Scornavacca. If one wants a set of trees and not a list, one can take $p\ge5$. Then the trees in $\mathcal P_D$ are all different: two equal caterpillars agree in the positions $4,\dots,q$, which are at least three, and by Lemma~\ref{pgl} they belong to the same $g$.
+
+\emph{Open questions.} Is ``$\Haus(T_1,T_2)\ge t$'' complete for $\Sigma_2^p$ if both trees may be unresolved, or is it in $\NP$? What is the complexity if all degrees are bounded, but many nodes may be unresolved? What if $B$ is a star, so that by \eqref{far} one looks for the binary tree that is farthest from a given binary tree? How well can the distances be approximated without a density condition?
+
+\section{How it was checked}\label{sec:check}
+The proof does not use a computer. The first AI referee checked the notes line by line and with separate programs. Its additions are included: the classes of the general problem, the nearest refinement, and the inequalities for quartets. When the present text was written by another AI session, all steps were derived again. The formula for the constant in Lemma~\ref{grouped} was added then. A second AI referee checked the present text line by line and with separate programs, which are not in the repository. It found no error in the proof. Its corrections to numbers, wording and credits are included.
+
+The programs in the repository build the actual trees and count all triplets or quartets. They cover Figure~\ref{fig:example}; Lemma~\ref{grouped} for $33$ random lists; the group for $p\le7$, the balance for $p=3,5$ and Proposition~\ref{flip} for four random lists; Proposition~\ref{values} with all refinements, for all $64$ digraphs on three vertices and for six digraphs on five vertices (there only $A$ is built, and the trees $B_M$ are compared with it by label classes); and Section~\ref{sec:quartets} for $21$ random pairs with $4$ to $6$ leaves and for the trees in Figure~\ref{fig:grouped}, with $s=\binom N4+1$. The first referee's own programs are included. They also count the quartets for $96$ old leaves, but with only $5$ new ones. The full quartet instance was not built.
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+Besides the works named in Section~\ref{sec:results} the following are related.
+
+\emph{Rankings.} For two partial rankings, that is, ordered lists of buckets, the Hausdorff version of Kendall's tau has a simple formula, see \cite[pp.~5, 17--18]{BDF}, given there after Critchlow and after Fagin and others, and \cite[Theorem 1]{BGH}. By \cite[Theorem 6]{BGH}, the aggregation problem for partial orders under the Hausdorff distance lies in $\Sigma_2^p$, with the same kind of argument as in Corollary~\ref{general}.
+
+\emph{Quartets and grouping.} Theorem 4 of \cite{LS} is the quartet version of the median tree result. Rabiee and Mirarab \cite{RM} look for the tree with the largest quartet score against a set of gene trees among those compatible with a constraint tree. With a constraint tree on all leaves and one gene tree this is a nearest refinement problem. Rabiee, Sayyari and Mirarab \cite[p.~4 of the preprint]{RSM} attach all individuals of a species to one leaf of the species tree, following Allman and others. The tree $B$ has the same kind of grouping.
+
+\emph{Arbitrary sets of triplets.} Finding a tree that agrees with as many triplets as possible from an arbitrary set is NP-hard \cite{Br,Wu,BGJ}. Such a set need not come from one binary tree, so this alone does not give Theorem~\ref{main}.
+
+\emph{The searches.} We searched on 22 December 2026, during the work and then in a separate audit by another AI session. The searches covered arXiv, DataCite, Zenodo, Crossref, OpenCitations, zbMATH Open, works that cite \cite{BDF} and \cite{LS}, and public lists of open problems and of AI-assisted results. \emph{We found no earlier proof that the Hausdorff triplet or quartet distance is NP-hard. The searches have limits.} GitHub was covered only by a few targeted reads, most citing works were screened by title only, and one citation index did not answer. Work that is not indexed or uses other terms can be missed.
+
+\emph{Cited second-hand.} We have not read Bryant's thesis \cite{Br} and Wu's paper \cite{Wu}. What we say about them is taken from \cite{IKM} and \cite{BGJ}. The works of Ailon and Alon, Critchlow, Fagin and others, and Allman and others are mentioned only after the papers that we cite with them. Karp's paper \cite{Karp} is cited for a standard fact and was not opened. There is a journal version of \cite{LS} (Theoret. Comput. Sci. \textbf{769} (2019), 1--17). We have not read it and do not know whether it contains a fuller proof of Theorem 11. Of \cite{BGH} and \cite{BGJ} we have read the report and the conference version, not the journal versions.
+
+\subsection*{Use of AI} GPT-6.3 Astra (OpenAI) produced the proof and the first programs. Claude models (Anthropic) did the refereeing, the prior-work audit and the writing.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BDF} M. S. Bansal, J. Dong, D. Fern\'andez-Baca, \emph{Comparing and aggregating partially resolved trees}, Theoret. Comput. Sci. \textbf{412} (2011), 6634--6652, \href{https://doi.org/10.1016/j.tcs.2011.08.027}{doi:10.1016/j.tcs.2011.08.027}, arXiv:0906.5089. Quotations and page numbers refer to the authors' \href{https://compbio.engr.uconn.edu/wp-content/uploads/sites/2447/2018/05/BDF_PartiallyResolvedTrees_TCS.pdf}{manuscript of the journal version}.
+\bibitem{BGH} F. J. Brandenburg, A. Glei\ss ner, A. Hofmeier, \emph{Comparing and aggregating partial orders with Kendall tau distances}, Technical Report MIP-1102, University of Passau, 2011. Journal version: Discrete Math. Algorithms Appl. \textbf{5} (2013), 1360003, \href{https://doi.org/10.1142/S1793830913600033}{doi:10.1142/S1793830913600033}. Theorem numbers refer to the report: Theorems 1 and 2 are on p.~8, Theorem 3 on p.~15, Theorem 6 on p.~19.
+\bibitem{Br} D. Bryant, \emph{Building trees, hunting for trees, and comparing trees: theory and methods in phylogenetic analysis}, PhD thesis, University of Canterbury, 1997. Cited second-hand.
+\bibitem{BGJ} J. Byrka, S. Guillemot, J. Jansson, \emph{New results on optimizing rooted triplets consistency}, Discrete Appl. Math. \textbf{158} (2010), 1136--1147, \href{https://doi.org/10.1016/j.dam.2010.03.004}{doi:10.1016/j.dam.2010.03.004}. The theorem number refers to the conference version, ISAAC 2008, \href{https://doi.org/10.1007/978-3-540-92182-0_44}{doi:10.1007/978-3-540-92182-0\_44}, p.~9 of the authors' manuscript.
+\bibitem{IKM} L. van Iersel, S. Kelk, M. Mnich, \emph{Uniqueness, intractability and exact algorithms: reflections on level-$k$ phylogenetic networks}, J. Bioinform. Comput. Biol. \textbf{7} (2009), 597--623, arXiv:0712.2932. The page number refers to the preprint.
+\bibitem{Karp} R. M. Karp, \emph{Reducibility among combinatorial problems}, in: Complexity of Computer Computations, Plenum, 1972, 85--103, \href{https://doi.org/10.1007/978-1-4684-2001-2_9}{doi:10.1007/978-1-4684-2001-2\_9}. Not opened, cited for a standard fact.
+\bibitem{LS} M. Lafond, C. Scornavacca, \emph{On the weighted quartet consensus problem}, 28th Annual Symposium on Combinatorial Pattern Matching (CPM 2017), LIPIcs \textbf{78}, 28:1--28:18, \href{https://doi.org/10.4230/LIPIcs.CPM.2017.28}{doi:10.4230/LIPIcs.CPM.2017.28}, arXiv:1610.00505. Theorem 11 is on p.~28:15.
+\bibitem{RM} M. Rabiee, S. Mirarab, \emph{Forcing external constraints on tree inference using ASTRAL}, BMC Genomics \textbf{21} (2020), Suppl.~2, \href{https://doi.org/10.1186/s12864-020-6607-z}{doi:10.1186/s12864-020-6607-z}.
+\bibitem{RSM} M. Rabiee, E. Sayyari, S. Mirarab, \emph{Multi-allele species reconstruction using ASTRAL}, Mol. Phylogenet. Evol. \textbf{130} (2019), 286--296, \href{https://doi.org/10.1016/j.ympev.2018.10.033}{doi:10.1016/j.ympev.2018.10.033}, \href{https://doi.org/10.1101/439489}{preprint}.
+\bibitem{Wu} B. Y. Wu, \emph{Constructing the maximum consensus tree from rooted triples}, J. Comb. Optim. \textbf{8} (2004), 29--39, \href{https://doi.org/10.1023/B:JOCO.0000021936.04215.68}{doi:10.1023/B:JOCO.0000021936.04215.68}. Cited second-hand.
+\end{thebibliography}
+\end{document}

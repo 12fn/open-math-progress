@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Kociumaka, Radoszewski, Rytter and Waleń for the conjecture (2014) and for the upper half of the exponent (2016)."
+title: "Words with more than n^(3/2) inequivalent abelian squares"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/abelian-square-types"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/abelian-square-types"
+license: Apache-2.0
+keywords:
+  - combinatorics on words
+  - abelian squares
+  - sums and differences
+  - additive combinatorics
+references:
+  - type: conference-paper
+    authors:
+      - family-names: Kociumaka
+        given-names: Tomasz
+      - family-names: Radoszewski
+        given-names: Jakub
+      - family-names: Rytter
+        given-names: Wojciech
+      - family-names: Waleń
+        given-names: Tomasz
+    title: "Maximum number of distinct and nonequivalent nonstandard squares in a word"
+    collection-title: "Developments in Language Theory, DLT 2014, Lecture Notes in Computer Science 8633"
+    start: "215"
+    end: "226"
+    year: 2014
+    doi: "10.1007/978-3-319-09698-8_19"
+  - type: article
+    authors:
+      - family-names: Kociumaka
+        given-names: Tomasz
+      - family-names: Radoszewski
+        given-names: Jakub
+      - family-names: Rytter
+        given-names: Wojciech
+      - family-names: Waleń
+        given-names: Tomasz
+    title: "Maximum number of distinct and nonequivalent nonstandard squares in a word"
+    journal: "Theoretical Computer Science"
+    volume: 648
+    start: "84"
+    end: "95"
+    year: 2016
+    url: "https://arxiv.org/abs/1604.02238"
+  - type: article
+    authors:
+      - family-names: Fici
+        given-names: Gabriele
+      - family-names: Mignosi
+        given-names: Filippo
+      - family-names: Shallit
+        given-names: Jeffrey
+    title: "Abelian-square-rich words"
+    journal: "Theoretical Computer Science"
+    volume: 684
+    start: "29"
+    end: "42"
+    year: 2017
+    url: "https://arxiv.org/abs/1701.00948"

@@ -1,0 +1,483 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\w}[1]{\mathtt{#1}}
+
+\title[Powers and antipowers in binary words]{Thresholds for powers and antipowers\\ in binary words}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/antipower-thresholds}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $N(k,r)$ be the least length at which every binary word contains $k$ equal adjacent blocks or $r$ pairwise distinct adjacent blocks of one length.
+Samin Riasat's 2019 thesis conjectures $N(k,r)=(2r-4)k+O(1)$ for each fixed $r>2$. A short explicit word shows that this is false for every $r\ge6$, because
+$N(k,r)\ge\fl{r^2/4}k-\ce{r/2}+1$ for $k\ge r-1$. In fact the lower limit of $N(k,r)/k$ as $k\to\infty$ is at least
+$r^2-O(r^{3/2}\sqrt{\log r})$, and we give explicit slopes for $6\le r\le15$. The conjecture is true for $r=5$, where we prove $N(k,5)\le6k+18000$.
+We also show that the upper limit of $N(k,r)/k$ is at most $(r-1)(r-3)$ for every $r\ge6$, and that $N(k,k)$ grows at least like $k^3$.
+\end{abstract}
+\maketitle
+
+\section{A short counterexample}\label{sec:short}
+Words are binary, and a \emph{factor} is a contiguous subword. A \emph{$k$-power} is a word $X^k$ with $X$ nonempty. An \emph{$r$-antipower} is a word $X_1X_2\cdots X_r$ whose blocks $X_i$ have one common positive length
+and are pairwise distinct. For $k,r\ge2$ let $N(k,r)$ be the least $n$ such that every binary word of length $n$ has a factor that is a $k$-power or an $r$-antipower. It is finite, by a theorem of Fici, Restivo, Silva and Zamboni \cite{FRSZ}, who introduced antipowers.
+We say that a word \emph{avoids} both patterns if it has no such factor. An avoiding word of length $n$ gives $N(k,r)\ge n+1$, since its prefixes also avoid both patterns.
+
+Conjecture 6.3 of Riasat's thesis \cite[p.~28]{Riasat} reads: $N(k,r)=(2r-4)k+O(1)$ for fixed $r>2$.
+
+\begin{theorem}\label{short}
+Let $r\ge6$ and $k\ge r-1$. Put $p=\fl{r/2}$, $q=\ce{r/2}$ and
+\[
+ U=(0^{p-1}1)^{k-1}0^{p-1},\qquad W=U^q .
+\]
+Then $W$ contains no $k$-power and no $r$-antipower. Hence
+\begin{equation}\label{shortbound}
+ N(k,r)\ \ge\ q(pk-1)+1\ =\ \fl{r^2/4}\,k-\ce{r/2}+1 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The word $U$ has length $pk-1$ and follows a sequence of period $p$. Call the $q-1$ places where two copies of $U$ meet the \emph{joins}.
+
+\emph{No antipower.} Take $r$ adjacent blocks of one length. Each join lies strictly inside at most one block, so at most $q-1$ blocks contain letters from both sides of a join. Each of the other blocks, at least $r-(q-1)=p+1$ in number, lies inside one copy of $U$.
+Such a block is determined by its length and by its starting position modulo $p$ within the copy. There are $p$ possibilities for the latter, so two blocks are equal.
+
+\emph{No power.} Suppose that $X^k$ is a factor of $W$. The longest run of zeros in $W$ has length $2p-2<k$, so $X$ contains a $1$ and $X^k$ contains at least $k$ ones. One copy of $U$ contains only $k-1$ ones. So $X^k$ contains two consecutive ones on different sides of a join.
+Their distance is $2p-1$, whereas consecutive ones inside a copy have distance $p\ne2p-1$. In all of $W$ the distance $2p-1$ occurs exactly $q-1$ times. But in $X^k$ every distance between consecutive ones occurs at least $k-1$ times: a distance inside $X$ occurs $k$ times, and the
+distance from the last $1$ of one $X$ to the first $1$ of the next occurs $k-1$ times. Since $q-1<k-1$, this is impossible.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.335cm,y=.5cm]
+\foreach \a/\b in {11/16,26/31}{\fill[black!18] (\a,-.55) rectangle (\b,.55);}
+\foreach \c in {0,14,28}{
+ \foreach \i in {0,...,13}{
+  \pgfmathtruncatemacro{\m}{mod(\i,3)}
+  \ifnum\m=2 \node at (\c+\i+.5,0) {$\mathbf 1$};\else \node at (\c+\i+.5,0) {$0$};\fi}}
+\foreach \j in {14,28}{\draw[very thick] (\j,-1.05)--(\j,1.05);}
+\foreach \j in {6,11,16,21,26,31,36}{\draw (\j,-.55)--(\j,.55);}
+\draw (6,-.55)--(36,-.55) (6,.55)--(36,.55);
+\draw[decorate,decoration={brace,amplitude=3pt}] (11.5,1.15)--(16.5,1.15) node[midway,above=3pt]{\small $5$};
+\draw[decorate,decoration={brace,amplitude=3pt}] (2.5,1.15)--(5.5,1.15) node[midway,above=3pt]{\small $3$};
+\foreach \x/\t in {8.5/B_1,13.5/B_2,18.5/B_3,23.5/B_4,28.5/B_5,33.5/B_6}{\node[below] at (\x,-.95) {\small $\t$};}
+\end{tikzpicture}
+\caption{The word $W$ for $r=6$, $k=5$, with $U=(001)^400$ and $p=q=3$. Heavy lines are the joins. Consecutive ones have distance $3$, or $5$ across a join. Of the six blocks shown, two contain a join. The other four use only three starting positions modulo $3$, and $B_1=B_6$.}\label{fig:word}
+\end{figure}
+
+\begin{corollary}\label{false}
+Conjecture 6.3 of \cite{Riasat} is false for every fixed $r\ge6$. In fact $N(k,r)-(2r-4)k\to\infty$ as $k\to\infty$.
+\end{corollary}
+\begin{proof}
+We have $\fl{r^2/4}-(2r-4)=\fl{(r-4)^2/4}\ge1$.
+\end{proof}
+
+For $r=6$ the bound is $N(k,6)\ge9k-2$ for all $k\ge5$, against the conjectured $8k+O(1)$. For $r=4$ and $5$ the coefficients $\fl{r^2/4}$ and $2r-4$ agree.
+
+\begin{proposition}\label{extra}
+Let $r\ge6$ and $k\ge2\fl{r/2}$, for example $k\ge r$. Then $N(k,r)\ge\fl{r^2/4}\,k$. In particular $N(k,k)\ge k\fl{k^2/4}$ for $k\ge6$.
+\end{proposition}
+\begin{proof}
+Insert one additional $0$ at each join of $W$. The length becomes $q(pk-1)+(q-1)=pqk-1$. At most $q-1$ of $r$ adjacent blocks contain an inserted letter, and each other block lies in one copy of $U$, so again two are equal. The longest run of zeros has length $2p-1<k$, and the
+exceptional distance is now $2p\ne p$. The rest of the proof is unchanged.
+\end{proof}
+
+\section{Background and results}\label{sec:intro}
+\subsection*{What was known} The definitions and the finiteness of $N(k,r)$ are due to Fici et al.\ \cite{FRSZ}. Riasat's thesis \cite{Riasat} contains the conjecture, a table of values (Table A.1), the bound
+$N(k,r)\le r(kr-k+r)\binom r2$, and the exact value $N(k,3)=2k$ for $k\ge7$ (Theorem 1.3). The thesis credits the early conjectures, for $r=3$, $4$ and $5$ and in the general form $(2r-4)k+O(1)$, to unpublished observations of Jeffrey Shallit (Conjecture 1.1), and restates the general one as Conjecture 6.3.
+Fleischer, Riasat and Shallit \cite{FRS} proved
+\begin{equation}\label{frs}
+ N(k,r)\ge(2r-4)k\qquad(k\ge\max\{r-1,4\}),
+\end{equation}
+so the conjecture asked for a matching upper bound. Their word consists of $r-2$ long alternating pieces, and only a few blocks can meet the places where the pieces are joined. Theorem~\ref{short} uses the same principle with pieces of a longer period. For five blocks they proved $N(k,5)\ge6k+4$ for $k\ge14$, and $N(k,5)\ge6k+5$ if also $k\equiv5\pmod{10}$ \cite[Theorem 15]{FRS}. Daniel Liao \cite{Liao} deposited a computer-assisted proof that $N(k,4)=4k$ for $k\ge11$. We have not rerun it, and nothing here depends on it.
+On the diagonal, Burcroff \cite{Burcroff} proved $2k^2-2k\le N(k,k)\le(k^3-k^2+k)\binom k2$ for $k>3$ (Theorem 27 of the journal version; the lower bound is Theorem 5.1 of the preprint).
+
+\subsection*{Results}
+For $r\ge6$ put
+\[
+ s_r^-=\liminf_{k\to\infty}\frac{N(k,r)}k,\qquad s_r^+=\limsup_{k\to\infty}\frac{N(k,r)}k .
+\]
+\begin{enumerate}
+\item The conjecture is false for every fixed $r\ge6$ (Theorem~\ref{short} and Corollary~\ref{false}).
+\item The slope grows quadratically in $r$: we have $s_r^-\ge r^2-O(r^{3/2}\sqrt{\log r})$ as $r\to\infty$ (Theorem~\ref{large}). For $6\le r\le15$ Table~\ref{tab} gives explicit lower bounds for $s_r^-$.
+\item The conjecture is true for $r=5$. We prove $N(k,5)\le6k+18000$ for all $k\ge2$ (Theorem~\ref{five}). For four blocks the same method gives a proof by hand of $N(k,4)\le4k+4320$ (Theorem~\ref{four}), which for $k\ge11$ is weaker than Liao's result.
+\item For each $r\ge6$ we have $s_r^+\le(r-1)(r-3)$ (Theorem~\ref{upper}). With (2) this gives $s_r^\pm/r^2\to1$.
+\item On the diagonal, $N(k,k)\ge k\fl{k^2/4}$ for $k\ge6$ (Proposition~\ref{extra}), and $N(k,k)\ge k^3-O(k^{5/2}\sqrt{\log k})$ (Corollary~\ref{diag}).
+\end{enumerate}
+Together with Riasat's theorem for $r=3$, the conjecture is therefore true for $r=3,4,5$ and false for all larger $r$. In \cite[Section 7]{FRS} an upper bound of the form $ckr+f(r)$, with $c$ constant, is suggested as a step towards the conjecture. By \eqref{shortbound} there is no such bound, whatever the function $f$ is, because $\fl{r^2/4}>cr$ for large $r$.
+
+Our bounds describe large $k$. For small $k$ the constructions are far from optimal. For example $N(5,6)=84$ by Riasat's table and $N(6,6)=92$ by Tyler B.\ Hughes \cite{Hughes}, while Proposition~\ref{extra} gives only $N(6,6)\ge54$.
+
+\section{Shifting the periodic pieces}\label{sec:shift}
+The word in Section~\ref{sec:short} consists of $q$ copies of the same periodic piece. We now let the pieces start at different phases, and allow the last piece to be shorter. In this section $k\ge r\ge6$ and $2\le p\le r-2$.
+
+\subsection*{The words} Let $B$ be the word $\w{01}$ for $p=2$, $\w0(\w{01})^{(p-1)/2}$ for odd $p$, and $\w{0011}(\w{01})^{(p-4)/2}$ for even $p\ge4$. Read cyclically, $B$ has runs of length at most two, and for $p\ge3$ it contains $\w{00}$ exactly once. So the $p$ rotations of $B$ are pairwise different. We number the letters of $B$ from $0$ and read indices modulo $p$.
+
+Let $1<S\le r-1$ be a real number, $q=\ce S$, $L=(k-2)p$ and $n=\fl{SL}-1$. Choose \emph{phases} $a_0,\dots,a_{q-1}\in\mathbb Z/p$. For $1\le t\le n$ put $j=\fl{t/L}$, which is at most $q-1$, and let the letter at position $t$ be $B[t+a_j]$. There is one exception. If $t=jL$ and $a_{j-1}=a_j$, use the other letter. The at most $q-1$ positions $jL$ are the \emph{seams}.
+Between seams, the word is an \emph{open piece} of period $p$. A complete open piece has $L-1$ letters.
+
+\begin{lemma}\label{nopower}
+For $k\ge r$ this word contains no $k$-power, whatever the phases are.
+\end{lemma}
+\begin{proof}
+Suppose that there is a factor $X^k$ with $|X|=d$. Note that $L=(k-2)p\ge4p$.
+
+\emph{Let $d=1$.} A run of one letter has length at most $2$ if it contains no seam, and at most $2+1+2=5$ if it contains one. It cannot contain two seams, because a complete open piece is not constant. But $k\ge6$.
+
+\emph{Let $2\le d<p$.} We claim that $X^k$ contains $p+d$ consecutive letters of one open piece. If $X^k$ contains two seams, it contains a complete open piece, and $L-1\ge4p-1\ge p+d$. If it contains at most one seam, one of the open pieces contributes at least $\ce{(kd-1)/2}$ letters. This is at least $p+d$, because $d(k-2)\ge2(r-2)\ge2p$. The period $d$ now identifies two different rotations of $B$, a contradiction.
+
+\emph{No factor of length $kp$ has period $p$.} Such a factor has $kp=L+2p$ letters. Remove $p$ letters at each end. The remaining $L$ consecutive positions contain a seam $jL$. The $p$ letters before it follow $B[t+a_{j-1}]$ and the $p$ letters after it follow $B[t+a_j]$. If the factor has period $p$, these two rotations of $B$ agree, so $a_{j-1}=a_j$. But then the letter at the seam is not $B[jL+a_j]$, which contradicts period $p$.
+This excludes $d=p$.
+
+\emph{Let $d>p$.} By the previous case $X^k$ does not have period $p$. So there are two unequal letters at distance $p$ in it. Numbering the letters of $X^k$ from $0$ and using the period $d$, we find $0\le u<d$ such that the letters $u+hd$ and $u+hd+p$ are unequal for all $0\le h\le k-2$. These positions exist, since $u+(k-2)d+p<kd$. The $k-1$ intervals $[u+hd,u+hd+p]$ are disjoint, and each of them contains a seam, since an open piece has period $p$. But there are at most $q-1\le r-2<k-1$ seams.
+\end{proof}
+
+\subsection*{A test for antipowers} For real $x,y>0$ such that none of the numbers $x+iy$, $0\le i\le r$, is an integer, put $t_i=\fl{x+iy}$. We call an index $0\le i<r$ \emph{clean} if $t_i=t_{i+1}$. We say that $(p,S,a)$ \emph{passes the test} if for all such $x,y$ with $x+ry<S$, and for every $d\in\mathbb Z/p$, two different clean indices $i$ give the same value of
+\begin{equation}\label{test}
+ id+a_{t_i}\in\mathbb Z/p .
+\end{equation}
+
+\begin{proposition}\label{slope}
+If $(p,S,a)$ passes the test, then $N(k,r)\ge\fl{Sp(k-2)}$ for all $k\ge r$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{nopower} it is enough to show that our word of length $n=\fl{SL}-1$ has no $r$-antipower. Consider $r$ adjacent blocks of length $b$ that start at position $s\ge1$, so $s+rb-1\le n$. Put $x=(s-\frac12)/L$ and $y=b/L$. Then $x+iy$ is never an integer, and $x+ry\le(n+\frac12)/L<S$. Number the blocks from $0$. Block $i$ contains a seam exactly if $t_i<t_{i+1}$. A clean block $i$ lies in the open piece number $t_i$ and starts with the letter
+$B[s+ib+a_{t_i}]$. For $d=b\bmod p$ the test gives two clean blocks with the same phase, which are equal.
+\end{proof}
+
+\begin{corollary}\label{explicit}
+Let $r\ge6$, $k\ge r$, and let $m$ be odd with $3\le m\le r-2$. Then $N(k,r)\ge\fl{\sigma(k-2)}$, where
+\[
+ \sigma=\frac{(r-m)\,r\,(m-1)}{2m} .
+\]
+\end{corollary}
+\begin{proof}
+Take $p=r-m$, $S=r(m-1)/(2m)$ and all phases $0$. Then $1<r/3\le S\le r/2$. If $x+ry<S$, then $my<(m-1)/2$. So there are at most $(m-1)/2$ integers between $x$ and $x+my$, and at most $(m-1)/2$ of the first $m$ indices are not clean. The same holds for the last $m$ indices. In the $m$ pairs $(i,i+p)$ with $0\le i<m$, the index $i$ is one of the first $m$ and $i+p$ is one of the last $m$. So at most $m-1$ pairs contain an index that is not clean. In a remaining pair both values \eqref{test} equal
+$id$.
+\end{proof}
+
+An odd $m$ next to $\sqrt r$ gives $\sigma=r^2/2-O(r^{3/2})$. Already $m=5$ gives $\sigma=2r(r-5)/5$, which is larger than $r^2/4$ for $r\ge14$.
+
+\subsection*{The test is finite} Let $D_r$ be the maximum of $\fl{r^2/4}$ and all products $pS$ for which some $(p,S,a)$ passes the test. By Propositions~\ref{extra} and \ref{slope},
+\begin{equation}\label{Dr}
+ N(k,r)\ \ge\ D_r(k-2)-1\qquad(k\ge r).
+\end{equation}
+The next lemma shows that the maximum exists and can be computed for each $r$. It is the best slope that this family of words and this test can give. It need not be the true value of $s_r^-$.
+
+Fix $p$, an integer $2\le q\le r-1$ and phases $a_0,\dots,a_{q-1}$. List the fractions in $[0,q/r]$ with denominator at most $r$ in increasing order. They divide the range of $y$ into open \emph{strips}. For $y$ in one strip, the lines $x=j-iy$ with $0\le i\le r$ and $0\le j\le q$ keep their order, because two of them can only cross where $y$ is a fraction with denominator at most $r$. These lines divide the part of the region $x>0$, $x+ry<q$ over the strip into \emph{cells}. The numbers $t_i$ are constant in each cell. A cell
+\emph{fails} if for some $d$ no two clean indices give the same value \eqref{test}.
+
+\begin{lemma}\label{cells}
+Consider a cell over a strip with lower end $\lambda$. The infimum of $x+ry$ in the cell is $\max_{0\le i\le r}\bigl(t_i+(r-i)\lambda\bigr)$. For $q-1<S\le q$, the triple $(p,S,a)$ passes the test if and only if this infimum is at least $S$ for every cell that fails.
+\end{lemma}
+\begin{proof}
+For $y$ in the strip, the left boundary of the cell is $x=\max_i(t_i-iy)$. So the infimum of $x+ry$ for this $y$ is $\max_i(t_i+(r-i)y)$, which does not decrease with $y$. This proves the formula. If a failing cell has infimum less than $S$, it contains points with $x+ry<S$, and the test fails. Conversely, let the test fail at some point with $x+ry<S$. If the point is in a strip, it is in a failing cell with infimum less than $S$. Otherwise $y$ is one of the dividing fractions. All conditions on the point are strict
+inequalities, so they persist when $y$ is slightly changed, and the previous case applies.
+\end{proof}
+
+So for given $p$, $q$ and $a$ the largest admissible $S$ is the least infimum over all failing cells, or $q$ if there is none. If this value is at most $q-1$, the choice is covered by a smaller $q$. All computations are with rational numbers.
+
+\section{The slope for large $r$, and the diagonal}\label{sec:large}
+\begin{proposition}\label{criterion}
+Let $r\ge6$, $2\le p\le r-2$ and $2\le q\le r-1$. For $r-p\le t\le q-1$ put $g=r-t$ and $M=\ce{r/(t-1)}$, and suppose that for all these $t$
+\begin{equation}\label{crit}
+ g(g-M)\ \ge\ 12\,p\,M\log r .
+\end{equation}
+Then $D_r\ge pq$. Here $\log$ is the natural logarithm.
+\end{proposition}
+\begin{proof}
+Choose the phases $a_0,\dots,a_{q-1}$ independently and uniformly at random. We show that with positive probability no cell fails. Then $S=q$ is admissible by Lemma~\ref{cells}.
+
+Fix a cell and $d\in\mathbb Z/p$. Let $t$ be the number of indices that are not clean. Since $y<q/r<1$, there is at most one integer between $x+iy$ and $x+(i+1)y$, so $t=t_r-t_0\le q-1$. There are $g=r-t$ clean indices. If $g>p$, two of the values \eqref{test} agree. Otherwise $t\ge r-p\ge2$. There are $t$ integers between $x$ and $x+ry$, so $ry>t-1$. The clean indices are divided into groups according to the value $j=t_i$. A group of size $c_j$ satisfies $c_jy\le1$, so $c_j\le M$.
+
+If two indices in one group give the same value \eqref{test}, this happens for all choices of phases. Otherwise reveal the phases one after the other. Suppose that no two values agree so far and that $h$ values have been revealed. The values of the next nonempty group are different from each other, and each is uniformly distributed and independent of the earlier ones. So the probability that none of them agrees with an earlier value is at most $1-h/p\le e^{-h/p}$, and $h\ge hc_j/M$. Multiplying over all groups, the probability that no two values agree is at most
+\[
+ \exp\Bigl(-\frac{1}{pM}\sum_{i<j}c_ic_j\Bigr)\ \le\ \exp\Bigl(-\frac{g(g-M)}{2pM}\Bigr)\ \le\ r^{-6},
+\]
+because $2\sum_{i<j}c_ic_j=g^2-\sum_jc_j^2\ge g^2-Mg$. There are at most $(r+1)^2$ strips, at most $(r+1)^2$ cells over each strip, and $p\le r-2$ values of $d$. Since $(r+1)^4(r-2)<r^6$ for $r\ge6$, the probability that some cell fails is less than $1$.
+\end{proof}
+
+\begin{theorem}\label{large}
+As $r\to\infty$ we have
+\[
+ \liminf_{k\to\infty}\frac{N(k,r)}k\ \ge\ D_r\ \ge\ r^2-O(r^{3/2}\sqrt{\log r}).
+\]
+\end{theorem}
+\begin{proof}
+The first inequality is \eqref{Dr}. For large $r$ take
+\[
+ p=r-\ce{256\log r},\qquad q=r-\ce{10\sqrt{r\log r}\,}.
+\]
+Let $r-p\le t\le q-1$. If $t\ge r/2$, then $M\le4$, $g>10\sqrt{r\log r}$ and $g-M\ge g/2$. So $g(g-M)\ge50\,r\log r\ge12pM\log r$. If $t<r/2$, then $g>r/2$. Since $t-1\ge192\log r$, we have $M\le2r/(t-1)\le g/2$ for large $r$, and
+\[
+ \frac{g(g-M)}{2pM}\ \ge\ \frac{g^2(t-1)}{8pr}\ \ge\ \frac{t-1}{32}\ \ge\ 6\log r .
+\]
+So \eqref{crit} holds in both cases, and $D_r\ge pq$.
+\end{proof}
+
+\begin{corollary}\label{diag}
+$N(k,k)\ge k^3-O(k^{5/2}\sqrt{\log k})$ as $k\to\infty$.
+\end{corollary}
+\begin{proof}
+The bound \eqref{Dr} holds for all $k\ge r$ and contains no hidden dependence on $r$. Put $r=k$ and use Theorem~\ref{large}. The factor $k-2$ in place of $k$ costs at most $2k^2$.
+\end{proof}
+
+Proposition~\ref{criterion} is useful only when $r$ is at least a few hundred. In a numerical scan, the best slope that it gives was still $r^2/4$ at $r=200$, then $0.260\,r^2$ at $r=300$ and $0.551\,r^2$ at $r=1000$.
+
+\section{Better slopes for small $r$}\label{sec:small}
+\begin{theorem}\label{table}
+For $6\le r\le15$ and $k\ge r$ we have $N(k,r)\ge\fl{\sigma_r(k-2)}$, with the slopes $\sigma_r=pS$ in Table~\ref{tab}. For $6\le r\le13$ we have $D_r=\sigma_r$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrcccrr@{}}
+\toprule
+$r$ & $2r-4$ & $\fl{r^2/4}$ & $p$ & phases $a_0,a_1,\dots$ & $S$ & $\sigma_r=pS$ & $(r-1)(r-3)$\\
+\midrule
+6&8&9&3&0 1 1 0&7/2&$21/2=10.5$&15\\
+7&10&12&4&0 2 0 2 0&23/5&$92/5=18.4$&24\\
+8&12&16&4&0 2 0 2 0 0&26/5&$104/5=20.8$&35\\
+9&14&20&6&0 0 2 0 0&5&30&48\\
+10&16&25&6&0 0 0 2 0 3&6&36&63\\
+11&18&30&8&0 0 2 0 2 0 0&7&56&80\\
+12&20&36&8&0 0 2 0 2 0 0 2&8&64&99\\
+13&22&42&8&0 0 0 2 0 2 0 0 4&9&72&120\\
+14&24&49&10&0 1 3 1 3 9 3 0 0&65/8&$325/4=81.25$&143\\
+15&26&56&12&0 0 2 0 6 6 0 10 0 0&10&120&168\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Slopes for $6\le r\le15$: the conjectured value, the value from Section~\ref{sec:short}, the data and value of the certified lower bounds, attained within the test \eqref{test}, and the upper bound of Theorem~\ref{upper}. The limits $s_r^\pm$ lie between the last two columns.}\label{tab}
+\end{table}
+
+\begin{proof}
+This proof uses exact computation. For the first statement, a program lists all cells for the given $p$ and phases and evaluates Lemma~\ref{cells} with integers and fractions. In each row the largest admissible $S$ is the value in the table. Now use Proposition~\ref{slope}.
+
+For the second statement let $6\le r\le13$, and suppose that $(p,S,a)$ passes the test with $pS>\sigma_r$. Then $p(r-1)>\sigma_r$. Extend $a$ by arbitrary values to $r-1$ phases. This does not affect the test for $x+ry<S$. Now consider the cells for $q=r-1$. Every cell whose infimum is at most $\sigma_r/p<S$ contains points with $x+ry<S$, so it does not fail. Adding a constant to all phases changes nothing, so we may assume $a_0=0$. For each $p\le r-2$ with $p(r-1)>\sigma_r$, a program searches
+all vectors $(0,a_1,\dots,a_{r-2})$. It extends a vector one entry at a time and discards it only when one of these cells is already known to fail. No vector survives. As $\sigma_r>\fl{r^2/4}$, this proves $D_r=\sigma_r$.
+\end{proof}
+
+For $r=14$ and $15$ we claim only the lower bounds. For $r\ge16$ Corollary~\ref{explicit} with $m=5$ gives a slope larger than $r^2/4$. So the slope of Section~\ref{sec:short} can be improved for every $r\ge6$.
+
+\section{Repeated blocks force short periods}\label{sec:periods}
+This section prepares the upper bounds in Sections~\ref{sec:five} and \ref{sec:upper}. Positions are numbered from $0$, and $[a,b)$ is the set of integers $a\le x<b$. We write $w_x$ for the letter at position $x$. A factor has period $p$ if letters at distance $p$ in it are equal. Suppose that a factor $F$ has least period $p$ and length at least $2p$. Its first $p$ letters form a primitive word $Z$, that is, $Z$ is not a proper power, and $F$ follows a bi-infinite repetition of $Z$ whose $p$ shifts are pairwise different.
+So a block of length at least $p$ inside $F$ determines its starting position modulo $p$, which we call its \emph{phase}. Extend $F$ in both directions as long as the period $p$ persists. The result is the \emph{maximal interval} of $F$. At each of its ends there is either an end of the word or a \emph{wrong letter}, one that differs from the letter at distance $p$ inside the interval. In a word without
+$k$-powers every factor of period $p$ has length at most $pk-1$.
+
+Throughout the section let $r\ge4$ and
+\[
+ B_0=\tbinom r2,\qquad T=4r^4,\qquad C=2r(B_0+1)=r^3-r^2+2r .
+\]
+Let $w$ be a word of length $n$ that avoids $k$-powers and $r$-antipowers, and assume
+\begin{equation}\label{long}
+ n\ \ge\ 2(r-2)k+T .
+\end{equation}
+Reversing $w$ preserves all assumptions.
+
+\begin{lemma}\label{end}
+Let $I$ be a maximal interval of least period $p=r-2$ and length $A\ge2r^3$. Then $I$ contains the first or the last letter of $w$.
+\end{lemma}
+\begin{proof}
+Suppose not. Then there is a wrong letter on each side of $I$. Let $b$ be the least positive integer with $b\equiv1\pmod p$ and $rb\ge A+2$, and put $E=rb-A$. Since $b\ge A/r\ge2r^2>p$, minimality gives $r(b-p)\le A+1$, so
+\[
+ 2\le E\le rp+1=(r-1)^2,\qquad b-E\ge2r^2-(r-1)^2\ge p .
+\]
+As $A<pk$, there are more than $T\ge E$ letters outside $I$, by \eqref{long}, and at least one on each side. So we can choose $u,v\ge1$ with $u+v=E$ such that $u$ letters are available to the left of $I$ and $v$ to the right. Consider the $r$ adjacent blocks of length $b$ that start $u$ letters before $I$ and end $v$ letters after it.
+
+The middle $r-2=p$ blocks lie in $I$. As $b\equiv1\pmod p$, they have $p$ different phases, so they are pairwise distinct. Number the letters in a block from $0$. In the first block, letter $u-1$ is wrong, so it differs from letter $u-1+p$, which is still in the block because $b-u\ge p$. The middle blocks have period $p$, so the first
+block differs from all of them. By symmetry, so does the last block. Finally suppose that the first and the last block are the same word $Y$. The last block shows that $Y$ has period $p$ on $[0,b-v)$. Letters $u-1$ and $u-1+p$ both lie in $[0,b-v)$, since $u-1+p<b-v$ by $b-E\ge p$. So they
+are equal, which contradicts what we found for the first block. The $r$ blocks form an antipower, which is excluded.
+\end{proof}
+
+\begin{lemma}\label{periods}
+Every factor $F$ of $w$ of length at least $T$ that has some period at most $2(r-1)B_0$ has least period at most $r-3$.
+\end{lemma}
+\begin{proof}
+Let $p$ be the least period of $F$. Then $p\le2(r-1)B_0=r(r-1)^2$, and $2p\le T$. In each of the following cases we find a contradiction. The first case is the rotation argument of \cite[Lemma 3.2]{Riasat}, and the second extends \cite[Theorem 6]{Liao}, which is the case $r=4$.
+
+\emph{Let $p\ge r$.} Since $r(p+1)\le r^2(r-1)^2+r\le T$, there are $r$ adjacent blocks of length $p+1$ in $F$. Their phases are $r$ consecutive residues modulo $p$, hence different. The blocks form an antipower.
+
+\emph{Let $p=r-1$.} The maximal interval of $F$ has length less than $(r-1)k\le n$, so it is not the whole word. After reversal if necessary there is a wrong letter at its right end. Take $r$ adjacent blocks of length $p+1=r$ of which the last ends with this wrong letter. They fit, since $r^2\le T$. The first $p$ blocks have $p$ different phases. The last block has the phase of the first. It agrees with the first in its
+first $p$ letters, and differs in the last letter. It differs from the other blocks already in the first $p$ letters. So this is an antipower.
+
+\emph{Let $p=r-2$.} Let $I$ be the maximal interval of $F$ and $A$ its length. Then $T\le A\le pk-1$. By Lemma~\ref{end}, and after reversal if necessary, $I=[0,A)$. Let $b$ be the least integer with $b\ge2r^3+1$ and $b\equiv1\pmod p$, so $b\le2r^3+p$. Take $p+1$ adjacent blocks of length $b$ of which the last ends with the wrong letter $w_A$. They fit, because $(p+1)b\le(r-1)(2r^3+r-2)\le T$.
+As before, the first $p$ of them have different phases, the last one agrees with the first except in its last letter, and all $p+1=r-1$ blocks are distinct. By \eqref{long} there is room for one more block $G=[A+1,A+1+b)$. As the $r$ blocks are not an antipower, $G$ equals one of the others. Therefore the first $b-1$ letters of $G$ follow the repetition of the primitive word $Z$ that belongs to $F$. Since $b-1\ge2p$, their least period is $p$: a smaller period would identify two different shifts of this repetition. Let $J$ be the maximal interval of this part of $G$. Its least period is $p$ and its length is at least
+$b-1\ge2r^3$. It cannot contain both $A-p$ and $A$, because $w_A\ne w_{A-p}$. So it does not contain the position $0$, and by Lemma~\ref{end} it reaches the end of the word. Hence
+\[
+ n\le(A+1)+|J|\le pk+(pk-1)<2(r-2)k ,
+\]
+which contradicts \eqref{long}.
+\end{proof}
+
+The next lemma compares equal blocks at two nearby lengths. The idea is from the proof by Fici et al.\ that $N(k,r)$ is finite \cite{FRSZ}. See also \cite[Section 3.1]{Riasat}.
+
+\begin{lemma}\label{cores}
+Let $H$ and $s\ge0$ be integers with $H-C\ge T$ and $s+rH\le n$. For $0\le h<r$ define the \emph{core}
+\[
+ K_h=[\,s+hH,\ s+(h+1)H-C\,).
+\]
+For each parity there are indices $0\le i<j\le r-1$, a number $b<H$ of that parity, and an interval $I\supseteq K_i$ such that $I+(j-i)b\supseteq K_j$ and $w_x=w_{x+(j-i)b}$ for all $x\in I$. The factors on $I$ and on $I+(j-i)b$ have least period at most $r-3$.
+\end{lemma}
+\begin{proof}
+There are $B_0+1$ numbers of the given parity in $[H-2(B_0+1),H-1]$. For each such number $b$, the $r$ adjacent blocks of length $b$ that start at $s$ fit into $w$, and two of them are equal. There are $B_0$ pairs of indices, so some pair $i<j$ occurs for two lengths $b<b'$. Put $\delta=b'-b\le2B_0$ and
+\[
+ I=[\,s+ib',\ s+(i+1)b\,) .
+\]
+This interval lies in block $i$ for both lengths. So for $x\in I$ we have $w_x=w_{x+(j-i)b}$ and $w_x=w_{x+(j-i)b'}$. If $x$ and $x'=x+(j-i)\delta$ are both in $I$, then
+\[
+ w_{x'}=w_{x'+(j-i)b}=w_{x+(j-i)b'}=w_x .
+\]
+Thus $I$ has the period $(j-i)\delta\le2(r-1)B_0$. We have $ib'\le iH$ and $(i+1)b\ge(i+1)H-2r(B_0+1)=(i+1)H-C$, so $I\supseteq K_i$. The translate $I+(j-i)b$ starts at $s+ib'+(j-i)b\le s+jH$ and ends at $s+(j+1)b\ge s+(j+1)H-C$, so it contains $K_j$. Both intervals have length at least $H-C\ge T$ and carry the same word. Now use Lemma~\ref{periods}.
+\end{proof}
+
+\begin{theorem}\label{four}
+$N(k,4)\le4k+4320$ for all $k\ge2$.
+\end{theorem}
+\begin{proof}
+For $r=4$ we have $T=1024$ and $C=56$. Suppose that a word of length $n=4H$ with $H=k+T+C$ avoids both patterns. Then \eqref{long} holds, and Lemma~\ref{cores} with $s=0$ gives a core of period $1$ and length $H-C\ge k$. That is a $k$-power.
+\end{proof}
+
+\section{Five blocks}\label{sec:five}
+\begin{theorem}\label{five}
+$N(k,5)\le6k+18000$ for all $k\ge2$. Hence, by \eqref{frs}, Conjecture 6.3 of \cite{Riasat} is true for $r=5$.
+\end{theorem}
+The constant $18000$ is not optimized. For $k\le91$ Riasat's general bound, which is $200k+250$ here, is smaller.
+
+\begin{proof}
+For $r=5$ we have $T=2500$ and $C=110$. Put $H=k+3000$ and suppose that a word $w$ of length $n=6H=6k+18000$ avoids $k$-powers and $5$-antipowers. Then \eqref{long} holds and $H-C\ge T$. Lemma~\ref{cores} applies to every start $s\in[0,H)$. The cores have length
+\[
+ F=H-C=k+2890 .
+\]
+The two cores that the lemma provides have least period at most $2$. They are not constant, since $F\ge k$. So they are \emph{alternating}, that is, any two adjacent letters are different.
+
+Cut $w$ between any two equal adjacent letters. This divides $w$ into disjoint maximal alternating runs, each of length at most $2k-1$. Keep only the runs of length at least $F$, and let there be $m$ of them. A run of length $A$ contains the cores that start at $A-F+1$ consecutive positions, and
+\begin{equation}\label{starts}
+ A-F+1\ \le\ 2k-F\ =\ H-5890 .
+\end{equation}
+
+\emph{Parity constraint.} Fix $s\in[0,H)$ and call $h\in\{0,1,2,3,4\}$ \emph{active} if the core $K_h$ is alternating. We claim that there are two different active indices of the same parity. This is clear if at least three indices are active. Otherwise Lemma~\ref{cores}, applied for both parities of $b$, gives the same pair $i<j$ of active indices each time, and these are the only active indices. Let the letters be the integers $0$ and $1$. On an alternating interval, $w_x-x$ is constant modulo $2$. Let $c_i$ and $c_j$ be its values on $K_i$ and
+$K_j$. The interval $I\supseteq K_i$ and its translate are alternating too, with the same constants $c_i$ and $c_j$, and $w_x=w_{x+(j-i)b}$ on $I$. Hence $c_i-c_j\equiv(j-i)b\pmod2$, for an even and for an odd $b$. So $j-i$ is even.
+
+As a consequence, for every $s\in[0,H)$ there are two starts $s+iH$ and $s+jH$ of alternating cores with $i\ne j$ of equal parity. In all there are at least $2H$ such starts, since a start determines $s$ and the index.
+
+\emph{At most three runs are not enough.} Reduce all starts of alternating cores modulo $2H$. By \eqref{starts} each run contributes an arc of at most $H-5890$ consecutive residues. For given $s$ the two starts $s+iH$ and $s+jH$ have the same residue, and they come from different runs, since they are at least $2H$ apart. So for each of the $H$ values of $s$ there is a residue, congruent to $s$ modulo $H$, that is covered by two arcs. There are at least
+$H$ doubly covered residues.
+
+On the other hand, three arcs of size at most $\mu$, where $0\le\mu<H$, doubly cover at most $\mu$ of the $2H$ residues. If their union is not the whole circle, cut the circle at a missed point and order the three intervals by their left end points. A doubly covered point is not to the left of the second left end point, and it lies in the first or the second interval. If the second interval ends after the first, all such points lie in the second. Otherwise the second interval is contained in the first, and all such points lie in the first. If the
+union is the whole circle, the number of doubly covered points is at most the sum of the sizes minus $2H$, which is at most $3\mu-2H<\mu$. With fewer than three arcs, add empty ones. Taking $\mu=\max\{H-5890,0\}$ we get a contradiction for $m\le3$.
+
+\emph{Four runs are not enough.} Let $m=4$. Any three of the arcs doubly cover at most $H-5890$ residues, and the fourth arc adds at most its own size. So each arc has size at least $5890$, and each run has length at least $F+5889=H+5779$. Since there are at least $2H$ starts, the lengths $A_1,\dots,A_4$ satisfy
+\[
+ A_1+\dots+A_4\ \ge\ 2H+4(F-1)\ =\ 6H-444 .
+\]
+So at most $444$ letters are outside the four runs. After reversing $w$, if necessary, the first two runs have total length at most $3H$. Note that $A_j\le2k-1=2H-6001$. We look at the start $s=700<H$, where $K_h=[hH+700,(h+1)H+590)$.
+\begin{itemize}
+\item Index $1$ is not active. The first run ends at or before position $444+(2H-6001)$, which is too early. The other runs start at or after $H+5779$, which is too late.
+\item Index $2$ is not active. The first two runs end at or before $3H+444$, which is less than $3H+590$. The third run starts at or after $2(H+5779)$, which is more than $2H+700$.
+\item Index $4$ is not active. The fourth run starts at or after $(6H-444)-(2H-6001)=4H+5557$. The third ends at or before $6H-(H+5779)=5H-5779$.
+\end{itemize}
+Only the indices $0$ and $3$ can be active. This contradicts the parity constraint.
+
+\emph{Five or more runs are not enough.} Let $m\ge5$. The runs have total length at most $6H$, so the number of starts of alternating cores is at most
+\[
+ 6H-m(F-1)\ \le\ 6H-5(H-111)\ =\ H+555\ <\ 2H ,
+\]
+a contradiction. This covers all cases.
+\end{proof}
+
+\section{An upper bound for every $r$}\label{sec:upper}
+\begin{theorem}\label{upper}
+For each $r\ge6$ we have $N(k,r)\le(r-1)(r-3)k+O_r(1)$.
+\end{theorem}
+\begin{proof}
+Put $P=r-3$ and
+\[
+ H=\Bigl\lceil\frac{(r-1)Pk}{r+1}\Bigr\rceil+T+C+r^2+2,\qquad n=(r+1)H .
+\]
+Suppose that a word of length $n$ avoids both patterns. Since $(r-1)(r-3)\ge2(r-2)$ for $r\ge6$, \eqref{long} holds. Also $H-C\ge T$. For each $s\in[0,H)$ Lemma~\ref{cores} gives two cores of length $F=H-C$ and least period at most $P$. A core start $s+hH$ determines $s$ and $h$, so we obtain at least $2H$ different starts.
+
+Collect the maximal intervals of all these cores, and let there be $m$ different ones, of lengths $A_1,\dots,A_m$. Two different maximal intervals overlap in fewer than $r^2$ letters. Indeed, let their periods be $p_1,p_2\le P$. If the overlap has at least $r^2>p_1p_2$ letters, then the two bi-infinite periodic sequences that the intervals follow both have period $p_1p_2$ and agree on that many consecutive positions. So they are the same sequence, and by maximality the intervals coincide.
+As $F>r^2$, no interval contains another. So if we order the intervals by their starts, the ends increase as well. Adding up lengths from left to right, and correcting for the overlaps of neighbours, we get
+\[
+ A_1+\dots+A_m\ \le\ n+mr^2 .
+\]
+Moreover $A_j\le Pk-1$. An interval of length $A_j$ contains $A_j-F+1$ starts of cores. Therefore
+\[
+ 2H\ \le\ \sum_{j=1}^m(A_j-F+1)\ \le\ \min\bigl\{\,m(Pk-H+C),\ (r+1)H-m(H-C-1-r^2)\,\bigr\}.
+\]
+If $m\le r-1$, the first bound is less than $2H$. This is clear if $Pk-H+C\le0$, and otherwise it follows from $(r-1)(Pk+C)<(r+1)H$. If $m\ge r$, the second bound is at most $H+r(C+1+r^2)$, because $H>C+1+r^2$, and
+\[
+ r(C+1+r^2)=r^4+2r^2+r<4r^4=T<H .
+\]
+So it is less than $2H$ as well. Both cases are impossible, and $N(k,r)\le n=(r-1)(r-3)k+O_r(1)$.
+\end{proof}
+
+Together with Theorem~\ref{large} we obtain
+\[
+ r^2-O(r^{3/2}\sqrt{\log r})\ \le\ \liminf_{k\to\infty}\frac{N(k,r)}k\ \le\ \limsup_{k\to\infty}\frac{N(k,r)}k\ \le\ (r-1)(r-3).
+\]
+The first inequality is asymptotic in $r$. The last one holds for each $r\ge6$. We do not know whether the two limits are equal for any $r\ge6$.
+
+The additive term in this proof grows like $4r^5$, so the theorem gives no cubic upper bound for $N(k,k)$.
+
+\section{How it was checked}\label{sec:check}
+The proofs are by hand, except that Theorem~\ref{table} uses the exact computation described there. Nothing has been checked in Lean or another proof assistant, and no human expert has reviewed the paper. An independent AI referee checked an earlier write-up of these proofs step by step. It wrote its own programs before opening ours, found no mathematical error, and asked for nine small changes of wording and packaging, which are made here.
+A second AI referee read the present text line by line, with programs of its own. It found no mathematical error, and asked for one correction to the description of earlier work and for several clearer sentences, which are also made here.
+
+Our program tests $149$ constructed avoiding words directly, at every start and block length. The first referee's programs gave the following results.
+\begin{itemize}
+\item No forbidden factor in $736$ words from Section~\ref{sec:short} (including all $6\le r\le20$, $r-1\le k\le r+22$), $156$ words from Table~\ref{tab} and $144$ words from Corollary~\ref{explicit}, and no $k$-power in $4000$ words with random phases and spans. Two words just outside the stated ranges fail, as they should.
+\item All entries of Table~\ref{tab}, and the optimality for $6\le r\le13$, by a separate enumeration of the cells.
+\item The antipowers constructed in Lemmas~\ref{end} and \ref{periods}, built literally in $27\,802$ cases, and the comparison of two block lengths in Lemma~\ref{cores} on $20\,000$ random examples.
+\item The combinatorics of the runs in Section~\ref{sec:five}: a complete enumeration of a scaled-down model with $5\le H\le9$, which found no configuration when $k\le H-2$, and $103\,702$ random configurations with the true constants, none of which satisfies the parity constraint.
+\item Exact values of $N(k,r)$ by exhaustive search for $r\le4$ and $k\le14$, for $r=5$ and $k\le20$, and for $r=6$ and $k\le6$. They agree with Riasat's table wherever it has an entry, and with $N(6,6)=92$.
+\end{itemize}
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+Three searches on 22 December 2026, one by us and two by separate AI sessions, covered DataCite, Zenodo, arXiv, zbMATH Open, OEIS, Semantic Scholar, citation indexes, and public lists of open problems and of AI-assisted results. This is what they found for each result.
+\begin{itemize}
+\item \emph{Lower bounds for fixed $r\ge6$.} The best published slope that we found is $2r-4$, from \eqref{frs}. We found no larger slope for any fixed $r\ge6$, and no earlier disproof of Conjecture 6.3 for any $r$.
+\item \emph{Five blocks.} The matching lower bound is \cite[Theorem 15]{FRS}. We found no published upper bound with slope $6$, and no other proof of Conjecture 6.3 for $r=5$. The smallest slope that we found stated in print is that of Riasat's $200k+250$. The deduction described in the next item also applies to $r=5$ and gives the slope $15$.
+\item \emph{Upper bounds for fixed $r\ge6$.} The published bounds have slope $r^2(r-1)^2/2$. However, existing arguments give the slope $r(r-2)$ with little extra work. The comparison of two lengths by Fici et al.\ \cite{FRSZ} gives a long factor of bounded period, the rotation argument of \cite[Lemma 3.2]{Riasat} excludes least periods $p\ge r$, and the argument of \cite[Theorem 6]{Liao}, which is stated only for four blocks, extends to $r$ blocks and excludes $p=r-1$ (see the first two cases in the proof of Lemma~\ref{periods}). So an avoiding word of length $r(r-2)k+O_r(1)$ would have a factor of length at least $(r-2)k$ and period at most $r-2$, which contains a $k$-power. We did not find this deduction stated anywhere. Theorem~\ref{upper} gives $(r-1)(r-3)$, which is smaller by $2r-3$.
+\item \emph{The diagonal.} The best published lower bound that we found is Burcroff's $2k^2-2k$.
+\end{itemize}
+The searches have limits. Queries for citing works were rate-limited, and four citing works could not be identified, three for \cite{FRSZ} and one for \cite{Burcroff}. Work that is not indexed, or that mentions the subject only inside the text, can be missed. That we found nothing does not prove priority.
+
+Three deposits from 2026 are close to the subject. Liao \cite{Liao} treats $r=4$, as described above. Hughes \cite{Hughes} determines small values, including $N(5,5)=55$ for every alphabet with at least two letters and $N(6,6)=92$ for binary words, and shows that $N(2,4)$ and $N(3,4)$ depend on the alphabet. By monotonicity in $k$ the value $92$ also gives $N(k,6)\ge92$ for $k\ge6$, which for $k\le10$ is stronger than Theorem~\ref{short}. Eriksson \cite{Eriksson} proves a cubic lower bound for \emph{abelian} antipowers with four blocks, where
+blocks count as different only if their letter counts differ. That is a different problem: a word without abelian antipowers can contain ordinary ones.
+
+\section{Open questions}\label{sec:open}
+\begin{itemize}
+\item Does $\lim_{k\to\infty}N(k,r)/k$ exist for $r\ge6$, and what is its value? For $r=6$ we know only $10.5\le s_6^-\le s_6^+\le15$.
+\item What is the order of $N(k,k)$? Our lower bound is cubic. The best upper bound that we know is Burcroff's, of order $k^5$.
+\item The exact value for five blocks. Riasat's Conjecture 6.2 states that for $k\ge10$ one has $N(k,5)=6k+5$ if $k\equiv5\pmod{10}$ and $N(k,5)=6k+4$ otherwise, and it names the lexicographically least longest avoiding word in the first case. Theorem~\ref{five} does not decide it, and our searches found no published proof. While this paper was being finished, the same group of AI systems produced a computer-assisted proof of the whole conjecture. It has been checked by AI referees only, and is planned as a companion paper, in the repository \texttt{five-block-antipower-threshold} of the same account.
+\item Larger alphabets. All statements here are for binary words. The lower bounds hold for every larger alphabet too, since a binary word is also a word over that alphabet. We make no claim about upper bounds there, or about Burcroff's Conjecture 33 that $N(k,k)$ does not depend on the alphabet.
+\end{itemize}
+
+\subsection*{Use of AI} The target was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author.
+
+\begin{thebibliography}{9}
+\bibitem{Burcroff} A. Burcroff, \emph{$(k,\lambda)$-anti-powers and other patterns in words}, Electron. J. Combin. \textbf{25}(4) (2018), \#P4.41. Preprint arXiv:1807.07945.
+\bibitem{Eriksson} L. Eriksson, \emph{Abelian power-anti-power Ramsey thresholds: exact Christoffel rigidity for 1-balanced words, mirror-Christoffel words, multi-letter linear collapse, and prime cubic separation}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.24641744}{doi:10.5281/zenodo.24641744}.
+\bibitem{FRSZ} G. Fici, A. Restivo, M. Silva, L. Q. Zamboni, \emph{Anti-powers in infinite words}, J. Combin. Theory Ser. A \textbf{157} (2018), 109--119, arXiv:1606.02868.
+\bibitem{FRS} L. Fleischer, S. Riasat, J. Shallit, \emph{New bounds on antipowers in words}, Inform. Process. Lett. \textbf{164} (2020), 106021, arXiv:1912.08147. Theorem numbers refer to version 2 of the preprint.
+\bibitem{Hughes} T. B. Hughes, \emph{Burcroff (2018) antipower conjecture at $k=5$ $(N_\alpha(5,5)=55)$, off-diagonal alphabet separation, and binary threshold $N_2(6,6)=92$}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25155946}{doi:10.5281/zenodo.25155946}.
+\bibitem{Liao} D. Liao, \emph{The exact value of $N(k,4)$ for binary words}, with reproducibility package, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.21506338}{doi:10.5281/zenodo.21506338}.
+\bibitem{Riasat} S. Riasat, \emph{Powers and anti-powers in binary words}, Master's thesis, University of Waterloo, 2019, \url{https://uwspace.uwaterloo.ca/handle/10012/14974}.
+\end{thebibliography}
+\end{document}

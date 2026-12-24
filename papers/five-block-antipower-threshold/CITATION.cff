@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Riasat's thesis (2019) for the conjecture and Fleischer, Riasat and Shallit (2020) for the lower bounds."
+title: "The exact five-block antipower threshold for binary words"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/five-block-antipower-threshold"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/five-block-antipower-threshold"
+license: Apache-2.0
+keywords:
+  - combinatorics on words
+  - antipowers
+  - powers
+  - pattern avoidance
+  - computer-assisted proof
+references:
+  - type: thesis
+    authors:
+      - family-names: Riasat
+        given-names: Samin
+    title: "Powers and Anti-Powers in Binary Words"
+    institution:
+      name: "University of Waterloo"
+    year: 2019
+    url: "https://uwspace.uwaterloo.ca/handle/10012/14974"
+  - type: article
+    authors:
+      - family-names: Fleischer
+        given-names: Lukas
+      - family-names: Riasat
+        given-names: Samin
+      - family-names: Shallit
+        given-names: Jeffrey
+    title: "New bounds on antipowers in words"
+    journal: "Information Processing Letters"
+    volume: 164
+    start: 106021
+    year: 2020
+    doi: "10.1016/j.ipl.2020.106021"

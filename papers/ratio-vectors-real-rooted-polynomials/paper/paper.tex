@@ -1,0 +1,450 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{conjecture}{Conjecture 2.2 of \cite{H08}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\s}{\sigma}
+
+\title[Ratio vectors of real-rooted polynomials]{When does the ratio vector determine\\ a real-rooted polynomial?}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and Lean files:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/ratio-vectors-real-rooted-polynomials}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $p(x)=\prod_{k=1}^N|x-r_k|^{m_k}$ with $r_1<\dots<r_N$ and $m_k>0$. In each gap $(r_k,r_{k+1})$ there is one critical point $x_k$. The numbers $\s_k=(x_k-r_k)/(r_{k+1}-r_k)$ form the ratio vector of $p$. Horwitz conjectured in 2008 that, for given exponents, the ratio vector determines $p$ up to $x\mapsto ax+b$ with $a>0$. This was known for $N\le4$. We prove it for $N=5$, and show that it is false for every $N\ge6$, in both cases for all exponents. So it is true exactly for $N\le5$. For $N\ge6$ and any exponents there are even $\lfloor N/3\rfloor$ functions with the same ratio vector, no two of which are related by a map $x\mapsto ax+b$ with $a>0$. The zeros of these functions lie in small groups of three, and the proof uses the implicit function theorem. For six simple zeros we also give an explicit pair of sextics with the ratio vector $(\frac13,\frac{20}{39},\frac12,\frac{19}{39},\frac23)$. It is proved by two polynomial identities and the signs of an integer polynomial of degree $4$ at four integers. All proofs are by hand. The theorem for $N=5$ and the pair of sextics are also checked in Lean~4, the general theorem for $N\ge6$ is not.
+\end{abstract}
+\maketitle
+
+\section{The conjecture and the results}\label{sec:intro}
+Let $m_1,\dots,m_N>0$ be given real numbers and let
+\[
+ p(x)=\prod_{k=1}^N|x-r_k|^{m_k},\qquad r_1<r_2<\dots<r_N .
+\]
+Off the zeros, $p'/p=\sum_k m_k/(x-r_k)$. In each gap $(r_k,r_{k+1})$ this sum decreases from $+\infty$ to $-\infty$, so there is exactly one critical point $x_k$ of $p$ in it. The \emph{ratio vector} $(\s_1,\dots,\s_{N-1})$ of $p$ consists of the numbers
+\[
+ \s_k=\frac{x_k-r_k}{r_{k+1}-r_k}\in(0,1).
+\]
+It does not change if all zeros are mapped by $x\mapsto ax+b$ with $a>0$. (Horwitz writes $(x-r_k)^{m_k}$ without absolute values. For integers $m_k$ this changes at most the sign of $p$ in each gap, and the points $x_k$ are the same. For other $m_k$ we read the conjecture with absolute values.)
+
+Ratio vectors of polynomials with simple zeros were first discussed by Peyser \cite{P} and Andrews \cite{A}, who proved $\frac1{N-k+1}<\s_k<\frac k{k+1}$, as reported in \cite[p.~1]{H08}. Horwitz studied them in \cite{H97,H06,H08}, the last one for general exponents. (A further paper, listed in \cite{H08}, is on complex ratio vectors of cubic polynomials.) After the case $N=4$ the paper \cite{H08} says on p.~10: ``For general $N$ we make the following conjecture.''
+
+\begin{conjecture}
+``Let $p(x)=(x+1)^{m_1}x^{m_2}(x-r_3)^{m_3}\cdots(x-r_N)^{m_N}$, $q(x)=(x+1)^{m_1}x^{m_2}(x-s_3)^{m_3}\cdots(x-s_N)^{m_N}$, where $0<r_3<\dots<r_N$ and $0<s_3<\dots<s_N$. Suppose that $p$ and $q$ have the same ratio vectors. Then $p=q$.''
+\end{conjecture}
+
+The first two zeros are fixed at $-1$ and $0$. Every $p$ can be brought to this form by exactly one map $x\mapsto ax+b$, $a>0$. So the conjecture says that the ratio vector, for given exponents, determines the zeros up to such maps, or: it determines the gaps $d_k=r_{k+1}-r_k$ up to a common factor.
+
+\begin{theorem}\label{five}
+The conjecture is true for $N\le5$ and all exponents $m_1,\dots,m_N>0$.
+\end{theorem}
+The cases $N=3$ and $N=4$ are due to Horwitz (\cite{H06} for $N=4$ and simple zeros, \cite[Remark~3]{H08} for $N=4$ and all exponents; for $N=3$ the third zero is computed in the proof of \cite[Theorem~1.3]{H08}). For $N=5$ we found no earlier proof (Section~\ref{sec:prior}).
+
+\begin{theorem}\label{hand}
+The conjecture is false for $N=6$ and $m_1=\dots=m_6=1$. The polynomial
+\[
+ f(u)=u^4-111u^3+2777u^2-7410u+758290
+\]
+has a zero $u_1$ between $45$ and $46$ and a zero $u_2$ between $71$ and $72$. For $u=u_1$ and for $u=u_2$ the polynomial with six simple zeros and the gaps
+\[
+ 1,\quad \frac{13}u,\quad \frac{u^2+73}{9u},\quad \frac{13}u,\quad 1
+\]
+has the ratio vector $\bigl(\frac13,\frac{20}{39},\frac12,\frac{19}{39},\frac23\bigr)$.
+\end{theorem}
+
+\begin{theorem}\label{all}
+Let $N\ge6$ and $m_1,\dots,m_N>0$. There are $\lfloor N/3\rfloor$ functions $\prod_k|x-r_k|^{m_k}$ with the same ratio vector, no two of which are related by a map $x\mapsto ax+b$ with $a>0$. In particular, the conjecture is false for every $N\ge6$ and all exponents.
+\end{theorem}
+
+So the conjecture is true exactly for $N\le5$, and the exponents do not matter. Table~\ref{answers} shows what is proved where. That there is some pair of sextics with the same ratio vector also follows from Theorem~\ref{all}. But that proof gives no explicit zeros, while the pair of Theorem~\ref{hand} can be checked with a pocket calculator.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\toprule
+$N$ & exponents & is the conjecture true? & proof\\
+\midrule
+$\le4$ & all & yes & Horwitz; short proofs in Section~\ref{sec:five}\\
+$5$ & all & yes & Section~\ref{sec:five}, and in Lean\\
+$6$ & all $1$ & no, explicit pair & Section~\ref{sec:hand}, and in Lean\\
+$\ge6$ & all & no, $\lfloor N/3\rfloor$ functions & Section~\ref{sec:all}, not in Lean\\
+\bottomrule
+\end{tabular}
+\par\vspace{7pt}
+\caption{The answers.}\label{answers}
+\end{table}
+
+\section{At most five zeros}\label{sec:five}
+Let $n=m_1+\dots+m_N$.
+\begin{lemma}\label{residue}
+For $k=1,\dots,N$,
+\[
+ \frac{m_k}n=\frac{\prod_{j=1}^{N-1}|r_k-x_j|}{\prod_{i\ne k}|r_k-r_i|}.
+\]
+\end{lemma}
+\begin{proof}
+The function $\sum m_k/(x-r_k)$ equals $P(x)/\prod_i(x-r_i)$ with a polynomial $P$ of degree $N-1$ and leading coefficient $n$. It has the $N-1$ zeros $x_j$, so $P=n\prod_j(x-x_j)$. Multiply by $x-r_k$ and let $x\to r_k$. Both products in the lemma have $N-k$ negative factors before the absolute values are taken, so the quotient is positive.
+\end{proof}
+We use the following fact all the time: for $0<\theta<1$ the function
+\begin{equation}\label{mono}
+ y\mapsto\frac{1+\theta y}{1+y}=\theta+\frac{1-\theta}{1+y}\qquad(y>0)
+\end{equation}
+is strictly decreasing.
+
+\begin{proof}[Proof of Theorem~\ref{five} for $N\le4$]
+We fix the exponents and the ratios and show that the quotients of the gaps are determined. For $N=2$ there is only one gap. For $N=3$ the lemma with $k=1$ gives $\frac{m_1}n=\s_1\frac{d_1+\s_2d_2}{d_1+d_2}$. By \eqref{mono} with $y=d_2/d_1$ this determines $d_2/d_1$. For $N=4$ the lemma with $k=2$ and $k=3$ gives
+\[
+ \frac{m_2}n=(1-\s_1)\s_2\,\frac{d_2+\s_3d_3}{d_2+d_3},\qquad \frac{m_3}n=(1-\s_2)\s_3\,\frac{d_2+(1-\s_1)d_1}{d_2+d_1}.
+\]
+By \eqref{mono} the first equation determines $d_3/d_2$ and the second one $d_1/d_2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{five} for $N=5$]
+Let
+\[
+ s=\frac{d_1}{d_2},\quad z=\frac{d_3}{d_2},\quad w=\frac{d_4}{d_2+d_3},\quad q=\frac{d_1}{d_2+d_3}=\frac s{1+z},\quad v=\frac{d_4}{d_1+d_2+d_3}=\frac w{1+q}.
+\]
+The triple $(s,z,w)$ determines the gaps up to a common factor. Let $\gamma=1-\s_2$. Lemma~\ref{residue} with $k=1,2,4$ and $x_j=r_j+\s_jd_j$ gives
+\begin{align}
+ \frac{m_1}n&=\s_1\cdot\frac{s+\s_2}{s+1}\cdot\frac{s+1+\s_3z}{s+1+z}\cdot\frac{1+\s_4v}{1+v},\tag{E1}\label{E1}\\
+ \frac{m_2}n&=(1-\s_1)\s_2\cdot\frac{1+\s_3z}{1+z}\cdot\frac{1+\s_4w}{1+w},\tag{E2}\label{E2}\\
+ \frac{m_4}n&=(1-\s_3)\s_4\cdot\frac{z+\gamma}{z+1}\cdot\frac{1+(1-\s_1)q}{1+q}.\tag{E4}\label{E4}
+\end{align}
+For example, for $k=4$ the distances from $r_4$ to $x_1,x_2,x_3,x_4$ are $(1-\s_1)d_1+d_2+d_3$, $(1-\s_2)d_2+d_3$, $(1-\s_3)d_3$, $\s_4d_4$, and those to the other zeros are $d_1+d_2+d_3$, $d_2+d_3$, $d_3$, $d_4$.
+
+Let $(s,z,w)$ and $(s',z',w')$ belong to the same exponents and the same ratios. Primes denote the quantities of the second triple.
+
+\emph{The case $z=z'$.} By \eqref{E2} and \eqref{mono}, $w=w'$. By \eqref{E4} and \eqref{mono}, $q=q'$, so $s=s'$. The two triples are equal.
+
+\emph{The case $z\ne z'$.} We may assume $z<z'$, and derive a contradiction. Let
+\[
+ S=s+z+1,\qquad A=\frac{s+\s_2}S,\qquad\text{so that}\qquad 1-A=\frac{z+\gamma}S,\quad 0<A<1 .
+\]
+
+\emph{Step 1: $w'<w$ and $q'>q$.} By \eqref{mono} the factor $\frac{1+\s_3z}{1+z}$ in \eqref{E2} is smaller at $z'$. As the left side of \eqref{E2} is fixed, $\frac{1+\s_4w}{1+w}$ is larger for the second triple, so $w'<w$. The factor $\frac{z+\gamma}{z+1}=1-\frac{\s_2}{z+1}$ in \eqref{E4} is larger at $z'$, so $\frac{1+(1-\s_1)q}{1+q}$ is smaller for the second triple, that is $q'>q$.
+
+\emph{Step 2: $v'<v$, and the last factor of \eqref{E1} is larger for the second triple.} The first statement follows from $v=\frac w{1+q}$ and Step~1, the second one from \eqref{mono}.
+
+\emph{Step 3: $A'>A$.} Since $1+q=\frac S{1+z}$ and $1+(1-\s_1)q=\frac{\s_1(z+1)+(1-\s_1)S}{1+z}$,
+\begin{equation}\label{mean4}
+ \frac{z+\gamma}{z+1}\cdot\frac{1+(1-\s_1)q}{1+q}=\frac{z+\gamma}{z+1}\Bigl(\frac{\s_1(z+1)}S+1-\s_1\Bigr)=\s_1(1-A)+(1-\s_1)\frac{z+\gamma}{z+1}.
+\end{equation}
+By \eqref{E4} the value of \eqref{mean4} is the same for both triples. The last term is strictly larger at $z'$. So $1-A'<1-A$.
+
+\emph{Step 4: $s'>s$.} We have $s+\s_2=AS=(z+\gamma)\frac A{1-A}$. Both factors on the right are strictly larger for the second triple.
+
+\emph{Step 5: the product of the second and third factors in \eqref{E1} is larger for the second triple.} Since $s+1+\s_3z=(1-\s_3)(s+1)+\s_3S$,
+\[
+ \frac{s+\s_2}{s+1}\cdot\frac{s+1+\s_3z}{S}=(1-\s_3)A+\s_3\,\frac{s+\s_2}{s+1},\qquad \frac{s+\s_2}{s+1}=1-\frac{\gamma}{s+1}.
+\]
+Both terms are strictly larger for the second triple, by Steps~3 and~4.
+
+By Steps~2 and~5 the right side of \eqref{E1} is strictly larger for the second triple. But the left side is the same. This is a contradiction.
+\end{proof}
+
+\section{Six simple zeros: a pair that can be checked by hand}\label{sec:hand}
+\begin{proof}[Proof of Theorem~\ref{hand}]
+Let $u>0$ and $v=u^2+73$. Consider the even polynomial $P$ of degree $6$ with leading coefficient $1$ and the zeros $\pm Z_1,\pm Z_2,\pm Z_3$, where
+\[
+ Z_1=v,\quad Z_2=v+234,\quad Z_3=v+18u+234,\qquad\text{and let}\quad X_1=v+114,\quad X_2=v+12u+234 .
+\]
+Then $Z_1<X_1<Z_2<X_2<Z_3$. With $B_i=Z_i^2$ we have $P(x)=(y-B_1)(y-B_2)(y-B_3)$ for $y=x^2$. So the critical points of $P$ are $0$ and $\pm\sqrt y$ for the two zeros $y$ of
+\[
+ 3y^2-2(B_1+B_2+B_3)y+(B_1B_2+B_1B_3+B_2B_3).
+\]
+Hence $X_1$ and $X_2$ are critical points if and only if
+\begin{equation}\label{vieta}
+ 3(X_1^2+X_2^2)=2(B_1+B_2+B_3)\quad\text{and}\quad 3X_1^2X_2^2=B_1B_2+B_1B_3+B_2B_3 .
+\end{equation}
+The first equation holds for all $u$. We compare the coefficients of $v^2$, $v^1$ and $v^0$. Those of $v^2$ are $6$ and $6$. Those of $v$ are $6(114+12u+234)=72u+2088$ and $4(234+18u+234)=72u+1872$. The remaining terms are
+\begin{align*}
+ 3\bigl(114^2+(12u+234)^2\bigr)&=432u^2+16848u+203256,\\
+ 2\bigl(234^2+(18u+234)^2\bigr)&=648u^2+16848u+219024 .
+\end{align*}
+So the difference of the two sides is $216v-216u^2-15768=216(v-u^2-73)=0$. For the second equation we multiply out in powers of $v$ and replace $v^3$ by $(u^2+73)v^2$:
+\begin{align}
+ B_1B_2&+B_1B_3+B_2B_3-3X_1^2X_2^2\notag\\
+ &=432\bigl[(u-234)v^2+3(41u^2+877u-3432)v+9(3119u^2+62322u+222066)\bigr]=432\,u\,f(u).\label{quartic}
+\end{align}
+The last step inserts $v=u^2+73$. So $X_1$ and $X_2$ are critical points if and only if $f(u)=0$. Now
+\[
+ f(45)=34015,\qquad f(46)=-33278,\qquad f(71)=-85403,\qquad f(72)=64066 .
+\]
+So $f$ has zeros $u_1\in(45,46)$ and $u_2\in(71,72)$. For $u=u_1$ and $u=u_2$ the ratios of $P$ are
+\[
+ \s_4=\frac{114}{234}=\frac{19}{39},\qquad \s_5=\frac{12u}{18u}=\frac23,
+\]
+and by symmetry $\s_3=\frac12$, $\s_2=1-\s_4=\frac{20}{39}$, $\s_1=1-\s_5=\frac13$. The gaps of $P$ are $18u,234,2v,234,18u$. Division by $18u$ gives the gaps in the theorem. Since $\frac{13}{u_1}\ne\frac{13}{u_2}$, the two gap vectors are not proportional. In the form printed in the conjecture the zeros are
+\[
+ -1,\quad0,\quad\frac{13}u,\quad\frac{u^2+190}{9u},\quad\frac{u^2+307}{9u},\quad\frac{u^2+307}{9u}+1 .\qedhere
+\]
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\input{../figure/sextics.tikz}
+\caption{The two sextics, scaled so that the middle zeros are $\pm1$. Black dots are zeros, open circles are critical points, and the fractions are the ratios. The horizontal scale is the same in both pictures, except that the gap from $-1$ to $1$ is shortened. Every arch is scaled to the same height.}\label{fig}
+\end{figure}
+
+\emph{A check on a pocket calculator.} Divide the zeros by $v$. Then the positive zeros are $1,b,c$ with $b=1+\frac{234}v$ and $c=1+\frac{18(u+13)}v$. Table~\ref{tab} lists them, and Figure~\ref{fig} shows the two sextics. The numbers $x_4,x_5$ in the table are computed from $1,b,c$ as square roots of the zeros of $3y^2-2(1+b^2+c^2)y+(b^2+c^2+b^2c^2)$, without using $X_1$ and $X_2$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rcccccc}
+\toprule
+$u$ & $b$ & $c$ & $x_4$ & $x_5$ & $\frac{x_4-1}{b-1}$ & $\frac{x_5-b}{c-b}$\\
+\midrule
+$45.5052991362$ & $1.10915542$ & $1.49124390$ & $1.05317828$ & $1.36388107$ & $0.487179$ & $0.666667$\\
+$71.5870379051$ & $1.04501988$ & $1.29293063$ & $1.02193276$ & $1.21029371$ & $0.487179$ & $0.666667$\\
+\bottomrule
+\end{tabular}
+\par\vspace{7pt}
+\caption{The two sextics $(x^2-1)(x^2-b^2)(x^2-c^2)$. Note that $\frac{19}{39}=0.487179\ldots$}\label{tab}
+\end{table}
+
+\emph{Where the pair comes from.} Let $\pm1,\pm b,\pm c$ be the zeros. For given $\s_4$ and $\s_5$ the first equation in \eqref{vieta} gives $b-1$ as a rational function of $t=\frac{c-b}{b-1}$, and then the second one is an equation of degree at most $4$ in $t$. The ratios $\frac{19}{39}$ and $\frac23$ were found by searching for small coefficients. Here $t=\frac u{13}$.
+
+\section{Six or more zeros: all exponents}\label{sec:all}
+In this section we prove Theorem~\ref{all}. Let $N\ge6$ and $\ell=\lfloor N/3\rfloor\ge2$.
+
+\emph{Idea.} We put the zeros in $\ell$ groups of three. At most two zeros are left over, and each of them is a group of its own. Every group of three is very small compared with the distances between the groups. So the other zeros act on it almost like a constant field. Without this field the two ratios $s,s'$ inside the group would satisfy $(1-s)s'=\frac bn$, where $b$ is the middle exponent and $n$ the sum of the three. The size of the group is seen only through the error in this equation. For one special shape of the group the error has no term that is linear in the size, and near this shape it is a quadratic function of the size. So two different sizes give the same $s$ and $s'$. The ratios of the gaps between the groups give one more linear condition on the sizes. Among the $2^\ell$ choices of sizes we find $\ell$ choices that give the same value in this condition.
+
+\subsection*{Set-up} The zeros $1,2,3$ form group $1$, the zeros $4,5,6$ form group $2$, and so on. The last $N-3\ell$ zeros are single. This gives $M=N-2\ell$ groups, and $2\le\ell\le M$. Let $n_i$ be the sum of the exponents in group $i$. A group $i\le\ell$ has three exponents, which we call $a_i,b_i,c_i$ from left to right, so $n_i=a_i+b_i+c_i$. Its zeros are
+\begin{equation}\label{group}
+ X_i+\eps_i(y-w_i),\quad y\in\{0,\lambda_i,1\},\qquad w_i=\frac{b_i\lambda_i+c_i}{n_i}\in(0,1),
+\end{equation}
+with the \emph{size} $\eps_i>0$ and the \emph{shape} $\lambda_i\in(0,1)$. Then $\sum m_k(r_k-X_i)=0$, where the sum is over the zeros in the group. So $X_i$ is its centre of mass. A single zero lies at $X_i$, and we put $\eps_i=0$ for it. Let $s_i$ and $s_i'$ be the first and the second ratio inside group $i\le\ell$, and
+\[
+ V_i=\frac{b_i}{(1-s_i)s_i'} .
+\]
+Let $\tau_j$, $1\le j\le M-1$, be the ratio of the gap between group $j$ and group $j+1$. The numbers $s_i,s_i',\tau_j$ are the $2\ell+M-1=N-1$ entries of the ratio vector. We omit the index $i$ of $a,b,c,n,\lambda,w$ and so on where only one group is considered.
+
+\subsection*{Three zeros in a field} First we look at a single group of three zeros at $0,\lambda,1$ in a field $\alpha+\beta y$.
+\begin{lemma}\label{field}
+Let $a,b,c>0$, $n=a+b+c$, $0<\lambda<1$ and $\alpha,\beta\in\R$. Let $y_1\in(0,\lambda)$ and $y_2\in(\lambda,1)$ be solutions of
+\begin{equation}\label{lin}
+ \frac ay+\frac b{y-\lambda}+\frac c{y-1}=\alpha+\beta y .
+\end{equation}
+Let $s=\frac{y_1}\lambda$, $s'=\frac{y_2-\lambda}{1-\lambda}$, $S=y_1+y_2$ and $P=y_1y_2$. Then
+\begin{align}
+ b&=(1-s)s'\bigl[n+\alpha(1-S)+\beta\bigl(P+S(1-S)\bigr)\bigr],\label{mid}\\
+ a&=s\,y_2\bigl[n+\alpha(1+\lambda-S)+\beta\bigl(P-\lambda+S(1+\lambda-S)\bigr)\bigr].\label{left}
+\end{align}
+\end{lemma}
+\begin{proof}
+The polynomial $G(y)=a(y-\lambda)(y-1)+by(y-1)+cy(y-\lambda)-(\alpha+\beta y)\,y(y-\lambda)(y-1)$ vanishes at $y_1$ and $y_2$. So $G(y)=(y^2-Sy+P)\,C(y)$ with $C(y)=-\beta y^2+C_1y+C_0$. The coefficients of $y^3$ and $y^2$ in $G$ are $\beta(1+\lambda)-\alpha$ and $n+\alpha(1+\lambda)-\beta\lambda$. Hence
+\[
+ C_1=-\alpha+\beta(1+\lambda-S),\qquad C_0=n+\alpha(1+\lambda)-\beta\lambda+\beta P+S\,C_1 .
+\]
+So $C(0)=C_0$ is the bracket in \eqref{left}, and $C(\lambda)=C_0+\lambda C_1-\beta\lambda^2$ is the bracket in \eqref{mid}, because $P-\lambda+(S+\lambda)(1+\lambda-S)-\lambda^2=P+S(1-S)$. Now $a\lambda=G(0)=y_1y_2\,C(0)$ and
+\[
+ -b\lambda(1-\lambda)=G(\lambda)=-(\lambda-y_1)(y_2-\lambda)\,C(\lambda).
+\]
+Insert $y_1=\lambda s$, $\lambda-y_1=\lambda(1-s)$ and $y_2-\lambda=(1-\lambda)s'$.
+\end{proof}
+
+\begin{lemma}\label{balanced}
+Let $\alpha=\beta=0$ in Lemma~\ref{field}. Then $y_1,y_2,s,s',S,P$ are smooth functions of $\lambda$, and:
+\begin{enumerate}
+\item[(a)] $(1-s)s'=\frac bn$, and $\frac{ds}{d\lambda}<0$.
+\item[(b)] $S=1$ exactly for $\lambda=\lambda^0:=\frac c{a+c}$. There $P=P^0:=\frac{ac}{n(a+c)}>0$, and $\zeta:=\frac{dS}{ds}=\frac{dS/d\lambda}{ds/d\lambda}$ is finite and not $0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The numbers $y_1,y_2$ are the simple zeros of $ny^2-\bigl(a(1+\lambda)+b+c\lambda\bigr)y+a\lambda$. So they are smooth, $S=\frac{a(1+\lambda)+b+c\lambda}n$ and $P=\frac{a\lambda}n$. This gives (b) without the statement on $\zeta$, and $\frac{dS}{d\lambda}=\frac{a+c}n>0$. By \eqref{mid} and \eqref{left}, $(1-s)s'=\frac bn$ and $s\bigl(\lambda+(1-\lambda)s'\bigr)=\frac an$. (The first equation is part of \cite[Theorem~1.3]{H08}.) By the first equation, $s'=\frac b{n(1-s)}$ increases with $s$. So the left side of the second equation, as a function of $s$ and $\lambda$, has a positive derivative with respect to $s$. Its derivative with respect to $\lambda$ is $s(1-s')>0$. Hence $\frac{ds}{d\lambda}<0$, and $\zeta<0$ is finite.
+\end{proof}
+Let $s_i^0,s_i'^0,y_2^0,w_i^0$ be the values of $s,s',y_2,w$ for group $i$ at $\alpha=\beta=0$ and $\lambda_i=\lambda_i^0$.
+
+\subsection*{Small groups}
+For centres $X=(X_1,\dots,X_M)$ with $X_1<\dots<X_M$ let $T(X)\in(0,1)^{M-1}$ be the ratio vector of the function with the zeros $X_1,\dots,X_M$ and the exponents $n_1,\dots,n_M$. Let $D_j=X_{j+1}-X_j$ and
+\[
+ E_i=\sum_{j\ne i}\frac{n_j}{X_j-X_i},\qquad H_i=\sum_{j\ne i}\frac{n_j}{(X_j-X_i)^2}>0 .
+\]
+The number $E_i$ is the constant field mentioned above. We fix centres $X^0$ with $X^0_1=0$ and $X^0_M=1$. From now on $T,D_j,E_i,H_i$ without an argument are taken at $X^0$, and $DT$ is the derivative of $T$ at $X^0$ with respect to $X_2,\dots,X_{M-1}$, a matrix with $M-1$ rows and $M-2$ columns. For real $\eta$ close to $0$ we put
+\begin{equation}\label{scaled}
+ \eps_i=\eta\,e_i,\qquad s_i=s_i^0+\eta\,h_i\quad(i\le\ell),\qquad X_i=X_i^0+\eta\,Y_i\quad(1<i<M).
+\end{equation}
+Let $z=(e,h,Y)\in(0,\infty)^\ell\times\R^\ell\times\R^{M-2}$ be the vector of the new variables.
+
+\begin{lemma}\label{small}
+Let $z^*\in(0,\infty)^\ell\times\R^\ell\times\R^{M-2}$. For $(z,\eta)$ in a neighbourhood of $(z^*,0)$ there are smooth functions $\lambda_i,s_i',\tau_j$ of $(z,\eta)$ with the following properties.
+\begin{enumerate}
+\item[(a)] For $\eta>0$ the numbers \eqref{scaled} and $\lambda_i$ describe a function as in the set-up, and $s_i,s_i',\tau_j$ are its ratios. At $\eta=0$ we have $\lambda_i=\lambda_i^0$.
+\item[(b)] There is a smooth function $\hat V_i(z,\eta)$ with $V_i=n_i+\eta^2\,\hat V_i$ and
+\[
+ \hat V_i(z,0)=K_ie_i^2-L_ih_ie_i,\qquad K_i=\omega_iE_i^2+H_iP_i^0>0,\quad L_i=E_i\zeta_i .
+\]
+Here $\omega_i=\frac{\lambda^0y_2^0}n\bigl(1+\frac{s^0}{1-s'^0}\bigr)>0$, with the values for group $i$.
+\item[(c)] There are smooth functions $\hat\tau_j(z,\eta)$ with $\tau_j=T_j+\eta\,\hat\tau_j$ and
+\[
+ \hat\tau(z,0)=DT\,Y+\sum_{i\le\ell}e_iv_i .
+\]
+Here $v_i\in\R^{M-1}$ has the entry $-\frac{(1-w_i^0)(1-T_i)}{D_i}<0$ at the place $i$, if $i\le M-1$, and the entry $\frac{w_i^0T_{i-1}}{D_{i-1}}>0$ at the place $i-1$, if $i\ge2$. Its other entries are $0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We use the following fact. If $\varphi(z,\eta)$ is smooth and $\varphi(z,0)=0$ for all $z$, then $\varphi=\eta\hat\varphi$ with the smooth function $\hat\varphi(z,\eta)=\int_0^1\partial_\eta\varphi(z,t\eta)\,dt$, and $\hat\varphi(z,0)=\partial_\eta\varphi(z,0)$.
+
+\emph{Smoothness.} First we use $(\eps,\lambda,X)$ as variables, near $\eps=0$, $\lambda=\lambda^0$, $X=X^0$. In group $i\le\ell$ we write $x=X_i+\eps_i(y-w_i)$. After multiplication by $\eps_i$ the equation $\sum_km_k/(x-r_k)=0$ becomes
+\begin{equation}\label{inner}
+ \frac ay+\frac b{y-\lambda}+\frac c{y-1}=\eps_iF_i(y),\qquad F_i(y)=\sum_{j\ne i}\;\sum_{k\text{ in group }j}\frac{m_k}{r_k-X_i-\eps_i(y-w_i)} .
+\end{equation}
+By \eqref{group} the function $F_i$ is smooth in $(\eps,\lambda,X,y)$, also for $\eps_i\le0$. At $\eps_i=0$ the left side has a negative derivative with respect to $y$. So by the implicit function theorem there are smooth solutions $y_1\in(0,\lambda)$ and $y_2\in(\lambda,1)$ near those for $\eps=0$. Hence $s_i,s_i',S,P$ are smooth. If $\eps_i=0$, then \eqref{inner} is \eqref{lin} with $\alpha=\beta=0$, so these numbers depend only on $\lambda_i$, and by Lemma~\ref{balanced}(a) $\partial s_i/\partial\lambda_i\ne0$. So near $\eps=0$ we can use $(\eps,s,X)$ as variables instead of $(\eps,\lambda,X)$. In the same way, the critical point between group $j$ and group $j+1$ is a smooth function of $(\eps,s,X)$, since $\sum_km_k/(x-r_k)$ is smooth there and has a negative derivative with respect to $x$. Now insert \eqref{scaled}. For small $\eta>0$ the sizes $\eps_i$ with $i\le\ell$ are positive, the groups do not overlap, and the solutions found are the critical points in the gaps. This proves (a).
+
+\emph{The field.} At $\eps=0$ we have $F_i(y)=E_i(X)$ for all $y$. For $j\ne i$, $j\le\ell$, the derivative of $F_i(y)$ with respect to $\eps_j$ at $\eps=0$ is
+\[
+ -\frac{a_j(0-w_j)+b_j(\lambda_j-w_j)+c_j(1-w_j)}{(X_j-X_i)^2}=0,
+\]
+because $X_j$ is the centre of mass. The derivative with respect to $\eps_i$ at $\eps=0$ is $(y-w_i)H_i(X)$. At $\eps=0$ the value of $F_i(y)$ does not depend on $\lambda$ and $y$. So these derivatives do not change if $\lambda$ and $y$ are functions of $(\eps,s,X)$. Now let
+\[
+ \Delta_i=\frac{F_i(y_2)-F_i(y_1)}{y_2-y_1},\qquad \beta=\eps_i\Delta_i,\qquad \alpha=\eps_iF_i(y_1)-\beta y_1 .
+\]
+Then $\alpha+\beta y$ is equal to $\eps_iF_i(y)$ at $y=y_1$ and $y=y_2$. So $y_1,y_2$ solve \eqref{lin}, and Lemma~\ref{field} holds exactly. At $\eps=0$ we have $\Delta_i=0$, $\partial\Delta_i/\partial\eps_j=0$ for $j\ne i$ and $\partial\Delta_i/\partial\eps_i=H_i(X)$. Hence, after \eqref{scaled} is inserted, $\alpha/\eta$ and $\beta/\eta^2$ are smooth functions of $(z,\eta)$, with the values $e_iE_i$ and $e_i^2H_i$ at $\eta=0$.
+
+\emph{The sum $S$.} If $\eps_i=0$, then $S$ depends only on $s_i$. So at the point $\eps=0$, $s=s^0$, $X=X^0$ the only first derivatives of $S(\eps,s,X)$ that can be different from $0$ are $\partial S/\partial s_i=\zeta_i$ and the one with respect to $\eps_i$. We denote the derivative with respect to $\eps_i$ at this point, for fixed $s$ and $X$, by a dot. By Lemma~\ref{balanced} we have $S=1$ there. By the last paragraph $\alpha=\beta=0$, $\dot\alpha=E_i$ and $\dot\beta=0$. In \eqref{mid} the bracket has the derivative $\dot\alpha(1-S)=0$, so $\dot s'=0$. In \eqref{left} the bracket has the derivative $\dot\alpha(1+\lambda-S)=E_i\lambda^0$, so $\dot y_2=-y_2^0E_i\lambda^0/n$. From $y_2=\lambda+(1-\lambda)s'$ we get $\dot\lambda=\dot y_2/(1-s'^0)$, and from $y_1=\lambda s$ we get $\dot y_1=s^0\dot\lambda$. Together,
+\[
+ \dot S=\dot y_2\Bigl(1+\frac{s^0}{1-s'^0}\Bigr)=-\omega_iE_i .
+\]
+So $(1-S)/\eta$ is a smooth function of $(z,\eta)$ with the value $\omega_iE_ie_i-\zeta_ih_i$ at $\eta=0$.
+
+\emph{Proof of} (b). By \eqref{mid}, $V_i=n_i+\alpha(1-S)+\beta\bigl(P+S(1-S)\bigr)$. So $\hat V_i=\frac\alpha\eta\cdot\frac{1-S}\eta+\frac\beta{\eta^2}\bigl(P+S(1-S)\bigr)$ is smooth, and at $\eta=0$ it is $e_iE_i(\omega_iE_ie_i-\zeta_ih_i)+e_i^2H_iP_i^0$.
+
+\emph{Proof of} (c). Let $x$ be the critical point between group $j$ and group $j+1$. As in the paragraph on the field, the derivative of $\sum_km_k/(x-r_k)$ with respect to every $\eps_i$ is $0$ at $\eps=0$. So $x$ has the derivative $0$ with respect to every $\eps_i$ at $\eps=0$, and at $\eps=0$ it is the critical point for the centres. The gap goes from $X_j+\eps_j(1-w_j)$ to $X_{j+1}-\eps_{j+1}w_{j+1}$. For a gap from $l$ to $r$ the ratio $\frac{x-l}{r-l}$ has the derivative $-\frac{1-\tau}{r-l}$ with respect to $l$ and $-\frac\tau{r-l}$ with respect to $r$. So at $\eps=0$, $X=X^0$ the derivative of $\tau_j$ is $-\frac{(1-w_j)(1-T_j)}{D_j}$ with respect to $\eps_j$ (if $j\le\ell$), $\frac{w_{j+1}T_j}{D_j}$ with respect to $\eps_{j+1}$ (if $j+1\le\ell$), and $0$ with respect to the other sizes and to $s$.
+\end{proof}
+
+\subsection*{The choice of the centres} The conditions on the gaps between the groups can be met by several choices of the sizes if certain numbers are not $0$. For the centres in the next lemma they are not $0$.
+\begin{lemma}\label{centres}
+Let $M\ge2$ and $n_1,\dots,n_M>0$. There are centres $0=X_1<X_2<\dots<X_M=1$ such that $DT$ has rank $M-2$, the row vectors $\nu$ with $\nu\,DT=0$ are the multiples of one vector $(\nu_1,\dots,\nu_{M-1})$ whose entries are not $0$ and have alternating signs, and $E_i\ne0$ for all $i$.
+\end{lemma}
+\begin{proof}
+First let $DT$ be the derivative with respect to all variables $X_1,\dots,X_M$. Since $T$ does not change under $x\mapsto ax+b$, the vectors $(1,\dots,1)$ and $X$ are mapped to $0$ by $DT$. So the rank is at most $M-2$. If $X_1=0$ and $X_M=1$, these two vectors and the coordinate directions $2,\dots,M-1$ span $\R^M$, so the image of $DT$ does not change if only $X_2,\dots,X_{M-1}$ are varied. A map $x\mapsto ax+b$ of the centres multiplies $DT$, the $E_i$ and the numbers $l_j$ below by positive factors. So it is enough to find centres $X_1<\dots<X_M$ with the properties of the lemma. Let $x_j$ be the critical points for the centres, and
+\[
+ W_j=\sum_k\frac{n_k}{(x_j-X_k)^2},\qquad l_j=\frac1{W_jD_j}>0 .
+\]
+By induction on $M$ we find centres that have in addition the property
+\begin{equation}\label{star}
+ \sum_{j=1}^{M-1}\nu_jl_j\ \text{ is not $0$ and has the sign of the last entry }\nu_{M-1}.
+\end{equation}
+
+\emph{The case $M=2$.} Here $T=\frac{n_1}{n_1+n_2}$ is constant, so $DT=0$ and $\nu=(1)$. Clearly $E_1>0>E_2$, and \eqref{star} holds.
+
+\emph{From $M$ to $M+1$.} Let $\mu=n_{M+1}$ and $n=n_1+\dots+n_M$. Take centres as in the claim for $n_1,\dots,n_M$. Let $d\in\R^{M-2}$ be a small change of the centres $2,\dots,M-1$, followed by a translation of all $M$ centres such that $\sum n_kX_k=0$. This gives centres $X_k(d)$ with $X_M(d)>0$. For small $t>0$ add the centre $\frac1t$. The critical points are the solutions of
+\begin{equation}\label{added}
+ \sum_{k=1}^M\frac{n_k}{x-X_k(d)}+\frac{\mu t}{tx-1}=0 .
+\end{equation}
+Near the old critical points this equation is smooth in $(x,d,t)$, also at $t=0$. Its derivatives at $t=0$ are $-W_j$ with respect to $x$ and $-\mu$ with respect to $t$. So the first $M-1$ ratios are smooth functions of $(d,t)$, also at $t=0$. At $t=0$ they are the ratios $T_j$ of the old centres, and there the critical point $x_j$ has the derivative $-\mu/W_j$ with respect to $t$. So the ratio number $j$ has the derivative $-\mu l_j$.
+
+For the last ratio put $x=\frac\xi t$ in \eqref{added} and divide by $t$. The equation becomes $\sum_k\frac{n_k}{\xi-tX_k(d)}+\frac\mu{\xi-1}=0$. At $t=0$ it has the solution $\xi_0=\frac n{n+\mu}\in(0,1)$, with a negative derivative with respect to $\xi$. So there is a smooth solution $\xi(d,t)$ with $\xi(d,0)=\xi_0$. For small $t>0$ we have $tX_M(d)<\xi<1$, so $\frac\xi t$ is the critical point in the last gap. Since $\sum n_kX_k(d)=0$, its derivative with respect to $t$ is $0$ at $t=0$. The last ratio is
+\[
+ \frac{\xi/t-X_M}{1/t-X_M}=\frac{\xi-tX_M}{1-tX_M}=\xi_0-\rho\,t+O(t^2),\qquad \rho=(1-\xi_0)X_M(d)>0 .
+\]
+So the matrix $J(t)$ of the derivatives of all $M$ ratios with respect to $(d,t)$ at $d=0$ is continuous in $t$ up to $t=0$, and
+\[
+ J(0)=\begin{pmatrix}DT&-\mu\,l\\0&-\rho\end{pmatrix},\qquad l=(l_1,\dots,l_{M-1})^{\mathsf T}.
+\]
+It has the rank $M-1$, and the row vectors $\nu'$ with $\nu'J(0)=0$ are the multiples of $(\nu,h)$ with $h=-\frac\mu\rho\sum_j\nu_jl_j$. By \eqref{star} $h$ is not $0$, and its sign is opposite to that of $\nu_{M-1}$. So the signs of $(\nu,h)$ alternate. For small $t>0$ the rank of $J(t)$ is still $M-1$. This is the largest possible rank for $M+1$ centres, so $J(t)$ has the same image as the derivative of $T$ for the $M+1$ centres. The vector with $\nu'J(t)=0$ can be chosen so that it depends continuously on $t$, with the value $(\nu,h)$ at $t=0$. So its signs still alternate for small $t$.
+
+It remains to check \eqref{star} and the numbers $E_i$ for the new centres. For $t\to0$ the old $l_j$ converge. The new gap has the length $\frac1t-X_M$, and the new $W$ is $t^2\bigl(\frac n{\xi_0^2}+\frac\mu{(1-\xi_0)^2}+O(t)\bigr)$. So the new $l$ tends to $+\infty$ like a constant times $\frac1t$, and for small $t$ the sum in \eqref{star} has the sign of its last term. The old $E_i$ change by $\mu/(\frac1t-X_i)\to0$, and the new one is a sum of negative terms.
+\end{proof}
+
+\subsection*{Proof of Theorem~\ref{all}} We take $X^0$ and $\nu$ from Lemma~\ref{centres}. For $i\le\ell$ let
+\[
+ \kappa_i=\nu\cdot v_i=\frac{\nu_{i-1}w_i^0T_{i-1}}{D_{i-1}}-\frac{\nu_i(1-w_i^0)(1-T_i)}{D_i},
+\]
+where a term with $\nu_0$ or $\nu_M$ is left out. At least one term is present, and if there are two, they have the same sign, since the signs of $\nu$ alternate. So $\kappa_i\ne0$. Also $L_i=E_i\zeta_i\ne0$.
+
+\emph{Two sizes for each group.} For $i\le\ell$ let $h_i$ and $q_i$ be real numbers with
+\begin{equation}\label{range}
+ L_ih_i>0,\qquad -\frac{(L_ih_i)^2}{4K_i}<q_i<0 .
+\end{equation}
+Then the equation $K_ie^2-L_ih_ie=q_i$ has two different solutions $e$, and both are positive. We call them $e_i^-$ and $e_i^+$ in such an order that
+\[
+ \delta_i:=\kappa_i(e_i^+-e_i^-)=\frac{|\kappa_i|}{K_i}\sqrt{(L_ih_i)^2+4K_iq_i}>0 .
+\]
+We fix $h_1,\dots,h_\ell$ so large in absolute value that $|\kappa_iL_ih_i|>K_i$, with the signs required by \eqref{range}. If $q_i$ runs through the interval in \eqref{range}, then $\delta_i$ runs from $0$ to $|\kappa_iL_ih_i|/K_i>1$. So there is a $q^0=(q_1^0,\dots,q_\ell^0)$ such that $\delta_1=\dots=\delta_\ell=1$.
+
+\emph{The functions number $1,\dots,\ell$, up to one number $\theta$.} Let $A\in\{1,\dots,\ell\}$. With the smooth functions $\hat V_i$ and $\hat\tau$ of Lemma~\ref{small} we solve the equations
+\begin{equation}\label{branch}
+ \hat V_i(z,\eta)=q_i\quad(i\le\ell),\qquad \hat\tau(z,\eta)=\frac{\theta}{|\nu|^2}\,\nu^{\mathsf T}
+\end{equation}
+with the fixed $h$, for $(q,\eta)$ near $(q^0,0)$. These are $\ell+M-1$ equations for the $\ell+(M-2)+1$ unknowns $(e,Y,\theta)$. At $\eta=0$ and for $q$ near $q^0$ we choose the solution with $e_A=e_A^+$ and $e_i=e_i^-$ for $i\ne A$. Then the second part of \eqref{branch} reads
+\[
+ DT\,Y-\frac\theta{|\nu|^2}\nu^{\mathsf T}=-\sum_ie_iv_i .
+\]
+Its matrix $\bigl(DT,\,-\nu^{\mathsf T}/|\nu|^2\bigr)$ is invertible, because $DT$ has rank $M-2$ and its columns are orthogonal to $\nu$. So $Y$ and $\theta$ are determined, and multiplication by $\nu$ gives $\theta=\sum_i\kappa_ie_i$. The Jacobian matrix of \eqref{branch} with respect to $(e,Y,\theta)$ at this point is
+\[
+ \begin{pmatrix}\operatorname{diag}(2K_ie_i-L_ih_i)&0\\(v_1,\dots,v_\ell)&\bigl(DT,\,-\nu^{\mathsf T}/|\nu|^2\bigr)\end{pmatrix}.
+\]
+It is invertible, since $2K_ie_i-L_ih_i=\pm\sqrt{(L_ih_i)^2+4K_iq_i}\ne0$. By the implicit function theorem there is a smooth solution $(e^A,Y^A,\theta^A)(q,\eta)$ for $(q,\eta)$ near $(q^0,0)$, and
+\[
+ \theta^A(q,0)=\sum_i\kappa_ie_i^-(q_i)+\delta_A(q_A).
+\]
+
+\emph{The same $\theta$ for all $A$.} At $(q^0,0)$ all $\theta^A$ are equal, because all $\delta_A$ are $1$. We keep $q_1=q_1^0$ and solve the $\ell-1$ equations $\theta^A(q,\eta)-\theta^1(q,\eta)=0$, $A=2,\dots,\ell$, for the $\ell-1$ unknowns $q_2,\dots,q_\ell$. At $\eta=0$ the left sides are $\delta_A(q_A)-\delta_1(q_1^0)$. So the Jacobian matrix at $(q^0,0)$ is diagonal with the entries
+\[
+ \frac{d\delta_A}{dq_A}=\frac{2|\kappa_A|}{\sqrt{(L_Ah_A)^2+4K_Aq_A}}\ne0 .
+\]
+By the implicit function theorem there is a solution $q(\eta)$ for all small $\eta$, with $q(0)=q^0$.
+
+\emph{Conclusion.} Let $\eta>0$ be small. For $A=1,\dots,\ell$ take the function that belongs to $h$, $e^A(q(\eta),\eta)$ and $Y^A(q(\eta),\eta)$. All $\ell$ functions have the same $s_i=s_i^0+\eta h_i$, the same $V_i=n_i+\eta^2q_i(\eta)$, so the same $s_i'=b_i/((1-s_i)V_i)$, and the same $\tau_j=T_j+\eta\,\theta\nu_j/|\nu|^2$. So they have exactly the same ratio vector.
+
+Suppose that a map $x\mapsto ax+b$ with $a>0$ takes the zeros of function $A$ to those of function $B$, where $A\ne B$. It keeps the order of the zeros. So it takes the centre of mass of each group to that of the same group. For the first and the last group these are $0$ and $1$ in both functions, so the map is the identity, and group $A$ has the same size in both functions. But these sizes are $\eta e_A^A$ and $\eta e_A^B$, and for $\eta\to0$ the numbers $e_A^A$ and $e_A^B$ tend to the different numbers $e_A^+(q_A^0)$ and $e_A^-(q_A^0)$. So for small $\eta$ this is impossible.\qed
+
+\medskip
+\emph{The case $N=6$.} Here $M=2$, and there are no centres to choose. We have $T=\frac{n_1}{n_1+n_2}$, $E_1=n_2$, $E_2=-n_1$, $\nu=(1)$ and $\kappa_1<0<\kappa_2$. So one function has two smaller groups and the other one has two larger groups.
+
+\emph{An example.} The proof gives no explicit zeros. Table~\ref{tabfam} shows a pair for the exponents $1,2,3,4,5,6$, computed with the program \texttt{check/families.py}, which follows the proof. The program also computes families for $N=7,8,9,11$. It is a test and not a part of the proof.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+& $r_1$ & $r_2$ & $r_3$ & $r_4$ & $r_5$ & $r_6$\\
+\midrule
+first function & $0$ & $0.0142795419$ & $0.0155578968$ & $0.9850154735$ & $0.9934484345$ & $1$\\
+second function & $0$ & $0.0373866576$ & $0.0449771977$ & $0.9581878833$ & $0.9821839515$ & $1$\\
+\bottomrule
+\end{tabular}
+\par\vspace{7pt}
+\caption{Two functions with the exponents $1,2,3,4,5,6$ and, after rounding, the same ratios $0.169856$, $0.403216$, $0.286150$, $0.341333$, $0.506139$.}\label{tabfam}
+\end{table}
+
+\section{What is open}\label{sec:open}
+How many functions with given exponents can share one ratio vector, if functions related by $x\mapsto ax+b$, $a>0$, are counted once? By Theorem~\ref{all} there can be at least $\lfloor N/3\rfloor$ for every $N\ge6$. We do not know the largest number for any $N\ge6$, and we do not know whether it can be infinite.
+
+\section{Earlier work, checks and searches}\label{sec:prior}
+\emph{Earlier work.} The conjecture is also in version~3 of the arXiv text of \cite{H08}, on p.~15 of the PDF file. For $N=4$ and simple zeros, \cite[arXiv version, p.~12]{H06} says that the two free zeros ``are unique for each given'' ratio vector. General bounds for the ratios are in \cite[Theorem~1.2]{H08}, and for integer exponents also in Melman's paper \cite{M}. A recent paper of Gati and Kostov \cite[p.~3]{GK} on critical points and midpoints cites \cite{H97,H06} (``We mention also Alan Horwitz' results [7]-[8] in this direction'') but does not treat uniqueness. We know \cite{H97}, \cite{P}, \cite{A} and \cite{M} only through reviews and through \cite{H08}. A paper that should be compared is that of Boelkins and Wells \cite{BW}. It was not available to us. As far as we could learn it computes ratio vectors of special families, and it could contain a remark on uniqueness.
+
+\emph{Searches.} A separate AI session searched for earlier work on 23 December 2026, in zbMATH, OpenCitations, Crossref, DataCite and Zenodo. It found nothing that proves, refutes or implies the conjecture, and nothing on $N=5$. GitHub was searched by name and topic on the same day, and nothing relevant was found. The searches were made before Theorem~\ref{all} was proved. They looked for the conjecture and not for the number of functions that share a ratio vector. Papers in the journal of \cite{H08} have no DOIs, so the list of papers that cite it is incomplete. Work that is not indexed, or that uses other terms, can be missed.
+
+\emph{The Lean files.} The file \texttt{lean/RatioFive.lean} proves the case $N=5$ of Theorem~\ref{five} in Lean~4 with Mathlib, for the function $\prod|x-r_k|^{m_k}$ with real $m_k>0$, along the proof given above. It contains the existence and uniqueness of the critical points, Lemma~\ref{residue}, and the form of the conjecture with the first two zeros $-1$ and $0$. It uses only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. It says nothing about $N=3,4$. The file \texttt{lean/RatioSix.lean} proves Theorem~\ref{hand} with the same definitions and the same axioms: two different vectors of six zeros with the first two zeros $-1$ and $0$, all exponents $1$ and the ratio vector $(\frac13,\frac{20}{39},\frac12,\frac{19}{39},\frac23)$. It also has the form for polynomials in $\R[X]$. Theorem~\ref{all} is not in Lean.
+
+\emph{Status.} An earlier, unpublished version of this text contained Theorems~\ref{five} and~\ref{hand} and, instead of Theorem~\ref{all}, weaker results for $N\ge6$. A separate AI session refereed that version as a whole, read every proof and tested the statements with its own programs. It found no error in a proof, and its corrections are included. Apart from them the proofs of Theorems~\ref{five} and~\ref{hand} are unchanged. Theorem~\ref{all} came later, in separate notes. One separate AI session refereed these notes and their proof. It found the theorem proved, asked for small additions, tested the statement with its own programs, and proposed the shorter proof on which Section~\ref{sec:all} is based. For this text that proof was checked again line by line and written out in full. Then a further separate AI session refereed the text as a whole, with Section~\ref{sec:all} in its present form. It derived the proofs again by hand, partly also in computer algebra, tested Theorem~\ref{all} with its own program, and found no error in a proof. Its small corrections are included. Nothing is peer reviewed, and no human expert has read it.
+
+\subsection*{Use of AI} The proofs, the programs, the Lean files, the refereeing, the prior-work audit and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{A} P. Andrews, \emph{Where not to find the critical points of a polynomial---variation on a Putnam theme}, Amer. Math. Monthly \textbf{102} (1995), 155--158.
+\bibitem{BW} M. Boelkins, M. Wells, \emph{On the ratio vectors of Chebyshev and equispaced polynomials}, Missouri J. Math. Sci. \textbf{19} (2007), no.~1, 15--28, \href{https://doi.org/10.35834/mjms/1316092233}{doi:10.35834/mjms/1316092233}. Only the abstract was seen.
+\bibitem{GK} Y. Gati, V. P. Kostov, \emph{Midpoints and critical points}, \href{https://arxiv.org/abs/2512.07322v2}{arXiv:2512.07322v2}, 2 November 2026.
+\bibitem{H97} A. Horwitz, \emph{On the ratio vectors of polynomials}, J. Math. Anal. Appl. \textbf{205} (1997), 568--576.
+\bibitem{H06} A. Horwitz, \emph{Ratio vectors of fourth degree polynomials}, J. Math. Anal. Appl. \textbf{313} (2006), 132--141, \href{https://arxiv.org/abs/math/0312404}{arXiv:math/0312404}.
+\bibitem{H08} A. Horwitz, \emph{Ratio vectors of polynomial-like functions}, J. Inequal. Pure Appl. Math. \textbf{9} (2008), no.~3, Article~76, 11~pp., \href{https://arxiv.org/abs/math/0509488}{arXiv:math/0509488}.
+\bibitem{M} A. Melman, \emph{Bounds on the zeros of the derivative of a polynomial with all real zeros}, Amer. Math. Monthly \textbf{115} (2008), 145--147.
+\bibitem{P} G. Peyser, \emph{On the roots of the derivative of a polynomial with real roots}, Amer. Math. Monthly \textbf{74} (1967), 1102--1104.
+\end{thebibliography}
+\end{document}

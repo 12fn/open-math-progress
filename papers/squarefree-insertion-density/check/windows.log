@@ -1,0 +1,4 @@
+phase 1: 45201 good words of length 2 to 260, at most 635 of one length, 635 of length 260, largest weight 166
+phase 3: P=45 Q=11 W=260 R=130: 31122 states, 31325 moves, (a) and (b) hold, K = 166
+phase 1: 70079 good words of length 2 to 300, at most 916 of one length, 644 of length 300, largest weight 166
+phase 3: P=45 Q=11 W=300 R=150: 43797 states, 44139 moves, (a) and (b) hold, K = 166

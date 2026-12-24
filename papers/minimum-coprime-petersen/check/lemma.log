@@ -1,0 +1,23 @@
+(L1) sum of 1/p^2 < 0.030818 < 0.031, sum of 1/p up to 512 = 0.924472 < 1
+(L2) share of forbidden pairs at most 0.113508 < 0.114 < 0.138*0.862 = 0.118956
+(L3) j= 9 r=4 k=2 bound 0.18406 > 0.138
+(L3) j=10 r=4 k=3 bound 0.23837 > 0.138
+(L3) j=11 r=5 k=3 bound 0.13869 > 0.138
+(L3) j=12 r=5 k=4 bound 0.19455 > 0.138
+(L3) j=13 r=5 k=4 bound 0.22604 > 0.138
+(L3) j=14 r=5 k=5 bound 0.27493 > 0.138
+(L3) j=15 r=5 k=5 bound 0.30615 > 0.138
+(L3) j=16 r=6 k=6 bound 0.23998 > 0.138
+(L3) j=17 r=6 k=6 bound 0.27122 > 0.138
+(L3) j=18 r=6 k=6 bound 0.28685 > 0.138
+(L3) j=19 r=6 k=6 bound 0.29466 > 0.138
+(L3) j=20 r=6 k=6 bound 0.29856 > 0.138
+(L3) j=21 r=7 k=7 bound 0.26538 > 0.138
+(L3) j=22 r=7 k=7 bound 0.26929 > 0.138
+(L3) j=23 r=7 k=7 bound 0.27124 > 0.138
+(L4) at most 18 primes on the right, bound 0.37181 > 0.138
+(L5) d=3: both error bounds hold with R=7
+(L5) d=1: both error bounds hold with R=18
+(L6) both factors are at most 1+10/p at p = 11
+(L7) mean of 1/D^2 below 1.54, and 1.54/0.81 < 2
+labels: 505+420m < 430m from m = 51 on

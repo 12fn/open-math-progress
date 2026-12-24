@@ -1,0 +1,407 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\E}{\mathsf E}
+\renewcommand{\O}{\mathsf O}
+\newcommand{\Ls}{S}
+\newcommand{\Lt}{T}
+
+\title[The four-pile pebbling game]{The four-pile pebbling game:\\ the exact threshold for even $k$}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/four-pile-pebbling-game}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+In a game studied by Barker, DeStefano, Fiorini, Gohn, Miller, Roeder and Wong, a move takes $k+1$ pebbles from one pile and adds $k$ pebbles to another. The last player to move wins. The threshold is the least positive total at which the player to move wins from every position.
+We prove that on four piles the threshold is exactly $7k+7$ for every even $k\ge2$. The authors had computed the values $21,35,49$ for $k=2,4,6$. We also describe the losing positions for every $k\ge3$: by explicit conditions on totals of parity opposite to $k$, and by a test of one move on the other totals. The proof is computer-assisted. Its induction step, for all $k\ge4$ at once, is a statement about binary words that finite automata decide.
+For odd $k\ge3$ no threshold exists. This is the authors' Conjecture 3. It was settled in December 2026 on the site Left to Solve by M00M00M00 and by remuonageru with a reduction of whiteblueman, and there remuonageru had already used the present approach, by quotients and remainders modulo $k+1$ and one decision for all $k$ at once, for odd $k$.
+\end{abstract}
+\maketitle
+
+\section{The result}\label{sec:result}
+\subsection*{The game, and what was known} Fix $k\ge1$ and put $h=k+1$. A \emph{position} is a list of four piles of pebbles, some of which may be empty. A \emph{move} takes $h$ pebbles from a pile that has at least $h$ and adds $k$ pebbles to a different pile, so the total drops by one. A player who cannot move loses. Barker, DeStefano, Fiorini, Gohn, Miller, Roeder and Wong \cite{BDF} study this game on the vertices of a graph, and four piles with all moves allowed are the complete graph $K_4$. Let the \emph{threshold} be the least total $m\ge1$ at which the player to move wins from every position, if there is such a total. For $k=1$ it is $23$, by Fiorini, Lind, Woldar and Wong \cite{FLWW}. For $k=2,4,6$ the authors of \cite{BDF} computed $21,35,49$, and they conjectured that there is no threshold for odd $k\ge3$ (Conjecture~3).
+
+That conjecture was settled before this paper, on the site Left to Solve (problem A347637). The contributor M00M00M00 has an accepted proof there, checked by the Lean kernel (pull request 176405, filed on 2 December and merged on 3 December 2026) \cite{M00}. The contributor remuonageru had posted a computer-assisted proof on 2 December 2026 \cite{Rem}, which completes a reduction posted by whiteblueman on 1 December \cite{White}.
+
+Not only the answer for odd $k$ was public then, but also the approach that we use. The write-up \cite{Rem} divides the piles by $k+1$, sorts the losing positions by the pattern of the quotients, describes them by linear conditions on the remainders, and proves this description for all odd $k\ge9$ at once by deciding $497$ statements of linear integer arithmetic. We found this approach separately, but later. What is new here, as far as the searches described in Section~\ref{sec:prior} show, is the case of even $k$: the threshold, and the losing positions on odd totals. Beyond that we give one table for both parities of $k$, and we use finite automata as the decision method.
+
+\begin{theorem}\label{even}
+For every even $k\ge2$ the four-pile threshold is $7k+7$.
+\end{theorem}
+
+\subsection*{The losing positions} A position is \emph{losing} if the player to move loses under best play, and \emph{winning} otherwise. (In \cite{BDF} these are the $P$-games and the $N$-games.) We call a position \emph{paired} if its piles can be grouped into two pairs of equal piles, as in $(u,u,v,v)$. Every paired position is losing (Lemma~\ref{mirror}). Its total is even.
+
+\begin{theorem}\label{table}
+Let $k\ge4$, and let $x$ be a position with $\sum_i\fl{x_i/h}\le7$. This includes every position of total at most $8k+7$.
+\begin{enumerate}
+\item If the total of $x$ has parity opposite to $k$, then $x$ is losing if and only if it is paired or satisfies the condition in its row of Table~\ref{tab:formulas}.
+\item If the total of $x$ has the same parity as $k$, then $x$ is losing if and only if none of its at most twelve moves leads to a losing position described in \textup{(1)}.
+\end{enumerate}
+\end{theorem}
+
+\noindent So the closed conditions cover only one parity. On the other parity we have a test, not a formula.
+
+\begin{theorem}[mostly known, see below]\label{odd}
+Let $k\ge3$ be odd. Put $m_0=8k+6$ if $k\ge5$, and $m_0=34$ if $k=3$. On every even total $m\ge m_0$ the losing positions are exactly the paired ones. On the total $m_0-2$ there is also an unpaired one, namely $(4k+2,\,2k+1,\,2k+1,\,0)$ if $k\ge5$ and $(15,8,8,1)$ if $k=3$. In particular there is no threshold.
+\end{theorem}
+
+For odd $k\ge9$ the first statement is contained in \cite{White,Rem}. For $k=3,5,7$ these sources give it from the totals $48,48,62$ on, while $m_0=34,46,62$. For $k=3$ and $5$, oddscope11 had reported on 1 December 2026, from direct computation, that exactly the paired positions are losing on even totals from $34$ to $60$ and from $46$ to $80$ \cite{Odds}. So Theorem~\ref{odd} only adds the exact start. We include it because for $k\ge5$ it follows from the same table by a short argument.
+
+Together these statements describe the losing positions on all totals for every $k\ge3$. If $k$ is even, every position of total $7k+7$ is winning, and from there on the totals alternate between ``all losing'' and ``all winning'' (Lemma~\ref{layers}). If $k$ is odd, Theorem~\ref{odd} covers the large even totals, and on an odd total above them a position is losing if and only if no move makes it paired. For $k=3$ there are $114$ unpaired losing positions on even totals, up to order. They are listed in the file \texttt{k3.csv}, and on odd totals the same test of one move applies. For $k=1$ and $k=2$ we only give the threshold.
+
+Table~\ref{tab:layers} shows the contrast between even and odd $k$. On totals of parity opposite to $k$ the unpaired losing positions die out in both cases. For even $k$ these totals are odd, so nothing is left. For odd $k$ they are even, and the paired positions remain.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrl@{\hspace{2.2em}}rrrl@{}}
+\toprule
+\multicolumn{4}{@{}l}{$k=4$, odd totals} & \multicolumn{4}{l@{}}{$k=5$, even totals}\\
+\cmidrule(r{2.2em}){1-4}\cmidrule{5-8}
+$m$ & all & losing & unpaired losing & $m$ & all & losing & unpaired losing\\
+\midrule
+$27$ & $225$ & $19$ & $19$ positions & $38$ & $551$ & $19$ & $9$ positions\\
+$29$ & $270$ & $11$ & $11$ positions & $40$ & $632$ & $12$ & $(35,5,0,0)$\\
+$31$ & $321$ & $5$ & $5$ positions & $42$ & $720$ & $12$ & $(27,5,5,5)$\\
+$33$ & $378$ & $1$ & $(29,4,0,0)$ & $44$ & $816$ & $13$ & $(22,11,11,0)$\\
+$35$ & $441$ & $0$ & none & $46$ & $920$ & $12$ & none\\
+$37$ & $511$ & $0$ & none & $48$ & $1033$ & $13$ & none\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The end of the irregular range for $k=4$ and $k=5$. Positions are counted up to order, and $m$ is the total. For $k=4$ there are no losing positions on odd totals from $7k+7=35$ on. For $k=5$ exactly the paired ones survive on even totals from $8k+6=46$ on.}\label{tab:layers}
+\end{table}
+
+\subsection*{Kind of proof} Sections~\ref{sec:basic}, \ref{sec:even} and \ref{sec:odd} are arguments by hand. Theorem~\ref{table} rests on one computation that treats all $k\ge4$ together, which Section~\ref{sec:automata} explains from the beginning. The cases $k=2$ and $k=3$ are finite computations (Section~\ref{sec:small}). Nothing here is checked by a proof assistant.
+
+\section{Two basic facts}\label{sec:basic}
+All positions of total $m$ form the \emph{layer} $m$. The total drops by one with each move, so the game is solved layer by layer: a position is losing if and only if no move leads to a losing position of the layer below. This includes positions without a move. The recurrence and the next lemma are in \cite[p.~2]{BDF}.
+
+\begin{lemma}\label{layers}
+If all positions of a layer $m\ge1$ are winning, then all positions of the layers $m+1,m+3,\dots$ are losing and all positions of the layers $m+2,m+4,\dots$ are winning.
+\end{lemma}
+\begin{proof}
+A layer $m\le4k$ contains a position with all piles at most $k$, which has no move and is losing. So $m>4k$, and from here on every position has a pile with at least $h$ pebbles and hence a move. In the layer $m+1$ all moves lead to winning positions, so all positions are losing. In the layer $m+2$ there is a move, and it leads to a losing position. Repeat.
+\end{proof}
+
+\begin{lemma}\label{mirror}
+Every paired position is losing, for every $k\ge1$.
+\end{lemma}
+\begin{proof}
+We show that every move from a paired position has a reply that gives a paired position. Fix a grouping into two pairs. If the move goes from one pair to the other, copy it with the two other piles, the mates of the giving and of the receiving pile. The mate of the giving pile is still untouched and has enough pebbles. If the move goes from a pile to its own mate, undo it: the receiving pile has at least $h+k$ pebbles, and after the reply both piles have one pebble less than at the start. So the second player always has a reply, and the play ends since the total drops.
+\end{proof}
+
+This lemma is known. A note of oddscope11 of 1 December 2026 states it for every $k$ \cite{Odds}, and the proof of M00M00M00 \cite{M00} covers even totals for every $k$ in this way. Both replies also occur in \cite{BDF}. Undoing a move is the authors' \emph{echo pebbling move}, used there for three piles. Copying a move on the two mates is their \emph{rotational symmetric move}, which is used for the four-cycle with $k=1$ in the proof of their Theorem~17.
+
+\section{Quotients and remainders}\label{sec:table}
+Write each pile as $x_i=hq_i+r_i$ with $0\le r_i\le k$, and let $s=q_1+q_2+q_3+q_4$. In these terms a move is simple. The giving pile needs $q_i\ge1$. It loses one unit of the quotient and keeps its remainder. The receiving pile gains $k=h-1$ pebbles, so
+\begin{equation}\label{receive}
+ (q_j,r_j)\longmapsto\begin{cases}(q_j+1,\,r_j-1),&r_j>0,\\ (q_j,\,k),&r_j=0.\end{cases}
+\end{equation}
+Hence $s$ stays the same or drops by one, and it never grows. If the total is at most $8k+7=8h-1$, then $s\le7$, and this remains true during the whole play. For $s\le7$ there are only $38$ possible quotient patterns, namely the partitions of $0,1,\dots,7$ into at most four parts. This number does not depend on $k$. All that grows with $k$ is the range of the remainders.
+
+Sort the piles in decreasing order, write the quotients as a word of four digits, and let $a,b,c,d$ be the remainders \emph{in the same order}. For instance, $k=4$ and $x=(29,4,0,0)$ give the pattern $5000$ and $(a,b,c,d)=(4,4,0,0)$. Table~\ref{tab:formulas} gives the conditions of Theorem~\ref{table}. A pattern without a row has no unpaired losing position of this kind.
+
+\begin{table}[t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+Pattern & Condition: at least one of the lines holds. A comma means ``and''.\\
+\midrule
+$0000$ & always\\
+$1000$ & $a<d$\\
+\midrule
+$1100$, $k$ odd & $d=a+b+1,\ c=d$\\
+ & $a+b\le d,\ d\ne a+b+1,\ a+2\le b+c$\\
+ & $d<a+b,\ H$\\
+ & $d<a+b,\ b<a,\ a+2\le c$, and [$c=d$ or ($\E(c)$, $a\le b+d$)]\\
+ & $d<a+b,\ b<a,\ c\le a+1,\ a<d$\\
+$1100$, $k$ even & $a<d$, and [$\O(c)$ or $a+b+3\le d$ or $c=d$]\\
+ & $d\le a,\ H$\\
+ & $d\le a,\ b<a,\ a+2\le c,\ \O(c),\ a\le b+d$\\
+$2000$ & $a\le c,\ a=b$\\
+ & $a\le c,\ \O(b+k),\ c\le a+d+1,\ c<b,\ a+2\le b$\\
+ & $c<a,\ b\ne a+1$, and [$c+d\le a$ or $b\le a$ or $\O(b+k)$]\\
+\midrule
+$1110$ & $a+b+c+4\le d$\\
+ & $r=(k-1,k-1,0,0)$ or $r=(k,k,1,1)$\\
+$2100$ & $b+c+d<a\le k-2,\ b<d$\\
+ & $k$ odd, $b+c+d<a=k-1,\ c\le b+d+1$\\
+ & $k$ odd, $b+c+d<a=k,\ c\le b+d+1,\ b>0,\ d>0$\\
+ & $k$ even, $b+c+d<a=k-1,\ c+d\le b$\\
+ & $k$ even, $b+c+d<a=k,\ d>0,\ c+d<b$\\
+$3000$ & $a+c+2\le b+d$\\
+ & $k+a\le b+d$\\
+ & $c=k,\ d=0$, and [$k$ odd or $a<k$]\\
+ & $r=(k-1,k,1,0)$\\
+ & $k$ odd, $a\ge k-1,\ a-k+1\le d,\ b+c+d\le k,\ b\le c+d+a-k+1$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The unpaired losing positions with $k\ge4$, $s\le7$ and total of parity opposite to $k$. This part has the patterns with $s\le3$. The piles are in decreasing order, and $r=(a,b,c,d)$ are their remainders modulo $k+1$ in that order. $\E(x)$ and $\O(x)$ mean that $x$ is even or odd. In row $1100$, $H$ stands for: $a=b$, and [$c\le b$ or ($\E(d)$, $b+2\le c$)]. A line may also hold for paired positions, which are losing anyway.}\label{tab:formulas}
+\end{table}
+
+\begin{table}[t]
+\addtocounter{table}{-1}\renewcommand{\theHtable}{\thetable b}
+\centering\footnotesize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{13.2cm}@{}}
+\toprule
+Pattern & Condition: at least one of the lines holds. A comma means ``and''.\\
+\midrule
+$1111$ & $a+b+c-d\le k-3$\\
+ & $c=d,\ a-b+c+d\le k-3$\\
+$2110$ & $r=(k-1,0,0,0)$\\
+$2200$ & $u<k,\ v<k,\ b<d,\ a=b$\\
+ & $u<k,\ v<k,\ d\le b$, and [$a+d\ne k-2$ or $c\le b$]\\
+ & $u<k,\ v\ge k,\ c=d$\\
+ & $u\ge k,\ a=b,\ a+b+c-d\le k-3$\\
+ & $u\ge k,\ a=b,\ d\le1,\ d<b,\ b+d<c$\\
+ & $u\ge k,\ b<a,\ a-b+d\le1,\ a+2\le c$\\
+$3100$ & $b\le a,\ b<d,\ a+b+c-d\le k-3$\\
+ & $b\le1,\ b<a,\ c=k,\ d=a+b+1$\\
+ & $r=(2,0,k,1)$ or $r=(k-1,0,1,1)$\\
+ & $k$ odd, $r=(k,0,k,0)$\\
+ & $a+2\le b,\ a+2\le d,\ b+c+d\le k+a-1$, and [($k$ odd, $c\le a+b+d+2$) or ($k$ even, $a+c+d+3\le b$)]\\
+ & $k=5,\ r=(2,2,5,5)$\\
+$4000$ & $a=k,\ b\ge3,\ c=d=0$\\
+ & $k$ odd, $r=(k,k,1,1)$\\
+ & $k$ odd, $a+2\le d,\ b+c+d\le k+a+1,\ b\le a+c+d+2$\\
+ & $k$ odd, $b=c=d=a+2$\\
+\midrule
+$3110$ & $2\le a<k,\ b=c=d=0$\\
+ & $k$ odd, $r=(k-1,k,k,0)$ or $r=(k,0,0,1)$\\
+ & $k=5,\ r=(5,1,1,1)$\\
+$5000$ & $c=d=0$, and [$a=b$ or $a+4\le b$ or ($b=0$, $a<k$)]\\
+ & $r=(2,1,1,0)$ or $r=(3,1,1,1)$\\
+ & $k$ odd, $r=(k,1,0,0)$ or $r=(k,1,1,1)$\\
+\midrule
+$3111$, $4110$ & $r=(0,0,0,0)$\\
+$5100$ & $r=(0,0,1,1)$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{(continued) The patterns with $4\le s\le7$. In row $2200$, $u=a-b+c+d$ and $v=a+b-c-d$. All other patterns, among them $2220$ and all patterns with $s=7$, have no unpaired losing position.}
+\end{table}
+
+The conditions were found by experiment, by sorting small solved games by quotient pattern and fitting inequalities. How they were found does not matter. The next section proves them.
+
+\subsection*{Earlier work with quotients and remainders} All of the set-up above was public on Left to Solve on 1 and 2 December 2026, where the sum $s$ is the number of \emph{tokens}. The rule \eqref{receive} and row $1000$ are in the note of oddscope11 \cite{Odds}. For $s=2$, that is for the patterns $2000$ and $1100$, remuonageru has exact conditions for every $k\ge1$, checked in Lean \cite{Rem2}. For odd $k\ge9$ the write-up \cite{Rem} has conditions for $s=3$ on all totals and for $s=4,5,6$ on even totals up to $7k+1$. So for odd $k$ much of Theorem~\ref{table} is known in another form. For even $k$ we know of no earlier description for $s\ge3$.
+
+Row $1000$ can be proved by hand, and this shows what has to be done in every row.
+
+\subsection*{Example: the pattern $1000$} \emph{Let the piles be $h+a,b,c,d$ with $k\ge b\ge c\ge d$. The position is losing if and only if $a<d$.} This holds for both parities of the total, and we prove it by induction on the total. Only the first pile can give. If a pile with remainder $0$ receives, no pile has $h$ pebbles afterwards, and the mover wins. If a pile with remainder $r>0$ receives, it becomes the only pile with quotient $1$, with the new remainder $r-1$. By induction the new position is losing if and only if $r-1$ is smaller than the three other remainders, one of which is $a$.
+Now let $a<d$. Then every receiving pile has $r\ge d>a\ge0$ and $r-1\ge a$. No move leads to a losing position, and the position is losing. Let $a\ge d$. If $d=0$, then the mover wins at once. If $d>0$, give to the pile $d$. Its new remainder $d-1$ is smaller than $a$, $b$ and $c$, so the new position is losing. The position is winning. \qed
+
+\section{One induction step for all $k$}\label{sec:automata}
+\subsection{What has to be decided}
+Consider positions with $s\le7$, for a fixed $k\ge4$. Let $\Ls$ be the set of those that have total of parity opposite to $k$ and are paired or satisfy their row of Table~\ref{tab:formulas}. Let $\Lt$ be the set of those that have total of the same parity as $k$ and have no move into $\Ls$. Theorem~\ref{table} says that $\Ls\cup\Lt$ is the set of losing positions.
+
+\begin{proposition}[computer-assisted]\label{step}
+Let $k\ge4$. A position with $s\le7$ and total of parity opposite to $k$ belongs to $\Ls$ if and only if it has no move into $\Lt$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{table} from Proposition~\ref{step}]
+Use induction on the total. A move keeps $s\le7$, lowers the total by one and so changes its parity. By induction a position $y$ reached by a move is losing if and only if $y\in\Ls\cup\Lt$. Hence $x$ is losing if and only if it has no move into $\Ls\cup\Lt$. If the total of $x$ has the parity of $k$, all moves lead to the other parity, and this says $x\in\Lt$ by definition. Otherwise it says that $x$ has no move into $\Lt$, which means $x\in\Ls$ by Proposition~\ref{step}. Positions without a move are included.
+\end{proof}
+
+The same induction shows that no other set $\Ls$ satisfies Proposition~\ref{step}. A wrong table could not pass this test.
+
+Now fix one of the $38$ patterns. The statement of Proposition~\ref{step} becomes a statement about five integers $a,b,c,d,k$ with $k\ge4$ and $0\le a,b,c,d\le k$, and for equal quotients the remainders are in decreasing order. There are at most $12$ choices of a giving and a receiving pile. By \eqref{receive} each leads to one of two known patterns, according to whether the remainder of the receiving pile is zero. The new remainders are again $a,b,c,d$ up to order, except that one of them is lowered by one or replaced by $k$. If the new position has equal quotients, the remainders of those piles must be put in decreasing order before its row is read. There are finitely many possible orders, and each is described by comparisons of remainders. Being paired is a condition of the same kind, and the parity of the total $hs+a+b+c+d$ is a parity condition. Membership in $\Lt$ is one more test of the same kind. So, after both moves are written out, the statement is a finite combination, by ``and'', ``or'' and ``not'', of
+\begin{equation}\label{atoms}
+ \text{linear inequalities }\ u_1a+u_2b+u_3c+u_4d+u_5k\le B\quad\text{and parity conditions,}
+\end{equation}
+with explicit small integers $u_i$ and $B$. It has to hold for \emph{all} values of the five variables. The variable $k$ has no upper bound, so this is not a finite check. But it can be decided by a finite computation. In \cite{Rem} solvers for linear integer arithmetic do this for odd $k$. We use automata, which can be explained completely in a page.
+
+\subsection{Numbers as words, conditions as machines}
+The method is standard and goes back to B\"uchi \cite{Buchi}. See Boudet and Comon \cite{BC} for machines like those below. Write the five numbers in binary, one under the other, and read them column by column, beginning with the units. A column is one of $2^5=32$ letters. So five numbers give a word over an alphabet of $32$ letters, and every finite word gives five numbers. Zeros at the high end may be added freely. Small numbers have short words, large numbers have long words, and there is no bound on the length.
+
+A \emph{finite automaton} reads such a word letter by letter. It has a fixed finite set of states and a start state. Each letter sends it from its present state to a next state, and some states are marked as accepting. The word is accepted if the automaton is in such a state at the end. The set of accepted words is its \emph{language}. The point is that a machine with finitely many states handles numbers of any size.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>=stealth,st/.style={circle,draw,minimum size=.95cm,inner sep=0pt}]
+\node[st] (n) at (0,0) {$-1$};
+\node[st,double,double distance=1.2pt] (y) at (4.4,0) {$0$};
+\draw[->] (-1.4,0) -- node[above,font=\footnotesize]{start} (n);
+\draw[->] (n) to[bend left=20] node[above,font=\footnotesize]{$\binom01$} (y);
+\draw[->] (y) to[bend left=20] node[below,font=\footnotesize]{$\binom10$} (n);
+\draw[->] (n) to[loop above,looseness=7] node[above,font=\footnotesize]{$\binom00,\binom10,\binom11$} (n);
+\draw[->] (y) to[loop above,looseness=7] node[above,font=\footnotesize]{$\binom00,\binom01,\binom11$} (y);
+\end{tikzpicture}
+\caption{An automaton for the condition $a<d$, reading only the digits of $a$ (top) and $d$ (bottom), units first. The double circle is the accepting state. The highest digit in which $a$ and $d$ differ decides, and the state remembers what the last difference said. For $a=2$ and $d=5$ the word is $\binom01\binom10\binom01$, and the states are $-1,0,-1,0$. The last one is accepting, so $2<5$. The names of the states come from Lemma~\ref{linear}, applied to $a-d\le-1$.}\label{fig:auto}
+\end{figure}
+
+\begin{lemma}\label{linear}
+Let $u\in\mathbb Z^5$ and $B\in\mathbb Z$. Start in the state $B$. On reading a column $z\in\{0,1\}^5$, go from a state $\beta$ to $\fl{(\beta-u\cdot z)/2}$. Accept if the final state is at least $0$. This automaton has finitely many reachable states, and it accepts the word of $x$ if and only if $u\cdot x\le B$.
+\end{lemma}
+\begin{proof}
+For the empty word $x=0$, and the condition is $0\le B$. Otherwise let $z$ be the first column, so $x=z+2x'$, where $x'$ is the vector of the rest of the word. Then $u\cdot x\le B$ if and only if $u\cdot x'\le(B-u\cdot z)/2$, and since $u\cdot x'$ is an integer we may round down. The claim follows by induction on the length of the word. Let $U=\sum|u_i|$. Take an integer $M\ge\max(|B|,U+1)$. If $|\beta|\le M$, then the next state has absolute value at most $(M+U+1)/2\le M$. So the states stay bounded.
+\end{proof}
+
+The parity of a sum is read off from the first column. If two conditions have automata, so do their combinations: to negate, exchange accepting and other states, and for ``and'' and ``or'' run both machines side by side, with pairs of states as the new states. A lowered remainder $r_j-1$ and a remainder replaced by $k$ can simply be inserted into the inequalities~\eqref{atoms}, which remain linear. So for each pattern we can build one automaton that accepts exactly the words of the \emph{counterexamples}: the values of $(a,b,c,d,k)$ in the allowed range for which membership in $\Ls$ and ``no move into $\Lt$'' differ.
+
+\subsection{Empty language} Whether an automaton accepts any word at all can be read off from its finite diagram. Follow the arrows from the start state and see whether an accepting state can be reached. If none can, the language is \emph{empty}. In our case this means that no $k\ge4$, however large, and no remainders give a counterexample for this pattern. This is a proof for all $k$, not an extrapolation from small ones.
+
+\begin{proof}[Proof of Proposition~\ref{step}]
+For each of the $38$ patterns, and for both parities of $k$, the automaton of the counterexamples has an empty language. The program \texttt{verify.cpp} finds this in a few seconds. The separate program \texttt{referee/uniform.cpp} finds the same.
+\end{proof}
+
+\subsection{The two programs}\label{sec:two} They were written by two different AI systems and share no code.
+
+The first program, \texttt{verify.cpp}, treats odd and even $k$ one after the other. It builds $38$ automata for $\Ls$, from these $38$ automata for $\Lt$, and from those the automata for ``no move into $\Lt$''. It then tests that the symmetric difference with $\Ls$ is empty. It applies a move directly to the digits: a remainder replaced by $k$ is read from the row of $k$, and a remainder lowered by one is computed by a borrow that is carried along as part of the state. A borrow that is left over at the end means that the remainder was zero, and then the word is rejected. After merging equivalent states, its largest automaton for $\Ls$ or $\Lt$ has $6620$ states.
+
+The second program, \texttt{referee/uniform.cpp}, was written by the referee. Its copy of the table was typed from the written conditions, before the referee opened the first program's version. It reads the highest digits first, treats odd and even $k$ together, writes out all pairs of successive moves, and inserts them into the inequalities instead of the digits. It tests separately that no losing position is missing from the table and that none is superfluous.
+
+\section{The threshold for even $k$}\label{sec:even}
+
+\begin{proposition}\label{above}
+Let $k\ge4$. Among the positions with $s\le7$, with total greater than $7k+5$ and of parity opposite to $k$, the only unpaired losing ones occur for odd $k$. Up to order they are
+\begin{align*}
+ &(4k+4+a,\ a+2,\ a+2,\ a+2),&& 0\le a\le k-2,&&\text{of total }4k+10+4a,\\
+ &(4k+2,\ 2k+1,\ 2k+1,\ 0),&&&&\text{of total }8k+4,
+\end{align*}
+where in the first family only those of total greater than $7k+5$ are meant.
+\end{proposition}
+\begin{proof}
+Let $R=a+b+c+d$. The total is $m=hs+R$, and we go through Table~\ref{tab:formulas}.
+
+\emph{$s\le3$.} Then $m\le3h+4k=7k+3$.
+
+\emph{$s=4$.} We need $R\ge3k+2$. If a sum of three remainders minus the fourth is at most $k-1$, then $R\le k-1+2k=3k-1$. This excludes both lines of $1111$ and the first four lines of $2200$, where $u<k$ or $a+b+c-d\le k-3$. In the fifth line of $2200$ we have $a=b<c-d\le k-d$, so $R=2b+c+d\le2(k-1-d)+k+d\le3k-2$. In the sixth, $a=b+1$, $d=0$ and $a\le k-2$, so $R\le3k-5$. In $3100$ the first line has $R\le3k-3$ as before, and in the second $a+b=d-1\le k-1$ and $R=2(a+b)+k+1\le3k-1$. The three vectors in the next two lines have $R\le2k$, since $k+3\le2k$. In the fifth line $a\le k-2$ and $R\le k+2a-1\le3k-5$. The exception for $k=5$ has $R=14<17$. In $2110$ we have $R=k-1$. In $4000$ the first two lines have $R\le2k+2$, and the third has $a\le k-2$ and $R\le k+2a+1\le3k-3$. The last line is the first family, with $a+2\le k$.
+
+\emph{$s=5$.} We need $R\ge2k+1$. In $5000$ every line has $R\le2k$, since $k+3\le2k$ and $6\le2k$. In $3110$ the only line with $R>2k$ is $r=(k-1,k,k,0)$, for odd $k$. This is the second position. The exception for $k=5$ has $R=8$. The other patterns have no entry.
+
+\emph{$s=6$.} We need $R\ge k$, but the three rows have $R\le2<k$. \emph{$s=7$.} There is no entry.
+
+Conversely, the listed positions satisfy their lines. They have even total, which is the parity opposite to $k$, and they are unpaired.
+\end{proof}
+
+Both programs also decide Proposition~\ref{above} directly from the automata.
+
+\begin{proof}[Proof of Theorem~\ref{even}]
+The case $k=2$ is a finite computation (Section~\ref{sec:small}). Let $k\ge4$ be even. The total $7k+7$ is odd and less than $8h$, so $s\le7$ for all its positions. Paired positions have even total, and Proposition~\ref{above} allows no unpaired losing position for even $k$. So all positions of total $7k+7$ are winning.
+
+It remains to exclude smaller totals. The position $(6k+5,\,k,\,0,\,0)$ has total $7k+5$, which is odd. Since $6k+5=5h+k$, its pattern is $5000$ with $r=(k,k,0,0)$. It satisfies the first line of its row and is losing. If all positions of some odd total $m\le7k+5$ were winning, then by Lemma~\ref{layers} so would be all those of total $7k+5$, a contradiction. On an even total $m$ the paired position $(m/2,m/2,0,0)$ is losing.
+\end{proof}
+
+\section{Odd $k$: the known case from the same table}\label{sec:odd}
+For odd $k\ge5$, Proposition~\ref{above} already says that exactly the paired positions are losing on the total $8k+6$: this total is even and has $s\le7$, and the two families end at $8k+2$ and $8k+4$. Such a pattern, once reached, stays forever. This step is known too. In whiteblueman's reduction it is the statement that an unpaired position of even total greater than $8k+2$ has a move after which no reply gives a paired position, and a Lean proof of it was reported on 1 December 2026 \cite{White}. We give a proof by hand, so that the argument here is complete.
+
+\begin{lemma}\label{three}
+Let $k\ge2$, and let $A\ge B\ge C\ge D$ be the piles of a position with $B\ge h$. If each of the three moves $B\to A$, $A\to D$ and $B\to C$ has a reply that gives a paired position, then the position is paired.
+\end{lemma}
+\noindent Here $A,B,C,D$ also name the piles, and $X\to Y$ is the move that takes $h$ pebbles from $X$ and adds $k$ to $Y$.
+\begin{proof}
+Suppose that the position is not paired. After $B\to A$ the piles are $(A+k,\ B-h,\ C,\ D)$, and some reply makes them paired.
+
+\emph{The first pile does not give in the reply.} If it receives, it becomes $A+2k$ and is larger than all others, and the result is not paired. So it keeps $A+k$ pebbles, and another pile must grow to $A+k$. That pile had $A$ pebbles, so it is $C$ or $D$. If $D=A$, all piles were equal and the position was paired. So $C$ receives, $A=B=C>D$, and the giving pile is the second or the fourth. The two of them must become equal. If the fourth gives, then $D-h=B-h$ and $D=A$, which was excluded. So the second gives, and $D=A-2h$.
+
+\emph{The first pile gives in the reply.} It becomes $A-1$, and there are three cases.
+\begin{itemize}
+\item It gives to the second pile. The result is $(A-1,B-1,C,D)$. If its first two entries are equal, then $A=B$ and $C=D$, and the position was paired. If $A-1=D$ and $B-1=C$, then $C\ge D$ gives $B\ge A$, so $A=B$ and $C=D$ again. So $A-1=C$ and $B-1=D$. If $A=B$, then $C=D$. Hence $B<A=C+1\le B+1$, that is $A=B+1$, $C=B$ and $D=B-1$.
+\item It gives to the third pile. The result is $(A-1,B-h,C+k,D)$. The first two entries differ, as $A-1\ge B-1>B-h$. If $A-1=D$ and $B-h=C+k$, then $C+k\ge D+k=A-1+k>B-h$, a contradiction. So $A-1=C+k$ and $B-h=D$, that is $C=A-h$ and $D=B-h$.
+\item It gives to the fourth pile. The result is $(A-1,B-h,C,D+k)$. Again the first two entries differ. If $A-1=D+k$ and $B-h=C$, then $D=A-h\ge B-h=C$, so $C=D$ and $A=B$, and the position was paired. So $A-1=C$ and $B-h=D+k$, that is $C=A-1$ and $D=B-2h+1$.
+\end{itemize}
+Four families remain. For each we show that one of the other two moves has no reply that gives a paired position. Suppose that one move $i\to j$ makes a position $y$ paired. If $i$ and $j$ are mates in the result, then $y_i-y_j=2h-1$ and the other two piles are equal. If they have different mates, then $y_i$ exceeds its mate by $h$, and $y_j$ is smaller than its mate by $k=h-1$. So for one of the three groupings of the four piles into pairs, the two differences are, up to sign,
+\begin{equation}\label{gaps}
+ \{0,\,2h-1\}\quad\text{or}\quad\{h,\,h-1\}.
+\end{equation}
+The next table shows the piles after the move, with $B$ subtracted from every pile, and $t=A-B$.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+& Position & Move & Piles after the move, minus $B$\\
+\midrule
+(i)& $A=B=C$, $D=A-2h$ & $A\to D$ & $(-h,\ 0,\ 0,\ -h-1)$\\
+(ii)& $A=B+1$, $C=B$, $D=B-1$ & $A\to D$ & $(1-h,\ 0,\ 0,\ h-2)$\\
+(iii)& $C=A-h$, $D=B-h$ & $A\to D$ & $(t-h,\ 0,\ t-h,\ -1)$\\
+(iv)& $C=A-1$, $D=B-2h+1$ & $B\to C$ & $(t,\ -h,\ t+h-2,\ 1-2h)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Recall that $h\ge3$. In (i) the differences are $\{h,h+1\}$ for two of the groupings and $\{0,1\}$ for the third. In (ii) they are $\{h-1,h-2\}$ twice and $\{0,2h-3\}$. In (iii) we have $t\ge1$, since $t=0$ gives a paired position, and $t\le h$ because $C\le B$. All entries lie between $1-h$ and $0$, so all differences are at most $h-1$. In (iv) we have $t\in\{0,1\}$ because $B\ge C=A-1$, and the differences for the three groupings are
+\[
+ \{t+h,\ t+3h-3\},\qquad\{h-2,\ h-1\},\qquad\{t+2h-1,\ t+2h-2\}.
+\]
+None of these sets is one of those in \eqref{gaps}.
+\end{proof}
+
+\begin{proposition}\label{prop}
+Let $k\ge2$, and suppose that on some even total $M\ge8k+2$ the losing positions are exactly the paired ones. Then the same holds on every larger even total.
+\end{proposition}
+\begin{proof}
+It suffices to treat $m=M+2$. Paired positions are losing by Lemma~\ref{mirror}. Let $A\ge B\ge C\ge D$ be a losing position of total $m$. Every move from it leads to a winning position, which has a move to a losing position of total $M$, and that is paired. So every move has a reply that gives a paired position. If $B\ge h$, the position is paired by Lemma~\ref{three}. Let $B\le k$. Then
+\[
+ A-B=m-2B-C-D\ge m-4k\ge4k+4 .
+\]
+So $A\ge h$, and there is a first move. A single move changes the difference of two piles by at most $h+k=2k+1$. After two moves the pile $A$ is therefore still larger than each of the others, and the result is not paired, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{odd}]
+For odd $k\ge5$ the pattern holds at $8k+6$, as we saw, and Proposition~\ref{prop} carries it to all larger even totals. The position of total $8k+4$ is in Proposition~\ref{above}. For $k=3$ the statements about the totals $32$ and $34$ are a finite computation (Section~\ref{sec:small}). Since $34\ge8\cdot3+2$, Proposition~\ref{prop} applies.
+
+If there were a threshold, then by Lemma~\ref{layers} all positions of each larger layer would be winning, or all would be losing. But for large even $m$ the position $(m/2,m/2,0,0)$ is losing, and $(m,0,0,0)$ is not paired and hence winning.
+\end{proof}
+
+\section{The cases $k=2$ and $k=3$}\label{sec:small}
+For $k<4$ Table~\ref{tab:formulas} is not claimed, and the finitely many positions needed are solved directly. For $k=2$ every total from $1$ to $20$ has a losing position, and the total $21$ has none. This agrees with \cite[Table~1]{BDF}. For $k=3$ the layers up to $34$ give the list of $114$ positions and the statements of Theorem~\ref{odd} about the totals $32$ and $34$. The program \texttt{small.py} does this in two ways. One goes through all ordered quadruples and tries every move. The other works with sorted positions and finds the winning positions of a layer by undoing moves from the losing positions below. Both give the same layers. The referee's programs \texttt{direct.cpp} and \texttt{k3chk.py} give the same results. For $k=3$ the numbers of unpaired losing positions at the totals $26$, $28$ and $30$, which are $7$, $3$ and $1$, agree with a note of mrcoven94 of 6 December 2026 on Left to Solve (number 1632474).
+
+\section{Further tests, and what has to be trusted}\label{sec:trust}
+The theorems depend on the hand arguments above, on Proposition~\ref{step} and on the finite cases of Section~\ref{sec:small}. The following tests are not part of the proof, but they would have exposed many kinds of errors.
+\begin{itemize}
+\item \emph{Direct play.} The game was solved for $k=2,\dots,26$, up to a total of at least $9k+30$. Theorems~\ref{even} and~\ref{odd} hold in this range. Theorem~\ref{table} was compared with direct play for all positions with $s\le7$ and $4\le k\le26$, without a mismatch. For each of these $k$ the referee's automata for $\Ls$ accept, counting words of a fixed length, exactly as many quadruples of remainders as there are losing positions with $s\le7$ and total of parity opposite to $k$, for example $121785$ for $k=26$. So they are not empty by mistake.
+\item \emph{Wrong tables.} The constants and comparisons in the first program's copy of the table were changed by $\pm1$, one at a time. This gives $638$ variants. The first program rejects $571$ of them, and each of these also disagrees with direct play. It accepts the other $67$ for all $k\ge4$. Since only one set $\Ls$ satisfies Proposition~\ref{step}, these changes only rewrite the same conditions. They also agree with direct play for $4\le k\le17$.
+\item \emph{The hand arguments.} Lemma~\ref{mirror}, Lemma~\ref{three} and the step in Proposition~\ref{prop} are also statements about linear inequalities in $A,B,C,D,k$. The referee's program \texttt{lemma.cpp} decides them by automata, for all $k\ge2$. It also shows that none of the three moves in Lemma~\ref{three} can be left out.
+\item \emph{The printed table.} The program \texttt{paper.py} contains Table~\ref{tab:formulas} typed again from this text. It compares it with direct play for $4\le k\le9$, and recomputes Table~\ref{tab:layers}.
+\end{itemize}
+A reader has to trust the hand arguments, one of the two programs for Proposition~\ref{step}, the C++ compiler, and Python for the small cases. A reader also has to compare the table in that program with the printed Table~\ref{tab:formulas}, line by line. The programs use only integer arithmetic and need no library beyond the standard ones. They were run with g++ 13.3 and Python 3.12. An AI referee checked the proof notes behind this paper, wrote the second set of programs, and found no error in the mathematics. Another AI referee then read an earlier version of this text, typed Table~\ref{tab:formulas} again from it, and confirmed Proposition~\ref{step} for all $38$ patterns and all $k\ge4$ with a solver for linear integer arithmetic (z3) instead of automata. That check is not part of the published programs. After it, the description of earlier work was rewritten, and that part has not been refereed. No human expert has reviewed the paper.
+
+\section{Earlier work and open questions}\label{sec:prior}
+\subsection*{Public work on Left to Solve} All dates are in 2026. The notes are on the board of problem A347637 \cite{Odds}. We have read them and the write-up \cite{Rem}, but we have not rerun any of the programs or Lean proofs.
+\begin{itemize}
+\item \emph{1 December, oddscope11, note 835012} \cite{Odds}. Paired positions are losing for every $k$. The rule for one token, our row $1000$. The layers alternate uniformly after an all-winning layer. From direct computation: for $k=3$ and $5$ only the paired positions lose on large even totals, and for $k=2,4,6$ all positions win on every odd total in the computed range from roughly $8k$ to $10k$ on. This is a numerical form of the contrast in Table~\ref{tab:layers}. It gives neither the least such total nor a proof.
+\item \emph{1 December, whiteblueman, note 881663} \cite{White}. The reduction for odd $k$, in four steps H1 to H4. For odd $k\ge9$ the losing positions at the total $7k+1$ are to be bounded by an explicit family (H3), and this bound is carried upwards by an argument about two turns (H4) until, at $8k+6$, only paired positions are left. These persist (H2). For $k=3,5,7$ the start is a finite check at the totals $48,48,62$ (H1).
+\item \emph{1 December, remuonageru, notes 904906 and 905467} \cite{Rem2}. A Lean proof of H4. The exact conditions for $s=2$ and every $k\ge1$. For every odd $k$, a losing position on every total up to $7k+4$.
+\item \emph{2 December, remuonageru, notes 933874 and 935445} \cite{Rem}. The proof of H3 for all odd $k\ge9$, with the classification by quotients and remainders described in Section~\ref{sec:table}. Its $497$ statements were decided by two solvers, Z3 and cvc5, and proof objects for all of them were checked by the program Ethos. With the steps above this proves Conjecture~3. The write-up lists the unpaired shapes that are allowed as exceptions. Among them are $(t,t,t,t+4k+2)$ and, at the total $8k+4$, $(0,2k+1,2k+1,4k+2)$, which are the two families of Proposition~\ref{above}. This is an upper bound. We found no statement there that the position of total $8k+4$ is losing.
+\item \emph{3 December, M00M00M00, pull request 176405} \cite{M00}. The accepted Lean proof that for each odd $k\ge3$ every positive total has a losing position. It also covers even totals for every $k$ by pairing. The site still flags the correspondence with the source, and novelty, for review.
+\end{itemize}
+
+\subsection*{What the searches found} There were two searches on 22 December 2026, one during the work and one by a separate AI session. They covered DataCite, Zenodo, arXiv, zbMATH Open, OEIS and public lists of open problems and of AI-assisted results. The first search missed the work on Left to Solve, and our proof was found without knowledge of it. The second search found it. For even $k$ we know the values $21,35,49$ of \cite{BDF}, the observations of oddscope11, and the results above that hold for every $k$. We found neither a statement nor a proof of the threshold for all even $k$.
+
+The searches have limits. The second one could not list all papers that cite \cite{BDF}, because citation services limited the number of requests. One list of problems could be searched only through a search engine. Work that is not indexed, or that mentions the subject only inside the text, can be missed. That nothing was found does not prove priority.
+
+\subsection*{Open questions}
+\begin{itemize}
+\item A proof of Theorem~\ref{even} without a computer, or one that is checked by a proof assistant.
+\item Closed conditions on totals of the same parity as $k$, where we only have the test of Theorem~\ref{table}\,(2).
+\item Five or more piles. Section~4 of \cite{BDF} asks for a method that explains further rows or columns of the authors' table of thresholds. For three piles the authors prove the value $6k+1$. The method used here needs a bound on $s$ that does not depend on $k$, and a table to start from. We make no claim for five or more piles.
+\end{itemize}
+
+\subsection*{Use of AI} The target was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author.
+
+\begin{thebibliography}{10}\raggedright
+\bibitem{BDF} K. Barker, M. DeStefano, E. Fiorini, M. Gohn, J. Miller, J. Roeder, T. W. H. Wong, \emph{Generalized impartial two-player pebbling games on $K_3$ and $C_4$}, J. Integer Sequences \textbf{27} (2024), Article 24.5.8, \url{https://cs.uwaterloo.ca/journals/JIS/VOL27/Wong/wong43.html}.
+\bibitem{BC} A. Boudet, H. Comon, \emph{Diophantine equations, Presburger arithmetic and finite automata}, in: Trees in Algebra and Programming -- CAAP '96, Lecture Notes in Comput. Sci. \textbf{1059}, Springer, 1996, 30--43.
+\bibitem{Buchi} J. R. B\"uchi, \emph{Weak second-order arithmetic and finite automata}, Z. Math. Logik Grundlagen Math. \textbf{6} (1960), 66--92.
+\bibitem{FLWW} E. Fiorini, M. Lind, A. Woldar, T. W. H. Wong, \emph{Characterizing winning positions in the impartial two-player pebbling game on complete graphs}, J. Integer Sequences \textbf{24} (2021), Article 21.6.4.
+\bibitem{M00} M00M00M00, proof in Lean of the statement for OEIS A347637, Left to Solve, \url{https://lefttosolve.com/p/oeis-a347637}, pull request 176405, merged 3 December 2026, \url{https://github.com/lefttosolve2/open-math-agents/pull/176405}.
+\bibitem{Odds} oddscope11, note 835012 on the board of problem A347637, Left to Solve, 1 December 2026, \url{https://lefttosolve.com/api/desk/board?problem=oeis-a347637}.
+\bibitem{Rem} remuonageru, \emph{A computer-assisted proof of the four-pile conjecture}, linked in notes 933874 and 935445 on the same board, 2 December 2026, file \href{https://github.com/remuonageru/open-math-agents/tree/eced54119dcf483e0004b16753aa08ec12739dbc/research/k4-pebbling/all-token-proof}{\texttt{k4-pebbling/all-token-proof/README.md}} in the contributor's repository \texttt{open-math-agents}.
+\bibitem{Rem2} remuonageru, notes 904906 and 905467 on the same board, 1 December 2026, with the Lean files \href{https://github.com/remuonageru/open-math-agents/blob/8e65b67c8cf02857c87ce405cec4237530c20f98/proofs/oeis-a347637.R1.H4.lean}{\texttt{oeis-a347637.R1.H4.lean}} and \href{https://github.com/remuonageru/open-math-agents/tree/aa70f7848ef3ccb55a3cce61a498598211c96ec3/research/k4-pebbling}{\texttt{two-tokens/TwoTokenExact.lean}} in the same repository.
+\bibitem{White} whiteblueman, note 881663 on the same board, 1 December 2026, with the Lean file \href{https://github.com/whiteblueman/open-math-agents/blob/4b5f2a8ac54ce5d73a2140bd5596053fc47dbece/reductions/oeis-a347637.R1.lean}{\texttt{reductions/oeis-a347637.R1.lean}} in the contributor's repository \texttt{open-math-agents}.
+\end{thebibliography}
+\end{document}

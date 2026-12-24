@@ -1,0 +1,14 @@
+m=2 length 1: 2 of 2 words avoid both patterns 0 1
+m=2 length 2: 0 of 4 words avoid both patterns
+m=3 length 1: 2 of 2 words avoid both patterns
+m=3 length 2: 4 of 4 words avoid both patterns
+m=3 length 3: 6 of 8 words avoid both patterns
+m=3 length 4: 10 of 16 words avoid both patterns
+m=3 length 5: 16 of 32 words avoid both patterns
+m=3 length 6: 12 of 64 words avoid both patterns
+m=3 length 7: 10 of 128 words avoid both patterns
+m=3 length 8: 8 of 256 words avoid both patterns 00101001 00110011 01100110 01101011 10010100 10011001 11001100 11010110
+m=3 length 9: 0 of 512 words avoid both patterns
+00110011 three equal blocks: False  three different blocks: False
+001100110 three equal blocks: False  three different blocks: True
+001100111 three equal blocks: True  three different blocks: True

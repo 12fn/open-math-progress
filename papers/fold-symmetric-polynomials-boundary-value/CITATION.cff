@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Dmitrishin, Gray, Stokolos and Tarasenko (2022) for the polynomials and the question."
+title: "The boundary value and the coefficients of the fold symmetric polynomials of Dmitrishin, Gray, Stokolos and Tarasenko"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. For the conjectured extremal polynomials F with T-fold symmetry and N terms
+  we give |F(exp(i pi/T))| as a finite product of sines and as 4^(-1/T) sec^2(pi/M) exp(eps) with an explicit integral eps
+  and M = TN + 2, its limit 4^(-1/T) with the next term, and the asymptotics of the coefficients. This answers Problem 1 of
+  arXiv 2208.02054. That F is extremal and univalent for T >= 3 and N >= 4 is a conjecture and is not proved here.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/fold-symmetric-polynomials-boundary-value"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/fold-symmetric-polynomials-boundary-value"
+license: Apache-2.0
+keywords:
+  - univalent polynomials
+  - Koebe radius
+  - fold symmetry
+  - Chebyshev polynomials
+  - asymptotics
+references:
+  - type: article
+    authors:
+      - family-names: Dmitrishin
+        given-names: "D."
+      - family-names: Gray
+        given-names: "D."
+      - family-names: Stokolos
+        given-names: "A."
+      - family-names: Tarasenko
+        given-names: "I."
+    title: "An extremal problem for odd univalent polynomials"
+    year: 2022
+    url: "https://arxiv.org/abs/2208.02054"

@@ -1,0 +1,19 @@
+table of the numbers n_d: right
+d = 2, n = 9: size 33, degree 18, gcd = b^9: right
+   planted errors: 4, all noticed
+   derivative of the map itself, exponents -6, -4, -2, 4, 6, 8: rank 33 of 33; exponent 2: rank 24; 8 pairs: rank 28 of 29: right
+d = 3, n = 12: size 66, degree 36, gcd = b^24: right
+   planted errors: 4, all noticed
+   derivative of the map itself, exponents -6, -4, -2, 4, 6, 8: rank 66 of 66; exponent 2: rank 42; 11 pairs: rank 55 of 60: right
+d = 4, n = 16: size 118, degree 64, gcd = b^48: right
+d = 5, n = 20: size 185, degree 100, gcd = b^80: right
+d = 6, n = 24: size 267, degree 144, gcd = b^120: right
+d = 7, n = 27: size 350, degree 189, gcd = b^162: right
+d = 8, n = 31: size 460, degree 248, gcd = b^217: right
+RANKS: ALL TESTS PASS
+exponent -2: second solution proved, contraction constant below 0.00001, 12 of 12 inner distances differ
+exponent 1: second solution proved, contraction constant below 0.00001, 12 of 12 inner distances differ
+exponent 3: second solution proved, contraction constant below 0.00001, 12 of 12 inner distances differ
+exponent 4: second solution proved, contraction constant below 0.00001, 12 of 12 inner distances differ
+planted errors (p moved by 10^-6, q moved by 2 * 10^-12, wrong exponent, q = p, q = p with swaps): 5, all noticed
+SECOND SOLUTIONS: ALL TESTS PASS

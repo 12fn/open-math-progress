@@ -1,0 +1,7 @@
+check/count
+check/referee/count
+check/referee/maxima
+__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

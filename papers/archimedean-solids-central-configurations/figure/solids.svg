@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 822 306" width="822" height="306" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>Direction of the pull on one vertex of an Archimedean solid</title>
+<rect width="822" height="306" fill="white"/>
+<path d="M25.3,120.6 L69.7,57.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M25.3,120.6 L69.7,183.4" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M69.7,57.9 L158.3,57.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M69.7,183.4 L114.0,246.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M69.7,183.4 L158.3,183.4" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M114.0,246.1 L158.3,183.4" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M158.3,57.9 L202.7,120.6" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M158.3,183.4 L202.7,120.6" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M158.3,57.9 L114.0,152.0" stroke="#000000" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M158.3,57.9 L131.8,143.9" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M129.8,150.3 L129.0,137.5 L137.6,140.2 Z"/>
+<circle cx="114.0" cy="152.0" r="4" fill="white" stroke="black" stroke-width="1.5"/>
+<circle cx="158.3" cy="57.9" r="5"/>
+<text x="114.0" y="22.0" text-anchor="middle" font-size="13" font-weight="bold">truncated tetrahedron</text>
+<text x="114.0" y="292.0" text-anchor="middle" font-size="13">8.1° off the centre</text>
+<path d="M236.1,152.0 L249.1,118.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M236.1,152.0 L249.1,186.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M249.1,118.0 L262.1,84.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M249.1,118.0 L270.1,131.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M249.1,186.0 L262.1,219.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M249.1,186.0 L270.1,173.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M262.1,84.1 L296.0,63.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M262.1,219.9 L296.0,240.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M270.1,131.0 L270.1,173.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M270.1,131.0 L304.0,110.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M270.1,173.0 L304.0,194.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M296.0,63.1 L317.0,50.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M296.0,63.1 L317.0,76.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M296.0,240.9 L317.0,227.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M296.0,240.9 L317.0,253.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M304.0,110.0 L317.0,76.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M304.0,110.0 L338.0,131.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M304.0,194.0 L317.0,227.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M304.0,194.0 L338.0,173.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M317.0,50.1 L359.0,50.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M317.0,76.1 L359.0,76.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M317.0,227.9 L359.0,227.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M317.0,253.9 L359.0,253.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M338.0,131.0 L338.0,173.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M338.0,131.0 L372.0,110.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M338.0,173.0 L372.0,194.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M359.0,50.1 L380.0,63.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M359.0,76.1 L372.0,110.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M359.0,76.1 L380.0,63.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M359.0,227.9 L372.0,194.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M359.0,227.9 L380.0,240.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M359.0,253.9 L380.0,240.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M372.0,110.0 L405.9,131.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M372.0,194.0 L405.9,173.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M380.0,63.1 L413.9,84.1" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M380.0,240.9 L413.9,219.9" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M405.9,131.0 L405.9,173.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M405.9,131.0 L426.9,118.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M405.9,173.0 L426.9,186.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M413.9,84.1 L426.9,118.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M413.9,219.9 L426.9,186.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M426.9,118.0 L439.9,152.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M426.9,186.0 L439.9,152.0" stroke="#777777" stroke-width="1.0" stroke-linecap="round"/>
+<path d="M359.0,50.1 L338.0,152.0" stroke="#000000" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round"/>
+<path d="M359.0,50.1 L344.6,138.9" stroke="#000000" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M343.5,145.6 L341.0,133.0 L349.9,134.5 Z"/>
+<circle cx="338.0" cy="152.0" r="4" fill="white" stroke="black" stroke-width="1.5"/>
+<circle cx="359.0" cy="50.1" r="5"/>
+<text x="338.0" y="22.0" text-anchor="middle" font-size="13" font-weight="bold">football</text>
+<text x="338.0" y="292.0" text-anchor="middle" font-size="13">2.4° off the centre</text>
+<text x="646.0" y="22.0" text-anchor="middle" font-size="13" font-weight="bold">by how much the pull misses the centre</text>
+<text x="662.0" y="47.0" text-anchor="end" font-size="12">truncated icosidodecahedron</text>
+<rect x="668.0" y="36.0" width="103.5" height="14" fill="#aaaaaa"/>
+<text x="776.5" y="47.0" text-anchor="start" font-size="12">11.5°</text>
+<text x="662.0" y="67.0" text-anchor="end" font-size="12">truncated dodecahedron</text>
+<rect x="668.0" y="56.0" width="96.0" height="14" fill="#aaaaaa"/>
+<text x="769.0" y="67.0" text-anchor="start" font-size="12">10.7°</text>
+<text x="662.0" y="87.0" text-anchor="end" font-size="12">truncated cube</text>
+<rect x="668.0" y="76.0" width="87.1" height="14" fill="#aaaaaa"/>
+<text x="760.1" y="87.0" text-anchor="start" font-size="12">9.7°</text>
+<text x="662.0" y="107.0" text-anchor="end" font-size="12">truncated cuboctahedron</text>
+<rect x="668.0" y="96.0" width="76.8" height="14" fill="#aaaaaa"/>
+<text x="749.8" y="107.0" text-anchor="start" font-size="12">8.5°</text>
+<text x="662.0" y="127.0" text-anchor="end" font-size="12">truncated tetrahedron</text>
+<rect x="668.0" y="116.0" width="72.5" height="14" fill="#aaaaaa"/>
+<text x="745.5" y="127.0" text-anchor="start" font-size="12">8.1°</text>
+<text x="662.0" y="147.0" text-anchor="end" font-size="12">truncated octahedron</text>
+<rect x="668.0" y="136.0" width="49.3" height="14" fill="#aaaaaa"/>
+<text x="722.3" y="147.0" text-anchor="start" font-size="12">5.5°</text>
+<text x="662.0" y="167.0" text-anchor="end" font-size="12">snub dodecahedron</text>
+<rect x="668.0" y="156.0" width="43.7" height="14" fill="#aaaaaa"/>
+<text x="716.7" y="167.0" text-anchor="start" font-size="12">4.9°</text>
+<text x="662.0" y="187.0" text-anchor="end" font-size="12">rhombicosidodecahedron</text>
+<rect x="668.0" y="176.0" width="37.0" height="14" fill="#aaaaaa"/>
+<text x="710.0" y="187.0" text-anchor="start" font-size="12">4.1°</text>
+<text x="662.0" y="207.0" text-anchor="end" font-size="12">snub cube</text>
+<rect x="668.0" y="196.0" width="22.7" height="14" fill="#aaaaaa"/>
+<text x="695.7" y="207.0" text-anchor="start" font-size="12">2.5°</text>
+<text x="662.0" y="227.0" text-anchor="end" font-size="12">truncated icosahedron (football)</text>
+<rect x="668.0" y="216.0" width="21.9" height="14" fill="black"/>
+<text x="694.9" y="227.0" text-anchor="start" font-size="12">2.4°</text>
+<text x="662.0" y="247.0" text-anchor="end" font-size="12">rhombicuboctahedron</text>
+<rect x="668.0" y="236.0" width="16.8" height="14" fill="#aaaaaa"/>
+<text x="689.8" y="247.0" text-anchor="start" font-size="12">1.9°</text>
+<text x="662.0" y="267.0" text-anchor="end" font-size="12">cuboctahedron</text>
+<text x="673.0" y="267.0" text-anchor="start" font-size="12">0.0°</text>
+<text x="662.0" y="287.0" text-anchor="end" font-size="12">icosidodecahedron</text>
+<text x="673.0" y="287.0" text-anchor="start" font-size="12">0.0°</text>
+<path d="M668.0,32.0 L668.0,296.0" stroke="#000000" stroke-width="1.0" stroke-linecap="round"/>
+</svg>

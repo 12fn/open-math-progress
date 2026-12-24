@@ -1,0 +1,10 @@
+formula (4) with random xi, and the symmetry for xi = 1: 1800 values, r <= 9, n <= 8, q generic or of order 2..10, mismatches 0
+orders 2..16, r <= 2L, n <= 2L + 4, xi = 1 and random xi
+  equal rates: 7390 cases, total 0 in 3632 (in 1176 of them not all weights), mismatches 0
+orders 2..9, r < 2L, n <= 2L + 2, all residues i, j, e
+  ab = q^(-i), cd = q^(-j): 69424 cases, total 0 in 47824 (in 5016 of them not all weights), mismatches 0
+  ac = q^(-i), bd = q^(-j), xi = 1: 69424 cases, total 0 in 47824, mismatches 0
+  alpha = beta, gamma = delta = -q^(-i) alpha: 9232 cases, total 0 in 6752 (in 1000 of them not all weights), mismatches 0
+  alpha beta = q^e gamma delta: 9232 cases, total 0 in 1378 (in 1378 of them not all weights), mismatches 0
+  other ratios: 2624 cases, total 0 in 0, mismatches 0
+random q (of huge order), ab = q^(-i), cd = q^(-j), -2 <= i, j <= 10, r <= 5, n <= 7: 7098 cases, total 0 in 502, mismatches 0

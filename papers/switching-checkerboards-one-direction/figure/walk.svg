@@ -1,0 +1,191 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 285" width="920" height="285" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>Left, the rule of the walk at a vertex. Right, the arcs of a landscape and a closed walk</title>
+<rect width="920" height="285" fill="white"/>
+<path d="M25.0,25.0 L113.0,25.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M25.0,69.0 L113.0,69.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M25.0,113.0 L113.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M25.0,25.0 L25.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M69.0,25.0 L69.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M113.0,25.0 L113.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="47.0" y="52.2" font-size="15" text-anchor="middle">y′</text>
+<text x="91.0" y="52.2" font-size="15" text-anchor="middle">u′</text>
+<text x="47.0" y="96.2" font-size="15" text-anchor="middle">y</text>
+<text x="91.0" y="96.2" font-size="15" text-anchor="middle">u</text>
+<path d="M69.0,113.0 L69.0,25.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="69.0,25.0 63.5,38.0 74.5,38.0" fill="#000000"/>
+<path d="M165.0,25.0 L253.0,25.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M165.0,69.0 L253.0,69.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M165.0,113.0 L253.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M165.0,25.0 L165.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M209.0,25.0 L209.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M253.0,25.0 L253.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="187.0" y="52.2" font-size="15" text-anchor="middle">y′</text>
+<text x="231.0" y="52.2" font-size="15" text-anchor="middle">u′</text>
+<text x="187.0" y="96.2" font-size="15" text-anchor="middle">y</text>
+<text x="231.0" y="96.2" font-size="15" text-anchor="middle">u</text>
+<path d="M209.0,113.0 L209.0,69.0 L165.0,69.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="165.0,69.0 178.0,74.5 178.0,63.5" fill="#000000"/>
+<path d="M305.0,25.0 L393.0,25.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M305.0,69.0 L393.0,69.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M305.0,113.0 L393.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M305.0,25.0 L305.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M349.0,25.0 L349.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M393.0,25.0 L393.0,113.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="327.0" y="52.2" font-size="15" text-anchor="middle">y′</text>
+<text x="371.0" y="52.2" font-size="15" text-anchor="middle">u′</text>
+<text x="327.0" y="96.2" font-size="15" text-anchor="middle">y</text>
+<text x="371.0" y="96.2" font-size="15" text-anchor="middle">u</text>
+<path d="M349.0,113.0 L349.0,69.0 L393.0,69.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="393.0,69.0 380.0,63.5 380.0,74.5" fill="#000000"/>
+<text x="69.0" y="135.6" font-size="13" text-anchor="middle">straight</text>
+<text x="209.0" y="135.6" font-size="13" text-anchor="middle">left</text>
+<text x="349.0" y="135.6" font-size="13" text-anchor="middle">right</text>
+<path d="M95.0,165.0 L183.0,165.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M95.0,209.0 L183.0,209.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M95.0,253.0 L183.0,253.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M95.0,165.0 L95.0,253.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M139.0,165.0 L139.0,253.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M183.0,165.0 L183.0,253.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="117.0" y="192.2" font-size="15" text-anchor="middle">y</text>
+<text x="161.0" y="192.2" font-size="15" text-anchor="middle">x</text>
+<text x="117.0" y="236.2" font-size="15" text-anchor="middle">z</text>
+<text x="161.0" y="236.2" font-size="15" text-anchor="middle">w</text>
+<path d="M95.0,209.0 L183.0,209.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="183.0,209.0 170.0,203.5 170.0,214.5" fill="#000000"/>
+<path d="M139.0,253.0 L139.0,165.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="139.0,165.0 133.5,178.0 144.5,178.0" fill="#000000"/>
+<path d="M235.0,165.0 L323.0,165.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M235.0,209.0 L323.0,209.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M235.0,253.0 L323.0,253.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M235.0,165.0 L235.0,253.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M279.0,165.0 L279.0,253.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M323.0,165.0 L323.0,253.0" fill="none" stroke="#8c8c8c" stroke-width="0.7" stroke-linejoin="round"/>
+<text x="257.0" y="192.2" font-size="15" text-anchor="middle">y</text>
+<text x="301.0" y="192.2" font-size="15" text-anchor="middle">x</text>
+<text x="257.0" y="236.2" font-size="15" text-anchor="middle">z</text>
+<text x="301.0" y="236.2" font-size="15" text-anchor="middle">w</text>
+<path d="M235.0,209.0 L274.6,209.0 L274.6,165.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="274.6,165.0 269.1,178.0 280.1,178.0" fill="#000000"/>
+<path d="M283.4,253.0 L283.4,209.0 L323.0,209.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="323.0,209.0 310.0,203.5 310.0,214.5" fill="#000000"/>
+<path d="M195.0,209.0 L222.0,209.0" fill="none" stroke="#000000" stroke-width="1.2" stroke-linejoin="round"/>
+<polygon points="225.0,209.0 216.0,205.2 216.0,212.8" fill="#000000"/>
+<text x="209.0" y="275.6" font-size="13" text-anchor="middle">a double vertex</text>
+<polygon points="557.0,82.0 614.0,82.0 614.0,139.0 557.0,139.0" fill="#dbdbdb"/>
+<polygon points="614.0,82.0 671.0,82.0 671.0,139.0 614.0,139.0" fill="#dbdbdb"/>
+<polygon points="671.0,82.0 728.0,82.0 728.0,139.0 671.0,139.0" fill="#dbdbdb"/>
+<polygon points="728.0,82.0 785.0,82.0 785.0,139.0 728.0,139.0" fill="#dbdbdb"/>
+<polygon points="557.0,139.0 614.0,139.0 614.0,196.0 557.0,196.0" fill="#dbdbdb"/>
+<polygon points="614.0,139.0 671.0,139.0 671.0,196.0 614.0,196.0" fill="#dbdbdb"/>
+<polygon points="671.0,139.0 728.0,139.0 728.0,196.0 671.0,196.0" fill="#dbdbdb"/>
+<polygon points="728.0,139.0 785.0,139.0 785.0,196.0 728.0,196.0" fill="#dbdbdb"/>
+<polygon points="557.0,196.0 614.0,196.0 614.0,253.0 557.0,253.0" fill="#dbdbdb"/>
+<polygon points="728.0,196.0 785.0,196.0 785.0,253.0 728.0,253.0" fill="#dbdbdb"/>
+<polygon points="785.0,196.0 842.0,196.0 842.0,253.0 785.0,253.0" fill="#dbdbdb"/>
+<path d="M500.0,25.0 L842.0,25.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M500.0,82.0 L842.0,82.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M500.0,139.0 L842.0,139.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M500.0,196.0 L842.0,196.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M500.0,253.0 L842.0,253.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M500.0,25.0 L500.0,253.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M557.0,25.0 L557.0,253.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M614.0,25.0 L614.0,253.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M671.0,25.0 L671.0,253.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M728.0,25.0 L728.0,253.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M785.0,25.0 L785.0,253.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M842.0,25.0 L842.0,253.0" fill="none" stroke="#bfbfbf" stroke-width="0.7" stroke-linejoin="round"/>
+<path d="M557.0,25.0 L557.0,82.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="557.0,59.2 560.8,50.2 553.2,50.2" fill="#000000"/>
+<path d="M614.0,25.0 L557.0,25.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="579.8,25.0 588.8,28.8 588.8,21.2" fill="#000000"/>
+<path d="M671.0,25.0 L614.0,25.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="636.8,25.0 645.8,28.8 645.8,21.2" fill="#000000"/>
+<path d="M728.0,25.0 L671.0,25.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="693.8,25.0 702.8,28.8 702.8,21.2" fill="#000000"/>
+<path d="M785.0,25.0 L728.0,25.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="750.8,25.0 759.8,28.8 759.8,21.2" fill="#000000"/>
+<path d="M842.0,25.0 L785.0,25.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="807.8,25.0 816.8,28.8 816.8,21.2" fill="#000000"/>
+<path d="M500.0,82.0 L500.0,139.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="500.0,116.2 503.8,107.2 496.2,107.2" fill="#000000"/>
+<path d="M557.0,82.0 L500.0,82.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="522.8,82.0 531.8,85.8 531.8,78.2" fill="#000000"/>
+<path d="M557.0,82.0 L557.0,139.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="557.0,119.6 562.5,106.6 551.5,106.6" fill="#000000"/>
+<path d="M614.0,82.0 L557.0,82.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="576.4,82.0 589.4,87.5 589.4,76.5" fill="#000000"/>
+<path d="M671.0,82.0 L614.0,82.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="633.4,82.0 646.4,87.5 646.4,76.5" fill="#000000"/>
+<path d="M728.0,82.0 L671.0,82.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="690.4,82.0 703.4,87.5 703.4,76.5" fill="#000000"/>
+<path d="M785.0,82.0 L728.0,82.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="747.4,82.0 760.4,87.5 760.4,76.5" fill="#000000"/>
+<path d="M842.0,82.0 L842.0,25.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="842.0,47.8 838.2,56.8 845.8,56.8" fill="#000000"/>
+<path d="M500.0,139.0 L557.0,139.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="534.2,139.0 525.2,135.2 525.2,142.8" fill="#000000"/>
+<path d="M557.0,139.0 L614.0,139.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="591.2,139.0 582.2,135.2 582.2,142.8" fill="#000000"/>
+<path d="M557.0,139.0 L557.0,196.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="557.0,176.6 562.5,163.6 551.5,163.6" fill="#000000"/>
+<path d="M614.0,139.0 L671.0,139.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="648.2,139.0 639.2,135.2 639.2,142.8" fill="#000000"/>
+<path d="M671.0,139.0 L728.0,139.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="705.2,139.0 696.2,135.2 696.2,142.8" fill="#000000"/>
+<path d="M728.0,139.0 L785.0,139.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="762.2,139.0 753.2,135.2 753.2,142.8" fill="#000000"/>
+<path d="M728.0,139.0 L728.0,82.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="728.0,104.8 724.2,113.8 731.8,113.8" fill="#000000"/>
+<path d="M785.0,139.0 L842.0,139.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="819.2,139.0 810.2,135.2 810.2,142.8" fill="#000000"/>
+<path d="M785.0,139.0 L785.0,82.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="785.0,101.4 779.5,114.4 790.5,114.4" fill="#000000"/>
+<path d="M842.0,139.0 L842.0,82.0" fill="none" stroke="#000000" stroke-width="1.1" stroke-linejoin="round"/>
+<polygon points="842.0,104.8 838.2,113.8 845.8,113.8" fill="#000000"/>
+<path d="M557.0,196.0 L557.0,253.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="557.0,233.6 562.5,220.6 551.5,220.6" fill="#000000"/>
+<path d="M614.0,196.0 L671.0,196.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="651.6,196.0 638.6,190.5 638.6,201.5" fill="#000000"/>
+<path d="M671.0,196.0 L728.0,196.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="708.6,196.0 695.6,190.5 695.6,201.5" fill="#000000"/>
+<path d="M728.0,196.0 L728.0,253.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="728.0,233.6 733.5,220.6 722.5,220.6" fill="#000000"/>
+<path d="M785.0,196.0 L785.0,139.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="785.0,158.4 779.5,171.4 790.5,171.4" fill="#000000"/>
+<path d="M842.0,196.0 L785.0,196.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="804.4,196.0 817.4,201.5 817.4,190.5" fill="#000000"/>
+<path d="M557.0,253.0 L614.0,253.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="594.6,253.0 581.6,247.5 581.6,258.5" fill="#000000"/>
+<path d="M614.0,253.0 L614.0,196.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="614.0,215.4 608.5,228.4 619.5,228.4" fill="#000000"/>
+<path d="M728.0,253.0 L785.0,253.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="765.6,253.0 752.6,247.5 752.6,258.5" fill="#000000"/>
+<path d="M785.0,253.0 L842.0,253.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="822.6,253.0 809.6,247.5 809.6,258.5" fill="#000000"/>
+<path d="M842.0,253.0 L842.0,196.0" fill="none" stroke="#000000" stroke-width="3.4" stroke-linejoin="round"/>
+<polygon points="842.0,215.4 836.5,228.4 847.5,228.4" fill="#000000"/>
+<text x="528.5" y="59.5" font-size="17" text-anchor="middle">0</text>
+<text x="585.5" y="59.5" font-size="17" text-anchor="middle">1</text>
+<text x="642.5" y="59.5" font-size="17" text-anchor="middle">1</text>
+<text x="699.5" y="59.5" font-size="17" text-anchor="middle">1</text>
+<text x="756.5" y="59.5" font-size="17" text-anchor="middle">1</text>
+<text x="813.5" y="59.5" font-size="17" text-anchor="middle">1</text>
+<text x="528.5" y="116.5" font-size="17" text-anchor="middle">1</text>
+<text x="585.5" y="116.5" font-size="17" text-anchor="middle">3</text>
+<text x="642.5" y="116.5" font-size="17" text-anchor="middle">3</text>
+<text x="699.5" y="116.5" font-size="17" text-anchor="middle">3</text>
+<text x="756.5" y="116.5" font-size="17" text-anchor="middle">2</text>
+<text x="813.5" y="116.5" font-size="17" text-anchor="middle">1</text>
+<text x="528.5" y="173.4" font-size="17" text-anchor="middle">0</text>
+<text x="585.5" y="173.4" font-size="17" text-anchor="middle">1</text>
+<text x="642.5" y="173.4" font-size="17" text-anchor="middle">1</text>
+<text x="699.5" y="173.4" font-size="17" text-anchor="middle">1</text>
+<text x="756.5" y="173.4" font-size="17" text-anchor="middle">1</text>
+<text x="813.5" y="173.4" font-size="17" text-anchor="middle">0</text>
+<text x="528.5" y="230.4" font-size="17" text-anchor="middle">0</text>
+<text x="585.5" y="230.4" font-size="17" text-anchor="middle">1</text>
+<text x="642.5" y="230.4" font-size="17" text-anchor="middle">0</text>
+<text x="699.5" y="230.4" font-size="17" text-anchor="middle">0</text>
+<text x="756.5" y="230.4" font-size="17" text-anchor="middle">1</text>
+<text x="813.5" y="230.4" font-size="17" text-anchor="middle">1</text>
+</svg>

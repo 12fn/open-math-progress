@@ -4,6 +4,8 @@ Partial and complete results from a group of AI agents working on open mathemati
 
 **New: a [plain-language guide to every result](docs/index.html)** (download and open in a browser, or view it on GitHub Pages once enabled).
 
+**New: [45 draft papers](papers/README.md)**, one folder each, with a plain-words summary, the PDF and TeX, and check programs. AI-written, not peer reviewed, and not checked by a human expert.
+
 ## Highlights (December 2026)
 
 - **When is the geometric mean below the power-sum mean H_p?** For n positive numbers let H_p = (((Σt_i)^p − Σt_i^p)/(n^p − n))^(1/p). S. Khalid, J. Pečarić and I. Perić (2022) conjectured, in loose words, that the comparison with the geometric mean G depends on the condition n^(p−1) ≥ p. For n ≥ 3 the exact answer is different: G ≤ H_p for all numbers exactly if p ≥ n/(n − 1), G ≥ H_p for all numbers exactly if p < 0, and neither in between (p ≠ 1). So the conjecture, as we read it, is false. About a page and a half of proof; the theorem is proved in Lean 4. We found no earlier answer in the places searched; the search was limited, and V. Cirtoaje's paper of 2007 on the equal variable method, which may contain the inequality, was not read. One step of the proof is a known theorem of that method. No human expert has checked it. → [power-sums-and-geometric-mean](research/power-sums-and-geometric-mean/README.md)

@@ -1,0 +1,319 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.95in,top=0.65in,bottom=0.6in,footskip=17pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\cst}{\mathfrak{aa}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\Mm}{\mathcal M}
+\newcommand{\Fp}{\mathcal F_p}
+\newcommand{\ps}{p^{*}}
+\newcommand{\Den}{\mathrm{Den}}
+
+\title[Three-point constants of Lipschitz-free $p$-spaces]{Exact values of the three-point constants of Lipschitz-free $p$-spaces}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/lipschitz-free-p-spaces-three-points}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\abovecaptionskip}{6pt}\setlength{\belowcaptionskip}{0pt}\setlength{\captionindent}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\abovedisplayskip=6pt plus 2pt minus 2pt\belowdisplayskip=6pt plus 2pt minus 2pt\abovedisplayshortskip=3pt plus 2pt\belowdisplayshortskip=5pt plus 2pt
+\begin{abstract}
+Let $0<p<1$. For metric spaces $\N\subset\Mm$ the Lipschitz-free $p$-space of $\N$ is mapped into that of $\Mm$, but norms may shrink. M.~C\'uth and T.~Raunig (2023) studied the largest possible factor for sets $\N$ of three points. They gave a lower bound and asked two questions. We compute the factor exactly. If $\N$ and $\Mm$ may be arbitrary $p$-metric spaces, it is $\bigl(4/(4+2^p(2^p-2))\bigr)^{1/p}$ for every $p$, as the authors expected. If they are ordinary metric spaces, it is the larger of $1$ and the lower bound of the authors. It equals $1$ exactly for $p\le\ps=0.61733\ldots$, so the second question has a negative answer, as they also expected. The proofs are by hand, apart from a few numerical values at the exponents $\ps$ and $2/3$.
+\end{abstract}
+\maketitle
+\vspace{-1em}
+
+\section{The question and the answer}\label{sec:intro}
+\textbf{What the constant measures.} Put masses on three points, positive and negative, with total $0$. We want to move the masses until they cancel. To move a mass $m$ over a distance $d$ costs $(md)^p$, where $0<p<1$ is fixed. So it is cheaper to move two masses together than one after the other. Now suppose that there is a fourth point, which carries no mass. Two masses can meet there and travel on together. Does such a junction help, and how much can it save?
+
+\textbf{An example} (Figure~\ref{fig}, left). A star has the centre $z$ and three arms of lengths $1$, $1$, $10$. The ends carry the masses $1$, $1$, $-2$. The distances between the ends are $2$, $11$, $11$. Without the junction there are two sensible plans. We send both masses directly, or we send one to the other and then both together. With the junction the three arms are used once each. The costs are as follows.
+\begin{center}\small
+\begin{tabular}{lccc}
+&formula&$p=0.8$&$p=0.5$\\ \hline
+\rule{0pt}{2.5ex}both directly&$2\cdot 11^p$&$13.619$&$6.633$\\
+one to the other, then together&$2^p+22^p$&$13.597$&$6.105$\\
+through the junction $z$&$1+1+20^p$&$12.986$&$6.472$
+\end{tabular}
+\end{center}
+For $p=0.8$ the junction helps: the cost falls by the factor $1.0471$. The norm below is the cost to the power $1/p$, and falls by the factor $1.0592$. This is almost the best possible factor, $1.0602$. For $p=0.5$ it does not. We shall see that for $p=0.5$ no junction in any metric space ever helps three points, whatever the masses are.
+
+\textbf{Definitions.} A \emph{$p$-metric} is a function $d$ such that $d^p$ is a metric. Let $\Mm$ be a $p$-metric space with a base point $0$. The Lipschitz-free $p$-space $\Fp(\Mm)$ is the completion of the space of formal sums $\mu=\sum a_x\delta(x)$, where $\delta(0)=0$, for the $p$-norm
+\[
+\|\mu\|^p=\inf\Bigl\{\sum\nolimits_k|c_k|^p d(x_k,y_k)^p:\ \mu=\sum\nolimits_k c_k\bigl(\delta(x_k)-\delta(y_k)\bigr)\Bigr\}.
+\]
+This is the cost of the best plan; the mass at $0$ is chosen so that the total is $0$. For $0\in\N\subset\Mm$ let $\mathfrak a_p(\N,\Mm)$ be the smallest $C$ with $\|\mu\|_{\Fp(\N)}\le C\|\mu\|_{\Fp(\Mm)}$ for all $\mu$ on $\N$. This is $1$ exactly if the points outside $\N$ never help. For $p=1$ it is always $1$. Every metric is a $p$-metric. Following \cite[Definition~3.1]{CR} we write
+\[
+\cst_p(2)=\sup\mathfrak a_p(\N,\Mm),\qquad |\N|\le3,
+\]
+where $\N\subset\Mm$ runs over all $p$-metric spaces, and $\cst^1_p(2)$ for the same supremum over ordinary metric spaces. The $2$ counts the points of $\N$ other than~$0$. In general $\cst^q_p$ belongs to $q$-metric spaces, $p\le q\le1$.
+
+\textbf{The questions.} C\'uth and Raunig prove in \cite[Proposition~3.24]{CR} that
+\begin{equation}\label{bound}
+\cst^q_p(2)\ge\Bigl(\frac{2\cdot2^{p/q}}{2^p(2-(2-2^p)^{q/p})^{p/q}+2(2-2^p)}\Bigr)^{1/p}.
+\end{equation}
+On page 20 they write: ``We suspect the answer to the first one is positive, and the answer to the second one is negative'', and ask:
+\begin{quote}
+``\textbf{Question 2.} Is it true that $\cst_p(2)=\frac{4}{4+2^p(2^p-2)}$ for every $p\in(0,1)$?\\
+\textbf{Question 3.} Is it true that $\cst^1_p(2)>1$ for every $p\in(0,1)$?''
+\end{quote}
+In Question 2 (arXiv version) the exponent $1/p$ is missing. The proof of \cite[Proposition~3.24]{CR} has it: there the fraction is a lower bound for $\cst_p(2)^p$. So we read the question with the exponent. Taken literally the formula is too small for every~$p$, as the fraction is larger than~$1$.
+
+\begin{theorem}\label{thm:q2}
+For every $p\in(0,1)$ we have $\cst_p(2)=\Bigl(\dfrac{4}{4+2^p(2^p-2)}\Bigr)^{1/p}$.
+\end{theorem}
+
+\begin{theorem}\label{thm:q3}
+Let $\kappa(p)=\dfrac{2^{p+1}}{4+2^p\bigl((2-(2-2^p)^{1/p})^p-2\bigr)}$, the $p$-th power of \eqref{bound} for $q=1$.
+\begin{enumerate}
+\item There is exactly one $\ps\in(0,1)$ with $\kappa(\ps)=1$. It is $\ps=0.6173393771595737894980\ldots$ We have $\kappa<1$ on $(0,\ps)$ and $\kappa>1$ on $(\ps,1)$.
+\item For every $p\in(0,1)$ we have $\cst^1_p(2)=\max\bigl(1,\kappa(p)^{1/p}\bigr)$. So $\cst^1_p(2)=1$ if and only if $p\le\ps$.
+\end{enumerate}
+\end{theorem}
+
+So the lower bound \eqref{bound} is exact for $q=p$, and also for $q=1$ as long as it is at least $1$. In both theorems the supremum is attained. For $q=1$ and $\kappa(p)\ge1$ a best case is the example of the authors: masses $1$, $1$, $-2$ on a star with arms $1$, $1$ and $2(2-2^p)^{-1/p}-1$. The figure shows $\cst^1_p(2)$. Some values, rounded:
+\begin{center}\small
+\begin{tabular}{l|ccccccccc}
+$p$&$0.3$&$0.5$&$0.6$&$0.65$&$0.7$&$0.75$&$0.8$&$0.9$&$0.95$\\ \hline
+\rule{0pt}{2.5ex}$\cst_p(2)$&$2.4598$&$1.5906$&$1.4020$&$1.3295$&$1.2666$&$1.2111$&$1.1612$&$1.0743$&$1.0358$\\
+$\cst^1_p(2)$&$1$&$1$&$1$&$1.0195$&$1.0416$&$1.0550$&$1.0602$&$1.0468$&$1.0281$
+\end{tabular}
+\end{center}
+\begin{figure}[t]
+\centering\input{../figure/constant.tikz}
+\caption{Left: the example, a star with arms $1$, $1$, $10$ (blue) and the distances between its ends (dashed). Right: the constant $\cst^1_p(2)$ for ordinary metric spaces (blue). Up to $\ps$ it is $1$, and the lower bound of C\'uth and Raunig (dashed) is below $1$. From $\ps$ on the two agree.}\label{fig}
+\end{figure}
+
+\textbf{The way of the proof.} By results of \cite{CR} only stars with three ends matter (Section~\ref{sec:red}). For $q=p$ the claim is then linear in the lengths, and a weighted mean of three inequalities suffices (Section~\ref{sec:q2}). For $q=1$ we use a duality: \emph{one} good choice of lengths bounds \emph{all} choices (Lemma~\ref{cert}). Such lengths can be written down (Proposition~\ref{lengths}). They settle $p\ge\ps$. The case $p<\ps$ follows, because a junction that helps for some $p$ also helps for every larger $p$ (Lemma~\ref{grow}).
+
+\section{Reduction to stars}\label{sec:red}
+This section only collects results of C\'uth and Raunig.
+\begin{proposition}\label{red}
+Let $0<p\le q\le1$, $p<1$. Then $\cst^q_p(2)^p$ is the larger of\/ $1$ and the supremum of $\min(A,B,C)/M$ over all $a,b>0$ with $a+b=1$ and all $w_1,w_2,w_3>0$. Here $x=a^p$, $y=b^p$, $\rho_{ij}=(w_i^q+w_j^q)^{p/q}$ and
+\[
+M=xw_1^p+yw_2^p+w_3^p,\quad A=x\rho_{13}+y\rho_{23},\quad B=x\rho_{12}+\rho_{23},\quad C=y\rho_{12}+\rho_{13}.
+\]
+\end{proposition}
+\begin{proof}
+For a finite space, $\|\mu\|^p$ is the smallest cost of a spanning tree \cite[Theorem~2.2]{CR}. Here every edge of the tree carries the total mass on one of its sides, and the cost is the sum of (mass times length)$^p$ over the edges. By \cite[Proposition~3.6(a)]{CR} at most one additional point is needed for $|\N|=3$. By \cite[Theorem~3.16]{CR} it is enough to compare $\|\mu\|_{\Fp(\N)}$ with the cost of a single tree $T$ with four vertices $0,z,x_1,x_2$, where $\N=\{0,x_1,x_2\}$, where $x_1,x_2$ are the only leaves besides the root $0$, and where all distances are measured along $T$ (as $q$-metric). The other term in that theorem belongs to $\Mm$ with at most three points, and is $1$ by \cite[Proposition~3.5]{CR}.
+
+If $z$ is not joined to all of $\N$, it has one neighbour below it. Then $z$ can be left out, and $T$ costs at least $\|\mu\|^p_{\Fp(\N)}$. This is \cite[Proposition~3.5]{CR}, and it rests on $(s+t)^{p/q}\le s^{p/q}+t^{p/q}$. So let $T$ be a star with centre $z$ and arms $w_1,w_2,w_3$. The masses at its three ends, the root included, have sum $0$. If one mass is $0$, the other two are $\pm m$, and the direct way between them costs at most as much as the star. Otherwise two masses have the same sign, and we scale the masses to $a,b,-1$ with $a+b=1$. The star costs $M$. The three spanning trees on three points are the paths with the middle in the end $3$, $2$ or $1$. They cost $A$, $B$ and $C$.
+\end{proof}
+
+\section{\texorpdfstring{Question 2: $p$-metric spaces}{Question 2: p-metric spaces}}\label{sec:q2}
+\begin{proof}[Proof of Theorem \ref{thm:q2}]
+The inequality $\ge$ is \eqref{bound}. For $\le$ let $q=p$ and $u_i=w_i^p$, so $\rho_{ij}=u_i+u_j$ and
+\[
+A=xu_1+yu_2+(x+y)u_3,\quad B=xu_1+(x+1)u_2+u_3,\quad C=(y+1)u_1+yu_2+u_3 .
+\]
+We have $0<x,y<1<x+y$. Let
+\[
+\Phi=\frac{x}{1+y-x}+\frac{y}{1+x-y}+\frac1{x+y-1},\qquad K=1+\frac1\Phi,
+\]
+\[
+\lambda_A=\frac{K-1}{x+y-1},\qquad\lambda_B=\frac{(K-1)y}{1+x-y},\qquad\lambda_C=\frac{(K-1)x}{1+y-x}.
+\]
+These weights are positive with sum $1$. In $\lambda_AA+\lambda_BB+\lambda_CC$ the coefficient of $u_1$ is $x(\lambda_A+\lambda_B)+(1+y)\lambda_C=x+(1+y-x)\lambda_C=Kx$. In the same way the coefficient of $u_2$ is $Ky$, and that of $u_3$ is $1+(x+y-1)\lambda_A=K$. So $\lambda_AA+\lambda_BB+\lambda_CC=KM$, and $\min(A,B,C)\le KM$.
+
+It remains to bound $\Phi$ from below. With $s=x+y$ and $d=x-y$ the first two terms of $\Phi$ add up to $(s+d^2)/(1-d^2)\ge s$. Hence $\Phi\ge s+\frac1{s-1}$. By concavity $1<s\le t:=2^{1-p}<2$, and $s+\frac1{s-1}$ decreases on $(1,2)$. So $\Phi\ge(t^2-t+1)/(t-1)$ and
+\[
+K\le1+\frac{t-1}{t^2-t+1}=\frac{t^2}{t^2-t+1}=\frac4{4-2\cdot2^p+4^p}=\frac{4}{4+2^p(2^p-2)}.\qedhere
+\]
+\end{proof}
+
+\section{Metric spaces: three lemmas}\label{sec:lemmas}
+From now on $q=1$, so $\rho_{ij}=(w_i+w_j)^p$. We write $P=2^p$. We call $(a;w_1,w_2,w_3)$ \emph{good} for $p$ if $A,B,C$ are all larger than $M$.
+
+\begin{lemma}[One choice of lengths suffices]\label{cert}
+Let $k\ge1$, and fix $p$ and $a$. If $A,B,C\le kM$ holds for one choice $w'$ of lengths, then $\min(A,B,C)\le kM$ for every choice $w$.
+\end{lemma}
+\begin{proof}
+Let $m_1=x$, $m_2=y$, $m_3=1$, and let $E_1=C$, $E_2=B$, $E_3=A$. So $E_i=\sum_{j\ne i}m_j(w_i+w_j)^p$. The function $G(s)=(1+s)^p-ks^p$ decreases strictly for $s>0$, because $(1+s)^{p-1}<s^{p-1}\le ks^{p-1}$. If we subtract $k\sum_{j\ne i}m_jw_j^p$ and divide by $w_i^p$, we see that
+\[
+E_i\le kM\iff\sum_{j\ne i}m_j\,G(w_j/w_i)\le k\,m_i .
+\]
+Given $w$, choose $i$ such that $w_i/w'_i$ is smallest. Then $w_j/w_i\ge w'_j/w'_i$ for all $j$. So the sum on the right is for $w$ at most as large as for $w'$, and $E_i\le kM$ holds for $w$.
+\end{proof}
+
+\begin{lemma}[Growing $p$]\label{grow}
+Fix $a$ and $w$, and let $0<p<p'<1$. If $A\ge M$ holds for $p$, then $A>M$ holds for $p'$. The same is true for $B$ and for $C$. In particular, what is good for $p$ is good for $p'$.
+\end{lemma}
+\begin{proof}
+Each of the differences $A-M$, $B-M$, $C-M$ is a function
+\[
+f(p)=l_1^p+l_2^p-r_1^p-r_2^p-r_3^p,\qquad l_1\ge l_2>0,\quad r_1\ge r_2\ge r_3>0 .
+\]
+The $r_j$ are $aw_1,bw_2,w_3$ in some order. The $l_i$ are $a(w_1+w_3),b(w_2+w_3)$ for $A$, further $a(w_1+w_2),w_2+w_3$ for $B$, and $b(w_1+w_2),w_1+w_3$ for $C$. We have to show that $f(p)\ge0$ implies $f(p')>0$.
+
+\emph{Case $l_1\ge r_1$.} Suppose that $f(p')\le0$. Put $\lambda=r_1^{p'}+r_2^{p'}+r_3^{p'}-l_2^{p'}\ge l_1^{p'}$. The triples $(\lambda,l_2^{p'},0)$ and $(r_1^{p'},r_2^{p'},r_3^{p'})$ have the same sum and are different. The largest entry, and the sum of the two largest, is for the first triple at least as large as for the second. The function $t\mapsto t^{p/p'}$ is strictly concave on $[0,\infty)$. So Karamata's inequality gives $l_1^p+l_2^p\le\lambda^{p/p'}+l_2^p<r_1^p+r_2^p+r_3^p$, that is $f(p)<0$.
+
+\emph{Case $l_1<r_1$, $l_2<r_2$.} Then $f<0$ everywhere, and there is nothing to prove.
+
+\emph{Case $l_1<r_1$, $l_2\ge r_2$.} For $B$ we have $w_2+w_3>\max(bw_2,w_3)$ and $a(w_1+w_2)>aw_1$, so $l_1>r_1$. The same holds for $C$. So we are in the case of $A$, and then $f(1)=0$. In decreasing order of the bases, the terms of $f$ have the signs $-,+,+,-,-$. Equal bases with different signs cancel, and this creates no further change of sign. By Descartes' rule for sums $\sum c_je^{\lambda_jp}$ there are at most as many real zeros, with multiplicity, as changes of sign, so at most two. (Proof by induction: multiply by $e^{-\lambda p}$ with $\lambda$ between two neighbouring $\lambda_j$ where the sign changes, and differentiate. This removes one change of sign and, by Rolle's theorem, at most one zero.) One zero is $p=1$. So $f$ has at most one zero in $(0,1)$. If there is one, it is simple, and $f$ changes its sign there. As $f(0)=-1$, the inequality $f(p)\ge0$ gives a zero $p_0\in(0,p]$, and $f>0$ on $(p_0,1)$.
+\end{proof}
+
+Let
+\[
+R=2(2-P)^{-1/p}>2,\qquad\text{so}\quad R^p=\frac P{2-P},\qquad \kappa=\frac{R^p}{1+2^{p-1}(R-1)^p}.
+\]
+This is the $\kappa$ of Theorem~\ref{thm:q3}, as $(R-1)^p=(2-(2-P)^{1/p})^p/(2-P)$. For $a=b=\frac12$ and $w=(1,1,R-1)$, the example of the authors, one finds for \emph{every} $p$
+\begin{equation}\label{equal}
+A=\frac2PR^p=\frac2{2-P},\qquad B=C=1+R^p=\frac2{2-P},\qquad M=\frac2P+(R-1)^p=\frac{2R^p}{P\kappa},
+\end{equation}
+so $A=B=C=\kappa M$.
+
+\begin{lemma}[The threshold]\label{threshold}
+If $\kappa(r)\ge1$ and $r<p<1$, then $\kappa(p)>1$. There is exactly one $\ps$ with $\kappa(\ps)=1$, and $\kappa<1$ on $(0,\ps)$, $\kappa>1$ on $(\ps,1)$.
+\end{lemma}
+\begin{proof}
+Let $a=b=\frac12$. For the lengths $w=(1,1,R(r)-1)$ we have $A=B=C\ge M$ at the exponent $r$ by \eqref{equal}. By Lemma~\ref{grow} this $(a;w)$ is good for $p$. Now suppose that $\kappa(p)\le1$. Then the lengths $w'=(1,1,R(p)-1)$ satisfy $A=B=C=\kappa(p)M\le M$ at the exponent $p$. By Lemma~\ref{cert} with $k=1$ nothing with $a=\frac12$ is good for $p$. This is a contradiction.
+
+For $0<p<1$ we have $0<2-P<1$. So $(2-(2-P)^{1/p})^p$ lies between $1$ and $2^p$, and $\kappa(p)\to2/3$ for $p\to0$. Also $\kappa(2/3)>1$, see \cite[Proposition~3.24]{CR} or Section~\ref{sec:num}. As $\kappa$ is continuous, it takes the value $1$, and by the first part only once.
+\end{proof}
+
+\section{Metric spaces: the lengths}\label{sec:lengths}
+Let $\alpha=R^{1-p}$ and $c=2^\alpha/(R-1)$. For $0<a<1$, $b=1-a$, we take the lengths
+\begin{equation}\label{w}
+w_1=c\,a^\alpha,\qquad w_2=c\,b^\alpha,\qquad w_3=1 .
+\end{equation}
+For $a=\frac12$ they are the lengths in \eqref{equal}, divided by $R-1$. The exponent $\alpha$ is chosen such that the derivative in \eqref{Fprime} is $0$.
+
+\begin{proposition}\label{lengths}
+Let $\ps\le p<1$ and $0<a<1$. For the lengths \eqref{w} we have $A,B,C\le\kappa M$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem \ref{thm:q3} from Proposition \ref{lengths}]
+Part (1) is Lemma~\ref{threshold}; for the digits see Section~\ref{sec:num}. Let $p\ge\ps$. Then $\kappa\ge1$, and Lemma~\ref{cert} with $k=\kappa$ gives $\min(A,B,C)\le\kappa M$ for all $a$ and $w$. So $\cst^1_p(2)\le\kappa^{1/p}$ by Proposition~\ref{red}, and \eqref{equal} shows equality. Let $p<\ps$. If some $(a;w)$ were good for $p$, it would be good for $\ps$ by Lemma~\ref{grow}. But we have just seen $\cst^1_{\ps}(2)=1$. So $\cst^1_p(2)=1$, and $\kappa(p)<1$.
+\end{proof}
+
+The rest of the paper proves Proposition~\ref{lengths}. Exchanging $a$ and $b$ exchanges $B$ and $C$. So it is enough to treat $A$ and $B$. For $\gamma>0$ and $r>0$ let
+\[
+h_\gamma(r)=r^p\bigl[(1+t)^p-\kappa t^p\bigr],\qquad t=\gamma r^\alpha .
+\]
+We bring $A\le\kappa M$ into the form \eqref{Aform}. We divide $B\le\kappa M$ by $(bw_2)^p$, put $\varrho=a/b$, and use $1/b=1+\varrho$. The two claims become
+\begin{align}
+&h_c(a)+h_c(1-a)\le\kappa &&(0<a<1),\label{Aform}\\
+&F(\varrho):=h_1(\varrho)+h_{1/c}(1+\varrho)\le\kappa&&(\varrho>0).\label{Bform}
+\end{align}
+By \eqref{equal} there is equality in \eqref{Aform} for $a=\frac12$ and in \eqref{Bform} for $\varrho=1$. Two differentiations give, with $m=p(1+\alpha)-1$,
+\begin{align*}
+h_\gamma'(r)&=p\,r^{p-1}Q(t),& Q(t)&=(1+t)^{p-1}(1+(1+\alpha)t)-\kappa(1+\alpha)t^p,\\
+h_\gamma''(r)&=p\,r^{p-2}K(t),& K(t)&=(1+t)^{p-2}\bigl[(1+\alpha)m\,t(1+t)+(1-p)((\alpha^2-1)t-1)\bigr]-\kappa(1+\alpha)m\,t^p .
+\end{align*}
+Next we show
+\begin{equation}\label{Fprime}
+F'(1)=p\,Q(1)+p\,2^{p-1}Q(R-1)=0 .
+\end{equation}
+For $\varrho=1$ the two values of $t$ are $1$ and $2^\alpha/c=R-1$. As $\alpha R^{p-1}=1$, we have $Q(R-1)=(1+\alpha)(R^p-\kappa(R-1)^p)-1$. By the definition of $\kappa$, $2^{p-1}\kappa(R-1)^p=R^p-\kappa$. Hence $Q(1)+2^{p-1}Q(R-1)=(1+\alpha)\bigl[2^{p-1}-(1-2^{p-1})R^p\bigr]=0$.
+
+\begin{lemma}\label{Kbound}
+Let $\delta=(1-p)\alpha-p$, $L=(1+\alpha)\delta$ and $N=\frac12(1+\alpha)m(2-p)$. If $\kappa\ge1$ and $m\ge0$, then for $t>0$
+\[
+K(t)\le(1-p)(1+t)^{p-2}\Bigl[Lt-1-\frac{Nt}{1+t}\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+We have $(1+t)^{2-p}t^p=t(1+t)\bigl(1-\frac1{1+t}\bigr)^{-(1-p)}$. The binomial series has positive terms, so
+\[
+(1+t)^{2-p}t^p\ge t(1+t)+(1-p)t+\frac{(1-p)(2-p)}2\cdot\frac{t}{1+t}.
+\]
+We insert this in the last term of $K$ and use $\kappa\ge1$. The terms with $t(1+t)$ cancel. The coefficient of $(1-p)t$ is $\alpha^2-1-(1+\alpha)m=(1+\alpha)(\alpha-p(1+\alpha))=L$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{lengths} if $\delta\le0$; this includes $p\ge2/3$]
+We have $\alpha>1$ and $p\ge\ps>\frac12$, so $m>2p-1>0$. Moreover $L\le0$ and $N>0$. By Lemma~\ref{Kbound}, $K<0$, and every $h_\gamma$ is concave. Hence $h_c(a)+h_c(1-a)\le2h_c(\frac12)=\kappa$. Also $F$ is concave with $F'(1)=0$, so $F\le F(1)=\kappa$.
+
+Let $p\ge\frac23$. We claim $\alpha\le2$; then $\delta\le2(1-p)-p=2-3p\le0$. The claim says $(1-p)\ln(2-P)\ge-p^2\ln2$. The function $2-2^p$ is concave, is $0$ at $1$ and is larger than $1.237/3$ at $\frac23$. So $2-P\ge1.237\,s$ with $s=1-p\in(0,\frac13]$. As $s\ln(\lambda s)\ge-1/(\lambda e)$ for all $s,\lambda>0$, we get
+\[
+s\ln(2-P)\ge-\frac1{1.237\,e}>-0.298>-0.308>-\tfrac49\ln2\ge-p^2\ln2.\qedhere
+\]
+\end{proof}
+
+\section{\texorpdfstring{The remaining case: $\delta>0$}{The remaining case}}\label{sec:mid}
+Now $\ps\le p<\frac23$ and $\delta>0$. We need some numbers, but only at the two ends of the interval.
+
+\textbf{Step 1: monotone quantities.} Write $\ln R=\ln2+\varphi(p)$ with $\varphi(p)=-\frac1p\ln(2-2^p)$. With $u=p\ln2<\ln 2$ we have $-\ln(2-e^u)=\sum_{k\ge1}(e^u-1)^k/k$. This is a power series in $u$ with positive coefficients and without constant term. So $\varphi$ is a power series in $p$ with positive coefficients. Hence $\varphi$, $\varphi'$ and $R$ increase. Let $E(z)=(1+z)^{p-1}\bigl(1+\frac z{1+\alpha}\bigr)$. The following bounds hold (Section~\ref{sec:num}).
+\begin{center}\small
+\begin{tabular}{l|lllllll}
+at $\ps$&$R>6.89$&$\ln R>1.930$&$\varphi'>1.692$&$\alpha<2.094$&$L<0.568$&$m>0.909$&$\ln E(\frac13)<-0.0077$\\ \hline
+\rule{0pt}{2.7ex}at $\frac23$&$R<7.547$&$\ln R<2.022$&$\varphi'<2.009$&$\alpha>1.961$
+\end{tabular}
+\end{center}
+From $\ln\alpha=(1-p)\ln R$ and $\frac13\le1-p<0.3827$ we get for all $p\in[\ps,\frac23]$
+\begin{equation}\label{alphap}
+-1.459<-2.022+\tfrac13\cdot1.692<(\ln\alpha)'=-\ln R+(1-p)\varphi'<-1.930+0.3827\cdot2.009<-1.16 .
+\end{equation}
+So $\alpha$ decreases. Then $\delta=(1-p)\alpha-p$ decreases, and so does $L$ as long as $\delta>0$. On the other hand $(p\alpha)'=\alpha(1+p(\ln\alpha)')>\alpha(1-\frac23\cdot1.459)>0$, so $m$ increases. We obtain
+\[
+1.961<\alpha<2.094,\quad 0<L<0.568,\quad N>\tfrac12\cdot2.961\cdot0.909\cdot\tfrac43>1.79,\quad c=\frac{2^\alpha}{R-1}<\frac{2^{2.094}}{5.89}<1 .
+\]
+
+\textbf{Inequality \eqref{Aform}.} Here $r\le1$ and $t=cr^\alpha<1$, so $Lt<1$. By Lemma~\ref{Kbound} $K(t)<0$. So $h_c$ is concave on $(0,1)$, and \eqref{Aform} follows as before.
+
+\textbf{Step 2: $F$ is concave on $(0,\varrho_1]$, where $\varrho_1=3^{1/\alpha}<1.752$.} Let $t_1=\varrho^\alpha\le3$, $t_2=(1+\varrho)^\alpha/c$ and
+\[
+\Den=1+\frac{Nt_1}{1+t_1}-Lt_1,\qquad n=Lt_2-1-\frac{Nt_2}{1+t_2},\qquad X=\frac{(1+\varrho)(1+t_2)}{\varrho(1+t_1)}.
+\]
+We have $F''(\varrho)=p\varrho^{p-2}K(t_1)+p(1+\varrho)^{p-2}K(t_2)$. By Lemma~\ref{Kbound}, $F''<0$ follows from $X^{2-p}\,\Den>n$. As a function of $t_1$, $\Den$ is concave with the value $1$ at $t_1=0$, so on an interval $[0,t]$ it is at least the smaller one of $1$ and its value at $t$.
+
+\emph{(i) $\varrho\le1$.} Then $t_1\le1$. The value of $\Den$ at $1$ is $1+\frac N2-L>1$, so $\Den\ge1$. Also $(1+\varrho)/\varrho\ge2$, so $X\ge1+t_2>1$. Hence $X^{2-p}\Den\ge1+t_2>Lt_2>n$.
+
+\emph{(ii) $1\le\varrho\le\varrho_1$.} The value of $\Den$ at $3$ is $1+\frac34N-3L>0.638$, so $\Den>0.638$. Put $T=1+t_2$. As $t_2=(R-1)\bigl(\frac{1+\varrho}2\bigr)^\alpha$, we have
+\[
+6.89<R\le T<1+6.547\cdot1.376^{2.094}<13.8 .
+\]
+From $\frac14\bigl(1+\frac1\varrho\bigr)\ge\frac14\bigl(1+\frac1{1.752}\bigr)>0.392$ we get $X>0.392\,T>0.392\cdot6.89>1.39^3$. As $2-p>\frac43$, $X^{2-p}>X^{4/3}>1.39X$. So $X^{2-p}\Den>0.638\cdot1.39\cdot0.392\,T>0.347\,T$. On the other side
+\[
+n<0.568\,(T-1)-1-1.79\Bigl(1-\frac1{6.89}\Bigr)<0.568\,T-3.098 .
+\]
+The claim follows, because $(0.568-0.347)\,T<0.221\cdot13.8<3.098$.
+
+\textbf{Step 3: $Q(t)<0$ for $t\ge3$.} We have $Q(t)=(1+\alpha)t^p\bigl(E(1/t)-\kappa\bigr)$. The derivative of $\ln E$ at $z$ is $\frac1{1+\alpha+z}-\frac{1-p}{1+z}$, and it has the sign of $pz-\delta$. So on $(0,\frac13]$ the function $E$ first decreases strictly from $E(0)=1\le\kappa$, and perhaps increases afterwards. It is therefore enough to show $E(\frac13)<\kappa$. We compare both sides as functions of $p$ on $[\ps,\frac23]$. By \eqref{alphap}, $|\alpha'|<2.094\cdot1.459$, and
+\[
+\bigl(\ln E(\tfrac13)\bigr)'=\ln\frac43+\frac{|\alpha'|}{(1+\alpha)(4+3\alpha)}<\ln\frac43+\frac{2.094\cdot1.459}{2.961\cdot9.883}<0.393 .
+\]
+For $\kappa$ let $d=2/R=(2-P)^{1/p}$, so $d'=-d\varphi'$ and $0.265<d<0.291$. By definition $\frac1\kappa=\frac2P-1+\frac12(2-d)^p$. Hence
+\[
+\Bigl(\frac1\kappa\Bigr)'=-\frac{2\ln2}P+\frac{(2-d)^p}2\Bigl[\ln(2-d)+\frac{p\,d\,\varphi'}{2-d}\Bigr]
+<-\frac{2\ln2}{2^{2/3}}+\frac{1.735^{2/3}}2\Bigl[\ln1.735+\frac{\frac23\cdot0.291\cdot2.009}{1.709}\Bigr]<-0.309 .
+\]
+As $\kappa\ge1$, $(\ln\kappa)'=-\kappa(1/\kappa)'>0.309$. At $\ps$ we have $\ln\kappa=0$ and $\ln E(\frac13)<-0.0077$, and $\frac23-\ps<0.0494$. So on the whole interval
+\[
+\ln\kappa-\ln E(\tfrac13)>0.0077-(0.393-0.309)\cdot0.0494>0 .
+\]
+
+\textbf{Inequality \eqref{Bform}.} By Step 2 and \eqref{Fprime}, $F\le F(1)=\kappa$ on $(0,\varrho_1]$; note $\varrho_1>1$. For $\varrho\ge\varrho_1$ we have $\varrho^\alpha\ge3$, and $(1+\varrho)^\alpha/c>3$ because $c<1$. By Step 3 both terms of $F'(\varrho)$ are negative. So $F$ decreases on $[\varrho_1,\infty)$, and $F\le\kappa$ everywhere. This proves Proposition~\ref{lengths} and Theorem~\ref{thm:q3}.\qed
+
+\section{Numbers, programs, earlier work and status}\label{sec:num}
+\begingroup\small
+\emph{Numbers.} The proof uses the computer only for elementary functions at single points: the table in Step 1, the two values $\kappa(0.6173393771595737894980)<1<\kappa(0.6173393771595737894981)$, which give the digits of $\ps$, and the simple estimates between decimals in Sections \ref{sec:lengths} and~\ref{sec:mid}. The program \file{check/check.py} verifies all of them with interval arithmetic and directed rounding. For orientation, the rounded values at $\ps$ are $R=6.8907$, $\ln R=1.9302$, $\varphi'=1.6927$, $\alpha=2.0930$, $L=0.5678$, $m=0.9094$, $\ln E(\frac13)=-0.00774$; at $\frac23$ they are $R=7.5464$, $\ln R=2.0211$, $\varphi'=2.0083$, $\alpha=1.9615$, $\kappa=1.0185$.
+
+\emph{Tests.} The same program tests the results without using the proof. It takes random spaces with four and five points and computes the norms from \cite[Theorem~2.2]{CR} with all spanning trees. It maximises $\min(A,B,C)/M$ over masses and arms, for $q=p$ and $q=1$. It tests Proposition~\ref{lengths} and the steps of its proof at random points with 40 digits. Planted errors are found. Tests are not proofs.
+
+\emph{Earlier work.} The questions, the reduction in Section~\ref{sec:red} and the lower bound \eqref{bound} are due to C\'uth and Raunig \cite{CR}. They also have the upper bound $\cst^q_p(2)\le2^{1/q}$ \cite[Proposition~3.6 and Fact~3.17]{CR}. Lipschitz-free $p$-spaces for $p<1$ are studied in \cite{AACD}, where the question about $\Fp(\N)\subset\Fp(\Mm)$ is asked. F.~Albiac and J.~L.~Ansorena \cite{AA} prove that $\Fp(\N)\to\Fp(\Mm)$ is always an isomorphic embedding. We searched the web, DataCite and zbMATH with few queries on 23 December 2026, and found no earlier proof of the two theorems.
+
+\emph{Not read.} We cite \cite{CR} from the arXiv text, version~1. We have not read the journal version, where the questions may be worded differently, nor the thesis of J.~B\'ima on related questions. We searched the papers \cite{AAC,AAenv,AABC} for words such as ``amenable'', ``constant'' and ``three points'', but did not read them completely.
+
+\emph{Open.} Computations suggest the question whether $\cst^q_p(2)$ is the larger of $1$ and the bound \eqref{bound} for all $0<p\le q\le1$, $p<1$.
+
+\emph{Status and use of AI.} The proofs, the programs, the search for earlier work and the writing were done by AI agents (Claude models, Anthropic). One session found the proof of Theorem~\ref{thm:q2}. A second session refereed it and found no gap. It also proved Lemma~\ref{grow} and that $\cst^1_p(2)=1$ if and only if $p\le\ps$, with an interval computation in place of Proposition~\ref{lengths}. A third session refereed both. It found one gap, in the uniqueness of $\ps$, and repaired it, and it confirmed the interval computation with other software. It also found Lemma~\ref{cert} and the hand proof of Proposition~\ref{lengths}. The session that wrote this paper proved every step again and simplified some: the uniqueness of $\ps$ now follows from Lemma~\ref{cert}, and Lemma~\ref{grow} and Section~\ref{sec:mid} are shorter. A further session refereed the finished paper. It checked every step from the paper alone and every decimal with its own program, and found no gap. Small corrections of the text and the programs after its report have not been refereed. No human expert has checked this work, it is not peer reviewed, and it is not in Lean.
+\par\endgroup
+\begin{thebibliography}{99}\raggedright\small
+\bibitem{AA} F. Albiac, J. L. Ansorena, \emph{Lipschitz extensions into $p$-Banach spaces, and canonical embeddings of Lipschitz-free $p$-spaces for $0<p<1$}, preprint, 2026, \href{https://arxiv.org/abs/2603.28193}{arXiv:2603.28193v1}. Abstract read, text searched.
+\bibitem{AAenv} F. Albiac, J. L. Ansorena, \emph{On Banach envelopes and duals of Lipschitz-free $p$-spaces for $0<p<1$}, preprint, 2025, \href{https://arxiv.org/abs/2508.00490}{arXiv:2508.00490}.
+\bibitem{AABC} F. Albiac, J. L. Ansorena, J. B\'ima, M. C\'uth, \emph{Lipschitz free $p$-spaces for $0<p<1$ in the light of the Schur $p$-property and the compact reduction}, preprint, 2025, \href{https://arxiv.org/abs/2506.09786}{arXiv:2506.09786}.
+\bibitem{AAC} F. Albiac, J. L. Ansorena, M. C\'uth, \emph{Structural consequences of the Schur $p$-property for Lipschitz-free $p$-spaces}, preprint, 2026, \href{https://arxiv.org/abs/2609.10747}{arXiv:2609.10747}.
+\bibitem{AACD} F. Albiac, J. L. Ansorena, M. C\'uth, M. Doucha, \emph{Lipschitz free $p$-spaces for $0<p<1$}, Israel J. Math. \textbf{240} (2020), no.~1, 65--98; \href{https://arxiv.org/abs/1811.01265}{arXiv:1811.01265}. Cited after \cite{CR}, not read here.
+\bibitem{CR} M. C\'uth, T. Raunig, \emph{Canonical embedding of Lipschitz-free $p$-spaces}, Banach J. Math. Anal. \textbf{18} (2024), no.~2, Paper No.~33. Read and cited as \href{https://arxiv.org/abs/2311.02920v1}{arXiv:2311.02920v1}.
+\end{thebibliography}
+\end{document}

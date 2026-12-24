@@ -1,0 +1,485 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\coker}{\operatorname{coker}}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\Ct}{C_3^{+}}
+\newcommand{\sd}{\mathbin{\triangle}}
+
+\title[Groups that are not critical groups of maps]{Finite abelian groups that are not critical groups of non-separable maps}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/critical-groups-of-maps}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+C.~Merino, I.~Moffatt and S.~Noble defined the critical group of a map, that is, of a graph drawn on an oriented surface. For a plane map it is the Jacobian (sandpile group) of the graph. They asked whether every finite abelian group is the critical group of a non-separable map. We show that the answer is no: $(\Z/3)^r$ and $(\Z/5)^r$ with $r\ge2$, and $(\Z/3)^r\oplus\Z/2$ with $r\ge3$, never occur. On the other side, $\Z/d\oplus\Z/d$ occurs exactly for $d\ne3,5$, and every group whose last invariant factor is large compared with the others occurs, with an explicit bound, even for a plane map. Up to order $180$ the seven groups excluded by these theorems are the only ones that are missing. Some facts on graphs in this paper are not ours. The last step for $(\Z/5)^r$ needs the list of the 2-connected graphs whose Jacobian has exponent $5$. This list is contained in a classification announced by A.~Nifa (Zenodo, October 2026); we have read only the abstract and give a short proof. The graphs with Jacobian $(\Z/8)^r$, which show that a factor can be repeated without bound, are due to Nifa. Two more papers of Nifa are close in idea to our statement on large last factors.
+\end{abstract}
+\maketitle
+
+\section{The question and the answers}\label{sec:intro}
+
+\subsection*{In plain words}
+A \emph{spanning tree} of a network is a set of links that joins all points and contains no closed loop. A triangle has three spanning trees: leave out any one of the three sides. Behind this number there is a finite abelian group with as many elements, the \emph{Jacobian} $\Jac(G)$ of the graph $G$, also called critical group or sandpile group. For the triangle it is $\Z/3$. For the complete graph $K_5$, five points with all ten links, there are $125$ spanning trees, and the group is $(\Z/5)^3$.
+
+A \emph{map} is a connected graph drawn on a closed oriented surface such that the surface is cut into discs. On the sphere this is a plane graph. On other surfaces there are more sets of edges that deserve the name of a tree: a \emph{spanning quasi-tree} is a set of edges such that a thin ribbon neighbourhood of all vertices and these edges has exactly one boundary curve. Merino, Moffatt and Noble \cite{MMN} defined a finite abelian group $K$, the \emph{critical group} of the map, whose order is the number of spanning quasi-trees. For plane maps it is the Jacobian. It is enough to understand maps with one vertex, that is, \emph{chord diagrams}: a circle (the vertex) with chords (the loops).
+
+A small example is the diagram on the left of Figure~\ref{fig:chords}, with three chords, any two of which cross. The quasi-trees are $\emptyset$, $\{a,b\}$, $\{a,c\}$, $\{b,c\}$. The group has generators $a,b,c$ and the relations $a+b+c=0$, $-a+b+c=0$, $-a-b+c=0$. These give $2a=2b=0$ and $c=-a-b$. So $K=\Z/2\oplus\Z/2$.
+
+\begin{figure}[ht]
+\centering\input{../figure/chords.tikz}
+\caption{Two chord diagrams. In the graph on the right of each, two chords are joined if they cross. On the right the quasi-trees are $\emptyset$, $\{a,b\}$, $\{b,c\}$.}\label{fig:chords}
+\end{figure}
+
+If one glues two maps together at a single vertex, one gets the direct sum of the groups. So every finite abelian group occurs if gluing is allowed: take a chain of plane cycles. The question is about maps that cannot be taken apart in this way, as the one with three chords. No 2-connected graph has the Jacobian $\Z/2\oplus\Z/2$. This is the example that led Merino, Moffatt and Noble to their question. The smallest group that is missing is $\Z/3\oplus\Z/3$.
+
+\subsection*{The question}
+A map is \emph{separable} if it arises from two maps, each with at least one edge, by gluing them at one vertex such that the edge ends of each part are consecutive in the cyclic order around this vertex (``map amalgamation, or connected sum'' in \cite{MMN}). As in \cite{MMN}, all surfaces are oriented. Graphs on non-orientable surfaces are not treated here. The last sentence of \cite[Section~9, p.~31]{MMN} is: ``Thus, an interesting question is to determine whether every finite abelian group is the critical group of a non-separable map.''
+
+\begin{theorem}\label{maps}
+The critical group of a non-separable map is not isomorphic to
+\[
+\textup{(a) } (\Z/3)^r,\ r\ge2;\qquad \textup{(b) } (\Z/5)^r,\ r\ge2;\qquad \textup{(c) } (\Z/3)^r\oplus\Z/2,\ r\ge3.
+\]
+\end{theorem}
+
+\begin{theorem}\label{square}
+Let $d\ge2$. The group $\Z/d\oplus\Z/d$ is the critical group of a non-separable map if and only if $d\ne3$ and $d\ne5$.
+\end{theorem}
+
+Graphs in this paper are finite and have no loops; parallel edges are allowed. A graph is \emph{2-connected} if it has at least two vertices, is connected, and stays connected when any one vertex is removed. (In \cite{GJRWW,LLQZ} this is called biconnected.) A 2-connected plane graph is a non-separable map. The \emph{exponent} of a finite abelian group is the smallest $d\ge1$ that kills it.
+
+\begin{theorem}\label{large}
+Let $r\ge2$ and let $d_1\mid d_2\mid\dots\mid d_r$ be positive integers with $d_r\ge 8(r+2)\,d_{r-1}^2$. Then $\Z/d_1\oplus\dots\oplus\Z/d_r$ is the Jacobian of a 2-connected planar graph. If $d_{r-1}$ is odd, $d_r\ge(r+2)\,d_{r-1}^2$ is enough.
+\end{theorem}
+
+So \emph{for fixed $d_1\mid\dots\mid d_{r-1}$ only finitely many groups $\Z/d_1\oplus\dots\oplus\Z/d_r$ can be missing.} For small orders the answer is complete.
+
+\begin{theorem}[computer-assisted]\label{table}
+Among the finite abelian groups of order at most $180$, exactly seven are not the critical group of a non-separable map: $(\Z/3)^2$, $(\Z/3)^3$, $(\Z/3)^4$, $(\Z/5)^2$, $(\Z/5)^3$, $(\Z/3)^2\oplus\Z/6$, $(\Z/3)^3\oplus\Z/6$.
+\end{theorem}
+
+These are the groups of order at most $180$ in Theorem~\ref{maps}, since $(\Z/3)^r\oplus\Z/2\cong(\Z/3)^{r-1}\oplus\Z/6$. The excluded groups have near neighbours that occur. Two are in \cite{MMN}: a bouquet with six edges has the group $\Z/3\oplus\Z/6$ (Remark~6.7), and $K_5$ on the torus has $(\Z/5)^2\oplus\Z/10$ (Section~9). So the condition $r\ge3$ in (c) is needed.
+
+\emph{The idea of the exclusions.} Suppose that every element of the group is killed by $d$. Choose a spanning quasi-tree at random. We describe it by a matrix, and $d$ times this matrix has integer entries. The diagonal entries are $d$ times the probabilities of single edges, and the other entries are bounded by the probabilities of pairs of edges. For small $d$ this leaves few matrices. In the end the map turns out to be a plane graph in disguise, and one can use a list of graphs: the only 2-connected graph with the Jacobian $(\Z/5)^r$, $r\ge2$, is $K_5$, and $K_5$ is not planar.
+
+\subsection*{What was known}
+We found no earlier answer to the question on maps in the places searched (Section~\ref{sec:status} says where we looked). For graphs much is known, and part of what we use is not ours.
+
+\emph{A.~Nifa} published five papers on Zenodo in September and October 2026 that concern Jacobians of graphs. We have read only their abstracts, and we saw them only after the first version of this text was written. They contain the following.
+\begin{itemize}
+\item \cite{N5}: ``Connected regular matroids of Jacobian exponent at most five are classified.'' The cycle matroid of a 2-connected graph is connected and regular. So this contains the lists of graphs for the exponents $4$ and $5$ in our Proposition~\ref{exp}. We need exponent $5$ for Theorem~\ref{maps}(b), and give a short proof in Section~\ref{sec:graphs}. The classification also contains the plane case of Theorem~\ref{maps}(b).
+\item \cite{N1}: for every $r\ge1$ a simple planar 2-connected graph with Jacobian $(\Z/8)^r$, and the exponents of the Jacobians of the graphs $P_n[2K_1]$ (each vertex of a path is doubled), which are $8$ for all $n\ge3$. These graphs are counterexamples to a conjecture of L.~Gaudet, D.~Jensen, D.~Ranganathan, N.~Wawrykow and T.~Weisman \cite{GJRWW} and to a conjecture of M.~Baker and F.~Shokrieh, stated in \cite{LLQZ}. For our question they show that a factor can be repeated without bound, see Section~\ref{sec:occur}.
+\item \cite{N4}: for each $b$, there are only finitely many simple 2-connected graphs with a Jacobian of exponent at most $b$ if and only if $b\le7$; exactly eleven occur for $b=7$; and bounds for the number of vertices of simple 3-connected planar graphs in terms of the exponent.
+\item \cite{N2,N3}: every finite abelian group $A$ with a nondegenerate pairing $b$ can be completed by one cyclic group of prime order $\ell$, for infinitely many primes $\ell$, such that $(A,b)\perp\langle\kappa/\ell\rangle$ is the whole Jacobian, with its pairing, of a simple planar 2-connected graph, where $\kappa\ne0$ is an integer that does not depend on $\ell$ \cite{N2}. The graphs have the least possible cycle rank, and for each cycle rank they are subdivisions of one fixed graph.
+\end{itemize}
+The last point overlaps with Theorem~\ref{large} in the idea: a network of fixed shape, whose order runs through an arithmetic progression while the other factors stay. From \cite{N2} it follows at once that for given $d_1\mid\dots\mid d_{r-1}$ infinitely many $d_r$ occur: take the group $\Z/d_1\oplus\dots\oplus\Z/d_{r-1}\oplus\Z/d_{r-1}$ as $A$, and $d_r=d_{r-1}\ell$. The statements are different. Nifa prescribes the pairing as well and gets simple graphs with further properties, for infinitely many primes $\ell$. We say nothing about the pairing, and our graphs may have parallel edges. But with $d_1,\dots,d_{r-1}$ fixed we get \emph{every} multiple $d_r$ of $d_{r-1}$ from an explicit bound on, and this is what the question on maps needs.
+
+\emph{Gaudet, Jensen, Ranganathan, Wawrykow and Weisman} \cite{GJRWW} prove that the largest degree of a 2-connected graph is at most the exponent of its Jacobian, with equality only for parallel edges (Lemma~29). They conclude that the only 2-connected graphs with Jacobian $(\Z/3)^k$, $k\ge1$, are the triangle and three parallel edges. So for plane maps Theorem~\ref{maps}(a) was known. Their Proposition~14 treats graphs that consist of parallel paths, with cyclic Jacobians of prime power order; as they say, this was proved earlier by D.~Lorenzini \cite{Lo}. Our graphs for Theorem~\ref{large} generalize these graphs.
+
+\emph{H.~Lheem, D.~Li, C.~J.~Quines and J.~Zhang} \cite{LLQZ} list the 2-connected graphs of exponent $2$ and $3$ and study regular matroids with the projection onto the cut space. \emph{D.~Brandfonbrener, P.~Devlin, N.~Friedenberg, Y.~Ke, S.~Marcus, H.~Reichard and E.~Sciamma} \cite{BDF} use the same integer potential as we do in Section~\ref{sec:graphs} and note that its extrema are unique (Remark~5.3).
+
+\emph{M.~Baker, C.~Ding and D.~Kim} \cite{BDK} define the Jacobian of a regular orthogonal matroid as the quotient of $\Z^E$ by the rows of a matrix $I+A$, and identify it for ribbon graphs with the critical group of \cite{MMN}. This is the natural setting for our Section~\ref{sec:tools}. We did not find Lemmas~\ref{twist}(a),(b) and~\ref{bounds} there. The paper is about group actions on quasi-trees. Ding and Kim \cite{DK} prove a matrix--quasi-tree theorem and log-concavity for pseudo-orientable ribbon graphs. In the parts that we read of the two papers there is nothing about which groups occur.
+
+\section{From maps to matrices}\label{sec:reduce}
+We use the following facts from \cite{MMN}. Partial duality (S.~Chmutov) assigns to a map $G$ and a set $A$ of edges a map $G^A$ with the same edges, and $(G^A)^A=G$.
+\begin{itemize}
+\item[(F1)] $T$ is a spanning quasi-tree of $G$ if and only if $T\sd A$ is one of $G^A$, where $\sd$ is the symmetric difference (Proposition~2.5). $G$ and $G^A$ have isomorphic critical groups (Theorem~4.9).
+\item[(F2)] Let $B$ be a map with one vertex, that is, a chord diagram, with chord set $E$. Give each chord a direction. The \emph{interlace matrix} $A$ is the skew-symmetric matrix with $A_{ef}=\pm1$ if the chords $e,f$ cross, with a sign given by the directions, and $A_{ef}=0$ otherwise. Then $K(B)=\Z^E/\Z^E(I+A)$, the quotient by the row lattice (Definition~3.5). For $Y\subset E$ the principal minor $\det A[Y]$ is $1$ if $Y$ is a spanning quasi-tree, and $0$ otherwise (Corollary~4.4).
+\item[(F3)] For a plane map $K$ is the Jacobian of the graph (Theorem~5.3). A connected map of genus $g$ with $v$ vertices has spanning quasi-trees with $v-1$ and with $v-1+2g$ edges. (Take a spanning tree, and the complement of a spanning tree of the dual map.)
+\end{itemize}
+
+\begin{lemma}\label{reduction}
+The critical groups of the non-separable maps with at least two edges are the groups $K(B)$, where $B$ is a chord diagram with at least two chords whose crossing graph is connected.
+\end{lemma}
+\begin{proof}
+A map is given by a permutation $\sigma$ of the edge ends (the rotations at the vertices) and the involution $\alpha$ that exchanges the two ends of each edge. $G^A$ has the rotation $\alpha^A\sigma$, where $\alpha^A$ is $\alpha$ on the ends of $A$ and the identity elsewhere. A separable map has $\sigma=\sigma_1\sigma_2\,(d_1\,d_2)$, with $\sigma_1,\sigma_2$ the rotations of the parts and one end $d_i$ from each. As $\alpha_2^{A_2}$ commutes with $\sigma_1$, we have $\alpha^A\sigma=(\alpha_1^{A_1}\sigma_1)(\alpha_2^{A_2}\sigma_2)(d_1\,d_2)$. So partial duals of separable maps are separable. As $(G^A)^A=G$, partial duals of non-separable maps are non-separable.
+
+Let $G$ be non-separable, and let $T$ be a spanning quasi-tree. By (F1) the empty set is a quasi-tree of $B=G^T$. So $B$ has one vertex, and $K(B)\cong K(G)$. Suppose that the crossing graph of $B$ is not connected. The end sets of two components do not cross on the circle. So some component has consecutive ends, and $B$ is separable. This is a contradiction. Conversely, if a chord diagram is separable, no chord of one part crosses a chord of the other.
+\end{proof}
+
+A map with at most one edge has a trivial group. So from now on we study matrices. We call a skew-symmetric integer matrix $A$, with rows and columns indexed by a finite set $E$, \emph{unimodular} if all its principal minors are $0$ or $1$. We call it \emph{connected} if $\abs E\ge2$ and the graph on $E$ with $e\sim f$ for $A_{ef}\ne0$ is connected. The sets $Y$ with $\det A[Y]=1$ are the \emph{feasible} sets. They have even size, and $\emptyset$ is feasible. Let $M=I+A$, $K=\Z^E/\Z^EM$ and $n=\abs K$. Expanding the determinant gives $n=\det M=\sum_Y\det A[Y]$, the number of feasible sets. So $n\le2^{\abs E-1}$.
+
+There are other examples than chord diagrams. Let $H$ be a 2-connected graph with at least two edges and with a spanning tree $T_0$, and let $(I\ N)$ be the matrix whose rows are the fundamental cuts, with the edges of $T_0$ first. Then
+\begin{equation}\label{block}
+A=\begin{pmatrix}0&N\\-N^T&0\end{pmatrix}
+\end{equation}
+is connected and unimodular, the feasible sets are $T\sd T_0$ with $T$ a spanning tree, and $K\cong\Jac(H)$ \cite[Proposition~5.5]{MMN}. The same is true for a connected regular matroid, with a totally unimodular matrix $(I\ N)$ and bases instead of trees.
+
+\section{Three tools}\label{sec:tools}
+Let $A$ be unimodular, $X=M^{-1}$, and let $T$ be a random feasible set, all feasible sets having the same probability $1/n$. For $z\subset E$ let $X^z$ be the matrix that we get from $X$ if we replace, for each $e\in z$, row $e$ by the unit row of $e$ minus row $e$. We call this a \emph{twist}.
+
+\begin{lemma}\label{twist}
+For all $z\subset E$:
+\begin{itemize}
+\item[\textup{(a)}] $\det X^z[S]=\PP\bigl((T\sd z)\cap S=\emptyset\bigr)$ for all $S\subset E$.
+\item[\textup{(b)}] $X^z(X^z)^T=(X^z)^TX^z=\frac12\bigl(X^z+(X^z)^T\bigr)$.
+\item[\textup{(c)}] The rows of $X^z$ generate a group modulo $\Z^E$ that is isomorphic to $K$. So $dX^z$ is an integer matrix if and only if $d$ kills $K$.
+\item[\textup{(d)}] If $z$ is feasible, then $(X^z)^{-1}=I+A'$ with a unimodular $A'$, whose feasible sets are the sets $T\sd z$. If $A$ is connected, so is $A'$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) For $z=\emptyset$, Jacobi's identity gives $\det X[S]=\det M[E\setminus S]/\det M$, and $\det M[E\setminus S]$ is the number of feasible sets in $E\setminus S$. In general, expand $\det X^z[S]$ in the rows of $z\cap S$. It is $\sum_{U\subset z\cap S}(-1)^{\abs U}\,\PP\bigl(T\cap((S\setminus z)\cup U)=\emptyset\bigr)$. By inclusion and exclusion this is the probability that $T$ avoids $S\setminus z$ and contains $z\cap S$.
+
+(b) From $M+M^T=2I$ we get $X+X^T=X(M^T+M)X^T=2XX^T$, and in the same way $X+X^T=2X^TX$. So $2X-I$ is orthogonal. The twist multiplies the rows $e\in z$ of $2X-I$ by $-1$.
+
+(c) The rows of $X^z$ are $\pm$ the rows of $X$ modulo $\Z^E$. The rows of $X$ generate $\Z^EX\supset\Z^EMX=\Z^E$, and $\Z^EX/\Z^E\cong\Z^E/\Z^EM$.
+
+(d) By (a) $\det X^z=\PP(T=z)=1/n$. For the inverse $N'$ of $X^z$ (b) gives $N'+N'^T=2I$, so $N'=I+A'$ with $A'$ skew-symmetric. By Jacobi's identity and (a), $\det N'[Q]$ is the number of feasible $T$ with $T\sd z\subset Q$. On the other hand $\det N'[Q]=\sum_{Y\subset Q}\det A'[Y]$. By induction on $\abs Q$, $\det A'[Y]$ is $1$ if $Y=T\sd z$ for a feasible $T$, and $0$ otherwise. In particular $A'^2_{ef}\in\{0,1\}$. If $A'$ is a block matrix, so are $X^z$, $X$ and $A$.
+\end{proof}
+
+\begin{lemma}\label{bounds}
+Let $e\ne f$ and $z\subset E$. Let $P_{oo},P_{oi},P_{io},P_{ii}$ be the probabilities that of $(e,f)$ both are outside $T\sd z$; $e$ outside and $f$ inside; $e$ inside and $f$ outside; both inside. Then
+\[
+\tfrac12\abs{X^z_{ef}-X^z_{fe}}\le\min(P_{oo},P_{ii}),\qquad \tfrac12\abs{X^z_{ef}+X^z_{fe}}\le\min(P_{oi},P_{io}).
+\]
+\end{lemma}
+\begin{proof}
+Let $z=\emptyset$. Expanding the adjugate of $I+A$ along the diagonal gives $nX_{ef}=\sum_{Z}\operatorname{adj}(A[Z])_{ef}$, with the sum over all $Z\ni e,f$. If $\abs Z$ is even, the adjugate of the skew-symmetric matrix $A[Z]$ is skew-symmetric, with entry $\pm\Pf(A[Z])\Pf(A[Z\setminus\{e,f\}])$. If $\abs Z$ is odd, it is symmetric, with entry $\pm\Pf(A[Z\setminus e])\Pf(A[Z\setminus f])$. The square of a Pfaffian is the principal minor, so all these Pfaffians are $0$ or $\pm1$. Hence $\frac n2\abs{X_{ef}-X_{fe}}$ is at most the number of sets $Y$ without $e,f$ such that $Y$ and $Y\cup\{e,f\}$ are feasible. This is at most $nP_{oo}$ and at most $nP_{ii}$. In the same way $\frac n2\abs{X_{ef}+X_{fe}}$ is at most the number of $Y$ such that $Y\cup\{e\}$ and $Y\cup\{f\}$ are feasible.
+
+A twist at an element other than $e,f$ changes nothing. A twist at $f$ changes the sign of $X_{fe}$ only, so it exchanges the two left sides. It also exchanges $P_{oo}$ with $P_{oi}$ and $P_{ii}$ with $P_{io}$. A twist at $e$ is similar.
+\end{proof}
+
+\subsection*{Normal form}
+Let $A$ be connected, and let $d\ge2$ kill $K$. Put $W=dX^z$ and $w_e=W_{ee}$. By Lemma~\ref{twist}(a) $w_e/d$ is the probability that $e\notin T\sd z$. Some feasible sets contain $e$, for example $\{e,f\}$ with $A_{ef}\ne0$, and others, as $\emptyset$, do not. So $0<w_e<d$. A twist at $e$ replaces $w_e$ by $d-w_e$. We choose $z$ such that $w_e\le d/2$ for all $e$, and call $W$ a \emph{normal form}. For $e\ne f$ write $p=W_{ef}W_{fe}$. Lemma~\ref{twist}(a) gives
+\[
+d^2P_{oo}=w_ew_f-p,\quad d^2P_{oi}=w_e(d-w_f)+p,\quad d^2P_{io}=(d-w_e)w_f+p,\quad d^2P_{ii}=(d-w_e)(d-w_f)-p .
+\]
+We collect what we need. All statements hold for rows and for columns.
+\begin{itemize}
+\item[(N1)] $\sum_xW_{ex}W_{fx}=\sum_xW_{xe}W_{xf}=\frac d2(W_{ef}+W_{fe})$ for all $e,f$, and $\sum_{f\ne e}W_{ef}^2=\sum_{f\ne e}W_{fe}^2=w_e(d-w_e)$.
+\item[(N2)] If $w_e\le w_f$, then $d\,\abs{W_{ef}-W_{fe}}\le2(w_ew_f-p)$ and $d\,\abs{W_{ef}+W_{fe}}\le2\bigl(w_e(d-w_f)+p\bigr)$.
+\item[(N3)] $\abs{W_{ef}}\le\min(w_e,w_f)$.
+\item[(N4)] If $U\ne\emptyset$ and $W_{ef}=W_{fe}=0$ for all $e\in U$, $f\notin U$, then $U=E$. We say that such a set is \emph{closed}.
+\item[(N5)] If $d$ is odd, $W_{ef}$ and $W_{fe}$ have the same parity.
+\end{itemize}
+(N1) is Lemma~\ref{twist}(b), and (N5) follows from it. (N2) is Lemma~\ref{bounds}. For (N3) add the two bounds: $\abs{W_{ef}}/d\le P_{oo}+P_{oi}=w_e/d$, and $\abs{W_{ef}}/d\le P_{oo}+P_{io}=w_f/d$. (N4) holds because otherwise $X^z$, $X$ and $A$ are block matrices. Table~\ref{tab} lists the pairs of entries that (N2) excludes. Each case is one line of arithmetic.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+ & $d$ & $w_e,w_f$ & impossible pairs $(W_{ef},W_{fe})$, up to exchange and a common sign\\[2pt]
+(t1) & $5$ & $2,2$ & $(2,0)$, $(2,-2)$\\
+(t2) & $6$ & $1,3$ & $(1,1)$, $(1,-1)$\\
+(t3) & $6$ & $2,2$ & $(2,0)$, $(2,-2)$\\
+(t4) & $6$ & $2,3$ & $(2,2)$, $(2,-2)$\\
+(t5) & $10$ & $3,4$ & $(2,-2)$\\
+(t6) & $10$ & $3,5$ & $(3,3)$, $(3,-3)$, $(3,1)$, $(3,-1)$
+\end{tabular}
+\caption{Pairs excluded by (N2). Example (t1), $(2,0)$: $5\cdot2\le2\cdot4$ is false.}\label{tab}
+\end{table}
+
+\begin{lemma}\label{one}
+Let $d$ be odd and let $W$ be a normal form with some $w_e=1$. Then $\abs E=d$ and $K\cong\Z/d$.
+\end{lemma}
+\begin{proof}
+By (N1) and (N3) row $e$ has $d-1$ entries $\pm1$ off the diagonal, and the others are $0$. If $W_{ef}=0$, then $W_{fe}$ is even and at most $1$ in absolute value, so it is $0$. Let $W_{ef}=\pm1$. Then $W_{fe}=\pm1$. If $p=-1$, (N2) gives $2d\le2(w_f+1)$, but $w_f<d/2$. So $p=1$, and (N2) gives $2d\le2(d-w_f+1)$, that is, $w_f=1$. By (N4) all $w_f$ are $1$ and $W$ is symmetric. For $W_{ef}=b\ne0$ (N1) reads $b+b+\sum_{g\ne e,f}W_{eg}W_{fg}=db$. Row $e$ has only $d-2$ further entries that are not $0$. So all of them contribute $b$, and row $f$ is $b$ times row $e$. So $e$ and its $d-1$ neighbours form a closed set, and all rows are $\pm$ row $e$. By Lemma~\ref{twist}(c) $K$ is cyclic. An entry of row $e$ of $X^z$ is $1/d$, so its order is $d$.
+\end{proof}
+
+For $d=3$ every normal form has all $w_e=1$. This proves Theorem~\ref{maps}(a), and more:
+
+\begin{corollary}\label{cthree}
+If the critical group of a non-separable map has exponent $3$, it is $\Z/3$.
+\end{corollary}
+
+\section{Proof of Theorem~\ref{maps}(b): exponent 5}\label{sec:five}
+Let $A$ be connected and unimodular, let $K$ have exponent $5$, and let $W=5X^z$ be a normal form. By Lemma~\ref{one} we may assume that all $w_e=2$. By (N1) the squares off the diagonal have the sum $6$ in each row and column. So there are six entries $\pm1$ (\emph{type P}), or one entry $\pm2$ and two entries $\pm1$ (\emph{type R}). By (t1) an entry $\pm2$ has $W_{ef}=W_{fe}$. By (N5) ``$W_{ef}$ is odd'' is a symmetric relation. If it holds, we call $e$ and $f$ \emph{neighbours}.
+
+\subsection*{There is a row of type R}
+Let $W_{ef}=W_{fe}=2a$, $W_{eg}=b$, $W_{eh}=c$ with $a,b,c=\pm1$. Then column $e$ and row and column $f$ also have type R. (N1) for the rows $e,f$ reads $4a+4a+b\,W_{fg}+c\,W_{fh}=10a$. So $W_{fg}=ab$ and $W_{fh}=ac$. With columns we get $W_{gf}=a\,W_{ge}$ and $W_{hf}=a\,W_{he}$, and these are not $0$.
+
+\emph{Claim: $W_{ge}=-b$ and $W_{he}=-c$.} As $\PP(e\notin T\sd z)=\frac25$ is positive, there is a feasible set $z'$ that contains $e$ if and only if $z$ does. By Lemma~\ref{twist}(d) $5X^{z'}(I+A')=5I$ with a unimodular $A'$. Row $e$ of $5X^{z'}$ is row $e$ of $W$. So for all columns $x\ne e$
+\[
+2M'_{ex}+2a\,M'_{fx}+b\,M'_{gx}+c\,M'_{hx}=0,\qquad M'=I+A'.
+\]
+Hence the rows $g$ and $h$ of $M'$ are congruent mod $2$ outside column $e$. In particular $A'_{gh}$ is odd. We show that for $Y\subset E\setminus\{e\}$
+\begin{equation}\label{flip}
+Y\text{ is feasible for }A'\quad\Longleftrightarrow\quad Y\sd\{g,h\}\text{ is feasible for }A'.
+\end{equation}
+It is enough to compare $\det A'[Y]$ and $\det A'[Y\sd\{g,h\}]$ mod $2$. If $Y$ contains exactly one of $g,h$, the two matrices agree mod $2$ after renaming. If $Y$ contains neither, add in $A'[Y\cup\{g,h\}]$ row $h$ to row $g$ and column $h$ to column $g$. Mod $2$, the new row and column $g$ are zero except for a $1$ at $h$. So the determinant is $\det A'[Y]$ mod $2$. This proves \eqref{flip}.
+
+The feasible sets of $A'$ are the sets $T\sd z'$. So by \eqref{flip}, among the $T$ for which $e\notin T\sd z$, exactly half contain $g$. So $\frac12=P_{oo}/(P_{oo}+P_{oi})=(4-p)/10$ with $p=b\,W_{ge}$. This gives $p=-1$. The same holds for $h$.
+
+Now (N1) for the rows $e,g$ reads $2W_{ge}+2a\cdot aW_{ge}+2b+c\,W_{gh}=0$, so $W_{gh}=2bc$. In the same way $W_{hg}=2bc$. So the rows and columns of $g$ and $h$ have type R, and their other entries are at $e,f$. So $\{e,f,g,h\}$ is closed and is $E$. Then $n\le2^3$, and $5\mid n$, so $n=5$ and $K\cong\Z/5$.
+
+\subsection*{All rows have type P}
+All entries off the diagonal are $0$ or $\pm1$, and every element has six neighbours. We call two neighbours $e,f$ \emph{even} if $W_{ef}=W_{fe}$ and \emph{odd} if $W_{ef}=-W_{fe}$. Let $S(e)$ and $N(e)$ be the sets of even and odd neighbours of $e$.
+
+\emph{Leaving out an element.} Let $e\in E$ and take $z'$ as in the claim above. The matrix $A'[E\setminus e]$ is unimodular. The inverse of $I+A'[E\setminus e]$ has the entries $X^{z'}_{gx}-X^{z'}_{ge}X^{z'}_{ex}/X^{z'}_{ee}$. A twist at $g\ne e$ in the big matrix gives the same twist in the small one. So Lemma~\ref{bounds} holds for the matrix with the entries $X^z_{gx}-X^z_{ge}X^z_{ex}/X^z_{ee}$. We multiply it by $10$. So \emph{the matrix}
+\[
+W'_{gx}=2W_{gx}-W_{ge}W_{ex}\quad(g,x\ne e),\qquad w'_g=4-W_{ge}W_{eg}=\begin{cases}3&g\in S(e)\\5&g\in N(e)\\4&\text{otherwise}\end{cases}
+\]
+\emph{satisfies} (N2) \emph{with $d=10$}. Let $g\in S(e)$, and let $x\ne e$ be a neighbour of $g$.
+\begin{itemize}
+\item[(i)] \emph{If $x$ is not a neighbour of $e$, then $x\in S(g)$.} Otherwise $W'_{gx}=-W'_{xg}=\pm2$ with $w'_g=3$, $w'_x=4$, against (t5).
+\item[(ii)] \emph{If $x\in N(e)$, then $x\in N(g)$ and $W_{ge}=W_{gx}W_{ex}$.} Here $w'_g=3$, $w'_x=5$, and $W'_{gx}$, $W'_{xg}$ are $\pm1$ or $\pm3$. By (t6) both are $\pm1$. So $W_{gx}=W_{ge}W_{ex}$ and $W_{xg}=W_{xe}W_{eg}=-W_{ex}W_{ge}=-W_{gx}$.
+\end{itemize}
+
+\emph{If $g\in S(e)$, then $N(e)=N(g)$.} Let $x\in N(e)$. If $x$ were not a neighbour of $g$, (i) with $e$ and $g$ exchanged would give $x\in S(e)$. So $x$ is a neighbour of $g$, and $x\in N(g)$ by (ii). The other inclusion follows by symmetry.
+
+\emph{No element has both kinds of neighbours.} Suppose that $e\in S(g)$ and $N(g)\ne\emptyset$. Let $x$ be a common neighbour of $e$ and $g$. We show $W_{ex}W_{gx}=W_{ge}$. For $x\in N(e)=N(g)$ this is (ii). Otherwise $x\in S(e)\cap S(g)$. Take $y\in N(g)=N(e)=N(x)$. By (ii) $W_{gx}=W_{gy}W_{xy}$ and $W_{ex}=W_{ey}W_{xy}$, and the product is $W_{gy}W_{ey}=W_{ge}$. So (N1) for $e,g$ reads $(4+k)W_{ge}=5W_{ge}$, where $k$ is the number of common neighbours. Hence $k=1$. So $N(g)=N(e)=\{y\}$ for some $y$, and $S(e)\cap S(g)=\emptyset$. The sets $S(e)$ and $S(g)$ have five elements each, and every element $u$ of them has $N(u)=\{y\}$. So $y$ has at least ten odd neighbours. But it has only six neighbours.
+
+So by (N4) all pairs of neighbours are odd, or all are even.
+
+\emph{All odd.} Then $W+W^T=4I$, and Lemma~\ref{twist}(b) gives $WW^T=10I$. So $(\det W)^2=10^{\abs E}$. But $\det W=5^{\abs E}\,\PP(T=z)$ is $0$ or a power of $5$, as $n$ is a power of $5$. This is a contradiction.
+
+\emph{All even.} Then $W$ is symmetric. We have shown:
+
+\begin{lemma}\label{sym}
+Let $A$ be connected and unimodular, and let $K$ have exponent $5$. Then $K\cong\Z/5$, or there is a $z$ such that $X^z$ is symmetric.
+\end{lemma}
+
+The matrix \eqref{block} of $K_5$ shows that the second case occurs. For maps we now use the surface.
+
+\begin{lemma}\label{plane}
+Let $A$ be the interlace matrix of a chord diagram $B$ with connected crossing graph and at least two chords. If $X^z$ is symmetric for some $z$, then $B^z$ is a plane map, its graph $H$ is 2-connected, and $K\cong\Jac(H)$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{twist}(b) $X^z$ is a projection. By Lemma~\ref{twist}(a) the mean of $t^{\abs{E\setminus(T\sd z)}}$ is $\det(I+(t-1)X^z)=t^k$, where $k$ is the rank of $X^z$. So all sets $T\sd z$ have the same size. They are the spanning quasi-trees of $B^z$ by (F1). By (F3) $B^z$ has genus $0$. So they are the spanning trees of $H$, and $K\cong\Jac(H)$ by (F1) and (F3). Every edge $e$ is in some spanning tree, since $X^z_{ee}<1$ for every $z$, as we saw before the normal form. So $H$ has no loops. Suppose that $H$ has a cut vertex. Then $E=E_1\cup E_2$, and the spanning trees of $H$ are all unions of a tree of the first part and one of the second. So for $e\in E_1$, $f\in E_2$ the events $e\notin T\sd z$ and $f\notin T\sd z$ are independent. By Lemma~\ref{twist}(a) this means $X^z_{ef}X^z_{fe}=0$, so both entries are $0$ by symmetry. So $X^z$ is a block matrix. This contradicts (N4), whose proof holds for every $z$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{maps}\textup{(b)}]
+By Lemma~\ref{reduction} the group is $K(B)$ for a chord diagram $B$ as in Lemma~\ref{plane}. If $K(B)$ has exponent $5$ and is not $\Z/5$, it is $\Jac(H)$ for a 2-connected planar graph $H$, by Lemmas~\ref{sym} and~\ref{plane}. By Proposition~\ref{exp} $H=K_5$, which is not planar.
+\end{proof}
+
+\section{Proof of Theorem~\ref{maps}(c)}\label{sec:six}
+Let $B$ be a chord diagram with connected crossing graph and $K(B)\cong(\Z/3)^r\oplus\Z/2$, $r\ge3$. So $n=2\cdot3^r\ge54$. We take $d=6$ and a normal form $W=6X^z$, with $w_e\in\{1,2,3\}$.
+
+\emph{Parity.} By Lemma~\ref{twist}(c) the rows of $\frac12W=3X^z$ generate a group modulo $\Z^E$ that is isomorphic to $3K\cong\Z/2$. So $W$ mod $2$ has rank $1$, $W\equiv uv^T$ with $u,v\ne0$. By (N1) $WW^T=3(W+W^T)$, so $(v^Tv)\,uu^T\equiv uv^T+vu^T$. The diagonal of the right side is $0$, so $v^Tv\equiv0$, hence $uv^T\equiv vu^T$ and $u=v$. So $W\equiv vv^T$ with $v_e\equiv w_e$, and the set $Y$ of all $e$ with odd $w_e$ is not empty and has even size. The entries inside $Y$ are odd, and all other entries off the diagonal are even. Let $V=E\setminus Y$; here $w_e=2$.
+
+By (N1) the squares off the diagonal have the sum $5$, $8$, $9$ in the rows and columns with $w_e=1,2,3$. By (t2), as entries inside $Y$ are not $0$, all $w_e$ in $Y$ are $1$ or all are $3$. By (N3) and (t3), an entry between two elements of $V$ is $0$ or $\pm2$, and $W_{ef}=W_{fe}$. By (t4), for $e\in V$ and $x\in Y$ with $w_x=3$, both entries are $0$ or $\pm2$, and at least one is $0$.
+
+\emph{All $w_e$ in $Y$ are $1$.} By (N3) the entries between $Y$ and $V$ are even and at most $1$, so $0$. So $E=Y$ by (N4). A row has the sum of squares $\abs Y-1=5$. So $n\le2^5$, a contradiction.
+
+\emph{All $w_e$ in $Y$ are $3$.} Let a row or column of $Y$ have $t$ entries $\pm3$ and $k$ entries $\pm2$. Then $(\abs Y-1)+8t+4k=9$. So $\abs Y\equiv2$ mod $4$, and $\abs Y$ is $2$, $6$ or $10$.
+
+\emph{Case $\abs Y=2$.} Then $k\le2$. A row $e\in V$ has exactly two entries $\pm2$. Suppose that both are in $V$, at $g$ and $h$, and let $W_{eg}=W_{ge}=2c$. (N1) for $e,g$ reads $4c+4c+W_{eh}W_{gh}=12c$, so $W_{gh}\ne0$. So the rows $e,g,h$ have their entries $\pm2$ at each other. The same is true for the columns, because entries inside $V$ are symmetric and a column of $V$ also has exactly two entries $\pm2$. So $\{e,g,h\}$ is closed, but $Y\ne\emptyset$. This is a contradiction. So each of the rows in $V$ has an entry $\pm2$ in a column of $Y$. These two columns have at most four such entries. So $\abs V\le4$, $\abs E\le6$ and $n\le2^5$, a contradiction.
+
+\emph{Case $\abs Y=6$.} Then $t=0$ and $k=1$. Let $x\in Y$. Column $x$ has exactly one entry $\pm2$, say $W_{ex}=2b$ with $e\in V$, and then $W_{xe}=0$. Row $e$ has a second entry $\pm2$, at $g$. (N1) for $e,x$ reads $2\cdot0+2b\cdot3+W_{eg}W_{xg}=6b$. So $W_{xg}=0$, and $g\in V$, because entries inside $Y$ are odd. Let $W_{eg}=W_{ge}=2c$. (N1) for $e,g$ reads $4c+4c+W_{ex}W_{gx}=12c$. So $W_{gx}\ne0$, and column $x$ has two entries $\pm2$. This is a contradiction.
+
+\emph{Case $\abs Y=10$.} Then $t=k=0$, so $E=Y$ by (N4), and $W=3I+H$, where $H$ has zero diagonal and entries $\pm1$ elsewhere. From (N1) we get $HH^T=9I$. A twist at $e$ replaces row $e$ of $H$ by its negative, and $W$ is still a normal form. Reversing the chord $e$ multiplies row and column $e$ of $H$ by $-1$. So we may multiply any row and any column by $-1$, and assume that all entries of the first row and the first column off the diagonal are $1$. Then $H$ is symmetric. To see this, let $i\ne j$ be two other indices, $s=H_{ij}$, $s'=H_{ji}$, and let $\alpha_k,\beta_k$ be the entries of the rows $i$ and $j$ in the remaining seven columns. Orthogonality to the first row gives $\sum\alpha_k=-s$ and $\sum\beta_k=-s'$. Orthogonality of the rows $i$ and $j$ gives $\sum\alpha_k\beta_k=-1$. So $\sum(1+\alpha_k)(1+\beta_k)=6-s-s'$. All terms on the left are $0$ or $4$. So $s=s'$.
+
+So $X^z$ is symmetric. By Lemma~\ref{plane} $K(B)$ is the Jacobian of a 2-connected graph. This contradicts Proposition~\ref{three}, since $r\ge3$. With Lemma~\ref{reduction}, Theorem~\ref{maps}(c) is proved. \qed
+
+\section{Graphs of small exponent}\label{sec:graphs}
+This section is the tool for the last steps of Sections~\ref{sec:five} and~\ref{sec:six}. It uses no result from the other sections, so there is no circle in the proofs. Theorem~\ref{maps}(b) uses Proposition~\ref{exp} for exponent $5$, which is known. Theorem~\ref{maps}(c) uses Proposition~\ref{three}. We write $C_d$ for the cycle with $d$ vertices, $B_d$ for two vertices with $d$ parallel edges ($C_2=B_2$), and $\Ct$ for the triangle with one doubled edge.
+
+\begin{proposition}[contained in the classification announced in the abstract of Nifa \cite{N5}]\label{exp}
+Let $G$ be a 2-connected graph. The exponent of $\Jac(G)$ is
+\begin{itemize}
+\item[] $4$ if and only if $G$ is $C_4$, $B_4$ or $K_4$, with $\Jac(G)=\Z/4,\ \Z/4,\ (\Z/4)^2$;
+\item[] $5$ if and only if $G$ is $C_5$, $B_5$, $\Ct$ or $K_5$, with $\Jac(G)=\Z/5,\ \Z/5,\ \Z/5,\ (\Z/5)^3$.
+\end{itemize}
+\end{proposition}
+
+We give a short proof because we have not seen the proof in \cite{N5}.
+
+\begin{proposition}\label{three}
+Let $G$ be a 2-connected graph with $\Jac(G)\cong(\Z/3)^r\oplus\Z/2$, $r\ge0$. Then $G$ is $B_2$, $B_6$ or $C_6$. In particular $r\le1$.
+\end{proposition}
+
+The abstracts of Nifa do not mention this group. For $r\ge1$ its exponent is $6$. The simple graphs in question are among the eleven simple 2-connected graphs with exponent at most $7$ of \cite{N4}, which the abstract counts but does not list. For graphs with parallel edges the abstracts have no list for exponent $6$.
+
+\subsection*{The potential of an edge}
+We send $d$ units of current from one end of an edge to the other. If $d$ kills the Jacobian, all potentials are integers, and we count the currents on each level (Figure~\ref{fig:levels}).
+
+\begin{figure}[ht]
+\centering\input{../figure/levels.tikz}
+\caption{The potential when $d$ units of current enter at $a$ and leave at $b$. The numbers are currents; dashed links carry none. The shaded strips are the levels. Exactly $d$ units cross each of them.}\label{fig:levels}
+\end{figure}
+
+Let $G=(V,E)$ be a 2-connected graph. For $f:V\to\Z$ let $Lf(v)=\sum(f(v)-f(u))$, where the sum is over all edges $vu$ at $v$. Then $\Jac(G)$ is the group of all integer functions on $V$ with sum $0$, modulo the functions $Lf$. We read $f$ as a potential. The \emph{current} through an edge $uv$ is $\abs{f(u)-f(v)}$, from the higher to the lower end. $Lf(v)$ is the current that enters the network at $v$ from outside. So for $S\subset V$ the sum $\sum_{v\in S}Lf(v)$ is the current that leaves $S$ through the edges between $S$ and $V\setminus S$, minus the current that enters $S$ through them.
+
+Suppose that $d\ge1$ kills $\Jac(G)$. Let $e=ab$ be an edge. Then $d([a]-[b])=L\varphi$ for an integer function $\varphi$. As $G$ is connected, $\varphi$ is unique up to a constant, and we take $\varphi(b)=0$. This is the potential $\varphi_e$ \emph{of the edge} $e$ (with a chosen direction). Let $c_e(f)$ be the current of $\varphi_e$ through $f$, and
+\[
+w_e=c_e(e)=\abs{\varphi_e(a)}.
+\]
+
+\begin{lemma}[levels]\label{levels}
+Let $d$ kill $\Jac(G)$, let $e=ab$ and $\varphi=\varphi_e$. Then:
+\begin{itemize}
+\item[\textup{(i)}] $w_e=\varphi(a)\ge1$ and $0\le\varphi\le w_e$. Only $a$ has potential $w_e$, and only $b$ has potential $0$.
+\item[\textup{(ii)}] For $1\le j\le w_e$, the currents through the edges between $\{\varphi\ge j\}$ and $\{\varphi<j\}$ add up to $d$. We say that these edges \emph{cross level $j$}. An edge with current $k$ crosses exactly $k$ levels, which are consecutive. The edge $e$ crosses all levels, with current $w_e$.
+\item[\textup{(iii)}] $c_e(f)=c_f(e)$ for all edges $e,f$.
+\item[\textup{(iv)}] $\sum_{e\in E}w_e=d\,(\abs V-1)$.
+\item[\textup{(v)}] Let $0<j<w_e$, and suppose that all edges with positive current that have an end in $U_j=\{\varphi=j\}$ have the same vertex $x$ as this end. Then $U_j=\{x\}$. If there is no such edge, $U_j=\emptyset$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(i) Let $S$ be the set where $\varphi$ is maximal. It is not $V$, as $L\varphi\ne0$. All edges that leave $S$ carry a positive current out of $S$, and there is such an edge. So $\sum_SL\varphi>0$, hence $a\in S$ and $b\notin S$. For $S'=S\setminus\{a\}$ we have $\sum_{S'}L\varphi=0$. Edges inside $S$ carry no current, so no edge joins $S'$ to $V\setminus S$. If $S'$ were not empty, the removal of $a$ would separate it from $b$. So $S=\{a\}$. The argument for the minimum is the same.
+
+(ii) The set $\{\varphi\ge j\}$ contains $a$ and not $b$, so the sum of $L\varphi$ over it is $d$. All edges that leave it carry current out of it. The rest is clear.
+
+(iii) $L$ is symmetric. For $e=ab$, $f=a'b'$ we have $d(\varphi_f(a)-\varphi_f(b))=\langle L\varphi_e,\varphi_f\rangle=\langle\varphi_e,L\varphi_f\rangle=d(\varphi_e(a')-\varphi_e(b'))$.
+
+(iv) This is R.~M.~Foster's theorem \cite{Fo}. Proof: Direct all edges. Let $P$ be the matrix with rows indexed by $e$, whose entry at $(e,f)$ is the signed current of $\varphi_e$ through $f$, divided by $d$. Row $e$ is in the space of potential differences. The unit vector of $e$ minus row $e$ has net flow $0$ at each vertex, so it is orthogonal to this space. So $P$ is the orthogonal projection onto the space of potential differences. Its trace is the dimension $\abs V-1$.
+
+(v) An edge without current at a vertex of $U_j$ has both ends in $U_j$. So no edge joins $U_j\setminus\{x\}$ to a vertex outside $U_j$. The removal of $x$ would separate this set from $a$, unless it is empty. The last statement holds because $G$ is connected.
+\end{proof}
+
+\begin{lemma}\label{ends}
+Let $d$ kill $\Jac(G)$, and let $e=ab$ be an edge.
+\begin{itemize}
+\item[\textup{(a)}] All edges at $a$ have positive current in $\varphi_e$, and the sum of these currents is $d$. The same holds at $b$.
+\item[\textup{(b)}] $\deg a\le d+1-w_e\le d$. If $w_e=1$, then $G=B_d$.
+\item[\textup{(c)}] If $w_e=d$, then $G=B_1$. If $w_e=d-1$, then $G=C_d$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) By Lemma~\ref{levels}(i) the edges at $a$ are exactly those that cross level $w_e$. At $b$ they are those that cross level $1$.
+
+(b) In (a) the edge $e$ has current $w_e$ and every other edge at least $1$. If $w_e=1$, the potentials are $0$ and $1$ only, so $V=\{a,b\}$, and each edge has current $1$.
+
+(c) The other edges have total current $d-w_e$ on each level. If this is $0$, no $U_j$ with $0<j<w_e$ meets an edge with current, so $V=\{a,b\}$ by Lemma~\ref{levels}(v), and $e$ is the only edge. If it is $1$, exactly one other edge crosses each level, with current $1$, so the potentials of its ends differ by $1$. Let $0<j<w_e$. One edge brings one unit to $U_j$, and one takes one unit away. As the net current at each vertex of $U_j$ is $0$, both have the same end $x$ in $U_j$, and $U_j=\{x\}$. So $G$ consists of $e$ and a path with $d-1$ edges.
+\end{proof}
+
+Part (b) contains Lemma~29 of \cite{GJRWW}: the degrees are at most $d$, and $\deg a=d$ forces $w_e=1$ and $G=B_d$. For $d=1,2,3$ every $w_e$ is $1$, $d-1$ or $d$. This gives the lists for the exponents $1,2,3$, known from \cite{GJRWW,LLQZ}: $B_1$; $B_2$; $B_3$ and $C_3$.
+
+\subsection*{Proof of Proposition~\ref{exp}, exponent 4}
+Let $\Jac(G)$ have exponent $d=4$. By Lemma~\ref{ends} we may assume that all $w_e=2$, since otherwise $G$ is $B_4$, $C_4$, or $B_1$, which has exponent $1$. Let $e=ab$. There are two levels, and on each of them the other edges have total current $2$. If one of them has current $2$, it crosses both levels, and there is no further edge with current. Then $U_1=\emptyset$ and $G=B_2$, which has exponent $2$. So on each level there are exactly two other edges, each with current $1$. By Lemma~\ref{ends}(a) $\deg a=\deg b=3$. No edge is parallel to $e$, since such an edge would have current $w_e=2$.
+
+This holds for every edge. So $G$ has no parallel edges, and all degrees are $3$. Lemma~\ref{levels}(iv) gives $2\cdot\frac32\abs V=4(\abs V-1)$, so $\abs V=4$ and $G=K_4$. The Jacobian of $K_n$ is $(\Z/n)^{n-2}$, as is well known. The other Jacobians are cyclic of order $4$. \qed
+
+\subsection*{Proof of Proposition~\ref{exp}, exponent 5}
+Let $\Jac(G)$ have exponent $d=5$. By Lemma~\ref{ends} we may assume that all $w_e$ are $2$ or $3$. Suppose also that $G\ne\Ct$. ``The others'' are the edges other than $e=ab$.
+
+\emph{Step 1. If $w_e=2$, then $\deg a=\deg b=4$ and all others have current $0$ or $1$.} On both levels the others have total current $3$. An edge with current $2$ crosses both levels, so there is at most one. Suppose that there is one. It joins $a$ and $b$. On each level there is one further edge, with current $1$: one from $a$ to $U_1$ and one from $U_1$ to $b$. The net current at each vertex of $U_1$ is $0$, so they meet in a vertex $x$, and $U_1=\{x\}$ by Lemma~\ref{levels}(v). So $G=\Ct$, which we have excluded. So on each level there are three others, each with current $1$. Now use Lemma~\ref{ends}(a).
+
+\emph{Step 2. If $w_e=3$, then $\deg a=\deg b=3$ and all others have current $0$ or $1$.} On each of the three levels the others have total current $2$. So no other edge has current $3$. An edge with current $2$ crosses level $2$ and fills it, so there is at most one. Suppose that there is one, $f$. Exchanging $a$ and $b$ if necessary, we may assume that $f$ crosses the levels $3$ and $2$. So $f$ goes from $a$ to a vertex $x\in U_1$, and no further edge crosses the levels $3$ and $2$. Hence $U_2=\emptyset$. Level $1$ is crossed by two others with current $1$ each. They start in $U_1$. All current enters $U_1$ at $x$, so both start at $x$, and $U_1=\{x\}$. Again $G=\Ct$. So on each level there are two others, each with current $1$.
+
+\emph{Step 3.} By Steps 1 and 2 an edge with $w_e=2$ has two ends of degree $4$, and an edge with $w_e=3$ has two ends of degree $3$. As $G$ is connected, all $w_e$ are equal. Also $G$ has no parallel edges, since an edge parallel to $e$ would have current $w_e\ge2$.
+
+\emph{Step 4. All $w_e=2$.} Then $G$ has $2\abs V$ edges. Lemma~\ref{levels}(iv) gives $4\abs V=5(\abs V-1)$, so $\abs V=5$. A graph on $5$ vertices with all degrees $4$ and without parallel edges is $K_5$.
+
+\emph{Step 5. All $w_e=3$ is impossible.} All degrees are $3$. Let $e=ab$, and let $ac_1$, $ac_2$ be the other edges at $a$. They have current $1$, so $c_1,c_2\in U_2$, and $c_1\ne c_2$. No other edge brings current to $U_2$, because the only vertex above is $a$. So $c_i$ receives $1$ and sends $1$, through one edge that leaves $U_2$. The third edge $z_i$ at $c_i$ has current $0$ and stays in $U_2$.
+
+If $z_1=z_2$, this edge is $c_1c_2$, and $a,c_1,c_2$ form a triangle. Consider the potential of the edge $ac_1$. The potential drop from $a$ to $c_1$ is $3$. On the way over $c_2$ it is at most $1+1$. This is a contradiction.
+
+If $z_1\ne z_2$, let $R=U_2\setminus\{c_1,c_2\}$. The edge $z_1$ has its other end in $R$, because it is the only edge without current at $c_1$, and $z_2\ne z_1$ is the only one at $c_2$. Two edges $ac_1$, $ac_2$ enter $U_2$, and two leave it, at $c_1$ and at $c_2$. So the only edges that leave $R$ are $z_1$ and $z_2$. Consider the potential of the edge $z_1$. Exactly one of its ends is in $R$, so the net current through the edges that leave $R$ is $\pm5$. But it is at most $3+1$. This is a contradiction.
+
+So $G$ is one of the four graphs. $\Ct$ has $5$ spanning trees. \qed
+
+\subsection*{Proof of Proposition~\ref{three}}
+Let $\Jac(G)\cong(\Z/3)^r\oplus\Z/2$ and $d=6$. Then $d$ kills $\Jac(G)$. If some $w_e$ is $1$, $5$ or $6$, then $G$ is $B_6$, $C_6$ or $B_1$ by Lemma~\ref{ends}, and $\Jac(B_1)=0$. So let all $w_e$ be $2$, $3$ or $4$.
+
+\emph{Parity.} There are numbers $y_e\in\{0,1\}$, not all $0$, with
+\begin{equation}\label{par}
+c_e(f)\equiv y_ey_f\pmod2\quad\text{for all }e,f,\qquad\text{in particular } w_e\equiv y_e .
+\end{equation}
+To see this, direct all edges. For an integer function $D$ on $V$ with sum $0$ let $6D=L\psi$, and send $D$ to the differences of $\psi$ along all edges, mod $6$. This is a homomorphism to $(\Z/6)^E$. If all differences are divisible by $6$, then $\psi$ is a constant plus $6\chi$ with an integer function $\chi$, and $D=L\chi$. So we get an injective homomorphism from $\Jac(G)$. The classes $[a]-[b]$ for edges $ab$ generate $\Jac(G)$, so the image is generated by the rows of the matrix $C$ of signed currents. Since $3\Jac(G)\cong\Z/2$, the group generated by the rows of $3C$ mod $6$ has order $2$. So $C$ mod $2$ has rank $1$. By Lemma~\ref{levels}(iii), $C$ is symmetric mod $2$. A symmetric matrix of rank $1$ over the field with two elements has the form $yy^T$ with $y\ne0$.
+
+\emph{Levels.} Take $e=ab$ with $y_e=1$, so $w_e=3$. On each of the three levels the others have total current $3$. An edge $f$ with current $1$ or $3$ has $y_f=1$, and an edge with current $2$ has $y_f=0$, by \eqref{par}.
+\begin{itemize}
+\item An edge with current $3$ crosses all levels, and there is no other current. Then $G=B_2$.
+\item Let $f$ have current $2$. It crosses level $2$, where there is no room for a second edge of this kind. We may assume that it also crosses level $3$. So $f=ax$ with $\varphi_e(x)=1$, and exactly one further edge $g$, with current $1$, crosses level $3$. The edges at $a$ are $e$, $f$, $g$. Now look at the potential $\varphi_f$. By Lemma~\ref{ends}(a) the edges at $a$ have positive currents with sum $6$. These are $w_f$, $c_f(e)=c_e(f)=2$ and $c_f(g)$. As $y_f=0$, all three are even. So all are $2$. Hence $w_f=2$, and $e$ goes from potential $2$ to potential $0$ in $\varphi_f$. But only $x$ has potential $0$, so $b=x$. This contradicts $\varphi_e(x)=1$.
+\item So all others have current $0$ or $1$. Then $\deg a=\deg b=4$, and all edges $f$ at $a$ and $b$ have odd current, so $y_f=1$.
+\end{itemize}
+In the last case we repeat the argument with the edges at $a$ and $b$. As $G$ is connected, all edges have $w_e=3$ and all degrees are $4$. Lemma~\ref{levels}(iv) gives $3\cdot2\abs V=6(\abs V-1)$, a contradiction. So $G$ is $B_2$, $B_6$ or $C_6$. \qed
+
+\section{Groups that occur}\label{sec:occur}
+\begin{proof}[Proof of Theorem~\ref{square}]
+For $d=3$ and $d=5$ see Theorem~\ref{maps}. For the other $d$ we take a chord diagram with $k$ chords and replace chord $i$ by $m_i\ge1$ parallel chords that do not cross each other. The crossing graph stays connected. If $A$ is the matrix of the small diagram and $Q$ the matrix with one row for each new chord and a $1$ at the old chord from which it comes, the new matrix is $QAQ^T$. For integer matrices $F$ and $G$ of fitting sizes $I+FG$ and $I+GF$ have isomorphic cokernels. So
+\[
+\coker(I+QAQ^T)\cong\coker(I+AQ^TQ)=\coker(I+AD),\qquad D=\operatorname{diag}(m_1,\dots,m_k).
+\]
+A word gives the chord ends in cyclic order. The multiplicities belong to the chords $a,b,c,\dots$.
+\begin{center}
+\begin{tabular}{llll}
+$d$ & word & multiplicities & minors of order $k-2$\\[2pt]
+$2$ & $abcabc$ & $1,1,1$ & Section~\ref{sec:intro}\\
+$4s$, $s\ge1$ & $abcadcebfedf$ & $1,1,2s-1,1,1,2s-1$ & $1$\\
+$4s+1$, $s\ge2$ & $abcadcedfebf$ & $s-1,2,2,2,s-1,2$ & $-8$ and $25$\\
+$4s+2$, $s\ge1$ & $abcdabcd$ & $1,2s,1,4s+1$ & $2$ and $2s-1$\\
+$4s+3$, $s\ge1$ & $abcadcedfebf$ & $1,2,2s,1,2,s$ & $-1$
+\end{tabular}
+\end{center}
+In each family $\det(I+AD)=d^2$, and all minors of order $k-1$ are divisible by $d$, with quotients that are polynomials in $s$ with integer coefficients. The minors of order $k-2$ in the table have the greatest common divisor $1$. These are identities between polynomials in $s$ for matrices of order $4$ and $6$; \file{check/families.py} verifies them exactly. So all but the last two invariant factors are $1$, the last one divides $d$, and the product of the last two is $d^2$. So the group is $\Z/d\oplus\Z/d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{large}]
+\emph{The dual group.} Let $\Gamma=\mathbb Q/\Z$. A homomorphism $\Jac(G)\to\Gamma$ is the same as a function $f:V\to\Gamma$ with $Lf=0$, modulo constants. The group of all homomorphisms from a finite abelian group to $\Gamma$ is isomorphic to the group. So we may count potentials with values in $\Gamma$ for which no current enters from outside.
+
+\emph{Networks.} For coprime integers $q\ge1$, $p\ge1$ we define a network $N(q/p)$ with two poles $a$, $b$. $N(1/1)$ is a single edge. $N((q+p)/p)$ is $N(q/p)$ in series with one edge. $N(q/(q+p))$ is $N(q/p)$ parallel to one edge. By the Euclidean algorithm this reaches every fraction exactly once. \emph{Claim:} the potentials on $N(q/p)$ with values in $\Gamma$, with value $0$ at $b$ and without current from outside at the inner vertices, are parametrized by $t\in\Gamma$ such that
+\[
+\text{the potential at $a$ is } q\,t,\qquad\text{the current from $a$ into the network is } p\,t.
+\]
+For one edge this is clear. In series with an edge the current stays $pt$ and the potential becomes $qt+pt$. Parallel to an edge the potential stays $qt$ and the current becomes $pt+qt$. For example, $N(q/1)$ is a path with $q$ edges.
+
+\emph{The graph.} Let $n_0\ge1$, and let $q_i\ge p_i\ge1$ be coprime for $1\le i\le r+1$. Let $G$ consist of two poles joined by $n_0$ edges and by the networks $N(q_i/p_i)$. It is planar. It is 2-connected, because one can build it from $B_2$ by adding parallel edges and subdividing edges. By the claim the dual group of $\Jac(G)$ is the group of all $(x,t_1,\dots,t_{r+1})\in\Gamma^{r+2}$ with $q_it_i=x$ and $n_0x+\sum p_it_i=0$. (The condition at $b$ follows from the one at $a$.) So
+\begin{equation}\label{pres}
+\Jac(G)\cong\bigl\langle x,z_1,\dots,z_{r+1}\ \big|\ q_iz_i=x,\ \ n_0x+\textstyle\sum p_iz_i=0\bigr\rangle,\qquad
+\abs{\Jac(G)}=\prod q_i\Bigl(n_0+\sum\frac{p_i}{q_i}\Bigr).
+\end{equation}
+
+\emph{The group.} Let $c=d_{r-1}$, $q_i=d_i$ and $p_i=1$ for $i<r$, $q_r=ca$ and $q_{r+1}=cb$ with $a,b\ge1$. Put $N=\abs{\Jac(G)}/(d_1\cdots d_{r-1})$. We claim that $\Jac(G)\cong\Z/d_1\oplus\dots\oplus\Z/d_{r-1}\oplus\Z/N$. It is enough to show this for the $l$-parts, for each prime $l$. Let $z=z_r$ and $y_i=z_i-(q_r/d_i)z$ for $i<r$. Then $d_iy_i=x-q_rz=0$. If $l\mid q_{r+1}$, then $l\nmid p_{r+1}$, and the last relation gives $z_{r+1}$ in terms of the others. If $l\nmid q_{r+1}$, then $z_{r+1}$ is a multiple of $x=q_rz$ in the $l$-part. So the $l$-part is generated by $z$ and the $y_i$. Now set $z=0$ in \eqref{pres}. Then $x=0$, and for $l\mid q_{r+1}$ there remain the generators $z_i$, $i<r$, with $d_iz_i=0$; the relation $q_{r+1}z_{r+1}=0$ follows from these, since $d_i\mid q_{r+1}$. For $l\nmid q_{r+1}$ also $l\nmid c$, and the quotient is $0$. In both cases the quotient by $\langle z\rangle$ is the $l$-part of $\Z/d_1\oplus\dots\oplus\Z/d_{r-1}$. The $y_i$ generate a group that is not larger than this and is mapped onto it. So it is mapped isomorphically, and the $l$-part is the direct sum of it and $\langle z\rangle$. The order of $\langle z\rangle$ follows by counting.
+
+\emph{All large values.} We have $N=c\,t$ with
+\[
+t=cab\,n_0+ab\,s+b\,p_r+a\,p_{r+1},\qquad s=\sum_{i<r}\frac c{d_i}\le(r-1)c .
+\]
+Given $t=d_r/c$, we look for $a,b$, units $p_r$ mod $ca$ and $p_{r+1}$ mod $cb$ in the ranges $1\le p_r\le ca$, $1\le p_{r+1}\le cb$, and $n_0\ge1$.
+\begin{itemize}
+\item \emph{$c$ odd.} Let $a=b=1$. Every class mod $c$ is a sum of two units, because modulo an odd prime at most two classes are forbidden for the first unit. So $p_r+p_{r+1}\equiv t-s$ is possible. We get $n_0\ge1$ if $t\ge(r+2)c$.
+\item \emph{$c$ even, $t$ odd.} Let $a=1$, $b=2$. We need $p_{r+1}\equiv t-2s-2p_r$ mod $2c$. This is odd. Modulo each odd prime divisor of $c$ at most two classes are forbidden for $p_r$. It is enough that $t\ge(2r+4)c$.
+\item \emph{$c$ even, $4\mid t$.} Let $a=b=2$. We need $p_r+p_{r+1}\equiv t/2-2s$ mod $2c$. The right side is even, and every even class is a sum of two units mod $2c$. It is enough that $t\ge(4r+8)c$.
+\item \emph{$c$ even, $t\equiv2$ mod $4$.} Let $a=2$, $b=4$. We need $p_{r+1}\equiv t/2-4s-2p_r$ mod $4c$. This is odd, and we argue as in the second case. It is enough that $t\ge(8r+16)c$.
+\end{itemize}
+Since $d_r=ct$, this proves the theorem.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{table}]
+The groups in the list are excluded by Theorem~\ref{maps}. Cyclic groups are Jacobians of the graphs $C_d$, $d\ge2$, and of a single edge. There are $165$ non-cyclic groups of order at most $180$. For each of the $158$ that are not in the list the file \file{check/logs/orbits180.log} contains a chord diagram, with at most $31$ chords. The program \file{check/table/verify.py} checks with integer arithmetic that its crossing graph is connected and that its group is the right one.
+\end{proof}
+The diagrams were found by a search through the connected diagrams with at most $180$ quasi-trees and at most $126$ chords. The search stores hash values, so its silence about a group would be strong evidence only. We do not need this, since the seven silent cases are proved by hand.
+
+\subsection*{Factors that are repeated without bound}
+In Theorem~\ref{maps} the same factor is repeated. This alone is no obstacle. By Nifa \cite{N1} there is for every $r\ge1$ a simple planar 2-connected graph with $2r+2$ vertices, $4r+1$ edges and Jacobian $(\Z/8)^r$. \emph{So $(\Z/8)^r$ is the critical group of a non-separable plane map for every $r$.} A graph with these numbers is the following: take $r+1$ pairs $x_i,y_i$, join both points of each pair to both points of the next pair, and add the edge $x_0y_0$. The statement for this graph is also proved in the folder \file{lean}, and \file{check/check.py} tests it for $r\le6$.
+
+\subsection*{Sharpness}
+Sections~\ref{sec:five} and~\ref{sec:six} use nothing about maps until Lemma~\ref{plane}. It cannot be avoided. For $K_5$ the matrix \eqref{block} is connected and unimodular with the group $(\Z/5)^3$. For the regular matroid $R_{10}$, with the circulant matrix $N$ with first row $(-1,1,0,0,1)$, it is connected and unimodular with the group $(\Z/3)^3\oplus\Z/6\cong(\Z/3)^4\oplus\Z/2$. This is the case $\abs Y=10$. So Theorem~\ref{maps}(b) and (c) fail for unimodular matrices, and (a) holds. Also $K_5$ and $R_{10}$ have Jacobians that no non-separable map has.
+
+There is no simple general pattern. The groups $\Z/3\oplus\Z/6$, $(\Z/3)^2\oplus\Z/15$, $(\Z/3)^3\oplus\Z/12$, $\Z/5\oplus\Z/10$, $(\Z/5)^2\oplus\Z/10$, $(\Z/5)^3\oplus\Z/30$, $(\Z/7)^2$ and $(\Z/7)^2\oplus\Z/14$ occur; the diagrams are in \file{check/check.py}.
+
+\subsection*{Open questions}
+(1) Is $(\Z/7)^3$ the critical group of a non-separable map? A search did not find it, and did not find $(\Z/5)^3\oplus\Z/10$ and $(\Z/5)^3\oplus\Z/15$ either, but this says little. (2) Is every group that is not the critical group of a non-separable map in one of the three families of Theorem~\ref{maps}?
+
+\section{Programs, searches and status}\label{sec:status}
+\emph{Programs.} The script \file{check/run.sh} takes about ten seconds. It tests, from the definitions: Lemmas~\ref{twist} and~\ref{bounds} for random diagrams; Table~\ref{tab}; all chord diagrams with at most $7$ chords; $K_5$ and $R_{10}$; the four families; the table; the choice and the groups in the proof of Theorem~\ref{large}; the graphs with Jacobian $(\Z/8)^r$; Lemma~\ref{levels}; and, for Propositions~\ref{exp} and~\ref{three}, all 2-connected graphs with at most $5$ vertices and degrees at most $6$, with $6$ vertices and degrees at most $5$, and with $7$ vertices and degrees at most $3$. These are tests. The proofs use the computer only for the families in Theorem~\ref{square} and for the groups that occur in Theorem~\ref{table}.
+
+\emph{Lean.} The folder \file{lean} contains a proof in Lean~4 of Lemmas~\ref{levels} and~\ref{ends}, Propositions~\ref{exp} and~\ref{three}, the lists for the exponents $1$, $2$, $3$, and Nifa's two counterexamples from \cite{N1}. These two follow a proof of our own, found later than Nifa's; the results are Nifa's. Nothing about maps is in Lean, and Theorem~\ref{large} is not.
+
+\emph{Searches.} On 23 and 24 December 2026 we made a few queries on the web, DataCite and zbMATH, and looked into the papers cited here. We found no answer to the question on maps. zbMATH did not answer all queries, and arXiv was not searched directly. The search was not complete: at first it missed the papers of Nifa. Of \cite{N1,N2,N3,N4,N5} we have read only the abstracts. We used the arXiv versions of \cite{MMN,GJRWW,LLQZ,BDF,BDK,DK}. We read \cite{LLQZ} in full, the parts of \cite{MMN,GJRWW,BDF} that we cite, and in \cite{BDK,DK} only the introduction, the list of theorems and the places found by keywords. We have not read \cite{Fo} and \cite{Lo}.
+
+\emph{Status and use of AI.} The proofs, programs, searches and the text were made by AI agents (Claude models, Anthropic). An earlier form of this text had the results on graphs in the centre and did not know the papers of Nifa. One AI session refereed that form: it proved every step again from the text alone, before it looked at the programs and the notes, and found no gap in the proofs. Its own enumeration of small graphs agrees with the lists in Proposition~\ref{exp}. The proofs have been kept since then; only a few words, the order and the numbers changed. A second AI session refereed the present arrangement. It read every proof again from beginning to end and found no gap, compared the statements about the work of Nifa with the five abstracts, and ran the tests and the Lean check once. Its corrections have been made; they concern the credits, the description of the search and a few words. Nobody has refereed the text after these corrections. All sessions used Claude models, so their readings are not fully independent. No human expert has checked the text, and it is not peer reviewed.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BDK} M. Baker, C. Ding, D. Kim, \emph{The Jacobian of a regular orthogonal matroid and torsor structures on spanning quasi-trees of ribbon graphs}, \href{https://arxiv.org/abs/2501.08796}{arXiv:2501.08796v3}.
+\bibitem{BDF} D. Brandfonbrener, P. Devlin, N. Friedenberg, Y. Ke, S. Marcus, H. Reichard, E. Sciamma, \emph{Two-vertex generators of Jacobians of graphs}, \href{https://arxiv.org/abs/1708.03069}{arXiv:1708.03069v2}.
+\bibitem{DK} C. Ding, D. Kim, \emph{Pseudo-orientable ribbon graphs: Matrix--Quasi-tree Theorem and log-concavity}, \href{https://arxiv.org/abs/2603.05702}{arXiv:2603.05702v2}.
+\bibitem{Fo} R. M. Foster, \emph{The average impedance of an electrical network}, in: Reissner Anniversary Volume, Contributions to Applied Mechanics, Edwards, Ann Arbor, 1949, 333--340. Not read here.
+\bibitem{GJRWW} L. Gaudet, D. Jensen, D. Ranganathan, N. Wawrykow, T. Weisman, \emph{Realization of groups with pairing as Jacobians of finite graphs}, Ann. Comb. \textbf{22} (2018), 781--801. Read and cited as \href{https://arxiv.org/abs/1410.5144}{arXiv:1410.5144v2}.
+\bibitem{LLQZ} H. Lheem, D. Li, C. J. Quines, J. Zhang, \emph{Exponents of Jacobians of graphs and regular matroids}, Rose-Hulman Undergrad. Math. J. \textbf{21} (2020), no.~2. Read and cited as \href{https://arxiv.org/abs/1910.06442}{arXiv:1910.06442v2}.
+\bibitem{Lo} D. Lorenzini, \emph{Arithmetical properties of Laplacians of graphs}, Linear Multilinear Algebra \textbf{47} (2000), 281--306. Not read here.
+\bibitem{MMN} C. Merino, I. Moffatt, S. Noble, \emph{The critical group of a combinatorial map}, Combin. Theory \textbf{5} (2025), no.~3. Read and cited as \href{https://arxiv.org/abs/2308.13342}{arXiv:2308.13342v2}.
+\bibitem{N1} A. Nifa, \emph{Homocyclic Jacobians of planar biconnected graphs}, Zenodo, 20 September 2026, \href{https://doi.org/10.5281/zenodo.22859833}{doi:10.5281/zenodo.22859833}.
+\bibitem{N2} A. Nifa, \emph{Prime-order complements in planar graph Jacobians}, Zenodo, 20 September 2026, \href{https://doi.org/10.5281/zenodo.22865118}{doi:10.5281/zenodo.22865118}.
+\bibitem{N3} A. Nifa, \emph{Realization and rigidity of finite discriminant pairings}, Zenodo, 7 October 2026, \href{https://doi.org/10.5281/zenodo.23224615}{doi:10.5281/zenodo.23224615}.
+\bibitem{N4} A. Nifa, \emph{Finiteness thresholds and surface bounds for graph Jacobians}, Zenodo, 24 October 2026, \href{https://doi.org/10.5281/zenodo.23622186}{doi:10.5281/zenodo.23622186}.
+\bibitem{N5} A. Nifa, \emph{Sharp defect bounds for regular-matroid Jacobians}, Zenodo, October 2026, \href{https://doi.org/10.5281/zenodo.23548043}{doi:10.5281/zenodo.23548043}.
+\end{thebibliography}
+\end{document}

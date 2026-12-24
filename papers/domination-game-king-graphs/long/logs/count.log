@@ -1,0 +1,50 @@
+k=12, greedy Staller: 400 games, 14400 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 228 (proved: 208.8), longest game 287 (proved: 287)
+   claims through a block 0, at a side 20788
+k=12, look-ahead Staller: 100 games, 3600 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 225 (proved: 208.8), longest game 287 (proved: 287)
+   claims through a block 0, at a side 8724
+k=12, provoking Staller: 30 games, 542 positions, least 5W-14r-9h = 87, least Phi after phase 1 = 592 (proved: 208.8), longest game 285 (proved: 287)
+   claims through a block 5160, at a side 0
+k=12, mixed Staller: 200 games, 6281 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 249 (proved: 208.8), longest game 285 (proved: 287)
+   claims through a block 12713, at a side 3896
+k=12, beam of width 50: 36 rounds, 1800 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 225 (proved: 208.8)
+   claims through a block 0, at a side 5124
+k=13, greedy Staller: 400 games, 19600 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 280 (proved: 257.2), longest game 336 (proved: 336)
+   claims through a block 0, at a side 13246
+k=13, look-ahead Staller: 100 games, 4900 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 278 (proved: 257.2), longest game 336 (proved: 336)
+   claims through a block 0, at a side 9526
+k=13, provoking Staller: 30 games, 751 positions, least 5W-14r-9h = 87, least Phi after phase 1 = 853 (proved: 257.2), longest game 334 (proved: 336)
+   claims through a block 9730, at a side 0
+k=13, mixed Staller: 200 games, 8627 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 346 (proved: 257.2), longest game 335 (proved: 336)
+   claims through a block 21944, at a side 3300
+k=13, beam of width 50: 49 rounds, 2450 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 280 (proved: 257.2)
+   claims through a block 0, at a side 3726
+k=14, greedy Staller: 400 games, 19600 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 311 (proved: 284.2), longest game 390 (proved: 390)
+   claims through a block 0, at a side 55008
+k=14, look-ahead Staller: 100 games, 4900 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 314 (proved: 284.2), longest game 390 (proved: 390)
+   claims through a block 0, at a side 18630
+k=14, provoking Staller: 30 games, 750 positions, least 5W-14r-9h = 87, least Phi after phase 1 = 798 (proved: 284.2), longest game 388 (proved: 390)
+   claims through a block 9716, at a side 0
+k=14, mixed Staller: 200 games, 8657 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 358 (proved: 284.2), longest game 388 (proved: 390)
+   claims through a block 20655, at a side 10284
+k=14, beam of width 50: 49 rounds, 2450 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 314 (proved: 284.2)
+   claims through a block 0, at a side 8366
+k=15, greedy Staller: 400 games, 25600 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 371 (proved: 340.2), longest game 448 (proved: 448)
+   claims through a block 0, at a side 35606
+k=15, look-ahead Staller: 100 games, 6400 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 372 (proved: 340.2), longest game 448 (proved: 448)
+   claims through a block 0, at a side 18752
+k=15, provoking Staller: 30 games, 966 positions, least 5W-14r-9h = 87, least Phi after phase 1 = 1051 (proved: 340.2), longest game 445 (proved: 448)
+   claims through a block 15997, at a side 0
+k=15, mixed Staller: 200 games, 11274 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 487 (proved: 340.2), longest game 445 (proved: 448)
+   claims through a block 37991, at a side 7192
+k=15, beam of width 50: 64 rounds, 3200 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 374 (proved: 340.2)
+   claims through a block 0, at a side 8736
+k=16, greedy Staller: 400 games, 25600 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 412 (proved: 371.2), longest game 510 (proved: 510)
+   claims through a block 0, at a side 116796
+k=16, look-ahead Staller: 100 games, 6400 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 412 (proved: 371.2), longest game 510 (proved: 510)
+   claims through a block 0, at a side 35606
+k=16, provoking Staller: 30 games, 965 positions, least 5W-14r-9h = 87, least Phi after phase 1 = 1007 (proved: 371.2), longest game 507 (proved: 510)
+   claims through a block 15977, at a side 0
+k=16, mixed Staller: 200 games, 11251 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 559 (proved: 371.2), longest game 506 (proved: 510)
+   claims through a block 38461, at a side 21174
+k=16, beam of width 50: 64 rounds, 3200 positions, least 5W-14r-9h = 1, least Phi after phase 1 = 414 (proved: 371.2)
+   claims through a block 0, at a side 16480

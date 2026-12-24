@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Ellison, Jouve and Stone (2022) for the question and Newton (2026) for the counterexamples."
+title: "Switching checkerboards in one direction: landscapes without pits"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. Conjecture 1 in arXiv version 1 of "Switching checkerboards" by D. Ellison,
+  B. Jouve and L. Stone (2022) gives two conditions for reaching one (0,1)-matrix from another by switches in one direction.
+  Main result: the conditions are sufficient, for every size (also proved in Lean 4). That they are not necessary was known:
+  T. Newton (Zenodo, November and December 2026) has counterexamples, also of size 4 x 5, and the two exceptional pairs of the
+  4 x 4 ring. Our versions were found without knowledge of these deposits, of which we have read only the abstracts.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/switching-checkerboards-one-direction"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/switching-checkerboards-one-direction"
+license: Apache-2.0
+keywords:
+  - (0,1)-matrix
+  - checkerboard switch
+  - interchange
+  - Bruhat order
+  - secondary Bruhat order
+references:
+  - type: article
+    authors:
+      - family-names: Ellison
+        given-names: "D."
+      - family-names: Jouve
+        given-names: "B."
+      - family-names: Stone
+        given-names: "L."
+    title: "Switching checkerboards"
+    year: 2022
+    url: "https://arxiv.org/abs/2212.07706v1"
+  - type: generic
+    authors:
+      - family-names: Newton
+        given-names: Tony
+    title: "The fixed-margin obstruction in directed checkerboard switching: minimal counterexamples and exact classification"
+    date-published: 2026-11-24
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.24486283
+  - type: generic
+    authors:
+      - family-names: Newton
+        given-names: Tony
+    title: "Margin-dependent reachability in directed checkerboard switching: exact classification and all-margin counterexamples"
+    date-published: 2026-12-03
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.24802353
+  - type: generic
+    authors:
+      - family-names: Newton
+        given-names: Tony
+    title: "Margin-dependent reachability in directed checkerboard switching: exact classification, all-margin counterexamples and structural sufficiency"
+    date-published: 2026-12-04
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.24805177

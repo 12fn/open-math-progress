@@ -1,0 +1,2 @@
+(a) orders 2..8, r < 2L, all i, j, n <= 2L + 1: 37674 cases, all c_s = 0 in 25578, no mismatch
+(b) orders 2..10, r < 3L, all e, n <= 4L: 36288 cases, all c_s = 0 in 5940, no mismatch

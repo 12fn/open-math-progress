@@ -1,0 +1,20 @@
+ok   Lemma 8: distances and the graph H_d, d = 3,...,6
+ok   Lemma 10: H_3 has a colouring with 6 colours and 6 pairwise adjacent vertices; H_{d+1} -> H_d for d = 3, 4, 5
+ok   Lemma 11: squares, and faces of dimension 3 with 24, 276, 2024, 9168 simplices and reduced Betti numbers 0, 0, 0
+ok   Lemma 12: Psi on 80 faces; z_0 has 72 simplices
+ok   formula face3: 2250 clauses; renaming tested for 3845 colourings of 8 values
+ok   formula face4: 19233 clauses, 2155 definitions; renaming tested for 86472 colourings of 10 values
+ok   formula h4: 4388 clauses
+ok   certificates verified: h4 365 steps, face3 2664 steps, face4 70456 steps
+ok   control: odd numbers occur when the rule for labels is left out
+ok   Theorem 3 (a): the corners of the pieces
+ok   Section 3: the tables, the corners of the pieces, the 19 points
+ok   weights: 12 copies, 4/7: 6 x 18 = 108 < 120 (27624 cells of centres); 13 copies, 5/9: 7 x 14 = 98 < 104 (53970 cells of centres); 14 copies, 7/13: 8 x 376 = 3008 < 3040 (148134 cells of centres)
+ok   exact covers in dimension 3: 12 copies, 4/7 (5474 cells); 13 copies, 5/9 (11646 cells); 14 copies, 7/13 (35126 cells); 15 copies, 9/17 (628796 cells); 16 copies, 11/21 (1185324 cells); 17 copies, 14/27 (2519316 cells); 18 copies, 1/2 (1016 cells)
+ok   exact covers: 10 copies, 3/5 (3505 cells); 12 copies, 4/7 (9632 cells); 14 copies, 7/13 (61568 cells); 14 copies in dimension 4, 9/13 (628680 cells)
+ok   Section 5: the seven words have covering radius 1; six words are never enough
+ok   Table 2: families for k = 4, 6, 7, 10, 11, 13, 14 with their dimensions, 3000 points each
+ok   covers of the body, random points: d=4 9/13, d=5 13/17, d=6 17/21, d=5 35/46, d=6 45/56, d=7 5/6, d=8 6/7
+ok   Theorem 4: the uncovered point for 300 random choices of the centres
+planted errors noticed: 18 of 18
+ALL TESTS PASS

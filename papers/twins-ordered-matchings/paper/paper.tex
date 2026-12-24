@@ -1,0 +1,465 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\w}[1]{\mathtt{#1}}
+
+\title[Larger twins in ordered uniform matchings]{Larger twins in ordered uniform matchings}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/twins-ordered-matchings}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Take a word in which each of $n$ letters occurs exactly $r$ times. Twins are two disjoint sets of letters such that the two words formed by all their occurrences agree up to renaming the letters. Let $t^{(r)}(n)$ be the size of the largest twins that every such word must contain. Dudek, Grytczuk and Ruci\'nski proved that $t^{(r)}(n)$ is at least of order $n^{3/(5(2^{r-1}-1))}$ and at most of order $n^{2/(r+1)}$, and conjectured that the upper bound is the truth. We show that $t^{(r)}(n)\ge c_r\,n^{3/(3r-1)}$ for every fixed $r\ge3$. For $r=3$ the exponent rises from $1/5$ to $3/8$, and the conjectured value is $1/2$. The proof combines the block method of these authors with the method of Bukh and Rudenko for twins in permutations. A refinement raises the exponent by a further tiny amount, about $9\cdot10^{-5}$ for $r=3$. The constants are very small, and the conjecture remains open.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:results}
+\subsection*{The question} An \emph{ordered $r$-matching} of size $n$ is a partition of $\{1,\dots,rn\}$ into $n$ sets of size $r$, called \emph{edges}. It can be written as a word of length $rn$ in which each of $n$ letters occurs exactly $r$ times. The letter at position $p$ is the name of the edge that contains $p$. \emph{Twins} of size $l$ are two disjoint sets of $l$ letters each such that the following holds. Keep all occurrences of the letters in one set and delete everything else. The two words obtained in this way are equal up to renaming the letters. For example, the word
+\[
+ \w{ABABCADBCCDD}
+\]
+has twins of size two, $\{\w A,\w C\}$ and $\{\w B,\w D\}$. The remaining words are $\w{AACACC}$ and $\w{BBDBDD}$. Let $t^{(r)}(n)$ be the largest $l$ such that every ordered $r$-matching of size $n$ has twins of size $l$.
+
+Andrzej Dudek, Jaros\l aw Grytczuk and Andrzej Ruci\'nski \cite{DGR} introduced this function for $r\ge3$. They proved for every fixed $r\ge2$ that
+\begin{equation}\label{known}
+ \Omega\bigl(n^{\frac{3}{5(2^{r-1}-1)}}\bigr)\ \le\ t^{(r)}(n)\ \le\ O\bigl(n^{\frac2{r+1}}\bigr),
+\end{equation}
+and that almost all ordered $r$-matchings have largest twins of order $n^{2/(r+1)}$. They conjecture that this is also the order of $t^{(r)}(n)$ \cite[Conjecture 8]{DGR} (Conjecture 4.1 in the preprint). For $r=2$ this is equivalent to a conjecture of Gawron \cite{Gawron} on permutations. We improve the lower bound for $r\ge3$.
+
+\begin{theorem}\label{main}
+For every $r\ge3$ there is a constant $c_r>0$ such that for all $n\ge2$
+\[
+ t^{(r)}(n)\ \ge\ c_r\,n^{\frac3{3r-1}} .
+\]
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrrr}
+\toprule
+$r$& lower bound in \eqref{known}& Lemma~\ref{blocks}& Theorem~\ref{main}& upper bound in \eqref{known}\\
+\midrule
+3& $1/5=0.2000$& $1/3=0.3333$& $3/8=0.3750$& $1/2=0.5000$\\
+4& $3/35=0.0857$& $1/4=0.2500$& $3/11=0.2727$& $2/5=0.4000$\\
+5& $1/25=0.0400$& $1/5=0.2000$& $3/14=0.2143$& $1/3=0.3333$\\
+6& $3/155=0.0194$& $1/6=0.1667$& $3/17=0.1765$& $2/7=0.2857$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exponents of $n$. The upper bound is also the conjectured value.}\label{tab:exp}
+\end{table}
+
+\subsection*{What was known, and what is new} \emph{A large part of the improvement follows at once from \cite{DGR}.} In the proof for random matchings the authors cut the vertex set into consecutive blocks and pair edges that meet the same blocks. Pairs that use disjoint sets of blocks form twins. With a different block size and a simple count, this gives the exponent $1/r$ for \emph{every} matching (Lemma~\ref{blocks}). The authors write that ``even increasing the exponent of $n$ in the lower bound [\dots] to the inverse of any polynomial in $r$ will be quite a challenge''. Lemma~\ref{blocks} does this, but it takes only a few lines from their own argument, and we do not count it as a result of this paper.
+
+\emph{For $r=2$ the formula in Theorem~\ref{main} gives $3/5$, and this is known.} It is the theorem of Boris Bukh and Oleksandr Rudenko \cite{BR} for permutations, which the authors of \cite{DGR} carried over to ordered matchings with $r=2$ \cite{DGR22}. That is why we state the theorem for $r\ge3$ only. The proof in \cite{BR} already contains the following steps, translated into our language. Take a stretch of the first vertices of the edges. Form groups of three edges whose second vertices are close. Apply the lemma on three orders of Paul Beame and Dang-Trinh Huynh-Ngoc \cite{BH} (Lemma~\ref{three} below) to these triples. Then delete everything near the second vertices just used, and go on with the next stretch. Also the numbers balance in the same way: about $n^{2/5}$ stretches give about $n^{1/5}$ pairs each.
+
+\emph{What we add for $r\ge3$} is a way to do this when the rest of an edge is not one vertex but a list of $r-1$ vertices. For $r=2$ one can cut the second vertices into ranges that contain exactly three of them. For $r\ge3$ the lists of blocks can be distributed very unevenly, and they cannot be cut again. We treat all scales together, by halving each stretch repeatedly and counting over all levels, in such a way that no logarithm is lost (Lemma~\ref{interval}). A random colouring separates the first, second, \dots, last vertices of the edges. The edges that survive the block method have pairwise different lists of blocks, and we use this several times.
+
+The bound does not follow directly from results on permutations. For the words $\w{AAABBB}$ and $\w{ABABAB}$ all comparisons between vertices of the same rank are the same, but the words are different. The comparisons between different ranks matter too.
+
+\subsection*{A small further gain} Section~\ref{sec:gain} shows that $3/(3r-1)$ is not the limit of the method: for every $r\ge3$ a slightly larger exponent holds (Theorem~\ref{gain}). For $r=3$ it is $1530/4079=3/8+3/32632$, a gain of about $9.2\cdot10^{-5}$. For $r=4$ the gain is about $10^{-13}$. This has no weight as a numerical improvement. We include it because it shows how several pairs can share a block.
+
+\subsection*{How long must the words be?} The constants are tiny. For $r=3$ the main argument starts only when $n$ is larger than about $10^{174}$. The bound $cK$ from the proof exceeds the simple bound of Lemma~\ref{blocks} only from about $n=10^{187}$ on. We made no attempt to improve this.
+
+\subsection*{Very small cases} For $r=3$, words with $12$ or more letters always have twins of size two, and words with $11$ letters need not have them. An example for the second statement is
+\[
+ \w{ABCCDDEFGHIFGHIEJADEFIHGCABBJJKKK}.
+\]
+For the first statement it is enough to consider $12$ letters. Two letters with three copies each can meet in $\frac12\binom63=10$ ways, up to renaming. If there are no twins of size two, any two pairs of letters that meet in the same way share a letter. So the pairs of one kind form a star or a triangle. Suppose that $t$ kinds form triangles and the others stars, and choose a centre for each star. At least $12-(10-t)=t+2$ letters are not chosen, and all pairs of them lie in the $t$ triangles. From $\binom{t+2}2\le3t$ we get $(t-1)(t-2)\le0$, so $t$ is $1$ or $2$. In both cases there is equality. So exactly $t+2$ letters are not chosen, and the triangles contain each pair of them exactly once. This excludes $t=2$, since two triangles on four letters share a pair. For $t=1$ there are three letters that meet pairwise in one way, and for each of the nine other ways $k$ there is a letter $c_k$ that meets these three letters in the way $k$. Moreover $c_j$ and $c_k$ meet in the way $j$ or $k$. \emph{This last case is excluded by a small computer search,} which visits fewer than $400$ partial words (\texttt{check/twelve.py}).
+
+\section{The plan}\label{sec:plan}
+Number the $r$ vertices of each edge from left to right. The number is the \emph{rank} of the vertex. The vertex of rank $1$ is the \emph{head}, and the others form the \emph{tail}. We look for pairs $(e,f)$ of edges, and we put $e$ in one twin and $f$ in the other, rank for rank. We have to make sure that any two vertices on the first side are in the same order as their partners on the second side.
+
+\emph{Blocks.} Cut the vertex set into $K$ consecutive blocks. The \emph{signature} of an edge is the list of the blocks of its $r$ vertices. Suppose that two edges with the same signature form a pair, and that no block is used by two pairs. Then all comparisons are correct, because they are decided by the order of the blocks. So we take such pairs greedily and delete all edges that touch a used block. Either this gives order $K$ pairs, or many edges survive, \emph{with pairwise different signatures}. If $n$ is at least $2K^r$, the second case is impossible, since there are only $K^r$ signatures. This is the exponent $1/r$.
+
+\emph{Larger $K$.} To get more pairs we take $K$ larger, so that $n$ is about $K^{r-1/3}$. Then we must work with the second case. We relax the condition on the heads: the two heads of a pair need not be in the same block. Group the blocks into about $K^{2/3}$ intervals. For each interval we look at the edges with head in this interval. We pair edges \emph{with the same tail blocks}. The tail blocks still decide all comparisons between tails, as long as no tail block is used twice. The order of the heads is no longer decided by blocks and must be arranged by hand.
+
+\emph{One interval.} There are about $K^{r-1}$ edges with head in a given interval, as many as there are lists of $r-1$ tail blocks. Suppose that a positive proportion of the lists occur at least three times. A greedy choice gives order $K$ such lists with disjoint blocks, since each block is contained in at most $K^{r-2}$ lists. Each chosen list comes with three edges, and their heads define three orders of the chosen lists. Two of the three orders agree on a subset of size $K^{1/3}$, by the lemma on three orders. This gives $K^{1/3}$ pairs with the correct order of the heads. All intervals together give $K^{2/3}\cdot K^{1/3}=K$ pairs.
+
+\emph{Two difficulties.} Tail blocks used in one interval cannot be used in later intervals. This costs few edges as long as fewer than a small multiple of $K$ blocks are used. More seriously, a few lists of tail blocks may occur very often, up to $K^{1/3}$ times, and most lists rarely. Then the greedy choice above finds too few disjoint lists. In this case we cut the interval into shorter pieces, at heads: a list that occurs often is still present three times in many of the pieces, and pairs from different pieces have their heads in the correct order automatically. The right number of pieces is not known in advance, and different lists may need different numbers. So we halve the interval again and again and try all levels of this binary tree. A count over the whole tree shows that one level is good enough.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\c/\s in {0/1/black!25,1/2/white,2/1/black!25,3/3/black!8,4/2/white,5/3/black!8}{
+ \fill[\s] (2.5*\i,0) rectangle (2.5*\i+2.5,.7);
+ \foreach \j in {1,2,3} \draw[black!45] (2.5*\i+.625*\j,0)--(2.5*\i+.625*\j,.7);
+ \draw[thick] (2.5*\i,0) rectangle (2.5*\i+2.5,.7);
+ \node at (2.5*\i+1.25,-.3) {\small colour \c};
+}
+\foreach \x/\t in {.2/a,.85/b,1.5/a',2.2/b', 2.72/a,3.0/a',4.55/b,4.83/b', 5.3/c,6.7/c', 8.3/b,8.58/b',9.55/a,9.83/a', 11.4/c',11.72/c, 13.3/c,13.58/c'}
+ \node[anchor=base] at (\x,.24) {$\t$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (0,.85)--(2.5,.85) node[midway,above=5pt]{\small heads of $a,b,a',b'$};
+\draw[decorate,decoration={brace,amplitude=4pt}] (5,.85)--(7.5,.85) node[midway,above=5pt]{\small heads of $c,c'$};
+\end{tikzpicture}
+\caption{The certificate for $r=3$, with three pairs $(a,a')$, $(b,b')$, $(c,c')$. The six thick boxes are intervals, divided into blocks. The heads $a,b$ are in the same order as $a',b'$, although they are not in the same blocks. In the tails each pair uses the same blocks, and different pairs use different blocks. The order of $c$ and $c'$ inside a block does not matter. Intervals of different colours may alternate in any way.}\label{fig}
+\end{figure}
+
+\section{Tools}\label{sec:tools}
+Throughout, $M$ is an ordered $r$-matching of size $n$ with $r\ge3$. The vertices of an edge $e$ are $e_1<\dots<e_r$. The following is just the definition of twins, written with pairs of edges.
+
+\begin{lemma}\label{cert}
+Let $(e^1,f^1),\dots,(e^l,f^l)$ be pairs of edges of $M$, and suppose that these $2l$ edges are distinct. If
+\[
+ e^a_i<e^b_j\iff f^a_i<f^b_j\qquad\text{for all }a,b\in\{1,\dots,l\}\text{ and all ranks }i,j,
+\]
+then $\{e^1,\dots,e^l\}$ and $\{f^1,\dots,f^l\}$ are twins of size $l$.
+\end{lemma}
+\begin{proof}
+The map $e^a_i\mapsto f^a_i$ is then an increasing bijection between the vertex sets. It sends edges to edges.
+\end{proof}
+For $a=b$ the condition always holds.
+
+\subsection*{The block method} For an integer $1\le K\le n$ cut $\{1,\dots,rn\}$ into $K$ consecutive \emph{blocks} whose sizes differ by at most one. Each block has at most $B=\ce{rn/K}\le2rn/K$ vertices. The \emph{signature} of an edge is the list of the blocks of its vertices $e_1,\dots,e_r$. A block may occur several times in it.
+Now perform the following \emph{greedy step} as long as possible: choose two of the remaining edges with the same signature, record them as a pair, and delete all remaining edges that have a vertex in one of the blocks of this signature.
+
+\begin{lemma}\label{blocks}
+\textup{(1)} The recorded pairs form twins. If at least $n/2$ edges have been deleted, there are at least $K/(4r^2)$ pairs. The edges that are never deleted have pairwise different signatures.
+
+\textup{(2)} For $n\ge2$ we have $t^{(r)}(n)\ge\fl{(n/2)^{1/r}}/(4r^2)$.
+\end{lemma}
+This is the certificate from the proof of \cite[Theorem 1]{DGR}, pp.~381--382. There it is applied to a random matching, with signatures consisting of $r$ different blocks.
+\begin{proof}
+(1) Different pairs use disjoint sets of blocks. So two vertices from different pairs are in different blocks. Their order is the order of the blocks, and this is the same on both sides, because the two edges of a pair have the same signature. By Lemma~\ref{cert} we have twins. One step deletes at most $rB$ edges, as each vertex is in only one edge. So at least $n/2$ deletions need at least $n/(2rB)\ge K/(4r^2)$ steps. The last statement holds because the procedure has stopped.
+
+(2) Let $K=\fl{(n/2)^{1/r}}\ge1$. At most $K^r\le n/2$ edges have pairwise different signatures, so at least $n/2$ edges are deleted, and (1) applies.
+\end{proof}
+
+\subsection*{Three orders} The next lemma is due to Beame and Huynh-Ngoc \cite[Lemma 5.9]{BH}. Bukh and Zhou \cite{BZ} and Bukh and Rudenko \cite{BR} used it for twins.
+\begin{lemma}[\cite{BH}]\label{three}
+Let three linear orders on a set $S$ of $s\ge1$ objects be given. Then two of them agree on some subset of $S$ with at least $s^{1/3}$ objects.
+\end{lemma}
+\begin{proof}
+For an object $x$ and two of the orders, consider the subsets of $S$ on which these two orders agree and in which $x$ is the last object. Let $h(x)$ be the largest size of such a subset. This gives a vector of three numbers for each $x$. Let $x\ne y$. Among the three orders there are two in which $x$ and $y$ are in the same order, say $x$ before $y$. Each subset for $x$ and these two orders can be extended by $y$, so the corresponding number is larger for $y$ than for $x$. Hence the $s$ vectors are pairwise different. If all their entries were smaller than $s^{1/3}$, there would be fewer than $s$ of them.
+\end{proof}
+
+\subsection*{Selections} Suppose that the blocks are fixed. Let $\mathcal L$ be a set of edges in which the \emph{ranks are separated}: no block contains two vertices of different ranks from edges in $\mathcal L$. The \emph{tail signature} of an edge $e$ is the list of the $r-1$ blocks that contain $e_2,\dots,e_r$. These are the \emph{tail blocks} of $e$. We call a set of pairs of edges in $\mathcal L$, with all edges distinct, a \emph{selection} if the following three conditions hold.
+\begin{itemize}
+\item[(S1)] The two edges of each pair have the same tail signature.
+\item[(S2)] The heads are in the same order on both sides: for pairs $(e,f)$ and $(e',f')$ we have $e_1<e'_1$ if and only if $f_1<f'_1$.
+\item[(S3)] The same holds inside each tail block: if $e_j$ and $e'_j$ with $j\ge2$ are in one block, then $e_j<e'_j$ if and only if $f_j<f'_j$.
+\end{itemize}
+In the proof of Theorem~\ref{main} each tail block will be used by only one pair, and then (S3) is empty. The general form is needed in Section~\ref{sec:gain}. We note a fact that we use twice.
+
+\begin{equation}\label{union}
+\parbox{.86\textwidth}{\emph{Let selections $\sigma_1,\sigma_2,\dots$ be given such that all heads in $\sigma_i$ are to the left of all heads in $\sigma_j$ for $i<j$, and such that no tail block is used in two of them. Then their union is a selection.}}
+\end{equation}
+
+\smallskip\noindent
+Let $m\ge3$ be an integer, $0\le\gamma\le1/8$ and $C\ge1$. We call the triple $(m,\gamma,C)$ \emph{admissible} for $r$ if the following is true for all $M$, all $K$ and all $\mathcal L$ as above. For any $f$ tail signatures that occur at least $m$ times each in $\mathcal L$, there is a selection of $l$ pairs of edges of $\mathcal L$ with these tail signatures, where
+\begin{equation}\label{sel}
+ l^3\ \ge\ \frac f{C\,K^{r-2-\gamma}} .
+\end{equation}
+
+\begin{lemma}\label{basic}
+The triple $(3,0,r-1)$ is admissible. In the selections that prove this, each tail block is used by at most one pair.
+\end{lemma}
+\begin{proof}
+Let $f\ge1$. Choose a maximal family of the given tail signatures such that no two of them have a block in common, and let $g$ be its size. By maximality each of the $f$ signatures shares a block with a member of the family. Since the ranks are separated, a block can occur only at one place of a tail signature. So at most $K^{r-2}$ tail signatures contain a given block. The family uses $(r-1)g$ blocks, and therefore $f\le(r-1)g\,K^{r-2}$.
+
+For each member of the family choose three edges with this tail signature and call them the first, second and third edge, in any order. The heads of the first edges define a linear order on the family. So do the heads of the second edges and those of the third edges. By Lemma~\ref{three} two of these orders agree on at least $g^{1/3}$ members. For each of these members take the pair formed by the two corresponding edges. Then (S1) and (S2) hold, and (S3) is empty. The number $l$ of pairs satisfies $l^3\ge g\ge f/((r-1)K^{r-2})$.
+\end{proof}
+
+\section{\texorpdfstring{Proof of Theorem~\ref{main}}{Proof of Theorem 1}}\label{sec:proof}
+We prove a little more, so that Section~\ref{sec:gain} needs only a better triple in place of $(3,0,r-1)$.
+
+\begin{proposition}\label{engine}
+Let $(m,\gamma,C)$ be admissible for $r\ge3$, and put $\eta=(1+\gamma)/3$. There is a constant $c'>0$ that depends only on $r$, $m$ and $C$ such that $t^{(r)}(n)\ge c'\,n^{1/(r-\eta)}$ for all $n\ge2$.
+\end{proposition}
+With Lemma~\ref{basic} we get $\eta=1/3$ and the exponent $1/(r-\frac13)=3/(3r-1)$ of Theorem~\ref{main}. \emph{On a first reading put $m=3$, $\gamma=0$, $\eta=1/3$ and $C=r-1$ throughout.} In general $\frac13\le\eta\le\frac38$. We use this as
+\begin{equation}\label{eta}
+ 1-\eta\ge\tfrac58,\qquad 1-2\eta\ge\tfrac14 .
+\end{equation}
+
+\subsection*{The parameters} Let
+\[
+ K=\fl{n^{1/(r-\eta)}},\qquad\text{so that}\qquad K\le n,\quad K^{r-\eta}\le n .
+\]
+The constants are
+\begin{equation}\label{const}
+ \alpha=\frac1{3r^r},\qquad \delta=\frac\alpha{16m},\qquad K_0=\Bigl(\frac{4096\,r^2}\delta\Bigr)^8,\qquad c=\frac{\alpha\,\delta}{768\,r\,m\,C^{1/3}} .
+\end{equation}
+Table~\ref{tab:par} lists the sizes that will occur. The proof has five steps.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llll}
+\toprule
+quantity& notation& order& for $r=3$\\
+\midrule
+blocks, and pairs in the end& $K$& $K$& $n^{3/8}$\\
+vertices in a block& $\le B$& $K^{r-4/3}$& $n^{5/8}$\\
+intervals& $Q$& $K^{2/3}$& $n^{1/4}$\\
+blocks in an interval& $\le H$& $K^{1/3}$& $n^{1/8}$\\
+edges with head in an interval& $\le HB$& $K^{r-1}$& $n^{3/4}$\\
+possible tail signatures& $\le K^{r-1}$& $K^{r-1}$& $n^{3/4}$\\
+pairs from one interval& & $K^{1/3}$& $n^{1/8}$\\
+edges of one interval that meet a given tail block& $\le HK^{r-2}$& $K^{r-5/3}$& $n^{1/2}$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Sizes in the proof of Theorem~\ref{main}, up to constant factors, for $\gamma=0$ and $\eta=\frac13$. Here $n\approx K^{r-1/3}$. In general $\frac13$ is to be replaced by $\eta$.}\label{tab:par}
+\end{table}
+
+We show that there are twins of size at least $cK$ if $K\ge K_0$. This suffices. Indeed, since $K\ge1$ we have $n^{1/(r-\eta)}<K+1\le2K$. So $cK\ge\frac c2n^{1/(r-\eta)}$ if $K\ge K_0$. If $K<K_0$, one pair is enough, since $n\ge2$ and $n^{1/(r-\eta)}/(2K_0)<1$. So the proposition holds with $c'=\frac12\min(c,1/K_0)$. From now on let $K\ge K_0$. We shall use this in the form
+\begin{equation}\label{K0}
+ K^{1/8}\ \ge\ 4096\,r^2/\delta .
+\end{equation}
+
+\subsection*{Step 1. Different signatures} Apply the greedy procedure of Section~\ref{sec:tools} with this $K$. If at least $n/2$ edges are deleted, Lemma~\ref{blocks} gives $K/(4r^2)\ge cK$ pairs, and we are done. Otherwise we forget the recorded pairs and keep the more than $n/2$ edges that remain. \emph{Their signatures are pairwise different.}
+
+\subsection*{Step 2. Intervals} Let $Q=\fl{\delta K^{1-\eta}}$. Group the blocks into $Q$ consecutive \emph{intervals} whose numbers of blocks differ by at most one. By \eqref{eta} and \eqref{K0} we have $\delta K^{1-\eta}\ge2$. Hence $Q\ge\frac12\delta K^{1-\eta}$, and each interval has at most
+\[
+ H=\ce{K/Q}\ \le\ \frac{2K^\eta}\delta+1\ \le\ \frac{3K^\eta}\delta
+\]
+blocks. We discard all edges that have two vertices in one interval. For two given ranks $i<j$, an edge with $e_i$ and $e_j$ in the same interval is determined by its signature. There are at most $K^{r-1}$ choices for the blocks of the vertices other than $e_j$, and then at most $H$ for the block of $e_j$. So we discard at most
+\begin{equation}\label{loss1}
+ \binom r2K^{r-1}H\ \le\ \frac{3r^2}{2\delta}\,K^{r-1+\eta}\ =\ \frac{3r^2}{2\delta}\,K^{2\eta-1}\,K^{r-\eta}\ \le\ \frac{3r^2}{2\delta}\,K^{-1/4}\,n\ \le\ \frac n6
+\end{equation}
+edges, by \eqref{eta} and \eqref{K0}. More than $n/3$ edges remain.
+
+\subsection*{Step 3. Colours} Colour each interval with one of the colours $1,\dots,r$, independently and uniformly. Call an edge \emph{good} if its vertex of rank $j$ is in an interval of colour $j$ for every $j$. The $r$ vertices of a remaining edge are in $r$ different intervals. So the edge is good with probability $r^{-r}$. The expected number of good edges is more than $r^{-r}n/3=\alpha n$, and we fix a colouring with at least $\alpha n$ good edges. The intervals of colour $1$ are called \emph{head intervals}.
+
+In the set of good edges the ranks are separated, since each block has only one colour. Selections of good edges lead to twins:
+\begin{equation}\label{assembly}
+\parbox{.86\textwidth}{\emph{If in a selection of good edges the two heads of each pair are in the same interval, then the selection gives twins.}}
+\end{equation}
+To see this, we check the condition of Lemma~\ref{cert} for pairs $(e,f)$, $(e',f')$ and ranks $i,j$. By assumption and by (S1), each vertex is in the same interval as its partner. If $i\ne j$, then $e_i$ and $e'_j$ are in intervals of different colours. These two intervals are different, and they decide the order on both sides. If $i=j=1$, use (S2). If $i=j\ge2$ and $e_i$, $e'_i$ are in different blocks, the blocks decide the order on both sides by (S1). If they are in the same block, use (S3).
+
+\subsection*{Step 4. One head interval} This is the main step.
+\begin{lemma}\label{interval}
+Let $\mathcal L$ be a set of $E\ge2mK^{r-1}$ good edges with heads in one head interval. Then there is a selection of at least $K^\eta/(64\,m\,C^{1/3})$ pairs of edges of $\mathcal L$.
+\end{lemma}
+\begin{proof}
+\emph{The tree.} Write the edges of $\mathcal L$ as a list, ordered by their heads. Cut the list into two consecutive halves whose lengths differ by at most one. Cut each half in the same way, and so on, until the parts have length one. This gives a binary tree of lists. Its root is $\mathcal L$, and the lists at the same depth are disjoint. A list at depth $d$ has at most $\ce{E/2^d}$ entries, and the depth is at most $\ce{\log_2E}$.
+
+For a node $v$ of the tree let $F_v$ be the set of tail signatures that occur at least $m$ times in the list at $v$. We claim that
+\begin{equation}\label{tree}
+ \sum_v|F_v|\ \ge\ \frac E{m-1}-K^{r-1}\ \ge\ \frac E{2m} .
+\end{equation}
+Consider one tail signature, with $s$ occurrences in $\mathcal L$, and let $z$ be the number of nodes with at least $m$ occurrences. We show that $z\ge\frac s{m-1}-1$. This is clear for $s<m$. If $s\ge m$, these $z$ nodes contain the root, and with a node also its parent. So they form a connected part of the tree. Each of them has a list with more than one entry and hence two children. Add the children to this part. The result is a binary tree with $z$ inner nodes and $z+1$ leaves. The leaves partition the $s$ occurrences, and each has at most $m-1$ of them. So $s\le(m-1)(z+1)$. Now sum over the at most $K^{r-1}$ tail signatures. This gives the first inequality in \eqref{tree}. The second follows from $K^{r-1}\le E/(2m)$ and $\frac1{m-1}\ge\frac1m$.
+
+\emph{One trial for each depth.} Fix a depth $d$. We visit the nodes of depth $d$ from left to right, and we reserve tail blocks on the way. At the beginning no block is reserved. At a node $v$, remove from $F_v$ all tail signatures that contain a reserved block, and let $f_v$ be the number of those that are left. Since $(m,\gamma,C)$ is admissible, there is a selection of edges of the list at $v$, with these tail signatures only, that has $l_v$ pairs, where
+\begin{equation}\label{lv}
+ l_v^3\ \ge\ \frac{f_v}{C\,K^{r-2-\gamma}} .
+\end{equation}
+Then reserve all tail blocks of these $l_v$ pairs. By \eqref{union} the pairs from all nodes of depth $d$ together form a selection. Let $T$ be the largest number of pairs obtained for any depth. If $T\ge K^\eta$, the lemma is proved. So let $T<K^\eta$.
+
+\emph{Few signatures are removed.} In one trial at most $(r-1)T\le rT$ blocks are reserved. How many edges of $\mathcal L$ contain a given tail block? The colour of the block determines the rank of the vertex. The head can be in at most $H$ blocks, and each of the other $r-2$ vertices in at most $K$ blocks. Since \emph{the full signatures are different}, there are at most $HK^{r-2}$ such edges. If a tail signature is removed at $v$, then the list at $v$ contains an edge with this signature, and this edge contains a reserved block. For different removed signatures and for different nodes of the same depth these edges are different. So at most $rT\,HK^{r-2}$ tail signatures are removed at one depth. Since also $E\le K^r$, the number of depths is at most $2+\log_2E\le2+r\log_2K\le16\,r\,K^{1/8}$. In the last step we used $\ln x\le x$ for $x=K^{1/8}$. In total at most
+\begin{equation}\label{loss2}
+ 16rK^{1/8}\cdot rK^\eta\cdot\frac{3K^\eta}\delta\,K^{r-2}\ =\ \frac{48r^2}\delta\,K^{2\eta-1+1/8}\,K^{r-1}\ \le\ \frac{48r^2}\delta\,K^{-1/8}K^{r-1}\ \le\ \frac{K^{r-1}}2\ \le\ \frac E{4m}
+\end{equation}
+tail signatures are removed at all nodes, by \eqref{eta} and \eqref{K0}. With \eqref{tree} this gives
+\begin{equation}\label{left}
+ \sum_vf_v\ \ge\ \frac E{4m} .
+\end{equation}
+
+\emph{The sum over all depths.} For $d\le\ce{\log_2E}$ we have $E/2^d>\frac12$. So a node of depth $d$ has at most $\ce{E/2^d}\le3E/2^d$ entries, and in particular $f_v\le3E/2^d$. We use this bound for the factor $f_v^{2/3}$ in $f_v=f_v^{2/3}f_v^{1/3}$, and \eqref{lv} for the factor $f_v^{1/3}$. At each depth the numbers $l_v$ add up to at most $T$. Hence
+\begin{align*}
+ \frac E{4m}\ \le\ \sum_{d\ge0}\ \sum_{v\text{ of depth }d}f_v
+ &\ \le\ \sum_{d\ge0}\Bigl(\frac{3E}{2^d}\Bigr)^{2/3}\bigl(C\,K^{r-2-\gamma}\bigr)^{1/3}\,T\\
+ &\ \le\ 9\,E^{2/3}\bigl(C\,K^{r-2-\gamma}\bigr)^{1/3}\,T .
+\end{align*}
+The factors $2^{-2d/3}$ form a geometric series with sum less than $3$, and $3^{2/3}<3$. \emph{This is why the number of depths does not enter.} We solve for $T$ and use $E\ge2mK^{r-1}$, $1+\gamma=3\eta$ and $(2m)^{1/3}\ge1$:
+\[
+ T\ \ge\ \frac1{36\,m\,C^{1/3}}\Bigl(\frac E{K^{r-2-\gamma}}\Bigr)^{1/3}\ \ge\ \frac{(2m\,K^{1+\gamma})^{1/3}}{36\,m\,C^{1/3}}\ \ge\ \frac{K^\eta}{64\,m\,C^{1/3}} .\qedhere
+\]
+\end{proof}
+
+\subsection*{Step 5. All head intervals} We visit the head intervals from left to right. At the beginning no tail block is forbidden. At each head interval let $\mathcal L$ be the set of good edges with head in this interval that contain no forbidden tail block. If $|\mathcal L|<2mK^{r-1}$, we \emph{skip} the interval. Otherwise we apply Lemma~\ref{interval}, keep the selection, and forbid all its tail blocks from now on. (The blocks that were reserved in other trials become free again.) By \eqref{union} all these selections together form one selection, and by \eqref{assembly} it gives twins. Let $M_0$ be their size. We have to show $M_0\ge cK$.
+
+If $M_0\ge\alpha K/(16r^2)$, we are done, since $c$ is smaller than $\alpha/(16r^2)$. So let $M_0<\alpha K/(16r^2)$. There are at least $\alpha n$ good edges, and each has its head in exactly one head interval. We count those that are lost.
+\begin{itemize}
+\item At most $rM_0$ tail blocks are ever forbidden. A block has at most $B\le2rn/K$ vertices and so meets at most $B$ edges. So at most $rM_0B\le\alpha n/8$ good edges contain a forbidden block when their head interval is visited.
+\item There are at most $Q$ skipped intervals. Each has fewer than $2mK^{r-1}$ edges in $\mathcal L$. Together these are at most $2mQK^{r-1}\le2m\delta K^{r-\eta}\le2m\delta n=\alpha n/8$ edges.
+\end{itemize}
+So at least $\alpha n/2$ good edges are in the sets $\mathcal L$ of the intervals that are not skipped. One interval has at most $HB\le\frac{3K^\eta}\delta\cdot\frac{2rn}K$ vertices, and so $\mathcal L$ has at most $6rnK^{\eta-1}/\delta$ edges. Hence there are at least
+\[
+ \frac{\alpha n}2\cdot\frac{\delta K^{1-\eta}}{6rn}\ =\ \frac{\alpha\delta}{12r}\,K^{1-\eta}
+\]
+such intervals. Each contributes at least $K^\eta/(64mC^{1/3})$ pairs, and therefore
+\[
+ M_0\ \ge\ \frac{\alpha\delta}{12r}\cdot\frac1{64\,m\,C^{1/3}}\,K\ =\ cK .
+\]
+This proves Proposition~\ref{engine} and Theorem~\ref{main}.\qed
+
+\subsection*{Why the tree?} Without the tree, one would apply \eqref{sel} only to the whole list $\mathcal L$. At least a positive proportion of its edges have tail signatures that occur at least three times. But one tail signature can occur $H$ times, so that we can guarantee only about $K^{r-1}/H\approx K^{r-1-\eta}$ such signatures. Then \eqref{sel} with $\gamma=0$ gives about $K^{(1-\eta)/3}$ pairs instead of $K^{1/3}$. We would have to take $\eta=\frac14$, and the exponent would be only $4/(4r-1)$, which is $4/11$ for $r=3$.
+
+\section{A slightly larger exponent}\label{sec:gain}
+In Lemma~\ref{basic} each tail block is used by only one pair. This is wasteful, but if several pairs share a tail block, condition (S3) must be satisfied. We now start with many edges for each tail signature instead of three. Then the freedom in the choice of the two edges can be used to control the orders in the tail blocks as well. The gain is tiny.
+
+\begin{theorem}\label{gain}
+For $r\ge3$ let $P$ be the integer defined in \eqref{P}. For fixed $r$ and all $n\ge2$
+\[
+ t^{(r)}(n)=\Omega_r\Bigl(n^{\frac3{3r-1-(r-2)/P}}\Bigr).
+\]
+For $r=3$ we have $P=510$, and the exponent is $1530/4079=\frac38+\frac3{32632}$.
+\end{theorem}
+The gain over Theorem~\ref{main} is about $9.2\cdot10^{-5}$ for $r=3$, about $10^{-13}$ for $r=4$ and about $10^{-32}$ for $r=5$. For $r=3$ the constants of the two theorems, as they come out of the proofs, are such that Theorem~\ref{gain} gives more only when $n$ has more than $30\,000$ digits.
+
+\subsection*{Several orders} The next lemma has the same proof as Lemma~\ref{three}. For the family of all $u$-element subsets of $2u-1$ indices it is Theorem 24 of Bukh and Zhou \cite{BZ}, who prove it in this way. Dudek, Grytczuk and Ruci\'nski used it for more than two twins in a permutation \cite[Lemma 2.1]{DGRmulti}.
+
+\begin{lemma}\label{orders}
+Let $\mathcal F$ be a family of $q$ subsets of $\{1,\dots,u\}$ such that, whenever the indices $1,\dots,u$ are coloured with two colours, some member of $\mathcal F$ has only one colour. Let $u$ linear orders on a set $S$ of $s\ge1$ objects be given. Then there are a member $I$ of $\mathcal F$ and at least $s^{1/q}$ objects on which all orders with index in $I$ agree.
+\end{lemma}
+\begin{proof}
+For $x\in S$ and $I\in\mathcal F$ let $h_I(x)$ be the largest size of a subset of $S$ on which the orders with index in $I$ agree and in which $x$ is the last object. Let $x\ne y$. Colour each index by the order in which $x$ and $y$ appear there. For a member $I$ with only one colour, $h_I(x)\ne h_I(y)$, as in Lemma~\ref{three}. So the vectors $(h_I(x))_{I\in\mathcal F}$ are different for different $x$, and some entry is at least $s^{1/q}$.
+\end{proof}
+
+We use the following families with $u'\to u$ meaning subsets of size $u$ of $u'$ indices.
+\begin{itemize}
+\item $2u-1\to u$: all $q=\binom{2u-1}u$ subsets of size $u$. One of the two colours occurs at least $u$ times.
+\item $17\to5$: a family of $q=51$ subsets. This is a construction of Harvey Abbott and Denis Hanson \cite{AH}, which we take from \cite[Section 2]{MPS}. The next lemma describes it.
+\end{itemize}
+
+\begin{lemma}[\cite{AH}]\label{fano}
+There is a family of $51$ subsets of size five of a set with $17$ points such that for every colouring with two colours some member has only one colour.
+\end{lemma}
+\begin{proof}
+Take the seven points and seven lines of the Fano plane, and ten more points in five pairs $\{x_i,y_i\}$. The family consists of the $35$ unions of a line and a pair, and of the $16$ sets that contain one point from each pair, with an even number of points $y_i$.
+
+Colour the points red and blue. If no line had only one colour, each line would contain exactly one pair of points with equal colours. As each pair of points is on exactly one line, there would be seven such pairs in total. But with $a$ red and $7-a$ blue points there are $\binom a2+\binom{7-a}2\ge9$ of them. So some line has only one colour, say red. If one of the five pairs is red, we have a red member. Otherwise each pair has a blue point. If some pair is blue on both points, we choose one blue point from each pair, and we can choose the parity of the number of points $y_i$ by the choice in this pair. So there is a blue member. In the remaining case each pair has one red and one blue point. Then the five red points and the five blue points together contain all five $y_i$. So exactly one of the two sets has an even number of them, and it is a member.
+\end{proof}
+
+\subsection*{The numbers} Let $b=r-1\ge2$ be the number of tail ranks. Define $u_0>u_1>\dots>u_b$ by
+\[
+ u_b=3,\qquad u_{b-1}=5,\qquad u_{b-2}=17,\qquad u_{i-1}=2u_i-1\quad(1\le i\le b-2).
+\]
+For each $i=1,\dots,b$ take the family above for $u_{i-1}\to u_i$, and let $q_i$ be its size. So $q_b=\binom53=10$, $q_{b-1}=51$, and $q_i=\binom{2u_i-1}{u_i}$ for $i\le b-2$. Put
+\begin{equation}\label{P}
+ P=q_1q_2\cdots q_b,\qquad m=u_0,\qquad\gamma=\frac{r-2}P,\qquad C=(4b)^b\,P .
+\end{equation}
+For $r=3$ this means $17\to5\to3$, $m=17$ and $P=51\cdot10=510$. Since each $q_i$ is at least $2$, we have $P\ge510\cdot2^{r-3}\ge510(r-2)$ and hence $\gamma\le1/510$.
+
+\begin{lemma}\label{strong}
+The triple $(m,\gamma,C)$ in \eqref{P} is admissible for $r$.
+\end{lemma}
+Then $3(r-\eta)=3r-1-\gamma$ with $\eta=(1+\gamma)/3$, and Proposition~\ref{engine} proves Theorem~\ref{gain}.
+
+\begin{proof}
+Let $f\ge1$ tail signatures be given that occur at least $m$ times each in $\mathcal L$. For each of them choose $m=u_0$ edges with this tail signature and give them the indices $1,\dots,u_0$. Tail position $i$ means rank $i+1$. A \emph{block of class $i$} is a block at tail position $i$. For a set of tail signatures, the \emph{degree} of a block is the number of signatures in the set that contain it. We thin out the set of signatures and the set of indices in $b$ steps. Let
+\[
+ D_0=K^{r-2},\qquad D_i=2D_{i-1}^{1/q_i}\quad(i=1,\dots,b).
+\]
+Then $D_i\ge2$ for $i\ge1$. After step $i$ we shall have a set of $N_i$ tail signatures and a set of $u_i$ indices with these properties.
+\begin{itemize}
+\item[(a)] All blocks of the classes $i+1,\dots,b$ have degree at most $D_i$.
+\item[(b)] Let $\beta$ be a block of one of the classes $1,\dots,i$. Each remaining index orders the remaining signatures that contain $\beta$, by the vertices of its edges in $\beta$. \emph{These orders are the same for all remaining indices.}
+\item[(c)] $N_i\ \ge\ N_{i-1}\,\dfrac{D_i}{4b\,q_i\,D_{i-1}}$ if $i\ge1$.
+\end{itemize}
+At the beginning, for $i=0$ and $N_0=f$, property (b) is empty and (a) holds, since a block is contained in at most $K^{r-2}$ tail signatures.
+
+\emph{Step $i$.} Write $N=N_{i-1}$, $D=D_{i-1}$ and $q=q_i$. We build a new set of signatures, which is empty at first. Take the blocks of class $i$ one after another. Let $\beta$ be the current block. From the signatures that contain $\beta$ we first discard those that contain a \emph{full} block. A block of one of the classes $i+1,\dots,b$ is full if its degree in the new set is already at least $D_i/2$. Let $d$ signatures be left. If $d\ge1$, each of the $u_{i-1}$ indices orders them by the vertices in $\beta$. By Lemma~\ref{orders} there are $u_i$ indices and at least $d^{1/q}$ of the $d$ signatures for which these orders agree. We put exactly $\fl{d^{1/q}}$ of these signatures in the new set, and we call them a \emph{batch}. We label the batch with the set of $u_i$ indices.
+
+Property (a) holds for the new set: a batch has at most $d^{1/q}\le D^{1/q}=D_i/2$ signatures, by (a) for $i-1$. Before the batch is added, the blocks of later classes in its signatures have degree less than $D_i/2$.
+
+The new set is not too small. Let $S$ be its size. Since $1\le d\le D$, the size of a batch is
+\[
+ \fl{d^{1/q}}\ \ge\ \tfrac12\,d\cdot d^{1/q-1}\ \ge\ \tfrac12\,d\,D^{1/q-1}\ =\ \frac{D_i}{4D}\,d .
+\]
+So the numbers $d$ add up to at most $4DS/D_i$. The discarded signatures contain a full block. In each of the $b-i$ later classes the degrees in the new set add up to $S$, so at most $2S/D_i$ blocks of the class become full. Each of them is contained in at most $D$ of the $N$ signatures. Together we have
+\begin{equation}\label{count}
+ N\ \le\ \bigl(4+2(b-i)\bigr)\frac{DS}{D_i}\ \le\ 4b\,\frac{DS}{D_i} .
+\end{equation}
+
+At most $q$ different labels occur. We keep only the signatures from batches with the most frequent label, at least $S/q$ of them, and only the $u_i$ indices in this label. Property (a) remains true, and (c) follows from \eqref{count}. For the blocks of the classes $1,\dots,i-1$, property (b) is inherited. For a block $\beta$ of class $i$ all remaining signatures that contain $\beta$ come from one batch, and its label is the set of remaining indices. So (b) holds here too.
+
+\emph{The end.} After step $b$ the number of signatures is, by (c),
+\[
+ N_b\ \ge\ f\prod_{i=1}^b\frac{D_i}{4b\,q_i\,D_{i-1}}\ =\ \frac{f\,D_b}{(4b)^bP\,D_0}\ \ge\ \frac{f\,K^\gamma}{C\,K^{r-2}} .
+\]
+For the last inequality note that $D_i\ge D_{i-1}^{1/q_i}$ for each $i$, and hence $D_b\ge D_0^{1/P}=K^{(r-2)/P}=K^\gamma$. There are three indices left. They give three orders of the remaining signatures by the heads. By Lemma~\ref{three} two of these indices agree on $l\ge N_b^{1/3}$ signatures. For each of these signatures take the two edges with these two indices as a pair. We have (S1) by definition, (S2) by the choice of the $l$ signatures, and (S3) by (b) for $i=b$. Finally $l^3\ge f/(CK^{r-2-\gamma})$.
+\end{proof}
+
+\section{What blocks this method}\label{sec:limits}
+The conjecture says that the exponent is $2/(r+1)$. In the form $1/(r-\eta)$ this means $\eta=(r-1)/2$, for example $\eta=1$ for $r=3$. We are far from that, for several reasons.
+\begin{itemize}
+\item \emph{The cube root for the heads.} Let $r=3$. Suppose that condition (S3) could be satisfied for free, so that no tail signature had to be thrown away. Then a list could have order $K^2$ usable signatures, and Lemma~\ref{three}, applied to the heads, would give $K^{2/3}$ pairs from one interval. In Step 5 each pair may use up its own tail blocks, so that we cannot count on more than order $K$ pairs in total. If we keep this, the best choice is $\eta=2/3$, and the exponent is $3/7$, still less than $1/2$. To get further, one would also have to use the same few tail blocks for many pairs.
+\item \emph{Lemma~\ref{three} cannot be improved for arbitrary orders.} On the $h^3$ triples of numbers from $\{1,\dots,h\}$ take the three lexicographic orders in which the coordinates are read with the signs $(+,+,-)$, $(+,-,+)$ and $(-,+,+)$. Consider two of these orders. There is just one coordinate that both read with the same sign, and along any sequence on which the two orders agree this coordinate increases strictly. So the length is at most $h$. More than three occurrences do not help either: Bukh and Zhou \cite{BZ}, improving a construction of Beame, Blais and Huynh-Ngoc \cite{BBH}, constructed families of $s^{1/3}$ orders of $s$ objects in which any two agree on at most $O(s^{1/3})$ objects. An improvement would have to use that the orders come from a matching, or to choose the edges in another way.
+\item \emph{The two losses.} The estimates \eqref{loss1} and \eqref{loss2} both contain the factor $K^{2\eta-1}$. They say nothing if $\eta\ge\frac12$. As they stand, they would limit the exponent to less than $2/(2r-1)$, which is $2/5$ for $r=3$. So the number $3/7$ above is only a heuristic count.
+\end{itemize}
+These are limits of the present argument. They are no evidence against the conjecture.
+
+\section{How it was checked}\label{sec:check}
+The proofs of all theorems and lemmas are by hand. Nothing has been checked in Lean or another proof assistant, and no human expert has reviewed the paper. \emph{One AI referee} checked the notes on which this paper is based, line by line and with separate programs, and found no mathematical error. Its corrections concern credit, scope and wording, and they are made here. The present text was written anew after that. \emph{A second AI referee} checked it line by line, again with separate programs, and found no error in the proofs of the theorems. Its corrections are made here. The least number of letters in Section~\ref{sec:results} was also found in this check.
+
+The programs in the repository test single steps. They prove nothing about large $n$.
+\begin{itemize}
+\item \emph{Orders.} Lemma~\ref{three} for all triples of orders on up to five objects, Lemma~\ref{orders} for all five orders on three objects, Lemma~\ref{fano} for all $2^{17}$ colourings, and the lexicographic example for $h\le6$.
+\item \emph{The block method.} Lemma~\ref{blocks} for every $K$ on all $21\,500$ words, up to renaming, with $r=3$, $n=2,3,4$ or $r=4$, $n=2,3$, and on random words.
+\item \emph{The tree.} The inequality \eqref{tree} for all lists with two tail signatures up to length $14$, and with three up to length $9$, together with the count of removed signatures.
+\item \emph{The whole procedure of Section~\ref{sec:proof}} on words with one letter for every choice of $r$ blocks, with $r=3$ and $n=14\,190$ or $34\,220$, and with $r=4$ and $n=4845$, $10\,626$ or $20\,475$. The constants are replaced by small ones. In these words all signatures are different, so that the block method finds nothing. The twins found have size $3$ to $20$, and they were verified in the word itself. In random words of this size the block method deletes almost all edges, so that they do not test the later steps.
+\item \emph{Lemma~\ref{strong}.} The degree caps for all sets of signatures in two small grids. The complete selection $17\to5\to3$ on small examples, partly with smaller roots in place of $q_i$. The true roots select single signatures in all sizes that can be computed.
+\item \emph{Twelve letters.} The search in Section~\ref{sec:results}. This statement alone depends on a program. A second method (a SAT solver on the whole question for $12$ letters, not included in the repository) also found no word without twins of size two.
+\item \emph{Numbers.} All conditions on $K_0$ for $r=3,\dots,8$ and for both triples $(m,\gamma,C)$.
+\end{itemize}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr}
+\toprule
+letters $n$& words up to renaming& largest twins have size 1& largest twins have size 2\\
+\midrule
+2& 10& 10& 0\\
+3& 280& 280& 0\\
+4& 15\,400& 11\,538& 3\,862\\
+5& 1\,401\,400& 402\,146& 999\,254\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Largest twins in all words with three copies of each of $n$ letters. Two different programs agree on the third column.}\label{tab:small}
+\end{table}
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+We searched on 22 December 2026, during the work and then in a separate audit by another AI session. The searches covered arXiv, DataCite, Zenodo, zbMATH Open, Semantic Scholar, OpenCitations, OEIS, MathOverflow, pages of the authors, and public lists and repositories of open problems and of AI-assisted results. \emph{We found no public proof or claim of the exponents of Theorems~\ref{main} and~\ref{gain} for any $r\ge3$, and no statement of the exponent $1/r$ for all matchings.} These are the closest works.
+\begin{itemize}
+\item Dudek, Grytczuk and Ruci\'nski \cite{DGR}: the question, the conjecture, both bounds in \eqref{known}, the random case and the block certificate. The question appears again as Problem 4.6 in \cite{DGRes}, with the same bounds. All their theorems stand, and the present work does not touch the random case.
+\item Bukh and Rudenko \cite{BR}: the exponent $3/5$ for permutations, with the steps described in Section~\ref{sec:results}. The case $r=2$ of matchings is in \cite{DGR22}.
+\item Beame and Huynh-Ngoc \cite{BH}, and Bukh and Zhou \cite{BZ}: common orders (Lemmas~\ref{three} and~\ref{orders}). Abbott and Hanson \cite{AH}: the $51$ sets.
+\item Anastos, Jin, Kwan and Sudakov \cite{AJKS}, and Sauermann and Zakharov \cite{SZ}: large submatchings in which any two edges meet in the same way. Splitting such a submatching gives twins, but only with exponent $1/(2^r-1)$, as noted in \cite{DGR}.
+\end{itemize}
+
+\emph{Ongoing work.} The size of twins in ordered matchings is a stated research task of a current project of Andrzej Ruci\'nski, funded by the National Science Centre of Poland (NCN, grant 2024/53/B/ST1/00164, January 2025 to January 2029) \cite{NCN}. The public description does not mention particular exponents or particular values of $r$. Readers who look for further progress should look there too.
+
+\emph{The searches have limits.} One citation index refused the list of citing works, and two others were used in its place. Not all code hosting sites could be searched completely. Work that is not indexed, or that uses other terms, can be missed. That we found nothing does not prove priority.
+
+\section{Open questions}\label{sec:open}
+\begin{itemize}
+\item The conjecture $t^{(r)}(n)=\Theta(n^{2/(r+1)})$ is open for every $r\ge2$, as far as we know.
+\item Can the lower exponent for $r=3$ be raised to $2/5$, or beyond the heuristic value $3/7$ of Section~\ref{sec:limits}?
+\end{itemize}
+
+\subsection*{Use of AI} The question was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AH} H. L. Abbott, D. Hanson, \emph{On a combinatorial problem of Erd\H os}, Canad. Math. Bull. \textbf{12} (1969), 823--829.
+\bibitem{AJKS} M. Anastos, Z. Jin, M. Kwan, B. Sudakov, \emph{Extremal, enumerative and probabilistic results on ordered hypergraph matchings}, Forum Math. Sigma \textbf{13} (2025), e55, arXiv:2308.12268.
+\bibitem{BBH} P. Beame, E. Blais, D.-T. Huynh-Ngoc, \emph{Longest common subsequences in sets of permutations}, 2009, arXiv:0904.1615.
+\bibitem{BH} P. Beame, D.-T. Huynh-Ngoc, \emph{On the value of multiple read/write streams for approximating frequency moments}, Electronic Colloquium on Computational Complexity, Report TR08-024, 2008.
+\bibitem{BR} B. Bukh, O. Rudenko, \emph{Order-isomorphic twins in permutations}, SIAM J. Discrete Math. \textbf{34} (2020), 1620--1622, arXiv:2003.00363.
+\bibitem{BZ} B. Bukh, L. Zhou, \emph{Twins in words and long common subsequences in permutations}, Israel J. Math. \textbf{213} (2016), 183--209, arXiv:1307.0088.
+\bibitem{DGRmulti} A. Dudek, J. Grytczuk, A. Ruci\'nski, \emph{Multiple twins in permutations}, 2021, arXiv:2107.06974.
+\bibitem{DGR22} A. Dudek, J. Grytczuk, A. Ruci\'nski, \emph{Ordered unavoidable sub-structures in matchings and random matchings}, Electron. J. Combin. \textbf{31}(2) (2024), \#P2.15, arXiv:2210.14042.
+\bibitem{DGR} A. Dudek, J. Grytczuk, A. Ruci\'nski, \emph{Twins in ordered hyper-matchings}, Discuss. Math. Graph Theory \textbf{45} (2025), 377--394, \href{https://doi.org/10.7151/dmgt.2535}{doi:10.7151/dmgt.2535}, arXiv:2310.01394. Theorem and page numbers refer to the journal.
+\bibitem{DGRes} A. Dudek, J. Grytczuk, A. Ruci\'nski, \emph{Erd\H os--Szekeres type theorems for ordered uniform matchings}, J. Combin. Theory Ser. B, \href{https://doi.org/10.1016/j.jctb.2024.09.004}{doi:10.1016/j.jctb.2024.09.004}, arXiv:2301.02936. The problem number refers to version 2 of the preprint.
+\bibitem{Gawron} M. Gawron, \emph{Izomorficzne podstruktury w s\l owach i permutacjach}, Master's thesis, Jagiellonian University, 2014.
+\bibitem{MPS} J. Mathews, M. K. Panda, S. Shannigrahi, \emph{On the construction of non-$2$-colorable uniform hypergraphs}, 2013, arXiv:1308.5766.
+\bibitem{NCN} National Science Centre, Poland, project 2024/53/B/ST1/00164, principal investigator A. Ruci\'nski, \url{https://projekty.ncn.gov.pl/en/?projekt_id=622125}.
+\bibitem{SZ} L. Sauermann, D. Zakharov, \emph{A sharp Ramsey theorem for ordered hypergraph matchings}, Adv. Combin. 2025:6, arXiv:2309.04813.
+\end{thebibliography}
+\end{document}

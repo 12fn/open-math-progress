@@ -1,0 +1,65 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Lin and Stoyanov, Hu and Lin, and the two deposits of Zixuan He for the question and the earlier results."
+title: "Independence of the sample mean and a homogeneous measure of spread: gamma and normal laws without regularity assumptions"
+type: software
+abstract: >-
+  Draft paper with sanity tests, not peer reviewed. Let M be the mean of n >= 2 independent observations with a common
+  non-degenerate law, and Z a spread: a homogeneous function of the ordered deviations from the mean, between two positive
+  multiples of the range. If the law lives on (0, oo) and M and Z/M are independent, it is a gamma law. If M and Z are
+  independent, it is a normal law. No density, smoothness or moment is assumed. For positive continuous densities this is
+  due to Lin and Stoyanov (gamma) and Hu and Lin (normal). Large parts without a density were claimed before, in two
+  deposits of Zixuan He of 14 December 2026.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/mean-and-spread-independence"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/mean-and-spread-independence"
+license: Apache-2.0
+keywords:
+  - characterization of distributions
+  - gamma distribution
+  - normal distribution
+  - sample range
+  - Gini mean difference
+references:
+  - type: article
+    authors:
+      - family-names: Lin
+        given-names: "G. D."
+      - family-names: Stoyanov
+        given-names: "J. M."
+    title: "New characterizations of the gamma distribution via independence of two statistics by using Anosov's theorem"
+    journal: "Theory of Probability and its Applications"
+    volume: 69
+    year: 2025
+    start: 592
+    end: 604
+    url: "https://arxiv.org/abs/2207.11473"
+  - type: article
+    authors:
+      - family-names: Hu
+        given-names: "C.-Y."
+      - family-names: Lin
+        given-names: "G. D."
+    title: "Characterizations of the normal distribution via the independence of the sample mean and the feasible definite statistics with ordered arguments"
+    journal: "Annals of the Institute of Statistical Mathematics"
+    volume: 74
+    year: 2022
+    start: 473
+    end: 488
+    url: "https://arxiv.org/abs/2112.06152"
+  - type: generic
+    authors:
+      - family-names: He
+        given-names: Zixuan
+    title: "Regularity recovered from independence of relative spread"
+    year: 2026
+    doi: 10.5281/zenodo.25209933
+  - type: generic
+    authors:
+      - family-names: He
+        given-names: Zixuan
+    title: "Gaussian characterisation by independence of the mean and monotone rank contrasts"
+    year: 2026
+    doi: 10.5281/zenodo.25211505

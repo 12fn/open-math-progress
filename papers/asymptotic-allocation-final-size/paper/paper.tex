@@ -1,0 +1,263 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.72in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{etoolbox}
+\usepackage[hidelinks,hypertexnames=false]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{R_0}
+\newcommand{\dd}{\delta}
+\newcommand{\smat}[4]{\bigl(\begin{smallmatrix}#1&#2\\#3&#4\end{smallmatrix}\bigr)}
+
+\title[The asymptotic allocation at high reproductive numbers]{The asymptotic allocation at high reproductive numbers:\\ exactly optimal for distinct exposure indices,\\ not always for equal ones}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and Lean files:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/asymptotic-allocation-final-size}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+N.~Gavish and G.~Katriel study how a limited amount of a leaky vaccine should be divided among the groups of a population so that the final size of an epidemic is as small as possible. They show that for a high reproductive number $\R$ it is nearly optimal to fill the groups one after another, in the order of an exposure index, lowest index first. They conjecture that for sufficiently large $\R$ this asymptotic allocation is exactly optimal. We show that this is true if the exposure indices are positive and distinct. Then for large $\R$ the asymptotic allocation is the only optimum, for any number of groups, with one threshold for all coverages. If some indices are equal, every optimum for large $\R$ still solves the asymptotic linear problem of the authors, but their explicit formula can fail: for two equal groups that meet each other more often than themselves, the equal split is then strictly better. A second-order expansion shows which division among groups of equal index is best.
+\end{abstract}
+\maketitle
+
+\begin{center}\fbox{\parbox{0.93\textwidth}{\centering This paper is about the equations of a mathematical model. It is \textbf{no advice on vaccination}.}}\end{center}
+
+\section{The question and the answer}\label{sec:intro}
+\emph{The model.} We use the notation of Gavish and Katriel \cite{GK}. A population consists of $n$ groups of sizes $N_j>0$. A member of group $j$ has $C_{jk}$ contacts with members of group $k$ per unit time, $\sigma_j$ and $\eta_j$ are the relative susceptibility and infectivity of group $j$, $\beta$ is the transmission rate and $1/\gamma$ the mean duration of infectivity. A leaky vaccine multiplies the susceptibility by a factor $\eps\in(0,1)$. If $v_j$ is the vaccinated part of group $j$, $0\le v_j\le N_j$, then the parts $z_j$ that become infected in the course of the epidemic solve the \emph{final size equations} \cite[(12)]{GK}
+\begin{equation}\tag{A}\label{fse}
+N_j-z_j=(N_j-v_j)\,e^{-b(Dz)_j}+v_j\,e^{-\eps b(Dz)_j}\quad(1\le j\le n),\qquad D_{jk}=\sigma_j\eta_k\frac{C_{jk}}{N_k},\quad b=\frac\beta\gamma .
+\end{equation}
+The \emph{exposure index} of group $j$ is $e_j=\sigma_j\sum_kC_{jk}\eta_k$ \cite[(1)]{GK}, that is, $e=DN$. For a given coverage $V$ the problem is to minimise the final size $Z=\sum_jz_j$ over all $v$ with $0\le v_j\le N_j$ and $\sum_jv_j=V$ \cite[(2)]{GK}. The reproductive number is $\R=b\,\rho$, where $\rho$ is the spectral radius of the matrix with the entries $\sigma_j\eta_kN_jC_{jk}/N_k$. If $\sigma_j=\eta_j=1$ for all $j$, then $\rho$ is the spectral radius of~$C$.\footnote{On p.~8 of \cite{GK} $\R$ is the spectral radius of $\frac\beta\gamma D$, without the factor $N_j$. With this factor one gets the formula $\R=\frac\beta\gamma(N_1+\sigma N_2)$ on p.~5 of \cite{GK}, and the program published by the authors (\href{https://doi.org/10.5281/zenodo.7038671}{doi:10.5281/zenodo.7038671}) uses $C$ in this way. In both readings $\R$ is a fixed multiple of $b$, so the choice matters only for the numerical values of $\R$ in our examples.}
+
+\emph{The conjecture.} Theorem~1 of \cite[p.~4]{GK} begins: ``Assume, without loss of generality, that the groups are ordered in non-decreasing order of their exposure indices given by (1), $e_1\le e_2\le\dots\le e_n$. Then, for given vaccine coverage $v$, the vaccine allocation
+\[
+\vec v^{\,*}=\Bigl(N_1,N_2,\dots,N_{j^*},\,v-\sum_{k=1}^{j^*}N_k,\,0,\dots,0\Bigr)\qquad(3)
+\]
+where $j^*$ is the maximal index for which $\sum_{k=1}^{j^*}N_j\le v$, gives rise to a nearly minimal final size''. More precisely, the final size exceeds the minimum by $O(e^{-c\R})$ times the part of the population that is never infected at the minimum, for some $c>0$. In the discussion the authors continue \cite[p.~7]{GK}:
+\begin{quote}
+``\textbf{Conjecture 1.} \emph{For sufficiently large $\R$ the optimal allocation $\vec v_{\rm optimal}$ solving (2) \textbf{coincides} with the asymptotic allocation $\vec v^{\,*}$ given by (3).}
+
+We have rigorously proved this conjecture in the two-group case considered in Theorem~2. The proof of this conjecture in the general case remains an interesting challenge.''
+\end{quote}
+Theorem~2 of \cite{GK} treats two groups that differ only in their susceptibility, with homogeneous mixing and with less vaccine than either group needs, and gives the exact value of $\R$ at which the optimum changes. All quotations are from version~1 on arXiv. We have not compared the main text of the printed version.
+
+\emph{The answer.} We call the set of all groups with the same index a \emph{level}. An allocation \emph{fills by levels} if $v_i=N_i$ or $v_k=0$ whenever $e_i<e_k$. These allocations are exactly the solutions of the linear problem \cite[(13)]{GK} from which the authors derive (3): to maximise $\sum_jv_je^{-\eps be_j}$ for the given coverage. For if $v_i<N_i$, $v_k>0$ and $e_i<e_k$, then moving some vaccine from $k$ to $i$ increases the sum, and all allocations that fill by levels give the same amount to each level. At most one level is partly filled. If it has only one group, or if no level is partly filled, there is only one allocation that fills by levels, and it is $\vec v^{\,*}$.
+
+We assume $e_j>0$ for all $j$; Section~\ref{sec:remarks} treats the other case. For large $b$ there is then exactly one solution of \eqref{fse} with all $z_j>0$ (Lemma~\ref{sol}), and this is the final size.
+
+\begin{theorem}\label{main}
+Let $e_j>0$ for all $j$. There is a number $R^*$, depending on $N,C,\sigma,\eta,\eps$ only, such that for all $\R\ge R^*$ and all coverages $0<V<\sum_jN_j$:
+\begin{enumerate}
+\item[(i)] every optimal allocation fills by levels, so it solves the linear problem;
+\item[(ii)] if the partly filled level has only one group, or if no level is partly filled, then $\vec v^{\,*}$ is the only optimal allocation.
+\end{enumerate}
+In particular, if the exposure indices are pairwise distinct, $\vec v^{\,*}$ is the only optimal allocation. The same holds, with another number $R^*$, if one minimises $\sum_jw_jz_j$ with fixed weights $w_j>0$.
+\end{theorem}
+
+So the conjecture is true if the exposure indices are positive and distinct. If the partly filled level has several groups, the linear problem has many solutions, and (3) names one of them for each admissible numbering of the groups. Statement (i) remains true. But (3) can miss the optimum for every numbering (Proposition~\ref{tie}). This is a boundary case of the formula. It does not touch Theorem~1 of the authors: also then the final size of (3) is nearly minimal, by Theorem~\ref{second} below.
+
+\section{Proof of Theorem~\ref{main}}\label{sec:proof}
+Let $S_j=N_j-z_j$ be the part of group $j$ that is never infected, $L=Dz=e-DS$, and
+\[
+H_j(v,L)=(N_j-v)e^{-bL}+ve^{-\eps bL},\qquad G(L)=\frac{\partial H_j}{\partial v}=e^{-\eps bL}-e^{-bL}>0\quad(L>0).
+\]
+Then \eqref{fse} says $S_j=H_j(v_j,L_j)$. Let $e_{\min}$ be the smallest index, and call the set of all $v$ with $0\le v_j\le N_j$ the \emph{box}.
+
+\begin{lemma}\label{sol}
+For every $b>0$ and every $v$ in the box, \eqref{fse} has at most one solution with all $z_j>0$. Let $b\ge2\ln2/(\eps e_{\min})$ and $q=e^{-\eps be_{\min}/2}\le\frac12$. Then such a solution exists, it depends continuously on $v$, and
+\[
+0<S_j\le qN_j,\qquad(1-q)e_j\le L_j\le e_j .
+\]
+\end{lemma}
+\begin{proof}
+Write \eqref{fse} as $z_j=f_j((Dz)_j)$ with $f_j(s)=(N_j-v_j)(1-e^{-bs})+v_j(1-e^{-\eps bs})$. The function $f_j$ is increasing and strictly concave, and $f_j(0)=0$. So $f_j(ts)>tf_j(s)$ for $0<t<1$ and $s>0$. Let $z,z'$ be solutions with positive entries, and let $t=\min_jz_j/z_j'$ be attained at $j$. As $e_j>0$, some $D_{jk}$ is positive, so $(Dz')_j>0$. If $t<1$, then $z_j=f_j((Dz)_j)\ge f_j(t(Dz')_j)>tf_j((Dz')_j)=tz'_j$, a contradiction. So $z\ge z'$, and by symmetry $z=z'$.
+
+If $\frac12N_j\le z_j\le N_j$ for all $j$, then $(Dz)_j\ge e_j/2$ and $N_j-f_j((Dz)_j)\le N_je^{-\eps be_j/2}\le qN_j\le\frac12N_j$. So $z\mapsto(f_j((Dz)_j))_j$ maps the set of these $z$ into itself. This map is continuous and increasing in every entry. Hence its iterates from $z=N$ decrease to a solution. It satisfies $S_j\le qN_j$, so $0\le(DS)_j\le qe_j$. Finally $S_j>0$ by \eqref{fse}. The solution is continuous in $v$, because it is unique and lies in a compact set, and \eqref{fse} is preserved under limits.
+\end{proof}
+
+The next lemma compares two allocations directly. No derivative with respect to $v$ is needed.
+
+\begin{lemma}[Exchange]\label{exch}
+Let $b$ and $q$ be as in Lemma~\ref{sol}, and let $w_j>0$. Suppose that $\tau=\max_jbe_je^{-(1-q)\eps be_j}$ is less than $1$. Put
+\[
+g_i=e^{-\eps be_i}\bigl(1-e^{-(1-\eps)(1-q)be_i}\bigr),\qquad h_k=e^{-(1-q)\eps be_k},\qquad M_k=w_k+\frac{\tau}{1-\tau}\cdot\frac{\sum_jw_jN_j}{N_k}.
+\]
+Let $v$ and $v'$ be in the box, where $v'$ arises from $v$ by moving an amount $s>0$ from group $k$ to group $i\ne k$. Then the corresponding $S$ and $S'$ satisfy
+\begin{equation}\tag{B}\label{gain}
+\sum_jw_jS'_j-\sum_jw_jS_j\ \ge\ s\,(w_ig_i-M_kh_k).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $d=S'-S$. Then $L'-L=-Dd$ and
+\[
+d_j=\bigl[H_j(v_j',L_j')-H_j(v_j,L_j')\bigr]+\bigl[H_j(v_j,L_j')-H_j(v_j,L_j)\bigr].
+\]
+The first bracket is $(v'_j-v_j)G(L'_j)$. By Lemma~\ref{sol} we have $g_i\le G(L'_i)$ and $G(L'_k)\le h_k$. So this bracket is at least $sg_i$ for $j=i$, at least $-sh_k$ for $j=k$, and $0$ for all other $j$. By the mean value theorem the second bracket is $c_j(Dd)_j$, where
+\[
+0\le c_j\le\max_{(1-q)e_j\le L\le e_j} b\bigl[(N_j-v_j)e^{-bL}+\eps v_je^{-\eps bL}\bigr]\le bN_je^{-(1-q)\eps be_j},\quad\text{so}\quad c_je_j\le\tau N_j .
+\]
+Let $\nu\ge0$ be the least number with $d_j\ge-\nu N_j$ for all $j$. Then $(Dd)_j\ge-\nu e_j$, and the second bracket is at least $-\tau\nu N_j$. If $\nu>0$, then $d_j=-\nu N_j$ for some $j$, so the first bracket is at most $-(1-\tau)\nu N_j<0$ for this $j$. Hence $j=k$ and $(1-\tau)\nu N_k\le sh_k$. So in any case $\nu\le sh_k/((1-\tau)N_k)$. Multiply the lower bounds for $d_j$ by $w_j$ and add them:
+\[
+\sum_jw_jd_j\ge sw_ig_i-sw_kh_k-\tau\nu\sum_jw_jN_j\ge s\,(w_ig_i-M_kh_k).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Consider the condition
+\begin{equation}\tag{C}\label{cond}
+b\ge\frac{2\ln2}{\eps e_{\min}},\quad\tau<1,\quad\text{and}\quad w_ig_i>M_kh_k\ \text{ for all }i,k\text{ with }e_i<e_k .
+\end{equation}
+It does not contain $v$ or $V$. The last part means $\eps b\bigl[(1-q)e_k-e_i\bigr]>\ln(M_k/w_i)-\ln\bigl(1-e^{-(1-\eps)(1-q)be_i}\bigr)$. For $b\to\infty$ the numbers $q$, $bq$ and $\tau$ tend to $0$. So the left side tends to infinity like $\eps b(e_k-e_i)$, and the right side tends to $\ln(w_k/w_i)$. Hence \eqref{cond} holds for all large $b$, that is, for all large $\R$.
+
+Let \eqref{cond} hold. By Lemma~\ref{sol} the sum $\sum_jw_jS_j$ is a continuous function of $v$ on a compact set, so there is an optimal allocation. Let $v$ be one. If $e_i<e_k$, $v_i<N_i$ and $v_k>0$, then by Lemma~\ref{exch} moving a small amount from $k$ to $i$ increases $\sum_jw_jS_j$, a contradiction. This proves (i). Statement (ii) follows from (i), because in these cases $\vec v^{\,*}$ is the only allocation that fills by levels.
+\end{proof}
+
+\emph{An explicit threshold.} If \eqref{cond} holds for one $b\ge2/(\eps e_{\min})$, then it holds for all larger $b$. Indeed, from there on $q$, $bq$ and $be^{-\eps be_j}$ decrease, so $\tau$ and $M_k$ decrease as well, while $\eps b[(1-q)e_k-e_i]=\eps b(e_k-e_i)-\eps bqe_k$ and $(1-q)b$ increase.
+
+\section{Equal indices: an example}\label{sec:tie}
+\begin{proposition}\label{tie}
+Let $N=(\frac12,\frac12)$, $\sigma=\eta=(1,1)$, $C=\smat0110$, $\eps=\frac15$ and $V=\frac12$. Then $e_1=e_2=1$ and $\R=\beta/\gamma$. For the two numberings of the groups, {\upshape(3)} gives the allocations $(\frac12,0)$ and $(0,\frac12)$. For every $\R\ge36$ the final size of the equal split $(\frac14,\frac14)$ is strictly smaller than that of these two.
+\end{proposition}
+\begin{proof}
+We have $D=\smat0220$ and $\R=b$. Put $x=e^{-b}$ and $y=e^{-\eps b}$. Lemma~\ref{sol} applies, since $b\ge36>10\ln2$, with $q=e^{-b/10}$.
+
+\emph{Equal split.} By uniqueness $S_1=S_2=s$, where $s=\frac14(xe^{2bs}+ye^{2\eps bs})\ge y/4$. Hence
+\[
+S_1+S_2=2s\ge\tfrac12x+\tfrac12y(1+2\eps bs)\ge\tfrac12(x+y)+\tfrac14\eps by^2 .
+\]
+\emph{Everything to group $1$.} Here $S_1=\frac12ye^{2\eps bS_2}$ and $S_2=\frac12xe^{2bS_1}$. The function $be^{-b/10}$ decreases for $b\ge10$ and is less than $1$ at $b=36$. So by Lemma~\ref{sol} both exponents are at most $bq\le1$. We use $e^t\le1+2t\le3$ on $[0,1]$. First, $S_1\le2y$ and $S_2\le2x$. Then $S_1\le\frac12y(1+8\eps bx)$ and $S_2\le\frac12x(1+8by)$. So $S_1+S_2\le\frac12(x+y)+8bxy$.
+
+The first sum is larger than the second if $\frac14\eps by^2>8bxy$, that is, $e^{(1-\eps)b}>32/\eps$. For $b\ge36$ this holds, since $e^{28.8}>160$. The allocation $(0,\frac12)$ is the mirror image.
+\end{proof}
+
+In words: people who escape infection also protect those they would have met. In the example these are the members of the other group, so it pays to have such people in both groups. The effect is of second order, $by^2$ compared with $y$. So it matters only when the indices do not decide.
+
+It is not essential that some contacts are zero. Table~\ref{tab} also shows the matrix $\smat1331$, with $e=(4,4)$ and $\R=4\beta/\gamma$. The values are computed with interval arithmetic, so each of these comparisons is rigorous. The same comparison was also made at $\R=60$ and $\R=120$, with the same result.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}cccc@{}}
+$\R$ & equal split, both matrices & all to one group, $C=\smat0110$ & all to one group, $C=\smat1331$ \\[2pt]\hline
+\rule{0pt}{11pt}% table
+$4$ & $3.2496\cdot10^{-1}$ & $3.1837\cdot10^{-1}$ & $3.1476\cdot10^{-1}$ \\
+$6$ & $1.9406\cdot10^{-1}$ & $1.6126\cdot10^{-1}$ & $1.7407\cdot10^{-1}$ \\
+$10$ & $7.9357\cdot10^{-2}$ & $6.7779\cdot10^{-2}$ & $7.2859\cdot10^{-2}$ \\
+$20$ & $9.5130\cdot10^{-3}$ & $9.1578\cdot10^{-3}$ & $9.3303\cdot10^{-3}$ \\
+$40$ & $1.6796\cdot10^{-4}$ & $1.6773\cdot10^{-4}$ & $1.6784\cdot10^{-4}$ \\
+% end of table
+\end{tabular}
+\caption{The part $1-Z$ of the population that is never infected, for $N=(\frac12,\frac12)$, $\eps=\frac15$, $V=\frac12$.}\label{tab}
+\end{table}
+
+\section{Equal indices: the second-order term}\label{sec:second}
+Which division of the partly filled level is best? Let $T$ be this level, $e^*$ its index, $|T|\ge2$, and let $P$ be the set of allocations with coverage $V$ that fill by levels. They differ only on $T$. Let $E$ be the lowest level and $e_1=e_{\min}$ its index. For $v\in P$ put
+\[
+Q(v)=\begin{cases}\sum_{i,k\in T}v_iD_{ik}v_k&\text{if }T=E,\\[2pt]\sum_{i\in T}h_iv_i\quad\text{with }h_i=\sum_{l\in E}(D_{il}+D_{li})N_l&\text{if }T\ne E,\end{cases}
+\]
+$y=e^{-\eps be_1}$, and $\kappa=\eps by\,e^{-\eps be^*}\bigl(1-e^{-(1-\eps)be^*}\bigr)>0$. Let $W(v)=\sum_jS_j=\sum_jN_j-Z$.
+
+\begin{theorem}\label{second}
+Let $e_j>0$ for all $j$. For $b\to\infty$ we have, uniformly for $v,v'\in P$,
+\begin{equation}\tag{D}\label{expand}
+W(v)-W(v')=\kappa\,\bigl[Q(v)-Q(v')+o(1)\,\|v-v'\|\bigr],\qquad\|\dd\|=\max_j|\dd_j| .
+\end{equation}
+\end{theorem}
+\begin{proof}
+All $o(\cdot)$ and $O(\cdot)$ are uniform in $v,v'\in P$. In Lemma~\ref{sol} we have $bq\to0$, so $e^{-\eps bL}=e^{-\eps be_j}(1+o(1))$ and $e^{-bL}=e^{-be_j}(1+o(1))$ for all $L$ between $(1-q)e_j$ and $e_j$. Hence $S_l=v_ly+o(y)$ for $l\in E$ and $S_l=o(y)$ for $l\notin E$, and therefore
+\[
+(DS)_i=y\Bigl(\sum_{l\in E}D_{il}v_l+o(1)\Bigr).
+\]
+Let $S,S'$ belong to $v,v'$, and let $d=S-S'$ and $\dd=v-v'$. Then $\dd_j=0$ for $j\notin T$, and $\sum_{i\in T}\dd_i=0$. As in the proof of Lemma~\ref{exch}, but with the two steps in the other order, $d_j=\dd_jG(L_j)+c_j(Dd)_j$ with
+\[
+c_j=b(N_j-v'_j)e^{-b\xi_j}+\eps bv'_je^{-\eps b\xi_j}=\begin{cases}\eps by\,v'_j+o(by)&(j\in E),\\o(by)&(j\notin E),\end{cases}
+\]
+where $\xi_j$ lies between $L_j$ and $L'_j$. For $i\in T$ we have $L_i=e^*-(DS)_i$ and $b(DS)_i=O(by)\to0$. With $\mu=\kappa/(\eps by)$ this gives
+\[
+G(L_i)=\mu\bigl(1+\eps b(DS)_i+o(by)\bigr);
+\]
+the factor $e^{-\eps bL_i}$ gives the term $\eps b(DS)_i$, and the change of $e^{-bL_i}$ is smaller by the factor $O(e^{-(1-\eps)be^*})$.
+
+From $|d_j|\le2\mu\|\dd\|+O(by)\|d\|$ we get $\|d\|=O(\mu)\|\dd\|$, and then $d_j=\mu\dd_j+O(\mu by)\|\dd\|$ for all $j$. Now we add up $d_j=\dd_jG(L_j)+c_j(Dd)_j$. As $\sum_i\dd_i=0$, the constant term of $G$ cancels, and
+\[
+W(v)-W(v')=\mu\,\eps by\Bigl[\sum_{i\in T}\sum_{l\in E}\dd_iD_{il}v_l+\sum_{l\in E}\sum_{i\in T}v'_lD_{li}\dd_i+o(1)\|\dd\|\Bigr].
+\]
+If $T\ne E$, then $v_l=v'_l=N_l$ for $l\in E$, and the double sums give $\sum_{i\in T}h_i\dd_i=Q(v)-Q(v')$. If $T=E$, they are $\dd^{\mathsf T}Dv+v'^{\mathsf T}D\dd=v^{\mathsf T}Dv-v'^{\mathsf T}Dv'$, taken over $T$, which is again $Q(v)-Q(v')$.
+\end{proof}
+
+\emph{Consequences.} Here the coverage $V$ is fixed, and how large $\R$ must be may depend on it. By Theorem~\ref{main}(i) all optimal allocations for large $\R$ lie in $P$.
+
+(a) An allocation in $P$ that does not maximise $Q$ on $P$ is not optimal for any large $\R$, and every limit point of optimal allocations for $\R\to\infty$ maximises $Q$ on $P$.
+
+(b) If $T\ne E$ and the numbers $h_i$, $i\in T$, are distinct, then the optimum is unique for large $\R$: fill $T$ in the order of decreasing $h_i$. For if $h_i>h_k$, then \eqref{expand} shows that every exchange from $k$ to $i$ is an improvement. So (3) is right for one numbering of $T$ and wrong for the others, apart from coverages for which they give the same allocation. For example, let $N=(\frac13,\frac13,\frac13)$, $\sigma_j=\eta_j=1$ and
+\[
+C=\frac13\begin{pmatrix}0&1&2\\1&5&3\\2&3&4\end{pmatrix}.
+\]
+Then $e=(1,3,3)$, $h_2=\frac23$ and $h_3=\frac43$. After group~$1$, group~$3$ must come before group~$2$.
+
+(c) Let $N=(\frac12,\frac12)$, $\sigma=\eta=(1,1)$ and $C=\smat prrp$ with $p,r\ge0$ and $p+r>0$. Then $D=2C$ and $Q(v)=2pV^2+4(r-p)v_1v_2$. If $p>r$, then $Q$ is largest at the two allocations (3). When one moves from them towards the equal split, $v_1v_2$ increases at least linearly, so by \eqref{expand} they are the only optimal ones for large $\R$. If $p=r$, all divisions give the same final size. If $p<r$, then $Q$ is largest at the equal split, but there it is flat and \eqref{expand} only says that the optimum is close to it. In fact it is the equal split itself:
+
+\begin{proposition}\label{split}
+Let $N=(\frac12,\frac12)$, $\sigma=\eta=(1,1)$ and $C=\smat prrp$ with $r>p\ge0$. There is a number $R_1(\eps)$ such that for all $\R\ge R_1(\eps)$ and all $0<V<1$ the equal split $(\frac V2,\frac V2)$ is the only optimal allocation. For $\eps=\frac15$ one can take $R_1=18$.
+\end{proposition}
+\begin{proof}
+Here $e_1=e_2=e=p+r$ and $\R=be$. Let $b$, $q$ and $\tau<1$ be as in Lemma~\ref{exch}, so $q=e^{-\eps\R/2}$ and $\tau=\R e^{-(1-q)\eps\R}$. Let $v_1>v_2$, $v_1+v_2=V$, and $t=\frac12(v_1-v_2)$. Both functions $H_j$ are equal; call them $H$.
+
+First, $L_1-L_2=2(r-p)(S_1-S_2)$. As $H$ decreases in $L$, we have $S_1-S_2=(v_1-v_2)G(L_1)-c(L_1-L_2)$ with some $c\ge0$. So $S_1-S_2$ has the sign of $(v_1-v_2)G(L_1)$, and
+\[
+0<S_1-S_2\le(v_1-v_2)e^{-(1-q)\eps\R}.
+\]
+Now compare with the equal split, for which $S_1=S_2=s$ and $L_1=L_2=L'$. With $d_j=S_j-s$,
+\[
+d_1=tG(L')+c_1(Dd)_1,\qquad d_2=-tG(L')+c_2(Dd)_2,\qquad c_j=v_jA_j+(\tfrac12-v_j)B_j,
+\]
+where $A_j=\int_0^1\eps be^{-\eps b(L'+\theta(L_j-L'))}d\theta$, and $B_j$ is the same integral with $1$ in place of $\eps$. Add the two equations and use $(Dd)_{1}+(Dd)_2=2e(d_1+d_2)$ and $(Dd)_{1}-(Dd)_2=-2(r-p)(d_1-d_2)$:
+\[
+(d_1+d_2)\bigl(1-e(c_1+c_2)\bigr)=-(r-p)(S_1-S_2)(c_1-c_2).
+\]
+As in Lemma~\ref{exch}, $ec_j\le\tau/2$, so the factor on the left is positive. It remains to show $c_1>c_2$, for then $d_1+d_2<0$, and the equal split is strictly better. We have
+\[
+c_1-c_2=(v_1-v_2)(A_1-B_1)+v_2(A_1-A_2)+(\tfrac12-v_2)(B_1-B_2).
+\]
+Here $A_1\ge\eps be^{-\eps\R}$ and $B_1\le be^{-(1-q)\R}$. Differentiating under the integral, $|A_1-A_2|\le\frac12\eps^2b^2e^{-(1-q)\eps\R}|L_1-L_2|$ and $|B_1-B_2|\le\frac12b^2e^{-(1-q)\R}|L_1-L_2|$. Insert the bounds for $L_1-L_2=2(r-p)(S_1-S_2)$, use $v_2\le\frac12$ and $\frac12-v_2\le\frac12$, and divide by $b(v_1-v_2)$. With $\lambda=(r-p)/(r+p)\le1$ we see that $c_1>c_2$ if
+\begin{equation}\tag{E}\label{split7}
+\eps e^{-\eps\R}>e^{-(1-q)\R}+\frac{\lambda\R}2\Bigl(\eps^2e^{-2(1-q)\eps\R}+e^{-(1-q)(1+\eps)\R}\Bigr).
+\end{equation}
+Divide by $e^{-\eps\R}$. For $\R\ge2/\eps$ the number $q\R$ decreases. Hence $\tau$ and all terms on the right decrease to $0$, and \eqref{split7} holds for all large $\R$. With $\lambda=1$ the condition depends on $\eps$ only. For $\eps=\frac15$ and $\R=18>10$ we have $q<0.166$, $\tau<0.9$, the left side is greater than $0.0054$ and the right side is less than $0.0010$.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+\emph{Size of the threshold.} Condition \eqref{cond} is only sufficient. For the three groups in Figure~1 of \cite{GK} it holds from $\R=50.9$ on, while by that figure the asymptotic allocation is optimal already for $\R>5.8$. But no bound for $R^*$ can be uniform when two indices approach each other. Take the example of Proposition~\ref{tie} with $\sigma_2=1+\zeta$, $\zeta>0$. The indices $1$ and $1+\zeta$ are distinct, so (3) is optimal for large $\R$. But for a fixed $b\ge36$ the final sizes depend continuously on $\zeta$, so for small $\zeta$ the equal split still has a smaller final size than (3).
+
+\emph{Nearly optimal in all cases.} Let the partly filled level have several groups. For $v\in P$ we have $W(v)\ge c_0y$ with some $c_0>0$, because the lowest level gets vaccine. The final sizes of two allocations in $P$ differ by $O(\kappa)$. So the final size of (3) exceeds the minimum by $O(be^{-\eps be^*})$ times the part of the population that is never infected, in accordance with Theorem~1 of \cite{GK}.
+
+\emph{Vaccine that acts differently in the groups.} If $\eps$ is replaced by numbers $\eps_j\in(0,1)$, the proof of Theorem~\ref{main} remains valid with $\eps_je_j$ in place of $\eps e_j$. The groups are then filled in the order of $\eps_je_j$.
+
+\emph{Groups without exposure.} If $e_j=0$, then group $j$ is never infected, and vaccine given to it has no effect. But (3) would fill this group first. So one has to delete such groups, compute the indices of the other groups again without them, and repeat this if new zeros appear. The deleted groups have $z_j=0$ in every solution of \eqref{fse}. For large $\R$ more vaccine in one of the remaining groups strictly lowers the final size: then the first bracket in the proof of Lemma~\ref{exch} is never negative, so $\nu=0$. Hence an optimal allocation gives as much as possible to the remaining groups. Theorem~\ref{main} applies to the remaining groups, if there are any, as long as $V$ is smaller than their total size. Otherwise they are all filled, and the rest of the vaccine can go to the deleted groups in any way. The final size is here the largest solution of \eqref{fse}. If $D$ is irreducible, all indices are positive and every non-zero solution is positive.
+
+\section{Programs, Lean, earlier work and status}\label{sec:status}
+\emph{Programs.} The proofs are by hand. Only Table~\ref{tab} and the numbers in the first remark of Section~\ref{sec:remarks} are computed. \file{check/run.sh} takes about a minute. It tests Lemmas~\ref{sol} and~\ref{exch} and Theorem~\ref{main} on random models with two to five groups in high precision, always at the first $b$ of a grid with \eqref{cond}, and Theorem~\ref{second} on random models with equal indices. It computes Table~\ref{tab} and checks the conditions in Propositions~\ref{tie} and~\ref{split} with interval arithmetic. Planted errors have to be noticed.
+
+\emph{Lean.} The folder \file{lean} has a proof in Lean~4 with Mathlib, with the three standard axioms only, of Lemma~\ref{sol} for large $b$ (without the sentence on continuity; that an optimum exists is proved by compactness), of an exchange lemma like Lemma~\ref{exch}, of Theorem~\ref{main} (with $w_j=1$, and also with factors $\eps_j$) and of Proposition~\ref{tie}. The statements are in terms of a non-negative matrix $D$ and of $b$ instead of $\R$. Theorem~\ref{second}, Proposition~\ref{split}, the weights $w_j$ and the remarks in Section~\ref{sec:remarks} on thresholds and on groups without exposure are proved on paper only.
+
+\emph{Earlier work.} The model, the exposure index, the asymptotic allocation and the conjecture are due to Gavish and Katriel \cite{GK}. The closest later work that we found is by E.~Kisdi \cite{Ki}. According to the abstract it treats hosts that differ in their susceptibility, with an arbitrary distribution of protection, and shows that ``for almost any distribution the order of priority reverses and the least susceptible hosts should be vaccinated when $R_0$ is high''. This may contain the case of Theorem~\ref{main} in which the groups differ in their susceptibility only. We have read only the abstract. M.~J.~Penn and C.~A.~Donnelly \cite{PD} study other limits, such as a small supply; we have searched their text for the conjecture, but not read it completely. A public collection of Google DeepMind \cite{DM} contains a version of \cite{GK} in Lean~4, which states the conjecture as open. We have read only its description. On 23 December 2026 we looked through the list of papers citing \cite{GK} in Europe PMC (eight entries), and searched DataCite, zbMATH and the web with few queries. No proof of the general case was found. On arXiv we looked at the titles of the $13$ papers whose abstracts mention a vaccine, optimal, allocation or prioritization, and the reproduction number. Crossref was not searched. We do not claim to be the first.
+
+\emph{Status.} The proofs were found by one AI session. A second AI session refereed them, before the text of \cite{GK} was available to it. It found no gap, gave the shorter proof of Lemma~\ref{exch} and the elementary proof of Proposition~\ref{tie}, and asked for the distinction between the linear problem and formula (3). When this paper was written, the conjecture was compared with the text of \cite{GK}, and every step was proved again. No step failed. The proofs of Theorem~\ref{second} and Proposition~\ref{split} in this paper are new versions without derivatives in $v$, and the number $18$ in Proposition~\ref{split} is new. A third AI session refereed these versions and the text of the paper, and compared the quotations with \cite{GK}. It found no gap in the proofs. It asked for small corrections, which have been made: among them that the indices must be positive, and one rounded number. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the Lean files, the search for earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{DM} Google DeepMind, a version of \cite{GK} in Lean~4, folder \file{arxiv/2202.03909} of \href{https://github.com/google-deepmind/formal-papers-2022}{\texttt{github.com/google-deepmind/formal-papers-2022}}.
+\bibitem{GK} N. Gavish, G. Katriel, \emph{Optimal vaccination at high reproductive numbers: sharp transitions and counterintuitive allocations}, Proc. R. Soc. B \textbf{289} (2022), 20221525; \href{https://arxiv.org/abs/2202.03909}{arXiv:2202.03909v1}. We have read the arXiv version.
+\bibitem{Ki} E. Kisdi, \emph{Optimal vaccination strategies for imperfect vaccines and variable host susceptibility}, J. Theor. Biol. \textbf{594} (2024), 111899, \href{https://doi.org/10.1016/j.jtbi.2024.111899}{doi:10.1016/j.jtbi.2024.111899}.
+\bibitem{PD} M. J. Penn, C. A. Donnelly, \emph{Asymptotic analysis of optimal vaccination policies}, Bull. Math. Biol. \textbf{85} (2023), 15.
+\end{thebibliography}
+\end{document}

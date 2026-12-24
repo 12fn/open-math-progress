@@ -1,0 +1,26 @@
+three places a, s, b and all three streets: the 8 ways to choose the directions
+   a->s  s->b  a->b    a to s: yes   s to b: yes
+   a->s  s->b  b->a    a to s: yes   s to b: yes
+   a->s  b->s  a->b    a to s: yes   s to b: no
+   a->s  b->s  b->a    a to s: yes   s to b: no
+   s->a  s->b  a->b    a to s: no    s to b: yes
+   s->a  s->b  b->a    a to s: no    s to b: yes
+   s->a  b->s  a->b    a to s: yes   s to b: yes
+   s->a  b->s  b->a    a to s: no    s to b: no
+   chance of a to s: 5/8, of s to b: 5/8, product 25/64, chance of both: 3/8, difference -1/64
+
+p = 1/2: chance of a route from s to b, without and with the knowledge that there is one from a to s
+n=3   0.2969  0.2632  less likely;  relative covariance -0.020665
+n=4   0.3540  0.3352  less likely;  relative covariance -0.016234
+n=5   0.4214  0.4161  less likely;  relative covariance -0.006721
+n=6   0.4975  0.5026  more likely;  relative covariance 0.009950
+n=7   0.5786  0.5897  more likely;  relative covariance 0.034990
+n=8   0.6597  0.6724  more likely;  relative covariance 0.067593
+n=9   0.7352  0.7463  more likely;  relative covariance 0.104172
+n=10  0.8006  0.8086  more likely;  relative covariance 0.138673
+n=11  0.8536  0.8585  more likely;  relative covariance 0.164172
+n=12  0.8941  0.8967  more likely;  relative covariance 0.175320
+n=13  0.9238  0.9251  more likely;  relative covariance 0.170608
+n=14  0.9450  0.9456  more likely;  relative covariance 0.153217
+n=15  0.9601  0.9603  more likely;  relative covariance 0.129500
+n=16  0.9708  0.9709  more likely;  relative covariance 0.105697

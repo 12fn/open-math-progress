@@ -1,0 +1,555 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+
+\title[Larger homometric sets in trees]{Larger homometric sets in trees}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/homometric-sets-trees}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Two disjoint vertex sets of a tree are homometric if their multisets of pairwise distances are equal. Let $h(T)$ be the largest common size of two such sets in $T$. Fulek and Mitrovi\'c proved that $h(T)$ is at least of order $\sqrt n$ for every tree with $n$ vertices, and at least of order $n^{2/3}$ for every haircomb. We prove $h(T)\ge n\exp(-O(\sqrt{\log n\log\log n}))$ for every tree and $h(T)=\Omega(n/\log n)$ for every haircomb. The improvement is asymptotic. With the constants proved here, the bound for trees exceeds $\sqrt{n/2}$ only from about $n=10^{108}$, and the bound for haircombs exceeds $n^{2/3}$ only from about $n=10^{18}$. For smaller $n$ the earlier bounds are better. Fulek and Mitrovi\'c expect a linear bound, and this question stays open. We also show that on some trees our construction finds only much smaller sets than a linear bound requires, and we list the values of $h$ for all $5447$ trees with at most $14$ vertices, found by computer. The proofs are by hand. An AI referee checked the notes on which they are based, and a second one checked this text. No human expert and no proof assistant has checked them.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:results}
+All trees are finite and unweighted, and $\dist$ is the distance in the whole tree. Let $A$ and $B$ be disjoint sets of vertices of a tree $T$ with $|A|=|B|$. They are \emph{homometric} if each distance occurs equally often among the pairs of distinct vertices of $A$ and among those of $B$. Let $h(T)$ be the largest size $|A|=|B|$ of such a pair. Trivially $h(T)\le\fl{n/2}$ for a tree with $n$ vertices.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.35cm,y=1cm]
+\tikzset{A/.style={circle,draw,fill=black,text=white,inner sep=0pt,minimum size=16pt},
+ B/.style={circle,draw,fill=white,inner sep=0pt,minimum size=16pt}}
+\node[A](1) at (1,0){\small 1};\node[B](2) at (2,0){\small 2};\node[B](3) at (3,0){\small 3};
+\node[A](4) at (4,0){\small 4};\node[B](5) at (5,0){\small 5};\node[A](6) at (6,0){\small 6};\node[B](7) at (7,0){\small 7};
+\node[A](p) at (4,1){\small $p$};\node[A](q) at (4,-1){\small $q$};\node[B](r) at (5,1){\small $r$};
+\draw[thick] (1)--(2)--(3)--(4)--(5)--(6)--(7) (p)--(4)--(q) (r)--(5);
+\end{tikzpicture}
+
+\medskip
+\begin{tabular}{l@{\qquad}cccccccccc}
+\toprule
+distance& 1& 1& 2& 2& 3& 3& 3& 4& 4& 5\\
+\midrule
+black, $\{1,4,6,p,q\}$& $4p$& $4q$& $46$& $pq$& $14$& $6p$& $6q$& $1p$& $1q$& $16$\\
+white, $\{2,3,5,7,r\}$& $23$& $5r$& $35$& $57$& $25$& $3r$& $7r$& $2r$& $37$& $27$\\
+\bottomrule
+\end{tabular}
+\caption{A tree with ten vertices and $h(T)=5$. The black set and the white set are homometric. Neither is a copy of the other: the two black pairs at distance $1$ share the vertex $4$, and the two white pairs at distance $1$ are disjoint.}\label{fig:ex}
+\end{figure}
+
+A \emph{haircomb} consists of vertex-disjoint paths $P_1,\dots,P_m$ and the edges that join the first vertex of $P_i$ to the first vertex of $P_{i+1}$ for $1\le i<m$. The first vertices form the \emph{spine}. A path $P_i$ may consist of one vertex. The tree in Figure~\ref{fig:ex} is not a haircomb, because of the vertex~$4$. Without $q$ it would be one.
+
+Throughout, $\log$ is the natural logarithm and
+\[
+ \lambda=\lambda(n)=1+\fl{\log_2n}.
+\]
+
+\begin{theorem}\label{trees}
+Let $T$ be a tree with $n\ge2$ vertices. For every real $K\ge2$
+\[
+ h(T)\ \ge\ \frac{n}{K\,(16000\lambda)^{1+\fl{\log_Kn}}} .
+\]
+Consequently $h(T)\ge n\exp\bigl(-25\sqrt{\log n\,\log\log n}\bigr)$ for $n\ge16$.
+\end{theorem}
+
+\begin{theorem}\label{combs}
+Every haircomb $T$ with $n\ge2$ vertices satisfies
+\[
+ h(T)\ \ge\ \frac{n}{16006\,\lambda} .
+\]
+\end{theorem}
+
+So the exponent of $n$ is $1-o(1)$ in both cases. Radoslav Fulek and Slobodan Mitrovi\'c \cite{FM} had proved
+\begin{equation}\label{known}
+ h(T)\ge\sqrt{\frac n2}-\frac12\ \text{ for trees},\qquad h(T)\ge c\,n^{2/3}\ \text{ for haircombs, with a fixed }c>0
+\end{equation}
+(Theorems 1 and 2 in \cite{FM}, p.~2). The proofs of Theorems~\ref{trees} and~\ref{combs} are constructive. The constants were chosen for a simple proof. \emph{The improvement is asymptotic:} the bound of Theorem~\ref{trees} with the best $K$ exceeds $\sqrt{n/2}$ only from about $n=10^{108}$, its form with the constant $25$ only from about $n=10^{11000}$, and that of Theorem~\ref{combs} exceeds $n^{2/3}$ only from about $n=10^{18}$. For smaller $n$ the bounds \eqref{known} are better. See Table~\ref{tab:size}.
+
+\subsection*{What was known, and what is new}
+\begin{itemize}
+\item \emph{Special trees.} Maria Axenovich and Lale \"Ozkahya \cite{AO} proved linear bounds for several classes, among them $n/6$ for caterpillars and $5n/12$, $n/3$ and more than $n/4$ for spiders with $3$, $4$ and at least $5$ legs, up to rounding. For all trees they had the order $n^{1/3}$, and for haircombs $\sqrt n$. At least $73$ entries of our table of small trees were also known (Section~\ref{sec:small}).
+\item \emph{Low and long trees.} If a tree has a root from which all downward paths have at most $H$ vertices, then $h(T)\ge n/(2H)-1/2$ \cite[Lemmas 1 and 2]{FM}. A path with $2k$ vertices gives $h(T)\ge k$ (Albertson, Pach and Young, see \cite[Construction 13]{AO}). So with $\beta=\exp(C\sqrt{\log n\log\log n})$ the order of Theorem~\ref{trees} is immediate if the height is at most $\beta$ or the diameter is at least $n/\beta$.
+\item \emph{Many haircombs.} The estimate of overlaps in \cite[Section 3]{FM} already gives $\Omega(n/\log n)$ for haircombs in which the vertices are spread over enough legs. We make this precise in Section~\ref{sec:prior}.
+\item \emph{The construction.} In Section~\ref{sec:rooted} we choose the best of four options at every vertex. \emph{Options 1 to 3 are instances of the pairing strategy of Fulek and Mitrovi\'c.} Their Theorem 3 shows that the recursion they use cannot do better in general. Option 4, a group on six legs, is the new kind of witness. New is also the way in which the options are combined and counted.
+\end{itemize}
+
+\subsection*{The linear question stays open} In their concluding remarks (Section 4, p.~7 of the preprint, version 2) Fulek and Mitrovi\'c write: ``our lower bound could be still improved by considering more general homometric sets''. This is what we do here. The section ends with an expectation: ``we have no good guess how a tree witnessing a sublinear upper bound (if it exists) should look like, and we are prone to believe that the right bound in case of trees is linear in $n$.'' \emph{We neither prove nor disprove this, not even for haircombs.} Section~\ref{sec:limits} shows that our construction alone cannot decide it: on some trees the pairs that it finds are much smaller than $n/\log n$. This says nothing about $h$ of these trees.
+
+\subsection*{Status} The proofs are by hand and complete in this paper. An AI referee checked the notes on which the paper is based, and a second AI referee checked the paper itself. Nothing has been checked in Lean or another proof assistant, there was no peer review, and no human expert has reviewed the paper. We found no earlier proof of Theorems~\ref{trees} and~\ref{combs}. The search did not include GitHub. Details are in Sections~\ref{sec:check} and~\ref{sec:prior}.
+
+\subsection*{How large must $n$ be?} Table~\ref{tab:size} shows from which size on the bounds say something. In \cite{FM} the constant $c$ is not specified. If one ignores rounding, the last step of the proof there gives $c=128^{-1/3}=0.198\ldots$
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lll}
+\toprule
+bound& exceeds& from about\\
+\midrule
+Theorem~\ref{trees}, best $K$& $1$& $n=10^{24.5}$\\
+Theorem~\ref{trees}, best $K$& $\sqrt{n/2}$& $n=10^{107.5}$\\
+$n\exp(-25\sqrt{\log n\log\log n})$& $\sqrt{n/2}$& $n=10^{11000}$\\
+Theorem~\ref{combs}& $1$& $n=10^{5.5}$\\
+Theorem~\ref{combs}& $\sqrt{n/2}$& $n=10^{11.3}$\\
+Theorem~\ref{combs}& $0.198\,n^{2/3}$& $n=10^{15.7}$\\
+Theorem~\ref{combs}& $n^{2/3}$& $n=10^{18}$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{When the proved bounds become useful. The values were found numerically (\texttt{check/numbers.py}).}\label{tab:size}
+\end{table}
+
+That the comparison stays true for all larger $n$ is easy to see. Let $r\ge1$ be an integer with $2^r\le n$. For $K>n^{1/r}$ we have $\fl{\log_Kn}\le r-1$. If $K$ tends to $n^{1/r}$, Theorem~\ref{trees} gives
+\begin{equation}\label{rform}
+ h(T)\ \ge\ \frac{n^{1-1/r}}{(16000\lambda)^r} .
+\end{equation}
+For $r=4$ this is larger than $\sqrt{n/2}$ if $\frac14\log n+\frac12\log2>4\log(16000(1+\log_2n))$. This holds for $n=10^{108}$, where the two sides are about $62.52$ and $62.26$. The left side grows faster than the right side as soon as $\log n>16$. In the same way, $\frac13\log n>\log(16006(1+\log_2n))$ holds for $n=10^{18}$ and hence for all larger~$n$.
+
+\section{The plan}\label{sec:plan}
+\emph{Pairs of equal paths.} Take a vertex $v$ with two branches below it, and in each branch a path that starts at the child of $v$. If both paths have $k$ vertices, they form a homometric pair. Many such pairs can be united if they lie in different places of the tree, because then all distances between them are sums of distances to a common point, and these agree on both sides. This is the pairing strategy of \cite{FM}. It fails for a long path with single legs of very different or badly placed lengths.
+
+\emph{Six legs.} Suppose that legs hang from a long path, one at each position. Put vertices of $A$ and of $B$ on the \emph{same} leg, in different depths. For three legs we can choose the depths such that two projections agree on both sides, depth plus position and depth minus position. The distances do not agree yet, but their difference is a product of simple factors. A second triple further along the path, with sides reversed, produces the opposite difference, and everything cancels. Because the projections agree, such groups do not disturb each other if they occupy separate stretches of the path. If the legs have length at least $L$, and six of them with suitable gaps lie within $L/4$ of the path, we can use a fixed proportion of $L$ vertices.
+
+\emph{Counting.} Thus if the legs of length about $L$ contain many vertices compared with the length of the path, we find many groups. This leads to an estimate of the following form: the total length of all legs along a path with $m$ vertices is at most of order $\log n$ times $m$ plus the size of the pair that we find, with one exceptional leg. For a haircomb this is already Theorem~\ref{combs}. The factor $\log n$ is the number of scales $L$.
+
+\emph{General trees.} Here the legs have branches themselves. We cut the tree into about $\log_Kn$ bands, according to the size of the pair found below each vertex. In each band the number of leaves is under control, so that the band consists of few paths. Every band costs a factor of order $\log n$, and the choice of the parameter $K$ costs a factor $K$. The best $K$ is about $\exp(\sqrt{\log n\log\log n})$.
+
+\section{Six legs on a path}\label{sec:six}
+\subsection*{Legs and projections} Number the vertices of a path in a tree by $0,1,2,\dots$ and call these numbers \emph{positions}. We call the path the spine, in any tree. A \emph{leg} at position $x$ is a path that starts at a neighbour of $x$ outside the spine and leads away from $x$. Write $(x,y)$ for its $y$-th vertex, $y\ge1$. So $(x,y)$ has distance $y$, its \emph{depth}, from the spine. The spine vertex itself does not belong to the leg. Several legs at one position must start at different neighbours. Since a tree has no cycles, the distance of $(x,y)$ and $(x',y')$ is
+\begin{equation}\label{dist}
+ |y-y'|\ \text{ on the same leg},\qquad y+y'+|x-x'|\ \text{ on different legs},
+\end{equation}
+also if $x=x'$.
+
+Let $A$ and $B$ be disjoint sets of the same size, consisting of vertices on legs. We say that their \emph{projections agree} if the multiset of all $y+x$ is the same for $A$ and $B$, and the multiset of all $y-x$ is the same, too. The pair is \emph{balanced} if it is homometric and its projections agree. 
+
+\begin{lemma}\label{union}
+\begin{enumerate}
+\item[(a)] Let $(A_1,B_1)$ and $(A_2,B_2)$ be pairs whose projections agree, and let all positions of the first pair be smaller than all positions of the second pair. Then each distance occurs equally often between $A_1$ and $A_2$ as between $B_1$ and $B_2$.
+\item[(b)] If balanced pairs use pairwise disjoint intervals of positions, their union is balanced.
+\item[(c)] At one position take $2j$ legs, in pairs, and let the two legs of a pair have equally many vertices. Put the first leg of each pair into $A$ and the second into $B$. This is a balanced pair.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) For $(x,y)$ in the first pair and $(x',y')$ in the second pair the distance is $(y-x)+(y'+x')$ by \eqref{dist}. So the number of pairs with distance $t$ is the sum over $i$ of the number of vertices with $y-x=i$ in the first set times the number of vertices with $y'+x'=t-i$ in the second set. These numbers agree for the two sides. (b) A pair of vertices of the union lies within one of the sets or between two of them. The first case is clear and the second is (a). The projections agree because they agree for each part. (c) Within a leg the distances depend only on its length. Between legs of different pairs the distances are $y+y'$, and the two legs of a pair contain the same depths. For the same reason the projections agree.
+\end{proof}
+
+\subsection*{The condition on the gaps} Let $x_1<x_2<\dots<x_6$ be positions with successive gaps $a,b,g,d,e$. So $x_2-x_1=a$, and $x_6-x_5=e$. We require
+\begin{equation}\label{legal}
+\begin{gathered}
+ a\ne b,\qquad d\ne e,\\
+ \{d,\,e,\,d+e,\,|d-e|\}\cap\{2a,\,2b,\,2(a+b)\}=\varnothing,\\
+ \{a,\,b,\,a+b,\,|a-b|\}\cap\{2d,\,2e,\,2(d+e)\}=\varnothing .
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{avail}
+Among any $32$ positions there are six with \eqref{legal}. They can be chosen such that the first two are the two smallest of the $32$.
+\end{lemma}
+\begin{proof}
+Go through the positions in increasing order. Let $x_1,x_2$ be the first two. Let $x_3$ be the next position with $b\ne a$. At most one position is skipped, so $x_3$ is among the first four. Let $x_4$ be the position after $x_3$. It is among the first five. Put
+\[
+ F=\{2a,2b,2(a+b)\},\qquad E=F\cup\{\tfrac i2:\ i\in\{a,b,a+b,|a-b|\},\ i\text{ even}\}.
+\]
+Then $|E|\le7$, and \eqref{legal} says that $a\ne b$, $d\ne e$, none of $d,e,d+e$ is in $E$, and $|d-e|\notin F$. Let $x_5$ be the next position after $x_4$ with $d\notin E$. At most seven are skipped, so $x_5$ is among the first $13$. Now consider the values of $e$ that are forbidden. The condition $e\notin E$ forbids at most $7$ values, and $e\ne d$ forbids one. For each $f\in F$ the equations $d+e=f$ and $|d-e|=f$ have together at most the two positive solutions $d+f$ and $|d-f|$. This gives at most $6$ values. Finally $d+e\in E\setminus F$ forbids at most $4$ values. Together at most $18$ values are forbidden, so at most $18$ positions are skipped, and $x_6$ is among the first $13+19=32$.
+\end{proof}
+
+\subsection*{The basic triple} We write multisets of numbers as Laurent polynomials in a variable $z$, with a term $z^i$ for each element $i$. The \emph{defect} of a pair is the polynomial of all distances in $A$ minus that of all distances in $B$. Consider three legs at the positions $0$, $a$, $a+b$ and put
+\[
+ (w_1,w_2,w_3)=(b,\,-a-b,\,a).
+\]
+On leg $k$ take the depth $c+w_k$ for $A$ and $c-w_k$ for $B$, where $c$ is large enough. Without the common term $c$ the projections are as follows.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& $A$& $B$\\
+\midrule
+$y+x-c$& $b,\ -b,\ 2a+b$& $-b,\ 2a+b,\ b$\\
+$y-x-c$& $b,\ -2a-b,\ -b$& $-b,\ b,\ -2a-b$\\
+\bottomrule
+\end{tabular}
+\end{center}
+So the projections agree. The distances minus $2c$ are, for the pairs of legs $12$, $13$, $23$,
+\[
+\begin{aligned}
+ A:&\quad b-(a+b)+a=0,&\quad b+a+(a+b)&=2a+2b,&\quad -(a+b)+a+b&=0,\\
+ B:&\quad -b+(a+b)+a=2a,&\quad -b-a+(a+b)&=0,&\quad (a+b)-a+b&=2b .
+\end{aligned}
+\]
+Therefore the defect of the triple is
+\begin{equation}\label{defect}
+ z^{2c}\bigl(1+z^{2a+2b}-z^{2a}-z^{2b}\bigr)=z^{2c}(1-z^{2a})(1-z^{2b}).
+\end{equation}
+
+\subsection*{The group} Now we use both triples of legs and many copies.
+
+\begin{lemma}\label{group}
+Let $x_1<\dots<x_6$ satisfy \eqref{legal}, let $L$ be an integer with $x_6-x_1\le L/4$, and let there be a leg with at least $L$ vertices at each $x_k$. Then there is a balanced pair on these six legs with at least $L/48$ vertices on each side.
+\end{lemma}
+\begin{proof}
+\emph{The vertices.} Let $C$ be a set of integers, the \emph{bases}, to be chosen below. On leg $k\in\{1,2,3\}$ we take on side $\varepsilon$ ($\varepsilon=0$ for $A$ and $\varepsilon=1$ for $B$) the depths
+\begin{equation}\label{depths}
+ c+id+je+(-1)^{i+j+\varepsilon}w_k\qquad(c\in C,\ i,j\in\{0,1\}).
+\end{equation}
+These are four copies of the basic triple for each base, at $c$, $c+d$, $c+e$ and $c+d+e$, and in the second and third copy the sides are exchanged. On the legs $4,5,6$ we do the same with $(a,b)$ and $(d,e)$ exchanged and with the sides exchanged once more. So the depths on leg $3+k$ are
+\[
+ c+ia+jb+(-1)^{i+j+\varepsilon+1}w_k',\qquad(w_1',w_2',w_3')=(e,\,-d-e,\,d).
+\]
+
+\emph{No repetitions for one base.} Consider leg $k\le3$ and one base $c$. Both sides together use the eight offsets $id+je\pm w_k$. The four numbers $id+je$ are different, since $d\ne e$. So two offsets with the same sign of $w_k$ are different. If two offsets with opposite signs are equal, then $2|w_k|$ is a difference of two of the numbers $0,d,e,d+e$, and as $w_k\ne0$, it is one of $d,e,d+e,|d-e|$. But $2|w_k|$ is one of $2a,2b,2(a+b)$, and \eqref{legal} excludes this. For the legs $4,5,6$ the last line of \eqref{legal} is used in the same way.
+
+\emph{The bases.} All offsets have absolute value at most $a+b+d+e<x_6-x_1\le\fl{L/4}$. Choose the bases from $\fl{L/4}+1,\dots,\fl{3L/4}$. Then all depths lie between $1$ and $L$. For each of the six legs form all differences of two of its eight offsets, and let $\Delta$ be the set of all these numbers. It contains $0$, we have $\Delta=-\Delta$, and $|\Delta|\le6\cdot8^2=384$. Now choose the bases greedily. Take the smallest candidate $c$ and delete all candidates in $c+\Delta$. Repeat this as long as possible. For two chosen bases $c\ne c'$ we have $c'-c\notin\Delta$, so $c+\alpha\ne c'+\beta$ for any two offsets $\alpha,\beta$ of the same leg. Hence all depths used on one leg, for all bases and both sides, are different.
+
+By \eqref{legal} we have $a+b\ge3$ and $d+e\ge3$, so $L\ge4\cdot7=28$. The number of candidates is at least $L/2-1\ge L/3$, so $|C|\ge L/1152$. Each side has $6\cdot4\,|C|=24\,|C|\ge L/48$ vertices.
+
+\emph{Projections.} Each copy of a basic triple has projections that agree, also if its sides are exchanged. So the projections of $A$ and $B$ agree on the first three legs, on the last three legs, and altogether.
+
+\emph{Distances within a leg.} Consider leg $k\le3$. Put
+\[
+ C(z)=\sum_{c\in C}z^c,\qquad Q(z)=\sum_{i,j\in\{0,1\}}z^{id+je+(-1)^{i+j}w_k} .
+\]
+The depths on side $A$ have the polynomial $C(z)Q(z)$. If we replace $(i,j)$ by $(1-i,1-j)$, then $i+j$ keeps its parity, and
+\[
+ d+e-\bigl(id+je+(-1)^{i+j}w_k\bigr)=(1-i)d+(1-j)e-(-1)^{i+j}w_k .
+\]
+So the depths on side $B$ have the polynomial $C(z)\,z^{d+e}Q(z^{-1})$. For a set of depths with polynomial $U(z)$, the coefficient of $z^t$ with $t>0$ in $U(z)U(z^{-1})$ is the number of pairs at distance $t$ on this leg. For both sides this product is
+\[
+ C(z)\,C(z^{-1})\,Q(z)\,Q(z^{-1}).
+\]
+So the distances within the leg agree, including those between different bases. The legs $4,5,6$ are treated in the same way, with $a+b$ in place of $d+e$.
+
+\emph{Distances between the legs of one triple.} Let $A_k$ and $B_k$ be the polynomials of the depths on leg $k\le3$ and put $S_k=A_k+B_k$ and $D_k=A_k-B_k$. By \eqref{dist} the distances between different legs contribute to the defect
+\[
+ \sum_{1\le k<l\le3}z^{x_l-x_k}(A_kA_l-B_kB_l)=\frac12\sum_{1\le k<l\le3}z^{x_l-x_k}(S_kD_l+D_kS_l).
+\]
+For a single copy at $c=0$, as a formal expression, we have $S_k^0=z^{w_k}+z^{-w_k}$ and $D_k^0=z^{w_k}-z^{-w_k}$. A copy at $c'$ multiplies both by $z^{c'}$, and an exchange of the sides changes the sign of $D_k$ only. Summing over all copies we get
+\[
+\begin{aligned}
+ S_k&=C(z)\,(1+z^d+z^e+z^{d+e})\,S_k^0=C(z)\,(1+z^d)(1+z^e)\,S_k^0,\\
+ D_k&=C(z)\,(1-z^d-z^e+z^{d+e})\,D_k^0=C(z)\,(1-z^d)(1-z^e)\,D_k^0 .
+\end{aligned}
+\]
+So every product $S_kD_l$ and $D_kS_l$ is $C(z)^2(1-z^{2d})(1-z^{2e})$ times the product for a single copy. For a single copy at $c=0$ the sum is given by \eqref{defect}. Hence the contribution of the first triple is
+\begin{equation}\label{full}
+ C(z)^2(1-z^{2a})(1-z^{2b})(1-z^{2d})(1-z^{2e}).
+\end{equation}
+For the second triple $(a,b)$ and $(d,e)$ are exchanged, and so are the sides. Its contribution is the negative of \eqref{full}. The sum is zero.
+
+\emph{Distances between the triples.} All positions of the first triple are smaller than those of the second triple, and the projections agree on each triple. By Lemma~\ref{union}(a) these distances agree.
+
+So the pair is homometric, and it is balanced.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.85cm,y=.27cm]
+\draw[thick] (0,0)--(11,0);
+\foreach \x in {0,...,11} \fill (\x,0) circle (1.3pt);
+\foreach \x in {0,1,5,6,7,11}{\draw[black!55] (\x,0)--(\x,-16);\node[above] at (\x,.3){\small $\x$};
+ \foreach \y in {1,...,16} \fill[black!55] (\x,-\y) circle (.8pt);}
+\foreach \x/\y in {0/3,0/6,0/10,0/15, 1/1,1/6,1/12,1/15, 5/6,5/7,5/9,5/12, 6/2,6/7,6/11,6/14, 7/2,7/5,7/11,7/16, 11/5,11/8,11/10,11/11}
+ \draw[fill=black] (\x,-\y) circle (2.9pt);
+\foreach \x/\y in {0/2,0/7,0/11,0/14, 1/2,1/5,1/11,1/16, 5/5,5/8,5/10,5/11, 6/3,6/6,6/10,6/15, 7/1,7/6,7/12,7/15, 11/6,11/7,11/9,11/12}
+ \draw[thick,fill=white] (\x,-\y) circle (2.9pt);
+\end{tikzpicture}
+\caption{A group on six legs with $(a,b,g,d,e)=(1,4,1,1,4)$ and the single base $c=6$. For one base legs with $16$ vertices are enough here. The $24$ black and the $24$ white vertices form a balanced pair. The legs at $6,7,11$ repeat those at $0,1,5$ with the colours exchanged, because here $(d,e)=(a,b)$. The program \texttt{check/sixleg.py} confirms the $276$ distances on each side.}\label{fig:six}
+\end{figure}
+
+\section{A rooted construction}\label{sec:rooted}
+Let $T$ be a tree with $n\ge2$ vertices and choose a root $o$. For a vertex $v$ let $T_v$ be the subtree of $v$ and all its descendants, and let the \emph{height} $H(v)$ be the number of vertices of a longest downward path that starts at $v$. For a child $w$ of $v$ there is thus a path with $H(w)$ vertices that starts at $w$ and leads down. A \emph{rooted pair} at $v$ is a homometric pair in $T_v$ such that the multisets of distances to $v$ are the same for both sides.
+
+We now define a \emph{score} $s(v)$, the size of a certain rooted pair at $v$. Leaves have score $0$. Let $v$ not be a leaf, and let the scores of all its proper descendants be defined. Call a child of $v$ with the largest score the \emph{preferred} child. Ties are broken by an order of the vertices that is fixed in advance. The \emph{preferred path} from $v$ goes from each vertex to its preferred child and ends at a leaf. We number its vertices from $0$ at $v$. For a vertex of this path, the subtrees $T_w$ of its children $w$ off the path are called \emph{side subtrees}. The \emph{height of $T_w$} is $H(w)$. The score $s(v)$ is the size of the largest of the following rooted pairs.
+
+\begin{enumerate}
+\item[1.] \emph{Union.} The union of the chosen rooted pairs of all children of $v$.
+\item[2.] \emph{Children.} Order the children of $v$ by decreasing height and pair the first with the second, the third with the fourth, and so on. An unpaired last child is dropped. For each pair of children take downward paths from both, each with as many vertices as the smaller of the two heights. Put one into $A$ and the other into $B$.
+\item[3.] \emph{Side subtrees.} Do the same with the side subtrees at each position of the preferred path from $v$, and take the union over all positions.
+\item[4.] \emph{Groups on six legs.} At each position of the preferred path that has side subtrees keep one of the largest height, and in it a longest downward path as a leg. Consider one power of two $L\le n$. Take the positions where the kept height is in $[L,2L)$. Cut the preferred path from its start into blocks of $\fl{L/4}+1$ consecutive positions, where the last block may be shorter. As long as a block contains at least $32$ of these positions, apply Lemma~\ref{avail} to the first $32$, form a group by Lemma~\ref{group}, and disregard from now on all positions up to the sixth position of the group. Take the union of all groups for this $L$. There is one such candidate for each $L$.
+\end{enumerate}
+
+Each option gives a rooted pair. For option 1, the distance between vertices in subtrees of different children is the sum of the distances to $v$, and these are the same on both sides. For option 2 and option 3 see Lemma~\ref{union}(c) and~(b). For option 4, a block spans at most $\fl{L/4}$, so that Lemma~\ref{group} applies, and different groups use disjoint intervals. In options 2 to 4 the distance to $v$ is $x+y$ for a vertex at position $x$ and depth $y$, and these multisets agree because the projections do.
+
+The first two options are those of the recursion in \cite[Definition 1]{FM}, and option 3 is another case of the pairing strategy there (Observation 1 in \cite{FM}). In option 4 we do nothing with fewer than $32$ positions. Every other fixed rule for them, which may add further groups of Lemma~\ref{group} in separate intervals, is also fine for all that follows.
+
+Options 1 and 2 give
+\begin{equation}\label{basic}
+ s(v)\ \ge\sum_{w\text{ child of }v}s(w),\qquad s(v)\ \ge\ \text{second largest height of a child of }v,
+\end{equation}
+where the second largest height is $0$ if $v$ has fewer than two children. We note some consequences.
+
+\begin{lemma}\label{simple}
+\begin{enumerate}
+\item[(a)] If $w$ is a descendant of $v$, then $s(w)\le s(v)$.
+\item[(b)] $s(v)=0$ if and only if $T_v$ is a path that starts at $v$.
+\item[(c)] If $w_1,\dots,w_j$ are descendants of $v$ and none of them is a descendant of another, then $\sum s(w_i)\le s(v)$.
+\item[(d)] Put $\sigma=\max\{s(o),\fl{H(o)/2}\}$. Then $h(T)\ge\sigma\ge1$ and $H(o)\le2\sigma+1\le3\sigma$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) and (c) follow from the first inequality in \eqref{basic}, applied repeatedly from $v$ downwards. (b) If a vertex of $T_v$ has two children, its score is positive by \eqref{basic}, and so is $s(v)$ by (a). If $T_v$ is a path, no option finds anything. (d) A longest downward path from $o$ contains two consecutive paths with $\fl{H(o)/2}$ vertices each, and these are homometric. Since $n\ge2$, we have $H(o)\ge2$.
+\end{proof}
+
+\section{The height estimate, and haircombs}\label{sec:heights}
+\begin{lemma}\label{charge}
+Let $P$ consist of the first $m\ge1$ vertices of the preferred path from $v$. Let $h_1,\dots,h_j$ be the heights of some of the side subtrees at the vertices of $P$. Here the child of the last vertex of $P$ on the preferred path does not count as a side subtree. Then
+\[
+ \sum_ih_i\ \le\ 4000\,\lambda\,(m+s(v))+\max_ih_i,
+\]
+where the maximum is $0$ if $j=0$.
+\end{lemma}
+\begin{proof}
+Write $s=s(v)$. We estimate the sum over all side subtrees at $P$ and look at the selection at the end.
+
+\emph{All but the highest at each position.} At one position let the heights be $\eta_1\ge\eta_2\ge\cdots$. Then $\eta_2+\eta_3+\eta_4+\cdots\le2(\eta_2+\eta_4+\cdots)$. By option 3 the sum of $\eta_2+\eta_4+\cdots$ over all positions of the preferred path is at most $s$. So these subtrees contribute at most $2s$. What remains is one side subtree at each position, the \emph{kept} one.
+
+\emph{At most one height exceeds $s$.} Suppose that two side subtrees at the preferred path from $v$ have heights larger than $s$. Let $u$ be the lowest common ancestor of their roots. It lies on the preferred path, at the smaller of the two positions, and the two roots lie below or at two different children of $u$. Both children have heights larger than $s$. By \eqref{basic} and Lemma~\ref{simple}(a) we get $s<s(u)\le s(v)=s$, a contradiction. If there is one height larger than $s$, it is the largest at its position and hence kept. We call this subtree \emph{exceptional}.
+
+\emph{One scale.} Let $L\le s$ be a power of two and let $N_L$ be the number of positions in $P$ where the kept height is in $[L,2L)$. Consider the blocks in option 4. At most $m/(\fl{L/4}+1)+1\le4m/L+1$ blocks meet $P$. Each group takes at most $32$ positions out of consideration, and in each block fewer than $32$ positions are left over. By Lemma~\ref{group} each group has size at least $L/48$. All groups on the whole preferred path for this $L$ together have size at most $s$, so there are at most $48s/L$ of them. We count each block that meets $P$ as a whole and get
+\[
+ N_L\le32\Bigl(\frac{48s}L+\frac{4m}L+1\Bigr),\qquad 2L\,N_L\le64\,(48s+4m+L)\le64\,(49s+4m).
+\]
+
+\emph{All scales.} A kept subtree that is not exceptional has height at most $s$. So its height is in $[L,2L)$ for a power of two $L\le s\le n$, and there are at most $\lambda$ such $L$. Without the exceptional subtree the sum of all heights is therefore at most
+\[
+ 64\lambda\,(49s+4m)+2s\le\lambda\,(3138\,s+256\,m)\le4000\,\lambda\,(m+s).
+\]
+This is also true for $s=0$, where no $L$ occurs. If the selection contains the exceptional subtree, we have to add its height, which is then the largest one. Otherwise nothing is added.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{combs}]
+Let $T$ be a haircomb with paths $P_1,\dots,P_m$. The \emph{tooth} at the $i$-th spine vertex is $P_i$ without its first vertex. It may be empty. Choose the first vertex of $P_1$ as the root $o$, and choose the order for ties such that spine vertices come first. By Lemma~\ref{simple}(b) the first vertex of each tooth has score $0$. So the preferred path from $o$ goes along the whole spine, and at the end it continues into the last tooth if this is not empty. The side subtrees at the spine are the nonempty teeth of $P_1,\dots,P_{m-1}$. The spine and the last tooth together form a downward path with at most $H(o)$ vertices. Each tooth has at most $H(o)$ vertices as well. Lemma~\ref{charge} for the $m$ spine vertices gives
+\[
+ n\ \le\ H(o)+4000\,\lambda\,(m+s(o))+H(o).
+\]
+With $\sigma$ from Lemma~\ref{simple}(d) we have $m\le H(o)\le3\sigma$ and $s(o)\le\sigma$. Hence $n\le(4000\lambda\cdot4+6)\,\sigma\le16006\,\lambda\,\sigma$, and $h(T)\ge\sigma$.
+\end{proof}
+
+\section{General trees}\label{sec:bands}
+In this section we prove Theorem~\ref{trees}. Let $T$, $o$ and $\sigma$ be as in Section~\ref{sec:rooted}, let $K\ge2$ be real and
+\[
+ r=1+\fl{\log_Kn},\qquad\text{so that}\quad K^r>n .
+\]
+
+\subsection*{The stages} There are $r$ stages, for $B=K^{r-1},K^{r-2},\dots,K,1$. At the beginning of a stage we have some \emph{pending} subtrees $T_w$ with the following property.
+\begin{equation}\label{inv}
+ \text{No pending root is a descendant of another one, and all have scores below }KB.
+\end{equation}
+Before the first stage only $T=T_o$ is pending, and \eqref{inv} holds, as $s(o)\le n<K^r$. In the stage for $B$ we do the following. A pending subtree with $s(w)<B$ stays as it is. From every other pending subtree $T_w$ we remove the set of all vertices $u\in T_w$ with $s(u)\ge B$. We call this set a \emph{component}. By Lemma~\ref{simple}(a) it contains with each vertex all vertices on the path up to $w$. In particular it is connected. The children of removed vertices that are not removed themselves are called \emph{exits}. Their subtrees become pending. So all vertices of $T_w$ are either removed or in a new pending subtree, and all new pending roots have scores below $B$. Thus \eqref{inv} holds for the next stage, where $B$ is replaced by $B/K$.
+
+Let $S$ be the sum of the heights of all pending subtrees at the beginning of the stage, and $S'$ the same sum at the end. Let $M$ be the number of vertices removed in this stage. A \emph{leaf} of a component is a vertex none of whose children is in the component. The leaves of all components have scores at least $B$, and none is a descendant of another. By Lemma~\ref{simple}(c)
+\begin{equation}\label{leaves}
+ \text{there are at most }s(o)/B\le\sigma/B\text{ leaves in all components together.}
+\end{equation}
+We now cut the components into paths in two different ways.
+
+\subsection*{The number of removed vertices} We claim
+\begin{equation}\label{M}
+ M\le S+K\sigma .
+\end{equation}
+For $u$ in a component let $H^*(u)$ be the largest number of vertices of a downward path from $u$ within the component. From each vertex that is not a leaf of the component continue to a child in the component with the largest $H^*$. This cuts each component into downward paths, one for each leaf. The path that starts at the root $w$ of the component has at most $H(w)$ vertices. These paths together have at most $S$ vertices. Any other path starts at a vertex $u'$ whose parent $u$ was continued to another child $u''$ with $H^*(u'')\ge H^*(u')$. The path from $u'$ has $H^*(u')$ vertices, and both $H(u')$ and $H(u'')$ are at least this number. So it is at most the second largest height of a child of $u$, which by \eqref{basic} is at most $s(u)<KB$. By \eqref{leaves} these paths have together at most $(\sigma/B)\cdot KB=K\sigma$ vertices.
+
+\subsection*{The heights of the exits} We claim
+\begin{equation}\label{S}
+ S'\le(1+4000\lambda)(S+2K\sigma).
+\end{equation}
+Now cut the components in another way: continue from each vertex $u$ that is not a leaf of its component to the preferred child of $u$. This child is in the component, because some child has a score of at least $B$, and the preferred child has the largest score. Again there is one path for each leaf. Each path $P$ consists of the first $m_P$ vertices of the preferred path from its first vertex $v_P$. We have $\sum m_P=M$, and since $s(v_P)<KB$, \eqref{leaves} gives $\sum s(v_P)\le K\sigma$.
+
+The exits at a path $P$ are roots of side subtrees at $P$, except that the preferred child of the last vertex of $P$ may also be an exit. By Lemma~\ref{charge} the heights of the side subtrees at $P$ that belong to exits, without the largest one, have a sum of at most $4000\lambda(m_P+s(v_P))$. Summing over all paths we see that all exits except at most two for each path contribute to $S'$ at most
+\begin{equation}\label{most}
+ 4000\,\lambda\,(M+K\sigma).
+\end{equation}
+
+Next we show that each component has at most one exit whose height is larger than $KB$. No exit is a descendant of another exit of the same component, since all proper ancestors of an exit within $T_w$ are in the component. If two exits have heights larger than $KB$, let $u$ be their lowest common ancestor. It is in the component, and two of its children have heights larger than $KB$. By \eqref{basic} we get $s(u)>KB$, but all scores in $T_w$ are below $KB$. The height of such a large exit is less than the height $H(w)$ of the pending subtree from which the component was taken. So all large exits, together with the pending subtrees that stayed as they were, contribute at most $S$.
+
+The remaining exits are among the two for each path and have heights at most $KB$. By \eqref{leaves} they contribute at most $2(\sigma/B)\cdot KB=2K\sigma$. Together with \eqref{most} and \eqref{M}
+\[
+ S'\le S+2K\sigma+4000\lambda(M+K\sigma)\le S+2K\sigma+4000\lambda(S+2K\sigma),
+\]
+which is \eqref{S}.
+
+\subsection*{All stages} Let $R$ be the number of vertices that were removed before the stage, and put $U=R+S+2K\sigma$. After the stage the corresponding value is $U'=(R+M)+S'+2K\sigma$. By \eqref{M} we have $R+M+2K\sigma\le U+K\sigma\le2U$, and by \eqref{S} we have $S'\le(1+4000\lambda)U$. Hence
+\[
+ U'\le(4000\lambda+3)\,U .
+\]
+At the beginning $R=0$ and $S=H(o)\le3\sigma$, so $U\le(3+2K)\sigma\le\frac72K\sigma$, because $K\ge2$. After the last stage, for $B=1$, all pending roots have score $0$. By Lemma~\ref{simple}(b) their subtrees are paths, and the number of vertices of each is its height. So at the end $n=R+S\le U$, and
+\begin{equation}\label{final}
+ n\ \le\ \tfrac72K\sigma\,(4000\lambda+3)^r\ \le\ K\sigma\,(16000\lambda)^r .
+\end{equation}
+In the last step we used $16000\lambda/(4000\lambda+3)\ge16000/4003>\frac72$ and $r\ge1$. As $h(T)\ge\sigma$, this is the first part of Theorem~\ref{trees}.
+
+\subsection*{The choice of $K$} Let $n\ge16$, $t=\log n$, $u=\log t$ and $K=\exp(\sqrt{tu})$. Then $t>2.77$ and $u>1$, so that $K>2$. We have $\log_Kn=\sqrt{t/u}$, hence $r\le1+\sqrt{t/u}$. Moreover $\lambda\le1+t/\log2\le2t$, so $\log(16000\lambda)\le\log32000+u\le12u$, because $\log32000<10.4<11u$. The first part of Theorem~\ref{trees} gives
+\[
+ \log\frac n{h(T)}\ \le\ \sqrt{tu}+12u\bigl(1+\sqrt{t/u}\bigr)=13\sqrt{tu}+12u\ \le\ 25\sqrt{tu},
+\]
+since $u\le t$ implies $u\le\sqrt{tu}$. This completes the proof of Theorem~\ref{trees}.\qed
+
+\section{Limits of the method}\label{sec:limits}
+We lose a factor $\log n$ for haircombs and a larger one for general trees. Is this only a matter of careful counting? The two results of this section say no: the losses really occur for the construction that we use. \emph{They are statements about methods, not about $h$. They give no upper bound for $h(T)$.}
+
+\subsection*{Haircombs} Besides our groups one can use the idea of \cite{FM}: divide the legs of the haircomb into two classes, shift one copy of the haircomb along the other, and take the vertices of the first class that fall on vertices of the second class. The numbers of such vertices are called overlaps. In \cite{FM} the average over all shifts is estimated.
+
+\begin{proposition}\label{limcomb}
+For every constant $c_0$ there are a constant $C$ and haircombs with arbitrarily large numbers $n$ of vertices such that each of the following is at most $Cn/\log n$.
+\begin{enumerate}
+\item[(i)] The size $\sigma$ that the construction of Section~\ref{sec:rooted} finds from an end of the spine, with ties broken as in the proof of Theorem~\ref{combs}.
+\item[(ii)] The total size of any family of groups with these properties: each group uses at least two teeth, its size is at most $c_0$ times the length of its shortest tooth, and different groups lie in disjoint intervals of the spine.
+\item[(iii)] The overlap for every shift along the spine and for every division of the legs into two classes.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{The haircombs.} Let $k\ge5$ be large and take a spine with $m=2^{3k}$ positions. For each $L=2^j$ with $5\le j\le k$ cut the spine into cells of $2L$ consecutive positions. In each cell \emph{propose} a tooth of length $L$ at a random position among the middle $L$ positions of the cell. All choices are uniform and independent. Then delete every proposal for which there is a longer proposal at a distance less than $L/16$, where $L$ is the length of the proposal to be deleted. Here all original proposals are considered, also those that are deleted themselves. Proposals of the same length $L$ have distance greater than $L$. So any two teeth that remain, of lengths $L\le L'$, have distance at least $L/16$. In particular there is at most one tooth at each position.
+
+For one $L$ the proposals have total length $m/2$, so all proposals have total length $V=(k-4)m/2$. For a given position and a given $L'$ the probability of a proposal of length $L'$ there is at most $1/L'$. The sum over all powers of two $L'>L$ is at most $1/L$. Now fix the position of a proposal of length $L$. This does not influence the longer proposals. There are $L/8-1$ positions at a distance less than $L/16$. So the proposal is deleted with probability at most $1/8$. The expected total length of the deleted proposals is at most $V/8$. By Markov's inequality, with probability at least $3/4$ the remaining teeth have total length at least $V/2$. In this case
+\begin{equation}\label{size}
+ (k-4)\,m/4\ \le\ n\ \le\ m+V,\qquad\text{so }m=O(n/\log n).
+\end{equation}
+
+\emph{Part (ii).} Let $\ell$ be the length of the shortest tooth of a group. Two teeth of the group have distance at least $\ell/16$. So the size of the group is at most $c_0\ell\le16c_0$ times the length of its interval. The intervals are disjoint, and the total size is at most $16c_0m$.
+
+\emph{Part (i).} Six teeth with lengths at least $L$ span at least $5L/16>L/4$. So option 4 never finds a group. The preferred path goes along the spine, and there is at most one side subtree at each position. So option 3 finds nothing. Option 2 at a spine vertex gives at most the length of its tooth, at most $2^k$. The teeth have score $0$. So the score does not increase by option 1, and $s(o)\le2^k\le m$. Finally $H(o)\le m+2^k\le2m$. Hence $\sigma\le m$.
+
+\emph{Part (iii).} For $1\le t<m$ and $L=2^j$ with $5\le j\le k$ let $N_{L,t}$ be the number of positions $x$ such that $x$ and $x+t$ both have proposals of length at least $L$ (one or several, before deletion). First let $q$ different positions be given. \emph{The probability that each of them has a proposal of length at least $L$ is at most $(2/L)^q$.} To see this, assign to each of the positions a length $L_i\ge L$, and consider the event that there is a proposal of length $L_i$ at the $i$-th position, for all $i$. If two positions with the same $L_i$ are in the same cell, this is impossible. Otherwise the choices are independent, and the probability is at most $\prod1/L_i$. The sum over all assignments is at most $\prod_i\sum_{L'\ge L}1/L'\le(2/L)^q$.
+
+Put $r=16m/L^2$. This is an integer, and $r\ge16\cdot2^k$. The pairs $\{x,x+t\}$ are the edges of a graph whose components are paths. If $N_{L,t}\ge3r$, there are $r$ disjoint pairs among those counted, since each pair meets at most two others. There are at most $\binom mr\le(\mathrm em/r)^r$ choices for $r$ pairs. Therefore
+\[
+ \Pr(N_{L,t}\ge3r)\ \le\ \Bigl(\frac{\mathrm em}r\Bigr)^r\Bigl(\frac2L\Bigr)^{2r}=\Bigl(\frac{4\mathrm em}{rL^2}\Bigr)^r=\Bigl(\frac{\mathrm e}4\Bigr)^r\le\Bigl(\frac{\mathrm e}4\Bigr)^{16\cdot2^k}.
+\]
+There are fewer than $k\,2^{3k}$ choices of $(L,t)$, so with probability tending to $1$ as $k\to\infty$ we have $N_{L,t}<48m/L^2$ for all $L$ and $t$. For large $k$ there is thus a haircomb with this property and with \eqref{size}.
+
+Let $l_x$ be the length of the tooth at $x$, or $0$ if there is none. The leg at $x$ has $1+l_x$ vertices, together with its spine vertex. For a shift by $t\ge1$ the overlap is at most
+\[
+ m+\sum_x\min(l_x,l_{x+t})\ \le\ m+\sum_LL\,N_{L,t}\ \le\ m+48m\sum_{j\ge5}2^{-j}=4m .
+\]
+Here we used that a power of two $l\ge32$ is at most the sum of all powers of two from $32$ to $l$. Negative shifts are the same with the classes exchanged. For the shift $0$ there is no overlap, because the classes have no common leg.
+\end{proof}
+
+One might try to put groups inside the gaps of other groups. The two projections alone do not allow this. Consider a balanced pair on six legs whose first leg is at position $0$, and let $D_1\ne0$ be the difference of the depth polynomials on this leg. For a new vertex $(x,y)$ in the gap after the first leg, the distances to $A$ minus the distances to $B$ have the polynomial $z^y(z^x-z^{-x})D_1$, by \eqref{dist} and because the multisets of $y+x$ agree. For a whole balanced pair inside this gap, whose vertices $(x,y)$ on one side give $\Pi_\pm=\sum z^{y\pm x}$, the defect is $(\Pi_+-\Pi_-)D_1$. This is not zero, as $\Pi_+>\Pi_-$ at $z=2$.
+
+\subsection*{General trees} The second result shows that a better count for the construction in Section~\ref{sec:rooted} cannot give a loss of a fixed power of $\log n$, whatever the bands are.
+
+\begin{proposition}\label{limtree}
+There are rooted trees with arbitrarily large numbers $n$ of vertices for which the size $\sigma$ found by the construction of Section~\ref{sec:rooted} from this root satisfies
+\[
+ \sigma=n\exp\bigl(-\Theta(\sqrt{\log n\log\log n})\bigr).
+\]
+\end{proposition}
+\begin{proof}
+Let $d\ge8$ be a power of two and put $R=d^d$ and $H_0=(R\,2^d)^d$. We define rooted trees $T_j(H)$ for $0\le j\le d$ and need $T_d(H_0)$. The tree $T_0(H)$ is a path with $H$ vertices, with its first vertex as the root. For $j\ge1$ put $M=H/R$ and start with a path with vertices $0,1,\dots,H-1$ and root $0$. Attach a second downward path with $M$ new vertices to the vertex $H-M-1$. So this vertex, the \emph{fork}, has two paths of $M$ vertices below it. For each
+\[
+ L=M/2^i,\qquad 0\le i<d,
+\]
+and each position $x=(2q+1)L<H/2$ with an integer $q\ge0$ attach a new copy of $T_{j-1}(L)$ by joining its root to $x$.
+
+\emph{The numbers are integers.} In each step $H$ is divided by at most $R\,2^{d-1}$. So for $T_j(H)$ within the construction we have $H\ge(R\,2^d)^j$, and all numbers $H$, $M$, $L$ are powers of two.
+
+\emph{Heights.} For each $L$ there are exactly $H/(4L)$ positions $x$, and different $L$ have different positions, because $L$ is the largest power of two that divides $x$. By induction $T_j(H)$ has height $H$: we have $x+1+L\le H$, and both paths at the fork end at depth $H$.
+
+\emph{Scores.} We show by induction on $j$ that the root of $T_j(H)$ has a score of at most
+\begin{equation}\label{score}
+ \frac HR\sum_{i=0}^{j-1}\Bigl(\frac d4\Bigr)^i .
+\end{equation}
+This is less than $H$, since $\sum_{i<d}(d/4)^i<2(d/4)^{d-1}<R$. For $j=0$ the score is $0$. Let $j\ge1$. By induction the root of each attached tree $T_{j-1}(L)$ has a score below $L\le M$. The fork has score $M$ by option 2. So at all vertices $0,\dots,H-M-2$ the preferred child is the next vertex of the path. Consider the preferred path from one of these vertices. There is at most one side subtree at each position, so option 3 finds nothing. The kept heights are powers of two. Two positions with the same kept height $L$ have distance at least $2L$, also if one of them is the fork, whose distance to the others is at least $H/2-M>2M$. A block for $L$ has $\fl{L/4}+1$ positions, so it contains at most one of them. So option 4 finds nothing. Option 2 gives at most $M$, since attached trees have height at most $M$. Going up from the fork to the root, we see that only option 1 can increase the score, at each position by the score of the attached tree. So the score of the root is at most $M$ plus the sum of the scores of all attached trees. Their heights have the sum $\sum_L\frac H{4L}\cdot L=\frac{dH}4$. With \eqref{score} for $j-1$ we get at most
+\[
+ \frac HR+\frac{dH}4\cdot\frac1R\sum_{i=0}^{j-2}\Bigl(\frac d4\Bigr)^i=\frac HR\sum_{i=0}^{j-1}\Bigl(\frac d4\Bigr)^i .
+\]
+
+\emph{Conclusion.} The number of vertices of $T_j(H)$ is $Hv_j$ with
+\[
+ v_0=1,\qquad v_j=1+\frac1R+\frac d4\,v_{j-1}.
+\]
+So $(d/4)^d\le v_d\le(d/4)^d+(1+\frac1R)\cdot2(d/4)^{d-1}\le4(d/4)^d$. For $T_d(H_0)$ we have $H_0/2\le\sigma<H_0$, by \eqref{score} and the two halves of a longest path. With $n=H_0v_d$ we get $\frac n\sigma=\Theta(v_d)$. Finally $\log n=\Theta(d^2\log d)$ and $\log v_d=\Theta(d\log d)$, so that $\log v_d=\Theta(\sqrt{\log n\log\log n})$.
+\end{proof}
+
+This concerns one root and one set of options. Another root, cancellations between several branches, or quite different sets might do much better on these trees.
+
+\section{Small trees, by computer}\label{sec:small}
+\emph{This section is a computation, not a proof.} We found $h(T)$ for all $5447$ trees with at most $14$ vertices by complete search. Table~\ref{tab:small} shows the result. The file \texttt{check/data/optima.tsv} contains every tree with its value and a largest pair.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrcrrrrrrr}
+\toprule
+& & & \multicolumn{7}{c}{number of trees with $h(T)=k$}\\
+\cmidrule{4-10}
+$n$& trees& smallest $h$& $k=1$& $2$& $3$& $4$& $5$& $6$& $7$\\
+\midrule
+2& 1& 1& 1\\
+3& 1& 1& 1\\
+4& 2& 1& 1& 1\\
+5& 3& 2& & 3\\
+6& 6& 2& & 2& 4\\
+7& 11& 2& & 1& 10\\
+8& 23& 3& & & 14& 9\\
+9& 47& 3& & & 10& 37\\
+10& 106& 3& & & 4& 57& 45\\
+11& 235& 3& & & 2& 53& 180\\
+12& 551& 3& & & 1& 42& 363& 145\\
+13& 1301& 4& & & & 27& 403& 871\\
+14& 3159& 4& & & & 14& 330& 2059& 756\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Computed values of $h$ for all trees with $2\le n\le14$ vertices. The tree with one vertex has $h=0$.}\label{tab:small}
+\end{table}
+
+The only tree with $12$ vertices and $h(T)=3$ consists of a vertex $v$, six leaves at $v$ and a path with five further vertices that starts at $v$. In the tree of Figure~\ref{fig:ex} no homometric pair of size $5$ consists of two copies of the same set, that is, of two sets with a bijection that keeps all distances. There are eight such trees with ten vertices. In all trees with fewer than ten vertices some largest pair consists of two copies.
+
+\emph{At least $73$ entries of the table follow from earlier work.} These are the $13$ paths with $2\le n\le14$, where $h=\fl{n/2}$ \cite[p.~176]{AO}, and the $11$ stars with $4\le n\le14$, where $h=\fl{(n-1)/2}$ \cite[Theorem 3.3]{LMA}. The other $49$ come from a lemma of Axenovich and \"Ozkahya. Take a path with $m\ge3$ vertices that starts at $v$, and attach $t\ge2$ further leaves to $v$. Put $k=\max\{\fl{(m+1)/2},\fl{(t+1)/2}\}$. The path together with one of the leaves, and the $t+1$ neighbours of $v$, show that $h\ge k$. Let $k\ge3$, and suppose that there is a pair of a size larger than $k$, hence at least $4$. By \cite[Lemma 12]{AO} both sets lie in the path together with one further leaf, or both lie in the star of $v$ and its neighbours. In both cases the size is at most $k$, a contradiction. So $h=k$. With $m+t\le14$ there are $55$ such trees, and $k\ge3$ holds for $49$ of them. The tree with $12$ vertices and $h=3$ is one of them, with $m=t=6$. It belongs to a family of spiders in the proof of \cite[Theorem 8]{AO}.
+
+\section{How it was checked}\label{sec:check}
+All theorems, lemmas and propositions are proved by hand, and none of the proofs uses a computer. \emph{Nothing has been checked in Lean or another proof assistant. There was no peer review, and no human expert has reviewed the paper.} An AI referee checked the notes on which this paper is based, line by line and with separate programs, and found no mathematical error. The corrections that were asked for concern the credit, a quotation and the sizes in Table~\ref{tab:size}, and they are made here. When the present text was written by another AI session, all steps were derived again. After that a second AI referee checked the text line by line, with programs of its own, and found no mathematical error. The corrections that were asked for concern the wording and the condition in Section~\ref{sec:prior}, and they are made.
+
+The programs in the repository test single steps and small cases.
+\begin{itemize}
+\item \emph{The group.} The basic triple and Lemma~\ref{group} from the definition of distance, for all $1032$ quadruples $(a,b,d,e)$ in $\{1,\dots,8\}^4$ that satisfy \eqref{legal}, with two bases each. For the other quadruples some depths coincide, as they should. The referee tested $4000$ random cases of Lemma~\ref{group} and Lemma~\ref{avail} on $100\,000$ random sets.
+\item \emph{The construction} on $13$ trees with $2593$ to $4257$ vertices. A separate program compares all distances of the pairs in the tree. The programs also form groups with fewer than $32$ positions when this is possible. In $9$ of the $13$ trees no group on six legs is used, and only one tree (a haircomb with $33$ teeth of length $128$) really tests the rule with $32$ positions.
+\item \emph{The inequalities} of Sections~\ref{sec:rooted} to~\ref{sec:bands}, by the referee, on $147$ trees with up to $10\,730$ vertices and on all trees with at most $11$ vertices and all roots. \emph{This says little about the constants.} For trees of this size the estimates hold with enormous room.
+\item \emph{The table} was computed by two programs with different methods, which agree for all $5447$ trees. A third program, by the referee, agrees for $n\le11$. The number of trees is the known one for every $n$, and no two trees in the list are isomorphic.
+\end{itemize}
+The trees in the proof of Proposition~\ref{limtree} are far too large for a test, since $d=8$ already gives $H_0=2^{256}$. The second referee tested smaller trees of the same shape, with other values of $d$ and $R$ and up to $30$ million vertices, and one random haircomb from the proof of Proposition~\ref{limcomb} for each $k=5,\dots,8$. The estimates held in all these cases. These programs are not in the repository, and Propositions~\ref{limcomb} and~\ref{limtree} rest on the proofs alone.
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+Michael Albertson, J\'anos Pach and Michael Young \cite{APY} started the study of homometric sets in graphs. They showed that every connected graph with $n>3$ vertices has two disjoint homometric sets of size at least $c\log n/\log\log n$. For trees these are the closest results.
+\begin{itemize}
+\item Axenovich and \"Ozkahya \cite{AO}: Theorem 6 (trees, order $n^{1/3}$), Theorem 7 (caterpillars, $n/6$, and haircombs, order $\sqrt n$) and Theorem 8 (spiders, linear). Theorem 21 contains the bound $h(T)\ge(n-d_2-4d_3)/6$, where $d_i$ is the number of vertices of degree $i$. The pairing of siblings begins in this paper.
+\item Fulek and Mitrovi\'c \cite{FM}: the bounds \eqref{known}, the pairing of paths that start at siblings, and the overlap method for haircombs. Theorem 3 there shows by examples that the estimate for the recursion used is sharp for binary trees.
+\item \emph{A consequence of \cite{FM} for many haircombs.} Let the haircomb have $m$ legs with $\ell_1\ge\ell_2\ge\dots\ge\ell_m$ vertices, including the spine vertices. By inequality (7) in \cite{FM} the $2m+1$ drawings considered there have total overlap at least $\sum_ii\,\ell_{2i}$. So this estimate gives $\Omega(n/\log n)$ exactly if the sum is at least of order $mn/\log n$. A simple sufficient condition is the following. If the legs from the $2r$-th on contain at least $\delta n$ vertices, then $\sum_{i\ge r}\ell_{2i}\ge\delta n/2$, and some drawing has an overlap of at least $\frac{\delta rn}{2(2m+1)}$. For fixed $\delta$ this is $\Omega(n/\log n)$ if $r$ is at least of order $m/\log n$, and linear if $r$ is of order $m$. So for these haircombs Theorem~\ref{combs} is not new in order. But for $q$ legs with $q^2$ vertices and $q^2-q$ legs with one vertex the estimate gives only the order $n^{2/3}$.
+\item \emph{Equal numbers of edges.} Axenovich, Martin and Ueckerdt \cite{AMU} proved that every forest has two disjoint sets of $\ce{n/2}-1$ vertices that induce the same number of edges. Bollob\'as, Kittipassorn, Narayanan and Scott \cite{BKNS} proved the bound $n/2-o(n)$ for all graphs. This controls only the distance~$1$. On the path $1,2,3,4,5$ the sets $\{1,3\}$ and $\{2,5\}$ both induce no edge, but have the distances $2$ and $3$. If each pair of vertices is coloured by its distance, one is led to Problem 5.2 in \cite{BKNS} on several colours. Here their number can grow with the tree.
+\end{itemize}
+
+\emph{The searches.} We searched on 22 December 2026, during the work and then in a separate audit by another AI session. The searches covered arXiv, DataCite, Zenodo, zbMATH Open, Semantic Scholar, OpenCitations, OEIS, MathOverflow, pages of the authors, and public lists of open problems and of AI-assisted results. \emph{We found no earlier proof of Theorem~\ref{trees} or Theorem~\ref{combs}.} The same holds for Propositions~\ref{limcomb} and~\ref{limtree} and for a complete table like Table~\ref{tab:small}.
+
+\emph{The searches have limits. GitHub was not inspected in the audit.} One citation index did not deliver its lists of citing works, and not all of its entries could be matched in other indexes. Mitrovi\'c's master's thesis on metric problems on graphs (2013) could not be obtained. Work that is not indexed or uses other terms can be missed.
+
+\section{Open questions}\label{sec:open}
+\begin{itemize}
+\item Is there a constant $c>0$ with $h(T)\ge cn$ for all trees with $n\ge2$ vertices? This is the expectation of Fulek and Mitrovi\'c. As far as we know, it is open also for haircombs.
+\item Does $h(T)\ge n/(\log n)^C$ hold for all trees, with some constant $C$? By Proposition~\ref{limtree} this needs more than a better count for the present construction.
+\end{itemize}
+
+\subsection*{Use of AI} GPT-6.3 Astra (OpenAI) produced the proofs and the programs for the construction and the table. Claude models (Anthropic) did the refereeing and the writing.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{APY} M. O. Albertson, J. Pach, M. E. Young, \emph{Disjoint homometric sets in graphs}, Ars Math. Contemp. \textbf{4} (2011), 1--4, \href{https://doi.org/10.26493/1855-3974.174.027}{doi:10.26493/1855-3974.174.027}.
+\bibitem{AMU} M. Axenovich, R. Martin, T. Ueckerdt, \emph{Twins in graphs}, European J. Combin. \textbf{39} (2014), 188--197, arXiv:1303.5626.
+\bibitem{AO} M. Axenovich, L. \"Ozkahya, \emph{On homometric sets in graphs}, Australas. J. Combin. \textbf{55} (2013), 175--187, arXiv:1203.1158. Theorem and page numbers refer to the journal.
+\bibitem{BKNS} B. Bollob\'as, T. Kittipassorn, B. Narayanan, A. Scott, \emph{Disjoint induced subgraphs of the same order and size}, European J. Combin., arXiv:1312.1680. The problem number refers to version 2 of the preprint.
+\bibitem{FM} R. Fulek, S. Mitrovi\'c, \emph{Homometric sets in trees}, European J. Combin. \textbf{35} (2014), 256--263, \href{https://doi.org/10.1016/j.ejc.2013.06.008}{doi:10.1016/j.ejc.2013.06.008}, arXiv:1302.1386. Quotations and all numbers refer to version 2 of the preprint.
+\bibitem{LMA} A. Lakshmanan S., M. K. Menon, V. Anu, \emph{Homometric number of graphs}, Int. J. Recent Innov. Trends Comput. Commun. \textbf{5} (2017), no.~7, 846--850.
+\end{thebibliography}
+\end{document}

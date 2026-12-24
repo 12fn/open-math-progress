@@ -1,0 +1,13 @@
+n=60  x=7    D/y^(3n-6) = 17.30, leading form 16.62
+n=60  x=10   D/y^(3n-6) = 31.06, leading form 30.95
+n=60  x=12   D/y^(3n-6) = 42.91, leading form 42.88
+n=60  x=20   D/y^(3n-6) = 105.48, leading form 105.48
+n=76  x=7    D/y^(3n-6) = 14.85, leading form 14.32
+n=76  x=10   D/y^(3n-6) = 26.33, leading form 26.25
+n=76  x=12   D/y^(3n-6) = 36.32, leading form 36.30
+n=76  x=20   D/y^(3n-6) = 90.47, leading form 90.47
+n=110 x=7    D/y^(3n-6) = 11.80, leading form 11.43
+n=110 x=10   D/y^(3n-6) = 20.24, leading form 20.19
+n=110 x=12   D/y^(3n-6) = 27.69, leading form 27.68
+n=110 x=20   D/y^(3n-6) = 69.32, leading form 69.32
+tests 6295, failures 0

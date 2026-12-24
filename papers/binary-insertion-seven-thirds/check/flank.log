@@ -1,0 +1,9 @@
+00110.0.01101 contains 000; 00110.1.01101 contains 10101
+10110.0.01100 contains 000; 10110.1.01100 contains 10101
+11001.0.10010 contains 01010; 11001.1.10010 contains 111
+01001.0.10011 contains 01010; 01001.1.10011 contains 111
+001T = 001011010011... and 0010T = 0010011010011... have no exponent >= 7/3 in the prefixes of 24 and 32 letters
+length 8, legal insertions after four letters: 00101100+0 00101101+0 00110100+0 01001011+1 10110100+0 11001011+1 11010010+1 11010011+1
+length 9, legal insertions after four letters: 001011001+0 001011010+0 110100101+1 110100110+1
+each of them doubles a run of length one, so the gap next to it, nearer to an end, gives the same word
+the factorization u mu(v) u' with |u|, |u'| <= 2 exists for all 476 strictly legal words of length 1 to 14

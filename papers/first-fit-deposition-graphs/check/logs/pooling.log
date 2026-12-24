@@ -1,0 +1,14 @@
+822 chordal graphs on five labelled sites: the simplicial weights work for every B
+cycle 3: sizes of maximal independent sets [1]
+cycle 4: sizes of maximal independent sets [2]
+cycle 5: sizes of maximal independent sets [2]
+cycle 6: sizes of maximal independent sets [2, 3]
+cycle 7: sizes of maximal independent sets [3]
+cycle 8: sizes of maximal independent sets [3, 4]
+cycle 9: sizes of maximal independent sets [3, 4]
+cycle 10: sizes of maximal independent sets [4, 5]
+cycle 11: sizes of maximal independent sets [4, 5]
+cycle 12: sizes of maximal independent sets [4, 5, 6]
+cycle 13: sizes of maximal independent sets [5, 6]
+cycle 14: sizes of maximal independent sets [5, 6, 7]
+pooling: ok

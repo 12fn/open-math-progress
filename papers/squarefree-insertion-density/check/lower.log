@@ -1,0 +1,6 @@
+fact 1: longest common prefix 324, longest common suffix 555
+facts 2 and 3: 620 letters determine the offset, 10 letters never agree at neighbouring offsets
+fact 4: source length 1, 3 sources, 789 single insertions, no square
+fact 4: source length 2, 6 sources, 3162 single insertions, no square
+fact 4: source length 3, 12 sources, 9492 single insertions, no square
+fact 4: source length 4, 18 sources, 18990 single insertions, no square

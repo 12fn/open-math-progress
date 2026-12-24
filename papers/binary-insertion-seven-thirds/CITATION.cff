@@ -1,0 +1,54 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. For the restriction of insertions to the ends of a word at exponent 7/3, please cite Zixuan He (2026) and Mol, Rampersad and Shallit (2020)."
+title: "Inserting letters into binary words at the exponent 7/3"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/binary-insertion-seven-thirds"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/binary-insertion-seven-thirds"
+license: Apache-2.0
+keywords:
+  - combinatorics on words
+  - repetition threshold
+  - power-free words
+  - Thue-Morse word
+  - word extension
+references:
+  - type: generic
+    authors:
+      - family-names: He
+        given-names: Zixuan
+    title: "The exact exponent 7/3 under sparse least-frequency insertion into Thue-Morse"
+    year: 2026
+    doi: "10.5281/zenodo.25117633"
+    notes: "Preprint, 12 December 2026. The Zenodo version was removed."
+  - type: article
+    authors:
+      - family-names: Mol
+        given-names: Lucas
+      - family-names: Rampersad
+        given-names: Narad
+      - family-names: Shallit
+        given-names: Jeffrey
+    title: "Extremal overlap-free and extremal β-free binary words"
+    journal: "The Electronic Journal of Combinatorics"
+    volume: 27
+    issue: 4
+    year: 2020
+    notes: "P4.42"
+    doi: "10.37236/9703"
+  - type: article
+    authors:
+      - family-names: Karhumäki
+        given-names: Juhani
+      - family-names: Shallit
+        given-names: Jeffrey
+    title: "Polynomial versus exponential growth in repetition-free binary words"
+    journal: "Journal of Combinatorial Theory, Series A"
+    volume: 105
+    year: 2004
+    start: 335
+    end: 347
+    doi: "10.1016/j.jcta.2003.12.004"

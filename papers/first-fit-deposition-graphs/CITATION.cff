@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. Please also cite Fleurke and van Enter (2013) and Fleurke and Dehling (2007) for the models and the conjectures, and Dimakis and Walrand (2006) for local pooling."
+title: "First-fit deposition on finite graphs: the average density of a multilayer parking model"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/first-fit-deposition-graphs"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/first-fit-deposition-graphs"
+license: Apache-2.0
+keywords:
+  - random sequential adsorption
+  - multilayer parking
+  - particle deposition
+  - first-fit colouring
+  - local pooling
+  - chordal graphs
+references:
+  - type: article
+    authors:
+      - family-names: Fleurke
+        given-names: Sjoert
+      - family-names: Enter
+        given-names: "Aernout C. D."
+        name-particle: van
+    title: "Analytical results for a small multiple-layer parking system"
+    year: 2013
+    notes: "arXiv:1306.1054"
+  - type: conference-paper
+    authors:
+      - family-names: Fleurke
+        given-names: Sjoert
+      - family-names: Dehling
+        given-names: Herold
+    title: "The sequential frequency assignment process"
+    collection-title: "12th WSEAS International Conference on Applied Mathematics, Cairo"
+    start: "280"
+    end: "285"
+    year: 2007
+  - type: article
+    authors:
+      - family-names: Dimakis
+        given-names: Antonis
+      - family-names: Walrand
+        given-names: Jean
+    title: "Sufficient conditions for stability of longest-queue-first scheduling: second-order properties using fluid limits"
+    journal: "Advances in Applied Probability"
+    volume: 38
+    start: "505"
+    end: "521"
+    year: 2006
+    doi: 10.1239/aap/1151337082

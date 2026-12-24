@@ -1,0 +1,12 @@
+binary 200 run words 82 minimum ratio 397/170
+states 74003 edges 115705 max potential 138 mean 3/29
+below 61/26 states 64318 edges 86348 max potential 151 mean 4/37
+below 12/5 states 37160 edges 49412 max potential 94 mean 3/26
+below 17/7 states 1698 edges 2340 max potential 24 mean 1/7
+below 5/2 states 1187 edges 1621 max potential 20 mean 1/6
+binary 196 run words 35 minimum ratio 1541/660
+states 79611 edges 134064 max potential 14720 mean 376/1379
+below 33/14 states 68781 edges 99182 max potential 400 mean 12/43
+below 12/5 states 35266 edges 51875 max potential 244 mean 8/27
+below 17/7 states 2144 edges 3025 max potential 26 mean 1/3
+below 5/2 states 1658 edges 2268 max potential 92 mean 4/11

@@ -1,0 +1,2 @@
+start at r = 0.000250, n <= 5249; region A for all 76 <= n <= 5249 there, and so for all smaller r: yes
+VERIFIED up to r = 0.089191, where x > 7.1 for all n >= 76: 26390 cells, 0 halved, least ratio - 1 = 6.282e-04 at n = 125, r = 0.055217

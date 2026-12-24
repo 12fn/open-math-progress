@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below. Please also cite Amleh and Drymonis (2016) for the equation and the conjectures."
+title: "Stable equilibria and eight-cycles: conjectures of Amleh and Drymonis on a rational recurrence"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/stable-equilibria-and-eight-cycles"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/stable-equilibria-and-eight-cycles"
+license: Apache-2.0
+keywords:
+  - rational difference equation
+  - global attractivity
+  - local stability
+  - periodic solutions
+  - interval arithmetic
+references:
+  - type: article
+    authors:
+      - family-names: Amleh
+        given-names: "A. M."
+      - family-names: Drymonis
+        given-names: "E."
+    title: "Eventual monotonicity in nonlinear difference equations"
+    journal: "International Journal of Difference Equations"
+    volume: 11
+    issue: 2
+    start: "123"
+    end: "137"
+    year: 2016
+  - type: article
+    authors:
+      - family-names: Amleh
+        given-names: "A. M."
+      - family-names: Camouzis
+        given-names: "E."
+      - family-names: Ladas
+        given-names: "G."
+    title: "On the dynamics of a rational difference equation, Part 2"
+    journal: "International Journal of Difference Equations"
+    volume: 3
+    issue: 2
+    start: "195"
+    end: "225"
+    year: 2008

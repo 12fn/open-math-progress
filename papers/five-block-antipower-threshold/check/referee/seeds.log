@@ -1,0 +1,4 @@
+k=15 n=94  0:0 leaves/76301 nodes  01:104 leaves/1225120 nodes  001:0 leaves/778 nodes  010:0 leaves/775 nodes  100:0 leaves/775 nodes  distinct=64 expected=64 match=1 lexmin=Riasat:1
+k=25 n=154  0:0 leaves/1024497 nodes  01:104 leaves/17685228 nodes  001:0 leaves/1316 nodes  010:0 leaves/1313 nodes  100:0 leaves/1313 nodes  distinct=64 expected=64 match=1 lexmin=Riasat:1
+k=31 n=190  0:0 leaves/4419375 nodes  01:0 leaves/46676684 nodes  001:0 leaves/1640 nodes  010:0 leaves/1637 nodes  100:0 leaves/1637 nodes  distinct=0 expected=0 match=1
+k=35 n=214  0:0 leaves/10688617 nodes  01:104 leaves/83943581 nodes  001:0 leaves/1856 nodes  010:0 leaves/1853 nodes  100:0 leaves/1853 nodes  distinct=64 expected=64 match=1 lexmin=Riasat:1

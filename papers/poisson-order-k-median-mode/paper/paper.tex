@@ -1,0 +1,404 @@
+\documentclass{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\fl}[1]{\lfloor#1\rfloor}
+\newcommand{\Fl}[1]{\Bigl\lfloor#1\Bigr\rfloor}
+\newcommand{\av}[1]{\langle#1\rangle}
+\newcommand{\la}{\lambda}
+
+\title[Median and mode of the Poisson distribution of order $k$]{The median and the mode of the Poisson distribution of order $k$ at integer means}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/poisson-order-k-median-mode}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $X=N_1+2N_2+\dots+kN_k$ with independent Poisson variables $N_i$ of mean $\la$, and let $\kappa=k(k+1)/2$, so that $X$ has the mean $\kappa\la$. We prove two conjectures of S.~R.~Mane (2023) in the full range stated there, for every $k\ge2$. If the mean is an integer $n\ge\kappa$, then the median is $n-\fl{(k+4)/8}$. If $n\ge2\kappa$, then the mode is unique and equals $n-\fl{(3k+5)/8}$. The proof is computer-assisted. The signs of two Fourier integrals are found from a main term and an explicit remainder, certified in interval arithmetic for all large $k$ or $\la$ at once, and $659{,}803$ remaining pairs $(k,n)$ are computed with a rounding bound. For fixed $k$ and large $n$ the formulas follow from a routine Edgeworth argument. The content is the explicit uniformity in $k$ down to the stated range. We also show that the mode moves exactly once between two integer means, give the exact $1/n$ terms, find how far below the stated range the formulas hold for large $k$, and show that a related conjectured bound for the mode fails for $k=2$ and $\la=4/3$.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:intro}
+Let $k\ge2$ and $\la>0$. The Poisson distribution of order $k$ is the law of
+\[
+ X=N_1+2N_2+\dots+kN_k,\qquad N_1,\dots,N_k\text{ independent Poisson variables with mean }\la .
+\]
+One can think of customers who arrive in groups of $1$ to $k$. We write $p_j=P(X=j)$, and
+\[
+ \kappa=\tfrac12k(k+1),\qquad K=2k+1,\qquad \mu=\E X=\kappa\la,\qquad \sigma^2=\operatorname{Var}X=\tfrac13\kappa K\la .
+\]
+The \emph{median} is the smallest $z$ with $P(X\le z)\ge\frac12$. A \emph{mode} is a $j$ at which $p_j$ is largest. Mane \cite{M1} computed both for many $k$ and $\la$ and conjectured:
+\begin{itemize}
+\item \cite[p.~6]{M1} ``Conjecture 3.1. Fix $k\ge1$ and let $n\in\mathbb N$ and set $\la=n/\kappa$. Numerical studies reveal that for all tested values $k\ge1$ and $n\ge\kappa$ (i.e.\ $\la\ge1$), the value of the median is $\nu_k(n/\kappa)=n-\fl{\frac{k+4}8}$.''
+\item \cite[p.~10]{M1} ``Conjecture 4.1. Fix $k\ge1$ and let $n\in\mathbb N$ and set $\la=n/\kappa$. Numerical studies reveal that for all tested values $k\ge1$ and $n\ge2\kappa$, the value of the mode is $m_k(n/\kappa)=n-\fl{\frac{3k+5}8}$.''
+\end{itemize}
+For $k=1$ both are classical, except that the mode is double there ($n-1$ and $n$), as the paper says.
+
+\begin{theorem}\label{main}
+Let $k\ge2$, and let the mean $\mu=\kappa\la=n$ be an integer.
+\textup{(a)} If $n\ge\kappa$, then the median is $n-\fl{(k+4)/8}$.
+\textup{(b)} If $n\ge2\kappa$, then there is only one mode, and it is $n-\fl{(3k+5)/8}$.
+\end{theorem}
+
+\begin{theorem}\label{once}
+Let $k\ge2$, $n\ge2\kappa$ and $m=n-\fl{(3k+5)/8}$. While the mean $\mu$ goes from $n$ to $n+1$, there is exactly one $\beta\in(n,n+1)$ with $p_m=p_{m+1}$. The set of modes is $\{m\}$ for $n\le\mu<\beta$, $\{m,m+1\}$ for $\mu=\beta$, and $\{m+1\}$ for $\beta<\mu\le n+1$.
+\end{theorem}
+
+\begin{corollary}\label{real}
+For every real $\la\ge2$ each mode is $\fl\mu-\fl{(3k+5)/8}$ or the next integer. There are at most two modes, and two modes are neighbours. For every real $\la\ge1$ the median is $\fl\mu-\fl{(k+4)/8}$ or the next integer.
+\end{corollary}
+The statement on the modes is Theorem~\ref{once}. The one on the median follows from Theorem~\ref{main}(a), because $P(X\le m)$ decreases when $\la$ grows.
+
+\begin{theorem}\label{expansion}
+Fix $k\ge2$. Let $\alpha_{k,n}$ be the mean $\mu$ at which $P(X\le n-\fl{(k+4)/8})=\frac12$ $(n\ge\kappa)$, and $\beta_{k,n}$ the mean $\beta$ of Theorem~\ref{once}. As $n\to\infty$,
+\begin{align*}
+ \alpha_{k,n}-n&=\Bigl\{\frac{k+4}8\Bigr\}+\frac k{8(2k+1)}+\frac{\kappa(11\kappa^2+20\kappa+1)}{20(8\kappa+1)^2}\cdot\frac1n+O\Bigl(\frac1{n^2}\Bigr),\\
+ \beta_{k,n}-n&=\Bigl\{\frac{3k+5}8\Bigr\}+\frac{k-1}{8(2k+1)}+\frac{3\kappa(\kappa-1)(5\kappa+1)}{4(8\kappa+1)^2}\cdot\frac1n+O\Bigl(\frac1{n^2}\Bigr),
+\end{align*}
+where $\{\cdot\}$ is the fractional part. Both differences are strictly decreasing in $n$ from some $n=N(k)$ on.
+\end{theorem}
+
+\begin{theorem}\label{low}
+\textup{(a)} For each $\la_1>\frac{11}{80}$ there is a $k_1$ such that the median formula holds for all $k\ge k_1$ and all integers $n\ge\la_1\kappa$. If $k\to\infty$ with $k\equiv3\pmod 8$, and $n/\kappa\to\la$ with $0<\la<\frac{11}{80}$, then it fails for all large $k$.
+\textup{(b)} The same is true for the mode formula with $\frac{15}{16}$ in place of $\frac{11}{80}$ and $k\equiv6\pmod 8$.
+\end{theorem}
+
+\begin{proposition}\label{side}
+Let $k=2$ and $\frac43\le\la<1.34124\ldots$, the positive root of $\la^3+12\la^2=24$. Then $2$ is the only mode, although $\fl{\kappa\la}-k=2$. So the strict bound ``mode $>\fl{\kappa\la}-k$'' of \cite[Conjecture 5.2, part~1]{M2} is false.
+\end{proposition}
+By Corollary~\ref{real} the strict bound is true for all $\la\ge2$, since $\fl{(3k+5)/8}<k$.
+
+\subsection*{What is computer-assisted} Theorems~\ref{main} and~\ref{once} and Corollary~\ref{real} rest on two computations: inequalities for the remainder in interval arithmetic, and a finite list of pairs $(k,n)$ in floating-point arithmetic with a proved error bound. Two separately written programs do each of them. Lemmas~\ref{integrals}--\ref{border}, Theorem~\ref{low} and Proposition~\ref{side} are proved by hand. So is Theorem~\ref{expansion}, except that the existence of $\alpha_{k,n}$ and $\beta_{k,n}$ down to the stated ranges uses Theorems~\ref{main} and~\ref{once}. Nothing is formally verified.
+
+\subsection*{What is routine} For \emph{fixed} $k$ and $n\to\infty$ the formulas are an exercise. A lattice law close to a normal law has its median near $\mu-\kappa_3/(6\sigma^2)$ and its mode near $\mu-\kappa_3/(2\sigma^2)$, up to rounding, where $\kappa_3$ is the third cumulant. Here $\kappa_3=\la\sum j^3=\la\kappa^2$, so
+\begin{equation}\label{shifts}
+ \frac{\kappa_3}{6\sigma^2}=\frac\kappa{2K}=\frac1{16}\Bigl(K-\frac1K\Bigr),\qquad \frac{\kappa_3}{2\sigma^2}=\frac3{16}\Bigl(K-\frac1K\Bigr),
+\end{equation}
+about $k/8$ and $3k/8$. This is not enough for a statement on all $n\ge\kappa$ and all $k$. One needs an error that is explicit, uniform in $k$, and smaller than the distance to the nearest rounding border. This distance is at least $\frac1{16}(1-\frac3K)$, and for infinitely many $k$ it is close to $\frac1{16}$ (Section~\ref{sec:round}). That uniformity is the content of this paper. The tools are standard.
+
+\emph{Why the number $8$?} Mane notes \cite[p.~16]{M1} that ``The number 8 appears frequently'' and that ``The reason for this is unknown.'' By \eqref{shifts} it comes from $\kappa=(K^2-1)/8$. The two formulas say: \emph{subtract from $n$ the integer nearest to $K/16$ for the median, and to $3K/16$ for the mode.} Since $K$ is odd, these fractions are never half-integers.
+
+\section{Two Fourier integrals}\label{sec:fourier}
+For $q\in\{-1,1\}$ and real $d$ put
+\[
+ A(t)=\sum_{j=1}^k(1-\cos jt),\quad b(t)=\sum_{j=1}^k(jt-\sin jt),\quad
+ H_q(d)=\int_0^\pi e^{-\la A(t)}\sin\bigl(dt-\la b(t)\bigr)\Bigl(\sin\frac t2\Bigr)^q\,dt .
+\]
+\begin{lemma}\label{integrals}
+For every integer $m$ \textup{(a)} $p_{m+1}-p_m=\frac2\pi H_1(\mu-m-\frac12)$, and \textup{(b)} $1-2P(X\le m)=\frac1\pi H_{-1}(\mu-m-\frac12)$.
+\end{lemma}
+\begin{proof}
+We have $\E e^{itX}=\exp(i\mu t-\la A-i\la b)$. (a) So $p_j=\frac1\pi\int_0^\pi e^{-\la A}\cos((\mu-j)t-\la b)\,dt$. Subtract these formulas for $j=m+1$ and $j=m$. (b) For an integer $j$, $\frac1\pi\int_0^\pi\sin((m+\frac12-j)t)/\sin\frac t2\,dt$ is $1$ if $j\le m$ and $-1$ if $j>m$. Take the expectation over $j=X$.
+\end{proof}
+So the sign of $H_1$ governs the mode and the sign of $H_{-1}$ the median. In both cases let $\xi_0=q+2$, that is, $\xi_0=1$ for the median and $\xi_0=3$ for the mode.
+
+\subsection*{Scaling} Let $c=1-K^{-2}$ and $L=\la K$. Then $\kappa=K^2c/8$ and $\sigma^2=LK^2c/24$. Let $S_r=\sum_{j\le k}j^r$. We substitute $t=y/\sigma$ and use
+\[
+ g=\frac{\la S_3}{6\sigma^3},\quad a=\frac{\la S_4}{24\sigma^4},\quad h=\frac{\la S_5}{120\sigma^5},\quad a_6=\frac{\la S_6}{720\sigma^6},\quad h_7=\frac{\la S_7}{5040\sigma^7},\quad e=\frac1{24\sigma^2}.
+\]
+The formulas for $S_2,\dots,S_5$ give exactly
+\begin{equation}\label{exact}
+ g^2=\frac{3c}{32L},\quad a=\frac{6-1/\kappa}{40L},\quad \frac hg=\frac{4-1/\kappa}{20L},\quad e=\frac1{LK^2c},\quad g\sigma=\frac{Kc}{16},
+\end{equation}
+and $S_r\le(K/2)^{r+1}/(r+1)$, by convexity of $x^r$, gives $a_6\le\frac3{140}c^{-3}L^{-2}$ and $h_7/g\le\frac3{140}c^{-4}L^{-2}$. We write $d=\frac{Kc}{16}\xi$, so that $dt=g\xi y$. For an even polynomial $P$ and $0<\rho\le1$ let
+\[
+ \av{P}_\rho=\sqrt{\tfrac2\pi}\int_0^\infty y^{q+1}P(y)e^{-\rho y^2/2}\,dy,\qquad \av P=\av P_1 .
+\]
+For $\rho=1$ this is the moment $\E[Z^{q+1}P(Z)]$ of a standard normal variable. Finally put
+\begin{align}\label{F}
+ F(\xi)&=\xi-\xi_0+a\av{(\xi-y^2)y^4}-qe\av{(\xi-y^2)y^2}+\frac hg\av{y^4}-\frac{g^2}6\av{y^2(\xi-y^2)^3},\\
+ J(\xi)&=\sqrt{\tfrac2\pi}\;\frac{\sigma(2\sigma)^q}g\,H_q\Bigl(\frac{Kc}{16}\xi\Bigr).\notag
+\end{align}
+The first term of \eqref{F} is $\av{\xi-y^2}$. By \eqref{exact}, $F(\xi)=\xi-\xi_0+C(\xi)/L$, where $C$ is a cubic polynomial with coefficients that depend only on $k$ and $q$. For $k\to\infty$ we have $C(1)\to-\frac{11}{80}$ if $q=-1$, and $C(3)\to-\frac{15}{16}$ if $q=1$.
+
+\section{The remainder}\label{sec:rem}
+\begin{lemma}\label{remainder}
+Let $1.2\le s_0\le2$, $t_0=2s_0/K$, $Y=\sigma t_0$, $\tau=s_0^2/20$, $w=1+\frac{t_0^2}{24}(1+\frac{t_0^2}{25})$, and
+\[
+ \omega=\frac{1-D}2,\qquad D=\max\Bigl(\frac{\sin s_0}{K\sin(s_0/K)},\frac1{K\sin(2\pi/K)}\Bigr).
+\]
+Suppose $a_6Y^2\le a$. Then $|J(\xi)-F(\xi)|\le R_1+R_2+R_3$, where with $x=|\xi-y^2|$ and $\eta=h/g$
+\begin{align*}
+ R_1&=\Bigl\langle x\bigl(a_6y^6+\tfrac12a^2y^8+e^2y^4+aewy^6\bigr)+w\bigl(\eta y^4+\tfrac16g^2y^2x^3\bigr)\bigl(ay^4+ey^2\bigr)+w\rho\Bigr\rangle_{1-\tau},\\
+ \rho&=\tfrac{h_7}gy^6+\tfrac\eta6y^4\bigl(3g^2y^2x^2+3ghy^6x+h^2y^{10}\bigr)+\tfrac{g^4}{120}y^4\bigl(x+\eta y^4\bigr)^5,\\
+ R_2&=\min_{\theta\in\{1/2,3/4\}}e^{-\theta Y^2/2}\Bigl\langle x(1+ay^4+ey^2)+\eta y^4+\tfrac16g^2y^2x^3\Bigr\rangle_{1-\theta},\\
+ R_3&=\sqrt{\tfrac2\pi}\;\frac{e^{-\omega L}}g\cdot4\sigma^2\ (q=1),\qquad R_3=\sqrt{\tfrac2\pi}\;\frac{e^{-\omega L}}g\ln\frac{2K}{s_0}\ (q=-1).
+\end{align*}
+\end{lemma}
+\begin{proof}
+\emph{The range $0\le y\le Y$.} Here $Y^2=Lcs_0^2/6$. Let $Q=\exp(\frac12y^2-\la A)$, $u=dt-\la b$, $u_1=gy(\xi-y^2)$ and $W=(\frac{\sin(t/2)}{t/2})^q$. The bounds of Taylor's theorem for $\cos jt$ and $\sin jt$, summed over $j$, give:
+\begin{itemize}
+\item $ay^4-a_6y^6\le\log Q\le ay^4$. The left side is $\ge0$ on this range, and $ay^4\le\frac12\tau y^2$. With $\mathcal E=e^{\tau y^2/2}$ we get $1\le Q\le\mathcal E$, $Q-1\le ay^4\mathcal E$ and $|Q-1-ay^4|\le a_6y^6+\frac12a^2y^8\mathcal E$.
+\item $u=u_1+v$ with $0\le v\le hy^5$ and $0\le hy^5-v\le h_7y^7$.
+\item $0\le W-1+qey^2\le e^2y^4$, $|W-1|\le ey^2w$ and $W\le w$, because $\frac t2\le\frac25$ and $ey^2=\frac{t^2}{24}$.
+\end{itemize}
+Let $r=\sin u-u_1-hy^5+\frac16u_1^3$. From $|\sin u-u+\frac16u^3|\le\frac1{120}|u|^5$ and $|u^3-u_1^3|\le v(3u_1^2+3|u_1|v+v^2)$ we get
+\[
+ |r|\le h_7y^7+\tfrac16hy^5\bigl(3u_1^2+3|u_1|hy^5+h^2y^{10}\bigr)+\tfrac1{120}\bigl(|u_1|+hy^5\bigr)^5=gy\rho .
+\]
+Let $B=u_1(1+ay^4-qey^2)+hy^5-\frac16u_1^3$. Then
+\begin{equation}\label{identity}
+ QW\sin u-B=u_1\bigl(QW-1-ay^4+qey^2\bigr)+\bigl(hy^5-\tfrac16u_1^3\bigr)(QW-1)+rQW .
+\end{equation}
+The first bracket equals $(Q-1-ay^4)+Q(W-1+qey^2)-qey^2(Q-1)$. So it is at most $a_6y^6+\mathcal E(\frac12a^2y^8+e^2y^4+aey^6)$ in absolute value. Also $|QW-1|\le\mathcal Ew(ay^4+ey^2)$. We multiply \eqref{identity} by $\sqrt{2/\pi}\,y^qe^{-y^2/2}/g$ and integrate the bounds over $(0,\infty)$ instead of $(0,Y)$. This gives $R_1$.
+
+\emph{The range $y>Y$ of the main term.} The integral of $y^qe^{-y^2/2}B/g$ over $(0,\infty)$, times $\sqrt{2/\pi}$, is $F(\xi)$. For its part beyond $Y$ we use $e^{-y^2/2}\le e^{-\theta Y^2/2}e^{-(1-\theta)y^2/2}$. This gives $R_2$.
+
+\emph{The range $t_0\le t\le\pi$.} With $s=\frac12Kt$ we have $\la A=\frac L2\bigl(1-\frac{\sin s}{K\sin(s/K)}\bigr)$. The quotient is $\frac1K(1+2\sum_j\cos jt)$. On $[s_0,\pi]$ it decreases in $s$, since all $jt<\pi$. On $[\pi,2\pi]$ it is $\le0$. On $[2\pi,\frac12K\pi]$ it is at most $1/(K\sin(2\pi/K))$. So $e^{-\la A}\le e^{-\omega L}$. The rest is $\int_{t_0}^\pi\sin\frac t2\,dt\le2$ and $\int_{t_0}^\pi dt/\sin\frac t2=-2\ln\tan\frac{t_0}4\le2\ln\frac4{t_0}$.
+\end{proof}
+
+The absolute moments with even powers of $x$ are polynomials in $\xi$. For odd powers the programs use upper bounds from the neighbouring even ones. The true $|J-F|$ is much smaller than the bound, by a factor of about $1000$ in tests.
+
+\begin{lemma}\label{monotone}
+Let $M_i=1\cdot3\cdots(i-1)(1-\tau)^{-(i+1)/2}$ for even $i$, and $T_0=\sqrt2\,e^{-Y^2/4}$. Then $H_q$ is strictly increasing in $d$ on $|d|\le\delta\sigma$ if
+\begin{align*}
+ 1-3e-\tfrac12(\delta^2M_4+2\delta gM_6+g^2M_8)-2T_0-8\sqrt{\tfrac2\pi}\,\sigma^3e^{-\omega L}&>0&&(q=1),\\
+ 1-\tfrac w2(\delta^2M_2+2\delta gM_4+g^2M_6)-T_0-\tfrac{\pi^2}2\sqrt{\tfrac2\pi}\,\sigma e^{-\omega L}&>0&&(q=-1).
+\end{align*}
+\end{lemma}
+\begin{proof}
+$H_q'(d)=\int_0^\pi e^{-\la A}\,t\cos u\,(\sin\frac t2)^q\,dt$. For $t\le t_0$ use $Q\cos u\ge1-\frac12\mathcal Eu^2$, $|u|\le\delta y+gy^3$ and $1-ey^2\le W\le1$ $(q=1)$ or $1\le W\le w$ $(q=-1)$. Compare with the integrals over $(0,\infty)$, where $\int_Y^\infty y^{q+1}e^{-y^2/2}dy\le e^{-Y^2/4}\int_0^\infty y^{q+1}e^{-y^2/4}dy$. For $t\ge t_0$ use $\int_0^\pi t\sin\frac t2\,dt=4$ and $t/\sin\frac t2\le\pi$.
+\end{proof}
+
+\begin{lemma}\label{far}
+Let $T=T_0+\sqrt{2\pi}\,\sigma e^{-\omega L}$ and $\delta>0$. If $|\mu-j|\ge\delta\sigma$, then
+\[
+ \sqrt{2\pi}\,\sigma p_j\le e^{-\delta^2/2}+2g\sqrt{\tfrac2\pi}+aM_4+T .
+\]
+If $0\le\mu-m\le\frac{3K+7}{16}$ and $\delta_m=(\mu-m)/\sigma$, then $\sqrt{2\pi}\,\sigma p_m\ge1-\frac12(\delta_m^2M_2+2\delta_mgM_4+g^2M_6)-T$.
+\end{lemma}
+\begin{proof}
+Let $u=(\mu-j)t-\la b$. Then $Q\cos u\le\cos u+ay^4\mathcal E$ and $\cos u\le\cos((\mu-j)t)+gy^3$. Integrate against $e^{-y^2/2}$. The second bound uses $Q\cos u\ge1-\frac12\mathcal Eu^2$ and $|u|\le\delta_my+gy^3$.
+\end{proof}
+
+\section{The distance to the rounding border}\label{sec:round}
+Let $M=\fl{(\xi_0K+8)/16}$. This is $\fl{(k+4)/8}$ for $\xi_0=1$ and $\fl{(3k+5)/8}$ for $\xi_0=3$. Put
+\[
+ d_\pm=\frac{\xi_0K\pm1}{16}.
+\]
+\begin{lemma}\label{border}
+No half-integer lies strictly between $d_-$ and $d_+$, and $M-\frac12\le d_-<d_+\le M+\frac12$.
+\end{lemma}
+\begin{proof}
+If $h$ is a half-integer, then $16h$ is even. But $\xi_0K$ is odd, so $|16h-\xi_0K|\ge1$. The definition of $M$ says $16M-8\le\xi_0K<16M+8$, and equality is impossible, again by parity.
+\end{proof}
+
+By \eqref{shifts} the zero of $H_q$ is near $\xi_0Kc/16=\frac1{16}(\xi_0K-\xi_0/K)$. In units of $\xi$, the points $d_\pm$ are
+\[
+ \xi_\pm=\xi_0\pm\frac{1\pm\xi_0/K}{Kc}.
+\]
+By Lemma~\ref{remainder} the signs $H_q(d_-)<0<H_q(d_+)$ follow if, with $R=R_1+R_2+R_3$,
+\begin{equation}\label{star}
+ \frac{1+\xi_0/K}{Kc}+\frac{C(\xi_+)}L>R(\xi_+)\qquad\text{and}\qquad\frac{1-\xi_0/K}{Kc}-\frac{C(\xi_-)}L>R(\xi_-).
+\end{equation}
+
+\begin{proposition}[by computer]\label{analytic}
+Let $\la$ be real, and let
+\begin{align*}
+ &\la\ge1+18/k\ \ (2\le k\le59)\quad\text{or}\quad\la\ge1\ \ (k\ge60)&&\text{if }q=-1,\\
+ &\la\ge2+64/k\ \ (2\le k\le199)\quad\text{or}\quad\la\ge2\ \ (k\ge200)&&\text{if }q=1 .
+\end{align*}
+Then $H_q(d_-)<0<H_q(d_+)$. For $q=-1$ the function $H_{-1}$ is strictly increasing on $|d|\le\frac K{16}+2$. For $q=1$ the function $H_1$ is strictly increasing on $|d|\le\frac{11}{20}\sigma$, all modes $j$ satisfy $|\mu-j|<\frac{11}{20}\sigma$, and $\frac{3K+31}{16}\le\frac{11}{20}\sigma$.
+\end{proposition}
+\begin{proof}
+The programs verify \eqref{star} and the inequalities of Lemmas~\ref{monotone} and~\ref{far} in interval arithmetic. For Lemma~\ref{far} note that some integer $m$ satisfies $\frac{3K-9}{16}\le\mu-m\le\frac{3K+7}{16}$. If the lower bound for $p_m$ exceeds the upper bound for $p_j$, then $j$ is no mode.
+
+\emph{One $k$, all larger $\la$.} For fixed $K$ the numbers $\xi_\pm$ do not depend on $L$. We certify \eqref{star} at the smallest $L$ with $C(\xi_+)$ replaced by $\min(C(\xi_+),0)$ and $-C(\xi_-)$ by $\min(-C(\xi_-),0)$. (Without this step the second left side would decrease in $L$, because $C(\xi_-)<0$.) Then the left sides do not decrease in $L$, and $R$ decreases: $R_1$ is a sum of terms $L^{-p}$ with $p\ge2$ and positive factors, and $R_2$ decreases. So does $R_3$ as soon as $\omega L>\frac32$, which is checked. The other inequalities improve in the same way. (The second program multiplies \eqref{star} by $L$ instead of replacing $C$, and checks $\omega L>\frac52$ and $Lcs_0^2/24>1$.)
+
+\emph{All large $k$ at once.} Multiply \eqref{star} by $Kc$. The left sides become $1\pm\xi_0/K\pm cC(\xi_\pm)/\la$. They are bounded below for all $K\ge K_0$ and $\la\ge\la_0$ by intervals for $1/\kappa$, $K^{-2}$, $c$ and $\xi_\pm$, again with a favourable $C$ replaced by $0$. For the right sides replace $g$, $a$, $\eta$ by the upper bounds $(\frac3{32L})^{1/2}$, $\frac3{20L}$, $\frac1{5L}$. With $L=\la K$ the product $KR_1$ is a sum of terms $K^{1-p}\la^{-p}$, $p\ge2$, with factors that do not increase in $K$. $KR_2$ decreases because $Lcs_0^2/24>1$. For $q=1$ the bound for $KR_3$ is a constant times $c^{-1/2}K^{9/2}\la^{3/2}e^{-\omega\la K}$, where $\omega$ increases in $K$. So it decreases if $\omega L>\frac92$. For $q=-1$ the powers are lower (with a factor $\ln(2K/s_0)$, which grows more slowly than $K$), and in Lemmas~\ref{monotone} and~\ref{far} they are not higher. Both conditions are checked at $(K_0,\la_0)$. Hence $KR$ is largest at $K_0$ and $\la_0$. As a function of $\xi$, $R$ is convex if $\theta$ in $R_2$ is fixed (a minimum of two convex functions need not be convex). So here the programs use $\theta=\frac34$ only, and then the two ends of the interval for $\xi$ suffice.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{llccc}
+\toprule
+& & \multicolumn{2}{c}{smallest margin in \eqref{star}}& Lemmas \ref{monotone}, \ref{far},\\
+& range& first program& second program& first program\\
+\midrule
+median& $k=2,\dots,59$, $\la\ge1+18/k$& $0.060$ $(k=10)$& $0.121$ $(k=14)$& $0.837$ $(k=2)$\\
+median& $k\ge60$, $\la\ge1$& $0.081$& $0.099$& $0.987$\\
+mode& $k=2,\dots,199$, $\la\ge2+64/k$& $0.044$ $(k=49)$& $0.059$ $(k=49)$& $0.078$ $(k=2)$\\
+mode& $k\ge200$, $\la\ge2$& $0.051$& $0.061$& $0.119$\\
+\bottomrule
+\end{tabular}
+\par\vspace{7pt}
+\caption{Lower bounds, rounded down, for left side minus right side of \eqref{star}, times $Kc$, so that the leading term is about $1$. The programs treat the odd moments differently, and the second one does not replace $C$ by $0$ for a single $k$. In the last column the leading term is $1$ in Lemma~\ref{monotone}. In Lemma~\ref{far} it is $1-e^{-\delta^2/2}=0.140\ldots$}\label{tab:margins}
+\end{table}
+
+\section{Proof of Theorem \ref{main}}\label{sec:proof}
+\emph{The analytic range.} Let $\la=n/\kappa$ be in the range of Proposition~\ref{analytic}. \emph{Median.} By Lemma~\ref{border} and monotonicity $H_{-1}(M-\frac12)<0<H_{-1}(M+\frac12)$. By Lemma~\ref{integrals}(b) this says $P(X\le n-M)>\frac12>P(X\le n-M-1)$. \emph{Mode.} Let $n-j$ be a mode. Then $|j|<\frac{11}{20}\sigma$, and Lemma~\ref{integrals}(a) gives $H_1(j-\frac12)\le0\le H_1(j+\frac12)$. If $j-\frac12\ge d_+$, then $j-\frac12$ is in the range where $H_1$ increases, and $H_1(j-\frac12)>0$, a contradiction. So $j-\frac12<d_+\le M+\frac12$. In the same way $j+\frac12>d_-\ge M-\frac12$. Hence $j=M$.
+
+\emph{The finite part.} What is left is $k\le59$ and $\kappa\le n\le\kappa+9(k+1)$ for the median, and $k\le199$ and $2\kappa\le n\le2\kappa+32(k+1)$ for the mode. These are $16{,}501$ and $643{,}302$ pairs.
+
+\begin{proposition}[by computer]\label{finite}
+\textup{(i)} The median is $n-\fl{(k+4)/8}$ for the $16{,}501$ pairs. \textup{(ii)} For each of the $643{,}302$ pairs let $m=n-\fl{(3k+5)/8}$ and $\la=n/\kappa$. Then
+\textup{(a)} $p_0<p_1<\dots<p_m$, \textup{(b)} $p_m>p_{m+1}>\dots>p_n$, \textup{(c)} $p_j>p_{j-k}$ for $m<j\le n$.
+\end{proposition}
+\begin{proof}
+Let $h_j=p_j/p_0=e^{k\la}p_j$ (and $h_j=0$ for $j<0$). The well-known recursion \cite[p.~4]{M1} is
+\begin{equation}\label{rec}
+ jh_j=\la\sum_{i=1}^kih_{j-i},\qquad h_0=1 .
+\end{equation}
+The programs use it with additions, multiplications and divisions of \emph{positive} numbers only. The two window sums that make it fast are built from cumulative sums inside blocks of $k$ indices, so nothing is ever subtracted. On its way from $h_{j-i}$ into $h_j$ a number passes through at most $k+7$ roundings, each with a factor $1+\varepsilon$, $|\varepsilon|\le2^{-64}$. So $h_j$ has at most $j(k+7)$ such factors, and its relative error is below $2(k+20)(n+5)2^{-64}\le1.2\cdot10^{-12}$. This also covers the sums for the median and the value of $\frac12e^{k\la}$ with which they are compared. The programs accept a comparison only if the relative gap is at least $1000$ times this bound. The smallest gap is $1.48\cdot10^{-4}$ in (i) and $6.2\cdot10^{-9}$ in (ii).
+\end{proof}
+The bound needs a floating-point type with a mantissa of $64$ bits (\texttt{long double} on x86 processors), and the programs refuse to compile without it. The indices $j>n$ do not matter: \eqref{rec} gives
+\begin{equation}\label{beyond}
+ h_j\le\tfrac\mu j\max(h_{j-1},\dots,h_{j-k})<\max(h_{j-1},\dots,h_{j-k})\qquad(j>\mu),
+\end{equation}
+so no such $j$ is a mode. This proves Theorem~\ref{main}.\qed
+
+\section{Between two integer means: proof of Theorem \ref{once}}\label{sec:once}
+Now $\la$ varies, and $'$ is the derivative with respect to $\la$. The generating function of the $h_j$ is $\exp(\la(x+\dots+x^k))$, so $h_j'=\sum_{i=1}^kh_{j-i}$. Let
+\[
+ f_j=h_{j+1}-h_j,\qquad \varphi_j=h_j-h_{j-k}=\sum_{i=1}^kf_{j-i}.
+\]
+For these functions
+\begin{equation}\label{flow}
+ f_j'=\varphi_j=\sum_{i=1}^kf_{j-i},\qquad \varphi_j'=\sum_{i=1}^k\varphi_{j-i}.
+\end{equation}
+Here $f_{-1}=h_0=1$, and $f_j=\varphi_{j+1}=0$ for $j<-1$. Let $n\ge2\kappa$, $m=n-\fl{(3k+5)/8}$, $\la_0=n/\kappa$ and $\la_1=(n+1)/\kappa$. By Theorem~\ref{main}(b) the only mode is $m$ at $\la_0$ and $m+1$ at $\la_1$. So $f_m(\la_0)<0<f_m(\la_1)$.
+
+\emph{Case A: $k\le199$ and $n+1\le2\kappa+32(k+1)$.} Proposition~\ref{finite} holds for $n$ and for $n+1$.
+\begin{enumerate}
+\item By (a) for $n$, $f_j(\la_0)>0$ for $0\le j<m$. By \eqref{flow} and induction on $j$, $f_j'>0$ and hence $f_j>0$ for $0\le j<m$ and all $\la\ge\la_0$.
+\item So $f_m'=\sum_{i\le k}f_{m-i}>0$ for $\la\ge\la_0$. Hence $f_m$ has exactly one zero between $\la_0$ and $\la_1$.
+\item For $0\le j\le m$, $\varphi_j$ is a sum of nonnegative numbers $f_i$ with $i<m$, and $f_{j-1}>0$ is one of them. So $\varphi_j>0$ for $\la\ge\la_0$. For $m<j\le n$ we have $\varphi_j(\la_0)>0$ by (c), and induction on $j$ with \eqref{flow} gives $\varphi_j>0$ for all $\la\ge\la_0$.
+\item So $f_j'=\varphi_j>0$ for $m<j\le n$. By (b) for $n+1$ we have $f_j(\la_1)<0$ for these $j$. Hence $f_j<0$ on $[\la_0,\la_1]$.
+\end{enumerate}
+By (1) and (4), for each $\la\in[\la_0,\la_1]$ the largest value among $h_0,\dots,h_{n+1}$ is at $m$ or $m+1$. By \eqref{beyond} no $j\ge n+2>\mu$ is a mode. So (2) proves the theorem in this case.
+
+\emph{Case B: all other $n$.} Then every $\la\in[\la_0,\la_1]$ is in the range of Proposition~\ref{analytic} for $q=1$. For each such $\la$ the function $H_1$ has exactly one zero $d^*$ in $|d|\le\Delta=\frac{11}{20}\sigma$, and $d_-<d^*<d_+$.
+
+(1) \emph{Every zero of $f_i$ with $|\mu-i-\frac12|\le\Delta$ is an upward crossing.} Suppose $f_i=0$. Then $\mu-i-\frac12=d^*$ by Lemma~\ref{integrals}(a). By \eqref{flow} and the same lemma
+\[
+ f_i'=\sum_{l=1}^kf_{i-l}=\frac2\pi e^{k\la}\sum_{l=1}^kH_1(d^*+l).
+\]
+All terms are positive if $d^*+k\le\Delta$. Now $d^*+k<\frac{3K+1}{16}+\frac{K-1}2<\frac{11}{16}K$, and $\Delta=\frac{11}{20}K\sqrt{Lc/24}\ge\frac{11}{16}K$ as soon as $Lc\ge37.5$. Here $L\ge(2+\frac{64}k)(2k+1)>130$ for $k\le199$, $L\ge802$ for $k\ge200$, and $c\ge\frac{24}{25}$. So $f_i'>0$.
+
+(2) For $\mu\in[n,n+1]$ and $i\in\{m-1,m,m+1\}$ we have $-\frac12\le\mu-i-\frac12\le M+\frac32\le\frac{3K+31}{16}\le\Delta$, by the definition of $M$ and parity. So (1) applies to these three $i$. A differentiable function whose zeros are all upward crossings has at most one zero, is negative before it and positive after it. So $f_m$ has exactly one zero in $(\la_0,\la_1)$. Since $f_{m-1}(\la_0)>0$ and $f_{m+1}(\la_1)<0$, we get $f_{m-1}>0$ and $f_{m+1}<0$ on $[\la_0,\la_1]$.
+
+(3) Let $j$ be a mode for some $\la\in[\la_0,\la_1]$. As in Section~\ref{sec:proof}, $\mu-j-\frac12\le d^*\le\mu-j+\frac12$. From (2) and monotonicity, $\mu-(m-1)-\frac12>d^*>\mu-(m+1)-\frac12$. So $m-1<j<m+2$, that is, $j\in\{m,m+1\}$, and the sign of $f_m$ decides.\qed
+
+\section{The strict lower bound for the mode}\label{sec:side}
+Conjecture 5.2 of \cite[p.~13]{M2} says, for $k\ge2$ and $\la$ so large that the mode is not zero: ``1. If the mode is unique, the mode is bounded strictly as follows $m_k(\la)>\fl{\kappa\la}-k$.'' Part~2 says the same for both of two consecutive modes. For two modes that are not neighbours, part~3 claims only $\ge$ for the lower one. Take $k=2$, $\la=\frac43$, so that $\kappa\la=4$. By \eqref{rec}, $h_j=\frac4{3j}(h_{j-1}+2h_{j-2})$ and
+\[
+ h_0,\dots,h_4=1,\ \tfrac43,\ \tfrac{20}9,\ \tfrac{176}{81},\ \tfrac{536}{243}=1,\ 1.333\ldots,\ \mathbf{2.222\ldots},\ 2.172\ldots,\ 2.205\ldots
+\]
+By \eqref{beyond} all later values are smaller than $\max(h_3,h_4)$. So $2$ is the only mode, and it is equal to $\fl{\kappa\la}-k$.
+
+\begin{proof}[Proof of Proposition~\ref{side}]
+For $k=2$ we have $h_1=\la$, $h_2=\la+\frac{\la^2}2$, $h_3=\la^2+\frac{\la^3}6$ and $h_4=\frac{\la^2}2+\frac{\la^3}2+\frac{\la^4}{24}$. So $h_2>h_4$ says $\la^3+12\la^2<24$, and $h_2>h_3$ says $\la^2+3\la<6$. Both hold in the given interval. There $4\le\kappa\la<5$, so by \eqref{beyond} the later values are smaller than $\max(h_3,h_4)$. Clearly $h_2>h_1>h_0$.
+\end{proof}
+At the upper end $2$ and $4$ are both modes, in agreement with part~3. The example is not ours: the paper \cite[p.~12]{M2} itself notes, just before the conjecture, that for $k=2$ and $\kappa\la=4$ the mode is $2$ and the bound with $\ge$ holds with equality, and it uses $\kappa\la=4.02373$ as a second example, with the modes $2$ and $4$. By Corollary~\ref{real}, parts~1 and~2 are true for all real $\la\ge2$, and the situation of part~3 does not occur there. For $\la<2$ part~2, part~3 and the exact range in which part~1 fails are open. For $k=2,\dots,20$ and all means $\mu\le2\kappa$ that are multiples of $\frac1{40}$ we found no other failure of the strict bound than $k=2$, $\mu=4$, and no failure of the bound with $\ge$.
+
+\section{The \texorpdfstring{$1/n$}{1/n} terms: proof of Theorem \ref{expansion}}\label{sec:exp}
+Fix $k$, let $\epsilon=\la^{-1/2}$ and $\sigma=\sigma_1/\epsilon$. In the formula for $J$ substitute $t=\epsilon y/\sigma_1$. The integrand becomes a smooth function of $(d,\epsilon)$ also at $\epsilon=0$: the exponent $\la A(t)$ is $y^2$ times a smooth function of $\epsilon y$, and the argument $u$ of the sine is $\epsilon$ times such a function of $d$, $y$ and $\epsilon y$, while $g$ is a constant times $\epsilon$. Since $A(t)\ge1-\cos t\ge2t^2/\pi^2$ on $[0,\pi]$, all derivatives in $d$ and $\epsilon$ are bounded by a polynomial in $y$ times a fixed Gaussian function. The upper limit $\pi\sigma_1/\epsilon$ contributes terms that vanish faster than every power of $\epsilon$. So $J$ is a smooth function of $d$ and $\epsilon$ near $\epsilon=0$. It is even in $\epsilon$, because a change of the sign of $\epsilon$ changes $t$ into $-t$, the function $A$ is even and $u$ is odd in $t$. So $J$ is a smooth function of $\epsilon^2=1/\la$. By Lemma~\ref{remainder}, where $R=O(L^{-2})$ for fixed $K$, its expansion begins with $\xi-\xi_0+C(\xi)/L$. By the implicit function theorem the zero of $H_q$ near $\xi_0Kc/16$ is a smooth function of $1/\la$,
+\begin{equation}\label{zero}
+ d^*(\la)=\frac{\xi_0Kc}{16}+\frac\gamma\la+O(\la^{-2}),\qquad (d^*)'(\la)=-\frac\gamma{\la^2}+O(\la^{-3}),\qquad \gamma=-\frac{c\,C(\xi_0)}{16}.
+\end{equation}
+With $c=8\kappa/(8\kappa+1)$ the moments in \eqref{F} give
+\[
+ \gamma=\frac{11\kappa^2+20\kappa+1}{20(8\kappa+1)^2}\ (q=-1),\qquad \gamma=\frac{3(\kappa-1)(5\kappa+1)}{4(8\kappa+1)^2}\ (q=1).
+\]
+At the mean $\alpha=\alpha_{k,n}$ Lemma~\ref{integrals}(b) with $m=n-M$ gives $\alpha-n+M-\frac12=d^*(\alpha/\kappa)$. So $\alpha-n=\frac{\xi_0Kc}{16}+\frac12-M+\frac{\gamma\kappa}n+O(n^{-2})$. Here $\frac{\xi_0Kc}{16}+\frac12$ equals $\frac{k+4}8+\frac k{8K}$, and $M$ is the integer part of the first fraction. For $\beta$ the same holds with $\frac{3k+5}8+\frac{k-1}{8K}$. Finally $\gamma>0$, so $d^*$ is strictly decreasing for large $\la$, and $\alpha_{k,n}$ and $\beta_{k,n}$ increase with $n$. This proves Theorem~\ref{expansion}.\qed
+
+For $k=1$ the first formula gives $\frac23+\frac8{405n}$, the known beginning of the expansion for the Poisson median \cite[p.~7]{M1}. The source fits $\frac{3\kappa}{349}+\frac{13}{1000}$ and $\frac\kappa{16+8/9}-\frac1{13+2/3}$ to the coefficients of $\frac1n$ \cite[pp.~7, 13]{M1}. For large $\kappa$ the exact values are
+\[
+ \frac{11\kappa}{1280}+\frac{69}{5120}+O\Bigl(\frac1\kappa\Bigr)\qquad\text{and}\qquad\frac{15\kappa}{256}-\frac{63}{1024}+O\Bigl(\frac1\kappa\Bigr).
+\]
+The fitted factors of $\kappa$ are close: $\frac3{349}=0.008596$ and $\frac{11}{1280}=0.008594$, $\frac1{16+8/9}=0.0592$ and $\frac{15}{256}=0.0586$. The constant terms are less so: $0.0130$ and $\frac{69}{5120}=0.0135$, $-0.0732$ and $-\frac{63}{1024}=-0.0615$.
+
+\section{Below the stated range: proof of Theorem \ref{low}}\label{sec:low}
+Let $\gamma_0=\frac{11}{80}$ or $\frac{15}{16}$, the limit of $-C(\xi_0)$. Let $\la\ge\la_1>0$, $s_0=\frac65$ and $K\to\infty$. Then $L=\la K\to\infty$, and $KR\to0$ uniformly in $\la\ge\la_1$ by the powers noted in the proof of Proposition~\ref{analytic}. Since $\xi_\pm\to\xi_0$,
+\[
+ Kc\,J(\xi_+)=1-\frac{\gamma_0}\la+o(1),\qquad -Kc\,J(\xi_-)=1+\frac{\gamma_0}\la+o(1),
+\]
+uniformly in $\la\ge\la_1$. The inequalities of Lemmas~\ref{monotone} and~\ref{far} hold for large $K$, with $\delta=\frac{11}{20}$ for $q=1$ and $\delta=(\frac K{16}+2)/\sigma\to0$ for $q=-1$, because $g$, $a$, $T$ and $\delta_m$ tend to $0$. If $\la_1>\gamma_0$, then $H_q(d_-)<0<H_q(d_+)$ for all large $K$, and Section~\ref{sec:proof} gives the formulas.
+
+Now let $k\equiv3$ (median) or $k\equiv6\pmod8$ (mode). Then $\xi_0K+1\equiv8\pmod{16}$, so $d_+=M+\frac12$ is a border itself. If $n/\kappa\to\la$ with $0<\la<\gamma_0$, then $H_q(M+\frac12)<0$ for large $k$. By Lemma~\ref{integrals} this means $P(X\le n-M-1)>\frac12$ or $p_{n-M}<p_{n-M-1}$. So the formula fails.\qed
+
+\begin{figure}[ht]
+\centering
+\input{../figure/thresholds.tikz}
+\caption{The largest $\la=n/\kappa$ for which the formula fails, for each $k$. Filled dots: $k\equiv3\pmod 8$ (median) and $k\equiv6\pmod 8$ (mode). The dashed lines are the limits of Theorem~\ref{low}. The stated ranges begin at $\la=1$ and $\la=2$.}\label{fig:low}
+\end{figure}
+
+The theorem gives no explicit $k_1$. Figure~\ref{fig:low} shows computed values. (They come from the first program. The first referee confirmed $82$ of the $147$ values with integers.) For $k\le59$ the median formula holds for all $n>\frac23\kappa$. For $k\le90$ the mode formula holds already for all $n\ge\kappa$, with exactly four exceptions: $(k,n)=(2,4)$, $(3,8)$, $(4,11)$ and $(6,21)$. For the mode, the filled dots approach $\frac{15}{16}$ slowly; the last one is $0.9235$ at $k=86$.
+
+\section{What follows for the other conjectures, and what is open}\label{sec:open}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{ll}
+\toprule
+Statement& Result\\
+\midrule
+\cite{M1}, 3.1, 4.1: the two formulas& true (Theorem \ref{main})\\
+3.4, 4.3: the terms that depend only on $k$ are exact& true (Theorem \ref{expansion})\\
+3.5, 4.4: $\alpha_{k,n}-n$ and $\beta_{k,n}-n$ are in $(0,1)$& true (see below; Theorem \ref{once})\\
+3.6, 4.5: these differences decrease from a stated $n$ on& \textbf{open}; true from some $N(k)$ on\\
+3.7, 3.8, 4.6, 4.7: their limits& true (Theorem \ref{expansion})\\
+\quad the limits are lower bounds from the stated $n$ on& \textbf{open}; true from some $N(k)$ on\\
+3.9, 4.8: the limits as $n\to\infty$, then $k\to\infty$& true (Theorem \ref{expansion})\\
+mode $<$ median $<$ mean for $k\ge4$, $n\ge2\kappa$ (p.~15)& true (Theorem \ref{main})\\
+\cite{M2}, 5.1: mode $\ge\fl{\kappa\la}-k$& true for $\la\ge2$, else \textbf{open}\\
+5.2, part 1: the strict bound, one mode& true for $\la\ge2$; false in general\\
+5.2, part 2: the same, two neighbouring modes& true for $\la\ge2$, else \textbf{open}\\
+5.2, part 3: two modes that are not neighbours& does not occur for $\la\ge2$, else \textbf{open}\\
+\bottomrule
+\end{tabular}
+\par\vspace{7pt}
+\caption{Statements of \cite{M1} and \cite{M2}.}\label{tab:claims}
+\end{table}
+
+\emph{A misprint.} Page~7 of \cite{M1} says for the mean $\alpha_{k,n}$ that ``$P(Y_{k,\la}\le n)=\frac12$ exactly''. For $k\ge4$ this does not fit (3.3) and (3.5) there. It must read $P(Y_{k,\la}\le\nu_k(n/\kappa))=\frac12$, as in Theorem~\ref{expansion}.
+
+\emph{Conjecture 3.5.} Let $m=n-\fl{(k+4)/8}$. By Theorem~\ref{main}(a), $P(X\le m)\ge\frac12$ at the mean $n$ and $P(X\le m)<\frac12$ at the mean $n+1$. Equality at $n$ would make $e^{k\la}$ rational for a positive rational number $k\la$, which is impossible. So $n<\alpha_{k,n}<n+1$.
+
+\emph{Order.} $\frac{3k+5}8-\frac{k+4}8=\frac{2k+1}8>1$ for $k\ge4$, so the integer parts differ, and $\fl{(k+4)/8}\ge1$.
+
+\emph{Three modes.} It ``remains an open question'' \cite[p.~3]{M1} whether there can be three or more joint modes for $k>1$. For $\la\ge2$ there are none, by Theorem~\ref{once}.
+
+\emph{Integer $\la$.} Georghiou, Philippou and Saghafi \cite[Theorem 2.2]{GPS} proved that the mode is $\kappa\la-\fl{k/2}$ for integers $\la$ and $2\le k\le5$, and left the other $k$ open. For $\la\ge2$ Theorem~\ref{main}(b) gives $\kappa\la-\fl{(3k+5)/8}$ for all $k$. The two agree for $k\le5$. For $k=6$, $\la=2$ the mode is $40$ and not $39$, in agreement with their Remark 2.2.
+
+\emph{Open} are the parts marked in Table~\ref{tab:claims} (for Conjectures 3.6 and 4.5 one needs an explicit $N(k)$), and an explicit $k_1$ in Theorem~\ref{low}. With it a finite computation could settle the mode formula for all $n\ge\kappa$ and $k\ge91$.
+
+\section{Earlier work, checks and searches}\label{sec:prior}
+\emph{Earlier work.} For all $k$ and $\la$ one has $\fl{\kappa\la}-\kappa+1-\delta_{k,1}\le\text{mode}\le\fl{\kappa\la}$ \cite[Theorem 2.1]{GPS}. For small $\la$ and $k\le4$ see \cite{P,KP}. Two further notes of Mane restate the two formulas as numerical results. One \cite[pp.~17, 19]{M3} adds conjectured bounds for the median if $\la<1$ and for the mode if $\la<2$, the other \cite{M4} studies the median for $\la<1$ numerically. For the median of the Poisson law ($k=1$) see Choi \cite{Ch}, Alm \cite{Al} and Adell and Jodr\'a \cite{AJ}. The nearest work on the method that we found is by Buhler, Gamst, Graham and Hales \cite{BGGH}. They give explicit error bounds for the one-term lattice Edgeworth expansion, in order to compare the mean and the median of sums of independent copies of one bounded integer variable. They treat neither a second parameter such as $k$ nor these formulas. Gaunt and Merkle \cite{GM} treat the median and mode of continuous laws.
+
+\emph{Not read.} We know \cite{P}, \cite{KP}, \cite{Ch}, \cite{Al} and \cite{AJ} only as they are quoted in \cite{M1}. Work of Hirano on distributions of order $k$ and of Hipp and Mattner on normal approximation was not read, and \cite{GM} only in part.
+
+\emph{Searches.} AI sessions searched arXiv, DataCite, zbMATH, Crossref, Zenodo and the web on 23 December 2026 for proofs of the two formulas. (In a second round zbMATH and Crossref did not answer.) Issues and pull requests on GitHub were searched for the arXiv numbers of \cite{M1} and \cite{M2} on the same day. Nothing was found. Work that is not indexed can be missed.
+
+\emph{The programs.} The repository has two programs for Proposition~\ref{analytic} (12 and 10 seconds) and two for Proposition~\ref{finite} (3 and 5 minutes on one core). The second ones go back to the first referee, who wrote the one for Proposition~\ref{analytic} from the text alone. All four were put into a more readable form for this text and run again on all cases. Further programs check the constants of Sections~\ref{sec:fourier} and~\ref{sec:exp} symbolically. They test Lemma~\ref{remainder} by numerical integration, and both formulas, Theorem~\ref{once} and Theorem~\ref{expansion} on samples in integer and rational arithmetic. Compiler, processor and mpmath are trusted, and in the first program for the median also the exponential function of the C library. (The second one sums the series.)
+
+\emph{Status.} The notes behind this text were refereed once by a separate AI session, which wrote its own programs. It found no error in the proof of Theorem~\ref{main} and asked for corrections elsewhere, which are made. Theorem~\ref{once} is an addition of that referee. Its proof was worked out again for this text. A second separate AI session refereed this text and the programs, again with programs of its own. It found no error in the theorems. It found a gap in the proof of Proposition~\ref{analytic} (the convexity in $\xi$), which is closed here, and asked for smaller corrections, which are made. Nothing is checked in Lean, nothing is peer reviewed, and no human expert has read it.
+
+\subsection*{Use of AI} The proofs, the programs, the refereeing, the prior-work audit and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{AJ} J. A. Adell, P. Jodr\'a, \emph{The median of the Poisson distribution}, Metrika \textbf{61} (2005), 337--346.
+\bibitem{Al} S. E. Alm, \emph{Monotonicity of the difference between median and mean of gamma distributions and of a related Ramanujan sequence}, Bernoulli \textbf{9} (2003), 351--371.
+\bibitem{BGGH} J. P. Buhler, A. C. Gamst, R. L. Graham, A. W. Hales, \emph{Explicit error bounds for lattice Edgeworth expansions}, \href{https://arxiv.org/abs/1710.08845v1}{arXiv:1710.08845v1}, 2017.
+\bibitem{Ch} K. P. Choi, \emph{On the medians of gamma distributions and an equation of Ramanujan}, Proc. Amer. Math. Soc. \textbf{121} (1994), 245--251.
+\bibitem{GM} R. E. Gaunt, M. Merkle, \emph{On bounds for the mode and median of the generalized hyperbolic and related distributions}, J. Math. Anal. Appl. \textbf{493} (2021), 124508, \href{https://arxiv.org/abs/2002.01884}{arXiv:2002.01884}.
+\bibitem{GPS} C. Georghiou, A. N. Philippou, A. Saghafi, \emph{On the modes of the Poisson distribution of order $k$}, Fibonacci Quart. \textbf{51} (2013), 44--48, \href{https://arxiv.org/abs/1204.3186}{arXiv:1204.3186}. Quoted from the arXiv version.
+\bibitem{KP} Y. Kwon, A. N. Philippou, \emph{The modes of the Poisson distribution of order 3 and 4}, Entropy \textbf{25} (2023), 699, \href{https://doi.org/10.3390/e25040699}{doi:10.3390/e25040699}.
+\bibitem{M1} S. R. Mane, \emph{Asymptotic results for the Poisson distribution of order $k$}, \href{https://arxiv.org/abs/2309.05190v2}{arXiv:2309.05190v2}, 2023.
+\bibitem{M2} S. R. Mane, \emph{Analytical proofs for the properties of the probability mass function of the Poisson distribution of order $k$}, \href{https://arxiv.org/abs/2310.00827v1}{arXiv:2310.00827v1}, 2023.
+\bibitem{M3} S. R. Mane, \emph{Structure of the probability mass function of the Poisson distribution of order $k$}, \href{https://arxiv.org/abs/2309.13493v1}{arXiv:2309.13493v1}, 2023.
+\bibitem{M4} S. R. Mane, \emph{Scaling behavior for the median of the Poisson distribution of order $k$}, \href{https://arxiv.org/abs/2310.14537v1}{arXiv:2310.14537v1}, 2023.
+\bibitem{P} A. N. Philippou, \emph{A note on the modes of the Poisson distribution of order $k$}, Fibonacci Quart. \textbf{52} (2014), 203--205, \href{https://arxiv.org/abs/1312.7139}{arXiv:1312.7139}.
+\end{thebibliography}
+\end{document}

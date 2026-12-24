@@ -1,0 +1,508 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.03in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathreplacing}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\w}[1]{\mathtt{#1}}
+\newcommand{\C}[1]{\textup{(C#1)}}
+
+\title[The five-block antipower threshold]{The exact five-block antipower threshold\\ for binary words}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs: \url{https://github.com/12fn/open-math-progress/tree/main/papers/five-block-antipower-threshold}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $N(k,5)$ be the least length at which every binary word contains $k$ equal adjacent blocks or five pairwise distinct adjacent blocks of one length.
+We prove Conjecture 6.2 of Samin Riasat's 2019 thesis: for every $k\ge10$ we have $N(k,5)=6k+4$, except that $N(k,5)=6k+5$ if $k\equiv5\pmod{10}$. In the exceptional case we determine all longest words that avoid both patterns. There are exactly $64$, and the lexicographically least is the one that Riasat named.
+The proof is computer-assisted. Its computations are finite searches and statements of linear integer arithmetic that hold for all $k$ at once, and the text says exactly what each of them proves.
+\end{abstract}
+\maketitle
+
+\section{The result}\label{sec:result}
+Words are binary, and a \emph{factor} is a contiguous subword. A \emph{$k$-power} is a word $X^k$ with $X$ nonempty. An \emph{$r$-antipower} is a word $X_1X_2\cdots X_r$ whose blocks $X_i$ have one common positive length and are pairwise distinct.
+For $k,r\ge2$ let $N(k,r)$ be the least $n$ such that every binary word of length $n$ has a factor that is a $k$-power or an $r$-antipower. It is finite, by a theorem of Fici, Restivo, Silva and Zamboni \cite{FRSZ}, who introduced antipowers.
+We say that a word \emph{avoids} both patterns if it has no such factor. Throughout, $r=5$, and an \emph{avoiding} word is one that avoids $k$-powers and $5$-antipowers. The longest avoiding words have length $N(k,5)-1$.
+
+\begin{theorem}\label{main}
+Let $k\ge10$. Then
+\[
+ N(k,5)=\begin{cases}6k+4,&k\not\equiv5\pmod{10},\\ 6k+5,&k\equiv5\pmod{10}.\end{cases}
+\]
+If $k\equiv5\pmod{10}$, there are exactly $64$ longest avoiding words. They are the $32$ words
+\begin{equation}\label{words}
+ P\;0\,\bigl((01)^{k-1}00\bigr)^3\,Q,\qquad P,Q\in\{0,1\}^*,\quad |P|+|Q|=3,
+\end{equation}
+and their complements. The lexicographically least of them is $0^4(01)^{k-1}0^2(01)^{k-1}0^2(01)^{k-1}0^2$.
+\end{theorem}
+
+The threshold and the least word are Conjecture 6.2 of Riasat's thesis \cite[p.~28]{Riasat}. The condition $k\ge10$ is necessary for the statements about words as well. For $k=5$ the words \eqref{words} have length $34$, but the longest avoiding words have length $54$, and there are $56$ of them \cite{Hughes}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.158cm,y=.62cm]
+% word, k=15, a=2, one further letter at position 94
+\foreach \a/\b in {2/31,32/61,62/91}{\fill[black!14] (\a,0) rectangle (\b,1);}
+\draw (0,0) rectangle (94,1);
+\draw[densely dotted] (94,0) rectangle (95,1);
+\foreach \d in {2,31,32,61,62,91}{\draw[very thick] (\d,-.18)--(\d,1.18);}
+\foreach \x in {16.5,46.5,76.5}{\node at (\x,.5) {\small $0101\cdots010$};}
+\draw[decorate,decoration={brace,amplitude=3pt}] (0,1.35)--(1,1.35) node[midway,above=3pt]{\small $P$};
+\draw[decorate,decoration={brace,amplitude=3pt}] (92,1.35)--(94,1.35) node[midway,above=3pt]{\small $Q$};
+\foreach \a/\b in {2/31,32/61,62/91}{\draw[decorate,decoration={brace,amplitude=3pt}] (\a+.3,1.35)--(\b-.3,1.35) node[midway,above=3pt]{\small $2k-1$ letters};}
+\foreach \d/\t in {2/a,32/{a+2k},62/{a+4k},91/{a+6k-1}}{\node[below] at (\d,-.2) {\scriptsize $\t$};}
+% blocks
+\begin{scope}[yshift=-1.75cm]
+\draw (0,0) rectangle (95,.8);
+\foreach \i in {1,2,3,4}{\draw (19*\i,-.0)--(19*\i,.8);}
+\foreach \d in {2,31,32,61,62,91}{\draw[very thick] (\d,0)--(\d,.8);}
+\foreach \x/\t in {9.5/{$2$},28.5/{$12,\ 13$},47.5/{none},66.5/{$4,\ 5$},85.5/{$15$}}{\node[below] at (\x,-.05) {\small \t};}
+\end{scope}
+\end{tikzpicture}
+\caption{Top: a longest word for $k\equiv5\pmod{10}$, drawn for $k=15$ and $a=|P|+1=2$. Heavy lines mark places between two equal letters, here called defects. The three grey runs alternate and have the greatest possible length. The $|P|+|Q|=3$ letters at the ends are free. Bottom: with one more letter the word splits into five blocks of length $19$. The numbers are the positions of the six defects inside the blocks. They all differ, and further defects at the two ends do not change this. So the five blocks are distinct, and the word cannot be longer.}\label{fig:word}
+\end{figure}
+
+\subsection*{What was known} Jeffrey Shallit observed the pattern $N(k,5)=6k+4$ for $k\ge10$ in unpublished computations \cite[Conjecture 1.1]{Riasat}. Riasat found the exceptions $k=15$ and $25$, with the word in the theorem as an example of a longest word in each case, and stated the corrected conjecture. Riasat's Table A.1 gives $N(k,5)$ for all $k\le30$. Fleischer, Riasat and Shallit \cite[Theorem 15]{FRS} proved both lower bounds for $k\ge14$, so $N(k,5)\ge6k+4$, and $N(k,5)\ge6k+5$ if $k\equiv5\pmod{10}$. The matching upper bounds, the least word and the number $64$ are proved here.
+For four blocks Daniel Liao \cite{Liao} has a computer-assisted proof, formalized in Lean 4, that $N(k,4)=4k$ for $k\ge11$. It classifies the longest words and proceeds by induction on $k$, as we do here. The deposit says that its method needs a new idea for five blocks: ``already at $r=5$ we have no usable substitute for the period-3 rigidity'' of its Theorem 6. The numbers of longest words for $k=5$ and $k=6$ are due to Tyler B.\ Hughes \cite{Hughes}: $28$ and $3$ up to complement, so $56$ and $6$.
+The companion paper \cite{Companion} proves the weaker bound $N(k,5)\le6k+18000$ for all $k\ge2$, by hand. The present proof does not use it.
+
+\section{Overview of the proof}\label{sec:overview}
+Write $K=2k-1$ and $n=6k+4=3K+7$. An alternating word of length $2k$ is a $k$-power, so $K$ is the greatest length of an alternating factor of an avoiding word. A \emph{defect} of a word is a place between two equal adjacent letters. The heart of the matter is a statement about the length $n$ alone.
+
+\begin{quote}
+\emph{Shape} (Proposition~\ref{shape}). An avoiding word of length $6k+4$ exists only if $k\equiv5\pmod{10}$, and then it contains three alternating runs of length $K$, placed as in Figure~\ref{fig:word}.
+\end{quote}
+
+\noindent Given the shape, one more letter always produces five distinct blocks. This gives the upper bounds, and with the known words \eqref{words} also the number $64$ and the least word (Section~\ref{sec:shape}). The shape is proved by induction on $k$.
+
+\begin{enumerate}
+\item \emph{A long power} (Section~\ref{sec:periods}). By the bound for $k-1$, an avoiding word of length $n$ contains a $(k-1)$-power $X^{k-1}$ with $X$ primitive and $|X|\le7$. Five copies of a primitive word of length at least $5$ contain a $5$-antipower, and $|X|=4$ is impossible for a similar reason. So $|X|\le3$.
+\item \emph{Small exponents} (Section~\ref{sec:small}). For $k=10$ a search over all words finds none of length $64$. For $11\le k\le30$ a search starts with each possible $X^{k-1}$ and extends it in both directions to length $n$. It finds words only for $k=15$ and $25$, and they have the shape.
+\end{enumerate}
+From here on $k\ge31$.
+\begin{enumerate}\setcounter{enumi}{2}
+\item \emph{Period three} (Section~\ref{sec:three}). A small local search and a short argument exclude every factor of least period $3$ with at least $15$ letters. So $|X|=1$ or $2$.
+\item \emph{Chunks} (Section~\ref{sec:chunks}). To treat all $k$ at once, cut the word into chunks of odd length $m$, proportional to $k$, starting at the beginning of the long power. Consider each chunk as one letter of a new alphabet. The chunk sequence has no $5$-antipower, and its repetitions are bounded by numbers that do not depend on $k$. Searches over such sequences exclude $|X|=1$. For $|X|=2$ they show that, next to the long alternating run, there is a second alternating run of length more than $4K/7$.
+\item \emph{Two tests} (Section~\ref{sec:tests}). Two explicit ways to place five blocks show that at most one letter lies between the two runs, and that further defects near them are restricted.
+\item \emph{The case tree} (Section~\ref{sec:tree}). Now the word is described by a few integers: $k$ and the positions of the defects. A tree with $66$ nodes distinguishes where the next defects are. In each case a list of certificates, $339$ in all, says how to place five blocks and why they are distinct. An integer arithmetic solver proves that the certificates cover everything except the shape, for all $k\ge31$.
+\end{enumerate}
+
+
+The computations are listed in Table~\ref{tab:comp}. For $k=10$ the theorem rests on \C1 and \C7, for $11\le k\le30$ on \C1, \C7 and step (1), and for $k\ge31$ on \C2 to \C7 and the induction, which starts from the case $k=30$. Everything else is proved by hand in the text.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{9.5cm}ll@{}}
+\toprule
+& What the computation proves & Used in & Program\\
+\midrule
+\C1& No avoiding word of length $64$ for $k=10$. For $11\le k\le30$: all avoiding words of length $6k+4$ that contain one of the powers \eqref{seeds} have the shape & Prop.~\ref{small} & \texttt{small.cpp}\\
+\C2& Local search for period three: $3$ words of $16$ letters, extended by $59$ letters & Lemma~\ref{three} & \texttt{words.py}\\
+\C3& Chunk sequences with a constant mark: $7$ searches & Lemma~\ref{constant} & \texttt{chunks.cpp}\\
+\C4& Chunk sequences with an alternating mark: $21$ searches & Lemma~\ref{alternating} & \texttt{chunks.cpp}\\
+\C5& A statement on four integers $F,g,d,T$, for the second test & Lemma~\ref{second} & \texttt{twotests.py}\\
+\C6& The case tree: $92$ statements, two for each of $46$ leaves & Prop.~\ref{tree} & \texttt{tree.py}\\
+\C7& No $5$-antipower in the explicit words, for all $k\ge14$: $42$ statements. Direct check for $10\le k\le13$ & Prop.~\ref{lower} & \texttt{lower.py}, \texttt{words.py}\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The seven computations. Each is stated in full in the section where it is used. \C1 to \C4 are exhaustive searches. \C5 to \C7 are statements of linear integer arithmetic in which $k$, or the length that takes its place, is a variable without upper bound. Such statements are decidable, and a solver settles each of them in one finite computation.}\label{tab:comp}
+\end{table}
+
+\section{From the shape to the theorem}\label{sec:shape}
+Positions are numbered from $0$, and $[a,b)$ is the set of integers $a\le x<b$. We write $w_x$ for the letter at position $x$ and identify $[a,b)$ with the factor on these positions. In a word of length $\ell$, a number $0<d<\ell$ is a \emph{defect} if $w_{d-1}=w_d$. The defects cut the word into its \emph{runs}, the maximal alternating factors. In an avoiding word each run has length at most $K=2k-1$.
+A defect $d$ lies \emph{inside} the block $[u,v)$ if $u<d<v$, and then $d-u$ is its \emph{offset}. Two blocks of one length are equal or complementary if and only if they have the same offsets.
+
+\begin{proposition}[Shape]\label{shape}
+Let $k\ge10$, and let $w$ be an avoiding word of length $6k+4$. Then $k\equiv5\pmod{10}$, and there is a number $1\le a\le4$ such that
+\begin{equation}\label{six}
+ a,\quad a+K,\quad a+K+1,\quad a+2K+1,\quad a+2K+2,\quad a+3K+2
+\end{equation}
+are six consecutive defects of $w$.
+\end{proposition}
+
+There may be further defects before $a$ and after $a+3K+2$. In other words, $w$ or its complement has the form \eqref{words} with $|P|=a-1$ and $|Q|=4-a$. Indeed, let $w_a=0$. Then $w_{a-1}=0$. Each of the three runs of odd length $K$ starts and ends with $0$, and so the next run starts with $0$ as well.
+Reversal turns a defect $d$ into $n-d$, and so \eqref{six} into the same list with $5-a$ in place of $a$. The shape is therefore preserved by reversal and by complement.
+
+\begin{lemma}\label{upper}
+Suppose that Proposition~\ref{shape} holds for some $k\ge10$. Then $N(k,5)\le6k+5$ if $k\equiv5\pmod{10}$, and $N(k,5)\le6k+4$ otherwise.
+\end{lemma}
+\begin{proof}
+The second case is clear. Let $k=10t+5$ with $t\ge1$, and suppose that $w$ is an avoiding word of length $6k+5=5b$ with $b=12t+7$. Its first $6k+4$ letters have the defects \eqref{six}, where $K=20t+9$. Beyond those there can only be defects smaller than $a$ or larger than $a+3K+2$. Subtract $0,b,2b,3b,4b$. The offsets of the defects inside the five blocks $[ib,(i+1)b)$ lie, respectively, in
+\[
+ [1,a],\quad \{a+8t+2,\;a+8t+3\},\quad \varnothing,\quad \{a+4t-2,\;a+4t-1\},\quad [a+12t+1,\;b-1].
+\]
+The first, second, fourth and fifth block each contain a defect of the list \eqref{six}. Since $1\le a\le4$ and $t\ge1$, we have $a<a+4t-2$, $a+4t-1<a+8t+2$ and $a+8t+3<a+12t+1\le b-1$, so the five sets are disjoint. Hence the five blocks are distinct, a contradiction.
+\end{proof}
+
+\begin{proposition}\label{lower}
+For every $k\ge10$ there is an avoiding word of length $6k+3$. If $k\ge15$ and $k\equiv5\pmod{10}$, all words \eqref{words}, of length $6k+4$, are avoiding.
+\end{proposition}
+\begin{proof}
+For $k\ge14$ the first statement is \cite[Theorem 15]{FRS}, together with the fact that prefixes of avoiding words are avoiding. We check it again. Put $T=(01)^{k-1}$ and $U=(10)^{k-1}$ and take the words of \cite{FRS}:
+\begin{center}\small
+\begin{tabular}{@{}llcl@{}}
+\toprule
+$k\bmod10$ & word & defects & lengths of the runs longer than $1$\\
+\midrule
+$0$ & $00\,T\,00\,T\,00\,T\,000$ & $8$ & $K,\ K,\ K$\\
+$1,3,7,9$ & $0^8(01)^{k-3}\,00\,T\,00\,T\,0$ & $12$ & $K-4,\ K,\ K$\\
+$2,4,8$ & $(01)^{(k+2)/2}\,U\,11\,U\,1\,(10)^{(k+2)/2}$ & $4$ & $k+2,\ K,\ K,\ k+2$\\
+$5$ & $0000\,T\,00\,T\,00\,T\,00$ & $9$ & $K,\ K,\ K$\\
+$6$ & $000\,T\,11\,T\,11\,T\,10$ & $8$ & $K-1,\ K,\ K,\ 2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+They have length $6k+3$, and $6k+4$ in the fourth row.
+
+\emph{No power.} Let $X^k$ be a factor. If a defect lies inside $X^k$, then its translates by multiples of $|X|$ are defects too, and at least $k-1$ of them lie inside $X^k$. If there is no defect in $X^k$, this factor alternates. Then $|X|$ is even, because letters at distance $|X|$ are equal, so $X^k$ has at least $2k$ letters. Both cases are impossible for $k\ge14$, since the words have at most $12$ defects and no run longer than $K$. The words \eqref{words} have at most $6+3=9$ defects and no run longer than $K$ either.
+
+\emph{No antipower.} This is computation \C7. For each $i\in\{0,\dots,9\}$, and for each of the $32$ choices of $P$ and $Q$ in \eqref{words}, the program considers integers $k\ge14$ in the residue class, $x\ge0$ and $b\ge3$ such that the word contains the five blocks $[x+jb,x+(j+1)b)$, $0\le j<5$. The letter at a given position is described by linear conditions and a parity, since the word consists of a fixed number of constant and alternating pieces whose lengths are linear in $k$.
+The solver proves that no such $k,x,b$ and ten numbers $0\le t_{ij}<b$ exist for which the blocks $i$ and $j$ differ in their letter number $t_{ij}$, for all $i<j$. Block lengths $1$ and $2$ need no test, as there are fewer than five words of these lengths.
+
+For $k=10$ and $12$ the words in the table also avoid both patterns, and for $k=11$ and $13$ the word $T\,00\,T\,00\,T\,00000$ does. This is checked directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}, given Proposition~\ref{shape}]
+The values of $N(k,5)$ follow from Lemma~\ref{upper} and Proposition~\ref{lower}. Let $k\equiv5\pmod{10}$. By Propositions~\ref{shape} and \ref{lower} the longest avoiding words are exactly the words \eqref{words} and their complements. The number $a=|P|+1$ is determined by the word: no two of the numbers $1,2,3,4$ can be in the place of $a$, since the larger one would lie inside the run that begins at the smaller one.
+So there are $4$ choices of $a$, $2^3$ choices of the free letters and $2$ choices of the letter $w_a$, and all these words are different. This gives $64$.
+
+A longest word that starts with $0^5$ has no run of length $K$ starting at a position $a\le3$, since then $w_a\ne w_{a+1}$. So $a=4$, $w_4=0$ and $P=000$, and this is the word in the theorem. It does start with $0^5$, so it is the least.
+\end{proof}
+
+It remains to prove Proposition~\ref{shape}.
+
+\section{A long power with a short root}\label{sec:periods}
+A word is \emph{primitive} if it is not a proper power. If $Z$ is primitive, its $|Z|$ rotations are pairwise different. A factor $F$ with least period $p$ and length at least $2p$ follows a repetition of a primitive word $Z$ with $|Z|=p$. So a block of length at least $p$ inside $F$ determines its starting position modulo $p$, its \emph{phase}. Extend $F$ in both directions as long as the period $p$ persists. The result is the \emph{maximal interval} of $F$. At each of its ends there is either an end of the word or a \emph{wrong letter}, one that differs from the letter at distance $p$ inside the interval. In a word without $k$-powers it has length at most $pk-1$.
+
+\begin{lemma}\label{roots}
+Let $w$ be an avoiding word.
+\begin{enumerate}
+\item[(a)] $w$ has no factor $Z^5$ with $Z$ primitive and $|Z|\ge5$.
+\item[(b)] If $|w|\ge4k$, then $w$ has no factor of least period $4$ and length at least $24$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Let $p=|Z|$. The five adjacent blocks of length $p-1$ at the beginning of $Z^5$ have the phases $0,-1,-2,-3,-4$ modulo $p$, which are different. A rotation of $Z$ is determined by its first $p-1$ letters, because all rotations contain the same number of ones. So the five blocks are distinct.
+
+(b) The maximal interval has length at most $4k-1$, so it is not the whole word. After reversal, if necessary, there is a wrong letter at its right end. Take five adjacent blocks of length $5$ of which the last ends with the wrong letter. The first four have different phases modulo $4$. The last one has the phase of the first in its first four letters, so it differs there from the second, third and fourth block. It differs from the first block in the fifth letter.
+\end{proof}
+
+\begin{lemma}\label{long}
+Let $k\ge11$, let Proposition~\ref{shape} hold for $k-1$, and let $w$ be an avoiding word of length $6k+4$. Then $w$ contains a factor $X^{k-1}$ with $X$ primitive and $|X|\in\{1,2,3\}$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{upper} we have $N(k-1,5)\le6(k-1)+5<6k+4$. So $w$ has a factor $X^{k-1}$. If $X$ were a proper power, $w$ would contain a power with exponent at least $2(k-1)\ge k$. So $X$ is primitive. We have $(k-1)|X|\le6k+4$ and hence $|X|\le7$. Since $k-1\ge10$, Lemma~\ref{roots} excludes $|X|\ge5$ and $|X|=4$.
+\end{proof}
+
+\section{Exponents up to $30$}\label{sec:small}
+\begin{proposition}\label{small}
+Proposition~\ref{shape} holds for $10\le k\le30$.
+\end{proposition}
+\begin{proof}
+This is computation \C1. For $k=10$ the program lists all avoiding words that start with $0$, letter by letter. None of them has length $64$, so there is nothing to prove.
+
+Let $11\le k\le30$, and assume the proposition for $k-1$. By Lemma~\ref{long}, after taking the complement if necessary, $w$ contains one of the words
+\begin{equation}\label{seeds}
+ 0^{k-1},\qquad(01)^{k-1},\qquad(001)^{k-1},\ (010)^{k-1},\ (100)^{k-1}.
+\end{equation}
+Reversal maps this list to itself, up to complement. So we may assume that there are at least as many letters to the right of the marked factor as to the left. The program starts with each word in \eqref{seeds} and extends it to the right by one letter at a time. Whenever the right extension has at least half of the available length, the program also extends the word to the left, in all possible ways.
+A word is dropped as soon as it has a $k$-power or a $5$-antipower at its new end. For $k\ne15,25$ no word of length $6k+4$ is reached. For $k=15$ and $25$ words are reached only from $(01)^{k-1}$, and the program confirms that each of them has the six consecutive defects \eqref{six}.
+\end{proof}
+
+For $k=15$ and $25$ the program stops $104$ times at a word of length $6k+4$, because the same word can be reached from different places of the marked factor.
+
+\section{No long factor of period three}\label{sec:three}
+From now on let $k\ge31$, and let $w$ be an avoiding word of length $n=6k+4\ge190$. So $K\ge61$.
+
+\begin{lemma}\label{three}
+$w$ has no factor of least period $3$ and length at least $15$.
+\end{lemma}
+\begin{proof}
+\emph{Computation \C2.} Let $Z$ be one of the words $001$, $010$, $100$, and let $z$ be the letter that does not continue the repetition $Z^5$. Among the $3\cdot2^{59}$ words $Z^5zV$ with $|V|=59$, only nine contain no $5$-antipower that ends in $V$, and in each of these nine words $V$ has least period $3$. By complement the same holds for $011$ and its rotations. So in an avoiding word, if a factor of least period $3$ and length at least $15$ is followed by a wrong letter and then by at least $59$ letters, these $59$ letters have least period $3$. The same holds to the left.
+
+\emph{A maximal interval $I$ of least period $3$ and length $L\ge59$ contains the first or the last letter of $w$.} Suppose not. Then there is a wrong letter on each side. Let $b$ be the least integer with $5b\ge L+2$ and $3\nmid b$, and put $E=5b-L$. Then $2\le E\le11$. We have $b-E\ge3$, because $b\ge13$, and for $b=13$ we have $E=65-L\le6$.
+As $L\le3k-1$, there are more than $11$ letters outside $I$. So we can choose $u,v\ge1$ with $u+v=E$ and take five adjacent blocks of length $b$ that start $u$ letters before $I$ and end $v$ letters after it. The three middle blocks lie in $I$ and have three different phases, so they are distinct. Number the letters in a block from $0$. In the first block, letter $u-1$ is wrong, so it differs from letter $u+2$, which is still in the block. So the first block does not have period $3$ and differs from the middle blocks. By symmetry, so does the last block.
+If the first and the last block are the same word $Y$, then $Y$ has period $3$ on $[0,b-v)$, by its position as last block. Since $u+2<b-v$, its letters $u-1$ and $u+2$ are equal, a contradiction. So the five blocks form an antipower, which is excluded.
+
+\emph{There is no such interval at all.} Let $I$ be a maximal interval of least period $3$ and length $L\ge59$. After reversal $I=[0,L)$, and $L\le3k-1$. The wrong letter $w_L$ is followed by at least $3k+4$ letters. By \C2 the $59$ letters after $w_L$ have least period $3$. Let $J$ be their maximal interval. It does not contain both $L-3$ and $L$, since $w_{L-3}\ne w_L$, so it does not contain the first letter of $w$. If it contained the last letter, its length would be at least $3k+4$, which is too much. So $J$ contradicts the previous step.
+
+\emph{Shorter intervals.} Let $I$ be a maximal interval of least period $3$ and length $15\le L\le58$. At least $190-58=132$ letters lie outside $I$, so after reversal there are at least $66$ to the right. By \C2 the wrong letter at the right end is followed by $59$ letters with least period $3$. These lie in a maximal interval of length at least $59$, which does not exist.
+\end{proof}
+
+Hence only $|X|=1$ and $|X|=2$ remain in Lemma~\ref{long}.
+
+\section{Chunks}\label{sec:chunks}
+Let $m\ge3$ be odd. Cut an interval of $w$ into consecutive blocks of length $m$, which we call \emph{chunks}. We regard the sequence of chunks as a word over an alphabet with unlimitedly many letters and use only whether two chunks are equal. Put
+\[
+ A=\fl{(k-1)/m},\qquad B=\fl{K/m},
+\]
+and assume that $A\ge5$ and $B\ge10$. As $K=2(k-1)+1$, we have $B\in\{2A,2A+1\}$.
+
+\begin{lemma}\label{caps}
+A sequence of adjacent chunks of $w$ has no $5$-antipower. It has at most $A$ equal chunks in a row, and at most $B$ chunks in a row with period two (that is, any two at distance two are equal).
+\end{lemma}
+\begin{proof}
+An antipower of chunks is an antipower in $w$. Suppose that there are $A+1$ equal chunks in a row, or $B+1$ chunks in a row with period two. Let $V$ be one chunk in the first case, and two adjacent chunks in the second. Then $w$ contains $V^5$. Let $Z$ be the primitive word of which $V$ is a power. Then $|Z|$ divides $m$ or $2m$, so $|Z|\ne4$, and $w$ contains $Z^5$. By Lemmas~\ref{roots}(a) and \ref{three}, $|Z|\le2$, and in the first case $|Z|=1$, because $m$ is odd. The whole factor has period $|Z|$. In the first case it has $(A+1)m\ge k$ letters, and in the second $(B+1)m\ge K+1=2k$ letters. So it contains a $k$-power, a contradiction.
+\end{proof}
+
+If chunks are laid out so that one of them starts at a given position, fewer than $m$ letters remain at each end of $w$. So there are at least
+\begin{equation}\label{number}
+ \Bigl\lceil\frac{n-2(m-1)}m\Bigr\rceil\ \ge\ \Bigl\lfloor\frac nm\Bigr\rfloor-1
+\end{equation}
+adjacent chunks, and we can restrict attention to any smaller number of them around a given place.
+
+\begin{lemma}\label{constant}
+$w$ does not contain $0^{k-1}$ or $1^{k-1}$.
+\end{lemma}
+\begin{proof}
+Suppose that it does. Lay out the chunks from the beginning of this factor, so that $A$ equal chunks are marked. We choose
+\[
+ m=\begin{cases}3,&31\le k\le50,\\5,&51\le k\le55,\\\text{the largest odd number}\le(k-1)/11,&k\ge56.\end{cases}
+\]
+Then $10\le A\le16$. In the last case this holds because $m\ge5$ and $11\le(k-1)/m<11(m+2)/m\le15.4$. Consider $6A-1$ adjacent chunks that include the mark, or $60$ if $A=10$. There are enough of them: $n=6(k-1)+10\ge6Am+10$ gives $\fl{n/m}-1\ge6A-1$. If $A=10$, then $m\in\{3,5\}$, and $n\ge60m+10\ge61m$, since $m\le10$.
+
+\emph{Computation \C3.} For $A=10,\dots,16$ there is no sequence of $6A-1$ letters ($60$ if $A=10$), over any alphabet, that contains $A$ equal letters in a row and has no $5$-antipower, no $A+1$ equal letters in a row, and no $2A+2$ letters in a row with period two.
+
+This contradicts Lemma~\ref{caps}, because $B\le2A+1$.
+\end{proof}
+
+The program for \C3 extends the marked letters to the right and then to the left, as in Section~\ref{sec:small}. When a letter is added, it is enough to try the letters that occur already and one new letter, since only equality matters.
+
+\begin{lemma}\label{alternating}
+Let $w$ contain $(01)^{k-1}$ or $(10)^{k-1}$, and let $m$ be the largest odd number with $m\le K/20$. Then, after reversal if necessary, $w$ has two different runs $[a,b)$ and $[u,c)$ with $b\le u\le b+m$ and
+\begin{equation}\label{tworuns}
+ b-a\in\{K-1,K\},\qquad \tfrac47K<c-u\le K .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The run that contains the given factor has length $L\in\{K-1,K\}$. We have $m\ge3$ and $20\le K/m<20(m+2)/m\le33.4$, so $20\le B\le33$. Lay out the chunks from the beginning $s$ of the run. The first $H=\fl{L/m}$ chunks lie in the run and are marked. Here $H=B$, or $H=B-1$, and the latter only if $m$ divides $K$, so that $B$ is odd.
+Since $m$ is odd, the marked chunks alternate between the two alternating words of length $m$, which we call $0$ and $1$. The chunk before the mark, if there is one, does not continue this pattern, since a run starts at $s$. The chunk after the mark does not continue it either, since the run is shorter than $(H+1)m$. By \eqref{number} and $n\ge3Bm+7$ there are at least $3B-1$ adjacent chunks, including the mark.
+
+\emph{Computation \C4.} Let $20\le B\le33$, and let $H=B$, or $H=B-1$ if $B$ is odd. Consider all sequences of $3B-1$ letters, over any alphabet, that have no $5$-antipower, no $\fl{B/2}+1$ equal letters in a row and no $B+1$ letters in a row with period two, and that contain $H$ marked letters $0,1,0,1,\dots$ whose neighbours do not continue the pattern. In each of them there is, on at least one side of the mark, a stretch of alternating letters $0$ and $1$ that begins with the nearest or the second nearest unmarked letter and has at least $4(B+1)/7$ letters.
+
+For $B=20,\dots,33$ the least length of the better stretch is
+\[
+ 15,\ 13,\ 16,\ 17,\ 19,\ 17,\ 20,\ 22,\ 23,\ 22,\ 24,\ 26,\ 28,\ 26 .
+\]
+By Lemma~\ref{caps} we can apply this to $w$ (note that $A=\fl{B/2}$). As $m$ is odd, the stretch is an alternating factor of $w$. It has at least $4(B+1)m/7>4K/7$ letters. It contains letters outside the marked run, so it lies in a different run. At most $m$ letters lie between the two runs, because the stretch begins at most one chunk away from the mark. Reverse $w$ if the second run is to the left of the marked one.
+\end{proof}
+
+The search for \C4 is organised as follows. First all one-sided extensions of the mark are listed, and in each of them every letter other than $0$ and $1$ is replaced by a single symbol. Then the lists for the two sides are combined for all pairs of side lengths, the left one not longer than the right one. This is enough, because the conditions and the conclusion are preserved by reversal, if $0$ and $1$ are exchanged when $H$ is even. In a combined sequence only $5$-antipowers are tested. If five blocks are distinct after the replacement, they were distinct before, so no valid sequence is lost. The combined sequences may include some that do not come from valid ones, which does no harm.
+
+\section{Two placements of five blocks}\label{sec:tests}
+Let $[a,b)$ and $[u,c)$ be the runs of Lemma~\ref{alternating}, and let $g=u-b$ be the number of letters between them.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.152cm,y=.6cm]
+\begin{scope}
+\fill[black!14] (-20,0) rectangle (-3,.8); \fill[black!14] (0,0) rectangle (40,.8);
+\draw (-20,0)--(57,0) (-20,.8)--(57,.8);
+\foreach \d in {-3,0,40}{\draw[very thick] (\d,-.12)--(\d,.92);}
+\node[above] at (-3.6,.9) {\scriptsize $-g$}; \node[above] at (0.4,.9) {\scriptsize $0$}; \node[above] at (40,.9) {\scriptsize $F$};
+\foreach \d in {-12,-1,10,21,32,43}{\draw (\d,-1.2)--(\d,-.45);}
+\draw (-12,-.82)--(43,-.82);
+\foreach \x/\t in {-6.5/9,4.5/1,15.5/{\text{none}},26.5/{\text{none}},37.5/8}{\node[fill=white,inner sep=1.5pt] at (\x,-.82) {\small $\t$};}
+\end{scope}
+\begin{scope}[yshift=-2.1cm,x=.114cm]
+\fill[black!14] (0,0) rectangle (70,.8); \fill[black!14] (71,0) rectangle (76,.8);
+\draw (-26.7,0)--(76,0) (-26.7,.8)--(76,.8);
+\foreach \d in {-9,0,70,71}{\draw[very thick] (\d,-.12)--(\d,.92);}
+\node[above] at (-9,.9) {\scriptsize $-d$}; \node[above] at (0,.9) {\scriptsize $0$}; \node[above] at (71,.9) {\scriptsize $F+g$};
+\foreach \d in {-23,-4,15,34,53,72}{\draw (\d,-1.2)--(\d,-.45);}
+\draw (-23,-.82)--(72,-.82);
+\foreach \x/\t in {-13.5/14,5.5/4,24.5/{\text{none}},43.5/{\text{none}},62.5/18}{\node[fill=white,inner sep=1.5pt] at (\x,-.82) {\small $\t$};}
+\end{scope}
+\end{tikzpicture}
+\caption{The two placements. Grey parts are alternating runs, heavy lines are defects. Top: Lemma~\ref{gap} with $F=40$, $g=3$, $y=11$, and the offsets of the first defects. Bottom: Lemma~\ref{second} with $F=70$, $g=1$, $d=9$, $y=19$, $h=4$, and the offsets of the last defects.}\label{fig:tests}
+\end{figure}
+
+\begin{lemma}\label{gap}
+$g\le1$.
+\end{lemma}
+\begin{proof}
+Suppose that $2\le g\le m\le K/20$. At least $n-2K-g\ge K+7-m>64$ letters lie outside the two runs and the gap, so at least $17$ of them are on one side. Reverse $w$ if necessary, and shift the numbering, so that $[0,F)$ is the run next to at least $17$ letters on its right, and the other run ends at $-g$. We have $F>4K/7>34$, so $F\ge35$, and $11g\le11K/20<4K/7<F$. We claim that there is an odd number $y$ with
+\begin{equation}\label{ycond}
+ 3y<F,\qquad F+2\le4y\le F+18,\qquad y>g,\qquad 4y\ne F+g .
+\end{equation}
+Let $y_0$ be the least odd number with $4y_0\ge F+2$. Then $4y_0\le F+9$, so $y_0$ and $y_0+2$ satisfy the second condition. They satisfy the third, since $4y>F\ge11g$, and at least one of them satisfies the fourth. For $F>51$ they satisfy the first, since $3(F+17)/4<F$.
+For $35\le F\le51$ we have $g\le4$, and $g\le3$ if $F\le43$. Then $y=11$ is suitable for $F\le40$, one of $11$ and $13$ for $F=41,42$, $y=13$ for $43\le F\le47$, one of $13$ and $15$ for $48\le F\le50$, and $y=15$ for $F=51$.
+
+Take five adjacent blocks of length $y$, starting at $-y-1$ (Figure~\ref{fig:tests}, top). They lie in $w$: on the left, $y<F/3<4K/7$ is less than the length of the other run, and on the right they end at most $17$ letters after $F$. The third and fourth block lie in $[0,F)$. They alternate, and as $y$ is odd they start with different letters. In the other blocks the first defects are
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+block & first & second & fifth\\
+first defect & $-g$ & $0$ & $F$\\
+offset & $y+1-g$ & $1$ & $F+1-3y$
+\end{tabular}
+\end{center}
+By \eqref{ycond} these offsets are between $1$ and $y-1$ and pairwise different. So the five blocks are distinct, a contradiction.
+\end{proof}
+
+For the second placement, orient $w$ so that one of the two runs is $[0,F)$ and the other one follows after the gap. The other run has length at least $F/2$, by \eqref{tworuns}. Suppose that there are $T\ge1$ letters to the left of position $0$. Then $0$ is a defect.
+
+\begin{lemma}\label{second}
+In this situation the following holds.
+\begin{enumerate}
+\item[(a)] Let $-d$ be the defect with the least distance $d\ge2$ to the left of $0$. Then there are no integers $y,h$ such that $y$ is odd and
+\begin{equation}\label{yh}
+\begin{gathered}
+ 1\le h<y,\qquad h<d<h+y\le T,\qquad 3y-h<F,\\
+ F+g<4y-h\le F+g+F/2,\qquad d\ne y,\qquad d\ne4y-F-g,\qquad 3y\ne F+g .
+\end{gathered}
+\end{equation}
+\item[(b)] If $F\ge70$ and $4T\ge F+24$, then every defect to the left of $0$ has distance $1$ or distance at least $F-10$ from $0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) Suppose that there are such integers. Take five adjacent blocks of length $y$, starting at $-h-y$ (Figure~\ref{fig:tests}, bottom). They lie in $w$, since $h+y\le T$ on the left, and on the right they reach at most $F/2$ letters into the other run. The third and fourth block lie in $[0,F)$, alternate and start with different letters. In the other blocks the last defects are
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+block & first & second & fifth\\
+last defect & $-d$ & $0$ & $F+g$\\
+offset & $y+h-d$ & $h$ & $F+g+h-3y$
+\end{tabular}
+\end{center}
+For the first block this uses the choice of $d$: a defect between $-d$ and $-h$ would have a distance from $0$ that is less than $d$ and more than $h\ge1$. By \eqref{yh} the offsets are between $1$ and $y-1$ and pairwise different. So the five blocks are distinct, a contradiction.
+
+(b) \emph{Computation \C5.} For all integers $F,g,d,T$ with $F\ge70$, $g\in\{0,1\}$, $4T\ge F+24$, $2\le d<T$ and $d<F-10$ there are integers $y,h$ with $y$ odd and \eqref{yh}.
+
+A defect at distance $d$ has $d<T$. So by (a) the least distance that is at least $2$ is at least $F-10$.
+\end{proof}
+
+\section{The case tree}\label{sec:tree}
+\begin{proposition}\label{tree}
+Let $k\ge31$, and let $w$ be an avoiding word of length $6k+4$ with two runs $[a,b)$ and $[u,c)$ that satisfy \eqref{tworuns} and $g=u-b\in\{0,1\}$. Then the conclusion of Proposition~\ref{shape} holds.
+\end{proposition}
+
+This section says exactly what the computation \C6 proves, and why it implies the proposition.
+
+\subsection*{Nodes} A \emph{node} describes a set of words by a list $0=D_0<D_1<\dots<D_s=n$. The entries $D_1,\dots,D_{s-1}$ are consecutive defects. The list also carries the information whether further defects may exist to the left of $D_1$ (the left end is \emph{open}) or not (it is \emph{closed}), and likewise to the right of $D_{s-1}$. So $[D_q,D_{q+1})$ is known to be alternating for $1\le q\le s-2$, for $q=0$ if the left end is closed, and for $q=s-1$ if the right end is closed.
+
+There are six initial nodes. For each value $g\in\{0,1\}$ either $a>0$ and $c<n$, or $a=0$, or $c=n$. Not both $a=0$ and $c=n$, since $2K+1<n$. The list consists of the different numbers among $0,a,b,u,c,n$. An end is open unless $a=0$ or $c=n$, respectively.
+
+\subsection*{Splits} An open left end can be split into three children.
+\begin{itemize}
+\item There is no defect to the left of $D_1$. The end becomes closed, and $D_1\le K$.
+\item The nearest defect $v$ to the left of $D_1$ has $D_1-v=1$, or
+\item it has $2\le D_1-v\le K$. In both cases $v$ is inserted into the list, and the end stays open.
+\end{itemize}
+Lemma~\ref{second} gives further conditions when $v$ is the first or the second defect inserted at this end. With $F=b-a$, $T=a$ and $d=a-v$, part (b) says that $d=1$, or $d\ge F-10$, or $F<70$, or $4T<F+24$. If $d\ge2$, and if $v$ is the first defect inserted or the one inserted before has distance $1$ from $a$, then $d$ is the least distance that is at least $2$, and part (a) applies.
+The right end is treated in the same way, with $F=c-u$, $T=n-c$ and $d=v-c$.
+
+\subsection*{Certificates} Suppose that five blocks $[x+iy,x+(i+1)y)$, $0\le i<5$, lie in $w$. We use two reasons why the blocks $i$ and $j$ are distinct.
+\begin{itemize}
+\item \emph{Defect.} A known defect $D_p$ lies inside block $i$, and the corresponding place in block $j$ lies inside an interval that is known to be alternating:
+\[
+ x+iy<D_p<x+(i+1)y,\qquad D_q<D_p+(j-i)y<D_{q+1}.
+\]
+Here $i<j$ or $i>j$. Block $i$ has a defect with an offset that block $j$ does not have.
+\item \emph{Start.} For $i<j$ the two blocks lie in known alternating intervals $[D_p,D_{p+1})$ and $[D_q,D_{q+1})$ with $p\le q$, and $(j-i)y+q-p$ is odd. The number of defects from the start of block $i$, exclusive, to the start of block $j$, inclusive, is $q-p$, so the blocks start with different letters.
+\end{itemize}
+A \emph{certificate} at a node consists of a parity for $y$ and a reason for each of the ten pairs $\{i,j\}$. It \emph{covers} a choice of the integers $k,D_1,\dots,D_{s-1}$ if there are integers $x\ge0$ and $y\ge3$ of the given parity, with $x+5y\le n$, for which all ten reasons are valid. These are linear conditions. A word whose defects are covered contains a $5$-antipower.
+A certificate at a node is applied only to words that belong to this node. The words that belong to a child also belong to its parent. So at a node we can use its own certificates and those of all its ancestors, and no others.
+
+\subsection*{Computation \C6} The tree is stored in a file. It has $66$ nodes, $46$ of them leaves, and $339$ certificates (Table~\ref{tab:tree}). At most two defects are inserted at each end. The program checks that every node is a leaf or has exactly the three children above, that the ten reasons of each certificate belong to the ten pairs, use only intervals known to be alternating and have the right parities, and then, for each leaf and for each of $b-a=K$ and $b-a=K-1$, the following statement.
+
+\begin{quote}
+Let $k\ge31$ and $D_1,\dots,D_{s-1}$ be integers with $0<D_1<\dots<D_{s-1}<n=6k+4$ that satisfy $7(c-u)\ge4K$, $c-u\le K$, $u=b+g$ and all conditions of the splits on the way from the initial node to the leaf. Then $k\equiv5\pmod{10}$ and six consecutive entries of the list have the form \eqref{six} with $1\le a\le4$, or the integers are covered by a certificate at the leaf or at one of its ancestors.
+\end{quote}
+
+\begin{proof}[Proof of Proposition~\ref{tree}]
+The word $w$ belongs to one of the initial nodes. Since the splits are exhaustive, it belongs to a leaf, and its defects satisfy the conditions in the statement. They are not covered, because $w$ has no $5$-antipower. So \eqref{six} holds, and the six entries are consecutive defects.
+\end{proof}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}clrrrc@{}}
+\toprule
+$g$ & ends & nodes & leaves & certificates & defects inserted, at most\\
+\midrule
+$1$ & $a>0$, $c<n$ & $37$ & $25$ & $313$ & $4$\\
+$1$ & $a=0$ & $7$ & $5$ & $6$ & $2$\\
+$1$ & $c=n$ & $7$ & $5$ & $3$ & $2$\\
+$0$ & $a>0$, $c<n$ & $1$ & $1$ & $3$ & $0$\\
+$0$ & $a=0$ & $7$ & $5$ & $10$ & $2$\\
+$0$ & $c=n$ & $7$ & $5$ & $4$ & $2$\\
+\midrule
+& & $66$ & $46$ & $339$ &\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The case tree. The words \eqref{words} belong to the first row.}\label{tab:tree}
+\end{table}
+
+\subsection*{An example} The node with $g=0$, $a>0$ and $c<n$ has the list $0,a,b,c,n$ and both ends open. It is not split. Three certificates cover all its integer points. The first one is for even $y$ and has the conditions $x\ge0$, $x+5y\le n$ and
+\[
+ \begin{gathered}
+ x<a<x+y,\qquad x+2y<b<x+3y,\qquad x+4y<c<x+5y,\\
+ a+2y<b<a+3y,\qquad a+4y<c,\qquad b+y<c<b+2y .
+\end{gathered}
+\]
+The first, third and fifth block contain the defects $a$, $b$ and $c$. Moving $a$ into another block gives a place inside $[a,b)$ or $[b,c)$. The same holds for $b$, moved into the second or fourth block, and for $c$, moved into the second, third or fourth block. So these defects settle nine pairs. The remaining pair consists of the second and the fourth block. They lie in $[a,b)$ and $[b,c)$, and start with different letters, because $2y+1$ is odd. For example, $k=38$, $a=1$, $b=75$, $c=122$ is covered with $x=0$ and $y=30$.
+
+\subsection*{How the solver is used} The question at a leaf is whether a set of integer points is covered by finitely many regions, each defined with the auxiliary integers $x$ and $y$. In all conditions $x$ has a coefficient $-1$, $0$ or $1$, so it can be eliminated exactly by comparing its lower and upper bounds. For $y=2z+e$ there remain finitely many conditions $\gamma z+\ell\ge0$, where $\ell$ is linear in the point.
+If a suitable $z$ exists, then one exists that is the least or the greatest integer allowed by one of the conditions. So the program asks the solver z3 \cite{z3} for a point that is not yet covered, picks a certificate and such a $z$ for it, and adds the statement that this choice does not work. The conditions \eqref{yh} are treated in the same way, with $h$ in place of $x$: a point for which such $y$ and $h$ exist is excluded by Lemma~\ref{second}(a). The program stops with success only when z3 proves that no point is left. The program fails if a point is not covered by any certificate, and also if the solver gives no answer.
+
+\begin{proof}[Proof of Proposition~\ref{shape}]
+For $10\le k\le30$ this is Proposition~\ref{small}. Let $k\ge31$, and assume the proposition for $k-1$. By Lemma~\ref{long}, $w$ contains $X^{k-1}$ with $X$ primitive and $|X|\le3$. Since $3(k-1)\ge15$, Lemma~\ref{three} excludes $|X|=3$. Lemma~\ref{constant} excludes $|X|=1$. So $|X|=2$, and Lemma~\ref{alternating} gives two runs, after reversal if necessary. By Lemma~\ref{gap} and Proposition~\ref{tree} the conclusion holds. It is preserved by reversal.
+\end{proof}
+
+\section{How it was checked}\label{sec:check}
+Nothing has been checked in Lean or another proof assistant, and no human expert has reviewed the proof or this paper. An independent AI referee checked the proof notes on which this paper is based, step by step, with its own programs, and found no step that fails. It found one wrong number, which is not used in the proof ($19$ in place of $17$ in the list after \C4), and asked for corrections and clearer statements, which are made here. A second AI referee then read the present text line by line, checked it with further programs, and found no gap in the proof. The corrections it asked for are made here.
+
+This text differs from the notes in four respects. The first placement now has a proof by hand (Lemma~\ref{gap}). Lemma~\ref{caps} has only three restrictions on chunk sequences. The notes had more, and the searches give the same least lengths without them. The case tree is checked with z3, by a program that we rewrote from the referee's. And no computation depends on assertions that can be switched off.
+
+The repository contains all programs with their outputs, and a script that repeats the computations and compares the results.
+\begin{itemize}
+\item \emph{Main route.} \C1 to \C4 use C++ and Python without packages. \C5 to \C7 use z3.
+\item \emph{Second route for \C5 to \C7.} Programs with the integer set library isl \cite{isl}, called from Python. They build the case tree themselves and subtract the region of each certificate. The tree in the file comes from such a run. The z3 program uses from it only the lists, the splits, the parities and the reasons, and checks them from the definitions above.
+\item \emph{The referee's programs.} A plain search over all words, without any theory, reproduces Riasat's table for $3\le k\le28$ and finds exactly $64$ longest words for $k=15$ and $25$. In the repository it is repeated up to $k=20$. A search from the marked powers finds no avoiding word of length $6k+4$ for $26\le k\le38$, except the $64$ words for $k=35$. Further programs repeat \C2, \C3 and \C4 with different methods, where the one for \C3 and \C4 uses four more restrictions on chunk sequences, which also hold for $w$. Others find all words with two runs as in Proposition~\ref{tree} directly for $31\le k\le37$, test the placements of Section~\ref{sec:tests} with explicit words, and test the words of Proposition~\ref{lower} letter by letter for $k\le400$. The repository repeats these runs for some of the values of $k$, which its README lists.
+\item \emph{Deliberate errors.} The referee changed the notes' programs in ways that should make them fail, for example a shorter sequence of chunks, a missing exception for the shape, or a wrong residue class. These changes were noticed. The present programs for \C5 to \C7 each contain such a test.
+\end{itemize}
+The proof relies on the correctness of these programs, of the compiler and Python, and of z3 or isl. The searches \C3 and \C4 have no certificate other than the agreement of separately written programs. With exactly the three restrictions of Lemma~\ref{caps} they were repeated by a program written for the review of this text.
+
+\section{Earlier work and what the searches found}\label{sec:prior}
+Two searches on 22 December 2026, one during the work and one by a separate AI session, covered DataCite, Zenodo, arXiv, zbMATH Open, OEIS, citation indexes, and public lists of open problems and of AI-assisted results. This is what they found for each part of Theorem~\ref{main}.
+\begin{itemize}
+\item \emph{Lower bounds.} They are known for $k\ge14$ \cite[Theorem 15]{FRS}, and for smaller $k$ from Riasat's table. For $k=10$, $12$ and $k\ge14$ our words are those of \cite{FRS}.
+\item \emph{Upper bounds.} They are known for $k\le30$ from Riasat's table. For all $k$ Riasat's general bound \cite[Theorem 1.3]{Riasat} gives $N(k,5)\le200k+250$. For larger $k$ we found no published proof or claim of the value, nor of a bound $6k+O(1)$ other than that of the companion paper \cite{Companion}.
+\item \emph{The least word.} The word, and the conjecture that it is least, are Riasat's. That it avoids both patterns is part of \cite[Theorem 15]{FRS}. Riasat's program returns the least longest word, and the thesis gives its results for $k=15$ and $25$. We found no proof for all $k\equiv5\pmod{10}$.
+\item \emph{The number of longest words.} Hughes \cite{Hughes} counted them for $k=5$ and $6$. We found no published count for any $k\ge10$, and in particular not the number $64$.
+\end{itemize}
+The searches have limits. Some queries for citing works were refused because of rate limits. Work that is not indexed, or that mentions the subject only inside the text, can be missed. That we found nothing does not prove priority.
+
+\section{Open questions}\label{sec:open}
+\begin{itemize}
+\item A proof without a computer, or one that is checked by a proof assistant. The certificates of Section~\ref{sec:tree} are explicit and could serve as a starting point.
+\item The longest words in the other residue classes. We make no claim about them. The referee's plain search found exactly two for each $k\equiv2,4,8\pmod{10}$ with $12\le k\le28$, and between $10$ and $886$ for the other $k\not\equiv5\pmod{10}$ with $10\le k\le28$.
+\item More blocks. For each $r\ge6$ the growth rate of $N(k,r)$ in $k$ is not known. See the companion paper \cite{Companion}.
+\item Larger alphabets. The lower bounds hold for every larger alphabet, since a binary word is also a word over that alphabet. We make no claim about upper bounds there.
+\end{itemize}
+
+\subsection*{Use of AI} The target was found, and the proofs, programs and text were written, by AI systems (Anthropic's Claude models and OpenAI's GPT-6.3 Astra) under the direction of the author.
+
+\begin{thebibliography}{9}
+\bibitem{Companion} F. Norris, \emph{Thresholds for powers and antipowers in binary words}, companion paper, repository antipower-thresholds, draft, 2026, \url{https://github.com/12fn/open-math-progress/tree/main/papers/antipower-thresholds}.
+\bibitem{FRSZ} G. Fici, A. Restivo, M. Silva, L. Q. Zamboni, \emph{Anti-powers in infinite words}, J. Combin. Theory Ser. A \textbf{157} (2018), 109--119, arXiv:1606.02868.
+\bibitem{FRS} L. Fleischer, S. Riasat, J. Shallit, \emph{New bounds on antipowers in words}, Inform. Process. Lett. \textbf{164} (2020), 106021, arXiv:1912.08147. Theorem numbers refer to version 2 of the preprint.
+\bibitem{Hughes} T. B. Hughes, \emph{Burcroff (2018) antipower conjecture at $k=5$ $(N_\alpha(5,5)=55)$, off-diagonal alphabet separation, and binary threshold $N_2(6,6)=92$}, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.25155946}{doi:10.5281/zenodo.25155946}.
+\bibitem{Liao} D. Liao, \emph{The exact value of $N(k,4)$ for binary words}, with reproducibility package, Zenodo, 2026, \href{https://doi.org/10.5281/zenodo.21506338}{doi:10.5281/zenodo.21506338}.
+\bibitem{z3} L. de Moura, N. Bj{\o}rner, \emph{Z3: an efficient SMT solver}, in: Tools and Algorithms for the Construction and Analysis of Systems (TACAS 2008), Lecture Notes in Comput. Sci. \textbf{4963}, Springer, 2008, 337--340.
+\bibitem{Riasat} S. Riasat, \emph{Powers and anti-powers in binary words}, Master's thesis, University of Waterloo, 2019, \url{https://uwspace.uwaterloo.ca/handle/10012/14974}.
+\bibitem{isl} S. Verdoolaege, \emph{isl: an integer set library for the polyhedral model}, in: Mathematical Software -- ICMS 2010, Lecture Notes in Comput. Sci. \textbf{6327}, Springer, 2010, 299--302.
+\end{thebibliography}
+\end{document}

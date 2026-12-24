@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Bansal, Dong and Fernández-Baca (2011) for the definitions and the question, and Lafond and Scornavacca (2017) for the hardness of the median tree, which contains the hardness of the nearest refinement."
+title: "Hausdorff triplet and quartet distances between partially resolved trees are NP-hard"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/hausdorff-tree-distances"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/hausdorff-tree-distances"
+license: Apache-2.0
+keywords:
+  - phylogenetics
+  - computational complexity
+  - triplet distance
+  - quartet distance
+  - Hausdorff distance
+  - polytomy
+references:
+  - type: article
+    authors:
+      - family-names: Bansal
+        given-names: Mukul S.
+      - family-names: Dong
+        given-names: Jianrong
+      - family-names: Fernández-Baca
+        given-names: David
+    title: "Comparing and aggregating partially resolved trees"
+    journal: "Theoretical Computer Science"
+    volume: 412
+    start: "6634"
+    end: "6652"
+    year: 2011
+    doi: "10.1016/j.tcs.2011.08.027"
+  - type: conference-paper
+    authors:
+      - family-names: Lafond
+        given-names: Manuel
+      - family-names: Scornavacca
+        given-names: Celine
+    title: "On the weighted quartet consensus problem"
+    collection-title: "28th Annual Symposium on Combinatorial Pattern Matching (CPM 2017), LIPIcs 78"
+    start: "28:1"
+    end: "28:18"
+    year: 2017
+    doi: "10.4230/LIPIcs.CPM.2017.28"

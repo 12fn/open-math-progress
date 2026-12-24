@@ -1,0 +1,424 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=0.92in,vmargin=0.70in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\cs}{c^{*}}
+\newcommand{\rs}{r^{*}}
+\newcommand{\mv}[3]{(#1,#2)\mathrm{#3}}
+\newcommand{\e}{\cdot}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\step}[1]{\smallskip\noindent\emph{#1}}
+
+\title[The shortest lost game of 2048]{The shortest lost game of 2048\\ on boards with even sides}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/shortest-lost-game-2048}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{8pt plus 2pt}\setlength{\intextsep}{7pt plus 2pt}\setlength{\abovecaptionskip}{5pt}\setlength{\belowcaptionskip}{0pt}
+\begin{document}
+\abovedisplayskip=5pt plus 2pt\belowdisplayskip=5pt plus 2pt
+\emergencystretch=2em
+\begin{abstract}
+How quickly can the game 2048 be lost if one tries to lose? We study the version in which every new tile is a $2$, the player chooses its cell, and the game starts on an empty $m\times n$ board. For even $m,n\ge6$ we prove that the shortest lost game has exactly $\frac32mn+3$ new tiles. On $m\times4$ boards it has $6m+2$, for every $m\ge3$, so $26$ on the usual board. For $2\times n$ boards the value $3n$ was found by Zeegers in 2016. Edixhoven suggested in 2019 the upper bound $\frac32mn+7$ for even sides, and asked for a sharp lower bound. The upper bound comes from an explicit scheme. For the lower bound we show that two kinds of final boards cannot be reached: the checkerboard of $2$s and $4$s, and the checkerboard with one $4$ replaced by an $8$. We also give computed values for small boards with an odd side.
+\end{abstract}
+\maketitle
+
+\section{The game and the question}\label{sec:intro}
+2048 is a game by Gabriele Cirulli (2014). Numbered tiles lie on a board with $m$ rows and $n$ columns. A \emph{slide} moves all tiles left, right, up or down, as far as they go. Two equal tiles that meet become one tile with the double value. If more than two equal tiles meet, the pairs are formed beginning at the wall to which the tiles move, and no tile merges twice in one slide. A slide is allowed only if it changes the board. After each slide a new tile appears in an empty cell. The game is lost when then no slide is allowed, that is, when the board is full and no two neighbours are equal.
+
+Normally chance decides where a new tile appears, and whether it is a $2$ or a $4$. We ask how fast one can lose if one wants to, and we use the rules of the two theses \cite{Z,E}: \emph{all new tiles are $2$s, and the player chooses the cell. The first tile is dropped on an empty board, and then slides and drops alternate.} Let $M(m,n)$ be the smallest number of dropped tiles in a lost game.
+
+Zeegers \cite[Section~7]{Z} proved $M(2,n)=3n$ and gave upper bounds for larger boards with an exponential term. Edixhoven \cite[pp.~18--19]{E} found much shorter games by computer: ``In fact, our brief experiments show that similar configurations can be reached on $4\times4$, $6\times6$ and $8\times8$ boards, leading us to suggest a suspected upper bound of $\frac32m\cdot n+7$ on any board with $m,n>2$ and even'', and: ``However, we are not able to give any concrete strategy to actually reach any of these configurations.'' On p.~32 it is called a conjecture, and the author adds that ``it might be interesting to attempt to find a sharp lower bound on the length of games on arbitrary board sizes''.
+
+\begin{theorem}\label{main}
+\textup{(a)} $M(m,n)=\frac32mn+3$ for all even $m,n\ge6$.\quad
+\textup{(b)} $M(m,4)=6m+2$ for all $m\ge3$, even or odd.
+\end{theorem}
+
+With $M(2,n)=3n$ this settles all boards with two even sides. The value is $\frac32mn$ if a side is $2$, $\frac32mn+2$ if the shorter side is $4$, and $\frac32mn+3$ otherwise. So $M(4,4)=26$, as Zeegers computed, and $M(10,10)=153$; the game in \cite{E} has $157$ tiles. In (b) the cases $m=3$ and $m=5$ of the lower bound use a small exhaustive search. The rest of the proof is by hand.
+
+\section{Weights, and the two candidates}\label{sec:weight}
+From now on we write $1,2,3,\dots$ for the tiles $2,4,8,\dots$, as in \cite{Z,E}. So only $1$s are dropped, and two tiles $t$ merge to $t+1$. Rows are numbered $0,\dots,m-1$ from the top, columns $0,\dots,n-1$ from the left. The \emph{weight} of a tile $t$ is $2^{t-1}$. Merging does not change the total weight, and a dropped tile has weight $1$. So \emph{the number of dropped tiles is the weight of the final board.} A \emph{checkerboard} is a full board of $1$s and $2$s without equal neighbours.
+
+\begin{lemma}\label{weights}
+Let $m,n\ge2$ and let $mn$ be even. A lost board is a checkerboard, of weight $\frac32mn$, or a checkerboard with one $2$ replaced by a $3$, of weight $\frac32mn+2$, or it has weight at least $\frac32mn+3$.
+\end{lemma}
+\begin{proof}
+Cut the board into dominoes. The two tiles of a domino are different, so its weight is $1+2=3$, $1+4=5$, or at least $6$. If all dominoes have weight $3$, the board is a checkerboard. The only other case below $\frac32mn+3$ is that one domino is $\{1,3\}$ and all others are $\{1,2\}$. Without the cell of the $3$ the board is still connected, so the other tiles are part of a checkerboard. The partner of the $3$ is a $1$, so the $3$ is in the place of a $2$.
+\end{proof}
+
+So we have to show: on $m\times4$ boards only the second kind can be reached, for even $m,n\ge6$ neither.
+
+\section{The scheme}\label{sec:upper}
+Let $A_k=1212\ldots$ and $B_k=2121\ldots$, with $k$ digits, and let $\e^k$ stand for $k$ empty cells. We write $\mv rcD$ for ``drop a $1$ in cell $(r,c)$, then slide down'', and use L, R, U in the same way. We describe rows by their tiles from the left and leave out empty cells at the right end. We have $1B_k=A_{k+1}$ and $2A_k=B_{k+1}$.
+
+\begin{figure}[ht]
+\centering
+\input{../figure/scheme.tikz}
+\caption{The scheme on the $8\times8$ board, with the real values $2$, $4$, $8$: the positions $S(4)$, $S(6)$, $S(8)$ and the lost board. The four lowest rows are finished first.}\label{fig}
+\end{figure}
+
+\begin{proposition}\label{upper}
+For even $m,n\ge6$ there is a lost game with $\frac32mn+3$ dropped tiles.
+\end{proposition}
+\begin{proof}
+\step{Step 1, a full row.} Let row $r+1$ be full and equal to $B_n$, and let the rows $r$ and $r-1$ be empty. Play $\mv r0R$, $\mv r0R$. Now there is a $2$ in cell $(r,n-1)$. Then play $n/2-1$ times the three moves $\mv{r-1}0D$, $\mv{r-1}0D$, $\mv r1R$. The first two make a $2$ in cell $(r,0)$, and the third makes the word in row $r$ longer by $21$ at its left end. Now row $r$ is $\e B_{n-1}$, and $\mv{r-1}0D$ gives row $r=A_n$. If row $r+1$ is $A_n$, we play the mirror image (columns $c\to n-1-c$, L $\leftrightarrow$ R), and get row $r=B_n$, because $n$ is even. Full rows below do not move.
+
+\step{Step 2, the bottom row with a $3$.} Let $b=m-1$. The moves of Step~1 also work on the empty bottom row. We leave out the last one, so row $b$ is $\e B_{n-1}$. Now play $\mv{b-1}0D$, $\mv{b-1}0D$, $\mv{b-2}0D$, $\mv{b-2}0D$, $\mv{b-3}0D$, $\mv{b-2}0D$. Column $0$, read from below, becomes $1$; $2$; $21$; $22$; $31$; $32$. So row $b$ is $3B_{n-1}$. The $2$ above the $3$ is what the first two moves of the mirrored Step~1 for row $b-1$ would give. We continue with the third move, and get row $b-1=B_n$. By Step~1 we then fill the rows $b-2,\dots,4$. Now every row $r\ge4$ except row $b$ is $B_n$ for even $r$ and $A_n$ for odd $r$.
+
+\step{Step 3, the staircase.} For even $a$ let $S(a)$ be the position in which the rows $0,1,2,3$ are $A_{a-2}$, $A_{a-2}$, $B_a$, $A_a$. The rows below are as after Step~2. We get $S(4)$ by the $18$ moves
+\[
+\begin{array}{l}
+\mv22D\,\mv22D\,\mv30L\quad \mv24D\,\mv24D\,\mv32L\quad \mv11D\,\mv11D\,\mv22L\\
+\mv13D\,\mv13D\,\mv24L\quad \mv02D\,\mv02D\,\mv10L\quad \mv04L\,\mv02R\,\mv03L .
+\end{array}
+\]
+
+\step{Step 4, wider by two.} Table~\ref{steps} gives $12$ moves from $S(a)$ to $S(a+2)$, for $a\le n-4$ and for $a=n-2$. We repeat this for $a=4,6,\dots,n-2$ and reach $S(n)$.
+
+\begin{table}[ht]
+\footnotesize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lllll@{}}
+\multicolumn{5}{@{}l}{(a) $4\le a\le n-4$, with $s=n-a\ge4$}\\
+\toprule
+move&row $0$&row $1$&row $2$&row $3$\\
+\midrule
+$S(a)$&$A_{a-2}$&$A_{a-2}$&$B_a$&$A_a$\\
+$\mv0{a+1}R$&$\e^{s+1}A_{a-1}$&$\e^{s+2}A_{a-2}$&$\e^sB_a$&$\e^sA_a$\\
+$\mv00R$&$\e^{s+1}2B_{a-2}$&&&\\
+$\mv00D$&$\e^{s+2}B_{a-2}$&$\e^{s+1}B_{a-1}$&&$1\e^{s-1}A_a$\\
+$\mv22D$&&&&$1\e1\e^{s-3}A_a$\\
+$\mv22D$&&&&$1\e2\e^{s-3}A_a$\\
+$\mv14L$&$B_{a-2}$&$A_a$&$B_a$&$A_{a+2}$\\
+$\mv1{a+2}L$&&$A_{a+1}$&&\\
+$\mv1{n-2}L$&&$A_a2$&&\\
+$\mv0{a-1}D$&$B_{a-2}\e1$&$A_a$&$B_{a+1}$&\\
+$\mv0{a-2}R$&$\e^{s+1}B_{a-1}$&$\e^sA_a$&$\e^{s-1}B_{a+1}$&$\e^{s-2}A_{a+2}$\\
+$\mv01L$&$A_a$&$A_a$&$B_{a+1}$&$A_{a+2}$\\
+$\mv2{a+2}L$&&&$B_{a+2}$&\\
+\bottomrule
+\end{tabular}\hfill
+\begin{tabular}{@{}lllll@{}}
+\multicolumn{5}{@{}l}{(b) $a=n-2$}\\
+\toprule
+move&row $0$&row $1$&row $2$&row $3$\\
+\midrule
+$S(a)$&$A_{a-2}$&$A_{a-2}$&$B_a$&$A_a$\\
+$\mv0{a-2}R$&$\e^3A_{a-1}$&$\e^4A_{a-2}$&$\e^2B_a$&$\e^2A_a$\\
+$\mv01R$&$\e^32B_{a-2}$&&&\\
+$\mv10D$&$\e^4B_{a-2}$&$\e^3B_{a-1}$&&$1\e A_a$\\
+$\mv00D$&&&&$2\e A_a$\\
+$\mv11R$&&$\e^2A_a$&&$\e B_{a+1}$\\
+$\mv30L$&$B_{a-2}$&$A_a$&$B_a$&$A_n$\\
+$\mv1{a+1}L$&&$A_{a+1}$&&\\
+$\mv1{a+1}L$&&$A_a2$&&\\
+$\mv0{a-1}D$&$B_{a-2}\e1$&$A_a$&$B_{a+1}$&\\
+$\mv1{a+1}D$&&&$B_n$&\\
+$\mv0{a-2}R$&$\e^3B_{a-1}$&$\e^2A_a$&&\\
+$\mv02L$&$A_a$&$A_a$&&\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\caption{Step 4. An empty entry means: as in the line above.}\label{steps}
+\end{table}
+
+Three moves need a comment. In the third move of each part, $\mv00D$ or $\mv10D$, the new $1$ falls to row $3$, and at the same time the leftmost $2$ of row $0$ falls to row $1$, on top of a $1$. In the move $\mv0{a-1}D$ the last $2$ of row $1$ falls to row $2$, and the new $1$ stays in row $0$, above a $2$. In the move $\mv0{a-2}R$ row $0$ is $B_{a-2}11$ before the slide, and the two $1$s merge. In all D moves the other tiles that lie on top of each other are different.
+
+\step{Step 5, the end.} Six moves lead from $S(n)$ to a lost board. After the first one the columns $c\ge2$ are full and alternate, so they do not change any more. Columns $0$ and $1$, from the top:
+\begin{center}\footnotesize
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+move&$\mv0{n-2}R$&$\mv11U$&$\mv{m-2}0D$&$\mv01U$&$\mv{m-1}0U$&$(m-1,0)$\\
+\midrule
+column $0$&$\e\e B_{m-3}3$&$B_{m-3}3$&$\e B_{m-3}31$&$B_{m-3}31$&$B_{m-3}32$&$B_{m-3}321$\\
+column $1$&$1\e A_{m-2}$&$B_{m-1}$&$\e B_{m-1}$&$A_m$&$A_m$&$A_m$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the second move column $1$ begins with $1,1,1$ before the slide, and this becomes $2,1$. The final board is a checkerboard in which the $1$ in cell $(m-3,0)$ is replaced by a $3$. So it is lost, and its weight is $\frac32mn-1+4$.
+\end{proof}
+
+\begin{proposition}\label{four}
+For every $m\ge3$ there is a lost game on the $m\times4$ board with $6m+2$ dropped tiles.
+\end{proposition}
+\begin{proof}
+Fill the rows $m-1,\dots,2$ by Step~1. We begin with $A_4$ or with $B_4$, so that row $2$ becomes $1212$. Then play $\mv12L$ three times and $\mv02L$ three times. The rows $0$ and $1$ are now $21$ and $21$. The last eight moves are
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+move&$\mv02R$&$\mv00L$&$\mv02R$&$\mv00L$&$\mv03R$&$\mv00L$&$\mv13D$&$(0,2)$\\
+\midrule
+row $0$&$\e\e22$&$13\e\e$&$\e131$&$231\e$&$\e232$&$1232$&$12\e2$&$1212$\\
+row $1$&$\e\e21$&$21\e\e$&$\e\e21$&$21\e\e$&$\e\e21$&$21\e\e$&$2131$&$2131$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rows from row $2$ on do not move. The final board is a checkerboard with one $2$ replaced by a $3$.
+\end{proof}
+
+\section{The lower bound}\label{sec:lower}
+Let $T$ be the final board, a checkerboard or, for even $m,n\ge6$, a checkerboard with one $2$ replaced by a $3$. We go back in time from the end of the game. Tiles never get smaller, and a $3$ could only disappear by becoming a $4$. So \emph{at no time is there a tile above $3$ or a second $3$, and if $T$ is a checkerboard there is never a $3$.}
+
+\subsection{Words and blocks}
+The \emph{word} of a row or column is the sequence of its tiles without the empty cells. A tile is \emph{fresh} if it was made by the last slide. After a slide along a line the following holds.
+\begin{enumerate}
+\item[(F1)] The word has no two neighbouring $1$s, since $1$s are never fresh and two equal neighbours that are both not fresh would have merged. If the line is full, nothing merged in it, and it has no equal neighbours at all.
+\item[(F2)] If the word has two neighbouring $2$s, then the next slide along the line makes a $3$. (The line is packed at one wall, so a drop cannot separate them.)
+\end{enumerate}
+A \emph{block} is a maximal sequence of slides in the game that are all vertical or all horizontal.
+
+\begin{lemma}\label{growth}
+Let $w$ be the word of a line after the first slide of a block along this line, and let $f$ be its word later in this block, after a slide or after the last drop of the game. Suppose that
+
+\textup{(a)} $f=A_k$ or $B_k$ with $k\ge4$, or $f=B_3$, or
+
+\textup{(b)} the line has an even number $k\ge4$ of cells, and $f$ is $A_k$ or $B_k$ with one $2$ replaced by a $3$.
+
+\noindent Then $f$ is $w$, perhaps with one more $1$ at an end or at both ends. If $f=A_3$, then $w$ is a part of $121$.
+\end{lemma}
+\begin{proof}
+(a) No $3$ was ever in the line, so by (F2) and because $f$ alternates, no word between $w$ and $f$ has neighbouring $2$s. By (F1) they all alternate. A new $1$ is dropped at the open end of the word. Next to an end $2$ it stays as a new end $1$. Next to an end $1$ it merges and gives a $2$ next to a $2$, which is impossible, unless the word was just $1$. So a word with at least two letters only grows by at most one end $1$ at each end. A word with at most one letter grows at most to $121$, which is excluded in (a).
+
+(b) In $f$ the neighbours of the $3$ are $1$s, and as $k$ is even, $f$ has only one end $1$. If the $3$ is in $w$, we argue as in (a): a $2$ next to the $3$ would stay there, so it is impossible, and we get $f$ from $w$ by adding end $1$s. Suppose now that the $3$ is made later in the block, by the $j$-th slide, from two $2$s that are neighbours after slide $j-1$. If $j-1\ge2$, one of these $2$s was made by slide $j-1$ from an end $1$ and a dropped $1$. So after slide $j-2$ the word was, up to reversal, $U21$, where $U$ is empty or ends with $1$, and it had at most $k-1$ letters. Then $f$ is $U3$ with at most one new end $1$, because $f$ has only one end $1$. So $f$ has at most $k-1$ letters, a contradiction. If $j-1=1$, then $w$ has one letter more than $f$ without its dropped $1$, so at least $k$ letters. So the line is full after the first slide and has equal neighbours, against (F1).
+\end{proof}
+
+\subsection{Types of columns}
+Let the last slide of the game be vertical, let $m\ge4$ be even, and let $T$ be a checkerboard or a checkerboard with one $2$ replaced by a $3$. In the second case let $(\rs,\cs)$ be the cell of the $3$. Let $E$ be the checkerboard itself (with the $2$ in this cell). Let $V_1,\dots,V_k$ be the last block, $P$ the position before it, $d_1,\dots,d_{k+1}$ the drops in the order $P,d_1,V_1,d_2,\dots,V_k,d_{k+1}$, and $X=P+d_1$. The column $T_c$ of $T$ has one end $1$. We call $c$ a \emph{top column} if it is in row $0$ and a \emph{bottom column} if it is in row $m-1$. Neighbouring columns are of different kinds.
+
+By Lemma~\ref{growth}, the word of column $c$ after $V_1$ is $T_c$ or $T_c$ without its end $1$. We go back by one slide. At most one merge fits into the column, and in the second case the word begins and ends with $2$ or $3$. An inner $2$ was not fresh: its neighbours are $1$s, and $1,1,1,1$ becomes $2,2$. So $X_c$ is of one of the types in Table~\ref{types}. For bottom columns turn the table upside down: hole($i$) differs from $E$ in the rows $i+1,\dots,m-1$, a near split differs in row $m-2$, a far split in all rows but row $1$.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lll@{}}
+\toprule
+type of a top column&cells&differs from $E$ in the rows\\
+\midrule
+static&$X_c=T_c$&none (in $(\rs,\cs)$: $3$ for $2$)\\
+hole($i$)&row $i$ is empty, the word is $T_c$ without its $1$ in row $0$&$0,\dots,i-1$\\
+near split&$1,1,1$ in the rows $0,1,2$, below as $T_c$; then $V_1=\mathrm U$&$1$\\
+far split&$1,1,1$ in the last three rows, $X(r,c)=T(r+1,c)$ above&all but $m-2$\\
+$3$-split ($c=\cs$)&$2,2$ in the rows $\rs-1,\rs$, below as $T_c$, $X(r,c)=T(r+1,c)$ above&$0,\dots,\rs-1$\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\caption{The types of top columns of $X$, for even $m\ge4$. In the last column a $3$ is read as a $2$.}\label{types}
+\end{table}
+
+So $X$ has at most $n$ empty cells, $P$ is not empty, and the slide before $P$ was horizontal. By reflection we assume that it was a slide to the left. Every row of $P$ is packed at the left.
+
+\begin{lemma}\label{alternate}
+Let $u$ and $v$ be the numbers of top and bottom columns of $X$ that are not static. Then $u+v\ge1$ and $|u-v|\le1$. If $V_1=\mathrm D$ then $u\ge1$, if $V_1=\mathrm U$ then $v\ge1$.
+\end{lemma}
+\begin{proof}
+After $V_1$ each of these $u+v$ columns lacks exactly its end $1$, and all other columns are full. After a slide down the empty cells are at the top, so the next drop must complete a top column, and after a slide up a bottom column. Two equal slides do not follow each other, because the second would change nothing. So the slides alternate, and $k=u+v$.
+\end{proof}
+
+\begin{lemma}[Lemma M]\label{M}
+Let $C$ be a set of columns that contains two disjoint pairs of neighbouring columns, and let each column of $X$ in $C$ be static, a hole, a near split or a far split. Let $F$ be a set of at least two rows that are full in $P$ and contain only $1$s and $2$s. Then every row of $F$ agrees with $E$ in all columns of $C$.
+\end{lemma}
+\begin{proof}
+A row of $F$ is not changed by $d_1$, and it alternates by (F1). So it agrees with $E$ in all columns of $C$ or in none. Let $S$ be the set of rows of $F$ that disagree, and suppose that $S\ne\emptyset$. Then no column of $C$ is static, and there is no hole in a row of $F$.
+
+\emph{No near splits.} A near split in a top column gives $S=\{1\}$. A bottom column of $C$ that differs from $E$ in row $1$ must be hole($0$). It differs in all rows but row $0$, which is not in $F$. So $F=S$ has only one row. For bottom columns turn the board upside down.
+
+\emph{$S=F$.} Otherwise let $r\in S$ and $s\in F\setminus S$. A top column in $C$ gives $r<i<s$ if it is hole($i$), and $s=m-2$ if it is a far split. A bottom column gives $s<i'<r$ if it is hole($i'$), and $s=1$ if it is a far split. No two of these fit together: $r<s<r$; $m-2<i'<r$; $r<i<1$; $m-2=1$.
+
+\emph{The end.} Now $F\subseteq\{0,\dots,i-1\}$ if a top column is hole($i$), and $F\subseteq\{i'+1,\dots,m-1\}$ if a bottom column is hole($i'$). So a top and a bottom column of $C$ do not have holes in the same row. Take a pair of neighbouring columns in $C$ that does not contain $d_1$. There $X=P$. If the left one of the two had a hole in some row, then this row would also be empty in the right one, because $P$ is packed at the left. So the left one is a far split. If it is a top column, it has $1$s in the rows $m-3,m-2,m-1$. The right one is a bottom column and differs from $E$ in row $m-2$, because if it is hole($i'$) then $i'\le m-3$, as $F$ has at least two rows. So it also has a $1$ in row $m-2$, against (F1). If it is a bottom column, use row $1$ in the same way.
+\end{proof}
+
+\subsection{The position before the last block}
+\begin{proposition}\label{list}
+\textup{(i)} Let $m\ge4$ be even, $n\ge4$, and $T$ a checkerboard. Then the last slide is not vertical.
+
+\textup{(ii)} Let $m,n\ge6$ be even, $T$ a checkerboard with one $2$ replaced by a $3$, and let the last slide be vertical. Then, up to reflections, $P$ is one of the positions in Table~\ref{cases}.
+\end{proposition}
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lllll@{}}
+\toprule
+case&row $0$&row $1$&rows $r\ge2$: as $E$, except&$E(0,0)$\\
+\midrule
+II&$B_{n-1}$, but $2$ in one odd column $\cs\le n-3$&$A_n$&no exception&$2$\\
+III&$A_{n-2}32$&$B_{n-2}$&perhaps $(m-1,n-1)$ is empty&$1$\\
+IV&$B_{n-1}3$&$A_{n-2}$ or $A_{n-1}$&if $A_{n-1}$: $(R,n-1)$ is empty, one even $R\ge2$&$2$\\
+V&$B_{n-2}32$&$A_{n-2}$ or $A_{n-1}$&the same as in IV&$2$\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\caption{The positions $P$ before the last vertical block, packed at the left. V is upside down.}\label{cases}
+\end{table}
+
+\begin{proof}
+We treat (i) and (ii) together. In (ii) let $\cs$ be a top column, so that $\rs$ is odd. Let $N$ be the set of rows of $P$ with an empty cell. Such a row is empty in column $n-1$. A column of $X$ has at most one empty cell. So $1\le|N|\le2$, and if $|N|=2$ then $d_1$ is in column $n-1$. If a row of $P$ is full and contains the $3$, call it $Q$. The set $F$ of all other rows has at least $m-2\ge2$ elements in (i), and at least $m-3\ge3$ in (ii). We use Lemma~\ref{M} with all columns in (i), and with all columns except $\cs$ in (ii). So the rows of $F$ agree with $E$, also in column $\cs$ because they alternate. In other words: \emph{a row in which some column of $X$ has a hole or differs from $E$ is outside $F$, and at most two rows, in} (ii) \emph{at most three, are outside $F$.} In particular:
+
+(1) If a top column is hole($i$), the rows $0,\dots,i$ are outside $F$; for a bottom column the rows $i,\dots,m-1$. So a top and a bottom column never have holes in the same row. There is no far split.
+
+(2) \emph{There is no near split.} Let $t$ be a top column with a near split. Then $X(1,t)=1$, and row $1$ is outside $F$. Every bottom column $b$ has $X(1,b)=1$ too, since $E(1,b)=1$ and only hole($0$) or hole($1$) could change this, but then the rows $1,\dots,m-1$ would be outside $F$. By (F1), $d_1$ is $(1,t)$ or $(1,b)$ for each neighbour $b$ of $t$. All cells of $P$ to the right of $d_1$ in its row are empty. If $d_1=(1,b)$, then $t$ is not to the right of $b$ and has no other neighbour, so $t=0$ and $b=1$, but then the bottom column $3$ has no $1$ in row $1$. So $d_1=(1,t)$, and $t$ has no neighbour at its right: $t=n-1$. As column $n-1$ is full in $X$, we get $N=\{1\}$. The near split needs $V_1=\mathrm U$, so by Lemma~\ref{alternate} some bottom column is not static. It has no hole, because in row $1$ it has a $1$. So it is a near split. But by the same argument, turned upside down, a near split in a bottom column gives $N=\{m-2\}$. (Here the top columns must have a $1$ in row $m-2$. For a $3$-split of $\cs$ this holds, as the rows $0,\dots,\rs-1$ are outside $F$, so $\rs\le3<m-2$.) Finally, let a bottom column have a near split and no top column. Then $N=\{m-2\}$, $V_1=\mathrm D$, and some top column is not static. It has no hole, as before. So it is a $3$-split. Then $X$ has no $3$, there is no $Q$, and row $0$ is in $N$, a contradiction.
+
+So each column of $X$ is static, or has a hole, or is $\cs$ with a $3$-split.
+
+(3) \emph{$\cs$ is a $3$-split.} There is no $Q$, so the rows $0,\dots,\rs-1$ are in $N$. As $\rs$ is odd and $|N|\le2$, we have $\rs=1$ and $0\in N$. Suppose that $X$ has a hole in row $0$. It is in a top column, so $u\ge2$ and $v\ge1$, and by (1) a bottom column has a hole in row $m-1$. So $N=\{0,m-1\}$, and $d_1$ is $(0,n-1)$ or $(m-1,n-1)$. In the first case column $n-1$ is empty in row $m-1$, so it is a bottom column and has $E(0,n-1)=2$ in row $0$, not the dropped $1$. In the second case it is empty in row $0$, so it is a top column and has $E(m-1,n-1)=2$ in row $m-1$, again not $1$. So row $0$ of $X$ is full and $d_1=(0,n-1)$. If there was a second row $i$ in $N$, column $n-1$ would be hole($i$), $i\ge1$, and its cell in row $0$ would be a $2$ for both kinds. So $N=\{0\}$, all other columns are static, $n-1$ is a top column, and so $\cs$ is odd. This is case II.
+
+(4) \emph{All columns that are not static have holes.} First a remark: if just one column is not static and it is a top column with hole($i$), then $V_1=\mathrm D$ changes something, so $i\ge1$. For a bottom column, $i\le m-2$.
+
+\emph{Let $N=\{R\}$.} All holes are in row $R$, so by (1) and Lemma~\ref{alternate} there is only one, in a column $h$. Row $R$ of $P$ has two empty cells, $h$ and $d_1$, and so $h\in\{n-2,n-1\}$. If $h$ is a top column, then $R\ge1$, and the rows $0,\dots,R$ are outside $F$. So row $0$ is $Q$, and $R=1$. The $3$ is in row $0$ of $X$, but $\rs$ is odd, so $\cs$ is not static, $\cs=h$ and $\rs=1$. This is III for $h=n-2$ and IV for $h=n-1$. If $h$ is a bottom column, then in the same way $R=m-2$, and row $m-1$ is $Q$. Now $\cs$ is static, so $\rs=m-1$. We have $X(m-1,h)=T(m-2,h)=2$. Row $m-1$ is full in $P$, so the neighbours of $h$ in it are not $2$s. But they are top columns, and $T$ has a $2$ there except in column $\cs$. So $\cs$ is the only neighbour of $h$, and $h=n-1$, $\cs=n-2$. This is V.
+
+\emph{Let $|N|=2$, and let all columns $c\le n-2$ be static.} Then column $n-1$ is hole($R'$), and $d_1=(R'',n-1)$ with $N=\{R',R''\}$. If $n-1$ is a top column, then $R'\ge1$, and $X(0,n-1)=T(1,n-1)$ is not $1$. So row $0$ is not in $N$, but it is outside $F$, and it is $Q$. As before $\cs=n-1$ and $\rs=1$. The rows $0,\dots,R'$ are outside $F$, so either $R'=1$, or $R'=2$ and $R''=1$. In the first case $1=X(R'',n-1)=T(R'',n-1)$, so $R''$ is even. Both are in IV. If $n-1$ is a bottom column, then $R'\le m-2$, and $X(m-1,n-1)=T(m-2,n-1)=2$, so row $m-1$ is $Q$. As before $\cs=n-2$ and $\rs=m-1$. Now $R'=m-2$ and $R''$ is odd, or $R'=m-3$ and $R''=m-2$. Upside down this is V.
+
+\emph{Let $|N|=2$, and let some column $c\le n-2$ have a hole,} in row $R_1$. The columns $c,\dots,n-2$ are empty in this row of $P$ and also of $X$, since $d_1$ is in column $n-1$. By (1) $c=n-2$, and the other row $R_2$ of $N$ is empty in $P$ only in column $n-1$. One of $(R_1,n-1)$, $(R_2,n-1)$ is $d_1$ and the other is a hole. By (1) the hole is $(R_2,n-1)$. If $n-2$ is a top column, the rows $0,\dots,R_1$ and $R_2,\dots,m-1$ are outside $F$, and $R_1<R_2$. Then $1=X(R_1,n-1)=T(R_1,n-1)$, so $R_1$ is odd and row $0$ is $Q$. Hence $R_1=1$, $R_2=m-1$, and as before $\cs=n-2$, $\rs=1$. This is III. If $n-2$ is a bottom column, the rows $0,\dots,R_2$ and $R_1,\dots,m-1$ are outside $F$, and $R_2<R_1$. Now $1=T(R_1,n-1)$ gives that $R_1$ is even, so row $m-1$ is $Q$, and it has a $2$ in column $n-2$. Its neighbours $n-3$ and $n-1$ are top columns and have $2$ or $3$ in this row, and at most one of them has the $3$. This contradicts (F1).
+
+In (i) there is no $Q$, and no $3$-split. In every case of (4) there was a $Q$. So (i) holds.
+\end{proof}
+
+\subsection{The block before}
+Let now $m,n\ge6$ be even, and let $P$ be one of the positions in Table~\ref{cases}. For V turn the board upside down. Let $H_1,\dots,H_l$ be the block of horizontal slides that ends with $P$, so $H_l=\mathrm L$. Let $P'$ be the position before it, $d'$ the first drop in it, and $X'=P'+d'$. We show that $P'$ does not exist. With Lemma~\ref{weights}, Propositions~\ref{upper} and~\ref{list}(i), and the same for the transposed board, this proves Theorem~\ref{main}(a).
+
+\step{Case II.} Only row $0$ of $P$ is not full, so $H_l$ changed only row $0$. This row contains $2,2,2$ in the columns $\cs-1,\cs,\cs+1$. It has $n-1$ tiles, so at most one of them is fresh, and this must be the middle one. So the position $Y$ before $H_l$ was full, with $Y(0,\cs)=Y(0,\cs+1)=1$, and $Y(0,c)=P(0,c-1)$ for $c\ge\cs+2$. Let $d$ be the last drop in $Y$. If the slide before $d$ was horizontal, then by (F1) $d$ is one of these two $1$s. But then row $0$ was not packed. If it was vertical, look at column $\cs+2\le n-1$. It has $2,2$ in the rows $0,1$, so by (F1) it contains $d$, and $d$ is at one of its ends. But its ends are $2$s. So case II is impossible.
+
+\step{Cases III, IV, V: the rows $r\ge2$ and the set $G$.} The rows $r\ge2$ of $P$ are $A_n$, $B_n$ or $B_{n-1}$. By Lemma~\ref{growth} their words after $H_1$ are the same or $B_{n-1}$. So, with rows and columns exchanged, the rows $r\ge2$ of $X'$ have the types of Table~\ref{types}. We call $r$ a \emph{left row} if $E(r,0)=1$ and a \emph{right row} if $E(r,n-1)=1$. A left row differs from $E$ in the columns $c<j$ (hole($j$)), $c=1$ (near split), $c\ne n-2$ (far split). A right row differs from $E$ in the columns $c>j$, $c=n-2$, $c\ne1$. Left and right rows alternate. In particular $X'$ has many tiles, so $P'$ is not empty, and it came from a vertical slide. All its columns are packed at the top, or all at the bottom.
+
+Let $G$ be the set of columns that are full in $P'$ and contain no $3$ there. By (F1) they alternate. So Lemma~\ref{M}, with rows and columns exchanged and with the rows $2,\dots,m-1$ as $C$, gives:
+
+(G) \emph{If $|G|\ge2$, then $X'$ agrees with $E$ in the columns of $G$, in all rows.}
+
+\noindent So then there are no left row and right row, both $\ge2$, with holes in the same column $j$. They would differ from $E$ in all columns but $j$, and $j\notin G$.
+
+\step{Row $1$.} \emph{Row $1$ of $X'$ has at most $n-1$ tiles.} Its final word is $B_{n-2}$, $A_{n-2}$ or $A_{n-1}$. By Lemma~\ref{growth} its word $w$ after $H_1$ is a part of $A_{n-1}=12\ldots1$. An inner $2$ of $w$ is not fresh, as in Section~4.2. And next to each end $2$ of $w$ there is one more $1$ in $A_{n-1}$. So $w$ came from at most $n-1$ tiles.
+
+\step{$P'$ is packed at the top.} Row $m-1$ of $P'$ has at most two empty cells, so at most two columns of $P'$ are not full, and at most one more contains the $3$. So $|G|\ge3$. By the last paragraph row $1$ of $P'$ has an empty cell, in some column $c$. Then all rows $r\ge2$ are empty in column $c$ of $P'$. There are at least two left and two right rows among them, and only one of these cells can be $d'$. So a left row and a right row have holes in column $c$, a contradiction.
+
+\step{$P'$ is packed at the bottom, cases IV and V.} The final word of row $0$ has $n$ letters and no end $1$. So in no step of the block a tile was added to it or merged in it, and row $0$ of $X'$ is the same. As it is full, $d'=(0,\delta)$, and $\delta$ is the only column of $P'$ that is not full. The $1$s of row $0$ are in odd columns, so $\delta$ is odd, and $\delta\le n-3$. In case V, column $n-1$ is in $G$ and has a $2$ in row $0$, where $E$ has a $1$. This contradicts (G). In case IV, row $1$ has an empty cell in $X'$, so this is $(1,\delta)$. The cells $(1,\delta-1)$ and $(1,\delta+1)$ are $1$s by (G), and neighbours in the word. By Lemma~\ref{growth} the word after $H_1$ has no neighbouring $2$s. If $\delta\le n-5$, the letter after the two $1$s is a $2$, in column $\delta+2\in G$, and the letter before them, if there is one, is a $2$ too. So $2,2$ would arise. So $\delta=n-3$, the letter before is a $2$, and for the same reason the letter after them, in column $n-1$, is a $1$. Now look at row $2$, a right row. It agrees with $E$ in the columns $0,n-2\in G$, so it is not a split and not hole($j$) with $j\le n-3$. The columns $n-2$ and $n-1$ are full. So row $2$ is static, and $X'(2,n-1)=1$ is below $X'(1,n-1)=1$. These two $1$s are in $P'$, against (F1).
+
+\step{$P'$ is packed at the bottom, case III.} Now $E(r,c)=1$ exactly if $r+c$ is even, and the left rows are the even rows.
+
+\emph{Row $1$.} After $H_1$ its word is $B_{n-2}$ or $B_{n-3}$. Only end $2$s can be fresh, the left one only if $H_1=\mathrm L$ and the right one only if $H_1=\mathrm R$. So the word of row $1$ in $X'$ is $B_{n-2}$, $B_{n-3}$, $B_{n-4}11$ (then $H_1=\mathrm R$), $11A_{n-3}$ or $11A_{n-4}$. It begins with $2$ and leaves at least two empty cells, or it begins with $1,1,1$ and leaves one or two.
+
+\emph{Row $0$.} The final word is $w_0=A_{n-2}32$. We claim that the word after $H_1$ is $w_0$, $w_1=B_{n-3}32$, $w_2=B_{n-3}31$, $w_3=B_{n-3}3$ or $w_4=B_{n-3}22$, and that $w_3$ can only be followed by $w_3$ or $w_2$. We go back by one drop and one slide. The word before has no $1,1$, and in a full row no $2,2$. The step can add an end $1$, or merge a dropped $1$ with an end $1$, or merge $2,2$ into the $3$. The word $w_0$ is full, so it came from $w_0$ or $w_1$. In $w_1,\dots,w_4$ the left end $2$ has a $1$ next to it, so it did not come from a dropped $1$. So $w_1$ came from $w_1$ or $w_2$, $w_2$ from $w_2$, $w_3$ or $w_4$, and $w_3$ from $w_3$ or $w_4$. (The words $B_{n-3}222$ and $B_{n-3}221$ have $n$ letters and $2,2$.) The word $w_4$ ends with $2,2,2$. It did not come from $w_4$ or $B_{n-3}21$, because these contain neighbouring $2$s that would have merged to a $3$. So it is only possible after $H_1$.
+
+So row $0$ of $X'$ has at most two empty cells. Let $Z$ be the set of columns of $P'$ that are not full. They are the empty columns of row $0$ of $P'$, so $|Z|\le3$. The $3$, if it is in $P'$, is in row $0$ in a column $\ge n-3$. So $|G|\ge n-4\ge2$, and (G) holds. The empty cells of row $1$ of $X'$ are in columns of $Z$.
+
+\emph{Row $0$ of $X'$ is full.} Then $d'=(0,\delta)$ and $Z=\{\delta\}$. So row $1$ has one empty cell $(1,\delta)$, and its word is $11A_{n-3}$. If $\delta\ne0$, then $X'(1,0)=1$ and $0\in G$. If $\delta=0$, then $X'(1,2)=1$ and $2\in G$. But $E(1,0)=E(1,2)=2$.
+
+\emph{Row $0$ of $X'$ is not full.} A column with a $2$ in row $0$ is full in $P'$ and has no $3$, so it is in $G$. With (G) we get
+
+(R0) \emph{Each $2$ in row $0$ of $X'$ is in an odd column. If a $1$ in row $0$ is in an odd column, it is $d'$.}
+
+\noindent The word of row $0$ in $X'$ has at most $n-1$ letters. So after $H_1$ the word is not $w_0$, which has $n$ letters, and not $w_4$: its $2,2,2$ needs a fresh middle $2$, and then it came from $n$ tiles. So in $X'$ it is $w_1$, $w_2$ or $w_3$, or it became $w_3$ by one merge. In $w_3$ the last $2$, the first $2$ or the $3$ can be fresh, and this gives $B_{n-4}113$, $11A_{n-4}3$ or $B_{n-3}22$, with one empty cell. The last word is impossible by (R0), since three neighbouring $2$s in odd columns need two empty cells between them.
+
+\emph{The word $11A_{n-4}3$.} By (R0) the first $2$, letter number $3$ if we count from $0$, is in column $3$. So the first three letters are in the columns $0,1,2$ and $d'=(0,1)$. In the same way the last $2$ is in column $n-3$, so the empty cell $(0,h)$ has $h\ge n-2$. Now $Z=\{1,h\}$, and $0,2\in G$. So $X'(1,0)=2$, row $1$ begins with $2$ and has at least two empty cells, and these are in the columns $1$ and $h$. So the second letter, a $1$, is in column $2$, where $E$ has a $2$.
+
+\emph{All other words} begin with $2$, and by (R0) this $2$ is in column $1$. So $(0,0)$ is empty in $X'$, $0\in Z$, $1\in G$, and $X'(1,1)=1$. We need a rule for row $1$:
+
+(R1) \emph{If $d'$ is in row $0$, then each $1$ in row $1$ of $X'$ is in an odd column.}
+
+\noindent Indeed, row $2$ is a left row and agrees with $E$ in column $1$, which is full. So it is static or hole($0$). If $X'(1,c)=1$ for an even $c$, then $(2,c)$ is not empty, because $P'$ is packed at the bottom, so $X'(2,c)=E(2,c)=1$, against (F1).
+
+Suppose first that the word of row $1$ begins with $1,1,1$. If $d'$ is in row $0$, these three $1$s are in odd columns. So there is an empty cell to the left of each of them, but row $1$ has at most two empty cells. If $d'$ is not in row $0$, then $Z$ consists of the empty columns of row $0$ of $X'$. These are $0$ and perhaps a second one, $h$, if the word is $w_3$. By (R0) no $2$ of $w_3$ comes after the second empty cell, so $h\ge n-2$. So $2\in G$. But $(1,1)$ contains the first or second letter, so $X'(1,2)=1$, where $E$ has a $2$.
+
+So row $1$ begins with $2$, and $X'(1,0)=2$. It has at least two empty cells, in columns of $Z\setminus\{0\}$. So $|Z|=3$, the word of row $0$ is $w_3$ with empty cells $(0,0)$ and $(0,h)$, $h\ge n-2$ as before, and $d'=(0,\delta)$. Exactly $(1,\delta)$ and $(1,h)$ are empty in row $1$. The $1$s of $w_3$ are in even columns, so $\delta$ is even and $2\le\delta\le n-4$. Letter number $\delta$ of row $1$ is in the odd column $\delta+1\in G$, so it is a $1$. In $B_{n-2}$ it is a $2$, so the word is $B_{n-4}11$ and $\delta=n-4$. By (R1) its last letter is in an odd column, so $h=n-2$. We are left with exactly one position; its first rows are
+\[
+ X':\quad \text{row }0=\e B_{n-3}\e3,\qquad \text{row }1=B_{n-4}\e1\e1,\qquad d'=(0,n-4),\quad H_1=\mathrm R .
+\]
+After $H_1$ row $0$ has the word $w_3$, which is not final. So there is a second drop in the block. As $H_1=\mathrm R$, it is at the left of the word of its row. But no row can use a $1$ there. Row $0$ must go on with $w_3$ or $w_2$. The final words of row $1$ and of the right rows begin with $2$ (Lemma~\ref{growth}). A left row $r\ge2$ agrees with $E$ in column $1$, and it is not empty in column $0$, because $(1,0)$ is not empty. So it is static, and full. This contradiction ends the proof of Theorem~\ref{main}(a). \qed
+
+\subsection{Checkerboards with one odd side}
+For Theorem~\ref{main}(b) we need that no checkerboard can be reached on the $m\times4$ board. For $m\ge4$ and a horizontal last slide this is Proposition~\ref{list}(i) for the transposed board, and for even $m$ and a vertical one it is Proposition~\ref{list}(i) again. The next proposition is for odd $m\ge7$. The cases $m=3$ and $m=5$ are done by the search in Section~\ref{sec:small}.
+
+\begin{proposition}\label{odd}
+Let $m\ge7$ be odd, $n\ge4$ even, and $T$ a checkerboard. Then the last slide is not vertical.
+\end{proposition}
+\begin{proof}
+We use the notation $V_1$, $P$, $d_1$, $X$, $N$ as before, and $P$ is packed at the left. A column of $T$ has two end $2$s or two end $1$s. We call it a $2$-column or a $1$-column. The two kinds alternate. By Lemma~\ref{growth}, after $V_1$ a $2$-column is complete, so it is static, and a $1$-column is complete or lacks one or both of its end $1$s. So it has at most two empty cells in $X$. A row outside $N$ alternates and agrees with $T$ in a $2$-column. So it agrees with $T$. We often use: if $1,1$ or $2,2$ are neighbours in the word of a $1$-column of $X$, then $V_1$ merges them. For $2,2$ this gives a $3$, which is impossible. For $1,1$ the fresh $2$ must not have a $2$ next to it.
+
+\step{Column $n-1$ is a $2$-column.} It is full in $X$, so $N=\{R\}$ and $d_1=(R,n-1)$, and $R$ is odd. A $1$-column $c$ agrees with $T$ except perhaps in row $R$, where $T$ has a $2$. If $X(R,c)$ is empty, a fresh $2$ next to a $2$ arises. If $X(R,c)=1$, then there is a $2$-column next to $c$ that is not column $n-1$, and it has a $1$ in row $R$, against (F1). So $X=T$, and $V_1$ changes nothing.
+
+\step{Column $n-1$ is a $1$-column.} Then $0$ and $n-2$ are $2$-columns. Let $c\le n-3$ be a $1$-column. We show that it is static. Suppose first that $(r,c)$ is empty in $P$. Then $(r,c+1)$ is empty in $P$ and not in $X$, so it is $d_1$, and $r$ is odd. In a row $q\ne r$, $q$ odd, there is no $1$, because $(q,c-1)$ is a $1$. For even $q$ there is no $2$ if one of the cells above and below it is not $(r,c)$, because there is a $2$ in it. So column $c$ is $T_c$ without the $2$ in row $r$, and a fresh $2$ next to a $2$ arises, or there is an exception: $q=0$ and $r=1$ (or its mirror image). In this case the rows $0$ and $1$ are in $N$, and $X$ is empty in both cells of column $n-1$. The word of this column is then complete except for both end $1$s, and it should begin with $2$, but it begins with $T(2,n-1)=1$. So column $c$ is full in $P$. The same two arguments show that it has no wrong entry. (To the right of $d_1$ its row is empty in $P$, so $d_1$ is not next to column $c$ at its left.)
+
+So only column $n-1$ is not static. It agrees with $T$ in the rows outside $N$. In the rows of $N$ it is empty, except perhaps for $d_1$. If it lacks only one end $1$ after $V_1$, then this must be at the open end. So $V_1=\mathrm D$ if the $1$ at the top is missing. If $d_1$ is in another column, its row $r$ is in $N$, and all cells to the right of $d_1$ are empty in $X$, so $d_1=(r,n-2)$, and $r$ is odd. Let $e\le2$ be the number of empty cells of column $n-1$ in $X$.
+
+(1) \emph{The entry of column $n-1$ is a $2$ or empty in each odd row.} Let $e=2$. Then nothing merges, and the word begins and ends with $2$, so the empty rows are $0$ and $m-1$. So $d_1$ is not in column $n-2$ (its odd row would be a third empty one), but in column $n-1$, in an even row $R$. This is the position
+$P_1$: \emph{$T$ without the cells $(0,n-1)$, $(R,n-1)$, $(m-1,n-1)$, where $R$ is even and $0<R<m-1$.}
+
+Let $e=1$. If the empty row is not $0$ or $m-1$, then $1,1$ or $2,2$ are neighbours, with the usual contradiction. If it is $0$, then $V_1=\mathrm D$ changes nothing. In the same way it is not $m-1$. For $e=0$ also nothing changes.
+
+(2) \emph{$d_1=(R,n-1)$ with $R$ odd.} It is a $1$ in the place of a $2$. If $e=2$, nothing merges, and as in (1) the rows $0$ and $m-1$ are empty. But then there is a $1$ above or below $d_1$, and it merges. So $e\le1$. If one of the two cells above and below $d_1$ is empty, a fresh $2$ next to a $2$ arises. If another inner cell is empty, then $2,2$ are neighbours, or $1,1$ with a $2$ beside them, or four $1$s, which become $2,2$; all impossible. So there are three $1$s in the rows $R-1,R,R+1$, and they become $2,1$ or $1,2$. The fresh $2$ has no $2$ next to it only if it is at the end of the word: $R=1$ and $V_1=\mathrm U$, or the mirror image. Now the $1$ at the top is missing after $V_1=\mathrm U$, so another one is missing too. So $e=1$, and the empty row is $m-1$. This is the position $P_2$: \emph{$T$ without the cells $(1,n-1)$ and $(m-1,n-1)$,} or its mirror image.
+
+\step{The block before.} Let $H_1,\dots,H_l$, $P'$, $d'$, $X'$ be as in Section~4.4. We have $T(0,0)=2$. So the even rows are right rows and the odd rows are left rows. By Lemma~\ref{growth} all rows of $X'$ have the types of Table~\ref{types}, except row $1$ in $P_2$, whose final word is $A_{n-1}$. The rows $0$ and $m-1$ have at most one empty cell in $X'$. So at most two columns of $P'$ are not full, and $|G|\ge2$. Lemma~\ref{M} with all rows as $C$ for $P_1$, and with the rows $2,\dots,m-1$ for $P_2$, gives (G) in these rows. (Here we use $m\ge7$.) So no left and right row among them have holes in the same column.
+
+\emph{$P_1$, and $P_2$ with $P'$ packed at the bottom.} Let $q$ be the row at the wall to which $P'$ is packed. It is a right row with the final word $B_{n-1}$. The next three rows $q_1,q_2,q_3$ also have types, and $q_1,q_3$ are left rows. Row $q$ has a hole or a split. If it is hole($j$), then column $j$ of $P'$ is empty, and one of $q_1,q_3$ is hole($j$) too, a contradiction. If it is a far split, then $G\subseteq\{1\}$, a contradiction. If it is a near split, then $n-2\notin G$ and $X'(q,n-2)=1$. The left row $q_1$ also has a $1$ in column $n-2$, for otherwise it is hole($n-2$) or hole($n-1$), and $G$ has at most one column. By (F1) one of the two $1$s is $d'$. It is not the one in row $q$, because $P'$ is packed. So it is the one in row $q_1$, and $q_2$ and $q_3$ are empty in column $n-2$. They are a right row and a left row, a contradiction.
+
+\emph{$P_2$ with $P'$ packed at the top.} As in Section~4.4, row $1$ of $X'$ has at most $n-1$ tiles, so row $1$ of $P'$ has an empty cell, and we get a left row and a right row with holes in its column, a contradiction.
+\end{proof}
+
+Theorem~\ref{main}(b) follows from Lemma~\ref{weights} and Propositions~\ref{four}, \ref{list}(i) and~\ref{odd}. Lemma~\ref{weights} and these propositions also give $M(m,n)\ge\frac32mn+2$ for all even $n\ge4$ and odd $m\ge7$.
+
+\section{Small boards and odd sides}\label{sec:small}
+The values in Table~\ref{small} were found by exhaustive search on a computer.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+board&$2\times3$&$2\times4$&$2\times5$&$3\times3$&$3\times4$&$3\times5$&$4\times4$&$3\times6$&$5\times5$&$5\times6$\\
+\midrule
+$M(m,n)$&$9$&$12$&$15$&$13$&$20$&$22$&$26$&$29$&$40$&$48$\\
+lightest lost board&$9$&$12$&$15$&$13$&$18$&$22$&$24$&$27$&$37$&$45$\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\caption{Computed values. If the two numbers are equal, the lower bound is trivial.}\label{small}
+\end{table}
+
+The program \file{search.cpp} starts at all lost boards of a given weight and goes back in time until no position is left or the empty board is reached. It also goes forward from the empty board through all positions; for $4\times4$ these are $1\,471\,781$ up to symmetry. A longer run did this for $3\times6$, with about $32$ million positions. So the first eight values were found by both methods. For $5\times5$ and $5\times6$ we have only the backward method, run with two separate programs (one of them is in the repository), and a game with the stated number of tiles. For $3\times6$ the weight $27$ is excluded by the search and $28$ by Lemma~\ref{weights}. For $5\times5$ the weights $37$, $38$ and $39$ are excluded, and a game with $40$ tiles ends with $12121/21212/12121/21212/12321$. For $5\times6$ the weights $45$ and $47$ are excluded. On the $7\times6$ board the weights $63$ to $66$ are excluded, so $M(7,6)\ge67=\frac32mn+4$. So an odd side can cost more than in Theorem~\ref{main}(a). The checkerboard on $5\times4$ is excluded after $87$ positions.
+
+For odd $n$ the $3\times n$ board can be filled with a checkerboard with $1$s in the corners, as Edixhoven shows \cite[Section~4.2]{E}. So $M(3,n)=\frac12(9n-1)$ for odd $n\ge3$.
+
+\section{On the sources}\label{sec:sources}
+The question, the notation and the idea to look at checkerboards are from the two theses. Two details need a small correction.
+
+\emph{Checkerboards.} Theorem~14 of \cite{E}, p.~13, says: ``It is not possible to fill an $m\times n$ board with $m,n\ge3$ with a checkerboard pattern if either side is of even length or if both are odd and greater than or equal to~$5$.'' On p.~15, for a last horizontal slide and a row of odd length $n\ge5$, the only possible row before the drop is said to be $0(21)^*202(12)^*0$, where $0$ is an empty cell. But $02101$ is also possible. We drop a $1$ in the gap and get $02111$; a slide to the right gives $00212$, a drop $01212$, a slide to the left $12120$, and a drop $12121$. In our notation this is $P_2$, and the other row is $P_1$. So the printed proof misses one predecessor when a side is odd. The statement holds in all cases that we use here: this is Propositions~\ref{list}(i) and~\ref{odd}, and for $3\times4$ and $5\times4$ the search.
+
+\emph{The $3\times4$ board.} The caption of Figure~14 in \cite{Z}, p.~47, gives $21$ moves for the shortest game, and the board shown there, with $3$ in the place of a $1$, has weight $21$. But on p.~41 the text says: ``For $m=3$, $n=4$ the earliest final board is the 1-2 pattern where one 2 is replaced by a 3.'' Such a board has weight $20$, and $20$ is right. Here is a game with $20$ tiles, which ends with $2121/1312/2121$:
+\begin{center}
+$\begin{array}{l}
+\mv01D\ \mv00L\ \mv10R\ \mv00U\ \mv20R\ \mv20L\ \mv11R\ \mv12U\ \mv20L\ \mv11R\\
+\mv20L\ \mv22L\ \mv02R\ \mv10L\ \mv03D\ \mv03L\ \mv03L\ \mv03R\ \mv10D\ (0,1).
+\end{array}$
+\end{center}
+The values in \cite{Z} for $3\times3$, $3\times5$ and $4\times4$ agree with ours.
+
+\section{Open questions, checks and status}\label{sec:status}
+\emph{Open.} (1) What is $M(m,n)$ in general if a side is odd? (2) What happens if $4$s can also be dropped? If the player may choose between $2$ and $4$ at each drop, a checkerboard needs only $mn$ tiles \cite[p.~39]{Z}. For other rules, for example at most a given number of $4$s, we know nothing. (3) The theses ask more, for instance about new tiles that always appear in the first empty cell, and about an opponent who chooses the cell.
+
+\emph{Checks.} The proofs of Theorem~\ref{main} for even sides and for odd $m\ge7$ use no computer. The programs test them. They play the scheme on all even boards from $6\times6$ to $30\times30$ and on $m\times4$ for $m\le60$, and compare it with every line of the tables in Section~\ref{sec:upper}, which are copied into the program. They test Lemma~\ref{growth} for lines with at most $9$ cells, and Lemma~\ref{M} for four columns with at most $8$ cells. On $15$ board sizes a search that uses only the rules finds exactly the positions $P$ that are listed above, and no position $P'$.
+
+\emph{Earlier work.} Web searches on 23 December 2026 found only the two theses on this question, and papers on the computational complexity of the game \cite{M,AAD,LU,Ep}. zbMATH and Crossref could not be searched. Other work can have been missed.
+
+\emph{Status.} The notes behind this paper were refereed once, by a separate AI session with its own programs. It found a gap in the lower bound and a wrong value for the $5\times5$ board, and proposed Lemma~\ref{M} and new proofs for the checkerboards. These proofs were worked out again for this text. One step for the checkerboards was wrong and is repaired (now a part of Proposition~\ref{list}), and a missing case in Section~4.4, the word $B_{n-4}113$, was added. The present text was then refereed by another AI session, again with its own programs. A missing subcase in the proof of Proposition~\ref{odd} and some unclear sentences were corrected. Nothing is checked in Lean. No peer review, no human expert.
+
+\emph{Use of AI.} The proofs, the programs, the refereeing, the audit and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AAD} A. Abdelkader, A. Acharya, P. Dasler, \emph{On the complexity of slide-and-merge games}, \href{https://arxiv.org/abs/1501.03837}{arXiv:1501.03837}, 2015.
+\bibitem{E} L. Edixhoven, \emph{Checkerboard patterns and binary decision diagrams for the game 2048}, master's thesis, Leiden University, 2019, \href{https://theses.liacs.nl/pdf/2018-2019-EdixhovenLuc.pdf}{theses.liacs.nl}.
+\bibitem{Ep} D. Eppstein, \emph{Making change in 2048}, FUN 2018, LIPIcs \textbf{100}, 21:1--21:12, \href{https://arxiv.org/abs/1804.07396}{arXiv:1804.07396}.
+\bibitem{LU} S. Langerman, Y. Uno, \emph{Threes!, Fives, 1024!, and 2048 are hard}, TCS \textbf{748} (2018), 17--27, \href{https://arxiv.org/abs/1505.04274}{arXiv:1505.04274}.
+\bibitem{M} R. Mehta, \emph{2048 is (PSPACE) hard, but sometimes easy}, \href{https://arxiv.org/abs/1408.6315}{arXiv:1408.6315}, 2014.
+\bibitem{Z} M. Zeegers, \emph{Theoretical properties of 2048}, master's thesis, Leiden University, 2016, \href{https://theses.liacs.nl/pdf/Mathe-Zeegers.pdf}{theses.liacs.nl}.
+\end{thebibliography}
+\end{document}

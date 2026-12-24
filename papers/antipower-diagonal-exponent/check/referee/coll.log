@@ -1,0 +1,7 @@
+a=8 p=8 b=5 m=2 c=3 internal dup=False simulated P(all distinct)=0.1892 product=0.6250 bound=0.6873 equal blocks only at equal phase=False
+a=8 p=32 b=20 m=3 c=6 internal dup=False simulated P(all distinct)=0.0495 product=0.5078 bound=0.5698 equal blocks only at equal phase=False
+a=16 p=64 b=37 m=5 c=7 internal dup=False simulated P(all distinct)=0.0005 product=0.2630 bound=0.3350 equal blocks only at equal phase=False
+a=16 p=64 b=1 m=2 c=17 internal dup=False simulated P(all distinct)=0.0000 product=0.7344 bound=0.7667 equal blocks only at equal phase=False
+a=10 p=160 b=100 m=6 c=14 internal dup=True simulated P(all distinct)=0.0000 product=0.2030 bound=0.2691 equal blocks only at equal phase=False
+a=32 p=128 b=200 m=14 c=4 internal dup=False simulated P(all distinct)=0.0018 product=0.0348 bound=0.0582 equal blocks only at equal phase=True
+a=6 p=96 b=300 m=8 c=3 internal dup=False simulated P(all distinct)=0.1948 product=0.3857 bound=0.4169 equal blocks only at equal phase=True

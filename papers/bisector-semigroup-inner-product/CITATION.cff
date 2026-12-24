@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Zbăganu (2022) for the questions and for the plane case."
+title: "The semigroup property of perpendicular bisectors and inner product spaces"
+type: software
+abstract: >-
+  Draft paper, not peer reviewed, with a Lean 4 proof of all its theorems. If the dimension of a real normed space
+  is at least 3 and for every a the set of points closer to a than to 0 is closed under addition, then the norm
+  comes from an inner product. This and an equivalence theorem answer three questions of G. Zbăganu (2022).
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/bisector-semigroup-inner-product"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/bisector-semigroup-inner-product"
+license: Apache-2.0
+keywords:
+  - normed space
+  - inner product space
+  - perpendicular bisector
+  - Birkhoff-James orthogonality
+  - strict convexity
+  - Lean 4
+references:
+  - type: article
+    authors:
+      - family-names: "Zbăganu"
+        given-names: "G."
+    title: "On the Semi-Group Property of the Perpendicular Bisector in a Normed Space"
+    journal: "Axioms"
+    volume: 11
+    issue: 3
+    year: 2022
+    doi: "10.3390/axioms11030125"
+    notes: "Article 125"

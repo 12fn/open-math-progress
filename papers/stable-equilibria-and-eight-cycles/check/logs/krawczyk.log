@@ -1,0 +1,31 @@
+name (alpha, beta, gamma, A, B, C)
+#13 (2000, 0, 1, 0, 1, 200): Krawczyk: yes, least period 8: yes, not the equilibrium: yes, attracting: yes
+    trace 1.667571, det 0.898580; cycle x = 1/u: 1.57821 7.37874 332.746 56332.4 337394 11972.6 70.7885 3.35268
+#14 (6, 1, 0, 0, 2000, 1): Krawczyk: yes, least period 8: yes, not the equilibrium: yes, attracting: yes
+    trace 1.840499, det 0.973103; cycle x = 1/u: 1.4086e-05 4.14153e-05 0.000674723 0.0280724 0.122647 0.0131147 0.000315328 2.79578e-05
+#23 (12000, 1, 1, 0, 2000, 2000): Krawczyk: yes, least period 8: yes, not the equilibrium: yes, attracting: yes
+    trace 1.854897, det 0.967921; cycle x = 1/u: 0.0283416 0.0874459 1.48871 61.1032 242.331 23.819 0.577893 0.0536035
+#24 (4000, 0, 1, 1, 1, 500): Krawczyk: yes, least period 8: yes, not the equilibrium: yes, attracting: yes
+    trace 1.748411, det 0.938502; cycle x = 1/u: 6.9176 26.4025 760.266 67932.5 354341 20835.6 230.668 14.2955
+#25 (6, 1, 0, 1/2000, 2000, 1): Krawczyk: yes, least period 8: yes, not the equilibrium: yes, attracting: yes
+    trace 1.857679, det 0.967994; cycle x = 1/u: 1.42488e-05 4.40901e-05 0.000751171 0.0305822 0.120149 0.0117971 0.000288242 2.68567e-05
+#27 (12000, 1, 1, 1, 2000, 2000): Krawczyk: yes, least period 8: yes, not the equilibrium: yes, attracting: yes
+    trace 1.882056, det 0.962956; cycle x = 1/u: 0.0288071 0.0947218 1.70455 67.8246 235.24 20.8395 0.517611 0.0510873
+#13 (3000, 0, 1, 0, 1, 200): Krawczyk: yes, least period 7: yes, not the equilibrium: yes, attracting: yes
+    trace 1.941310, det 0.969972; cycle x = 1/u: 21.7037 36.0033 759.346 50083 197080 11794.2 177.524
+#13 (3000, 0, 1, 0, 1, 200): Krawczyk: yes, least period 8: yes, not the equilibrium: yes, attracting: yes
+    trace 1.504769, det 0.830855; cycle x = 1/u: 0.604316 3.83789 358.739 180044 1.50397e+06 25057.7 50.5793 1.42416
+#14 (5, 1, 0, 0, 1200, 1): Krawczyk: yes, least period 9: yes, not the equilibrium: yes, attracting: yes
+    trace 1.828207, det 0.927164; cycle x = 1/u: 3.50197e-06 4.98601e-06 3.52836e-05 0.00119772 0.0834077 0.287361 0.0145525 0.000211049 1.22468e-05
+#14 (5, 1, 0, 0, 1500, 1): Krawczyk: yes, least period 10: yes, not the equilibrium: yes, attracting: yes
+    trace 1.748967, det 0.864464; cycle x = 1/u: 1.88422e-07 6.25267e-07 1.03648e-05 0.000845917 0.152144 0.597007 0.0134629 8.01738e-05 2.13671e-06 2.83822e-07
+#23 (5000, 1, 1, 0, 2000, 1000): Krawczyk: yes, least period 9: yes, not the equilibrium: yes, attracting: yes
+    trace 1.716325, det 0.933325; cycle x = 1/u: 0.00209739 0.00275716 0.0180257 0.568756 41.9783 182.367 10.9225 0.148879 0.00795021
+#25 (5, 1, 0, 1/1000, 2000, 1): Krawczyk: yes, least period 9: yes, not the equilibrium: yes, attracting: yes
+    trace 1.738528, det 0.933781; cycle x = 1/u: 2.13208e-06 2.83547e-06 1.87236e-05 0.000592107 0.0422518 0.176184 0.0104828 0.000146979 7.97973e-06
+#27 (8000, 1, 1, 1, 2000, 2000): Krawczyk: yes, least period 10: yes, not the equilibrium: yes, attracting: yes
+    trace 1.775100, det 0.918359; cycle x = 1/u: 0.000890475 0.00241247 0.0260465 1.09057 86.503 313.55 14.6095 0.18174 0.00774333 0.00131337
+May's equation, the limit beta = gamma = A = 0
+#8 (6, 0, 0, 0, 1, 1): Krawczyk: yes, least period 8: yes, not the equilibrium: yes, elliptic: yes
+    trace 1.823417, det 1.000000; cycle x = 1/u: 0.0274843 0.066416 0.902995 38.709 250.727 38.709 0.902995 0.066416
+ALL PROVED

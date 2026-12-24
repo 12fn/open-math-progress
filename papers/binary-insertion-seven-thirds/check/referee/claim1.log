@@ -1,0 +1,6 @@
+7/3-free length 10: 48 overlap-free 44 others ['0011001101', '0100110011', '1011001100', '1100110010']
+legal central insertions into legal base: []
+central insertions with legal output, base unrestricted: 56 [('0010010010', '1'), ('0010010011', '1'), ('0010010100', '1'), ('0010100100', '1'), ('0010100101', '1'), ('0010100110', '1')]
+overlap periods after insertion {1, 2, 3}
+example True True 2 2
+gap 4 with >=5 on right: 4 extendable to 300: 4

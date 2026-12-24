@@ -1,0 +1,30 @@
+1. One grey letter, one black or white letter: the four weights
+   p(DA) = alpha*beta + alpha*delta*q + alpha*q + delta*q^2
+   p(AD) = alpha*delta + gamma*delta*q + alpha + delta*q
+   p(AE) = alpha*beta + beta*gamma*q + beta*q + gamma*q^2
+   p(EA) = beta*gamma + gamma*delta*q + beta + gamma*q
+   q = -1, (alpha, beta, gamma, delta) = (2, 3, 1, 6): {'DA': -2, 'AD': 2, 'AE': 1, 'EA': -1} total 0
+   q = -1, (alpha, beta, gamma, delta) = (3, 5, -5, -3): {'DA': 18, 'AD': -18, 'AE': 30, 'EA': -30} total 0
+2. One grey letter, q = -1, gamma = -beta, delta = -alpha; here alpha = 1, beta = 2
+   n = 1: total 0, 4 of 4 weights are not 0 AD:-1 AE:2 DA:1 EA:-2
+   n = 2: total 0, 8 of 12 weights are not 0 ADD:-4 ADE:4 AED:0 AEE:8 DAD:0 DAE:4 EAD:-4 EAE:0 DDA:4 DEA:0 EDA:-4 EEA:-8
+   n = 3: total 0, 0 of 32 weights are not 0 
+   n = 4: total 0, 0 of 80 weights are not 0 
+   for all 81 pairs of rates from -4 to 4: totals 0 for n = 1, 2, 3, all weights 0 for n = 3
+3. All four rates equal to a, q = -1 (the case of the conjecture): coefficients of the powers of a
+   r = 0, n = 1: 0 of 2 weights are the zero polynomial
+   r = 0, n = 2: 0 of 4 weights are the zero polynomial
+   r = 0, n = 3: 8 of 8 weights are the zero polynomial
+   r = 1, n = 1: 4 of 4 weights are the zero polynomial
+   r = 1, n = 2: 12 of 12 weights are the zero polynomial
+   r = 2, n = 1: 0 of 6 weights are the zero polynomial
+   r = 2, n = 2: 4 of 24 weights are the zero polynomial
+   r = 2, n = 3: 80 of 80 weights are the zero polynomial
+   r = 3, n = 1: 8 of 8 weights are the zero polynomial
+   r = 3, n = 2: 40 of 40 weights are the zero polynomial
+   r = 4, n = 1: 0 of 10 weights are the zero polynomial
+   r = 4, n = 2: 12 of 60 weights are the zero polynomial
+   r = 4, n = 3: 280 of 280 weights are the zero polynomial
+   r = 2, n = 3: numbers of tableaux with sign +1 and -1 in each of the 80 weights: {(240, 240)}
+4. Characteristic 0 is needed: q = -1, alpha = x delta, gamma = -x beta, r = 4, n = 2
+   the total is not 0, all its 12 coefficients are divisible by 3; weights not 0 modulo 3: 60 of 60

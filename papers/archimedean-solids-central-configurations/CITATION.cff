@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Montaldi (2015) for the question and for the existence of the corrected shapes."
+title: "Which Archimedean solids are central configurations?"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/archimedean-solids-central-configurations"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/archimedean-solids-central-configurations"
+license: Apache-2.0
+keywords:
+  - central configurations
+  - n-body problem
+  - Archimedean solids
+  - spherical designs
+  - splines
+  - interval arithmetic
+references:
+  - type: article
+    authors:
+      - family-names: Montaldi
+        given-names: James
+    title: "Existence of symmetric central configurations"
+    journal: "Celestial Mechanics and Dynamical Astronomy"
+    volume: 122
+    issue: 4
+    year: 2015
+    start: 405
+    end: 418
+    url: "https://arxiv.org/abs/1408.5854"
+  - type: article
+    authors:
+      - family-names: Cedó
+        given-names: Ferran
+      - family-names: Llibre
+        given-names: Jaume
+    title: "Symmetric central configurations of the spatial n-body problem"
+    journal: "Journal of Geometry and Physics"
+    volume: 6
+    issue: 3
+    year: 1989
+    start: 367
+    end: 394
+    doi: "10.1016/0393-0440(89)90010-7"

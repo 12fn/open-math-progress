@@ -1,0 +1,13 @@
+25 2 17 steps (N,considered,S,maxdeg,D_i,kept) [(625, 528, 108, 5, 10.0, 14), (14, 14, 12, 0, 6.3, 11)] pairs 5
+25 2 17 steps (N,considered,S,maxdeg,D_i,kept) [(625, 527, 107, 5, 10.0, 8), (8, 8, 7, 0, 6.3, 6)] pairs 4
+40 2 17 steps (N,considered,S,maxdeg,D_i,kept) [(963, 936, 175, 7, 12.6, 23), (23, 23, 17, 0, 7.1, 15)] pairs 7
+40 2 17 steps (N,considered,S,maxdeg,D_i,kept) [(941, 918, 174, 7, 12.6, 17), (17, 17, 14, 0, 7.1, 12)] pairs 5
+40 2 9 steps (N,considered,S,maxdeg,D_i,kept) [(1258, 1110, 108, 4, 6.8, 11), (11, 11, 10, 0, 5.2, 9)] pairs 5
+40 2 9 steps (N,considered,S,maxdeg,D_i,kept) [(1268, 1145, 109, 4, 6.8, 9), (9, 9, 8, 0, 5.2, 8)] pairs 5
+9 3 17 steps (N,considered,S,maxdeg,D_i,kept) [(654, 584, 68, 10, 18.0, 8), (8, 8, 4, 1, 8.5, 3), (3, 3, 3, 0, 5.8, 3)] pairs 3
+9 3 17 steps (N,considered,S,maxdeg,D_i,kept) [(677, 583, 68, 11, 18.0, 8), (8, 8, 7, 2, 8.5, 6), (6, 6, 5, 0, 5.8, 4)] pairs 3
+11 3 17 steps (N,considered,S,maxdeg,D_i,kept) [(1215, 1077, 103, 12, 22.0, 10), (10, 10, 8, 2, 15.7, 7), (7, 7, 6, 0, 12.5, 6)] pairs 5
+11 3 17 steps (N,considered,S,maxdeg,D_i,kept) [(1180, 1005, 100, 12, 22.0, 10), (10, 10, 6, 3, 15.7, 2), (2, 2, 2, 0, 12.5, 2)] pairs 2
+true q 6 [(36, 6, 4, 2), (2, 2, 0, 2)] 2
+true q 12 [(144, 12, 18, 2), (2, 2, 0, 2)] 2
+true q 20 [(400, 20, 38, 3), (3, 3, 0, 3)] 2

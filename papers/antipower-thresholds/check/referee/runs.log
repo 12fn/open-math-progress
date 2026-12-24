@@ -1,0 +1,34 @@
+H=5 C=0 k=3 (H-k=2): none
+H=5 C=0 k=4 (H-k=1): none
+H=5 C=0 k=5 (H-k=0): config [0,9) [9,18) [18,27)
+H=5 C=1 k=3 (H-k=2): none
+H=5 C=1 k=4 (H-k=1): config [0,7) [7,14) [14,21) [21,28)
+H=6 C=0 k=4 (H-k=2): none
+H=6 C=0 k=5 (H-k=1): none
+H=6 C=0 k=6 (H-k=0): config [0,11) [11,22) [22,33)
+H=6 C=1 k=4 (H-k=2): none
+H=6 C=1 k=5 (H-k=1): config [0,9) [9,17) [17,25) [25,34)
+H=7 C=0 k=4 (H-k=3): none
+H=7 C=0 k=5 (H-k=2): none
+H=7 C=0 k=6 (H-k=1): none
+H=7 C=0 k=7 (H-k=0): config [0,13) [13,26) [26,39)
+H=7 C=1 k=4 (H-k=3): none
+H=7 C=1 k=5 (H-k=2): none
+H=7 C=1 k=6 (H-k=1): config [0,11) [11,20) [20,29) [29,40)
+H=8 C=0 k=5 (H-k=3): none
+H=8 C=0 k=6 (H-k=2): none
+H=8 C=0 k=7 (H-k=1): none
+H=8 C=0 k=8 (H-k=0): config [0,15) [15,30) [30,45)
+H=8 C=1 k=5 (H-k=3): none
+H=8 C=1 k=6 (H-k=2): none
+H=8 C=1 k=7 (H-k=1): config [0,13) [13,23) [23,33) [33,46)
+H=9 C=0 k=5 (H-k=4): none
+H=9 C=0 k=6 (H-k=3): none
+H=9 C=0 k=7 (H-k=2): none
+H=9 C=0 k=8 (H-k=1): none
+H=9 C=0 k=9 (H-k=0): config [0,17) [17,34) [34,51)
+H=9 C=1 k=5 (H-k=4): none
+H=9 C=1 k=6 (H-k=3): none
+H=9 C=1 k=7 (H-k=2): none
+H=9 C=1 k=8 (H-k=1): config [0,15) [15,26) [26,37) [37,52)
+true constants: 103702 random configurations, 0 satisfy parity (should be 0)

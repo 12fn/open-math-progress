@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Caragiannis, Gravin, Lu and Wang (2021) for the inequality and the example for pairwise independent events, and Kontorovich (2023) for the question about the best constant."
+title: "The union of k-wise independent events: sharp constants against full independence"
+type: software
+abstract: >-
+  Draft paper with programs and a Lean 4 file, not peer reviewed. Let c_k be the largest number such that the union of any
+  finite family of k-wise independent events has at least c_k times the probability that it would have for independent events.
+  The question is reduced, for all k and all probabilities, to a moment problem for one integer variable. Results:
+  c_4 = c_5 = 4/(5(1 - exp(-2))) = 0.92521..., strict for every finite family with some p_i > 0; c_(2m+1) = c_(2m); certified decimals up to
+  k = 18; and 1 - c_k = phi^(-k) up to powers of k, with the golden ratio phi.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/k-wise-independent-union-constants"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/k-wise-independent-union-constants"
+license: Apache-2.0
+keywords:
+  - k-wise independence
+  - limited independence
+  - union bound
+  - Bonferroni inequalities
+  - moment problem
+  - golden ratio
+references:
+  - type: conference-paper
+    authors:
+      - family-names: Caragiannis
+        given-names: "I."
+      - family-names: Gravin
+        given-names: "N."
+      - family-names: Lu
+        given-names: "P."
+      - family-names: Wang
+        given-names: "Z."
+    title: "Relaxing the independence assumption in sequential posted pricing, prophet inequality, and random bipartite matching"
+    year: 2021
+    doi: "10.1007/978-3-030-94676-0_8"
+    collection-title: "WINE 2021"
+  - type: article
+    authors:
+      - family-names: Kontorovich
+        given-names: "A."
+    title: "Decoupling maximal inequalities"
+    year: 2023
+    url: "https://arxiv.org/abs/2302.14150"

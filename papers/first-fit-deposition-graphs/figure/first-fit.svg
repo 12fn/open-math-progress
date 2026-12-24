@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>First-fit parking in layers: an example with four sites, and densities by layer</title>
+<rect width="800" height="380" fill="white"/>
+<text x="24.0" y="25.2" font-size="15" text-anchor="start" font-weight="bold">Eight cars on four sites</text>
+<text x="66.0" y="281.6" font-size="13" text-anchor="end">layer 1</text>
+<text x="66.0" y="235.6" font-size="13" text-anchor="end">layer 2</text>
+<text x="66.0" y="189.6" font-size="13" text-anchor="end">layer 3</text>
+<text x="66.0" y="143.6" font-size="13" text-anchor="end">layer 4</text>
+<text x="66.0" y="97.5" font-size="13" text-anchor="end">layer 5</text>
+<path d="M72.0,300.0 L288.0,300.0" fill="none" stroke="#000000" stroke-width="0.8"/>
+<path d="M72.0,254.0 L288.0,254.0" fill="none" stroke="#7f7f7f" stroke-width="0.8" stroke-dasharray="2 3"/>
+<path d="M72.0,208.0 L288.0,208.0" fill="none" stroke="#7f7f7f" stroke-width="0.8" stroke-dasharray="2 3"/>
+<path d="M72.0,162.0 L288.0,162.0" fill="none" stroke="#7f7f7f" stroke-width="0.8" stroke-dasharray="2 3"/>
+<path d="M72.0,116.0 L288.0,116.0" fill="none" stroke="#7f7f7f" stroke-width="0.8" stroke-dasharray="2 3"/>
+<path d="M72.0,70.0 L288.0,70.0" fill="none" stroke="#7f7f7f" stroke-width="0.8" stroke-dasharray="2 3"/>
+<rect x="131" y="260" width="42" height="35" rx="5" fill="rgb(219,219,219)" stroke="black" stroke-width="1.3"/>
+<text x="152.0" y="283.1" font-size="16" text-anchor="middle">1</text>
+<rect x="187" y="214" width="42" height="35" rx="5" fill="rgb(219,219,219)" stroke="black" stroke-width="1.3"/>
+<text x="208.0" y="237.1" font-size="16" text-anchor="middle">2</text>
+<rect x="75" y="214" width="42" height="35" rx="5" fill="rgb(219,219,219)" stroke="black" stroke-width="1.3"/>
+<text x="96.0" y="237.1" font-size="16" text-anchor="middle">3</text>
+<rect x="243" y="260" width="42" height="35" rx="5" fill="rgb(219,219,219)" stroke="black" stroke-width="1.3"/>
+<text x="264.0" y="283.1" font-size="16" text-anchor="middle">4</text>
+<rect x="75" y="168" width="42" height="35" rx="5" fill="rgb(219,219,219)" stroke="black" stroke-width="1.3"/>
+<text x="96.0" y="191.1" font-size="16" text-anchor="middle">5</text>
+<rect x="243" y="168" width="42" height="35" rx="5" fill="rgb(219,219,219)" stroke="black" stroke-width="1.3"/>
+<text x="264.0" y="191.1" font-size="16" text-anchor="middle">6</text>
+<rect x="131" y="122" width="42" height="35" rx="5" fill="rgb(219,219,219)" stroke="black" stroke-width="1.3"/>
+<text x="152.0" y="145.1" font-size="16" text-anchor="middle">7</text>
+<rect x="187" y="76" width="42" height="35" rx="5" fill="rgb(219,219,219)" stroke="black" stroke-width="1.3"/>
+<text x="208.0" y="99.1" font-size="16" text-anchor="middle">8</text>
+<text x="96.0" y="320.9" font-size="14" text-anchor="middle">1</text>
+<text x="152.0" y="320.9" font-size="14" text-anchor="middle">2</text>
+<text x="208.0" y="320.9" font-size="14" text-anchor="middle">3</text>
+<text x="264.0" y="320.9" font-size="14" text-anchor="middle">4</text>
+<text x="180.0" y="342.6" font-size="13" text-anchor="middle">site</text>
+<text x="180.0" y="370.2" font-size="12" text-anchor="middle">number on a car = order of arrival</text>
+<text x="350.0" y="25.2" font-size="15" text-anchor="start" font-weight="bold">Density of the centre site</text>
+<path d="M390.0,289.2 L690.0,289.2" fill="none" stroke="#d8d8d8" stroke-width="0.6"/>
+<text x="383.0" y="293.4" font-size="12" text-anchor="end">0.34</text>
+<path d="M390.0,235.6 L690.0,235.6" fill="none" stroke="#d8d8d8" stroke-width="0.6"/>
+<text x="383.0" y="239.8" font-size="12" text-anchor="end">0.38</text>
+<path d="M390.0,182.0 L690.0,182.0" fill="none" stroke="#d8d8d8" stroke-width="0.6"/>
+<text x="383.0" y="186.2" font-size="12" text-anchor="end">0.42</text>
+<path d="M390.0,128.4 L690.0,128.4" fill="none" stroke="#d8d8d8" stroke-width="0.6"/>
+<text x="383.0" y="132.6" font-size="12" text-anchor="end">0.46</text>
+<path d="M390.0,74.8 L690.0,74.8" fill="none" stroke="#d8d8d8" stroke-width="0.6"/>
+<text x="383.0" y="79.0" font-size="12" text-anchor="end">0.50</text>
+<path d="M390.0,74.8 L690.0,74.8" fill="none" stroke="#595959" stroke-width="1.0" stroke-dasharray="6 4"/>
+<path d="M390.0,48.0 L390.0,316.0 L690.0,316.0" fill="none" stroke="#000000" stroke-width="1.0"/>
+<path d="M390.0,316.0 L390.0,321.0" fill="none" stroke="#000000" stroke-width="1.0"/>
+<text x="390.0" y="336.2" font-size="12" text-anchor="middle">1</text>
+<path d="M473.3,316.0 L473.3,321.0" fill="none" stroke="#000000" stroke-width="1.0"/>
+<text x="473.3" y="336.2" font-size="12" text-anchor="middle">10</text>
+<path d="M556.6,316.0 L556.6,321.0" fill="none" stroke="#000000" stroke-width="1.0"/>
+<text x="556.6" y="336.2" font-size="12" text-anchor="middle">100</text>
+<path d="M639.9,316.0 L639.9,321.0" fill="none" stroke="#000000" stroke-width="1.0"/>
+<text x="639.9" y="336.2" font-size="12" text-anchor="middle">1000</text>
+<text x="540.0" y="356.6" font-size="13" text-anchor="middle">layer (logarithmic scale)</text>
+<rect x="534" y="199" width="180" height="92" fill="white"/>
+<path d="M390.0,298.1 L415.1,198.9 L429.7,165.8 L440.1,149.9 L448.2,140.2 L454.8,133.5 L460.4,128.6 L465.2,124.7 L469.5,121.5 L473.3,118.9 L479.9,114.8 L485.5,111.6 L490.3,109.1 L494.5,107.0 L500.1,104.5 L505.0,102.6 L510.5,100.4 L515.4,98.7 L519.6,97.3 L525.2,95.6 L530.0,94.3 L534.9,93.0 L539.9,91.7 L545.2,90.5 L549.8,89.5 L555.1,88.5 L560.0,87.6 L564.9,86.7 L570.0,85.9 L574.9,85.2 L580.0,84.5 L584.9,83.8 L590.0,83.2 L595.0,82.7 L600.0,82.1 L605.0,81.7 L610.0,81.2 L615.0,80.8 L620.0,80.4 L625.0,80.0 L630.0,79.6 L635.0,79.3 L640.0,79.0 L645.0,78.7 L650.0,78.5 L655.0,78.2 L660.0,78.0 L665.0,77.8 L670.0,77.6 L675.0,77.4 L680.0,77.2 L685.0,77.1 L690.0,76.9" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="2 3"/>
+<path d="M540.0,210.0 L580.0,210.0" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="2 3"/>
+<text x="590.0" y="214.6" font-size="13" text-anchor="start">n = 3, exact</text>
+<path d="M390.0,242.3 L415.1,200.4 L429.7,179.5 L440.1,166.4 L448.2,157.2 L454.8,150.4 L460.4,145.0 L465.2,140.6 L469.5,136.9 L473.3,133.8 L479.9,128.8 L485.5,124.9 L490.3,121.7 L494.5,119.0 L500.1,115.8 L505.0,113.2 L510.5,110.4 L515.4,108.1 L519.6,106.2 L525.2,103.9 L530.0,102.0 L534.9,100.2 L539.9,98.6 L545.2,96.9 L549.8,95.5 L555.1,94.1 L560.0,92.8 L564.9,91.6 L570.0,90.5 L574.9,89.5 L580.0,88.5 L584.9,87.6 L590.0,86.7 L595.0,85.9 L600.0,85.2 L605.0,84.5 L610.0,83.8 L615.0,83.2 L620.0,82.7 L625.0,82.1 L630.0,81.7 L635.0,81.2 L640.0,80.8 L645.0,80.4 L650.0,80.0 L655.0,79.6 L660.0,79.3 L665.0,79.0 L670.0,78.7 L675.0,78.5 L680.0,78.2 L685.0,78.0 L690.0,77.8" fill="none" stroke="#000000" stroke-width="2.6"/>
+<path d="M540.0,233.0 L580.0,233.0" fill="none" stroke="#000000" stroke-width="2.6"/>
+<text x="590.0" y="237.6" font-size="13" text-anchor="start">n = 4, exact</text>
+<path d="M390.0,120.4 L415.1,167.8 L429.7,176.8 L444.2,177.0 L457.6,173.7 L469.3,165.8 L479.8,163.9 L489.0,155.2 L498.2,149.8 L507.0,142.6 L515.7,137.7 L524.5,130.6 L533.1,123.5 L541.3,118.6 L549.6,113.6 L557.9,109.6 L566.3,106.0 L574.5,101.9 L582.7,98.7 L590.8,96.4 L599.0,94.8 L607.1,92.4 L615.2,90.6 L623.4,88.5 L631.4,87.1 L639.5,86.0 L647.6,84.8 L655.7,83.8 L663.8,82.5 L671.9,81.8 L680.0,81.2 L687.0,80.5" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="8 3"/>
+<path d="M540.0,256.0 L580.0,256.0" fill="none" stroke="#000000" stroke-width="1.6" stroke-dasharray="8 3"/>
+<text x="590.0" y="260.6" font-size="13" text-anchor="start">n = 5, simulation</text>
+<path d="M390.0,174.8 L415.1,163.4 L429.7,158.6 L444.2,159.3 L457.6,161.4 L469.3,156.3 L479.8,152.8 L489.0,158.1 L498.2,155.3 L507.0,159.0 L515.7,153.4 L524.5,154.4 L533.1,151.6 L541.3,150.9 L549.6,149.0 L557.9,151.1 L566.3,148.8 L574.5,147.7 L582.7,147.1 L590.8,146.0 L599.0,145.7 L607.1,145.7 L615.2,146.2 L623.4,144.4 L631.4,142.3 L639.5,139.9 L647.6,135.2 L655.7,129.4 L663.8,122.9 L671.9,116.1 L680.0,110.6 L687.0,106.7" fill="none" stroke="#000000" stroke-width="1.0"/>
+<path d="M540.0,279.0 L580.0,279.0" fill="none" stroke="#000000" stroke-width="1.0"/>
+<text x="590.0" y="283.6" font-size="13" text-anchor="start">n = 25, simulation</text>
+<text x="696.0" y="79.4" font-size="13" text-anchor="start">1/2</text>
+</svg>

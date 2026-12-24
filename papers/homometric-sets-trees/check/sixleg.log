@@ -1,0 +1,10 @@
+basic triple: 72 cases, projections agree and the defect is z^2c (1-z^2a)(1-z^2b)
+1032 of 4096 gap quadruples (a,b,d,e) in [1,8]^4 are legal, each checked with two bases, 48 vertices per side
+least legal gaps: a,b,d,e = 1 4 1 4 with g = 1 and the base c = 6
+  leg at  0   depths of A [3, 6, 10, 15]   depths of B [2, 7, 11, 14]
+  leg at  1   depths of A [1, 6, 12, 15]   depths of B [2, 5, 11, 16]
+  leg at  5   depths of A [6, 7, 9, 12]   depths of B [5, 8, 10, 11]
+  leg at  6   depths of A [2, 7, 11, 14]   depths of B [3, 6, 10, 15]
+  leg at  7   depths of A [2, 5, 11, 16]   depths of B [1, 6, 12, 15]
+  leg at 11   depths of A [5, 8, 10, 11]   depths of B [6, 7, 9, 12]
+24 vertices and 276 distances per side, all distances and both projections agree

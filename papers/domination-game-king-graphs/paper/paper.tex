@@ -1,0 +1,308 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{conjecture}{Conjecture 5.2.1 of \cite{OdB}}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\g}{\gamma_{\mathrm g}}
+\newcommand{\gs}{\gamma_{\mathrm g}'}
+\newcommand{\s}{\sigma}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+
+\title{The domination game on large king graphs}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/domination-game-king-graphs}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+In the domination game two players take turns to choose vertices of a graph, and each choice must dominate a new vertex. Dominator wants a short game, Staller a long one. If Dominator starts, the length $\g(G)$ under best play is at most $2\gamma(G)-1$. For the $n\times n$ king graph this bound is $2\ce{n/3}^2-1$. A bachelor's thesis at Delft (Op de Beek, 2024) found by computer that it is attained for $n=3,6,9$, and conjectured the same for all $n=3k$. We show that it is not attained for any $n\ge37$, so the conjecture fails for every $n=3k\ge39$, and that $\limsup\g/n^2\le\frac29\bigl(1-\frac{29}{10240}\bigr)$. The tool is a weight argument in the style of Erd\H{o}s and Selfridge. If the vertices are partitioned into $K$ parts, each inside a closed neighbourhood, then $\g(G)\le\fl{2K-2\s}$, where $\s$ is the sum of $2^{-s}$ over the sizes $s$ of the parts. Up to rounding, this also follows from recent work of Bakhodirkhodzhaev on mean values. The bound implies that a graph with $\g=2\gamma-1$ has at least $\gamma(1+\log_2\gamma)$ vertices, which is close to best possible by a theorem of Xu, Li and Klav\v zar.
+\end{abstract}
+\maketitle
+
+\section{The game and the result}\label{sec:intro}
+\subsection*{The game}
+Let $G$ be a finite graph. A vertex $v$ \emph{dominates} the vertices of its closed neighbourhood $N[v]$. Dominator and Staller take turns to choose a vertex, and each choice must dominate at least one vertex that was not dominated before. The game ends when all vertices are dominated. Dominator wants few moves in all, Staller wants many. The number of moves under best play is $\g(G)$ if Dominator starts, and $\gs(G)$ if Staller starts. The game was introduced by Bre\v sar, Klav\v zar and Rall \cite{BKR}. With the domination number $\gamma(G)$, they proved
+\begin{equation}\label{trivial}
+ \gamma(G)\le\g(G)\le2\gamma(G)-1 .
+\end{equation}
+For the upper bound, Dominator plays the vertices of a smallest dominating set.
+
+The \emph{king graph} $G_n$ has the $n^2$ cells of an $n\times n$ board as vertices. Two cells are adjacent if a chess king can move from one to the other. So two players place kings, and each new king must cover a new cell. Here $\gamma(G_n)=\ce{n/3}^2$, and \eqref{trivial} gives $\g(G_n)\le2\ce{n/3}^2-1$.
+
+\subsection*{The conjecture}
+J.~Op de Beek studied this game in a bachelor's thesis \cite{OdB}. It contains
+\begin{itemize}
+\item the exact values of $\g(G_n)$ for $n\le9$, by a computer search (Table~4.1 on p.~18, repeated in Table~\ref{tab} below),
+\item the lower bound $\g(G_n)\ge2\fl{\frac1{10}(n-1)^2}$ for $n\ge22$ (Theorem~4.1.1),
+\item the upper bound $2\ce{n/3}^2-1$ (Corollary~4.2.2).
+\end{itemize}
+In the table the upper bound is attained for $n=3$, $6$ and $9$. This led to the following conjecture on p.~20.
+\begin{conjecture}
+``For $n=3k$, with $k\in\mathbb N$, the game domination number on an $n\times n$ king graph is equal to $\frac29n^2-1$''.
+\end{conjecture}
+The thesis calls it ``a good guess'', and adds that the value for $n=12$ may perhaps disprove it.
+
+\begin{theorem}\label{main}
+Let $n\ge1$, $k=\ce{n/3}$, $K=k^2$ and $N=\ce{k/2}^2$. Then
+\[
+ \g(G_n)\le\Bigl\lfloor 2K-\frac{5K+9N}{1280}\Bigr\rfloor .
+\]
+\end{theorem}
+\begin{corollary}\label{false}
+\begin{enumerate}
+\item[(a)] For all $n\ge37$ we have $\g(G_n)\le2\ce{n/3}^2-2$. So the conjecture is false for every $n=3k\ge39$.
+\item[(b)] $\displaystyle\limsup_{n\to\infty}\frac{\g(G_n)}{n^2}\le\frac29\Bigl(1-\frac{29}{10240}\Bigr)<0.2216$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(a) For $k\ge13$ we have $5K+9N\ge5\cdot169+9\cdot49=1286>1280$. (If $n$ is not divisible by $3$, part (a) also follows from Section~\ref{sec:tool} alone, without Lemma~\ref{mono}.) (b) Use $N\ge K/4$ and $K=n^2/9+O(n)$.
+\end{proof}
+
+The thesis gives $\liminf\g(G_n)/n^2\ge\frac15$. It is not shown here that $\g(G_n)/n^2$ converges, so we speak of the lower and the upper limit.
+
+The conjecture was a natural one. The formula holds on every board with both sides divisible by $3$ that could be searched completely (Section~\ref{sec:values}). Our argument for the failure needs a board with at least $13\times13$ tiles of $3\times3$ cells, far beyond the boards that were searched. The thesis itself points to the way out. It suggests the discharging method for better strategies of Dominator, and remarks that this ``does mean hoping that Conjecture 5.2.1 is not true'' (p.~20). The proof in Section~\ref{sec:king} is a discharging argument.
+
+\section{A general upper bound}\label{sec:tool}
+\begin{theorem}\label{tool}
+Let $c_1,\dots,c_K$ be different vertices of $G$, and let $V(G)=V_1\cup\dots\cup V_K$ be a partition with $V_j\subseteq N[c_j]$ for all $j$. Put $\s=\sum_j2^{-|V_j|}$. Then
+\[
+ \g(G)\le\fl{2K-2\s}\qquad\text{and}\qquad\gs(G)\le\ce{2K-2\s}.
+\]
+\end{theorem}
+\begin{proof}
+Call the part $V_j$ \emph{used} once Dominator has played $c_j$. An unused part with $u$ undominated vertices has the weight $2^{-u}$. Let $\Phi$ be the sum of the weights of the unused parts, so $\Phi=\s$ at the start. Dominator always plays $c_j$ for an unused part of smallest weight. If the game is not over, there is an undominated vertex. It lies in an unused part, so the chosen part has $u\ge1$ and the move is legal.
+
+Let $w$ be the weight of the chosen part. The move takes $w$ away from $\Phi$, and it does not lower other weights. If the game goes on, Staller dominates a new vertex. It lies in an unused part. The weight of this part was at least $w$, and it is at least doubled. So \emph{$\Phi$ does not fall over a pair of moves (Dominator, Staller).}
+
+\emph{Dominator starts.} We have $\Phi\ge\s$ before each move of Dominator. Suppose that the game ends with the $i$-th move of Dominator. Before this move there are $K-i+1$ unused parts of weight at most $1$, and the chosen one has weight at most $\frac12$. So $\s\le K-i+\frac12$, and the number of moves is $2i-1\le2K-2\s$. Suppose that the game ends with the $i$-th move of Staller. Then the $K-i$ unused parts have weight $1$. So $\s\le K-i$, and the number of moves is $2i\le2K-2\s$.
+
+\emph{Staller starts.} The first move raises $\Phi$ above $\s$. So the same two cases give strict inequalities. If the game ends with the $i$-th move of Dominator, there are $2i<2K-2\s+1$ moves. If it ends with a move of Staller after $i\ge0$ moves of Dominator, there are $2i+1<2K-2\s+1$ moves. In both cases the number is at most $\ce{2K-2\s}$.
+\end{proof}
+
+\subsection*{Credit}
+A bound of this kind is not new. T.~Bakhodirkhodzhaev \cite{Bak} (Section~5, dated 16 December 2026) defines the mean value of such a game, shows that it is additive for disjoint sums, and compares a graph with the disjoint sum that arises when all neighbourhoods are cut along a partition of the vertices. A game on $r$ vertices that can be finished in one move has mean value at most $2-2^{1-r}$. For the total game on Sierpi\'nski graphs, with $U$ an upper bound for the sum of the mean values, the record concludes that there are at most $2\fl{U/2}+1$ or $2\ce{U/2}$ moves, if Dominator or Staller starts. The argument does not use the special graph. The step to all graphs is our deduction and is not stated in the record. For $\g(G)$ and $U=2K-2\s$ it gives
+\begin{equation}\label{mean}
+ \g(G)\le2\fl{K-\s}+1 ,
+\end{equation}
+which is the first bound of Theorem~\ref{tool}, or one more if the fractional part of $K-\s$ is less than $\frac12$. The record \cite{Bak} is about Sierpi\'nski graphs. It does not mention king graphs. But for $n=3k$ and tiles of $3\times3$ cells we have $\s=k^2/512$, and this is more than $1$ for $k\ge23$. So \eqref{mean} already disproves the conjecture for these $k$. This is our deduction too. We did not find the short proof and the rounding above there. The weights are those of Erd\H os and Selfridge \cite{ES}, which are in use for the Maker--Breaker domination game \cite{DGPR}.
+
+\subsection*{Stars}
+Let $G$ consist of $K$ disjoint stars with $q\ge1$ leaves each. The parts have $q+1$ vertices, but only the leaves count. Indeed, a star without undominated leaf is completely dominated, and every legal move of Staller in an unused star dominates a new leaf. So the proof works with $u$ as the number of undominated \emph{leaves}, and with $2^{-q}$ in place of $2^{-(q+1)}$:
+\begin{equation}\label{stars}
+ \g(G)\le\fl{2K(1-2^{-q})},\qquad\gs(G)\le\ce{2K(1-2^{-q})}.
+\end{equation}
+By exact computation there is equality in both for all $K\le14$ if $q\le4$, and for all $K\le12$ if $q=5$. We have not proved that \eqref{stars} is always an equality. Theorem~\ref{tool} as it stands, with $2^{-(q+1)}$, is weaker for stars and not sharp in general. For $q=4$ and $K\le14$ it gives the true value of $\g$ only for $K\le8$.
+
+\subsection*{The order of graphs with $\g=2\gamma-1$}
+\begin{corollary}\label{order}
+If $\g(G)=2\gamma(G)-1$, then $G$ has at least $\gamma(1+\log_2\gamma)$ vertices, where $\gamma=\gamma(G)$.
+\end{corollary}
+\begin{proof}
+Take the centres $c_1,\dots,c_\gamma$ from a smallest dominating set, and any partition as in Theorem~\ref{tool}. Then $\fl{2\gamma-2\s}\ge2\gamma-1$, so $\s\le\frac12$. If $G$ has $m$ vertices, then $\s\ge\gamma2^{-m/\gamma}$ by the inequality between arithmetic and geometric mean. So $2^{m/\gamma}\ge2\gamma$.
+\end{proof}
+This is close to best possible. Xu, Li and Klav\v zar \cite[Theorem~3.1]{XLK} show that $\g=2\gamma-1$ if $G$ is connected with at least three vertices, the vertices with pendant neighbours form a dominating set, and each of them has at least $\ce{\log_2\gamma}+1$ pendant neighbours. This gives examples with $\gamma(\ce{\log_2\gamma}+2)$ vertices for every $\gamma\ge2$ \cite[Corollary~3.2]{XLK}. That about $\log_2\gamma$ pendant vertices suffice was noted before by Kinnersley, West and Zamani \cite[Section~4]{KWZ}.
+
+\subsection*{What the tool gives for king graphs}
+Cut both sides of the board into intervals of length $3$, with one shorter interval if $n$ is not divisible by $3$. This gives $K=\ce{n/3}^2$ rectangular parts, each inside a closed neighbourhood.
+\begin{itemize}
+\item $n=3k$: all parts have $9$ cells and $\s=k^2/512$. For $k\ge17$ this is more than $\frac12$, and the conjecture fails for all $n=3k\ge51$.
+\item $n=3k-2$, $k\ge2$: one part has a single cell, so $\s>\frac12$. The bound $2\ce{n/3}^2-1$ is \emph{never} attained.
+\item $n=3k-1$: here $\s=\frac1{16}+\frac{2(k-1)}{64}+\frac{(k-1)^2}{512}$. This is $0.5019\ldots$ for $k=10$, so the bound is not attained for any $n=3k-1\ge29$.
+\end{itemize}
+
+\section{King graphs: proof of Theorem~\ref{main}}\label{sec:king}
+We gain a little on Theorem~\ref{tool}, because Staller cannot dominate single cells at will in the first part of the game.
+
+\subsection*{Reduction to $n=3k$}
+\begin{lemma}\label{mono}
+If $m\le n$, then $\g(G_m)\le\g(G_n)$.
+\end{lemma}
+\begin{proof}
+Let $B$ be the set of the cells $(x,y)$ with $x,y\le m$ in $G_n$, so $G_m$ is the graph on $B$. By the Continuation Principle \cite[Lemma~2.1]{KWZ} the game on $G_n$ does not become longer if all cells outside $B$ are dominated from the start. Dominator plays on $G_m$ and imagines this game, such that the following holds after each move: cells of $B$ that are dominated in the imagined game are dominated in the real one. A move of Staller on $G_m$ dominates a cell that is new in the real game, so also in the imagined one. Dominator copies it, and the property remains true. Let $(x,y)$ be the best answer in the imagined game. The real answer is $(\min(x,m),\min(y,m))$, which dominates at least the same cells of $B$. If it is not legal, Dominator plays any legal move. The property remains true. So the real game is over at the latest when the imagined game is over.
+\end{proof}
+The same proof works for $\gs$ and for rectangular boards. That a game on a smaller board can be compared with the large one by an imagined game is said, without details, in the thesis \cite[p.~20]{OdB}. By the lemma we may assume $n=3k$. For $k=1$ the game has one move, and the theorem holds. Let $k\ge2$.
+
+\subsection*{Tiles and weights}
+Cut the board into $K=k^2$ \emph{tiles} of $3\times3$ cells. A tile is \emph{used} once Dominator has played its centre. Then all its cells are dominated. We multiply the weights of Section~\ref{sec:tool} by $2^9$: an unused tile with $d$ dominated cells has the weight $2^d$, and $\Phi$ is the sum of these weights. At the start $\Phi=K$.
+
+\begin{lemma}\label{end}
+Suppose that $\Phi\ge P$ before some move of Dominator, that all earlier moves of Dominator were centres of unused tiles, and that from then on Dominator always plays the centre of an unused tile with the fewest dominated cells. Then the whole game has at most $\fl{2K-P/256}$ moves.
+\end{lemma}
+\begin{proof}
+As in the proof of Theorem~\ref{tool}, $\Phi$ does not fall over a pair of moves, and there are $K-i+1$ unused tiles before the $i$-th move of Dominator. If the $i$-th move of Dominator is the last move, then $P\le512(K-i)+256$. If the $i$-th move of Staller is the last move, then $P\le512(K-i)$.
+\end{proof}
+
+A tile in row $i$ and column $j$ of tiles has \emph{type} $T$, $P$, $Q$ or $E$ if $(i,j)$ is (odd, odd), (odd, even), (even, odd) or (even, even). There are $N$ tiles of type $T$. A tile is \emph{clean} if it is unused and none of its cells is dominated.
+
+\emph{Phase 1.} As long as there is a clean tile of type $T$, Dominator plays the centre of such a tile. This dominates cells of this tile only. A \emph{round} is a move of Dominator and the next move of Staller. After $r$ rounds, let $W$ be the sum of $2^d-1$ over the unused tiles, so
+\begin{equation}\label{phi}
+ \Phi=K-r+W .
+\end{equation}
+We say that a move \emph{hits} a tile if it dominates a new cell in it. Let $h$ be the number of unused tiles of type $T$ that have been hit.
+
+\begin{lemma}\label{count}
+After $r$ rounds of phase 1 we have $5W\ge14r+9h$.
+\end{lemma}
+
+\begin{figure}[ht]
+\centering
+\input{../figure/tiles.tikz}
+\caption{Left: a position on the $15\times15$ board after $r=3$ rounds, with $h=1$ and $W=80$. Right: a window around an inner point meets four tiles.}\label{fig}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{main} from Lemma~\ref{count}]
+Let phase 1 end after $r$ rounds, with Dominator to move and no clean tile of type $T$ left. Then every tile of type $T$ is used or was hit, so $r+h=N$. By \eqref{phi} and Lemma~\ref{count}
+\[
+ \Phi\ge K-r+\tfrac{14}5r+\tfrac95h=K+\tfrac95N .
+\]
+Now Dominator plays as in Lemma~\ref{end}, and $P=K+\frac95N$ gives the theorem. If the game ends during phase 1, Dominator has made at most $N$ moves, so there are at most $2N$ moves. For $k\ge2$ we have $N\le\frac14(k+1)^2\le\frac9{16}K$, so $2N\le2K-\frac78K$. This is less than the bound, because $5K+9N\le14K$.
+\end{proof}
+
+\subsection*{Windows}
+It remains to prove Lemma~\ref{count}. The cells dominated by a move form a \emph{window} of $3\times3$ cells, cut off at the edge of the board. A window of three rows lies in one row of tiles, or it meets two neighbouring rows of tiles in two lines and one line. A window that is cut off has two rows, and they lie in the same row of tiles. The same holds for columns. So we have the following.
+\begin{enumerate}
+\item[(W1)] A window with exactly one cell in a tile $X$ has full size. It lies around an inner point $v$ where four tiles meet: the tile $X$, the opposite tile $Y$, and two tiles between them. It has one cell in $X$, namely the one at $v$. It has $4$ cells in $Y$ and $2$ in each of the other two tiles (Figure~\ref{fig}, right). Its centre is the cell of $Y$ at $v$.
+\item[(W2)] A window that meets a tile $X$ in exactly two cells next to each other has $4$ cells in the tile on the other side of the side of $X$ that contains them.
+\end{enumerate}
+In both cases the $4$ cells form a \emph{block}, a $2\times2$ square in a corner of its tile. The centre of the window is the corner cell of the tile in this block. So a block determines its window, and the window belongs to one move only.
+
+\subsection*{Charges}
+Consider a position after $r$ rounds of phase 1. The tiles used so far were clean when Dominator took them, and a tile that was hit is not used in phase 1. So all new cells of all moves of Staller lie in tiles that are still unused. \emph{Assign} each move of Staller to one tile in which it dominates the largest number of new cells. For an unused tile let $d$ be the number of dominated cells and $m$ the number of moves assigned to it. Then $m\le d$. Its \emph{charge} is
+\[
+ 5(2^d-1)-14m-9\cdot[\text{the tile has type }T\text{ and }d\ge1].
+\]
+The sum of all charges is $5W-14r-9h$. We move charge between tiles until no charge is negative.
+
+\begin{center}
+\begin{tabular}{lcccccc}
+\toprule
+charge for & $d=1$ & $d=2$ & $d=3$ & $d=4$ & $d=5$ & $d\ge6$\\
+\midrule
+types $P,Q,E$ & $5-14m$ & $15-14m$ & $35-14m$ & $75-14m$ & $\ge85$ & $\ge231$\\
+type $T$ & $-4-14m$ & $6-14m$ & $26-14m$ & $66-14m$ & $\ge76$ & $\ge222$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+So a tile of type $P$, $Q$ or $E$ is \emph{poor} (has negative charge) only if $m=d\in\{1,2,3\}$, and then it lacks $9$, $13$ or $7$. A tile of type $T$ is poor only for $(d,m)=(1,0),(1,1),(2,1),(2,2),(3,2),(3,3)$, and lacks $4,18,8,22,2,16$. For a tile $X$ that was hit let $W_X$ be the first window that hit it. Before that $X$ was clean, so all cells of $W_X$ in $X$ were new.
+
+\medskip\noindent\emph{Step 1. Let $m=d\ge1$ in $X$. Then $W_X$ has exactly one cell in $X$, and it has at most one new cell in every tile.} Each of the $m$ assigned moves has at least one new cell in $X$. As $m=d$, there is no other move that hit $X$, and each of them has exactly one new cell there. This includes $W_X$. By the choice of the assignment, $W_X$ has no tile with more than one new cell.
+
+\medskip\noindent\emph{Step 2. Let $X$ be a poor tile of type $T$. Then $W_X$ has a block in a neighbour of $X$, which is of type $E$ if $W_X$ has one cell in $X$, and of type $P$ or $Q$ if it has two.} We have $d\le3$, and $W_X$ has at most $d$ cells in $X$. If it had three, then $d=3$ and no other move hit $X$, so $m\le1$, and $X$ is not poor. So $W_X$ has one or two cells in $X$. Use (W1) or (W2).
+
+\medskip\noindent\emph{The rules.} Let $X$ be a poor tile.
+\begin{enumerate}
+\item[1.] If $X$ has type $T$, it takes what it lacks from the tile of Step~2.
+\item[2.] If $X$ has type $E$, let $v$ be the point of (W1) for $W_X$, and $Y$ the opposite tile. It has type $T$. If $Y$ is unused, $X$ takes what it lacks from $Y$. If $Y$ is used, $X$ takes $7$ from each of the other two tiles at $v$, one of type $P$ and one of type $Q$.
+\item[3.] If $X$ has type $P$ or $Q$, then the opposite tile $Y$ of (W1) has type $Q$ or $P$. It takes $9$, $13$ or $14$ from $Y$ for $d=1$, $2$ or $3$.
+\end{enumerate}
+In phase 1 only tiles of type $T$ are used, so all payers are unused. A payment by rule~1, by rule~3 or by the first case of rule~2 is made \emph{through the block} of $W_X$ in the payer. So the payer has $d\ge4$, and it is not poor. The other payments are \emph{side payments}. Two of them give $14$, which is enough.
+
+\medskip\noindent\emph{Step 3. At most one payment is made through each block.} The block determines the window. A window meets at most one tile of type $T$, and it has exactly one cell in at most one tile. So at most two tiles can take through this block: a poor tile $X$ of type $P$, $Q$ or $E$, and a poor tile $X'$ of type $T$. Suppose that both do. The window is $W_X$, so it has at most one new cell in $X'$ by Step~1. It is also $W_{X'}$, so all its cells in $X'$ are new. Thus it has one cell in $X'$ and one cell in $X\ne X'$, a contradiction.
+
+\medskip\noindent\emph{Step 4. If a tile $Z$ with $d=4$ pays through a block, then $m\le3$ for $Z$.} Suppose that $m=4$. Let $X$ be the tile that takes. All four dominated cells of $Z$ are in the block of $W_X$. By Step~1 the first window $W_Z$ has exactly one cell in $Z$, and this is a corner cell of $Z$ at an inner point. It lies in the block, so it is the cell at the corner $v$ of the block. So $W_X$ and $W_Z$ are both windows around $v$, and each has a cell in all four tiles at $v$. They are different, since $W_X$ has $4$ cells in $Z$. If $W_Z$ came first, it covered the cell of $X$ at $v$ while $X$ was clean, and so it hit $X$ before $W_X$. If $W_X$ came first, it hit $Z$ before $W_Z$. Both are impossible.
+
+\medskip\noindent\emph{Step 5. Let $X$ take side payments, and let $Z$ be one of the two payers. Then the whole side of $Z$ next to the used tile $Y$ is dominated. So $Z$ has $d\ge3$.} Let $a,b,c$ be the cells of this side, beginning with the cell $a$ at $v$. Then $W_X$ covers $a$ and $b$, and not $c$. By Step~1 not both were new. Let $x$ be the cell of $X$ at $v$. It is a neighbour of $a$ in the direction $c,b,a,x$, and it was not dominated before $W_X$.
+
+If $a$ was old, a window before $W_X$ covered $a$ and not $x$. In the direction $c,b,a,x$ it ends with the line of $a$. The lines of $a$ and $b$ are not at the edge of the board, because $c$ and $x$ lie beyond them. So the window is not cut off in this direction, and it covers $c,b,a$. If $a$ was new, then $b$ was old. A window before $W_X$ covered $b$ and not $a$. It contains the line of $b$ and ends there, so it also contains the line of $c$, and it covers $c$. After $W_X$ all three cells are dominated.
+
+(No cell of $Z$ is dominated by Dominator in phase 1, because $Z$ is unused. So all these windows are moves of Staller.)
+
+\medskip\noindent\emph{Step 6. A tile makes at most two side payments. If it has $d=3$ and $m\ge2$, it makes at most one.} Each tile of type $E$ takes side payments at one point only. A tile $Z$ of type $P$ or $Q$ shares a side with at most two tiles of type $E$, which lie on opposite sides of $Z$. So there are at most two side payments. Suppose that $Z$ has $d=3$ and pays to $X$ and $X'$. By Step~5 the dominated cells of $Z$ are one whole side, with one end next to $X$ and the other next to $X'$. Suppose also $m\ge2$. Then $W_Z$ does not have all three cells. So it contains exactly one end of the side, say the one next to $X$, and it goes over the border of $Z$ and $X$. (Otherwise it would have three lines in $Z$.) So $W_Z$ covers the cell of $X$ at this end. This is the cell $x$ of Step~5, and it was not dominated before $W_X$. So $W_Z$ is not earlier than $W_X$. As $W_X$ has cells in $Z$, it is not earlier than $W_Z$. So $W_Z=W_X$. It has two cells in $Z$, and both were new. This contradicts Step~1 for $X$.
+
+\medskip\noindent\emph{Step 7. The balance.} Two blocks of one tile have together at least $6$ cells. So a tile with $d=4$ or $5$ pays through at most one block. A tile with $d\ge6$ has at most four blocks. We go through the types.
+\begin{itemize}
+\item \emph{Poor tiles of type $T$ and $E$} pay nothing, because a payer has $d\ge4$ or type $P$ or $Q$. They get at least what they lack.
+\item \emph{Type $E$, not poor.} Only tiles of type $T$ take from it, through blocks, at most $22$ each. For $d=4$ the charge is at least $75-42=33$ by Step~4, if it pays. For $d=5$ and $d\ge6$ we have $85\ge22$ and $231\ge4\cdot22$.
+\item \emph{Type $T$, not poor.} Only tiles of type $E$ take from it, through blocks, at most $13$ each. For $d=4$ the charge is at least $66-42=24$, if it pays. For $d=5$ and $d\ge6$ we have $76\ge13$ and $222\ge4\cdot13$.
+\item \emph{Types $P$ and $Q$, $d\le3$.} They pay nothing through blocks. For $d\le2$ they make no side payments by Step~5, and a poor tile gets what it lacks. For $d=3$ the charge is $35$, $21$, $7$ or $-7$ for $m=0,1,2,3$. For $m\le1$ it pays at most $14$. For $m=2$ it pays at most $7$ by Step~6. For $m=3$ it gets $14$ by rule~3 and pays at most $7$ by Step~6, and $-7+14-7=0$.
+\item \emph{Types $P$ and $Q$, $d\ge4$.} Through a block, a tile of type $Q$ or $P$ takes at most $14$. A tile of type $T$ takes at most $8$, because by Step~2 its first window has two cells in it, and then $(d,m)$ is $(2,1)$ or $(3,2)$. Side payments are at most $14$ together. For $d=4$ the charge is at least $33\ge14+14$ if there is a payment through a block, and at least $75-56=19\ge14$ if not. For $d=5$ and $d\ge6$ we have $85\ge28$ and $231\ge4\cdot14+14$.
+\end{itemize}
+So no charge is negative at the end, and Lemma~\ref{count} is proved.\qed
+
+\begin{remark}
+The lemma is tested, with each step of its proof, by a program that plays phase 1 with random, greedy and planning Stallers for $3\le k\le7$ and $12\le k\le16$. The least value of $5W-14r-9h$ that occurs is $1$. Our estimate does not reach $n=36$. For $k=12$ one would need $\Phi>256$, and there are lines of play with $\Phi=225$ at the end of phase 1.
+\end{remark}
+
+\section{Other graphs}\label{sec:other}
+A \emph{perfect code} is a set of vertices whose closed neighbourhoods partition the vertex set. If $G$ has one with $K$ elements, then $K=\gamma(G)$.
+\begin{proposition}
+Let $G$ have maximum degree $\Delta$ and a perfect code. If $\gamma(G)>2^\Delta$, then $\g(G)\le2\gamma(G)-2$.
+\end{proposition}
+\begin{proof}
+In Theorem~\ref{tool} all parts have at most $\Delta+1$ vertices, so $2\s\ge2K2^{-(\Delta+1)}>1$.
+\end{proof}
+\begin{itemize}
+\item \emph{King graphs on a torus with sides $3k$, $k\ge2$.} Here $K=k^2$ and $\Delta=8$. The bound $2k^2-1$ is not attained for $k\ge17$. For even $k\ge4$ the bound of Theorem~\ref{main} holds too, with $N=k^2/4$. Indeed, all windows have full size, so (W1) and (W2) hold. As $k$ is even, the types alternate around the torus, so tiles that share a side or are opposite at a point have the same types as on the board. As $k\ge4$, the four tiles at a point are different, and so are the two tiles of type $E$ that share a side with a tile of type $P$ or $Q$. Steps 1 to 7 use nothing else about the board. In Step~5 a window that covers $a$ and not $x$, or $b$ and not $a$, ends there as before, and no window is cut off. Lemma~\ref{end} and the proof of Theorem~\ref{main} from Lemma~\ref{count} do not change. As $k^2+\frac95\cdot\frac{k^2}4>256$ for $k\ge14$, the values $k=14$ and $k=16$ can be added.
+\item \emph{The grid on a torus with sides $5m$.} It has a perfect code with $5m^2$ elements, and $\Delta=4$. So $\g\le10m^2-2$ for all $m\ge2$.
+\item \emph{King graphs in dimension $D$ with sides $3k$.} There are $k^D$ tiles of $3^D$ cells, and Theorem~\ref{tool} gives $\g\le2k^D-2$ if $k^D>2^{3^D-1}$.
+\end{itemize}
+
+\section{Exact values and open questions}\label{sec:values}
+Table~\ref{tab} lists what is known for small boards. The values for $n\le9$ are those of the thesis, and our own program confirms them. For boards with both sides divisible by $3$ it finds that $2K-1$ is attained in all the cases below, where $K$ is the number of tiles.
+
+\begin{table}[ht]
+\begin{tabular}{lccccccccc}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9\\
+\midrule
+$\g(G_n)$ & 1 & 1 & 1 & 5 & 7 & 7 & 12 & 16 & 17\\
+$2\ce{n/3}^2-1$ & 1 & 1 & 1 & 7 & 7 & 7 & 17 & 17 & 17\\
+\bottomrule
+\end{tabular}
+\qquad
+\begin{tabular}{lc}
+\toprule
+board & $\g=2K-1$\\
+\midrule
+$3\times3b$, $2\le b\le10$ & $2b-1$\\
+$6\times9$, $6\times12$, $6\times15$ & $11$, $15$, $19$\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Exact values. No legal move is forbidden in the search. It skips moves that cannot be better than another one by the Continuation Principle.}\label{tab}
+\end{table}
+
+\emph{A warning about shortcuts.} It is tempting to let Dominator play only moves that lower the least number of kings needed for the rest of the board. With this restriction Staller reaches $2K-1=23$ moves on the $9\times12$ board. But the restriction can hurt Dominator in other graphs. Take three stars with three leaves each and one more vertex, joined to the three centres and to two leaves of each star. Then $\gamma=3$ and $\g=4$, but with the restriction the game has $5$ moves. We have no proof that the restriction is harmless for king graphs, so we do not list $9\times12$.
+
+\pagebreak[3]\medskip\noindent\emph{Open questions.} We do not know the answers to the following.\nopagebreak
+{\makeatletter\@beginparpenalty=10000\makeatother\begin{enumerate}
+\item What is $\g(G_{12})$? Is it $31$, as the conjecture says?
+\item What is the smallest $n=3k$ for which the conjecture fails? It is one of $12,15,\dots,36,39$. The formula holds for $n=3,6,9$ and fails for all $n=3k\ge39$. We do not know whether it can fail for some $n$ and hold for a larger one.
+\item Is there a lower bound better than $\frac15n^2-O(n)$? Does $\g(G_n)/n^2$ converge?
+\item Is the bound \eqref{stars} for stars always an equality?
+\end{enumerate}}
+
+\section*{Status, use of AI, prior work}
+\emph{Status.} The notes behind this paper were refereed twice, by separate AI sessions with their own programs. The first session found the failure for $n=3k\ge45$, with a weaker lemma ($W\ge2r$), and the second one checked it. Theorem~\ref{tool} with the present rounding and Lemma~\ref{count}, which gives $n=3k\ge39$, come from the second session. A third session wrote this paper. It proved both again step by step, with small simplifications, and tested the lemma with its own program. A fourth session then refereed the text of the paper and the parts that were new in the third session: Lemma~\ref{mono}, the case of $n$ not divisible by $3$ in Theorem~\ref{main} and Corollary~\ref{false}, the complete searches behind the right half of Table~\ref{tab} (the earlier programs used the shortcut of Section~\ref{sec:values}), and the example with $13$ vertices. It confirmed the example, the lemma on many games, and the values for $3\times3b$ with $b\le7$, $6\times9$ and $6\times12$ with its own programs. The values for $3\times24$, $3\times27$, $3\times30$ and $6\times15$ come from one program only. The corrections that it asked for were made afterwards, among them the hypothesis on earlier moves in Lemma~\ref{end} and the proof for the torus in Section~\ref{sec:other}. The corrected text has not been read again. Nothing is checked in Lean. No peer review, no human expert.
+
+\emph{Use of AI.} The proofs, the programs, the refereeing, the prior-work audit and the writing were done by Claude models (Anthropic).
+
+\emph{Prior work.} Searches of the web, DataCite, Zenodo and zbMATH on 23 December 2026 found nothing on the domination game on king graphs besides the thesis. Issues and pull requests on GitHub were searched by topic on the same day, and nothing on king graphs was found. Some searches gave no answer, and work under other terms can be missed. We read the article \cite{Bak}, but not its archive of proof material. We did not open the book of Bre\v sar, Henning, Klav\v zar and Rall \cite{BHKR}, the paper of Dorbec, Ko\v smrlj and Renault on unions of graphs \cite{DKR}, the paper \cite{ES}, which we cite from \cite{DGPR}, and most papers of Bujt\'as. They may contain parts of Section~\ref{sec:tool}.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Bak} T. Bakhodirkhodzhaev, \emph{Improved bounds for domination games on Sierpinski graphs}, Zenodo, version 1.0.2, 16 December 2026, \href{https://doi.org/10.5281/zenodo.25259032}{doi:10.5281/zenodo.25259032}.
+\bibitem{BHKR} B. Bre\v sar, M. A. Henning, S. Klav\v zar, D. F. Rall, \emph{Domination Games Played on Graphs}, Springer, 2021, \href{https://doi.org/10.1007/978-3-030-69087-8}{doi:10.1007/978-3-030-69087-8}. Not opened.
+\bibitem{BKR} B. Bre\v sar, S. Klav\v zar, D. F. Rall, \emph{Domination game and an imagination strategy}, SIAM J. Discrete Math. \textbf{24} (2010), 979--991, \href{https://doi.org/10.1137/100786800}{doi:10.1137/100786800}.
+\bibitem{DKR} P. Dorbec, G. Ko\v smrlj, G. Renault, \emph{The domination game played on unions of graphs}, Discrete Math. \textbf{338} (2015), 71--79. Not opened.
+\bibitem{DGPR} E. Duch\^ene, V. Gledel, A. Parreau, G. Renault, \emph{Maker--Breaker domination game}, \href{https://arxiv.org/abs/1807.09479}{arXiv:1807.09479}.
+\bibitem{ES} P. Erd\H os, J. L. Selfridge, \emph{On a combinatorial game}, J. Combinatorial Theory Ser. A \textbf{14} (1973), 298--301. Not opened.
+\bibitem{KWZ} W. B. Kinnersley, D. B. West, R. Zamani, \emph{Extremal problems for game domination number}, SIAM J. Discrete Math. \textbf{27} (2013), 2090--2107.
+\bibitem{OdB} J. Op de Beek, \emph{Domination Games on King Graphs}, bachelor's thesis, Delft University of Technology, August 2024, \url{https://repository.tudelft.nl/record/uuid:e1d616c0-4627-4def-85ce-27a6157c3335}.
+\bibitem{XLK} K. Xu, X. Li, S. Klav\v zar, \emph{On graphs with largest possible game domination number}, Discrete Math. \textbf{341} (2018).
+\end{thebibliography}
+\end{document}

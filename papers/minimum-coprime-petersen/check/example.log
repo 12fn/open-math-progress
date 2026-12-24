@@ -1,0 +1,9 @@
+GP(3,1): 6 points, smallest possible largest number 7, for example [1, 2, 3] [4, 5, 7]
+GP(4,1): 8 points, smallest possible largest number 8, for example [1, 2, 3, 4] [6, 5, 8, 7]
+GP(5,1): 10 points, smallest possible largest number 11, for example [1, 2, 3, 4, 5] [6, 7, 8, 9, 11]
+GP(5,2): 10 points, smallest possible largest number 11, for example [1, 2, 3, 4, 5] [6, 9, 7, 11, 8]
+GP(6,1): 12 points, smallest possible largest number 12, for example [1, 2, 3, 4, 5, 6] [8, 9, 10, 7, 12, 11]
+The drawn examples, with the numbers in the order v_0, v_1, ... and u_0, u_1, ...
+GP(3,1): largest number 7, all 9 links coprime
+GP(6,2): largest number 15, all 18 links coprime
+GP(9,3): largest number 21, all 27 links coprime

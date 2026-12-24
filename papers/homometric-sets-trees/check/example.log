@@ -1,0 +1,16 @@
+set 1 4 6 p q  distances 1 1 2 2 3 3 3 4 4 5
+   14:3, 16:5, 1p:4, 1q:4, 46:2, 4p:1, 4q:1, 6p:3, 6q:3, pq:2
+set 2 3 5 7 r  distances 1 1 2 2 3 3 3 4 4 5
+   23:1, 25:3, 27:5, 2r:4, 35:2, 37:4, 3r:3, 57:2, 5r:1, 7r:3
+one set is a copy of the other (some bijection keeps all distances): False
+order, trees, trees in which every largest pair consists of two sets that are not copies:
+2 1 0
+3 1 0
+4 2 0
+5 3 0
+6 6 0
+7 11 0
+8 23 0
+9 47 0
+10 106 8
+the example is one of them

@@ -1,0 +1,233 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\lev}[1]{(#1)}
+\newcommand{\bij}[2]{\{#1,#2\}}
+
+\title[Closed tours of the $k$-prince]{Closed tours of the $k$-prince on square boards of even side}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/prince-tours-even-boards}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{8pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+A $k$-prince is a chess piece that moves from a cell to any cell at distance exactly $k$, where the distance counts horizontal and vertical steps. We show that it has a closed tour on the $2n\times2n$ board if and only if $k$ is odd and $k\le2n-1$. This answers a question of L.~Mella (2024). The theorem is also proved in Lean~4. The tour is given explicitly. We first treat the board of side $k+1$, where the prince has the least freedom. Its cells are divided into levels, each level is covered by four zigzag paths, and the levels are nested in each other. Then we add frames of width $1$ around the board and join them to the tour by exchanging pairs of steps.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+G.~Chartrand and P.~Zhang \cite{CZ} introduced the \emph{$k$-prince}. L.~Mella \cite[p.~35]{Me} defines it as follows: ``if the $k$-prince is in the $(i,j)$-th cell of a chessboard, then it can move in the $(u,v)$-th cell if and only if $|i-u|+|j-v|=k$.'' A \emph{closed tour} visits every cell of the board exactly once and returns to its first cell with one more move. In graph terms it is a Hamiltonian cycle. Chartrand and Zhang asked for which $k$ there is a closed tour on the $8\times8$ board. By \cite{Me} they settled all cases except $k=7$, and Mella gave a tour for $k=7$. The paper \cite[p.~37]{Me} ends with a general question:
+\begin{quote}
+``\textbf{Open Problem.} Does there exist a closed $kP$'s tour over a $2n\times2n$ chessboard for every odd integer $k\le2n-1$?''
+\end{quote}
+Here $kP$ is short for $k$-prince. The answer is yes, and the range of $k$ cannot be extended.
+
+\begin{theorem}\label{main}
+Let $n,k\ge1$. The $k$-prince has a closed tour on the $2n\times2n$ board if and only if $k$ is odd and $k\le2n-1$.
+\end{theorem}
+
+\emph{Known before.} Mella \cite{Me} gives closed tours for $k=1$ and all $n$ (p.~36), for all odd $k\le2n-1$ if $n\le4$ (Proposition~1.2), and for all odd $k$ with $n\ge(k-1)(3k-2)$ (Theorem~1.3). The last result is taken there from Theorem~3 of N.~Kam\v cev's paper \cite{Ka} on generalised knights, which move $k-1$ steps in one direction and one step in the other. More cases follow from work on pieces with a single kind of move, which go $p$ steps in one direction and $q$ steps in the other. If $p+q=k$, then a tour of such a piece is a tour of the $k$-prince.
+\begin{itemize}
+\item The case $k=3$, $n\ge3$ is covered by the classical knight, as Mella remarks for the boards of side $6$ and $8$.
+\item \emph{All $n$ that are divisible by $k$.} N.~Beluhov \cite{Be} proved in 2017 that the piece has a closed tour on the board of side $2(p+q)$ if $p-q$ and $p+q$ are relatively prime (Willcocks's conjecture, Theorem~1), and on all boards whose two sides are multiples of $2(p+q)$ (Theorem~3). Take $p=k-1$ and $q=1$, and note that $\gcd(k-2,k)=1$ for odd $k$. According to Beluhov \cite[p.~4]{Be2} the board of side $2(p+q)$ was settled before for the pieces with $q=1$, by Dejter in 1988 and independently by Knuth in 1994.
+\item \emph{Large $n$.} If $p+q$ is odd and $p,q$ are positive and relatively prime, then the piece has a closed tour on all boards whose two sides are even and large enough \cite[Theorem~2]{Be2}. Sides of at least $5\max(p,q)^5$ are enough \cite[p.~26]{Be2}. As $\max(p,q)\ge(k+1)/2$, for the $k$-prince this gives at best the boards with $n\ge\frac5{64}(k+1)^5$. For $k\ge3$ these all satisfy Mella's condition $n\ge(k-1)(3k-2)$ as well.
+\end{itemize}
+So we know of no earlier answer for $n\ge5$ and odd $k$ with $5\le k\le2n-1$, if $n$ is not divisible by $k$ and $n<(k-1)(3k-2)$. For every odd $k\ge5$ there are such $n$, for example $n=k+1$. Other papers on such pieces may settle some of these cases, but none with $n<k$: by a theorem of Knuth, quoted in \cite[p.~4]{Be}, such a piece has no closed tour on a square board of side less than $2(p+q)$.
+
+\begin{figure}[ht]
+\centering\input{../figure/tour6.tikz}
+\caption{The tour of Section~\ref{sec:tight} for $k=5$ on the $6\times6$ board. Left: the order of the cells. Right: the steps. Steps along a side of the board lie on top of each other.}\label{fig:six}
+\end{figure}
+
+\emph{Notation.} The cells are the pairs $(x,y)$ with $0\le x,y\le2n-1$, where $x$ counts to the right and $y$ upwards. The \emph{distance} of two cells is $d\bigl((x,y),(u,v)\bigr)=|x-u|+|y-v|$. A \emph{step} is a pair of cells at distance $k$. Rotations of the board keep distances.
+
+\emph{Why no other $k$ is possible.} If $k$ is even, then every step keeps the parity of $x+y$, so the prince never reaches the cells of the other colour. The cell $(n-1,n-1)$ has distance at most $2n$ from every cell. So for $k>2n$ no step starts there. The number $k=2n$ is even. This leaves the odd $k\le2n-1$.
+
+\emph{The case $k=1$} is classical. Go along the row $y=0$ from $(0,0)$ to $(2n-1,0)$. Then run up and down through the columns $2n-1,2n-2,\dots,0$, using only the rows $1,\dots,2n-1$. The number of columns is even, so the last column is run downwards. The path ends at $(0,1)$, next to $(0,0)$.
+
+From now on let $k\ge3$ be odd. Section~\ref{sec:tight} treats the smallest possible board, of side $k+1$. Section~\ref{sec:frames} enlarges it.
+
+\section{The board of side \texorpdfstring{$k+1$}{k+1}}\label{sec:tight}
+Let $n\ge2$ and $k=2n-1$. Let $r(x,y)=(k-y,x)$ be the quarter turn of the board, so $r^4=1$. For $j$ modulo $4$ and $0\le c\le n-1$ let
+\begin{align*}
+ a^j_i\lev c&=r^j(i,\;c-i) &&(0\le i\le c),\\
+ b^j_i\lev c&=r^j(n+i,\;n+c-1-i) &&(0\le i\le c-1).
+\end{align*}
+We call $c$ the \emph{level} of these cells. Level $0$ consists of the four corners $a^j_0\lev0$ and has no cells $b$. Level $c$ has $4(2c+1)$ cells. The cells $a^0_i\lev c$ lie on a diagonal near the lower left corner, the cells $b^0_i\lev c$ on a diagonal in the upper right quarter, near the centre of the board (Figure~\ref{fig:levels}).
+
+\begin{figure}[ht]
+\centering\input{../figure/levels.tikz}
+\caption{The board of side $8$, $k=7$. Left: the level of each cell. The number $c$ stands for a cell $a^j_i(c)$, and $c'$ for a cell $b^j_i(c)$. Right: the four zigzag paths of level $2$, $P^0$ thick, $P^1$ dashed, $P^2$ dotted, $P^3$ thin. Full points are cells $a^j_i(2)$, open points are cells $b^j_i(2)$.}\label{fig:levels}
+\end{figure}
+
+\begin{lemma}\label{cells}
+The cells $a^j_i\lev c$ and $b^j_i\lev c$ are pairwise different and fill the board.
+\end{lemma}
+\begin{proof}
+The cells $a^0$ are the cells of the lower left quarter with $x+y\le n-1$. Write the cells of the upper right quarter as $(n+s,n+t)$ with $0\le s,t\le n-1$. The cells $b^0$ are those with $s+t\le n-2$. The cells $a^2=r^2(a^0)$ are those with $(k-n-s)+(k-n-t)\le n-1$. Since $k-n=n-1$, this says $s+t\ge n-1$. So the upper right quarter is the disjoint union of all $a^2$ and all $b^0$, and within each of the two families different indices $(c,i)$ give different cells. The rotations by $r,r^2,r^3$ give the same for the other quarters.
+\end{proof}
+
+\begin{lemma}\label{steps}
+The following pairs of cells are steps.
+\begin{enumerate}
+\item[(1)] $a^j_i\lev c,\ b^j_i\lev c$\quad and\quad $b^j_i\lev c,\ a^j_{i+1}\lev c$,\quad for $0\le i\le c-1$.
+\item[(2)] $a^j_0\lev c,\ a^{j+1}_0\lev c$\quad and\quad $a^j_c\lev c,\ a^{j+1}_c\lev c$.
+\item[(3)] $a^{j-1}_0\lev{c-1},\ b^j_{c-1}\lev c$,\quad for $1\le c\le n-1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+It is enough to take one value of $j$.
+
+(1) Let $j=0$. The cells $(i,c-i)$ and $(n+i,n+c-1-i)$ differ by $n$ and $n-1$. The cells $(n+i,n+c-1-i)$ and $(i+1,c-i-1)$ differ by $n-1$ and $n$. The sum is $2n-1=k$.
+
+(2) Let $j=0$. The cells $(0,c)$ and $r(0,c)=(k-c,0)$ have distance $(k-c)+c=k$. The cells $(c,0)$ and $r(c,0)=(k,c)$ also have distance $(k-c)+c=k$.
+
+(3) Let $j=1$. Then $a^0_0\lev{c-1}=(0,c-1)$, and $b^1_{c-1}\lev c=r(n+c-1,n)=(k-n,n+c-1)=(n-1,n+c-1)$. The distance is $(n-1)+n=k$.
+\end{proof}
+
+For each $j$ and $c$ let $P^j\lev c$ be the path
+\[
+ a^j_0\lev c,\ b^j_0\lev c,\ a^j_1\lev c,\ b^j_1\lev c,\ \dots,\ b^j_{c-1}\lev c,\ a^j_c\lev c .
+\]
+Its steps are those of (1). By Lemma~\ref{cells} the four paths $P^0\lev c,\dots,P^3\lev c$ together contain each cell of level $c$ exactly once. We now join the paths of one level, and put the levels into each other.
+
+\begin{proposition}\label{levels}
+For $0\le c\le n-1$ there is a path $H\lev c$ from $a^0_0\lev c$ to $a^1_0\lev c$ that contains each cell of the levels $0,1,\dots,c$ exactly once.
+\end{proposition}
+\begin{proof}
+For $c=0$ let $H\lev0$ be $a^0_0,\ a^3_0,\ a^2_0,\ a^1_0$, all of level $0$. These are steps of type (2).
+
+Let $c\ge1$, and let $H\lev{c-1}$ be given. We leave out the argument $(c)$ for cells of level $c$. Consider two paths in level $c$:
+\begin{align*}
+ S_1:\quad& \underbrace{a^0_0,\,b^0_0,\,\dots,\,a^0_c}_{P^0},\ \ a^1_c,\ \ a^2_c,\ \ \underbrace{a^3_c,\,b^3_{c-1},\,\dots,\,a^3_0}_{P^3\text{ backwards}},\ \ \underbrace{a^2_0,\,b^2_0,\,\dots,\,b^2_{c-1}}_{P^2\text{ without }a^2_c};\\
+ S_2:\quad& \underbrace{b^1_{c-1},\,a^1_{c-1},\,\dots,\,b^1_0,\,a^1_0}_{P^1\text{ without }a^1_c\text{, backwards}} .
+\end{align*}
+The steps $a^0_c,a^1_c$ and $a^1_c,a^2_c$ and $a^2_c,a^3_c$ and $a^3_0,a^2_0$ between the parts are of type (2). $S_1$ contains the cells of $P^0$ and $P^3$, the cells of $P^2$ (with $a^2_c$ at an earlier place) and the cell $a^1_c$. $S_2$ contains the other cells of $P^1$. So each cell of level $c$ is in exactly one of the two paths, and it occurs there once.
+
+By (3) with $j=2$, the last cell $b^2_{c-1}$ of $S_1$ makes a step with $a^1_0\lev{c-1}$. By (3) with $j=1$, the first cell $b^1_{c-1}$ of $S_2$ makes a step with $a^0_0\lev{c-1}$. These two cells of level $c-1$ are the last and the first cell of $H\lev{c-1}$. So
+\[
+ H\lev c:\quad S_1,\quad H\lev{c-1}\text{ backwards},\quad S_2
+\]
+is a path. It starts at $a^0_0\lev c$, ends at $a^1_0\lev c$, and contains each cell of the levels $0,\dots,c$ exactly once.
+\end{proof}
+
+\begin{proposition}\label{tight}
+Let $n\ge2$ and $k=2n-1$. The $k$-prince has a closed tour on the board of side $k+1=2n$ that contains the step $\bij{(0,n-1)}{(n,0)}$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{cells} the path $H\lev{n-1}$ contains every cell of the board exactly once. Its ends are $a^0_0\lev{n-1}=(0,n-1)$ and $a^1_0\lev{n-1}=r(0,n-1)=(k-n+1,0)=(n,0)$. By (2) they form a step, which closes the tour.
+\end{proof}
+
+\emph{Example.} Let $n=2$ and $k=3$. Then $H\lev0$ is $(0,0),(0,3),(3,3),(3,0)$. In level $1$ we have
+\[
+ S_1:\ (0,1),(2,2),(1,0),(3,1),(2,3),(0,2),(2,1),(1,3),(3,2),(1,1)\qquad\text{and}\qquad S_2:\ (1,2),(2,0) .
+\]
+The closed tour is $S_1$, $H\lev0$ backwards, $S_2$. If we start at $(0,0)$ and go along $H\lev0$, the order of the cells is
+\begin{center}\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{|r|r|r|r|}\hline
+% table 4 x 4
+2 & 7 & 10 & 3 \\\hline
+9 & 16 & 13 & 6 \\\hline
+14 & 5 & 8 & 11 \\\hline
+1 & 12 & 15 & 4 \\\hline
+% end of table
+\end{tabular}
+\end{center}
+
+\section{Adding frames}\label{sec:frames}
+Let $k\ge3$ be odd, and let $m\ge k$ be odd. Let $B(m)$ be the board $\{0,\dots,m\}^2$ of side $m+1$. Its inner board is $\{1,\dots,m-1\}^2$, a copy of $B(m-2)$. The \emph{frame} $F(m)$ is the set of the $4m$ cells at the boundary of $B(m)$. We number them $p=0,1,\dots,4m-1$ anticlockwise, starting with $(0,0)$, and count $p$ modulo $4m$. The corners have the numbers $0,m,2m,3m$.
+
+\begin{lemma}\label{frame}
+The cells $p$ and $p+k$ of $F(m)$ form a step. The steps from $p$ to $p+k$, for all $p$, divide the frame into $g=\gcd(k,m)$ disjoint cycles, which are the classes of $p$ modulo $g$. Each cycle has $4m/g\ge4$ cells.
+\end{lemma}
+\begin{proof}
+Go from $p$ to $p+k$ along the boundary. The cells passed on the way, without the two ends, are the $k-1<m$ cells $p+1,\dots,p+k-1$. Among fewer than $m$ consecutive numbers at most one is a multiple of $m$. So there is at most one corner strictly between the ends. Hence the way consists of one straight piece or of two pieces at a right angle, and the distance of its ends is its length $k$. (This includes $k=m$. For example, if $p$ is a corner, then $p+m$ is the next corner, and there is none between them.) Adding $k$ modulo $4m$ has $\gcd(k,4m)$ cycles, namely the classes modulo this number, and $\gcd(k,4m)=\gcd(k,m)$ because $k$ is odd. Finally $g\le m$.
+\end{proof}
+We call these steps the \emph{frame steps} of $F(m)$, and the cycles the \emph{frame cycles}. If $k<m$, there are two kinds of frame steps. A \emph{side step} has both cells on one side of the frame. A \emph{corner step} has one corner strictly between its cells. The corner steps at the lower left and at the upper right corner are
+\begin{equation}\label{corner}
+ \bij{(i,0)}{(0,k-i)}\qquad\text{and}\qquad\bij{(m-i,m)}{(m,m-k+i)}\qquad(1\le i\le k-1) .
+\end{equation}
+The first one consists of the numbers $i$ and $i-k$. For $k=m$ the pairs \eqref{corner} are frame steps too, and we call them corner steps as well. The half turn $(x,y)\mapsto(m-x,m-y)$ of $B(m)$ maps the two families to each other.
+
+\begin{lemma}[switch]\label{switch}
+Let $C$ and $C'$ be disjoint cycles in a graph, $uv$ an edge of $C$ and $u'v'$ an edge of $C'$. Let $uu'$ and $vv'$ be edges of the graph. If we remove $uv$ and $u'v'$ and add $uu'$ and $vv'$, we get one cycle through all vertices of $C$ and $C'$. It contains all other edges of $C$ and $C'$.
+\end{lemma}
+\begin{proof}
+Without $uv$ and $u'v'$ the cycles become a path from $u$ to $v$ and a path from $v'$ to $u'$. The new edges $vv'$ and $u'u$ join them to a cycle.
+\end{proof}
+
+Let $m\ge k+2$. We use two kinds of switches between the frame $F(m)$ and a tour of the inner board (Figure~\ref{fig:frame}). In both, $uv$ is a frame step of $F(m)$, and $u'v'$ is a frame step of the inner frame $F(m-2)$, moved by $(1,1)$.
+
+\smallskip
+\noindent$(Q_i)$, for $1\le i\le k-1$:\quad $u=(i,0)$, $v=(0,k-i)$, $u'=(1,k-i+1)$, $v'=(i+1,1)$.\\
+Here $uv$ is the corner step number $i$ of $F(m)$ at the lower left, and $u'v'$ is the corner step number $i$ of the inner frame at the lower left, with $v'$ in the place of $u$ and $u'$ in the place of $v$. The new pairs are steps, because
+\[
+ d(u,u')=(i-1)+(k-i+1)=k,\qquad d(v,v')=(i+1)+(k-i-1)=k .
+\]
+
+\noindent$(R)$, if $k$ divides $m$:\quad $u=(0,0)$, $v=(k,0)$, $u'=(k-1,1)$, $v'=(2k-1,1)$.\\
+As $m$ is odd and $m>k$, we have $m\ge3k$. So $2k-1\le m-1$, and $u'v'$ is a side step of the inner frame. Its cells are both on the lower side. The pair $uv$ is a side step of $F(m)$. Moreover $d(u,u')=d(v,v')=(k-1)+1=k$.
+
+\begin{figure}[ht]
+\centering\input{../figure/frame.tikz}
+\caption{The inner board is grey, and only one step $u'v'$ of its tour is shown. A switch removes the two dashed steps and adds the two thick ones. Left: $k=5$, $m=7$, where the frame is a single cycle, with the switch $(Q_3)$. Right: $k=3$, $m=9$, where the frame consists of three cycles, with the switch $(R)$. Side steps are drawn as arcs.}\label{fig:frame}
+\end{figure}
+
+\begin{proposition}\label{grow}
+For every odd $m\ge k+2$ the $k$-prince has a closed tour $T(m)$ on $B(m)$ with these two properties:
+\begin{enumerate}
+\item[(i)] $T(m)$ contains all corner steps of $F(m)$ at the upper right corner.
+\item[(ii)] If $k$ does not divide $m$, then $T(m)$ contains all side steps of $F(m)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We use induction on $m$.
+
+\emph{The case $m=k+2$.} The inner board has side $k+1$. Let $n=(k+1)/2$. We take the tour of Proposition~\ref{tight} on the inner board. In the coordinates of $B(m)$ it contains the step $\bij{(1,n)}{(n+1,1)}$. Since $k-n+1=n$, this is the step $u'v'$ of $(Q_n)$. Here $1\le n\le k-1$ because $k\ge3$. Since $\gcd(k,k+2)=\gcd(k,2)=1$, the frame is a single frame cycle, and it contains the step $uv$. By Lemma~\ref{switch} the switch $(Q_n)$ gives a closed tour of $B(k+2)$. The only frame step that is missing in it is a corner step at the lower left. So (i) and (ii) hold.
+
+\emph{The case $m\ge k+4$.} Let $T'$ be the image of $T(m-2)$ under the half turn, as a tour of the inner board. By (i) and \eqref{corner}, $T'$ contains all corner steps of the inner frame at the lower left. By (ii), if $k$ does not divide $m-2$, then $T'$ contains all side steps of the inner frame. Let $g=\gcd(k,m)$.
+
+If $g<k$, the frame cycles of $F(m)$ are the classes of $p=1,\dots,g$, and $g\le k-1$. Apply $(Q_1),\dots,(Q_g)$ one after the other. The step $uv$ of $(Q_i)$ belongs to the class of $i$.
+
+If $g=k$, the frame cycles are the classes of $p=1,\dots,k-1$ and the class of $0$. Apply $(Q_1),\dots,(Q_{k-1})$ and then $(R)$, whose step $uv$ belongs to the class of $0$. For $(R)$ we need that $T'$ contains $u'v'$, which is a side step of the inner frame. This is true by (ii): if $k$ divided $m-2$ and $m$, it would divide $2$, against $k\ge3$.
+
+In both cases each switch joins one new frame cycle to the cycle that we already have, which starts as $T'$. The steps $u'v'$ used are different steps of $T'$, so none of them has been removed before its turn. The step $uv$ lies in a frame cycle that has not been used before. By Lemma~\ref{switch} we end with one cycle through all cells of $B(m)$, that is, a closed tour $T(m)$. The frame steps of $F(m)$ that it does not contain are corner steps at the lower left and, only if $k$ divides $m$, the side step $\bij{(0,0)}{(k,0)}$. By \eqref{corner} a corner step at the upper right is not among them: its two cells lie on the upper and on the right side, and neither has a coordinate $0$, since $k-1<m$. So (i) and (ii) hold.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Section~\ref{sec:intro} shows that $k$ must be odd and at most $2n-1$, and it treats $k=1$. Let $3\le k\le2n-1$ be odd. If $2n=k+1$, use Proposition~\ref{tight}. If $2n\ge k+3$, use Proposition~\ref{grow} with $m=2n-1$.
+\end{proof}
+
+\emph{What is not treated.} A board with two odd sides and more than one cell has no closed tour for any $k$: for even $k$ the prince stays on one colour, and for odd $k$ the colours alternate, but their numbers differ by one. For boards $m\times n$ with $m\ne n$ and $mn$ even we claim nothing. The frame steps and the switches $(Q_i)$ make sense there too, but one would need a replacement for Section~\ref{sec:tight}.
+
+\section{Programs, earlier work and status}\label{sec:status}
+\emph{Programs.} The proof is by hand and uses no computer. \file{tour.py} prints the tour for given $n$ and $k$. It follows Sections~\ref{sec:tight} and \ref{sec:frames}. \file{check/run.sh} takes a few seconds. It builds the tours for all even sides up to $60$ and all odd $k$ below the side ($465$ cases). A separate program, which shares no code with the first, checks that every cell occurs once and that every step has length $k$. It also tests the two properties of Proposition~\ref{grow}, Lemmas~\ref{cells}, \ref{steps} and \ref{frame}, and the table above. The tests are repeated with planted errors, which they have to notice. These are tests, not proofs.
+
+\emph{Earlier work.} The prince and the question for the $8\times8$ board are due to Chartrand and Zhang \cite{CZ}, the general question, the case $k=7$ and the results quoted in Section~\ref{sec:intro} to Mella \cite{Me}. A public collection of Google DeepMind \cite{DM} contains a version of Mella's paper in Lean~4. It proves the results of the paper and states the general question as an open problem (\texttt{princesTourOpenProblem}). Tours of pieces with a single kind of move have a literature of their own. What they give for the prince is listed in Section~\ref{sec:intro}. Of \cite{CZ} we have read only the part on tours (p.~57). Of \cite{Be} and \cite{Be2} we have read the introductions, the statements, and the parts on larger boards and on the bound, in version~2 on arXiv, but we have not checked the proofs. The paper \cite{Ka} is cited from \cite{Me}, and the works of Dejter and Knuth from Beluhov's papers. On 23 December 2026 zbMATH, DataCite and the web were searched twice, with few queries, and no answer to the question was found. Crossref could not be searched on that day, arXiv was not searched systematically, and we have no list of papers that cite \cite{Me}. We do not claim to be the first.
+
+\emph{Status.} The notes behind this paper were read line by line by a second AI session. When the paper was written, every step was proved again from the beginning. No step failed. One sentence of the notes, on which frame steps may be missing in $T(m)$, was not precise enough; properties (i) and (ii) of Proposition~\ref{grow} replace it. The paper was then refereed by another AI session. It proved every statement again and tested the tours for all even sides up to $40$ with programs written from the text alone. It found no error in the proofs. It asked for a correction in the account of earlier work, which has been made. Theorem~\ref{main} has also been proved in Lean~4 with Mathlib, with the three standard axioms only and with a slightly different induction in place of Proposition~\ref{grow} (folder \texttt{lean}). There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the search for earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{Be} N. Beluhov, \emph{A proof of Willcocks's conjecture}, preprint, 2017, \href{https://arxiv.org/abs/1708.05810}{arXiv:1708.05810v2}.
+\bibitem{Be2} N. Beluhov, \emph{Leaper tours}, Adv. Comb. (2022), Paper No.~4, \href{https://arxiv.org/abs/2104.13017}{arXiv:2104.13017v2}.
+\bibitem{CZ} G. Chartrand, P. Zhang, \emph{A chessboard problem and irregular domination}, Bull. Inst. Combin. Appl. \textbf{98} (2023), 43--59.
+\bibitem{DM} Google DeepMind, a version of \cite{Me} in Lean~4, folder \file{arxiv/2307.16868} of \href{https://github.com/google-deepmind/formal-papers-2023}{\texttt{github.com/google-deepmind/formal-papers-2023}}.
+\bibitem{Ka} N. Kam\v cev, \emph{Generalised knight's tours}, Electron. J. Combin. \textbf{21}(1) (2014), P1.31. Not read here.
+\bibitem{Me} L. Mella, \emph{A solution to the 7-prince's tour problem}, Bull. Inst. Combin. Appl. \textbf{101} (2024), 35--38, \href{https://arxiv.org/abs/2307.16868}{arXiv:2307.16868}.
+\end{thebibliography}
+\end{document}

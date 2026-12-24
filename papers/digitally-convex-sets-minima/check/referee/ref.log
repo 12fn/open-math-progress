@@ -1,0 +1,304 @@
+## table
+t1 n=6 dx=3 dw=5 xw1 xy1 xz1 yz0 wz1 wy1 base=10 result=20 required=24 matches,fails conj
+t2 n=5 dx=4 dw=2 xw1 xy1 xz1 yz1 wz1 wy0 base=8 result=16 required=20 matches,fails conj
+t3 n=10 dx=5 dw=2 xw1 xy1 xz1 yz1 wz1 wy0 base=42 result=86 required=88 matches,fails conj
+t4 n=8 dx=5 dw=2 xw1 xy1 xz1 yz1 wz1 wy0 base=22 result=46 required=48 matches,fails conj
+t5 n=6 dx=5 dw=2 xw1 xy1 xz1 yz0 wz0 wy0 base=16 result=30 required=36 matches,fails conj
+t5 n=8 dx=4 dw=2 xw1 xy1 xz1 yz1 wz1 wy0 base=28 result=58 required=60 matches,fails conj
+t6 n=5 dx=4 dw=2 xw1 xy1 xz1 yz1 wz0 wy1 base=16 result=24 required=36 matches,fails conj
+t6 n=10 dx=5 dw=2 xw1 xy1 xz1 yz1 wz1 wy0 base=66 result=134 required=136 matches,fails conj
+t7 n=10 dx=5 dw=3 xw1 xy1 xz1 yz0 wz0 wy0 base=66 result=134 required=136 matches,fails conj
+## arms 5 14
+arms k=1 lists=55 bad=0
+arms k=2 lists=101 bad=0
+arms k=3 lists=120 bad=0
+arms k=4 lists=112 bad=0
+arms k=5 lists=89 bad=0
+## kempe 6
+kempe n<=1 colourings=1 clique-hyp=1 bad=0
+kempe n<=2 colourings=3 clique-hyp=3 bad=0
+kempe n<=3 colourings=8 clique-hyp=8 bad=0
+kempe n<=4 colourings=35 clique-hyp=35 bad=0
+kempe n<=5 colourings=327 clique-hyp=327 bad=0
+kempe n<=6 colourings=6650 clique-hyp=5810 bad=0
+## ktree 1 14
+k=1 n=2 l=1 p=0 types=1 bound=2 min=2 minimisers=1 spider=2 isKtree=1 OK
+k=1 n=3 l=1 p=1 types=1 bound=4 min=4 minimisers=1 spider=4 isKtree=1 OK
+k=1 n=4 l=2 p=0 types=2 bound=6 min=6 minimisers=1 spider=6 isKtree=1 OK
+k=1 n=5 l=2 p=1 types=3 bound=10 min=10 minimisers=2 spider=10 isKtree=1 OK
+k=1 n=6 l=3 p=0 types=6 bound=14 min=14 minimisers=1 spider=14 isKtree=1 OK
+k=1 n=7 l=3 p=1 types=11 bound=22 min=22 minimisers=2 spider=22 isKtree=1 OK
+k=1 n=8 l=4 p=0 types=23 bound=30 min=30 minimisers=1 spider=30 isKtree=1 OK
+k=1 n=9 l=4 p=1 types=47 bound=46 min=46 minimisers=2 spider=46 isKtree=1 OK
+k=1 n=10 l=5 p=0 types=106 bound=62 min=62 minimisers=1 spider=62 isKtree=1 OK
+k=1 n=11 l=5 p=1 types=235 bound=94 min=94 minimisers=2 spider=94 isKtree=1 OK
+k=1 n=12 l=6 p=0 types=551 bound=126 min=126 minimisers=1 spider=126 isKtree=1 OK
+k=1 n=13 l=6 p=1 types=1301 bound=190 min=190 minimisers=2 spider=190 isKtree=1 OK
+k=1 n=14 l=7 p=0 types=3159 bound=254 min=254 minimisers=1 spider=254 isKtree=1 OK
+## ktree 2 12
+k=2 n=3 l=1 p=0 types=1 bound=2 min=2 minimisers=1 spider=2 isKtree=1 OK
+k=2 n=4 l=1 p=1 types=1 bound=4 min=4 minimisers=1 spider=4 isKtree=1 OK
+k=2 n=5 l=1 p=2 types=2 bound=6 min=6 minimisers=1 spider=6 isKtree=1 OK
+k=2 n=6 l=2 p=0 types=5 bound=8 min=8 minimisers=2 spider=8 isKtree=1 OK
+k=2 n=7 l=2 p=1 types=12 bound=12 min=12 minimisers=5 spider=12 isKtree=1 OK
+k=2 n=8 l=2 p=2 types=39 bound=16 min=16 minimisers=6 spider=16 isKtree=1 OK
+k=2 n=9 l=3 p=0 types=136 bound=20 min=20 minimisers=3 spider=20 isKtree=1 OK
+k=2 n=10 l=3 p=1 types=529 bound=28 min=28 minimisers=5 spider=28 isKtree=1 OK
+k=2 n=11 l=3 p=2 types=2171 bound=36 min=36 minimisers=5 spider=36 isKtree=1 OK
+k=2 n=12 l=4 p=0 types=9368 bound=44 min=44 minimisers=2 spider=44 isKtree=1 OK
+## ktree 3 11
+k=3 n=4 l=1 p=0 types=1 bound=2 min=2 minimisers=1 spider=2 isKtree=1 OK
+k=3 n=5 l=1 p=1 types=1 bound=4 min=4 minimisers=1 spider=4 isKtree=1 OK
+k=3 n=6 l=1 p=2 types=2 bound=6 min=6 minimisers=1 spider=6 isKtree=1 OK
+k=3 n=7 l=1 p=3 types=5 bound=8 min=8 minimisers=2 spider=8 isKtree=1 OK
+k=3 n=8 l=2 p=0 types=15 bound=10 min=10 minimisers=2 spider=10 isKtree=1 OK
+k=3 n=9 l=2 p=1 types=58 bound=14 min=14 minimisers=12 spider=14 isKtree=1 OK
+k=3 n=10 l=2 p=2 types=275 bound=18 min=18 minimisers=26 spider=18 isKtree=1 OK
+k=3 n=11 l=2 p=3 types=1505 bound=22 min=22 minimisers=23 spider=22 isKtree=1 OK
+## ktree 4 11
+k=4 n=5 l=1 p=0 types=1 bound=2 min=2 minimisers=1 spider=2 isKtree=1 OK
+k=4 n=6 l=1 p=1 types=1 bound=4 min=4 minimisers=1 spider=4 isKtree=1 OK
+k=4 n=7 l=1 p=2 types=2 bound=6 min=6 minimisers=1 spider=6 isKtree=1 OK
+k=4 n=8 l=1 p=3 types=5 bound=8 min=8 minimisers=2 spider=8 isKtree=1 OK
+k=4 n=9 l=1 p=4 types=15 bound=10 min=10 minimisers=2 spider=10 isKtree=1 OK
+k=4 n=10 l=2 p=0 types=64 bound=12 min=12 minimisers=3 spider=12 isKtree=1 OK
+k=4 n=11 l=2 p=1 types=331 bound=16 min=16 minimisers=23 spider=16 isKtree=1 OK
+## ktree 5 11
+k=5 n=6 l=1 p=0 types=1 bound=2 min=2 minimisers=1 spider=2 isKtree=1 OK
+k=5 n=7 l=1 p=1 types=1 bound=4 min=4 minimisers=1 spider=4 isKtree=1 OK
+k=5 n=8 l=1 p=2 types=2 bound=6 min=6 minimisers=1 spider=6 isKtree=1 OK
+k=5 n=9 l=1 p=3 types=5 bound=8 min=8 minimisers=2 spider=8 isKtree=1 OK
+k=5 n=10 l=1 p=4 types=15 bound=10 min=10 minimisers=2 spider=10 isKtree=1 OK
+k=5 n=11 l=1 p=5 types=64 bound=12 min=12 minimisers=3 spider=12 isKtree=1 OK
+## block 12 11
+connected n=1 types=1
+connected n=2 types=1
+connected n=3 types=2
+connected n=4 types=4
+connected n=5 types=9
+connected n=6 types=22
+connected n=7 types=59
+connected n=8 types=165
+connected n=9 types=496
+connected n=10 types=1540
+connected n=11 types=4960
+connected n=12 types=16390
+connected: b types min f(b) equality shape
+1 12 2 2 12 12
+2 30 4 4 30 30
+3 136 6 6 25 25
+4 472 10 10 90 90
+5 1376 14 14 50 50
+6 3019 22 22 66 66
+7 5023 30 30 25 25
+8 5918 46 46 24 24
+9 4782 62 62 7 7
+10 2330 94 94 5 5
+11 551 126 126 1 1
+disconnected up to n=11 types=6814
+2 30 4 4 30 30
+3 111 8 6 0 0
+4 339 12 10 0 0
+5 774 20 14 0 0
+6 1359 28 22 0 0
+7 1713 44 30 0 0
+8 1494 60 46 0 0
+9 792 92 62 0 0
+10 201 124 94 0 0
+11 1 2048 126 0 0
+bad=0
+## local 10
+base n=4 3.12deg2    pat(yz,wz,wy)=000 tests=4 fails=0 minexcess=4
+base n=4 3.12deg3    pat(yz,wz,wy)=011 tests=4 fails=0 minexcess=4
+base n=5 3.12deg2    pat(yz,wz,wy)=000 tests=10 fails=0 minexcess=4
+base n=5 3.12deg3    pat(yz,wz,wy)=011 tests=4 fails=0 minexcess=4
+base n=5 3.13G7      pat(yz,wz,wy)=010 tests=2 fails=0 minexcess=4
+base n=5 3.13G7      pat(yz,wz,wy)=110 tests=16 fails=12 minexcess=0
+base n=5 3.13G7'     pat(yz,wz,wy)=010 tests=2 fails=0 minexcess=6
+base n=5 3.13G7'     pat(yz,wz,wy)=110 tests=16 fails=0 minexcess=4
+base n=5 3.13G7''    pat(yz,wz,wy)=010 tests=2 fails=0 minexcess=14
+base n=5 3.13G7''    pat(yz,wz,wy)=110 tests=16 fails=0 minexcess=6
+base n=5 3.14G8      pat(yz,wz,wy)=000 tests=12 fails=0 minexcess=6
+base n=5 3.14G8      pat(yz,wz,wy)=001 tests=4 fails=0 minexcess=12
+base n=5 3.14G8      pat(yz,wz,wy)=010 tests=4 fails=0 minexcess=12
+base n=5 3.14G8      pat(yz,wz,wy)=011 tests=20 fails=0 minexcess=6
+base n=5 3.14G8      pat(yz,wz,wy)=100 tests=4 fails=0 minexcess=12
+base n=5 3.14G8      pat(yz,wz,wy)=101 tests=20 fails=0 minexcess=6
+base n=5 3.14G8      pat(yz,wz,wy)=110 tests=20 fails=0 minexcess=6
+base n=5 3.14G8'fig  pat(yz,wz,wy)=000 tests=12 fails=0 minexcess=4
+base n=5 3.14G8'fig  pat(yz,wz,wy)=001 tests=4 fails=0 minexcess=6
+base n=5 3.14G8'fig  pat(yz,wz,wy)=010 tests=4 fails=0 minexcess=6
+base n=5 3.14G8'fig  pat(yz,wz,wy)=011 tests=20 fails=0 minexcess=4
+base n=5 3.14G8'fig  pat(yz,wz,wy)=100 tests=4 fails=0 minexcess=6
+base n=5 3.14G8'fig  pat(yz,wz,wy)=101 tests=20 fails=12 minexcess=-8
+base n=5 3.14G8'fig  pat(yz,wz,wy)=110 tests=20 fails=0 minexcess=4
+base n=5 3.14G8'txt  pat(yz,wz,wy)=000 tests=12 fails=0 minexcess=8
+base n=5 3.14G8'txt  pat(yz,wz,wy)=001 tests=4 fails=0 minexcess=10
+base n=5 3.14G8'txt  pat(yz,wz,wy)=010 tests=4 fails=0 minexcess=10
+base n=5 3.14G8'txt  pat(yz,wz,wy)=011 tests=20 fails=0 minexcess=8
+base n=5 3.14G8'txt  pat(yz,wz,wy)=100 tests=4 fails=0 minexcess=4
+base n=5 3.14G8'txt  pat(yz,wz,wy)=101 tests=20 fails=0 minexcess=4
+base n=5 3.14G8'txt  pat(yz,wz,wy)=110 tests=20 fails=0 minexcess=4
+base n=6 3.12deg2    pat(yz,wz,wy)=000 tests=28 fails=0 minexcess=6
+base n=6 3.12deg3    pat(yz,wz,wy)=011 tests=12 fails=4 minexcess=0
+base n=6 3.13G7      pat(yz,wz,wy)=010 tests=16 fails=4 minexcess=0
+base n=6 3.13G7      pat(yz,wz,wy)=110 tests=48 fails=28 minexcess=-8
+base n=6 3.13G7'     pat(yz,wz,wy)=010 tests=16 fails=0 minexcess=6
+base n=6 3.13G7'     pat(yz,wz,wy)=110 tests=48 fails=0 minexcess=4
+base n=6 3.13G7''    pat(yz,wz,wy)=010 tests=16 fails=0 minexcess=14
+base n=6 3.13G7''    pat(yz,wz,wy)=110 tests=48 fails=0 minexcess=6
+base n=6 3.14G8      pat(yz,wz,wy)=000 tests=72 fails=48 minexcess=-2
+base n=6 3.14G8      pat(yz,wz,wy)=001 tests=40 fails=0 minexcess=12
+base n=6 3.14G8      pat(yz,wz,wy)=010 tests=40 fails=0 minexcess=12
+base n=6 3.14G8      pat(yz,wz,wy)=011 tests=76 fails=0 minexcess=4
+base n=6 3.14G8      pat(yz,wz,wy)=100 tests=40 fails=0 minexcess=12
+base n=6 3.14G8      pat(yz,wz,wy)=101 tests=76 fails=0 minexcess=4
+base n=6 3.14G8      pat(yz,wz,wy)=110 tests=76 fails=0 minexcess=4
+base n=6 3.14G8'fig  pat(yz,wz,wy)=000 tests=72 fails=52 minexcess=-4
+base n=6 3.14G8'fig  pat(yz,wz,wy)=001 tests=40 fails=10 minexcess=2
+base n=6 3.14G8'fig  pat(yz,wz,wy)=010 tests=40 fails=0 minexcess=6
+base n=6 3.14G8'fig  pat(yz,wz,wy)=011 tests=76 fails=0 minexcess=4
+base n=6 3.14G8'fig  pat(yz,wz,wy)=100 tests=40 fails=10 minexcess=2
+base n=6 3.14G8'fig  pat(yz,wz,wy)=101 tests=76 fails=36 minexcess=-24
+base n=6 3.14G8'fig  pat(yz,wz,wy)=110 tests=76 fails=0 minexcess=4
+base n=6 3.14G8'txt  pat(yz,wz,wy)=000 tests=72 fails=0 minexcess=8
+base n=6 3.14G8'txt  pat(yz,wz,wy)=001 tests=40 fails=0 minexcess=10
+base n=6 3.14G8'txt  pat(yz,wz,wy)=010 tests=40 fails=0 minexcess=10
+base n=6 3.14G8'txt  pat(yz,wz,wy)=011 tests=76 fails=0 minexcess=8
+base n=6 3.14G8'txt  pat(yz,wz,wy)=100 tests=40 fails=0 minexcess=4
+base n=6 3.14G8'txt  pat(yz,wz,wy)=101 tests=76 fails=0 minexcess=4
+base n=6 3.14G8'txt  pat(yz,wz,wy)=110 tests=76 fails=0 minexcess=4
+base n=7 3.12deg2    pat(yz,wz,wy)=000 tests=76 fails=0 minexcess=8
+base n=7 3.12deg3    pat(yz,wz,wy)=011 tests=36 fails=8 minexcess=-4
+base n=7 3.13G7      pat(yz,wz,wy)=010 tests=66 fails=31 minexcess=-8
+base n=7 3.13G7      pat(yz,wz,wy)=110 tests=142 fails=73 minexcess=-24
+base n=7 3.13G7'     pat(yz,wz,wy)=010 tests=66 fails=0 minexcess=6
+base n=7 3.13G7'     pat(yz,wz,wy)=110 tests=142 fails=0 minexcess=4
+base n=7 3.13G7''    pat(yz,wz,wy)=010 tests=66 fails=0 minexcess=14
+base n=7 3.13G7''    pat(yz,wz,wy)=110 tests=142 fails=0 minexcess=6
+base n=7 3.14G8      pat(yz,wz,wy)=000 tests=408 fails=132 minexcess=-18
+base n=7 3.14G8      pat(yz,wz,wy)=001 tests=188 fails=0 minexcess=14
+base n=7 3.14G8      pat(yz,wz,wy)=010 tests=188 fails=0 minexcess=14
+base n=7 3.14G8      pat(yz,wz,wy)=011 tests=256 fails=0 minexcess=4
+base n=7 3.14G8      pat(yz,wz,wy)=100 tests=188 fails=0 minexcess=14
+base n=7 3.14G8      pat(yz,wz,wy)=101 tests=256 fails=0 minexcess=4
+base n=7 3.14G8      pat(yz,wz,wy)=110 tests=256 fails=0 minexcess=4
+base n=7 3.14G8'fig  pat(yz,wz,wy)=000 tests=408 fails=164 minexcess=-20
+base n=7 3.14G8'fig  pat(yz,wz,wy)=001 tests=188 fails=35 minexcess=-10
+base n=7 3.14G8'fig  pat(yz,wz,wy)=010 tests=188 fails=0 minexcess=6
+base n=7 3.14G8'fig  pat(yz,wz,wy)=011 tests=256 fails=0 minexcess=4
+base n=7 3.14G8'fig  pat(yz,wz,wy)=100 tests=188 fails=35 minexcess=-10
+base n=7 3.14G8'fig  pat(yz,wz,wy)=101 tests=256 fails=96 minexcess=-56
+base n=7 3.14G8'fig  pat(yz,wz,wy)=110 tests=256 fails=0 minexcess=4
+base n=7 3.14G8'txt  pat(yz,wz,wy)=000 tests=408 fails=0 minexcess=8
+base n=7 3.14G8'txt  pat(yz,wz,wy)=001 tests=188 fails=0 minexcess=10
+base n=7 3.14G8'txt  pat(yz,wz,wy)=010 tests=188 fails=0 minexcess=8
+base n=7 3.14G8'txt  pat(yz,wz,wy)=011 tests=256 fails=0 minexcess=8
+base n=7 3.14G8'txt  pat(yz,wz,wy)=100 tests=188 fails=0 minexcess=4
+base n=7 3.14G8'txt  pat(yz,wz,wy)=101 tests=256 fails=0 minexcess=4
+base n=7 3.14G8'txt  pat(yz,wz,wy)=110 tests=256 fails=0 minexcess=4
+base n=8 3.12deg2    pat(yz,wz,wy)=000 tests=270 fails=0 minexcess=10
+base n=8 3.12deg3    pat(yz,wz,wy)=011 tests=136 fails=20 minexcess=-12
+base n=8 3.13G7      pat(yz,wz,wy)=010 tests=314 fails=148 minexcess=-24
+base n=8 3.13G7      pat(yz,wz,wy)=110 tests=484 fails=218 minexcess=-56
+base n=8 3.13G7'     pat(yz,wz,wy)=010 tests=314 fails=0 minexcess=6
+base n=8 3.13G7'     pat(yz,wz,wy)=110 tests=484 fails=0 minexcess=4
+base n=8 3.13G7''    pat(yz,wz,wy)=010 tests=314 fails=0 minexcess=14
+base n=8 3.13G7''    pat(yz,wz,wy)=110 tests=484 fails=3 minexcess=2
+base n=8 3.14G8      pat(yz,wz,wy)=000 tests=2052 fails=402 minexcess=-50
+base n=8 3.14G8      pat(yz,wz,wy)=001 tests=1012 fails=0 minexcess=14
+base n=8 3.14G8      pat(yz,wz,wy)=010 tests=1012 fails=0 minexcess=14
+base n=8 3.14G8      pat(yz,wz,wy)=011 tests=1016 fails=4 minexcess=0
+base n=8 3.14G8      pat(yz,wz,wy)=100 tests=1012 fails=0 minexcess=14
+base n=8 3.14G8      pat(yz,wz,wy)=101 tests=1016 fails=4 minexcess=0
+base n=8 3.14G8      pat(yz,wz,wy)=110 tests=1016 fails=4 minexcess=0
+base n=8 3.14G8'fig  pat(yz,wz,wy)=000 tests=2052 fails=688 minexcess=-52
+base n=8 3.14G8'fig  pat(yz,wz,wy)=001 tests=1012 fails=188 minexcess=-38
+base n=8 3.14G8'fig  pat(yz,wz,wy)=010 tests=1012 fails=0 minexcess=6
+base n=8 3.14G8'fig  pat(yz,wz,wy)=011 tests=1016 fails=0 minexcess=4
+base n=8 3.14G8'fig  pat(yz,wz,wy)=100 tests=1012 fails=188 minexcess=-38
+base n=8 3.14G8'fig  pat(yz,wz,wy)=101 tests=1016 fails=334 minexcess=-120
+base n=8 3.14G8'fig  pat(yz,wz,wy)=110 tests=1016 fails=0 minexcess=4
+base n=8 3.14G8'txt  pat(yz,wz,wy)=000 tests=2052 fails=0 minexcess=6
+base n=8 3.14G8'txt  pat(yz,wz,wy)=001 tests=1012 fails=0 minexcess=10
+base n=8 3.14G8'txt  pat(yz,wz,wy)=010 tests=1012 fails=0 minexcess=8
+base n=8 3.14G8'txt  pat(yz,wz,wy)=011 tests=1016 fails=0 minexcess=6
+base n=8 3.14G8'txt  pat(yz,wz,wy)=100 tests=1012 fails=0 minexcess=4
+base n=8 3.14G8'txt  pat(yz,wz,wy)=101 tests=1016 fails=0 minexcess=4
+base n=8 3.14G8'txt  pat(yz,wz,wy)=110 tests=1016 fails=0 minexcess=4
+base n=9 3.12deg2    pat(yz,wz,wy)=000 tests=1042 fails=0 minexcess=12
+base n=9 3.12deg3    pat(yz,wz,wy)=011 tests=526 fails=55 minexcess=-28
+base n=9 3.13G7      pat(yz,wz,wy)=010 tests=1453 fails=682 minexcess=-56
+base n=9 3.13G7      pat(yz,wz,wy)=110 tests=1848 fails=757 minexcess=-120
+base n=9 3.13G7'     pat(yz,wz,wy)=010 tests=1453 fails=0 minexcess=6
+base n=9 3.13G7'     pat(yz,wz,wy)=110 tests=1848 fails=0 minexcess=4
+base n=9 3.13G7''    pat(yz,wz,wy)=010 tests=1453 fails=0 minexcess=10
+base n=9 3.13G7''    pat(yz,wz,wy)=110 tests=1848 fails=27 minexcess=-6
+base n=9 3.14G8      pat(yz,wz,wy)=000 tests=10788 fails=1476 minexcess=-114
+base n=9 3.14G8      pat(yz,wz,wy)=001 tests=5068 fails=0 minexcess=10
+base n=9 3.14G8      pat(yz,wz,wy)=010 tests=5068 fails=0 minexcess=10
+base n=9 3.14G8      pat(yz,wz,wy)=011 tests=4248 fails=30 minexcess=-4
+base n=9 3.14G8      pat(yz,wz,wy)=100 tests=5068 fails=0 minexcess=10
+base n=9 3.14G8      pat(yz,wz,wy)=101 tests=4248 fails=30 minexcess=-4
+base n=9 3.14G8      pat(yz,wz,wy)=110 tests=4248 fails=30 minexcess=-4
+base n=9 3.14G8'fig  pat(yz,wz,wy)=000 tests=10788 fails=2884 minexcess=-116
+base n=9 3.14G8'fig  pat(yz,wz,wy)=001 tests=5068 fails=839 minexcess=-94
+base n=9 3.14G8'fig  pat(yz,wz,wy)=010 tests=5068 fails=0 minexcess=6
+base n=9 3.14G8'fig  pat(yz,wz,wy)=011 tests=4248 fails=0 minexcess=4
+base n=9 3.14G8'fig  pat(yz,wz,wy)=100 tests=5068 fails=839 minexcess=-94
+base n=9 3.14G8'fig  pat(yz,wz,wy)=101 tests=4248 fails=1226 minexcess=-248
+base n=9 3.14G8'fig  pat(yz,wz,wy)=110 tests=4248 fails=0 minexcess=4
+base n=9 3.14G8'txt  pat(yz,wz,wy)=000 tests=10788 fails=0 minexcess=6
+base n=9 3.14G8'txt  pat(yz,wz,wy)=001 tests=5068 fails=0 minexcess=10
+base n=9 3.14G8'txt  pat(yz,wz,wy)=010 tests=5068 fails=0 minexcess=8
+base n=9 3.14G8'txt  pat(yz,wz,wy)=011 tests=4248 fails=0 minexcess=6
+base n=9 3.14G8'txt  pat(yz,wz,wy)=100 tests=5068 fails=0 minexcess=4
+base n=9 3.14G8'txt  pat(yz,wz,wy)=101 tests=4248 fails=0 minexcess=4
+base n=9 3.14G8'txt  pat(yz,wz,wy)=110 tests=4248 fails=0 minexcess=4
+base n=10 3.12deg2    pat(yz,wz,wy)=000 tests=4430 fails=0 minexcess=18
+base n=10 3.12deg3    pat(yz,wz,wy)=011 tests=2262 fails=208 minexcess=-60
+base n=10 3.13G7      pat(yz,wz,wy)=010 tests=6976 fails=3177 minexcess=-120
+base n=10 3.13G7      pat(yz,wz,wy)=110 tests=7728 fails=3006 minexcess=-248
+base n=10 3.13G7'     pat(yz,wz,wy)=010 tests=6976 fails=0 minexcess=6
+base n=10 3.13G7'     pat(yz,wz,wy)=110 tests=7728 fails=1 minexcess=2
+base n=10 3.13G7''    pat(yz,wz,wy)=010 tests=6976 fails=1 minexcess=2
+base n=10 3.13G7''    pat(yz,wz,wy)=110 tests=7728 fails=128 minexcess=-22
+base n=10 3.14G8      pat(yz,wz,wy)=000 tests=57588 fails=6354 minexcess=-242
+base n=10 3.14G8      pat(yz,wz,wy)=001 tests=26148 fails=2 minexcess=2
+base n=10 3.14G8      pat(yz,wz,wy)=010 tests=26148 fails=2 minexcess=2
+base n=10 3.14G8      pat(yz,wz,wy)=011 tests=19148 fails=152 minexcess=-12
+base n=10 3.14G8      pat(yz,wz,wy)=100 tests=26148 fails=2 minexcess=2
+base n=10 3.14G8      pat(yz,wz,wy)=101 tests=19148 fails=152 minexcess=-12
+base n=10 3.14G8      pat(yz,wz,wy)=110 tests=19148 fails=152 minexcess=-12
+base n=10 3.14G8'fig  pat(yz,wz,wy)=000 tests=57588 fails=13562 minexcess=-244
+base n=10 3.14G8'fig  pat(yz,wz,wy)=001 tests=26148 fails=4073 minexcess=-214
+base n=10 3.14G8'fig  pat(yz,wz,wy)=010 tests=26148 fails=0 minexcess=6
+base n=10 3.14G8'fig  pat(yz,wz,wy)=011 tests=19148 fails=1 minexcess=2
+base n=10 3.14G8'fig  pat(yz,wz,wy)=100 tests=26148 fails=4073 minexcess=-214
+base n=10 3.14G8'fig  pat(yz,wz,wy)=101 tests=19148 fails=5040 minexcess=-504
+base n=10 3.14G8'fig  pat(yz,wz,wy)=110 tests=19148 fails=1 minexcess=2
+base n=10 3.14G8'txt  pat(yz,wz,wy)=000 tests=57588 fails=2 minexcess=2
+base n=10 3.14G8'txt  pat(yz,wz,wy)=001 tests=26148 fails=0 minexcess=10
+base n=10 3.14G8'txt  pat(yz,wz,wy)=010 tests=26148 fails=0 minexcess=8
+base n=10 3.14G8'txt  pat(yz,wz,wy)=011 tests=19148 fails=1 minexcess=2
+base n=10 3.14G8'txt  pat(yz,wz,wy)=100 tests=26148 fails=0 minexcess=4
+base n=10 3.14G8'txt  pat(yz,wz,wy)=101 tests=19148 fails=0 minexcess=4
+base n=10 3.14G8'txt  pat(yz,wz,wy)=110 tests=19148 fails=0 minexcess=4
+## text 12
+text n=5 yz=0 tests=22 fails=0 minexcess=8
+text n=5 yz=1 tests=26 fails=0 minexcess=4
+text n=6 yz=0 tests=96 fails=0 minexcess=8
+text n=6 yz=1 tests=92 fails=0 minexcess=4
+text n=7 yz=0 tests=350 fails=0 minexcess=8
+text n=7 yz=1 tests=284 fails=0 minexcess=4
+text n=8 yz=0 tests=1522 fails=0 minexcess=6
+text n=8 yz=1 tests=1134 fails=0 minexcess=4
+text n=9 yz=0 tests=6782 fails=0 minexcess=6
+text n=9 yz=1 tests=4670 fails=0 minexcess=4
+witness yz=0 x8 y7 z3 base66 result134 masks 529 546 580 776 657 802 836 912 1000 1023
+text n=10 yz=0 tests=32222 fails=1 minexcess=2
+text n=10 yz=1 tests=20962 fails=0 minexcess=4
+text n=11 yz=0 tests=0 fails=0 minexcess=999
+text n=11 yz=1 tests=97404 fails=0 minexcess=4
+text n=12 yz=0 tests=0 fails=0 minexcess=999
+text n=12 yz=1 tests=469342 fails=0 minexcess=4

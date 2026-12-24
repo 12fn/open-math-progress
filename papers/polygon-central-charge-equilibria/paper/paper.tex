@@ -1,0 +1,418 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=0.95in,vmargin=0.8in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\poch}[2]{(#1)_{#2}}
+\newcommand{\rc}{r_{\mathrm c}}
+\newcommand{\eps}{\varepsilon}
+
+\title[A central charge in a regular polygon]{All equilibria of a regular polygon of equal charges\\ with a charge at the centre}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/polygon-central-charge-equilibria}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}\setlength{\intextsep}{8pt plus 2pt minus 2pt}\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\begin{abstract}
+Put unit charges at the corners of a regular $n$-gon and a charge $q$ of either sign at its centre, with the potential $\sum 1/d^{2\beta}$, $\beta>0$. We find the number and the type of all equilibria, in the plane of the polygon and in space, for every $n\ge3$, every $\beta>0$ and every real $q$. In the plane there are $n$ or $3n$ of them, apart from $q=0$ and two critical charges $q_+>0$ and $-q_-<-n$. There are $3n$ for $0<q<q_+$ and for $-q_-<q<-n$. In space there are two more, on the axis, exactly for $-n<q<0$, and none is stable. Both critical charges belong to the same radius $\rc$ and its inverse $1/\rc$. The reason is that one bracket governs the radial force inside and outside the circle, and the main step is that this bracket changes its sign only once, for all $n$ and $\beta$. For the square with $\beta=1$ the critical charges are $(3\sqrt3-5)/2$ and $-(3\sqrt3+5)/2$. We also describe $q_\pm$ for small and large $\beta$ and for large $n$. For the square with $q\ge0$ the count in the plane and the sharp threshold $q_+$ were public before. The proofs are by hand.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+Let $n\ge3$, let $a_j=\bigl(\cos\frac{2\pi j}n,\sin\frac{2\pi j}n\bigr)$ for $0\le j<n$, and for $\beta>0$ and real $q$ put
+\[
+ V_q(x)=U(x)+\frac q{|x|^{2\beta}},\qquad\quad U(x)=\sum_{j=0}^{n-1}\frac1{|x-a_j|^{2\beta}} .
+\]
+An \emph{equilibrium} is a point, different from all charges, where the gradient of $V_q$ is zero. Electric charges have $\beta=\frac12$. How many equilibria are there, and of which type?
+
+\subsection*{What was known} For $q=0$ the answer in the plane is $n+1$: the centre and one saddle towards each side \cite{P1}. That problem goes back to Bilogliadov \cite{Bil}. For $q\ne0$ the closest work that we found is a public analysis in the repository Foundation-0/math0 \cite{FM}, opened on 19 December 2026. It treats unit charges at the points $\pm e_1,\dots,\pm e_d$ of $\mathbb R^d$ with a central charge $q\ge0$. All equilibria lie on the $3^d-1$ symmetry rays. For $2\beta>d-2$ it proves that each ray through a charge has exactly one equilibrium for every $q>0$, and that on every other ray the required central charge, as a function of the radius, rises from $0$ to a single maximum and then falls. Below the smallest of these maxima the total number is $2(3^d-1-d)$, and the types are given. For $d=2$ this is the square, the condition holds for every $\beta>0$, the number is $12=3n$, and the maximum is our $q_+$. So for the square with $q\ge0$ in the plane the count, the types and the sharp threshold are contained in \cite{FM}. For three equal charges it finds, for every $\beta>0$, one value $q>0$ at which the three local minima have equal second derivatives in all directions, and uses this to construct configurations with many minima. It gives no count of all equilibria and no threshold for three charges. Full credit for all this goes to that project, and we do not count anything about the square with $q\ge0$ in the plane as new. \emph{What we add} is the classification for all $n$, both signs and every size of $q$, with the two sharp thresholds ($q_+$ for $n\ne4$, and $q_-$ for all $n$) and their common radius, the equilibria in space, and the behaviour of the thresholds. Section~\ref{sec:prior} compares this with other work, in particular with the ring problem of celestial mechanics, which has a different equation.
+
+\subsection*{The plane} A \emph{side ray} goes from the centre through a side midpoint, a \emph{corner ray} through a corner. On a side ray, at distance $r$ from the centre, let $z_j=\cos\frac{(2j+1)\pi}n$ be the projections of the corners to the ray and $d_j=1+r^2-2rz_j$ the squared distances. Define
+\begin{equation}\label{QE}
+ Q(r)=r^{2\beta+1}\sum_j\frac{z_j-r}{d_j^{\beta+1}},\qquad E(r)=\sum_j\frac{1-rz_j}{d_j^{\beta+1}} .
+\end{equation}
+
+\begin{theorem}\label{plane}
+Let $n\ge3$ and $\beta>0$.\nopagebreak
+\begin{enumerate}
+\item[(a)] There is a radius $\rc$ with $0<\rc<\cos\frac\pi n$ such that both $Q$ and $E$ increase strictly on $(0,\rc]$ and decrease strictly on $[\rc,1]$. Put $q_+=Q(\rc)$ and $q_-=E(\rc)$. Then $q_+>0$ and $q_->n$.
+\item[(b)] For every real $q$ the number and the types of the equilibria in the plane are those of Table~\ref{tab:count}.
+\item[(c)] For $q\ne0$ they lie on corner rays and side rays as follows, where all rays of one kind carry the same number of points at the same distances from the centre.
+\begin{itemize}
+\item Each corner ray has exactly one equilibrium if $q>0$, with $r<1$, or if $q<-n$, with $r>1$. It has none if $-n\le q<0$.
+\item Each side ray has none if $q>q_+$ or $q<-q_-$, and exactly one if $-n\le q<0$, with $\rc<r<1/\rc$.
+\item For $0<q<q_+$ each side ray has exactly two, with $r_1<\rc<r_2<\cos\frac\pi n$. For $-q_-<q<-n$ it has exactly two, with $\rc<r_1<1/\rc<r_2$. For $q=q_+$ and $q=-q_-$ it has exactly one, at $r=\rc$ and at $r=1/\rc$.
+\end{itemize}
+\item[(d)] The points on corner rays are nondegenerate saddles. A point on a side ray is a nondegenerate saddle if $\rc<r<1/\rc$, and a nondegenerate local minimum if $r<\rc$ or $r>1/\rc$. At $r=\rc$ and $r=1/\rc$ there is a fold: a minimum and a saddle meet there and disappear.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}l@{\qquad}c@{\qquad}l@{}}
+\toprule
+central charge&equilibria in the plane&types in the plane\\
+\midrule
+$q>q_+$&$n$&$n$ saddles\\
+$q=q_+$&$2n$&$n$ saddles, $n$ fold points\\
+$0<q<q_+$&$3n$&$2n$ saddles, $n$ local minima\\
+$q=0$&$n+1$&$n$ saddles, $1$ local minimum (the centre)\\
+$-n\le q<0$&$n$&$n$ saddles\\
+$-q_-<q<-n$&$3n$&$2n$ saddles, $n$ local minima\\
+$q=-q_-$&$2n$&$n$ saddles, $n$ fold points\\
+$q<-q_-$&$n$&$n$ saddles\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The complete count in the plane, for all $n\ge3$ and $\beta>0$.}\label{tab:count}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.98]
+\input{../figure/balance.tikz}
+\end{tikzpicture}
+\caption{The square with $\beta=1$, where $q_+\approx0.098$ and $q_-\approx5.098$. Black dots are unit charges, the grey dot is the charge $q$, crosses are saddles, open circles are local minima. The last picture is drawn at a smaller scale.}\label{fig:balance}
+\end{figure}
+
+An expert would call much of this routine: the inversion that exchanges the inside and the outside of the circle, the corner rays, the axis, and the instability in space. The content is that a certain bracket changes its sign exactly once on $(0,1)$, for \emph{every} $n$ and $\beta$. This makes the thresholds sharp and gives them a common radius. For the square the single change of sign for $r<1$ is already in \cite{FM}, with a different proof by power series and Descartes' rule of signs.
+
+\subsection*{Space} Now let the polygon lie in the plane $x_3=0$ of $\mathbb R^3$.
+\begin{theorem}\label{space}
+Let $n\ge3$ and $\beta>0$.
+\begin{enumerate}
+\item[(a)] $V_q$ has equilibria outside the plane exactly for $-n<q<0$. Then there are two, at $(0,0,\pm h)$ with $h^2=1/\bigl((n/|q|)^{1/(\beta+1)}-1\bigr)$. They are nondegenerate. The second derivative along the axis is negative, the two others are positive.
+\item[(b)] At every equilibrium in the plane the second derivative at right angles to the plane is negative.
+\item[(c)] No equilibrium in space is a local minimum or a local maximum of $V_q$. So a test charge of either sign is unstable at each of them.
+\end{enumerate}
+\end{theorem}
+For $\beta=\frac12$ part (c) is Earnshaw's theorem. For other $\beta$ the potential is not harmonic, and (c) needs an argument.
+
+\subsection*{The thresholds}
+\begin{theorem}\label{thr}
+Let $\alpha=\pi/n$.
+\begin{enumerate}
+\item[(a)] $q_-=U(\rc)+\rc^{-2\beta}q_+$, where $U(\rc)$ is the potential of the unit charges at radius $\rc$ on a side ray. Moreover $q_+<\rc^{2\beta}(q_--n)$.
+\item[(b)] For fixed $n$, $q_-$ is strictly increasing in $\beta$, and $\log q_-$ is a convex function of $\beta$.
+\item[(c)] Let $\beta\to\infty$ for fixed $n$. Then $\cos\alpha-\rc\sim\cos(\alpha)/(2\beta)$ and
+\[
+ q_+\sim\frac{(\cot\alpha)^{2\beta+2}}{e\,\beta},\qquad
+ q_-=\frac2{(\sin\alpha)^{2\beta}}\Bigl(1+\frac{\cot^2\alpha}{4\beta}+o\Bigl(\frac1\beta\Bigr)\Bigr).
+\]
+\item[(d)] Let $\beta\to0$ for fixed $n$. Then $\rc\sim(2\beta/n)^{1/(n-2)}$ and $q_+\sim q_--n\sim(n-2)\,\beta\,(2\beta/n)^{2/(n-2)}$.
+\item[(e)] Let $n\to\infty$ for fixed $\beta$. Then $q_+\sim q_-\sim C_\beta\,n^{2\beta+1}$ with
+\[
+ C_\beta=\max_{\varrho>0}\ \varrho\sum_{k=-\infty}^{\infty}\bigl(\varrho^2+(2k+1)^2\pi^2\bigr)^{-\beta-1} .
+\]
+\end{enumerate}
+\end{theorem}
+For the triangle and the square $\cot\alpha\le1$, so $q_+$ tends to $0$ both for $\beta\to0$ and for $\beta\to\infty$. As $q_+>0$, it is \emph{not} monotone in $\beta$ for $n=3$ and $n=4$. For $n\ge5$ it tends to infinity with $\beta$, and in all our computations it increases, but we have no proof of this. For electric charges $C_{1/2}=0.0851\ldots$ (computed), so both thresholds grow like $n^2$.
+
+\section{Tools}\label{sec:tools}
+Throughout $p=\beta+1$, $c=\cos\frac\pi n$ and $s=\sin\frac\pi n$. Let $x\ne0$ have polar coordinates $r=e^t$ and $\theta$, and let $z_j=\cos(\theta-\frac{2\pi j}n)$, for any $\theta$. A prime is a derivative in $t$. Since $|x-a_j|^2=1+r^2-2rz_j=r\,g_j$ with
+\[
+ g_j=2\cosh t-2z_j ,
+\]
+we have $U=r^{-\beta}\,W$ with $W(t,\theta)=\sum_jg_j^{-\beta}$. \emph{The function $W$ is even in $t$.} This is the inversion $r\mapsto1/r$.
+
+\subsection*{The radial equation} On any ray define $Q$ and $E$ by \eqref{QE}, with the $z_j$ of that ray. The radial derivative of $U$ is $2\beta\sum_j(z_j-r)d_j^{-p}$, so
+\begin{equation}\label{radial}
+ Q=\frac{r^\beta}{2\beta}(W'-\beta W),\qquad \partial_tV_q=2\beta\,r^{-2\beta}\,(Q-q).
+\end{equation}
+In the same way, $1-rz_j=d_j+r(z_j-r)$ gives $E=U+\frac1{2\beta}\partial_tU=\frac{r^{-\beta}}{2\beta}(W'+\beta W)$. As $W$ is even and $W'$ is odd in $t$,
+\begin{equation}\label{inv}
+ Q(1/r)=-E(r),\qquad E-r^{-2\beta}Q=U .
+\end{equation}
+
+\subsection*{The bracket} Let $w=g^{-\beta}$ with $g=2\cosh t-2\cos\theta$. Then
+\begin{align*}
+ w_{tt}&=\beta(\beta+1)\,4\sinh^2t\;g^{-\beta-2}-2\beta\cosh t\;g^{-\beta-1},\\
+ w_{\theta\theta}&=\beta(\beta+1)\,4\sin^2\theta\;g^{-\beta-2}-2\beta\cos\theta\;g^{-\beta-1}.
+\end{align*}
+We add these and use $4\sinh^2t+4\sin^2\theta=4\cosh^2t-4\cos^2\theta=g\,(2\cosh t+2\cos\theta)$. The sum is $2\beta^2(\cosh t+\cos\theta)\,g^{-\beta-1}$. As $\beta^2w=2\beta^2(\cosh t-\cos\theta)\,g^{-\beta-1}$, we get
+\begin{equation}\label{identity}
+ w_{tt}+w_{\theta\theta}-\beta^2w=4\beta^2\cos\theta\;g^{-\beta-1} .
+\end{equation}
+Now sum over the charges and put $A=\sum_jz_jg_j^{-p}$. By \eqref{radial}, along every ray
+\begin{equation}\label{K}
+ Q'=\frac{r^\beta}{2\beta}\,N,\qquad E'=\frac{r^{-\beta}}{2\beta}\,N,\qquad N:=W''-\beta^2W=4\beta^2A-W_{\theta\theta} .
+\end{equation}
+So the same \emph{bracket} $N$ decides where $Q$ and $E$ increase. It is even in $t$. (Identity \eqref{identity} is the known formula $\Delta|x|^{-2\beta}=4\beta^2|x|^{-2\beta-2}$ in the plane, written in the coordinates $t$ and $\theta$.)
+
+\begin{lemma}\label{Apos}
+Let $z_0,\dots,z_{n-1}$ be real numbers with sum $0$, not all equal, and let $\phi$ be strictly increasing. Then $\sum_jz_j\phi(z_j)>0$. In particular $A>0$ on every ray.
+\end{lemma}
+\begin{proof}
+Let $\phi_0$ be the value of $\phi$ at the largest negative $z_j$. As $\sum_jz_j=0$, the sum equals ${\sum_jz_j(\phi(z_j)-\phi_0)}$. Here no term is negative, and the terms with $z_j>0$ are positive. For $A$ take ${\phi(z)=(2\cosh t-2z)^{-p}}$. (This is a case of Chebyshev's sum inequality.)
+\end{proof}
+
+\subsection*{The angle} We repeat what we need from \cite[Lemmas 5 and 6]{P1}. For $\beta>0$ let $\poch\beta n={\beta(\beta+1)\cdots(\beta+n-1)}$, and let $\Delta$ be the set of all $\tau=(\tau_0,\dots,\tau_{n-1})$ with $\tau_j\ge0$ and $\sum_j\tau_j=1$. We integrate over $\Delta$ with respect to $d\tau_1\cdots d\tau_{n-1}$.
+
+\begin{lemma}\label{angle}
+For fixed $t$ there is a function $F$ with $W=F(\cos n\theta)$ and
+\begin{equation}\label{Fprime}
+ F'(u)=2\,\poch\beta n\int_\Delta\Bigl(\sum_j\tau_jg_j\Bigr)^{-\beta-n}d\tau\ >0 ,
+\end{equation}
+where the $g_j$ belong to any $\theta$ with $\cos n\theta=u$. This holds for $-1\le u\le1$ if $t\ne0$, and for $-1\le u<1$ if $t=0$. Hence $\partial_\theta V_q=0$ exactly on the corner rays and the side rays, for every $q$. On side rays $W_{\theta\theta}=n^2F'(-1)>0$, and on corner rays $W_{\theta\theta}=-n^2F'(1)<0$ for $t\ne0$.
+\end{lemma}
+\begin{proof}
+If $\cos n\theta$ is given, the set of the $z_j$ is determined, so $W$ is a function of $u=\cos n\theta$. Let $-1<u<1$. The $z_j$ are the $n$ roots of $T_n(z)=u$, where $T_n$ is the Chebyshev polynomial. They are simple, and $T_n'(z_j)=2^{n-1}\prod_{l\ne j}(z_j-z_l)$. With $f(z)=(2\cosh t-2z)^{-\beta}$ and $dz_j/du=1/T_n'(z_j)$ this gives
+\[
+ F'(u)=\sum_j\frac{f'(z_j)}{T_n'(z_j)}=\frac1{2^{n-1}}\sum_j\frac{f'(z_j)}{\prod_{l\ne j}(z_j-z_l)}=\frac1{2^{n-1}}\int_\Delta f^{(n)}\Bigl(\sum_j\tau_jz_j\Bigr)d\tau .
+\]
+The last step is the classical formula of Hermite and Genocchi for the divided difference of $f'$. (Both sides satisfy the recursion for divided differences, by integration over one variable.) As $f^{(n)}(z)=2^n\poch\beta n(2\cosh t-2z)^{-\beta-n}$ and $\sum_j\tau_j=1$, this is \eqref{Fprime}. For $u\to\pm1$ the integral stays continuous as long as all $g_j>0$, that is, away from the corners. So \eqref{Fprime} extends to the ends by the mean value theorem. The central term of $V_q$ does not depend on $\theta$, and $W_\theta=-n\sin(n\theta)\,F'(\cos n\theta)$. This vanishes only for $\sin n\theta=0$, and there $W_{\theta\theta}=-n^2\cos(n\theta)\,F'(\cos n\theta)$.
+\end{proof}
+Where the angular derivative vanishes was already proved by Nikolov and Rafailov \cite{NR}. We need the formula \eqref{Fprime}.
+
+\section{The plane: proof of Theorem \ref{plane}}\label{sec:plane}
+Let $q\ne0$. By Lemma~\ref{angle} and \eqref{radial} the equilibria are the solutions of $Q=q$ on corner rays and side rays. From \eqref{QE}, $Q\to0$ and $E\to n$ as $r\to0$. So $Q\to-n$ as $r\to\infty$, by \eqref{inv}.
+
+\subsection*{Corner rays} Here $A>0$ and $W_{\theta\theta}<0$, so $N>0$ for $t\ne0$. By \eqref{K}, $Q$ increases strictly on $(0,1)$ and on $(1,\infty)$. Near the corner the nearest charge dominates, and $Q$ tends to $+\infty$ for $r\to1$ from below and to $-\infty$ from above. So $Q$ maps $(0,1)$ onto $(0,\infty)$ and $(1,\infty)$ onto $(-\infty,-n)$, each value being taken once. This is the statement on corner rays in (c).
+
+\subsection*{Side rays: the bracket changes its sign once} This is the main step. On a side ray two charges are nearest, with projection $c$. Number the others by $i=1,\dots,h$ with $h=n-2\ge1$, and let $\delta_i=c-z_i>0$. For $t\le0$ put
+\[
+ y=\frac1{\cosh t-c}>0 .
+\]
+As $t$ increases from $-\infty$ to $0$, $y$ increases strictly from $0$, and $y'>0$ for $t<0$. The two nearest charges have $g=2/y$, the others $g_i=\frac2y(1+y\delta_i)$.
+
+\emph{The curvature.} In \eqref{Fprime} let $\tau_1,\dots,\tau_h$ now be the weights of the charges that are not nearest, and $|\tau|$ their sum. The two nearest ones share the weight $1-|\tau|$, and both have $g=2/y$. So $\sum\tau_jg_j=\frac2y(1+y\sum_i\delta_i\tau_i)$, and integration over the share of one of them gives the factor $1-|\tau|$. With $v_i=y\tau_i$ we get
+\begin{equation}\label{curv}
+ W_{\theta\theta}=n^2\poch\beta n\,2^{1-n-\beta}\,y^{\beta+2}J(y),\qquad
+ J(y)=\int_{\substack{v_i\ge0\\|v|\le y}}\Bigl(1-\frac{|v|}y\Bigr)\Bigl(1+\sum_i\delta_iv_i\Bigr)^{-\beta-n}dv .
+\end{equation}
+The integrand is $0$ at $|v|=y$, so
+\[
+ J'(y)=\int_{\substack{v_i\ge0\\|v|\le y}}\frac{|v|}{y^2}\Bigl(1+\sum_i\delta_iv_i\Bigr)^{-\beta-n}dv>0,\qquad 0<J(y)\le\frac{y^h}{h!} .
+\]
+
+\emph{The other term.} With the nearest charges included as those with $\delta_j=0$,
+\[
+ A=2^{-p}\,y^{p}\,B(y),\qquad B(y)=\sum_jz_j\,(1+y\delta_j)^{-p},\qquad \delta_j=c-z_j .
+\]
+
+\begin{lemma}\label{B}
+$B(y)/y$ is positive with a negative derivative for $y>0$, and tends to $\frac{pn}2$ as $y\to0$.
+\end{lemma}
+\begin{proof}
+$B>0$ by Lemma~\ref{Apos}. Next, $B-yB'=\sum_jz_j\,\phi_j$ with
+\[
+ \phi_j=\bigl(1+(p+1)\,y\delta_j\bigr)\,(1+y\delta_j)^{-p-1} .
+\]
+As a function of $\delta\ge0$, $\log\phi$ has the derivative $(p+1)y\,\bigl[\frac1{1+(p+1)y\delta}-\frac1{1+y\delta}\bigr]$, which is negative for $\delta>0$. So $\phi_j$ decreases strictly in $\delta_j$ and increases strictly in $z_j$. By Lemma~\ref{Apos}, $B-yB'>0$, that is $(B/y)'<0$. Finally $B(0)=0$ and $B'(0)=-p\sum_jz_j\delta_j=p\sum_jz_j^2=\frac{pn}2$.
+\end{proof}
+
+We put this together. By \eqref{K}
+\begin{equation}\label{L}
+ N=A\,(4\beta^2-L),\qquad L=\frac{W_{\theta\theta}}A=\frac{n^2\poch\beta n}{2^{n-2}}\cdot\frac{J(y)}{B(y)/y} .
+\end{equation}
+All powers of $y$ in front have cancelled. In $L$ the numerator increases and the denominator decreases with $y$. So $L$ is strictly increasing in $t\le0$, with $L'>0$ for $t<0$. It tends to $0$ as $t\to-\infty$. Therefore $N$ is positive for very negative $t$ and changes its sign at most once on $(-\infty,0]$.
+
+It does change its sign. Otherwise $N\ge0$ on $(-\infty,0]$, hence everywhere because $N$ is even, and $Q$ would not decrease anywhere on $(0,\infty)$. But $Q\to0$ as $r\to0$ and $Q\to-n<0$ as $r\to\infty$. (On a side ray $Q$ has no pole.) So there is exactly one $t_{\mathrm c}<0$ with
+\[
+ N>0\ \text{ for }|t|>|t_{\mathrm c}|,\qquad N<0\ \text{ for }|t|<|t_{\mathrm c}| .
+\]
+Put $\rc=e^{t_{\mathrm c}}$. With \eqref{K} and \eqref{inv} the course of $Q$ on the side ray is as in Figure~\ref{fig:profile}:
+\begin{itemize}
+\item it rises from $0$, not attained, to $q_+=Q(\rc)$ on $(0,\rc]$,
+\item it falls from $q_+$ to $-q_-=-E(\rc)=Q(1/\rc)$ on $[\rc,1/\rc]$,
+\item it rises from $-q_-$ to $-n$, not attained, on $[1/\rc,\infty)$.
+\end{itemize}
+In particular $q_+>0$ and $q_->n$. At $r=c$ every term $z_j-r$ is at most $0$ and some are negative, so $Q(c)<0$. As $Q>0$ on $(0,\rc]$, this gives $\rc<c$, and every solution of $Q=q$ with $q\ge0$ has $r<c$. This proves (a), and the statement on side rays in (c), since $-q_-<-n<0<q_+$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\input{../figure/profile.tikz}
+\end{tikzpicture}
+\caption{The proof in one picture, for the octagon with $\beta=\frac12$. The solid curve is $Q$ on a side ray, the dashed curves are $Q$ on a corner ray. For a given central charge $q$ the equilibria are where the horizontal line at height $q$ meets the curves. The curve for a side ray turns only at $\pm\log\rc$, at the heights $q_+$ and $-q_-$.}\label{fig:profile}
+\end{figure}
+
+\subsection*{Types} At an equilibrium on one of these rays $V_\theta$ vanishes along the whole ray, so the mixed derivative is $0$. By \eqref{radial} the second derivative in $t$ is $2\beta r^{-2\beta}Q'$, and the second derivative in $\theta$ is $r^{-\beta}W_{\theta\theta}$. On corner rays $Q'>0$ and $W_{\theta\theta}<0$: a nondegenerate saddle. On side rays $W_{\theta\theta}>0$. So the point is a nondegenerate saddle where $Q'<0$, that is for $\rc<r<1/\rc$, and a nondegenerate local minimum where $Q'>0$. (Signs of second derivatives at an equilibrium are the same in $(t,\theta)$ and in Cartesian coordinates.)
+
+At $\rc$ we have $N=0$ and $N'=-AL'<0$, so $Q'=0$ and $Q''<0$. So for $q$ slightly below $q_+$ there are two solutions near $\rc$, a minimum and a saddle, for $q=q_+$ one, and for $q>q_+$ none. This is a fold. At $1/\rc$ the same holds with $Q''>0$, because $N$ is even. This proves (d).
+
+For $q=0$ the centre is an ordinary point. It is an equilibrium with the matrix of second derivatives $2n\beta^2$ times the identity. All other equilibria are solutions of $Q=0$, and there is one on each side ray, in $(\rc,c)$, and none on corner rays. This is the result of \cite{P1} once more. Adding up over the $n$ corner rays and the $n$ side rays gives Table~\ref{tab:count}, which is (b).\qed
+
+\begin{remark}[how the points move]
+On every branch $Q$ is strictly monotone, so every radius is a strictly monotone function of $q$. For small $r$ the bracket is $N=4\beta^2pn\,r^{p+1}(1+O(r))$, on both kinds of rays. So $Q=\beta n\,r^{2\beta+2}(1+O(r))$ and $E=n+\beta(\beta+1)n\,r^2(1+O(r))$. When a small charge $q>0$ is put at the centre, the minimum there is replaced by $n$ minima on the side rays and $n$ saddles on the corner rays, all at a distance $\sim(q/\beta n)^{1/(2\beta+2)}$. As $q$ grows, the minima move out and the old saddles move in, until they meet at $\rc$ for $q=q_+$. When $q$ falls below $-n$, there are $2n$ new points that come from infinity, at a distance $\sim\bigl(\beta(\beta+1)n/(|q|-n)\bigr)^{1/2}$.
+\end{remark}
+
+\begin{remark}[an independent count]
+On the plane together with the point at infinity the number of maxima and minima minus the number of saddles must be $2$, the Euler characteristic of the sphere. The unit charges are maxima. The centre is a maximum for $q>0$ and a minimum for $q\le0$. Infinity is a minimum for $q\ge-n$ and a maximum for $q<-n$. (For $q=-n$ this follows by inversion, because $U$ has a strict local minimum $n$ at the centre.) Table~\ref{tab:count} agrees in all rows.
+\end{remark}
+
+\section{Space: proof of Theorem \ref{space}}\label{sec:space}
+Let $x=(w,x_3)$ with $w$ in the plane, let $d_j=|x-a_j|^2=1+|x|^2-2a_j\cdot w$ and $S=\sum_jd_j^{-p}$. The gradient of $V_q$ is zero if and only if
+\[
+ x_3\,\bigl(S+q|x|^{-2p}\bigr)=0\qquad\text{and}\qquad \sum_ja_jd_j^{-p}=w\,\bigl(S+q|x|^{-2p}\bigr).
+\]
+
+\emph{Outside the plane} $x_3\ne0$, so $S+q|x|^{-2p}=0$ and $\sum_ja_jd_j^{-p}=0$. If $w\ne0$, then the product with $w$ gives $\sum_j(a_j\cdot w)\,d_j^{-p}=0$. But $d_j^{-p}$ is a strictly increasing function of $a_j\cdot w$, so this sum is positive by Lemma~\ref{Apos}. Hence $w=0$, and the remaining equation is $n(1+x_3^2)^{-p}=-q|x_3|^{-2p}$, or
+\[
+ \Bigl(\frac{x_3^2}{1+x_3^2}\Bigr)^p=-\frac qn .
+\]
+The left side increases from $0$ to $1$, not attained. So there is a solution exactly for $0<-q<n$, and it is $x_3^2=h^2$.
+
+On the axis, for $x_3>0$, the derivative of $V_q$ is $-2\beta x_3^{1-2p}\bigl[n\bigl(x_3^2/(1+x_3^2)\bigr)^p+q\bigr]$. The bracket increases through $0$ at $h$, with positive derivative. So the second derivative along the axis is negative. The Laplacian of $|x|^{-2\beta}$ in $\mathbb R^3$ is $2\beta(2\beta-1)|x|^{-2p}$, so that of $V_q$ is $2\beta(2\beta-1)(S+q|x|^{-2p})=0$ at this point. By the $n$-fold symmetry the matrix of second derivatives is diagonal with two equal horizontal entries. Each of them is minus one half of the negative entry. This proves (a).
+
+\emph{In the plane}, at an equilibrium at radius $r>0$, the second equation gives $S+qr^{-2p}=\frac1r\sum_jz_jd_j^{-p}>0$, by Lemma~\ref{Apos}. The second derivative of $V_q$ along $x_3$ is $-2\beta(S+qr^{-2p})<0$. At the centre for $q=0$ it is $-2\beta n<0$. This proves (b).
+
+For (c), the points on the axis have second derivatives of both signs. In the plane the Laplacian of $|x|^{-2\beta}$ in two variables is $4\beta^2|x|^{-2p}$, so the two second derivatives in the plane have the sum $4\beta^2(S+qr^{-2p})>0$, and for $q=0$ at the centre $4\beta^2n>0$. So at least one of them is positive, while the one along $x_3$ is negative. This includes the fold points.\qed
+
+\section{The thresholds: proof of Theorem \ref{thr}}\label{sec:thr}
+We work on a side ray. For $r<1$ all terms of $E$ are positive.
+
+\subsection*{(a)} The relation is \eqref{inv} at $\rc$. By \eqref{K}, $Q'=r^{2\beta}E'$. Hence $q_+=\int r^{2\beta}\,dE$ over $(0,\rc]$, and this is less than $\rc^{2\beta}(q_--n)$.
+
+\subsection*{(b)} For fixed $r\in(0,1)$ let $\eta_r(p)=\sum_j(1-rz_j)d_j^{-p}$ for $p\ge0$, so that $E(r)=\eta_r(\beta+1)$. A sum of functions $e^{a+bp}$ is log-convex, and so is a maximum of log-convex functions. So $\log q_-$ is convex in $\beta$. Now $\eta_r(0)=n$. On a side ray $\prod_jd_j=(1+r^n)^2$, and $r$ times the logarithmic derivative gives $\sum_j2r(r-z_j)/d_j=2nr^n/(1+r^n)$. As $1-rz_j=d_j-r(r-z_j)$,
+\begin{equation}\label{p1}
+ \eta_r(1)=n-\frac{nr^n}{1+r^n}=\frac n{1+r^n}<n .
+\end{equation}
+Let $r=\rc(\beta)$. Then $\eta_r(\beta+1)=q_-(\beta)>n>\eta_r(1)$. As $\eta_r$ is convex, it is strictly increasing on $[\beta+1,\infty)$. So for $\beta'>\beta$ we get $q_-(\beta')\ge\eta_r(\beta'+1)>q_-(\beta)$.
+
+\subsection*{(c)} Let $D=1+r^2-2rc=s^2+(c-r)^2$ be the squared distance of the nearest charges, $T=c^2/s^2=\cot^2\alpha$ and $f(r)=r^2/D$. Then
+\begin{equation}\label{Qf}
+ Q=f^\beta\,\frac rD\Bigl[2(c-r)+\sum_{i=1}^h(z_i-r)R_i^{\,p}\Bigr],\qquad R_i=\frac D{d_i}=\frac1{1+\delta_i\cdot2r/D}<1 .
+\end{equation}
+On $(0,c]$ the functions $r/D$ and $f$ increase, $f(c)=T$, and $(\log f)'(r)=2(1-rc)/(rD)$ equals $2/c$ at $r=c$. (In this part the prime is a derivative in $r$.) By Theorem~\ref{plane}, only $r\in(0,c]$ matters for $q_+$.
+
+\emph{Upper bound.} Fix $r_0<c$. As $z_i\le c$, the square bracket in \eqref{Qf} is at most $(c-r)(2+\sum_iR_i^p)$. On $(0,r_0]$ this shows $Q\le\mathrm{const}\cdot f(r_0)^\beta$, which is exponentially smaller than $T^\beta$. On $[r_0,c]$ all $R_i$ are at most some $g<1$. Let $k_0$ be the minimum of $(\log f)'$ there, and $u=c-r$. Then $f^\beta\le T^\beta e^{-\beta k_0u}$ and
+\begin{equation}\label{upper}
+ Q\ \le\ T^\beta\,\frac c{s^2}\,(2+hg^p)\;u\,e^{-\beta k_0u} .
+\end{equation}
+Since $ue^{-\beta k_0u}\le1/(e\beta k_0)$, we get $\limsup\beta q_+/T^\beta\le2c/(s^2ek_0)$. As $r_0\to c$, $k_0\to2/c$ and the bound tends to $T/e$.
+
+\emph{Lower bound.} At $r=c-\frac c{2\beta}$ we have $f^\beta=T^\beta e^{-1}(1+o(1))$, the square bracket is $\frac c\beta(1+o(1))$ and $\frac rD\to\frac c{s^2}$. So $q_+\ge\frac{T^{\beta+1}}{e\beta}(1+o(1))$. Together $q_+\sim T^{\beta+1}/(e\beta)$.
+
+\emph{The radius.} For large $\beta$ we have $\rc>r_0$. Let $\xi=\beta(c-\rc)$. By \eqref{upper} at $r=\rc$, $\beta q_+/T^\beta\le(2+o(1))\frac c{s^2}\,\xi e^{-k_0\xi}$, and the left side tends to $T/e$. Let first $\beta\to\infty$ and then $r_0\to c$. So every limit point $\xi_*\in[0,\infty]$ of $\xi$ is finite and satisfies $\xi_*e^{-2\xi_*/c}\ge\frac c{2e}$. The right side is the maximum of the left side, and it is attained only at $\xi_*=\frac c2$. Hence $\xi\to\frac c2$.
+
+\emph{The threshold $q_-$.} We use (a). As $c-\rc=\frac c{2\beta}(1+o(1))$, we have $D(\rc)=s^2+\frac{c^2}{4\beta^2}(1+o(1))$ and
+\[
+ U(\rc)=2D(\rc)^{-\beta}\bigl(1+O(g^\beta)\bigr)=2s^{-2\beta}\Bigl(1-\frac T{4\beta}+o\Bigl(\frac1\beta\Bigr)\Bigr),
+\]
+and $\rc^{-2\beta}=c^{-2\beta}e\,(1+o(1))$. So $\rc^{-2\beta}q_+=c^{-2\beta}\,\frac{T^{\beta+1}}\beta(1+o(1))=2s^{-2\beta}\cdot\frac T{2\beta}(1+o(1))$. The sum of the two is the formula in (c).
+
+\subsection*{(d)} Let $0<\beta\le1$. All $O$ in this part depend only on $n$. As $r\to0$ we have $y=2r\,(1+O(r))$, and by \eqref{curv} and Lemma~\ref{B}
+\[
+ J(y)=\frac{y^{n-2}}{(n-1)!}\,(1+O(y)),\qquad \frac{B(y)}y=\frac{pn}2(1+O(y)),\qquad \poch\beta n=\beta\,(n-1)!\,(1+O(\beta)).
+\]
+(The region $|v|\le\sigma$ has the volume $\sigma^h/h!$, so $\int_{|v|\le y}(1-\frac{|v|}y)\,dv=\int_0^y\frac{\sigma^{h-1}}{(h-1)!}(1-\frac\sigma y)\,d\sigma=\frac{y^h}{(h+1)!}$.) So \eqref{L} gives
+\[
+ L=2n\beta\,r^{n-2}\,(1+O(r)+O(\beta)).
+\]
+For fixed $\eps\in(0,1)$ the value of $L/\beta$ at $r=\eps$ is bounded below by a positive constant for $0<\beta\le1$, since the factors in \eqref{L}, with $\poch\beta n/\beta$ in place of $\poch\beta n$, are continuous and positive for $0\le\beta\le1$. So $L>4\beta^2$ there for small $\beta$, and $\rc<\eps$. Hence $\rc\to0$, and $L(\rc)=4\beta^2$ gives $\rc^{\,n-2}\sim2\beta/n$.
+
+Next, $A=r^p\sum_jz_jd_j^{-p}=pn\,r^{p+1}(1+O(r))$. By \eqref{K}, uniformly for $0<r\le\rc$, where $r^{n-2}=O(\beta)$,
+\[
+ E'=\frac{r^{-\beta}A}{2\beta}\,(4\beta^2-L)=n\,r^2\bigl(2\beta-n\,r^{n-2}+o(\beta)\bigr) .
+\]
+We integrate over $t$, where $r=e^t$:
+\[
+ q_--n=n\,\rc^2\bigl(\beta-\rc^{\,n-2}\bigr)+o(\beta\rc^2)=(n-2)\,\beta\,\rc^2\,(1+o(1)).
+\]
+For $q_+$ we use $Q'=r^{2\beta}E'$. The factor $r^{2\beta}$ is at most $1$. It tends to $1$ uniformly on $[\eps\rc,\rc]$, as $\beta\log\rc\to0$. The part below $\eps\rc$ contributes only $O(\eps^2\beta\rc^2)$. As $\eps$ is arbitrary, $q_+\sim q_--n$.
+
+\subsection*{(e)} From $2(1-rz_j)=(1-r^2)+d_j$ and $2r(z_j-r)=(1-r^2)-d_j$ we get
+\[
+ E=\tfrac12\bigl((1-r^2)S+U\bigr),\qquad Q=\tfrac12\,r^{2\beta}\bigl((1-r^2)S-U\bigr),\qquad S=\sum_jd_j^{-p}.
+\]
+Let $\beta$ be fixed. For $r\le\frac12$ all $d_j\ge\frac14$, and $Q$ and $E$ are $O(n)$. Let $\frac12\le r\le1$ and write $d_j=(1-r)^2+4r\sin^2\frac{\theta_j}2$ with $\theta_j=\frac{(2k+1)\pi}n$ and $|\theta_j|\le\pi$. As $\sin^2\frac{\theta_j}2\ge\theta_j^2/\pi^2$,
+\[
+ d_j\ \ge\ (1-r)^2+\frac{2(2k+1)^2}{n^2} .
+\]
+So $U=O(n^{2\beta}+n\log n)=o(n^{2\beta+1})$, and only $\frac12(1-r^2)S$ matters. Put $r=1-\varrho/n$. Then
+\[
+ n^{-2\beta-1}\cdot\tfrac12(1-r^2)S\ \le\ \varrho\sum_{k\in\mathbb Z}\bigl(\varrho^2+2(2k+1)^2\bigr)^{-p} .
+\]
+The right side does not depend on $n$, and it is $O(\varrho^{-2\beta})$ for large $\varrho$. For bounded $\varrho$ we have $n^2d_j\to\varrho^2+(2k+1)^2\pi^2$ and $r^{2\beta}\to1$. By dominated convergence the left side tends, uniformly for bounded $\varrho$, to the function of $\varrho$ whose maximum is $C_\beta$. So the maxima of $n^{-2\beta-1}Q$ and $n^{-2\beta-1}E$ both tend to $C_\beta$.\qed
+
+\section{Examples}\label{sec:examples}
+\subsection*{The square with \texorpdfstring{$\beta=1$}{beta = 1}} On a side ray $c=1/\sqrt2$ and $W=4\cosh t/\cosh2t$. With $R=r^2$ this gives
+\[
+ Q=\frac{4R^2(1-2R-R^2)}{(1+R^2)^2},\qquad E=\frac{4(1+2R-R^2)}{(1+R^2)^2},\qquad
+ \frac{dQ}{dR}=\frac{8R(1+R)(1-4R+R^2)}{(1+R^2)^3} .
+\]
+The root of $1-4R+R^2$ in $(0,1)$ is $R=2-\sqrt3$. So $\rc=\sqrt{2-\sqrt3}=\frac{\sqrt6-\sqrt2}2\approx0.5176$. There $1+R^2=4R$, hence $Q=\frac{1-3R}2$ and $E=\frac{1-R}{2R^2}$, that is
+\[
+ q_+=\frac{3\sqrt3-5}2\approx0.0981,\qquad\qquad q_-=\frac{3\sqrt3+5}2\approx5.0981 .
+\]
+A case with simple numbers is $R=\frac13$. Then $Q=\frac2{25}$ and $E=\frac{126}{25}$. So for $q=0.08$ the points $(\pm x,\pm x)$ with $x=1/\sqrt6$ are saddles, and for $q=-5.04$ those with $x=\sqrt{3/2}$. The README of the repository checks the first one with a pocket calculator.
+
+\subsection*{Electric charges} Table~\ref{tab:electric} lists the thresholds for $\beta=\frac12$. For example, an equilateral triangle with $0<q<0.003458$ at the centre has $9$ equilibria in space, all nondegenerate. This equals $(4-1)^2$, the bound in Maxwell's conjecture for four charges. We do not claim that $9$ is the largest number for four charges. For five charges the bound is false, as Arathoon, Ball and Kvalheim \cite{ABK} proved. They start from the same triangle and add two small charges on the axis, close to the centre. The central equilibrium then splits into $21$, the three others persist, and there are at least $24$, all nondegenerate. This is close in spirit to the row $0<q<q_+$ for $n=3$, but it is a different configuration, without a threshold.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}r@{\qquad}ccc@{}}
+\toprule
+$n$&$\rc$&$q_+$&$q_-$\\
+\midrule
+3&0.2122&0.003458&3.0328\\
+4&0.4194&0.05907&4.2644\\
+5&0.5420&0.21894&5.7175\\
+6&0.6214&0.50404&7.3774\\
+8&0.7179&1.4870&11.2865\\
+12&0.8119&5.2249&21.3644\\
+24&0.9048&31.542&68.973\\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Electric charges, $\beta=\frac12$. There are $3n$ equilibria in the plane for $0<q<q_+$ and for $-q_-<q<-n$. The numbers are computed.}\label{tab:electric}
+\end{table}
+
+\subsection*{The logarithmic potential, for contrast} Let $V=-\sum_j\log|x-a_j|^2-q\log|x|^2$ and write $x$ as a complex number. The equilibria with $q\ne0$ solve $nx^{n-1}/(x^n-1)+q/x=0$, that is $x^n=q/(n+q)$. So there are $n$ of them for $q\ne0,-n$, and none for $q=-n$. There are no folds and never $3n$ points. This fits Theorem~\ref{thr}(d), where $q_+\to0$ and $q_-\to n$.
+
+\section{Relation to other work}\label{sec:prior}
+\subsection*{Cross-polytopes and wells} The analysis \cite{FM} covers $q\ge0$ and the points $\pm e_i$ in every dimension. It reduces the question to one radial profile on each symmetry ray and gives the Morse indices at simple roots. Its total $2(3^d-1-d)$, for $2\beta>d-2$ and $q>0$ below all maxima of the profiles, means one point on each of the $2d$ half-axes and two on each of the other $3^d-1-2d$ rays. For $d=2$ this is the row $0<q<q_+$ of Table~\ref{tab:count} with $n=4$, for every $\beta>0$. The maximum is called $q_{\max}(2,2,s)$ there, with $s=2\beta$. The row $q>q_+$ is not written out, but it follows at once. An AI session read the text and checked the argument for $d=2$. The text treats neither negative $q$ nor regular polygons with five or more corners.
+
+\subsection*{The case \texorpdfstring{$q=0$}{q = 0}} The earlier paper \cite{P1} by the same author studies $r\,\partial_rU$ in place of $Q$. This leads to the quotient of $W_{\theta\theta}$ and $r\sum_jg_j^{-p}$ in place of $W_{\theta\theta}/A$. That quotient is shown to increase up to the side midpoint, and it always decreases near $r=1$. The function $Q$ and division by $A$ remove this restriction and give a shorter proof of the count for $q=0$. The formula \eqref{curv} is taken from there, and the credits given there for $q=0$ apply here, too.
+
+\subsection*{The ring problem} In celestial mechanics a ring of $n$ equal masses with a central mass rotates, and one looks for the equilibria of a small particle in the rotating frame. This adds the term $\frac12\omega^2|x|^2$ to $V_q$, where $\omega^2=2\beta(q+\sigma)$ and $\sigma=\frac12\sum_{k=1}^{n-1}(2\sin\frac{k\pi}n)^{-2\beta}$. The angular step is unchanged. The radial equation becomes
+\[
+ Q(r)-q+(q+\sigma)\,r^{2\beta+2}=0 ,
+\]
+and not $Q(r)=q$. The two agree only for $q=-\sigma$, where the ring needs no rotation. For Newtonian masses the literature reports $5n$ equilibria below a critical central mass and $3n$ above it, see Kalvouridis \cite{Kal}, as described in \cite{CFK}. The critical values there are numerical. Arustamyan and others \cite{ACL} prove that there are at least $5n$ for a small central mass. (They write $5n-5$, because they count all bodies.) So neither count implies the other. As a test of our function $Q$ we computed the critical central mass for $n=7$ from the equation above. We get $3.1007$, and the fitted formula printed in \cite{CFK} gives $3.1008$.
+
+Bang and Elmabsout \cite{BE1,BE2} study means over a regular polygon by integral representations, and the existence and linear stability of equilibria of the ring problem. We have read only a summary and a review of these papers. The first one may contain a version of Lemma~\ref{angle}. The article \cite{Kal} we know only through \cite{CFK} and \cite{ACL}.
+
+\subsection*{What the searches found} We searched arXiv, zbMATH Open, DataCite, Zenodo, Crossref, the web and, on 23 December 2026, GitHub by topic. On GitHub we found only the work credited above. Apart from the square with $q\ge0$ we found nowhere a count for all $q$ or a sharp threshold, and nowhere a case with $n\ge5$ and a central charge in a frame at rest. Work that is not indexed, or that uses other words, can be missed.
+
+\section{How it was checked}\label{sec:check}
+The proofs are by hand and use no computer result. A separate AI session refereed the notes behind this paper once, with programs of its own. It found no gap, asked for changes that are made here, and proposed parts (a), (b), (d) and (e) of Theorem~\ref{thr} and the formulation with $t=\log r$. The second term of $q_-$ in Theorem~\ref{thr}(c) was added in the writing. Then another AI session refereed this text and the programs, again with programs of its own. It found no gap in the proofs. It asked for corrections, mainly to the credits, and they are made here. \textbf{The corrected text has not been refereed again.} Nothing is checked in Lean, there was no peer review, and no human expert has read it.
+
+The programs in the repository are tests and not part of the proofs. They check the identity \eqref{identity} and the example of the square in exact algebra, and every step of Section~\ref{sec:plane} with about $70$ to $130$ digits for eight values of $n$ from $3$ to $24$ and seven exponents from $0.01$ to $40$. The integral \eqref{curv} is compared with direct differentiation for $n=3,4,5$. Another program searches for all equilibria from random starting points, in the plane and in space, without using the symmetry. In $480$ cases, with $q$ in every regime and partly within one percent of a threshold, number and types agree with Theorems~\ref{plane} and~\ref{space}. It uses ordinary floating-point numbers, so this is evidence and not a proof. The last program computes Table~\ref{tab:electric}, compares Theorem~\ref{thr} with numbers, and tests the monotonicity mentioned below.
+
+\section{Open questions}\label{sec:open}
+\begin{itemize}
+\item \emph{Is $q_+$ increasing in $\beta$ for $n\ge5$, and is $\rc$ increasing in $\beta$ for all $n$?} In our computations both hold for $n\le8$ and $n=10$, on $13$ exponents from $0.01$ to $60$. For $n=3$ and $4$ one can ask whether $q_+$ has only one maximum.
+\item \emph{Are $\rc$, $q_+$ and $q_-$ increasing in $n$?} In our computations they are, for $3\le n\le20$ and five exponents from $0.1$ to $10$.
+\item \emph{Unequal or alternating charges on the polygon.} Lemma~\ref{angle} needs equal charges, because it uses that the potential on a circle is a function of $\cos n\theta$.
+\item \emph{The rotating frame.} Does the method give the exact count and the critical central mass there?
+\end{itemize}
+
+\subsection*{Use of AI} The proofs, the programs, the refereeing, the audit of earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ABK} P. Arathoon, G. Ball, M. D. Kvalheim, \emph{The Maxwell conjecture is false}, preprint, 29 July 2026, \href{https://arxiv.org/abs/2607.27197}{arXiv:2607.27197}.
+\bibitem{ACL} N. Arustamyan, C. Cox, E. Lundberg, S. Perry, Z. Rosen, \emph{On the number of equilibria balancing Newtonian point masses with a central force}, preprint, 2021, \href{https://arxiv.org/abs/2106.11416}{arXiv:2106.11416}.
+\bibitem{BE1} D. Bang, B. Elmabsout, \emph{Representations of complex functions, means on the regular $n$-gon and applications to gravitational potential}, J. Phys. A \textbf{36} (2003), 11435--11450, \href{https://doi.org/10.1088/0305-4470/36/45/006}{doi:10.1088/0305-4470/36/45/006}. Only a summary read.
+\bibitem{BE2} D. Bang, B. Elmabsout, \emph{Restricted $N+1$-body problem: existence and stability of relative equilibria}, Celestial Mech. Dynam. Astronom. \textbf{89} (2004), 305--318, \href{https://doi.org/10.1023/B:CELE.0000043568.88562.bf}{doi:10.1023/B:CELE.0000043568.88562.bf}. Only a review read.
+\bibitem{Bil} M. Bilogliadov, \emph{Equilibria of the field generated by point charges}, preprint, 2014, \href{https://arxiv.org/abs/1404.7198}{arXiv:1404.7198}.
+\bibitem{CFK} M. Croustalloudi, D. G. Fakis, T. J. Kalvouridis, \emph{Regions of convergence in a Maxwell ring-type $N$-body system where the central body creates a post-Newtonian potential field}, conference paper. Our copy does not name the volume or the year.
+\bibitem{FM} Foundation-0/math0, public repository on GitHub, pull request 225 (opened 19 December 2026), file \file{ANALYSIS.md}, Section~1 (three charges) and Section~3, ``Centrally charged cross-polytopes in $\mathbb R^d$'', read at commit \file{79ea592}, \url{https://github.com/Foundation-0/math0/pull/225}.
+\bibitem{Kal} T. J. Kalvouridis, \emph{A planar case of the $n+1$ body problem: the `ring' problem}, Astrophys. Space Sci. \textbf{260} (1998), 309--325. Not read.
+\bibitem{NR} N. Nikolov, R. Rafailov, \emph{On the sum of powered distances to certain sets of points on the circle}, Pacific J. Math. \textbf{253} (2011), 157--168, \href{https://doi.org/10.2140/pjm.2011.253.157}{doi:10.2140/pjm.2011.253.157}.
+\bibitem{P1} F. Norris, \emph{The equilibria of equal charges at the corners of a regular polygon}, draft preprint, December 2026, \url{https://github.com/12fn/polygon-charge-equilibria}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" font-family="Helvetica,Arial,sans-serif" fill="black">
+<title>Two faces of the octahedron, each a triangle. Three copies cover the corners; the middle triangle is covered by one more copy on the left and by two on the right</title>
+<rect width="800" height="360" fill="white"/>
+<path d="M40.0,310.0 L217.1,310.0 L128.6,156.9 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M350.0,310.0 L172.9,310.0 L261.4,156.9 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M195.0,42.0 L106.4,195.1 L283.6,195.1 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M217.1,310.0 L172.9,310.0 L195.0,271.7 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M128.6,156.9 L106.4,195.1 L150.7,195.1 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M261.4,156.9 L283.6,195.1 L239.3,195.1 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M195.0,271.7 L150.7,195.1 L239.3,195.1 Z" fill="#bbbbbb" stroke="black" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M40.0,310.0 L350.0,310.0 L195.0,42.0 Z" fill="none" stroke="black" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="40.0" y="333.0" font-size="15" text-anchor="middle">(7,0,0)</text>
+<text x="350.0" y="333.0" font-size="15" text-anchor="middle">(0,7,0)</text>
+<text x="195.0" y="29.0" font-size="15" text-anchor="middle">(0,0,7)</text>
+<text x="195.0" y="225.7" font-size="15" text-anchor="middle">(1,2,2)</text>
+<text x="103.1" y="278.6" font-size="15" text-anchor="middle">(3,0,0)</text>
+<text x="286.9" y="278.6" font-size="15" text-anchor="middle">(0,3,0)</text>
+<text x="195.0" y="119.7" font-size="15" text-anchor="middle">(0,0,3)</text>
+<path d="M450.0,310.0 L627.1,310.0 L538.6,156.9 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M760.0,310.0 L582.9,310.0 L671.4,156.9 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M605.0,42.0 L516.4,195.1 L693.6,195.1 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M627.1,310.0 L582.9,310.0 L605.0,271.7 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M538.6,156.9 L516.4,195.1 L560.7,195.1 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M671.4,156.9 L693.6,195.1 L649.3,195.1 Z" fill="#e4e4e4" stroke="black" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M605.0,271.7 L560.7,195.1 L605.0,195.1 L627.1,233.4 Z" fill="#bbbbbb" stroke="black" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M605.0,195.1 L627.1,233.4 L649.3,195.1 Z" fill="#8f8f8f" stroke="black" stroke-width="1.4" stroke-linejoin="round"/>
+<path d="M450.0,310.0 L760.0,310.0 L605.0,42.0 Z" fill="none" stroke="black" stroke-width="2.4" stroke-linejoin="round"/>
+<text x="450.0" y="333.0" font-size="15" text-anchor="middle">(7,0,0)</text>
+<text x="760.0" y="333.0" font-size="15" text-anchor="middle">(0,−7,0)</text>
+<text x="605.0" y="29.0" font-size="15" text-anchor="middle">(0,0,7)</text>
+<path d="M585.7,209.3 L493.7,151.3" stroke="black" stroke-width="0.9"/>
+<text x="489.1" y="150.3" font-size="15" text-anchor="end">(2,−1,0)</text>
+<path d="M628.7,207.0 L716.7,145.0" stroke="black" stroke-width="0.9"/>
+<text x="721.1" y="144.0" font-size="15" text-anchor="start">(−1,−2,2)</text>
+<text x="513.1" y="278.6" font-size="15" text-anchor="middle">(3,0,0)</text>
+<text x="696.9" y="278.6" font-size="15" text-anchor="middle">(0,−3,0)</text>
+<text x="605.0" y="119.7" font-size="15" text-anchor="middle">(0,0,3)</text>
+</svg>

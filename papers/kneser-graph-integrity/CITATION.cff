@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Reinders (2023) for the conjecture."
+title: "On the integrity of Kneser graphs"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/kneser-graph-integrity"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/kneser-graph-integrity"
+license: Apache-2.0
+keywords:
+  - Kneser graph
+  - graph integrity
+  - vertex integrity
+  - intersecting families
+  - Kruskal-Katona theorem
+  - counterexample
+references:
+  - type: thesis
+    authors:
+      - family-names: Reinders
+        given-names: M.J.P.
+    title: "A Note on Integrity: ILP Modelling and Analysis on Graph Families"
+    institution:
+      name: "Delft University of Technology"
+    thesis-type: "bachelor's thesis"
+    year: 2023
+  - type: article
+    authors:
+      - family-names: Barefoot
+        given-names: C. A.
+      - family-names: Entringer
+        given-names: R.
+      - family-names: Swart
+        given-names: H.
+    title: "Vulnerability in graphs - a comparative survey"
+    journal: "Journal of Combinatorial Mathematics and Combinatorial Computing"
+    volume: 1
+    start: "13"
+    end: "22"
+    year: 1987

@@ -1,0 +1,19 @@
+Small boards, tiles written 1, 2, 3 for 2, 4, 8
+  2 x 3: lost after 9 drops, 212/121
+  2 x 4: lost after 12 drops, 2121/1212
+  2 x 5: lost after 15 drops, 12121/21212
+  3 x 3: lost after 13 drops, 121/212/121
+  3 x 4: lost after 20 drops, 2121/1312/2121
+  3 x 5: lost after 22 drops, 12121/21212/12121
+  3 x 6: lost after 29 drops, 121212/212121/121312
+  5 x 5: lost after 40 drops, 12121/21212/12121/21212/12321
+  5 x 6: lost after 48 drops, 121212/212121/121212/212121/123212
+Even boards: 169 boards from 6 x 6 to 30 x 30, every move legal, every table row as printed, lost after 3mn/2 + 3 drops
+  6 x 6: 57 drops, 212121/121212/212121/321212/212121/121212
+  8 x 8: 99 drops, 21212121/12121212/21212121/12121212/21212121/32121212/21212121/12121212
+m x 4 boards: m = 3, ..., 60, every table row as printed, lost after 6m + 2 drops
+  3 x 4: 20 drops, 1212/2131/1212
+  4 x 4: 26 drops, 1212/2131/1212/2121
+  5 x 4: 32 drops, 1212/2131/1212/2121/1212
+README: the game on the 4 x 4 board is the one played here
+paper: the game with 20 drops on the 3 x 4 board is the one played here

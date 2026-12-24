@@ -1,0 +1,7 @@
+GP(3,1) N=6 infeasible nodes 253
+GP(3,1) N=7 FEASIBLE nodes 7
+GP(4,1) N=8 FEASIBLE nodes 13
+GP(5,1) N=10 infeasible nodes 90923
+GP(5,1) N=11 FEASIBLE nodes 11
+GP(6,1) N=12 FEASIBLE nodes 42
+GP(8,3) N=16 FEASIBLE nodes 146

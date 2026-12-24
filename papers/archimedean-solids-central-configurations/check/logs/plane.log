@@ -1,0 +1,25 @@
+T: order 12, 0 mirrors, 10161 triangles tested, 4 clusters
+   near (0.000000, 0.525731, 0.850651): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant positive
+   near (0.275752, 0.275752, 0.920827): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+   near (0.275752, 0.275752, 0.920827): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+   near (0.000000, 0.707107, 0.707107): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+T_h: order 24, 3 mirrors, 3425 triangles tested, 2 clusters
+   near (0.253050, 0.684093, 0.684093): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+   near (0.350641, 0.350641, 0.868390): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant positive
+T_d: order 24, 6 mirrors, 1177 triangles tested, 1 cluster
+   near (0.000000, 0.469171, 0.883108): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant positive
+O: order 24, 0 mirrors, 20237 triangles tested, 4 clusters
+   near (0.250272, 0.441568, 0.861616): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant positive
+   near (0.000000, 0.469171, 0.883108): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+   near (0.253050, 0.684093, 0.684093): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+   near (0.350641, 0.350641, 0.868390): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+O_h: order 48, 9 mirrors, 1501 triangles tested, 1 cluster
+   near (0.212328, 0.489370, 0.845833): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant positive
+I: order 60, 0 mirrors, 27169 triangles tested, 4 clusters
+   near (0.154384, 0.203276, 0.966873): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant positive
+   near (0.150299, 0.000000, 0.988641): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+   near (0.000000, 0.193659, 0.981069): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+   near (0.214459, 0.238395, 0.947193): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant negative
+I_h: order 120, 15 mirrors, 1381 triangles tested, 1 cluster
+   near (0.124389, 0.168041, 0.977901): exactly one critical point in a rectangle of width < 0.0001, Hessian determinant positive
+plane: ALL PROVED

@@ -1,0 +1,5 @@
+Lemma B, rho <= 1: PROVED, 4 boxes
+  planted error (right side times 1.5): NOT PROVED
+Lemma B, rho >= 1: PROVED, 3 boxes
+  planted error (right side times 1.5): NOT PROVED
+the two identities for f~: equal at 300 random points

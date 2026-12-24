@@ -1,0 +1,12 @@
+N 20 minimal forbidden words 48
+   I states 2117 feasible means (max potential): [('1/7', 24), ('1/6', 20)]
+   S states 2628 feasible means (max potential): [('1/3', 26), ('4/11', 92)]
+   listed words of length <=N that are not minimal: 0 of 48 max listed length 64
+N 30 minimal forbidden words 82
+   I states 8661 feasible means (max potential): [('1/7', 24), ('1/6', 20)]
+   S states 11346 feasible means (max potential): [('8/27', 244), ('1/3', 26), ('4/11', 92)]
+   listed words of length <=N that are not minimal: 0 of 82 max listed length 64
+N 37 minimal forbidden words 192
+   I states 47070 feasible means (max potential): [('3/26', 94), ('1/7', 24), ('1/6', 20)]
+   S states 51868 feasible means (max potential): [('8/27', 244), ('1/3', 26), ('4/11', 92)]
+   listed words of length <=N that are not minimal: 0 of 192 max listed length 64

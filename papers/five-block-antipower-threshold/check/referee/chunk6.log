@@ -1,0 +1,29 @@
+const A=10 n=60 nodes=5554086 survivors=0
+const A=11 n=65 nodes=4556680 survivors=0
+const A=12 n=71 nodes=3973229 survivors=0
+const A=13 n=77 nodes=6008515 survivors=0
+const A=14 n=83 nodes=17060713 survivors=0
+const A=15 n=89 nodes=29333557 survivors=0
+const A=16 n=95 nodes=42641404 survivors=0
+alt B=20 H=20 n=59 T=12 nodes=66738546 survivors=0
+alt B=21 H=21 n=62 T=13 nodes=12593730 survivors=0
+alt B=21 H=20 n=62 T=13 nodes=73387255 survivors=0
+alt B=22 H=22 n=65 T=14 nodes=2495397 survivors=0
+alt B=23 H=23 n=68 T=14 nodes=602464 survivors=0
+alt B=23 H=22 n=68 T=14 nodes=2476234 survivors=0
+alt B=24 H=24 n=71 T=15 nodes=225056 survivors=0
+alt B=25 H=25 n=74 T=15 nodes=151777 survivors=0
+alt B=25 H=24 n=74 T=15 nodes=220767 survivors=0
+alt B=26 H=26 n=77 T=16 nodes=23335719 survivors=0
+alt B=27 H=27 n=80 T=16 nodes=65067392 survivors=0
+alt B=27 H=26 n=80 T=16 nodes=21877721 survivors=0
+alt B=28 H=28 n=83 T=17 nodes=890437 survivors=0
+alt B=29 H=29 n=86 T=18 nodes=410122 survivors=0
+alt B=29 H=28 n=86 T=18 nodes=931466 survivors=0
+alt B=30 H=30 n=89 T=18 nodes=244451 survivors=0
+alt B=31 H=31 n=92 T=19 nodes=274676 survivors=0
+alt B=31 H=30 n=92 T=19 nodes=293395 survivors=0
+alt B=32 H=32 n=95 T=19 nodes=384166 survivors=0
+alt B=33 H=33 n=98 T=20 nodes=248245 survivors=0
+alt B=33 H=32 n=98 T=20 nodes=392091 survivors=0
+ALL 28 SEARCHES PASS

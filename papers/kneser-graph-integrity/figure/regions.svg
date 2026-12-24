@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 764 358" width="764" height="358" font-family="Helvetica, Arial, sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="#fff"/>
+<rect x="62" y="14" width="26" height="16" fill="#000" stroke="#000"/>
+<text x="95" y="27" text-anchor="start">false</text>
+<rect x="152" y="14" width="26" height="16" fill="#fff" stroke="#000"/>
+<text x="185" y="27" text-anchor="start">open</text>
+<rect x="242" y="14" width="26" height="16" fill="#c4c4c4" stroke="#000"/>
+<text x="275" y="27" text-anchor="start">true</text>
+<text x="48" y="68" text-anchor="end">k = 2</text>
+<rect x="70" y="52" width="680" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="78" y="68" text-anchor="start">from 6</text>
+<text x="48" y="98" text-anchor="end">k = 3</text>
+<rect x="86" y="82" width="664" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="94" y="98" text-anchor="start">from 8</text>
+<text x="48" y="128" text-anchor="end">k = 4</text>
+<rect x="102" y="112" width="8" height="22" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="97" y="128" text-anchor="end">10</text>
+<rect x="110" y="112" width="56" height="22" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="138.0" y="128" text-anchor="middle">11–17</text>
+<rect x="166" y="112" width="584" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="174" y="128" text-anchor="start">from 18</text>
+<text x="48" y="158" text-anchor="end">k = 5</text>
+<rect x="118" y="142" width="8" height="22" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="113" y="158" text-anchor="end">12</text>
+<rect x="126" y="142" width="80" height="22" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="166.0" y="158" text-anchor="middle">13–22</text>
+<rect x="206" y="142" width="544" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="214" y="158" text-anchor="start">from 23</text>
+<text x="48" y="188" text-anchor="end">k = 6</text>
+<rect x="134" y="172" width="16" height="22" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="129" y="188" text-anchor="end">14–15</text>
+<rect x="150" y="172" width="256" height="22" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="278.0" y="188" text-anchor="middle">16–47</text>
+<rect x="406" y="172" width="344" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="414" y="188" text-anchor="start">from 48</text>
+<text x="48" y="218" text-anchor="end">k = 7</text>
+<rect x="150" y="202" width="24" height="22" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="145" y="218" text-anchor="end">16–18</text>
+<rect x="174" y="202" width="296" height="22" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="322.0" y="218" text-anchor="middle">19–55</text>
+<rect x="470" y="202" width="280" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="478" y="218" text-anchor="start">from 56</text>
+<text x="48" y="248" text-anchor="end">k = 8</text>
+<rect x="166" y="232" width="24" height="22" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="161" y="248" text-anchor="end">18–20</text>
+<rect x="190" y="232" width="344" height="22" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="362.0" y="248" text-anchor="middle">21–63</text>
+<rect x="534" y="232" width="216" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="542" y="248" text-anchor="start">from 64</text>
+<text x="48" y="278" text-anchor="end">k = 9</text>
+<rect x="182" y="262" width="32" height="22" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="177" y="278" text-anchor="end">20–23</text>
+<rect x="214" y="262" width="384" height="22" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="406.0" y="278" text-anchor="middle">24–71</text>
+<rect x="598" y="262" width="152" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="606" y="278" text-anchor="start">from 72</text>
+<text x="48" y="308" text-anchor="end">k = 10</text>
+<rect x="198" y="292" width="40" height="22" fill="#000" stroke="#000" stroke-width="1"/>
+<text x="193" y="308" text-anchor="end">22–26</text>
+<rect x="238" y="292" width="424" height="22" fill="#fff" stroke="#000" stroke-width="1"/>
+<text x="450.0" y="308" text-anchor="middle">27–79</text>
+<rect x="662" y="292" width="88" height="22" fill="#c4c4c4" stroke="#000" stroke-width="1"/>
+<text x="670" y="308" text-anchor="start">from 80</text>
+<line x1="62" y1="326" x2="750" y2="326" stroke="#000"/>
+<line x1="106.0" y1="326" x2="106.0" y2="332" stroke="#000"/>
+<text x="106.0" y="347" text-anchor="middle">10</text>
+<line x1="186.0" y1="326" x2="186.0" y2="332" stroke="#000"/>
+<text x="186.0" y="347" text-anchor="middle">20</text>
+<line x1="266.0" y1="326" x2="266.0" y2="332" stroke="#000"/>
+<text x="266.0" y="347" text-anchor="middle">30</text>
+<line x1="346.0" y1="326" x2="346.0" y2="332" stroke="#000"/>
+<text x="346.0" y="347" text-anchor="middle">40</text>
+<line x1="426.0" y1="326" x2="426.0" y2="332" stroke="#000"/>
+<text x="426.0" y="347" text-anchor="middle">50</text>
+<line x1="506.0" y1="326" x2="506.0" y2="332" stroke="#000"/>
+<text x="506.0" y="347" text-anchor="middle">60</text>
+<line x1="586.0" y1="326" x2="586.0" y2="332" stroke="#000"/>
+<text x="586.0" y="347" text-anchor="middle">70</text>
+<line x1="666.0" y1="326" x2="666.0" y2="332" stroke="#000"/>
+<text x="666.0" y="347" text-anchor="middle">80</text>
+<line x1="746.0" y1="326" x2="746.0" y2="332" stroke="#000"/>
+<text x="746.0" y="347" text-anchor="middle">90</text>
+<text x="48" y="347" text-anchor="end">n</text>
+</svg>

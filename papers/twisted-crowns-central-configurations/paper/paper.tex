@@ -1,0 +1,422 @@
+\documentclass[11pt]{amsart}
+\usepackage[hmargin=1in,vmargin=0.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\poch}[2]{(#1)_{#2}}
+
+\title[Two twisted rings]{The number of central configurations\\ of two twisted rings}
+\author{Finnegan Norris}
+\address{Independent researcher}
+\thanks{Draft preprint, not peer reviewed. Programs and figures:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/twisted-crowns-central-configurations}.}
+\date{December 2026 (draft)}
+
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Put $n$ equal masses $1$ on a regular $n$-gon and $n$ equal masses $m$ on a second one with the same centre, turned by $\pi/n$. For which ratios of the radii is this a central configuration? Barrab\'es and Cors conjectured in 2019 that for every $n\ge5$ there are exactly three such configurations if $m\ne1$, and two if $m=1$. We prove all four items of their conjecture for every $n\ge5$, and again for $n=4$, where the count is theirs. We also show that for $n\ge5$ and every $m$ exactly one of these configurations is convex. That there is at least one was known, given the first item. The proof is by hand except for finitely many inequalities with $n\le69$, which are proved in interval arithmetic. The first item, a count of zeros, is not claimed as new: it is contained in a theorem that Fernandes, Garcia, Llibre and Mello published in 2018. We prove it by hand, for every force law $1/r^{p+1}$ with $p>0$ and every $n\ge3$.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+A planar configuration of masses is \emph{central} if the acceleration of every body is the same negative multiple of its position, seen from the centre of mass. Then the bodies can circle around this centre without changing their mutual distances. A \emph{twisted crown} consists of $n$ masses $1$ on a regular $n$-gon of radius $1$ and $n$ masses $m$ on a regular $n$-gon of radius $a$ with the same centre, turned by $\pi/n$ (Figure~\ref{fig:crowns}). Barrab\'es and Cors \cite{BC} showed that it is central if and only if $m=H(a)$, where
+\begin{equation}\label{FH}
+\begin{gathered}
+ H(a)=\frac{aF(a)}{F(1/a)},\qquad F(a)=Sa-\sum_{j=1}^n\frac{a-\cos\theta_j}{(1+a^2-2a\cos\theta_j)^{3/2}},\\
+ \theta_j=\frac{(2j-1)\pi}n,\qquad S=\frac14\sum_{k=1}^{n-1}\frac1{\sin(k\pi/n)} .
+\end{gathered}
+\end{equation}
+They write on pp.~9--10 of the preprint \cite{BC} (we have not seen the journal version):
+\begin{quote}
+``\textbf{Conjecture 1} For any $n\ge5$:
+1. The function $F$, defined in (13), has only two positive solutions, denoted by $z_1$ and $z_2$.
+2. The set of admissible values for a $(2,n)$-crown is $A_2(n)=(0,1/z_2)\cup(z_1,1/z_1)\cup(z_2,\infty)$.
+3. For any value of the mass ratio $m>1$, there exists exactly three twisted $(2,n)$-crowns.
+4. For $m=1$, there exists exactly two twisted $(2,n)$-crowns.''
+\end{quote}
+
+\textbf{What was known, and what we have not seen.} \cite{BC} proves that a twisted crown exists for all $m>0$ and $n\ge3$. It gives the exact counts for $n=3$ and $n=4$, derives item~2 and ``at least three'' from item~1, and reports a numerical check that $H$ increases for $n\le100$. On item~1 it says on p.~9: ``as far as we know, no one has been able to prove that $F$ has exactly two zeros.'' But this count is contained in a theorem that was published before. Fernandes, Garcia, Llibre and Mello \cite[Theorem~1(b), p.~3 of the preprint]{FGLM} state in 2018 for $n$ equal masses at the corners of a regular $n$-gon and a body of null mass: ``There are $3n+1$ classes of central configurations for the $(n+1)$-body problem when $n\ge3$.'' These are the centre, one point on each semi-axis of symmetry through a mass, and two points on each of the $n$ other semi-axes. The points of the last kind are those with $F=0$, so \textbf{this contains item~1}. Their proof (p.~6) does not write out the count of zeros. It refers to ``the proof of Proposition~1, page~306'' of Bang and Elmabsout \cite{BE04}, a paper that we could not get. But Barrab\'es and Cors say of the same paper \cite{BE04} that the uniqueness of the two zeros is not proved there \cite[p.~9]{BC16}. We cannot decide this. Corbera, Llibre and Yuan \cite[Lemma~1(c), p.~5 of the preprint]{CLY} repeat the count in 2020 and credit \cite{BE03,BE04,FGLM}. \textbf{We make no claim that item~1 is new.} Our proof uses none of these papers. More is said in Section~\ref{sec:prior}.
+
+\begin{figure}[t]
+\centering
+\input{../figure/crowns.tikz}
+\caption{The three twisted crowns for $n=5$ and $m=2$. Black: masses $1$ at radius $1$. White: masses $2$ at radius $a$. Each panel has its own scale. Only the middle one is convex.}\label{fig:crowns}
+\end{figure}
+
+\begin{theorem}\label{main}
+Let $n\ge4$. The function $F$ has exactly two positive zeros $z_1<1<z_2$, and $1/z_2<z_1$. The set of all $a>0$ with $0<H(a)<\infty$ is
+\[
+ (0,1/z_2)\cup(z_1,1/z_1)\cup(z_2,\infty),
+\]
+and $H$ increases strictly from $0$ to $\infty$ on each of the three intervals. So for every $m>0$ there are exactly three radii $a$, one in each interval. They give three twisted crowns if $m\ne1$, and two if $m=1$.
+\end{theorem}
+
+Crowns are counted up to rotation and scaling, as in \cite{BC}. For $m\ne1$ a similarity between two crowns must map the ring of masses $1$ to the ring of masses $1$, so $a$ is determined. For $m=1$ the two rings may be exchanged. This identifies $a$ with $1/a$, and the three radii are $1$ and a pair $a,1/a$. For $n=4$ the theorem is \cite[Theorem~3]{BC}, with a different proof. For four and four \emph{equal} masses there is also a public list \cite{PC} of 3 December 2026 of all central configurations of eight equal masses with a rotational symmetry of order at least three. As it was reported to us, it contains the regular octagon and two squares turned by $45^\circ$ with the ratio of radii $0.5861626983$. This is the case $n=4$, $m=1$, and our value is $a=0.58616269829\ldots$ We have not checked that list.
+
+\begin{theorem}\label{convex}
+Let $n\ge5$ and $m>0$. Exactly one of the twisted crowns with masses $1$ and $m$ is convex, the one with $z_1<a<1/z_1$, and it is strictly convex. If $m>1$, then $1<a<1/\cos(\pi/n)$ for this crown: the heavier ring is the outer one.
+\end{theorem}
+
+Much of this is due to Barrab\'es and Cors. That a convex twisted crown is strictly convex for $n\ge5$ is the theorem of \cite{BCs}. That for $n\ge5$ there is at least one convex twisted crown for every $m$ is \cite[Theorem~4]{BC15}, under the assumption of item~1, and that its radius lies in $(z_1,1/z_1)$ is \cite[Proposition~3]{BC16}. What we add is that there is no second one. For $n=4$ Theorem~\ref{convex} fails (Section~\ref{sec:convex}).
+
+\begin{theorem}\label{power}
+Let $n\ge3$ and $p>0$, and let two unit masses at distance $r$ attract each other with the force $1/r^{p+1}$. Then the function $F$ of Section~\ref{sec:reduction} has exactly two positive zeros, $z_1<1<z_2$.
+\end{theorem}
+
+For $p=1$ this is item~1 of the conjecture. Theorem~\ref{power} is proved without a computer. Theorems~\ref{main} and~\ref{convex} use a computer for the inequalities listed in Section~\ref{sec:finite} and for nothing else.
+
+\begin{remark}
+The source \cite{BC} quotes these theorems: two concentric regular $n$-gons in a central configuration have equal masses within each $n$-gon \cite{ZZ} and are turned by $0$ or $\pi/n$ \cite{YZ1}, and for the angle $0$ there are exactly two configurations for every mass ratio \cite{MS}. If they are used as stated there, then for $n\ge4$ and masses $1$ and $m\ne1$ there are exactly \emph{five} planar central configurations of this kind, two nested and three twisted. For $m=1$ the same reasoning gives three, one nested and two twisted. We did not check the quoted theorems.
+\end{remark}
+
+\section{Reduction to one function of the ratio of the radii}\label{sec:reduction}
+Let $p>0$, $q=1+\frac p2$, $x=\pi/n$, $c=\cos x$, $s=\sin x$, $n\ge3$. Newton's law is $p=1$, $q=\frac32$. For $a>0$ let
+\[
+ z_j=\cos\theta_j,\quad d_j=1+a^2-2az_j,\quad G=\sum_jd_j^{-q},\quad A=\sum_jz_jd_j^{-q},\quad E=\sum_j(1-az_j)d_j^{-q}=G-aA,
+\]
+with $\theta_j=(2j-1)x$ and $j=1,\dots,n$. The two nearest masses are $j=1$ and $j=n$. They have $z_j=c$. All other $z_j$ are smaller than $c$. Let
+\[
+ S=\frac12\sum_{k=1}^{n-1}(2\sin kx)^{-p},\qquad F(a)=Sa-\sum_j(a-z_j)d_j^{-q}=Sa+A-aG .
+\]
+
+\begin{lemma}\label{balance}
+Let $N(a)=a^{p+1}F(a)$ and $D(a)=aF(1/a)$. Then $N=Sa^{p+2}+a^{p+1}(A-aG)$ and $D=S-a^{p+2}E$. The crown with the radii $1,a$ and the masses $1,m$ is central if and only if $m\,D(a)=N(a)$.
+\end{lemma}
+\begin{proof}
+The formula for $N$ is clear. Since $1+a^{-2}-2z_j/a=d_j/a^2$, we have $\sum_j(\frac1a-z_j)(d_j/a^2)^{-q}=a^{p+1}E$, so $F(1/a)=S/a-a^{p+1}E$. This is the formula for $D$. By symmetry the forces are radial. Two bodies of ring~1 at the angle $2kx$ have the distance $2\sin kx$, and the radial part of this force is $\frac12(2\sin kx)^{-p}$. So the pull towards the centre is $S+mE$ at a body of ring~1, and $mSa^{-p-1}+\sum_j(a-z_j)d_j^{-q}$ at a body of ring~2. The crown is central if and only if the second number is $a$ times the first one:
+$m(Sa^{-p-1}-aE)=Sa-\sum_j(a-z_j)d_j^{-q}$. Multiply by $a^{p+1}$.
+\end{proof}
+
+So $H=N/D$, and this is \eqref{FH} for $p=1$. Moreover $H(1/a)=1/H(a)$. The zeros of $F$ in $(0,1)$ are those of $N$, and the zeros $z>1$ are the numbers $1/a$ with $0<a<1$, $D(a)=0$. \emph{From now on $0<a\le1$.}
+
+Let $\varphi(a,\theta)=\sum_j(1+a^2-2a\cos(\theta-2jx))^{-p/2}$, the potential of ring~1 up to a factor, and let $U(a)$ be its second derivative in $\theta$ at $\theta=x$. Let $T=\sum_j\sin^2\theta_j\,d_j^{-q-1}$. Differentiation gives $U=p(p+2)a^2T-paA$. Put
+\[
+ M=paA-\frac Up=(p+1)aA-(p+2)a^2T .
+\]
+
+\begin{lemma}\label{deriv}
+$aE'=M$, $\ N'=a^{p-1}(2qSa^2+M)$ and $\ D'=-a^{p+1}(2qE+M)$.
+\end{lemma}
+\begin{proof}
+On the ray $\theta=x$ let $P=a\,\frac{d}{da}$. Then $P\varphi=pa(A-aG)$. The plane Laplacian of $|y|^{-p}$ is $p^2|y|^{-p-2}$, so $P^2\varphi+U=p^2a^2G$. As $1-az_j=d_j+a(z_j-a)$, we have $E=\varphi+\frac1pP\varphi$. Hence
+$PE=P\varphi+\frac1pP^2\varphi=p(aA-a^2G)+pa^2G-\frac Up=M$. From $N=Sa^{p+2}+\frac1pa^pP\varphi$ we get $PN=(p+2)Sa^{p+2}+a^p(P\varphi+\frac1pP^2\varphi)=a^p(2qSa^2+M)$. The last formula follows from $D=S-a^{p+2}E$ and $aE'=M$.
+\end{proof}
+
+\section{The second derivative as an integral over a simplex}\label{sec:simplex}
+Let $\Delta=1+a^2-2ac$ be the smallest $d_j$, let $y=2a/\Delta$ and $\delta_j=c-z_j\ge0$. Then
+\begin{equation}\label{dj}
+ d_j=\Delta(1+y\delta_j),\qquad y'=\frac{2(1-a^2)}{\Delta^2}\ge0 .
+\end{equation}
+Let $h=n-2$, and let $\delta_1^*,\dots,\delta_h^*>0$ be the $\delta_j$ of the masses that are not nearest. We write $|v|=v_1+\dots+v_h$ and $\poch bn=b(b+1)\cdots(b+n-1)$.
+
+\begin{lemma}\label{simplex}
+We have $U=C\,a^2\Delta^{-q-1}J(y)$ with $C=n^2\poch{p/2}n2^{3-n}$ and
+\[
+ J(y)=\int_{v_i\ge0,\ |v|\le y}\Bigl(1-\frac{|v|}y\Bigr)\Bigl(1+\sum_{i=1}^h\delta_i^*v_i\Bigr)^{-n-p/2}dv .
+\]
+$J$ is positive and strictly increasing for $y>0$, and $J(y)\to0$ as $y\to0$.
+\end{lemma}
+\begin{proof}
+We use the Hermite--Genocchi formula. For numbers $y_0,\dots,y_k$ and a smooth $g$ the divided difference is
+\[
+ [y_0,\dots,y_k]\,g=\int_{t_i\ge0,\ t_0+\dots+t_k=1}g^{(k)}(t_0y_0+\dots+t_ky_k)\,dt_1\cdots dt_k .
+\]
+(Induction: integrate over $t_k$ with $t_1,\dots,t_{k-1}$ fixed and $t_0+t_k$ constant. After multiplication by $y_k-y_0$ this gives the difference of the integrals for $y_1,\dots,y_k$ and for $y_0,\dots,y_{k-1}$.)
+
+Let $f(z)=(1+a^2-2az)^{-p/2}$ and $u=\cos n\theta$ with $-1<u<1$. The $n$ numbers $\cos(\theta-2jx)$ are distinct and are the roots of $T_n(z)=u$, where the Chebyshev polynomial $T_n$ has the leading coefficient $2^{n-1}$. So $\varphi$ is a function of $u$, and
+\[
+ \frac{d\varphi}{du}=\sum_{\text{roots }z}\frac{f'(z)}{T_n'(z)}=2^{1-n}[\text{all roots}]\,f'=2^{1-n}\int f^{(n)}\Bigl(\sum t_iz_i\Bigr)dt .
+\]
+The integral is continuous in $\theta$, also where roots coincide, so this formula holds at $u=-1$ too (one-sided derivative). From $\varphi_\theta=-n\sin(n\theta)\,d\varphi/du$ we get $U=n^2\,d\varphi/du$ at $u=-1$, where the roots are the $z_j$. Here $f^{(n)}(z)=(2a)^n\poch{p/2}n(1+a^2-2az)^{-n-p/2}$, and by \eqref{dj} the last bracket at $z=\sum t_jz_j$ is $\Delta(1+y\sum t_j\delta_j)$. It does not depend on the shares $t_1,t_n$ of the two nearest masses. For given shares $t=(t_1^*,\dots,t_h^*)$ of the others, one of them runs through an interval of length $1-|t|$. Therefore
+\[
+ U=n^22^{1-n}(2a)^n\poch{p/2}n\,\Delta^{-n-p/2}\int_{t_i^*\ge0,\ |t|\le1}(1-|t|)\Bigl(1+y\sum\delta_i^*t_i^*\Bigr)^{-n-p/2}dt .
+\]
+Put $v=yt$. This gives the factor $y^{-h}=(\Delta/2a)^{n-2}$, and the powers combine to the claim. If $y$ grows, then the region grows, $1-|v|/y$ grows, and the other factor does not depend on $y$. So $J$ is strictly increasing. Finally $0<J(y)\le y^h$.
+\end{proof}
+The same method is used in \cite[Lemmas 5 and 6, and Section 4]{PCE} for the equilibria of equal charges.
+
+\section{Two monotonicity arguments}\label{sec:mono}
+The $z_j$ have the sum $0$ and are not all equal. So by Chebyshev's sum inequality
+\begin{equation}\label{cheb}
+ \sum_jz_j\,g(z_j)>0\qquad\text{for every strictly increasing function }g .
+\end{equation}
+
+\begin{lemma}\label{B}
+$A=\Delta^{-q}B(y)$ with $B(y)=\sum_jz_j(1+y\delta_j)^{-q}$. For $y>0$ we have $B(y)>0$, and $B(y)/y$ is strictly decreasing.
+\end{lemma}
+\begin{proof}
+For $y>0$ the number $(1+y\delta_j)^{-q}$ is a strictly increasing function of $z_j=c-\delta_j$, so $B>0$ by \eqref{cheb}. Next,
+\[
+ B-yB'=\sum_jz_jg(\delta_j),\qquad g(\delta)=\frac{1+(q+1)y\delta}{(1+y\delta)^{q+1}},\qquad \frac{g'}g=(q+1)y\Bigl(\frac1{1+(q+1)y\delta}-\frac1{1+y\delta}\Bigr)<0
+\]
+for $\delta>0$. So $g(\delta_j)$ is also a strictly increasing function of $z_j$, and $B-yB'>0$ by \eqref{cheb}. This means $(B/y)'<0$.
+\end{proof}
+
+\begin{lemma}[first argument]\label{first}
+On $(0,1]$ the function $D$ is strictly decreasing, or there is a point $r_D\in(0,1)$ such that $D$ is strictly decreasing on $(0,r_D]$ and strictly increasing on $[r_D,1]$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{deriv} we need the sign of $2qE+M=2qG-2aA-\frac Up$. By \eqref{dj} and Lemmas~\ref{simplex} and~\ref{B},
+\[
+ \Delta^q(2qE+M)=R(a)-\frac Cp\cdot\frac{a^2}\Delta J(y),\qquad R(a)=\sum_j(2q-2az_j)(1+y\delta_j)^{-q} .
+\]
+Here $2q-2az_j=p+2-2az_j>0$. So $R'=-2B(y)-q\,y'\sum_j\delta_j(2q-2az_j)(1+y\delta_j)^{-q-1}<0$. Also $J(y)$ does not decrease and $\frac d{da}\log\frac{a^2}\Delta=\frac{2(1-ac)}{a\Delta}>0$. So the right side is strictly decreasing in $a$. It tends to $2qn>0$ as $a\to0$. Hence it has at most one change of sign, from $+$ to $-$.
+\end{proof}
+
+\begin{lemma}[second argument]\label{second}
+Suppose that
+\begin{equation}\label{P2}
+ -\frac{M(c)}{c^2}>\frac{2qS}{\cos^{2q+2}(x/2)} .
+\end{equation}
+Then there is a point $r_N\in(0,c)$ such that $N$ is strictly increasing on $(0,r_N]$ and strictly decreasing on $[r_N,1]$. Moreover there is a point $r_E\in(0,r_N)$ such that $M>0$ on $(0,r_E)$ and $M<0$ on $(r_E,1]$. So $E$ has its maximum on $(0,1]$ at $r_E$.
+\end{lemma}
+\begin{proof}
+We need the sign of $2qS+M/a^2$. Since $\Delta/a=2/y$,
+\begin{equation}\label{key}
+ \Delta^{q+1}\Bigl(2qS+\frac M{a^2}\Bigr)=2qS\Delta^{q+1}+\frac{2pB(y)}y-\frac CpJ(y) .
+\end{equation}
+On $(0,c]$ the function $\Delta$ is decreasing, $y$ is strictly increasing, $B/y$ is strictly decreasing and $J$ is strictly increasing. So \eqref{key} is strictly decreasing. For small $a$ it is positive, because $B(y)/y\to B'(0)=-q\sum_jz_j\delta_j=q\sum_jz_j^2>0$ and $J\to0$. On $[c,1]$ the function $\Delta$ grows again, so $\Delta\le\Delta(1)$, but $y$ still grows. So on $[c,1]$ the value of \eqref{key} is at most
+\[
+ 2qS\Delta(1)^{q+1}+\Bigl(\frac{2pB}y-\frac CpJ\Bigr)(y(c))=2qS\Delta(1)^{q+1}+\Delta(c)^{q+1}\frac{M(c)}{c^2} .
+\]
+With $\Delta(c)=s^2$ and $\Delta(1)=2-2c=s^2/\cos^2(x/2)$ this is negative by \eqref{P2}. This proves the first claim. The same proof with $0$ in place of the first term $2qS$ gives the claim on $M$. At $r_N$ we have $M=-2qSa^2<0$, so $r_E<r_N$. The last statement is $aE'=M$.
+\end{proof}
+
+\begin{lemma}\label{P1}
+$E(1)-S\ge\frac12(2\sin\frac x2)^{-p}>0$.
+\end{lemma}
+\begin{proof}
+At $a=1$ we have $d_j=4\sin^2(\theta_j/2)$ and $1-z_j=d_j/2$, so $E(1)=\frac12\sum_{j=1}^ng((j-\frac12)x)$ with $g(t)=(2\sin t)^{-p}$, and $S=\frac12\sum_{k=1}^{n-1}g(kx)$. The function $\log g$ is convex on $(0,\pi)$, so $g$ is convex and $g(kx)\le\frac12\bigl(g((k-\frac12)x)+g((k+\frac12)x)\bigr)$. Add this for $k=1,\dots,n-1$ and use $g(\pi-\frac x2)=g(\frac x2)$.
+\end{proof}
+
+\begin{lemma}\label{P2lem}
+Inequality \eqref{P2} holds for every $n\ge3$ and every $p>0$.
+\end{lemma}
+\begin{proof}
+Let $a=c$. Then $-M(c)/c^2=(p+2)T-(p+1)A/c$, and with $d_j=1+c^2-2cz_j$
+\[
+ \sin^2\theta_j-\frac{z_j}cd_j=1+z_j^2-z_j\Bigl(c+\frac1c\Bigr)=(c-z_j)\Bigl(\frac1c-z_j\Bigr)\ge0 .
+\]
+So the left side of \eqref{P2} is
+\begin{equation}\label{P2sum}
+ \sum_jd_j^{-q-1}\Bigl[\sin^2\theta_j+(p+1)(c-z_j)\Bigl(\frac1c-z_j\Bigr)\Bigr] .
+\end{equation}
+No term is negative. The two nearest masses have $d_j=s^2=\sin^2\theta_j$ and give $2/s^{p+2}$. The other terms are positive. We multiply \eqref{P2} by $s^{p+2}$ and write $\kappa=\cos(x/2)$. The new right side is $\varrho=(p+2)Ss^{p+2}/\kappa^{p+4}$. It is enough to show $\varrho\le2$, or to count more terms on the left.
+
+\emph{$n\ge5$.} From $\sin kx\ge s$ we get $S\le\frac{n-1}2(2s)^{-p}$, so $\varrho\le\frac{p+2}2(2\kappa)^{-p}\cdot(n-1)s^2\kappa^{-4}$. The derivative of $\log\bigl(\frac{p+2}2(2\kappa)^{-p}\bigr)$ in $p$ is $\frac1{p+2}-\log2\kappa<\frac12-\log1.9<0$, as $\kappa\ge\cos18^\circ>0.95$. So the first factor is at most $1$, its value at $p=0$. The second factor is at most $\pi^2\frac{n-1}{n^2}\kappa^{-4}$, which decreases in $n$ and is less than $1.94$ at $n=5$.
+
+\emph{$n=4$.} Here $S=2^{-p/2}+\frac12\,2^{-p}$, $s^2=\frac12$ and $\kappa^2=\frac{2+\sqrt2}4$, so $\varrho=\frac{p+2}{2\kappa^4}\bigl((2\kappa)^{-p}+\frac12(2^{3/2}\kappa)^{-p}\bigr)$. As $\log2\kappa>0.6>\frac12$, both parts decrease in $p$, and so does $\varrho$. It is less than $2.06$ at $p=0$ and less than $1.51$ at $p=1$. So $\varrho<2$ for $p\ge1$. For $p\le1$ we count the two far masses in \eqref{P2sum}. They have $z_j=-c$, $d_j=\frac52$ and $[\dots]=\frac12+3(p+1)$. Multiplied by $s^{p+2}$ they add $(0.56+0.48p)5^{-p/2}$. The logarithm of this is concave, so its minimum on $[0,1]$ is at an end, and it is at least $0.46$. And $2.46>2.06$.
+
+\emph{$n=3$.} Here $c=\frac12$, $s^2=\kappa^2=\frac34$, $S=3^{-p/2}$, and the far mass has $z_j=-1$, $d_j=\frac94$ and $[\dots]=\frac92(p+1)$. After multiplication by $3^{p/2}(\frac34)^{p/2+1}$ inequality \eqref{P2} reads $2\cdot3^{p/2}+\frac23(p+1)>\frac43(p+2)$, that is $3^{p/2}>1+\frac p3$. This is true, as $3^{p/2}\ge1+\frac{\log3}2p$ and $\log3>1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{power}]
+By Lemma~\ref{P2lem} we may use Lemma~\ref{second}. $N(0+)=0$, $N$ increases on $(0,r_N]$ and decreases on $[r_N,1]$, and $N(1)=S-E(1)<0$ by Lemma~\ref{P1}. So $N$ has exactly one zero $z_1$ in $(0,1)$, and $z_1>r_N$. Next, $D(0+)=S>0$ and $D(1)=S-E(1)<0$. With Lemma~\ref{first}, $D$ has exactly one zero $w$ in $(0,1)$. It is positive before $w$ and negative after, and $w<r_D$ if $r_D$ exists. So $F$ has the zeros $z_1$ and $z_2=1/w$, and $F(1)=N(1)\ne0$.
+\end{proof}
+
+\section{The order of the zeros and the growth of \texorpdfstring{$H$}{H}}\label{sec:order}
+\begin{figure}[t]
+\centering
+\input{../figure/proof.tikz}
+\caption{The functions $N$ and $D$ for $n=7$ and Newton's law. $H=N/D$ is positive on $(0,w)$ and on $(z_1,1]$. On the first interval $N$ rises and $D$ falls. On the second one both are negative, $N$ still falls and $D$ rises again. So $H$ increases on both.}\label{fig:proof}
+\end{figure}
+From here on $p=1$, so $2q=3$. We keep $z_1$, $w=1/z_2$, $r_N$, $r_D$, $r_E$. The following is proved in Sections~\ref{sec:hand} and~\ref{sec:finite}. Let $W=N'D-ND'$, so that $H'=W/D^2$.
+\begin{itemize}
+\item[(C1)] For $n=4,5,6$: $W>0$ on $[\frac1{20},1]$, $N'(\frac1{20})>0>D'(\frac1{20})$, and there is a $\rho$ with $D(\rho)<0<N(\rho)$. It is $\rho=0.65,\,0.63,\,0.7$ for $n=4,5,6$.
+\item[(C2)] $N(c)>0$ for $n\ge5$.
+\item[(C3)] $3E(c)+M(c)<0$ for $n\ge7$.
+\item[(C4)] For $n\ge7$ there is a $\rho\in(0,1)$ with $3S\rho^2+M(\rho)\ge0\ge D(\rho)$.
+\end{itemize}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{Let $n\ge7$.} By (C4) and Lemma~\ref{deriv}, $\rho\le r_N$ and $w\le\rho$. So $w\le r_N<z_1$. By (C2), $c<z_1$, since $N<0$ after $z_1$. By (C3), $r_D$ exists and $r_D<c$. So
+\[
+ w\le r_N<c<z_1\qquad\text{and}\qquad w<r_D<c .
+\]
+On $(0,w)$ we have $N,D>0$, $N'>0$ and $D'<0$. So $H$ increases strictly from $0$ to $\infty$. On $(z_1,1]$ we have $N,D<0$, $N'<0$ and $D'>0$. So $H=|N|/|D|$ increases strictly from $0$ to $H(1)=1$. Between $w$ and $z_1$ we have $D<0<N$, so $H<0$. At $w$ and $z_1$ exactly one of $N,D$ is $0$, and $mD=N$ has no solution $m>0$.
+
+\emph{Let $n=4,5,6$.} By (C1), $w<\rho<z_1$. Since $r_N$ and, if it exists, $r_D$ are the only turning points, (C1) also gives $N'>0>D'$ on $(0,\frac1{20}]$. So $H$ increases on $(0,\frac1{20}]\cap(0,w)$, and by $W>0$ also on the rest of $(0,w)$ and on $(z_1,1]$. The limits are the same as before.
+
+For $a>1$ we use $H(1/a)=1/H(a)$. The interval $(z_1,1]$ is continued to $(z_1,1/z_1)$, and $(0,w)$ becomes $(z_2,\infty)$. On each of the three intervals $H$ increases strictly from $0$ to $\infty$. The count of crowns was explained after the theorem.
+\end{proof}
+
+\section{Proof of the inequalities for large \texorpdfstring{$n$}{n}}\label{sec:hand}
+Let $p=1$ and $L=\log(4n/\pi)$. We prove (C2) for $n\ge10$, (C3) for $n\ge13$ and (C4) for $n\ge70$.
+
+\begin{lemma}\label{sums}
+$\displaystyle\frac n{2\pi}\le E(1)-S\le\frac{\log2}x+\frac1{2\pi}$ and $\displaystyle S\le\frac n{2\pi}L$.
+\end{lemma}
+\begin{proof}
+The first inequality is Lemma~\ref{P1} with $\sin\frac x2\le\frac x2$. For the last one, $\csc$ is convex on $(0,\pi)$, so $\csc(kx)$ is at most its mean over $[(k-\frac12)x,(k+\frac12)x]$. Hence $S\le\frac1{4x}\int_{x/2}^{\pi-x/2}\csc=\frac1{2x}\log\cot\frac x4\le\frac1{2x}\log\frac4x$.
+
+For the second one, let $\Lambda(f)=\sum_{j=1}^nf((j-\frac12)x)-\sum_{k=1}^{n-1}f(kx)$, so that $4(E(1)-S)=\Lambda(\csc)$. The partial fractions of $\csc$ can be arranged as
+\[
+ \csc t=\frac1t+\frac1{\pi-t}+\sum_{i\ge1}(-1)^ip_i(t),\qquad p_i(t)=\frac1{i\pi+t}+\frac1{(i+1)\pi-t}\qquad(0<t<\pi).
+\]
+Let $f$ be convex on $[0,\pi]$ and symmetric about $\frac\pi2$. The inequality used for Lemma~\ref{P1} gives $\Lambda(f)\ge f(\frac x2)\ge f(\frac\pi2)$. And $f((j-\frac12)x)\le\frac12\bigl(f((j-1)x)+f(jx)\bigr)$ gives $\Lambda(f)\le f(0)$. Therefore
+\[
+ \Lambda(p_i)\ge p_i\Bigl(\frac\pi2\Bigr)=\frac4{(2i+1)\pi}\ge\frac2{(i+1)\pi}\ge p_{i+1}(0)\ge\Lambda(p_{i+1})>0 .
+\]
+So $-\Lambda(p_1)+\Lambda(p_2)-\cdots\le0$, and with $H_k=1+\frac12+\dots+\frac1k$
+\[
+ 4(E(1)-S)\le\Lambda\Bigl(\frac1t+\frac1{\pi-t}\Bigr)=\frac2x\Bigl(\sum_{j=1}^n\frac2{2j-1}-H_{n-1}\Bigr)=\frac2x\Bigl(2(H_{2n}-H_n)+\frac1n\Bigr)\le\frac2x\Bigl(2\log2+\frac1n\Bigr).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of \textup{(C2)} for $n\ge10$]
+At $a=c$ we have $2c(c-z_j)=d_j-s^2$, so $N(c)/c^2=Sc-\sum_j(c-z_j)d_j^{-3/2}=Sc-\frac1{2c}(\varphi-s^2G)$. So $N(c)>0$ is the same as $c^2S+\frac12s^2G>\frac12\varphi$. The two nearest masses give $\frac12s^2G\ge\frac1s\ge\frac1x$. From $d_j=(1-c)^2+4c\sin^2(\theta_j/2)\ge4c\sin^2(\theta_j/2)$ we get $\frac12\varphi\le c^{-1/2}E(1)$. So it is enough to show
+\begin{equation}\label{C2}
+ \frac1x-(E(1)-S)>s^2S+(c^{-1/2}-1)E(1) .
+\end{equation}
+By Lemma~\ref{sums}, $x$ times the left side is at least $1-\log2-\frac x{2\pi}\ge0.3068-0.1592x$. For $n\ge10$ we have $c^{-1/2}-1=\frac{1-c}{\sqrt c(1+\sqrt c)}\le0.26x^2$. As $xS\le\frac L2$ and $xE(1)\le\frac L2+\log2+\frac x{2\pi}$, $x$ times the right side is at most $x^2(0.63L+0.181+0.042x)$. The numbers $x$ and $x^2L$ decrease in $n$. At $n=10$ we have $0.178+0.1592x<0.229<0.3068$.
+\end{proof}
+This inequality is \cite[Proposition~2]{BCs}, for every $n\ge5$, and $D(c)<0$ is Proposition~3 there. We do not use them.
+
+\begin{proof}[Proof of \textup{(C3)} for $n\ge13$]
+At $a=c$ we have $-(3E+M)=3c^2T+cA-3G=\sum_jf_jd_j^{-5/2}$ with
+\[
+ f_j=3c^2\sin^2\theta_j-(3-cz_j)d_j=\sin^2\theta_j(3c^2+cz_j-3)-(3-cz_j)(c-z_j)^2 .
+\]
+The two nearest masses give $2(4c^2-3)/s^3=(2-8s^2)/s^3$. We bound the other terms from below.
+
+\emph{Masses with $z_j<0.6$.} Here $d_j\ge1+c^2-1.2c\ge0.64$ and $f_j\ge-4d_j$. So the term is at least $-4/0.64^{3/2}\ge-7.82$.
+
+\emph{Masses with $z=z_j\ge0.6$.} From $c^2=1-s^2$ and $c\ge c^2$ we get $3c^2+cz-3\ge z-4s^2$ and $3-cz\le3-z+s^2$. Also $(c-z)^2\le(1-z)^2\le1-z^2=\sin^2\theta_j$. Hence
+\[
+ f_j\ge(1-z^2)z-(3-z)(1-z)^2-5s^2\sin^2\theta_j=(1-z)(5z-3)-5s^2\sin^2\theta_j\ge-5s^2\sin^2\theta_j\ge-5s^2d_j .
+\]
+So the term is at least $-5s^2|\sin\theta_j|^{-3}$. Up to a reflection $\theta_j=(2i-1)x\le\arccos0.6<0.9273$ with $i\ge2$, so $\sin\theta_j\ge0.8627\,\theta_j$. As $\sum_{i\ge2}(2i-1)^{-3}=\frac78\zeta(3)-1<0.0519$, all these terms together are at least $-5x^2\cdot2\cdot0.0519\cdot1.558/x^3\ge-0.26n$.
+
+Altogether $-(3E(c)+M(c))\ge(2-8s^2)/s^3-8.1n$. Since $s\le x$ and $(2-8s^2)/s^3$ decreases in $s$ for $s^2<\frac34$, this is at least $n\bigl(\frac{2n^2-8\pi^2}{\pi^3}-8.1\bigr)$. It is positive if $2n^2>330.2$, that is for $n\ge13$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(C4)} for $n\ge70$]
+We take $\rho=r_E$. As $M(r_E)=0$, the first condition holds. Let $b=1-\frac4n$. We show below that $M(b)>0$. Then $b<r_E$, and since $E$ is largest at $r_E$, $r_E^3E(r_E)\ge b^3E(1)$. So $D(r_E)\le0$ follows from $b^3E(1)\ge S$. By Lemma~\ref{sums}, $E(1)/S\ge1+\frac1L$, and $b^3\ge1-\frac{12}n$. The inequality $(1-\frac{12}n)(1+\frac1L)\ge1$ is the same as $n\ge12(L+1)$. This is true for $n=70$, where $12(L+1)<65.9$, and $n-12L$ increases for $n>12$.
+
+\emph{$M(b)>0$ for $n\ge60$.} Let $\gamma_i=\binom{2i}i4^{-i}$. For $0<a<1$ we have $(1+a^2-2a\cos\theta)^{-1/2}=b_0+2\sum_{k\ge1}b_k\cos k\theta$ with $b_k=\sum_{i\ge0}\gamma_i\gamma_{i+k}a^{k+2i}$. If we sum over the ring at $\theta=x$, only the multiples $k=ln$ remain, with the factor $n\cos(l\pi)=(-1)^ln$. By the proof of Lemma~\ref{deriv}, $M=P(P+1)\varphi$ with $P=a\frac d{da}$. The numbers $M_k=P(P+1)b_k$ are positive, because $P(P+1)a^i=i(i+1)a^i$. Hence
+\begin{equation}\label{fourier}
+ M\ge n\Bigl(M_0-2\sum_{l\text{ odd}}M_{ln}\Bigr).
+\end{equation}
+\emph{The term $M_0$.} The numbers $\gamma_i^2(i+\frac12)$ decrease to $\frac1\pi$. So $M_0=\sum_i2i(2i+1)\gamma_i^2a^{2i}\ge\frac4\pi\sum_iia^{2i}=\frac4\pi\cdot\frac{a^2}{(1-a^2)^2}$. At $a=b$ we have $1-a^2=\frac8n(1-\frac2n)$ and $a/(1-\frac2n)=\frac{n-4}{n-2}\ge\frac{56}{58}$, so $M_0\ge0.0185n^2$.
+
+\emph{The terms $M_k$, $k\ge1$.} From $\gamma_i=\frac1\pi\int_0^1t^{i-1/2}(1-t)^{-1/2}dt$ we get $b_k=\frac1\pi\int_0^1t^{k-1/2}(1-t)^{-1/2}a^k\omega^{-1/2}dt$ with $\omega=1-a^2t$. Here
+\[
+ P(P+1)(a^k\omega^{-1/2})=a^k\bigl[k(k+1)\omega^{-1/2}+(2k+3)a^2t\,\omega^{-3/2}+3a^4t^2\omega^{-5/2}\bigr] .
+\]
+We use $a^2t\le1$, $\omega\ge\omega_0=1-a^2$ and $\gamma_k\le(\pi k)^{-1/2}$ (the numbers $\gamma_k^2k$ increase to $\frac1\pi$):
+\[
+ M_k\le a^k(\pi k)^{-1/2}\bigl[k(k+1)\omega_0^{-1/2}+(2k+3)\omega_0^{-3/2}+3\omega_0^{-5/2}\bigr] .
+\]
+Now let $a=b$, $k=ln$ and $n\ge60$. Then $a^k\le e^{-4l}$ and $\omega_0\ge7.733/n$, so
+\[
+ M_{ln}\le n^2e^{-4l}(\pi l)^{-1/2}\bigl[0.3657\,l^2+0.0954\,l+0.0181\bigr] .
+\]
+This is at most $0.00496n^2$ for $l=1$, and less than $0.00001n^2$ for all odd $l\ge3$ together. By \eqref{fourier}, $M(b)\ge n^3(0.0185-0.0100)>0$.
+\end{proof}
+
+\section{The finite rest, in interval arithmetic}\label{sec:finite}
+What remains is a finite list. This is the only place where the proof of Theorems~\ref{main} and~\ref{convex} uses a computer.
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+& by computer & by hand & used for\\
+\midrule
+item 1 (Theorem~\ref{power}) & never & all $n\ge3$ & \\
+(C1), $W>0$ and signs & $n=4,5,6$ & & order and growth\\
+(C2) $N(c)>0$ & $n=5,\dots,9$ & $n\ge10$ & growth; convexity\\
+(C3) $3E(c)+M(c)<0$ & $n=7,\dots,12$ & $n\ge13$ & growth\\
+(C4) the point $\rho$ & $n=7,\dots,69$ & $n\ge70$ & order and growth\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(C2) to (C4) are inequalities at single points, $c$ or a rational number $\rho$. For (C4) one can take $\rho=0.7$ for $n=7$, $\rho=1-\frac{2.2}n$ for $8\le n\le19$ and $\rho=1-\frac{2.5}n$ for $20\le n\le69$. Only (C1) concerns an interval. It is cut into pieces until $W>0$ is certain on each.
+
+The program \texttt{certificate.py} works with integers and $200$ binary places and rounds outward. It computes $\pi$, cosines and square roots itself. For (C1) it needs $46$, $24$ and $23$ pieces. The program \texttt{second.py} is a second one. It has the same outline, with the same way of halving the interval, but it computes differently. It uses pairs of double precision numbers that are moved outward after each operation, other formulas for $N'$ and $D'$, and its own points $\rho$. It proves the same list, and (C2) to (C4) up to $n=130$. So the proof by hand and the computation overlap. Both programs stop with an error if an inequality cannot be proved, and both confirm that $N(c)<0$ for $n=4$ and $3E(c)+M(c)>0$ for $n=6$. So the starting values in (C2) and (C3) cannot be lowered.
+
+Some certified values, rounded towards $0$: $N(c)\ge0.0660$ for $n=5$. This is the tightest case of (C2). $3E(c)+M(c)\le-2.88$ for $n=7$. For $n=5$ we have $N(0.63)\ge0.495$ and $D(0.63)\le-0.025$. The zero $w=0.62581\ldots$ is close to $0.63$, so this is not a loss of accuracy.
+
+\section{Convex crowns}\label{sec:convex}
+\begin{proof}[Proof of Theorem~\ref{convex}]
+Join the $2n$ bodies in the order of their angles. This polygon is star-shaped about the centre, so it is convex if and only if no interior angle exceeds $\pi$, and strictly convex if and only if all are smaller than $\pi$. The two neighbours of a body of ring~2 are two adjacent bodies of ring~1. The line through them has the distance $c$ from the centre. So the angle at a body of ring~2 is less than $\pi$ if and only if $a>c$, and it is $\pi$ if and only if $a=c$. In the same way the angles at ring~1 are less than $\pi$ if and only if $1>ac$. So a twisted crown is convex if and only if $c\le a\le1/c$, as in \cite[(1)]{BCs}, and strictly convex if and only if $c<a<1/c$.
+
+Let $n\ge5$. We have $c<z_1$ by (C2). So the crown with $a\in(z_1,1/z_1)$ is strictly convex. Also $w<c$: for $n\ge7$ this was shown in Section~\ref{sec:order}, and for $n=5,6$ we have $w<\rho\le0.7<c$. So the crowns with $a<w$ and with $a>1/w$ are not convex. By Theorem~\ref{main} exactly one crown has $a\in(z_1,1/z_1)$. Since $H(1)=1$ and $H$ increases there, it has $1<a<1/z_1<1/c$ if $m>1$.
+\end{proof}
+
+For $n=4$ we have $w=0.6240\ldots<z_1=0.6973\ldots<c=0.7071\ldots$ The crown with $a\in(z_1,1/z_1)$ is convex only for $H(c)\le m\le1/H(c)=16.0567\ldots$, and for all other $m$ there is no convex twisted crown. This is \cite[Theorem~3]{BC15}, with the same number.
+
+Table~\ref{tab} shows some values. In every row with $m>1$ the first crown has the heavier ring inside, the other two have it outside.
+
+\begin{table}[t]
+\caption{Zeros of $F$ and radii of the crowns, rounded. The middle radius for $m=1$ is $1$.}\label{tab}
+\begin{tabular}{@{}rcccc@{\qquad}cc@{\qquad}ccc@{}}
+\toprule
+$n$ & $1/z_2$ & $c$ & $z_1$ & $z_2$ & \multicolumn{2}{c}{$m=1$} & \multicolumn{3}{c}{$m=2$}\\
+\midrule
+$4$ & $0.6241$ & $0.7071$ & $0.6974$ & $1.6024$ & $0.5862$ & $1.7060$ & $0.6074$ & $1.2050$ & $1.8678$\\
+$5$ & $0.6258$ & $0.8090$ & $0.8222$ & $1.5979$ & $0.5465$ & $1.8300$ & $0.5844$ & $1.0827$ & $2.0548$\\
+$6$ & $0.6280$ & $0.8660$ & $0.8843$ & $1.5922$ & $0.5364$ & $1.8642$ & $0.5773$ & $1.0469$ & $2.0934$\\
+$8$ & $0.6351$ & $0.9239$ & $0.9401$ & $1.5745$ & $0.5374$ & $1.8607$ & $0.5788$ & $1.0219$ & $2.0816$\\
+$12$ & $0.6515$ & $0.9659$ & $0.9754$ & $1.5349$ & $0.5519$ & $1.8118$ & $0.5935$ & $1.0085$ & $2.0212$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Other force laws, and what is open}\label{sec:open}
+\textbf{Items 2 to 4 for other exponents} are open for $n\ge4$ and $p\ne1$. In floating point, for $16$ values of $p$ between $0.01$ and $20$ and $4\le n\le60$, we always find $1/z_2<z_1$ and a function $H$ that increases on the admissible set. So three crowns seem to be the rule for $n\ge4$. This is evidence and not a proof. Our proof does not carry over at once. For large $p$ the inequality that replaces (C3) starts at larger $n$, and (C4) needs a new estimate for every $p$.
+
+\textbf{The force $1/r$}, the limit $p\to0$, belongs to point vortices. Here $S=\frac{n-1}2$, and $\prod_jd_j=(1+a^n)^2$ gives $\sum_j(a-z_j)/d_j=na^{n-1}/(1+a^n)$. So
+\[
+ \frac{2(1+a^n)}aF(a)=(n-1)a^n-2na^{n-2}+(n-1) .
+\]
+By Descartes' rule this has at most two positive zeros, and it is $-2$ at $a=1$. So there are exactly two for every $n\ge3$, one on each side of $1$. We do not treat items 2 to 4 here. The paper \cite{FV}, which we could not read, is about this force law, to judge by its title.
+
+\textbf{Two and three bodies per ring.} For $n=2$ there is one crown for every $m$, a result of MacMillan and Bartky \cite{MB}. For $n=3$ there are two zeros by Theorem~\ref{power}, but $1/z_2>z_1$, and the number of crowns is $1$, $2$ or $3$, depending on $m$ \cite[Theorem~2]{BC}.
+
+\textbf{Also open:} a proof without a computer, other angles or unequal numbers for more than two rings, and the count for three or more rings.
+
+\section{Further credits, searches and status}\label{sec:prior}
+\textbf{Earlier work.} That $F$ has at least two zeros is due to Roberts \cite{R} and Bang and Elmabsout \cite{BE04}, as reported in \cite[Lemma~3]{BC}. We know \cite{BE04} only from a review in zbMATH, which speaks of the existence and linear stability of the rest points and not of a count, and from the remarks on it in \cite{BC16} and \cite{FGLM}, which do not agree (Section~\ref{sec:intro}). We know \cite{BE03} only from its summary. For $p\ne1$ we know no source of the count. A paper of 2025 by Barrab\'es, Cors, Fernandes and Vidal \cite[p.~3 of the preprint]{BCFV} still names only the existence of a twisted crown for every mass ratio as known, not a count for $n\ge5$. An earlier note \cite{BE01} treats forces with arbitrary exponents. By its summary it proves the existence of relative equilibria of several regular polygons under a condition on $n$. So Theorem~\ref{power} should be compared with \cite{BE01,BE03,BE04}. The paper \cite{FV} on crowns of vortices was not available and must be compared with Section~\ref{sec:open}. The paper \cite{ZZ2} was not available either. By the report in \cite[p.~2]{DSW} it is about two equal polygons in different parallel planes, which is another question. The first version \cite{BC16} of \cite{BC} has a statement for $m=1$ and even $n$ that is conditional on item~1. Twisted polygons with different numbers of bodies are treated in \cite{YZ2}.
+
+\textbf{What the searches found.} Separate AI sessions searched zbMATH Open, Crossref, DataCite, Zenodo, arXiv and the web on 23 December 2026. Nothing was found that proves items~3 and~4 for some $n\ge5$, or the uniqueness of the convex crown. GitHub was searched by name and topic, code and issues, on the same day. Only \cite{PC} was found. The lemma of \cite{CLY} was not found by these searches. It was noticed when this text was written, in a paper that had been read for another purpose. The theorem of \cite{FGLM} and the note \cite{BC15} were read only when this text was refereed. So other such statements may have been missed. Work that is not indexed, or that uses other words, is easily missed.
+
+\textbf{Status.} The notes behind this paper were refereed once, by a separate AI session that redid each step and wrote its own programs. It found no gap. It did not know the lemma of \cite{CLY}. The proof of \eqref{P2} for all $n$, the case $n=4$, Theorem~\ref{convex} and Theorem~\ref{power} come from that report. They were proved again for this text. The text was then refereed by another separate AI session, which went through each step, wrote a third short interval program for the finite list and counted the crowns with its own program. It found no error in the proofs. It found that the credit for item~1 and for Theorem~\ref{convex} was incomplete. The corrections made after that report have not been refereed. Nothing is checked in Lean. There has been no peer review, and no human expert has read it.
+
+\textbf{Checks.} Besides the two interval programs, the repository has three programs that are tests and not parts of the proof: the formulas against numerical derivatives and integrals for four exponents, a count of the crowns directly from the forces on the $2n$ bodies, and the grid for other exponents. The zeros in Table~\ref{tab} agree with Table~1 of \cite{BC}.
+
+\textbf{Use of AI.} The proofs, the programs, the refereeing, the audit of earlier work and the writing were done by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BE01} D. Bang and B. Elmabsout, \emph{Relative equilibrium of polygon type}, C. R. Acad. Sci. Paris S\'er. II B 329 (2001), no.~4, 243--248. Only the summary was read.
+\bibitem{BE03} D. Bang and B. Elmabsout, \emph{Representations of complex functions, means on the regular $n$-gon and applications to gravitational potential}, J. Phys. A 36 (2003), 11435--11450. Only the summary was read.
+\bibitem{BE04} D. Bang and B. Elmabsout, \emph{Restricted $N+1$-body problem: existence and stability of relative equilibria}, Celestial Mech. Dynam. Astronom. 89 (2004), 305--318. Only a review was read.
+\bibitem{BC15} E. Barrab\'es and J. M. Cors, \emph{Convex central configurations of two twisted $n$-gons}, in: Extended Abstracts Spring 2014, Trends in Mathematics, Research Perspectives CRM Barcelona 4, Birkh\"auser, 2015, 17--21, \href{https://doi.org/10.1007/978-3-319-22129-8_3}{doi:10.1007/978-3-319-22129-8\_3}. Quoted from the \href{https://ddd.uab.cat/pub/caplli/2015/gsduab_4333/BarCor2015.Preprint.pdf}{preprint}.
+\bibitem{BC16} E. Barrab\'es and J. M. Cors, \emph{On central configurations of twisted crowns}, preprint, 2016, \href{https://arxiv.org/abs/1612.07135}{arXiv:1612.07135}.
+\bibitem{BC} E. Barrab\'es and J. M. Cors, \emph{On central configurations of the $\kappa n$-body problem}, J. Math. Anal. Appl. 476 (2019), 720--736, \href{https://doi.org/10.1016/j.jmaa.2019.04.010}{doi:10.1016/j.jmaa.2019.04.010}. Quoted from the \href{https://ddd.uab.cat/pub/artpub/2019/204399/cenconbod_a2019v476n2p720.pdf}{preprint} dated October 18, 2018.
+\bibitem{BCs} E. Barrab\'es and J. M. Cors, \emph{On strictly convex central configurations of the $2n$-body problem}, J. Dynam. Differential Equations 31 (2019), 2293--2304. Quoted from the preprint.
+\bibitem{BCFV} E. Barrab\'es, J. M. Cors, A. C. Fernandes and C. Vidal, \emph{On nested central configurations of the $3n$-body problem}, J. Nonlinear Sci. 35 (2025), paper no.~67. Quoted from the \href{https://ddd.uab.cat/pub/artpub/2025/318291/BarCorFerVid2025-Preprint.pdf}{preprint}.
+\bibitem{CLY} M. Corbera, J. Llibre and P. Yuan, \emph{On the convex central configurations of the symmetric $(\ell+2)$-body problem}, Regul. Chaotic Dyn. 25 (2020), no.~3, 250--272. Quoted from the preprint.
+\bibitem{DSW} L. Ding, J. M. S\'anchez-Cerritos and J. Wei, \emph{Notes on spatial twisted central configurations for $2N$-body problem}, preprint, 2019, \href{https://arxiv.org/abs/1912.00834}{arXiv:1912.00834}.
+\bibitem{FGLM} A. C. Fernandes, B. A. Garcia, J. Llibre and L. F. Mello, \emph{New central configurations of the $(n+1)$-body problem}, J. Geom. Phys. 124 (2018), 199--207. Quoted from the \href{https://ddd.uab.cat/pub/artpub/2018/gsduab_4578/FerGarLliMel2017.pdf}{preprint}.
+\bibitem{FV} A. C. Fernandes and C. Vidal, \emph{Crown relative equilibria for the vortex problem}, J. Math. Anal. Appl. 547 (2025), no.~1, 129287. Not seen.
+\bibitem{MB} W. D. MacMillan and W. Bartky, \emph{Permanent configurations in the problem of four bodies}, Trans. Amer. Math. Soc. 34 (1932), 838--875. Cited after \cite{BC}.
+\bibitem{MS} R. Moeckel and C. Sim\'o, \emph{Bifurcation of spatial central configurations from planar ones}, SIAM J. Math. Anal. 26 (1995), 978--998. Cited after \cite{BC}.
+\bibitem{PCE} F. Norris, \emph{The equilibria of equal charges at the corners of a regular polygon}, draft preprint, 2026, \url{https://github.com/12fn/polygon-charge-equilibria}.
+\bibitem{PC} OpenRSI-Foundation, physics-commons, issue 87, \emph{Four classes exhaust the eight-body configurations with rotational symmetry of order at least three}, 3 December 2026, on GitHub. Known to us from a search report.
+\bibitem{R} G. E. Roberts, \emph{Existence and stability of relative equilibria in the $N$-body problem}, PhD thesis, Boston University, 1999. Cited after \cite{BC}.
+\bibitem{YZ1} X. Yu and S. Zhang, \emph{Twisted angles for central configurations formed by two twisted regular polygons}, J. Differential Equations 253 (2012), 2106--2122. Cited after \cite{BC}.
+\bibitem{YZ2} X. Yu and S. Zhang, \emph{Central configurations formed by two twisted regular polygons}, J. Math. Anal. Appl. 425 (2015), 372--380. Cited after \cite{BC}.
+\bibitem{ZZ} S. Zhang and Q. Zhou, \emph{Periodic solutions for planar $2N$-body problems}, Proc. Amer. Math. Soc. 131 (2003), 2161--2170. Cited after \cite{BC}.
+\bibitem{ZZ2} S. Zhang and C. Zhu, \emph{Central configurations consist of two layer twisted regular polygons}, Sci. China Ser. A 45 (2002), 1428--1438. Not seen.
+\end{thebibliography}
+\end{document}

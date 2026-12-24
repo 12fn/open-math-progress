@@ -1,0 +1,13 @@
+formula (4): 2430 comparisons with the tableaux, bad 0
+Theorem 2, L=2 done: cases so far 252, vanishing 162, of these before the weights 6, bad 0
+Theorem 2, L=3 done: cases so far 1116, vanishing 720, of these before the weights 33, bad 0
+Theorem 2, L=4 done: cases so far 3316, vanishing 2147, of these before the weights 117, bad 0
+Theorem 2, L=5 done: cases so far 7996, vanishing 5154, of these before the weights 322, bad 0
+Theorem 2, L=6 done: cases so far 16816, vanishing 10782, of these before the weights 748, bad 0
+Theorem 2, L=7 done: cases so far 30144, vanishing 19356, of these before the weights 1532, bad 0
+Theorem 2, L=8 done: cases so far 47280, vanishing 29507, of these before the weights 2484, bad 0
+generic rates: 540, bad 0
+Theorem 1: 2780 cases, 1298 vanish, bad 0
+Remark 10: 5760 cases, 590 vanish, bad 0
+q=-1, ab=cd=1, r=1: Z for n=1..4: 0 0 0 0 
+TOTAL bad 0

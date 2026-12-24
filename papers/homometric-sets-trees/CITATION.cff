@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Fulek and Mitrović (2014) for the earlier bounds, the pairing strategy and the linear question, and Axenovich and Özkahya (2013) for the first bounds for trees."
+title: "Larger homometric sets in trees"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/homometric-sets-trees"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/homometric-sets-trees"
+license: Apache-2.0
+keywords:
+  - combinatorics
+  - graph theory
+  - trees
+  - homometric sets
+  - graph distances
+references:
+  - type: article
+    authors:
+      - family-names: Fulek
+        given-names: Radoslav
+      - family-names: Mitrović
+        given-names: Slobodan
+    title: "Homometric sets in trees"
+    journal: "European Journal of Combinatorics"
+    volume: 35
+    start: "256"
+    end: "263"
+    year: 2014
+    doi: "10.1016/j.ejc.2013.06.008"
+  - type: article
+    authors:
+      - family-names: Axenovich
+        given-names: Maria
+      - family-names: Özkahya
+        given-names: Lale
+    title: "On homometric sets in graphs"
+    journal: "Australasian Journal of Combinatorics"
+    volume: 55
+    start: "175"
+    end: "187"
+    year: 2013

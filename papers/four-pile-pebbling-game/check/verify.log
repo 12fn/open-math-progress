@@ -1,0 +1,92 @@
+odd k, quotient pattern and state counts for S and T
+0 20 20
+1000 53 54
+1100 1014 941
+1110 32 688
+1111 852 35
+2000 6620 6574
+2100 121 984
+2110 5 5913
+2111 1 213
+2200 1037 643
+2210 1 102
+2211 8 75
+2220 1 63
+2221 1 52
+3000 713 86
+3100 1951 4018
+3110 16 149
+3111 5 64
+3200 1 228
+3210 1 40
+3211 1 29
+3220 1 20
+3300 8 20
+3310 1 29
+4000 479 1341
+4100 1 198
+4110 5 26
+4111 1 20
+4200 1 35
+4210 1 20
+4300 1 29
+5000 54 31
+5100 5 37
+5110 1 20
+5200 1 20
+6000 1 28
+6100 1 20
+7000 1 20
+38 recurrence and 38 upper layer checks passed
+raw comparison k 5 positions 21828
+raw comparison k 7 positions 65684
+raw comparison k 9 positions 155630
+raw comparison k 11 positions 316266
+raw comparison k 13 positions 577472
+raw comparison k 15 positions 974408
+even k, quotient pattern and state counts for S and T
+0 27 27
+1000 53 54
+1100 922 999
+1110 34 682
+1111 755 38
+2000 6523 6517
+2100 94 1229
+2110 6 5560
+2111 1 167
+2200 977 631
+2210 1 92
+2211 1 27
+2220 1 27
+2221 1 27
+3000 228 344
+3100 1260 6317
+3110 6 148
+3111 1 27
+3200 1 213
+3210 1 27
+3211 1 27
+3220 1 27
+3300 1 27
+3310 1 27
+4000 14 4992
+4100 1 190
+4110 1 27
+4111 1 27
+4200 1 27
+4210 1 27
+4300 1 27
+5000 36 27
+5100 1 36
+5110 1 27
+5200 1 27
+6000 1 32
+6100 1 27
+7000 1 27
+38 recurrence and 38 upper layer checks passed
+raw comparison k 4 positions 10940
+raw comparison k 6 positions 39326
+raw comparison k 8 positions 103482
+raw comparison k 10 positions 225368
+raw comparison k 12 positions 432224
+raw comparison k 14 positions 756570

@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Joós (2025) for the conjectures and the upper bounds, and Payan (1992) for the theorem behind the first conjecture."
+title: "Covering the crosspolytope with 2d+3 or 2d+4 smaller copies: two conjectures of Antal Joós"
+type: software
+abstract: >-
+  Draft paper, not peer reviewed. The least ratio for covering the d-dimensional crosspolytope by 2d+3 smaller
+  copies is (d-1)/d, and by 2d+4 smaller copies (2d-3)/(2d-1), for all d >= 3. This proves Conjectures 2 and 3 of
+  A. Joós (2025). The proof reduces the question to colourings of two graphs. The first case is contained in a
+  theorem of C. Payan (1992); the second case has an elementary proof by parity.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/covering-crosspolytope"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/covering-crosspolytope"
+license: Apache-2.0
+keywords:
+  - crosspolytope
+  - covering functional
+  - homothetic covering
+  - chromatic number
+  - cube-like graph
+references:
+  - type: article
+    authors:
+      - family-names: "Joós"
+        given-names: "A."
+    title: "Covering the crosspolytope with crosspolytopes"
+    journal: "Contributions to Discrete Mathematics"
+    volume: 20
+    issue: 2
+    year: 2025
+    start: 300
+    end: 310
+    notes: "arXiv:2305.00569"
+  - type: article
+    authors:
+      - family-names: "Payan"
+        given-names: "C."
+    title: "On the chromatic number of cube-like graphs"
+    journal: "Discrete Mathematics"
+    volume: 103
+    year: 1992
+    start: 271
+    end: 277

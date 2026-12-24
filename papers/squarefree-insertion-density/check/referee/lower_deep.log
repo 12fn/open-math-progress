@@ -1,0 +1,10 @@
+H0 len 1080 marks 264 distinct 264 endstate 0
+H1 len 1080 marks 264 distinct 264 endstate 0
+H2 len 1080 marks 264 distinct 264 endstate 0
+lcp 324 lcs 555
+least sync length (from 600) 610
+max match at shift +1: 7
+src len 5 sources 30 edits 39570 bad 0, legal gaps without a mark (length 2 only) 0
+src len 6 sources 42 edits 66486 bad 0, legal gaps without a mark (length 2 only) 0
+src len 7 sources 60 edits 110820 bad 0, legal gaps without a mark (length 2 only) 0
+no square found

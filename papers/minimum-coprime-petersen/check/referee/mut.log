@@ -1,0 +1,2 @@
+(list, accepted): count {('even', False): 78, ('even', True): 22, ('odd', True): 37, ('odd', False): 63, ('closed', True): 23, ('closed', False): 77, ('open', False): 79, ('open', True): 21}
+all accepted mutants are valid certificates

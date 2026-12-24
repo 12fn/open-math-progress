@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Corteel, Mandelshtam and Williams (2017) for the weights and their relations, and Corteel and Williams (2018, with a formula of Stanton) and Cho and others (2026) for the formula of the partition function."
+title: "The partition function of the two-species open exclusion process at roots of unity"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/asep-partition-function-roots-of-unity"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/asep-partition-function-roots-of-unity"
+license: Apache-2.0
+keywords:
+  - algebraic combinatorics
+  - asymmetric exclusion process
+  - staircase tableaux
+  - Askey-Wilson polynomials
+  - roots of unity
+references:
+  - type: article
+    authors:
+      - family-names: Corteel
+        given-names: Sylvie
+      - family-names: Mandelshtam
+        given-names: Olya
+      - family-names: Williams
+        given-names: Lauren
+    title: "Combinatorics of the two-species ASEP and Koornwinder moments"
+    journal: "Advances in Mathematics"
+    volume: 321
+    start: "160"
+    end: "204"
+    year: 2017
+    doi: "10.1016/j.aim.2017.09.034"
+  - type: article
+    authors:
+      - family-names: Corteel
+        given-names: Sylvie
+      - family-names: Williams
+        given-names: Lauren K.
+    title: "Macdonald-Koornwinder moments and the two-species exclusion process"
+    journal: "Selecta Mathematica (N.S.)"
+    volume: 24
+    start: "2275"
+    end: "2317"
+    year: 2018
+    url: "https://arxiv.org/abs/1505.00843"
+  - type: article
+    authors:
+      - family-names: Cho
+        given-names: Younggwang
+      - family-names: Kim
+        given-names: Donghyun
+      - family-names: Kim
+        given-names: Jang Soo
+      - family-names: Lee
+        given-names: Hojoon
+      - family-names: Liu
+        given-names: Jing
+      - family-names: Song
+        given-names: Minho
+    title: "An explicit formula for Koornwinder moments and Rains' positivity conjecture"
+    year: 2026
+    url: "https://arxiv.org/abs/2606.14241"

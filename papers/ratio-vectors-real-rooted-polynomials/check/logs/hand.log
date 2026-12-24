@@ -1,0 +1,16 @@
+3(X1^2 + X2^2) - 2(A + B + C) = 0 for all u
+3 X1^2 X2^2 - (AB + AC + BC) = -432 u f(u) for all u
+the intermediate form in the paper: correct
+ratios 114/234 = 19/39 and 12u/(18u) = 2/3
+f at 45, 46, 71, 72: [34015, -33278, -85403, 64066]
+number of real zeros of f: 2
+
+u = 45.5052991361761   b = 1.10915542277   c = 1.49124389704
+  positive turning points: 1.05317828289 1.36388107229
+  ratios by bisection:     0.333333333333 0.512820512821 0.5 0.487179487179 0.666666666667
+  normal form with the gaps 1, h, k, h, 1: h = 13/u = 0.285681014009  k = (u^2+73)/(9u) = 5.23438976746  same ratios
+
+u = 71.5870379050663   b = 1.04501987804   c = 1.29293062542
+  positive turning points: 1.0219327611 1.21029370963
+  ratios by bisection:     0.333333333333 0.512820512821 0.5 0.487179487179 0.666666666667
+  normal form with the gaps 1, h, k, h, 1: h = 13/u = 0.181597121217  k = (u^2+73)/(9u) = 8.06741950953  same ratios

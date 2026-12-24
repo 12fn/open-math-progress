@@ -1,0 +1,9 @@
+n=11: exp(-8.4/n) < 1/2, nothing left
+n=12: exp(-8.4/n) < 1/2, nothing left
+n=13: H_n > 0 for 1/2 <= y <= 0.524058, cells 4
+n=20: H_n > 0 for 1/2 <= y <= 0.657047, cells 8
+n=30: H_n > 0 for 1/2 <= y <= 0.755784, cells 13
+n=40: H_n > 0 for 1/2 <= y <= 0.810584, cells 16
+n=50: H_n > 0 for 1/2 <= y <= 0.845354, cells 19
+n=59: H_n > 0 for 1/2 <= y <= 0.867298, cells 23
+VERIFIED for n = 11..59, cells 682

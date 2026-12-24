@@ -1,0 +1,4 @@
+first test: a width y exists for all F >= 35 and 2 <= g <= F/11
+second test: g = 0, y and h exist for all F >= 70, 4T >= F+24, 2 <= d < min(T, F-10)
+second test: g = 1, y and h exist for all F >= 70, 4T >= F+24, 2 <= d < min(T, F-10)
+two weakened versions are rejected, as they should be

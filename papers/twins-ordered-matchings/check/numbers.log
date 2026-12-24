@@ -1,0 +1,32 @@
+Exponents of n in the bounds for the size of twins
+ r   earlier   by blocks   Theorem 1   upper bound
+ 3       1/5         1/3         3/8           1/2      0.2000 0.3333 0.3750 0.5000
+ 4      3/35         1/4        3/11           2/5      0.0857 0.2500 0.2727 0.4000
+ 5      1/25         1/5        3/14           1/3      0.0400 0.2000 0.2143 0.3333
+ 6     3/155         1/6        3/17           2/7      0.0194 0.1667 0.1765 0.2857
+ 7     1/105         1/7        3/20           1/4      0.0095 0.1429 0.1500 0.2500
+ 8     3/635         1/8        3/23           2/9      0.0047 0.1250 0.1304 0.2222
+ 9     1/425         1/9        3/26           1/5      0.0024 0.1111 0.1154 0.2000
+10    3/2555        1/10        3/29          2/11      0.0012 0.1000 0.1034 0.1818
+
+Theorem 8: list of the u, P, and gain over Theorem 1
+  r=3: exponent 1530/4079 = 0.3750919  eta = 511/1530
+  r=3: u = [17, 5, 3], P = 10^2.7, gain 10^-4.0 = 9.19e-05
+  r=4: u = [33, 17, 5, 3], P = 10^11.8, gain 10^-13.1
+  r=5: u = [65, 33, 17, 5, 3], P = 10^30.3, gain 10^-31.7
+  r=6: u = [129, 65, 33, 17, 5, 3], P = 10^68.0, gain 10^-69.4
+  r=7: u = [257, 129, 65, 33, 17, 5, 3], P = 10^144.1, gain 10^-145.5
+  r=8: u = [513, 257, 129, 65, 33, 17, 5, 3], P = 10^297.0, gain 10^-298.5
+
+Thresholds: every condition on K_0 used in Section 4, with k = K_0^(1/8), and the resulting sizes
+  Theorem 1, r=3: K_0 = 10^65.3, n = 10^174, c = 10^-9.4
+     c n^a exceeds the block bound (n/2)^(1/3)/36 from about n = 10^187 on
+  Theorem 8, r=3: K_0 = 10^71.3, n = 10^190, c = 10^-12.3
+     c n^a exceeds the block bound (n/2)^(1/3)/36 from about n = 10^256 on
+  r=3: the bound of Theorem 8 exceeds that of Theorem 1 from about n = 10^31663 on
+all conditions hold for r = 3, ..., 8
+
+Limits of the method for r = 3
+  all tail signatures free: eta = 2/3, exponent 3/7
+  eta = 1 would be needed for the conjecture: exponent 1/2
+  without the tree: eta = 1/4, exponent 4/11

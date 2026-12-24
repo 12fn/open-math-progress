@@ -1,0 +1,21 @@
+Conjecture, equation: orbits, all with 12 consecutive terms within 10^-6 at the end (relative to max(1, terms)); steps with V compared, V never rises
+   2.3, #13: 80 orbits, at most 2500 steps; 3691 steps with V
+   4.3, #15: 80 orbits, at most 1500 steps; 9156 steps with V
+   7.1, #18: 80 orbits, at most 1000 steps; 9030 steps with V
+  13.1, #24: 80 orbits, at most 500 steps; 5282 steps with V
+  14.1, #25: 80 orbits, at most 1000 steps; 7778 steps with V
+  15.1, #26: 80 orbits, at most 6500 steps; 0 steps with V
+  16.1, #27: 80 orbits, at most 500 steps; 2520 steps with V
+  18.1, #29: 80 orbits, at most 1000 steps; 4693 steps with V
+  19.1, #30: 80 orbits, at most 500 steps; 2544 steps with V
+README example: 3, 2, 3/2, 7/3, 9/4, 172/103 ; V = 21, 41/2, 430/21, 853/42 ; at rest 20
+#24 with alpha = 6/11, beta = 17/11, B = 1/11: equilibria 1, 2, 3
+  start 1, 3/2: tends to 1.000000
+  start 3, 5/2: tends to 3.000000
+  start 1/10, 40: tends to 3.000000
+#26 with beta = B = 1, gamma = 3, one starting value 0: 0, 2, 0, 2, 0, 2 , ...
+alpha = beta = C = 0, gamma = 2, A = B = 1: 2, 1/2 repeats
+#13 with alpha = 10^6, A = 1, start 100, 101: about step 1000, largest distance to 100 in 12 terms = 7.5e-3
+#13 with alpha = 10^6, A = 1, start 100, 101: about step 2000, largest distance to 100 in 12 terms = 5.4e-5
+#13 with alpha = 10^6, A = 1, start 100, 101: about step 3000, largest distance to 100 in 12 terms = 3.7e-7
+ORBITS AGREE

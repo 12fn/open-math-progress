@@ -1,0 +1,55 @@
+The six equations of Theorem 2, period 8
+#13 (alpha, beta, gamma, A, B, C) = (2000, 0, 1, 0, 1, 200): equilibrium 1801
+    attracting cycle of least period 8: contraction factor 0.948 on the disc, r = 1e-09; trace 1.667571, det 0.898580, modulus 0.947935
+    cycle from its smallest number: 1.57821 7.37874 332.746 56332.4 337394 11972.6 70.7885 3.35268
+    the solution with x_(-1) = 2, x_0 = 100 is inside the disc after 3056 steps
+#14 (alpha, beta, gamma, A, B, C) = (6, 1, 0, 0, 2000, 1): equilibrium 5/1999
+    attracting cycle of least period 8: contraction factor 0.987 on the disc, r = 1e-09; trace 1.840499, det 0.973103, modulus 0.986460
+    cycle from its smallest number: 1.4086e-05 4.14153e-05 0.000674723 0.0280724 0.122647 0.0131147 0.000315328 2.79578e-05
+    the solution with x_(-1) = 1/50, x_0 = 1/5 is inside the disc after 11792 steps
+#23 (alpha, beta, gamma, A, B, C) = (12000, 1, 1, 0, 2000, 2000): equilibrium 10001/1999
+    attracting cycle of least period 8: contraction factor 0.985 on the disc, r = 1e-09; trace 1.854897, det 0.967921, modulus 0.983830
+    cycle from its smallest number: 0.0283416 0.0874459 1.48871 61.1032 242.331 23.819 0.577893 0.0536035
+    the solution with x_(-1) = 1, x_0 = 1/100 is inside the disc after 10272 steps
+#24 (alpha, beta, gamma, A, B, C) = (4000, 0, 1, 1, 1, 500): equilibrium 3500
+    attracting cycle of least period 8: contraction factor 0.970 on the disc, r = 1e-09; trace 1.748411, det 0.938502, modulus 0.968763
+    cycle from its smallest number: 6.9176 26.4025 760.266 67932.5 354341 20835.6 230.668 14.2955
+    the solution with x_(-1) = 10, x_0 = 3 is inside the disc after 5072 steps
+#25 (alpha, beta, gamma, A, B, C) = (6, 1, 0, 1/2000, 2000, 1): equilibrium 9999/3998000
+    attracting cycle of least period 8: contraction factor 0.984 on the disc, r = 1e-09; trace 1.857679, det 0.967994, modulus 0.983867
+    cycle from its smallest number: 1.42488e-05 4.40901e-05 0.000751171 0.0305822 0.120149 0.0117971 0.000288242 2.68567e-05
+    the solution with x_(-1) = 1/100, x_0 = 1/5 is inside the disc after 9432 steps
+#27 (alpha, beta, gamma, A, B, C) = (12000, 1, 1, 1, 2000, 2000): equilibrium 10000/1999
+    attracting cycle of least period 8: contraction factor 0.983 on the disc, r = 1e-09; trace 1.882056, det 0.962956, modulus 0.981303
+    cycle from its smallest number: 0.0288071 0.0947218 1.70455 67.8246 235.24 20.8395 0.517611 0.0510873
+    the solution with x_(-1) = 1/100, x_0 = 1/20 is inside the disc after 8568 steps
+Other parameters and other periods
+#13 (alpha, beta, gamma, A, B, C) = (3000, 0, 1, 0, 1, 200): equilibrium 2801
+    attracting cycle of least period 7: contraction factor 0.985 on the disc, r = 1e-09; trace 1.941310, det 0.969972, modulus 0.984872
+    cycle from its smallest number: 21.7037 36.0033 759.346 50083 197080 11794.2 177.524
+    the solution with x_(-1) = 2, x_0 = 3 is inside the disc after 8652 steps
+#13 (alpha, beta, gamma, A, B, C) = (3000, 0, 1, 0, 1, 200): equilibrium 2801
+    attracting cycle of least period 8: contraction factor 0.912 on the disc, r = 1e-09; trace 1.504769, det 0.830855, modulus 0.911513
+    cycle from its smallest number: 0.604316 3.83789 358.739 180044 1.50397e+06 25057.7 50.5793 1.42416
+    the solution with x_(-1) = 5, x_0 = 500 is inside the disc after 1760 steps
+#14 (alpha, beta, gamma, A, B, C) = (5, 1, 0, 0, 1200, 1): equilibrium 4/1199
+    attracting cycle of least period 9: contraction factor 0.970 on the disc, r = 1e-09; trace 1.828207, det 0.927164, modulus 0.962894
+    cycle from its smallest number: 3.50197e-06 4.98601e-06 3.52836e-05 0.00119772 0.0834077 0.287361 0.0145525 0.000211049 1.22468e-05
+    the solution with x_(-1) = 5, x_0 = 10 is inside the disc after 4878 steps
+#14 (alpha, beta, gamma, A, B, C) = (5, 1, 0, 0, 1500, 1): equilibrium 4/1499
+    attracting cycle of least period 10: contraction factor 0.954 on the disc, r = 1e-09; trace 1.748967, det 0.864464, modulus 0.929765
+    cycle from its smallest number: 1.88422e-07 6.25267e-07 1.03648e-05 0.000845917 0.152144 0.597007 0.0134629 8.01738e-05 2.13671e-06 2.83822e-07
+    the solution with x_(-1) = 1/1000, x_0 = 50 is inside the disc after 2820 steps
+#23 (alpha, beta, gamma, A, B, C) = (5000, 1, 1, 0, 2000, 1000): equilibrium 4001/1999
+    attracting cycle of least period 9: contraction factor 0.968 on the disc, r = 1e-09; trace 1.716325, det 0.933325, modulus 0.966088
+    cycle from its smallest number: 0.00209739 0.00275716 0.0180257 0.568756 41.9783 182.367 10.9225 0.148879 0.00795021
+    the solution with x_(-1) = 2, x_0 = 1/100 is inside the disc after 5184 steps
+#25 (alpha, beta, gamma, A, B, C) = (5, 1, 0, 1/1000, 2000, 1): equilibrium 3999/1999000
+    attracting cycle of least period 9: contraction factor 0.972 on the disc, r = 1e-09; trace 1.738528, det 0.933781, modulus 0.966323
+    cycle from its smallest number: 2.13208e-06 2.83547e-06 1.87236e-05 0.000592107 0.0422518 0.176184 0.0104828 0.000146979 7.97973e-06
+    the solution with x_(-1) = 2, x_0 = 1/10 is inside the disc after 5463 steps
+#27 (alpha, beta, gamma, A, B, C) = (8000, 1, 1, 1, 2000, 2000): equilibrium 6000/1999
+    attracting cycle of least period 10: contraction factor 0.974 on the disc, r = 1e-09; trace 1.775100, det 0.918359, modulus 0.958311
+    cycle from its smallest number: 0.000890475 0.00241247 0.0260465 1.09057 86.503 313.55 14.6095 0.18174 0.00774333 0.00131337
+    the solution with x_(-1) = 1/20, x_0 = 3 is inside the disc after 4730 steps
+ALL PROVED

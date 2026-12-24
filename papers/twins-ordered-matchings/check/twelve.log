@@ -1,0 +1,12 @@
+ABCCDDEFGHIFGHIEJADEFIHGCABBJJKKK has 11 letters and no twins of size two
+numbers t of triangles with enough pairs: [1, 2]
+AAABBB three times: xxxyyyzzz  partial words: 1
+AABBAB three times: xxyyzzxyz  partial words: 1
+AABBBA three times: xxyyzzzyx  partial words: 1
+ABAABB three times: xyzxxyyzz  partial words: 1
+ABABAB three times: xyzxyzxyz  partial words: 35
+ABABBA three times: xyzxyzzyx  partial words: 104
+ABBAAB three times: xyzzyxxyz  partial words: 110
+ABBABA three times: xyzzyxzyx  partial words: 110
+ABBBAA three times: xyzzzyyxx  partial words: 1
+12 letters: impossible to avoid twins of size two

@@ -1,0 +1,9 @@
+n=3   covariance at p=1/2: -0.010010, at p=1: -0.015625;  > 0 on 1/2 <= p <= 1: False  zeros of 4y g - 3f^2 for 0 <= p <= 1: 1, value at p=1: -1.719e-01
+n=4   covariance at p=1/2: -0.006666, at p=1: 0.000000;  > 0 on 1/2 <= p <= 1: False  zeros of 4y g - 3f^2 for 0 <= p <= 1: 1, value at p=1: -6.250e-02
+n=5   covariance at p=1/2: -0.002235, at p=1: 0.003933;  > 0 on 1/2 <= p <= 1: False  zeros of 4y g - 3f^2 for 0 <= p <= 1: 1, value at p=1: -1.359e-02
+n=6   covariance at p=1/2: 0.002538, at p=1: 0.002461;  > 0 on 1/2 <= p <= 1: True   zeros of 4y g - 3f^2 for 0 <= p <= 1: 1, value at p=1: -9.167e-04
+n=7   covariance at p=1/2: 0.006438, at p=1: 0.000863;  > 0 on 1/2 <= p <= 1: True   zeros of 4y g - 3f^2 for 0 <= p <= 1: 2, value at p=1: 3.615e-04
+n=8   covariance at p=1/2: 0.008395, at p=1: 0.000217;  > 0 on 1/2 <= p <= 1: True   zeros of 4y g - 3f^2 for 0 <= p <= 1: 0, value at p=1: 1.298e-04
+n=9   covariance at p=1/2: 0.008153, at p=1: 0.000046;  > 0 on 1/2 <= p <= 1: True   zeros of 4y g - 3f^2 for 0 <= p <= 1: 0, value at p=1: 2.361e-05
+n=10  covariance at p=1/2: 0.006400, at p=1: 0.000010;  > 0 on 1/2 <= p <= 1: True   zeros of 4y g - 3f^2 for 0 <= p <= 1: 0, value at p=1: 3.228e-06
+VERIFIED: Conjecture 6.4 for n = 8, 9, 10; it fails for n = 3..7; the covariance is positive for n = 6..10 and all p >= 1/2

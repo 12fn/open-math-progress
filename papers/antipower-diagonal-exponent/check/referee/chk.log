@@ -1,0 +1,7 @@
+r=64 a=8 E=21 H=1 F=21 n=21168 tiles=63 rounds=0 bad=0 first=(-1,-1) powerperiod=0 n/r^2=5.168 n/r^3=0.08075
+r=96 a=16 E=32 H=1 F=32 n=98304 tiles=96 rounds=0 bad=0 first=(-1,-1) powerperiod=0 n/r^2=10.667 n/r^3=0.11111
+r=128 a=21 E=42 H=1 F=42 n=222264 tiles=126 rounds=0 bad=0 first=(-1,-1) powerperiod=0 n/r^2=13.566 n/r^3=0.10598
+r=192 a=12 E=40 H=2 F=16 n=215040 tiles=112 rounds=0 bad=0 first=(-1,-1) powerperiod=0 n/r^2=5.833 n/r^3=0.03038
+r=40 a=6 E=39 H=1 F=34 n=47736 tiles=102 rounds=0 bad=6061209 first=(7439,173) powerperiod=0 n/r^2=29.835 n/r^3=0.74588
+r=24 a=4 E=23 H=1 F=18 n=9936 tiles=54 rounds=0 bad=571986 first=(210,15) powerperiod=0 n/r^2=17.250 n/r^3=0.71875
+r=40 a=6 E=39 H=1 F=40 n=56160 tiles=120 rounds=0 bad=11103500 first=(7439,173) powerperiod=1404 n/r^2=35.100 n/r^3=0.87750

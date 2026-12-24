@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Cúth and Raunig (2024) for the questions, the lower bound and the reduction."
+title: "Exact values of the three-point constants of Lipschitz-free p-spaces"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. For subsets of three points, the largest norm of the inverse of the canonical
+  map between Lipschitz-free p-spaces, 0 < p < 1, is computed. For p-metric spaces it is (4/(4+2^p(2^p-2)))^(1/p) for every p.
+  For metric spaces it is the maximum of 1 and the lower bound of Cúth and Raunig; it equals 1 exactly for
+  p <= 0.6173393771595737... This answers Questions 2 (read with
+  the exponent 1/p) and 3 of arXiv 2311.02920.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/lipschitz-free-p-spaces-three-points"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/lipschitz-free-p-spaces-three-points"
+license: Apache-2.0
+keywords:
+  - Lipschitz-free p-space
+  - p-metric space
+  - amenability constant
+  - quasi-Banach space
+  - Steiner point
+references:
+  - type: article
+    authors:
+      - family-names: Cúth
+        given-names: "M."
+      - family-names: Raunig
+        given-names: "T."
+    title: "Canonical embedding of Lipschitz-free p-spaces"
+    journal: "Banach Journal of Mathematical Analysis"
+    volume: 18
+    issue: 2
+    year: 2024
+    notes: "Paper No. 33"
+    url: "https://arxiv.org/abs/2311.02920"

@@ -1,0 +1,8 @@
+1200 random graphs with 4 to 10 vertices: the bound holds, with equality 627 times (Dominator starts) and 334 times (Staller starts)
+gamma_g = 2 gamma - 1 for 104 of them, and all have at least gamma (1 + log2 gamma) vertices
+stars with 1 leaves, K = 1..14: values floor(2K(1-2^-1)) and ceil(2K(1-2^-1)); the general form with 2^-2 is attained for 1 of 14
+stars with 2 leaves, K = 1..14: values floor(2K(1-2^-2)) and ceil(2K(1-2^-2)); the general form with 2^-3 is attained for 2 of 14
+stars with 3 leaves, K = 1..14: values floor(2K(1-2^-3)) and ceil(2K(1-2^-3)); the general form with 2^-4 is attained for 4 of 14
+stars with 4 leaves, K = 1..14: values floor(2K(1-2^-4)) and ceil(2K(1-2^-4)); the general form with 2^-5 is attained for 8 of 14
+stars with 5 leaves, K = 1..12: values floor(2K(1-2^-5)) and ceil(2K(1-2^-5)); the general form with 2^-6 is attained for 12 of 12
+example with 13 vertices: gamma = 3, gamma_g = 4, but 5 if Dominator must lower the covering number with every move

@@ -1,0 +1,24 @@
+basic 3 45 14190 random [(9, {'greedy': 0, 'left': 14190, 'kept': 3375, 'M': 15}), (5, {'greedy': 0, 'left': 14190, 'kept': 2916, 'M': 9})]
+basic 3 45 14190 lex [(9, {'greedy': 0, 'left': 14190, 'kept': 3375, 'M': 15}), (5, {'greedy': 0, 'left': 14190, 'kept': 2916, 'M': 9})]
+basic 3 45 14190 revhead [(9, {'greedy': 0, 'left': 14190, 'kept': 3375, 'M': 15}), (5, {'greedy': 0, 'left': 14190, 'kept': 2916, 'M': 9})]
+basic 3 45 14190 randlex [(9, {'greedy': 0, 'left': 14190, 'kept': 3375, 'M': 15}), (5, {'greedy': 0, 'left': 14190, 'kept': 2916, 'M': 9})]
+basic 3 60 34220 random [(12, {'greedy': 0, 'left': 34220, 'kept': 4500, 'M': 10}), (6, {'greedy': 0, 'left': 34220, 'kept': 8000, 'M': 20}), (4, {'greedy': 0, 'left': 34220, 'kept': 6750, 'M': 15})]
+basic 3 60 34220 lex [(12, {'greedy': 0, 'left': 34220, 'kept': 2750, 'M': 20}), (6, {'greedy': 0, 'left': 34220, 'kept': 8000, 'M': 20}), (4, {'greedy': 0, 'left': 34220, 'kept': 6750, 'M': 15})]
+basic 3 60 34220 revhead [(12, {'greedy': 0, 'left': 34220, 'kept': 3250, 'M': 20}), (6, {'greedy': 0, 'left': 34220, 'kept': 8000, 'M': 20}), (4, {'greedy': 0, 'left': 34220, 'kept': 6750, 'M': 15})]
+basic 3 60 34220 randlex [(12, {'greedy': 0, 'left': 34220, 'kept': 4500, 'M': 15}), (6, {'greedy': 0, 'left': 34220, 'kept': 8000, 'M': 20}), (4, {'greedy': 0, 'left': 34220, 'kept': 6750, 'M': 15})]
+basic 4 20 4845 random [(6, {'greedy': 0, 'left': 4845, 'kept': 576, 'M': 3}), (5, {'greedy': 0, 'left': 4845, 'kept': 512, 'M': 4})]
+basic 4 20 4845 lex [(6, {'greedy': 0, 'left': 4845, 'kept': 576, 'M': 4}), (5, {'greedy': 0, 'left': 4845, 'kept': 512, 'M': 4})]
+basic 4 20 4845 revhead [(6, {'greedy': 0, 'left': 4845, 'kept': 576, 'M': 4}), (5, {'greedy': 0, 'left': 4845, 'kept': 512, 'M': 4})]
+basic 4 20 4845 randlex [(6, {'greedy': 0, 'left': 4845, 'kept': 576, 'M': 4}), (5, {'greedy': 0, 'left': 4845, 'kept': 512, 'M': 4})]
+basic 4 24 10626 random [(6, {'greedy': 0, 'left': 10626, 'kept': 1024, 'M': 4}), (4, {'greedy': 0, 'left': 10626, 'kept': 1296, 'M': 6})]
+basic 4 24 10626 lex [(6, {'greedy': 0, 'left': 10626, 'kept': 1024, 'M': 4}), (4, {'greedy': 0, 'left': 10626, 'kept': 1296, 'M': 6})]
+basic 4 24 10626 revhead [(6, {'greedy': 0, 'left': 10626, 'kept': 1024, 'M': 4}), (4, {'greedy': 0, 'left': 10626, 'kept': 1296, 'M': 6})]
+basic 4 24 10626 randlex [(6, {'greedy': 0, 'left': 10626, 'kept': 1024, 'M': 4}), (4, {'greedy': 0, 'left': 10626, 'kept': 1296, 'M': 6})]
+basic 4 28 20475 random [(7, {'greedy': 0, 'left': 20475, 'kept': 2048, 'M': 4}), (5, {'greedy': 0, 'left': 20475, 'kept': 1980, 'M': 5}), (4, {'greedy': 0, 'left': 20475, 'kept': 2401, 'M': 7})]
+basic 4 28 20475 lex [(7, {'greedy': 0, 'left': 20475, 'kept': 2048, 'M': 4}), (5, {'greedy': 0, 'left': 20475, 'kept': 1980, 'M': 5}), (4, {'greedy': 0, 'left': 20475, 'kept': 2401, 'M': 7})]
+basic 4 28 20475 revhead [(7, {'greedy': 0, 'left': 20475, 'kept': 2048, 'M': 4}), (5, {'greedy': 0, 'left': 20475, 'kept': 1980, 'M': 5}), (4, {'greedy': 0, 'left': 20475, 'kept': 2401, 'M': 7})]
+basic 4 28 20475 randlex [(7, {'greedy': 0, 'left': 20475, 'kept': 2048, 'M': 4}), (5, {'greedy': 0, 'left': 20475, 'kept': 1980, 'M': 5}), (4, {'greedy': 0, 'left': 20475, 'kept': 2401, 'M': 7})]
+strong r=3 60 34220 random {'greedy': 0, 'left': 34220, 'kept': 8000, 'M': 3}
+strong r=3 60 34220 lex {'greedy': 0, 'left': 34220, 'kept': 8000, 'M': 10}
+strong r=3 60 34220 revhead {'greedy': 0, 'left': 34220, 'kept': 8000, 'M': 10}
+strong r=3 60 34220 randlex {'greedy': 0, 'left': 34220, 'kept': 8000, 'M': 11}

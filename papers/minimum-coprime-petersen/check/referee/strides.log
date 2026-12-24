@@ -1,0 +1,16 @@
+s=1 closed n=3..249 ok
+ base, prefixes, joins ok
+ matching all m<=640: tuples 1040, long augmentations 2
+s=1 n=1..2500 full ok
+s=3 closed n=7..249 ok
+ base, prefixes, joins ok
+ matching all m<=640: tuples 1031, long augmentations 0
+s=3 n=1..2500 full ok
+s=5 closed n=11..249 ok
+ base, prefixes, joins ok
+ matching all m<=640: tuples 1052, long augmentations 0
+s=5 n=1..2500 full ok
+s=7 closed n=15..249 ok
+ base, prefixes, joins ok
+ matching all m<=640: tuples 1041, long augmentations 1
+s=7 n=1..2500 full ok

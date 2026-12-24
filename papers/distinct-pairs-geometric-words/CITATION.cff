@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Louchard, Schachinger and Ward (2023) for the conjectures."
+title: "Distinct adjacent pairs in geometrically distributed words: a Gaussian limit and asymptotic independence"
+type: software
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/distinct-pairs-geometric-words"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/distinct-pairs-geometric-words"
+license: Apache-2.0
+keywords:
+  - geometrically distributed words
+  - distinct adjacent pairs
+  - central limit theorem
+  - Chen-Stein method
+  - asymptotic independence
+references:
+  - type: article
+    authors:
+      - family-names: "Louchard"
+        given-names: "Guy"
+      - family-names: "Schachinger"
+        given-names: "Werner"
+      - family-names: "Ward"
+        given-names: "Mark Daniel"
+    title: "The number of distinct adjacent pairs in geometrically distributed words: a probabilistic and combinatorial analysis"
+    journal: "Discrete Mathematics and Theoretical Computer Science"
+    volume: 25
+    issue: 2
+    year: 2023
+    doi: "10.46298/dmtcs.9293"

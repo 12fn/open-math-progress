@@ -1,0 +1,3 @@
+20 of 20 changes of one letter are noticed by lower.cpp and by lower.py
+20 of 20 changes of one mark are noticed by lower.cpp and by lower.py
+with windows of 40 letters in place of 200 the upper-bound program reports that it finds no bound
