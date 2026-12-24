@@ -56,4 +56,4 @@ Known to us by title, abstract or quotation, or checked only in part by an AI li
 * The full texts of Müller et al. (2006) and of Asner (1970), and textbooks on Orlando's formula.
 * Yutaka Hori, Tae-Hyoung Kim and Shinji Hara, [*Existence criteria of periodic oscillations in cyclic gene regulatory networks*](https://doi.org/10.1016/j.automatica.2011.02.042), Automatica 47(6) (2011), 1203–1209; and the wider literature on ring oscillators and delays, beyond titles.
 * Any search for the statements in [extension.md](extension.md).
-* OpenAlex (over quota).
+* Works citing the source: OpenAlex lists twelve (24 December 2026) and showed us eleven. By title none treats this question. One is close in subject: Neko2333OWO, [*A computer-assisted proof of a unique attracting periodic orbit of the six-dimensional repressilator at two specified parameter points*](https://doi.org/10.5281/zenodo.24902106) (December 2026), read as an abstract. It proves how all solutions behave at two parameter points; we ask when the steady state loses stability.

@@ -45,6 +45,6 @@ We read only the abstracts, and the formula as the thesis of Williams quotes it.
 
 * **The main risk.** These works may contain something close, and we did not read them: Roger Labahn, *Information flows on hypergraphs*, [Discrete Mathematics 113 (1993), 71–97](https://doi.org/10.1016/0012-365X%2893%2990509-R); Liestman and Richards (1984); S. M. Hedetniemi, S. T. Hedetniemi and A. L. Liestman, *A survey of gossiping and broadcasting in communication networks*, [Networks 18(4) (1988), 319–349](https://doi.org/10.1002/net.3230180406); Dana Richards and A. L. Liestman, *Generalizations of broadcasting and gossiping*, [Networks 18(2) (1988), 125–138](https://doi.org/10.1002/net.3230180205) (abstract only); David Liben-Nowell, *Gossip is synteny*, [Journal of Algorithms 43(2) (2002), 264–283](https://doi.org/10.1016/S0196-6774%2802%2900006-8) (title only).
 * **Also not opened:** Lebensold, Kleitman and Shearer, Baker and Shostak, Chang and Tsay, Seress, and the full text of He.
-* **Searched:** DataCite, Crossref, works that cite the source in Semantic Scholar, Europe PMC, arXiv, the journal page, the Cambridge repository and MathWorld.
-* **Not searched:** OpenAlex (daily limit reached), Zenodo itself, the publishers' own sites, MathOverflow and Mathematics Stack Exchange, OEIS and Hugging Face.
+* **Searched:** DataCite, Crossref, works that cite the source in Semantic Scholar and in OpenAlex (two there on 24 December 2026, both named above), Europe PMC, arXiv, the journal page, the Cambridge repository and MathWorld.
+* **Not searched:** Zenodo itself, the publishers' own sites, MathOverflow and Mathematics Stack Exchange, OEIS and Hugging Face.
 * **GitHub:** not searched yet, apart from the README of the DeepMind collection named above.

@@ -51,7 +51,7 @@ We have not read the full texts of the papers from 1991 to 1997, and we would be
 ## What was not opened or not searched
 
 * **Not opened:** the full texts of all papers marked "Abstract only". For several older works (Beddington and Taylor 1973, Rorres and Fair 1975, Reed 1980, Getz 1980, Botsford 1981, Gurtin and Murphy 1981, Murphy and Smith 1990) not even an abstract was available to us. The books of Barbu and Iannelli and of Aniţa were not checked.
-* **Citing works:** Crossref counts three papers that cite Opmeer. We identified two of them.
-* **Not searched:** OpenAlex, zbMATH, MathOverflow, and the open web by a general search engine. Citing papers from Semantic Scholar could not be obtained.
+* **Citing works:** OpenAlex lists four works that cite Opmeer (24 December 2026). Two are the papers on threshold harvesting discussed above. The other two are a software paper on optimal control and a paper on invasive predators, which we know by title only.
+* **Not searched:** zbMATH, MathOverflow, and the open web by a general search engine. Citing papers from Semantic Scholar could not be obtained.
 * **DataCite, 24 December 2026:** a search in titles and abstracts of records since June 2025, by the name of Opmeer and by subject words, found no other work on this question.
 * **GitHub:** not searched yet.

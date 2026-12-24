@@ -43,7 +43,7 @@ DataCite and Crossref by title, topic and author, Europe PMC, arXiv, Rivest's pu
 
 ## Not opened and not searched
 
-* **Papers that cite these works were not searched.** The two citation services tried did not answer that day. This is the largest gap.
+* **Papers that cite these works.** OpenAlex, asked on 24 December 2026, lists 13 works citing Rivest's paper and 12 citing Huang and others. By their titles none is about formula (7) or its range. We read titles only. For Howard and others it lists 886 citing works, and we did not go through them. The first two services tried did not answer.
 * **Not read:** Mallows (abstract only), Siegmund's book, Hoeffding, the books of Jennison and Turnbull and of Csörgő and Horváth, a 2021 survey of risk-limiting audits, and Dopp's paper on such audits ([doi:10.2139/ssrn.3393931](https://doi.org/10.2139/ssrn.3393931)). RiLACS and PROVIDENCE: abstracts only. A 2019 talk by Rivest on ballot polling could not be opened.
 * **Not searched:** Hugging Face, Zenodo's own search, isitsolved.com, mathdb.com, MathOverflow, OEIS.
 * **GitHub:** not searched yet.

@@ -42,14 +42,14 @@ The model is a two-patch version of the consumer-resource model of E. Pachepsky,
 
 ## Where we looked
 
-* Works citing the paper: five found, none on this question. Of four of them we read only the start of the abstract.
+* Works citing the paper: OpenAlex lists six (24 December 2026), none on this question by title or abstract. Of four of them we read only the start of the abstract, and of one only the title.
 * About 45 topic searches in Crossref and Europe PMC, about 30 in the titles and abstracts of DataCite, one request to Semantic Scholar, and OpenCitations.
 * Several public lists of recently solved problems.
 * **GitHub:** not searched yet.
 
 ## Not opened and not searched
 
-* **Not searched:** OpenAlex, MathOverflow, two public trackers of solved problems (isitsolved.com and the ORdos list), the search pages of Zenodo, and the publishers' own sites.
+* **Not searched:** MathOverflow, two public trackers of solved problems (isitsolved.com and the ORdos list), the search pages of Zenodo, and the publishers' own sites.
 * **Refused access and left alone:** the author's home page and a few smaller sites.
 * **Not checked:** works that cite the neighbouring papers above.
 * **Not opened:** the full text of every work marked "abstract only" or "title only".
