@@ -1,0 +1,4 @@
+'BalancedMeans.exists_balanced_not_quasiArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedMeans.exists_homogeneous_not_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedMeans.exists_contDiff_balanced_not_quasiArithmetic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BalancedMeans.isQuasiArithmetic_of_contDiff_two' depends on axioms: [propext, Classical.choice, Quot.sound]

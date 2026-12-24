@@ -1,0 +1,17 @@
+#!/bin/sh
+# Rerun the check in a temporary folder, one process and one thread.
+# "sh check.sh" takes about a second and needs only Python 3.9 or later. PYTHON chooses the interpreter.
+set -u
+py=${PYTHON:-python3}
+fail() { echo "CHECKS FAILED: $1"; exit 1; }
+here=$(cd "$(dirname "$0")" && pwd) || fail "folder not found"
+tmp=$(mktemp -d) || fail "no temporary folder"
+trap 'cd /; rm -f "$tmp/check.py" "$tmp/new.out"; rmdir "$tmp"' EXIT
+for f in check.py check.out; do
+    [ -f "$here/$f" ] || fail "$f is missing"
+done
+cp "$here/check.py" "$tmp" || fail "the program cannot be copied"
+cd "$tmp" || fail "no temporary folder"
+nice "$py" -I -B check.py > new.out || { cat new.out; fail "check.py stopped with an error"; }
+diff "$here/check.out" new.out || fail "the output differs from check.out"
+echo "CHECKS PASS"

@@ -1,0 +1,7 @@
+'InverseBandNorm.no_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseBandNorm.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseBandNorm.exponent_normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseBandNorm.isLUB_tridiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseBandNorm.isLUB_posDef' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseBandNorm.demko' depends on axioms: [propext, Classical.choice, Quot.sound]
+'InverseBandNorm.demko_tridiagonal' depends on axioms: [propext, Classical.choice, Quot.sound]

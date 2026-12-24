@@ -1,0 +1,41 @@
+1. the solid x - y >= -97, 4x + y + z >= 0, 3y >= z, 4x <= y + z, x + y <= 39
+   point (0, 20, 20) inside; feet on the facets other than 1
+      facet 2 (-80/9, 160/9, 160/9) the five values there: (211/3, 0, 320/9, 640/9, 271/9)
+      facet 3 (0, 8, 24) the five values there: (89, 32, 0, 32, 31)
+      facet 4 (80/9, 160/9, 160/9) the five values there: (793/9, 640/9, 320/9, 0, 37/3)
+      facet 5 (19/2, 59/2, 20) the five values there: (77, 175/2, 137/2, 23/2, 0)
+   point (17, 21, 51) inside; feet on the facets other than 2
+      facet 1 (-59/2, 135/2, 51) the five values there: (0, 1/2, 303/2, 473/2, 1)
+      facet 3 (17, 87/5, 261/5) the five values there: (483/5, 688/5, 0, 8/5, 23/5)
+      facet 4 (161/9, 187/9, 457/9) the five values there: (847/9, 1288/9, 104/9, 0, 1/3)
+      facet 5 (35/2, 43/2, 51) the five values there: (93, 285/2, 27/2, 5/2, 0)
+   point (69/4, 43/2, 195/4) inside; feet on the facets other than 3
+      facet 1 (-233/8, 543/8, 195/4) the five values there: (0, 1/8, 1239/8, 1865/8, 1/4)
+      facet 2 (-493/36, 991/72, 2953/72) the five values there: (1669/24, 0, 5/18, 986/9, 2803/72)
+      facet 4 (631/36, 1543/72, 3505/72) the five values there: (6703/72, 1262/9, 281/18, 0, 1/24)
+      facet 5 (139/8, 173/8, 195/4) the five values there: (371/4, 1119/8, 129/8, 7/8, 0)
+   point (0, 38, 60) inside; feet on the facets other than 4
+      facet 1 (-59/2, 135/2, 60) the five values there: (0, 19/2, 285/2, 491/2, 1)
+      facet 2 (-196/9, 293/9, 491/9) the five values there: (128/3, 0, 388/9, 1568/9, 254/9)
+      facet 3 (0, 109/5, 327/5) the five values there: (376/5, 436/5, 0, 436/5, 86/5)
+      facet 5 (1/2, 77/2, 60) the five values there: (59, 201/2, 111/2, 193/2, 0)
+   every set of three facets avoids 1, 2, 3 or 4, so it has one of these points
+   152, 41, 30, 189 times the four chain inequalities add up to -6 >= 0: no point is good for 1, 2, 3, 4
+   report (every 3 good, value for all 5, bad sets of 4): True -24/931 [(1, 2, 3, 4)]
+2. the version with 50 and 20 in place of 97 and 39: points that may lie on the surface
+   without facet 1 point (0, 10, 10)
+   without facet 2 point (10, 10, 30)
+   without facet 3 point (9, 11, 25)
+   without facet 4 point (0, 20, 30)
+   sets of three without a strictly good point: [(1, 2, 4)] ; for 1, 2, 3, 4 the value is -480/931
+3. examples in dimensions 4 and 5
+   dimension 4 with 6 facets: every 4 good: True ; all together: -0.16469491671701045 ; bad sets of 5 : [(1, 2, 3, 4, 6)]
+   dimension 5 with 7 facets: every 5 good: True ; all together: -0.014567459095395826 ; bad sets of 6 : [(1, 2, 3, 4, 6, 7)]
+      dimension 4, facets [1, 2, 3, 4] point (323/7, 846/7, 190, 5260/7)
+      dimension 4, facets [3, 4, 5, 6] point (-2171/1156, 20735/1156, 30381/1156, 390/17)
+4. the step from dimension 3 to 4 with r = 1, s = (-30, -30, -30), e = 1/1000: every 4 good: True ; all six: -7.383860493103529e-08
+5. 100 random triangles: 100 satisfy the assumption, and all of these have a point for all facets
+5. 100 random quadrilaterals: 74 satisfy the assumption, and all of these have a point for all facets
+5. 60 random tetrahedra: 60 satisfy the assumption, and all of these have a point for all facets
+6. 6 planted errors are caught
+ALL TESTS PASS

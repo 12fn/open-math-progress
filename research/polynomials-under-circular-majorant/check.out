@@ -1,0 +1,44 @@
+1. The example of degree 18
+   p = [11, 0, -400, 0, 2192, 0, -3808, 0, 2048]  P = (1-x^2)p^2/130, 0 <= P <= sqrt(1-x^2) proved, P'(1) = -1849/65 = -28.4462
+   9 pi = 28.2743, constant 1849/1170 = 1.58034, pi/2 = 1.57080
+   lifted by T_2: degree 36, inequality proved again, P'(1) = -3698/65
+   lifted by T_3: degree 54, inequality proved again, P'(1) = -5547/65
+2. The two formulas for g'(v) and the formula with the extra node (exact, random)
+   degrees 2 to 12: all agree
+3. The factors in the estimate are at most 1 (exact, random nodes, v <= u_1/2)
+   first case 12876 times, second case 8955 times, largest factor 0.9968
+4. The largest derivative M_n = |P'(1)| of the extremal polynomials, and the conditions (9) of the proof
+     n   M_n        M_n/n     M_n/(n-1)   exact lower bound
+     2    2.00000   1.00000   2.00000    M_n > 1.999, (9) holds
+     3    3.07920   1.02640   1.53960    M_n > 3.078, (9) holds
+     4    5.19615   1.29904   1.73205    M_n > 5.195, (9) holds
+     5    6.57494   1.31499   1.64374    M_n > 6.574, (9) holds
+     6    8.51430   1.41905   1.70286    M_n > 8.513, (9) holds
+     7    9.99758   1.42823   1.66626    M_n > 9.996, (9) holds
+     8   11.86057   1.48257   1.69437    M_n > 11.859, (9) holds
+     9   13.39570   1.48841   1.67446    M_n > 13.394, (9) holds
+    10   15.21725   1.52173   1.69081    M_n > 15.215, (9) holds
+    11   16.78317   1.52574   1.67832    M_n > 16.781, (9) holds
+    12   18.57885   1.54824   1.68899    M_n > 18.577, (9) holds
+    13   20.16514   1.55116   1.68043    M_n > 20.163, (9) holds
+    14   21.94316   1.56737   1.68794    M_n > 21.940, (9) holds
+    15   23.54389   1.56959   1.68171    M_n > 23.541, (9) holds
+    16   25.30911   1.58182   1.68727    M_n > 25.306, (9) holds
+    17   26.92061   1.58357   1.68254    M_n > 26.917, (9) holds
+    18   28.67613   1.59312   1.68683    
+    19   30.29597   1.59452   1.68311    
+    20   32.04388   1.60219   1.68652    
+    30   48.88839   1.62961   1.68581    
+    40   65.73709   1.64343   1.68557    
+   M_2 = 2, M_3 = 16/(3 sqrt 3), M_4 = 3 sqrt 3
+5. Upper bounds for the constant c = lim M_n/n (intervals)
+   K_4 = 1.693478 from the closed formula (floating point)
+   K_2  <= 1.7424537   (one node: the constant of Pierre, Rahman and Schmeisser)
+   K_4  <= 1.693477   (3 nodes with 4 decimals)
+   K_10 <= 1.686220   (9 nodes with 4 decimals)
+   K_40 <= 1.685320   (39 nodes with 5 decimals)
+6. Lower bound for c: F = sqrt(pi/2) (J_0 + e J_1(z)/z) with e = 0.0714
+   z <= 2.2: exact; z >= 2.2: by the estimate in the proof; c >= pi/2 (1 + e/2)^2 = 1.684953
+   so 1.68495 < c < 1.68533
+Planted errors: all 5 false statements were recognised
+ALL CHECKS PASS

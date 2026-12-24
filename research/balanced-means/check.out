@@ -1,0 +1,28 @@
+1. The example with fractions
+ok    by hand: E(0,5) = 3, E(0,3) = 2, E(3,5) = 4, E(2,4) = 3
+      E(0,d) for d = 1..8: 1/2, 1, 2, 2, 3, 4, 4, 4
+ok    E(0,6) = E(0,7) = E(0,8) = 4
+ok    at d = 2p the powers p and 2p give the same value
+ok    balance at d = 1, 17/16, ..., 2 (with scaling and shifting: for all pairs)
+ok    balance, symmetry, strictly between: 20000 random pairs
+ok    never decreasing, and slope at most 1
+ok    four numbers 0,0,1,2: the two orders give 1 and 3/4
+2. The ruler behind it: slope 1 up to the mark 0, slope 1/2 after it
+ok    E(mark s, mark s+h) = mark s+h/2 for h = 1, 1/2, 1/4
+3. A ruler with doubling and corners: log2 joined by straight lines
+ok    theta(2s) = theta(s) + 1
+ok    balance for 400 random pairs
+4. The smooth example, theta(s) = log s + sin(2 pi log2 s)/100 (floating point)
+      K = 2 pi/log 2 = 9.064720, largest amplitude 1/(K sqrt(1+K^2)) = 0.0120966
+ok    -s^2 theta'' > 0 for the amplitude 0.01 and 0.01209, not for 0.0122
+ok    balance for 2000 random pairs up to 1e-12
+      S(0,1) = 0.629071, S(0,3) = 2.359539
+      four numbers 0,1,2,4: difference of the two orders 0.00232
+ok    this difference is not 0
+      (S(0,d) - d/2)/d^2 swings between 0.0220 and 0.2321 as d tends to 0
+ok    the formula for the swing agrees at 16 places near s = 512 up to 0.01
+5. Planted errors must be found
+ok    p/3 in place of p/2 breaks the balance
+ok    the ruler with slopes 1 and 1/3 does not belong to E
+ok    the ruler log s + sin(3 log s)/20, without doubling, breaks the balance
+ALL CHECKS PASS

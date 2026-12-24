@@ -1,0 +1,5 @@
+|A_k|, k >= 0: first negative difference: order 17 at k = 0, value -0.00034910804
+|A_k|, k >= 1: first negative difference: order 394 at k = 1, value -9.2942908e-8
+|A_k|, k >= 2: first negative difference: order 832 at k = 2, value -3.1819047e-11
+|B_k|, k >= 1: first negative difference: order 183 at k = 1, value -6.8133513e-6
+|B_k|, k >= 2: first negative difference: order 612 at k = 2, value -1.7771758e-9

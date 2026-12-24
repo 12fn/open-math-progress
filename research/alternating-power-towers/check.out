@@ -1,0 +1,58 @@
+1. The example a = 1.1, b = 2, with exact fractions
+ok    1.1^3 = 1.331 is at most 1.5
+ok    2^1.5 is at most 3, because 2^3 = 8 is at most 9
+      n =  1   a_n = 1.1000000   b_n = 2.0000000
+      n =  2   a_n = 1.2100000   b_n = 2.1435469
+      n =  3   a_n = 1.2266684   b_n = 2.3133764
+      n =  4   a_n = 1.2466854   b_n = 2.3402593
+      n =  5   a_n = 1.2498837   b_n = 2.3729560
+      n =  6   a_n = 1.2537849   b_n = 2.3782226
+      n =  7   a_n = 1.2544144   b_n = 2.3846621
+      n =  8   a_n = 1.2551845   b_n = 2.3857029
+      n =  9   a_n = 1.2553090   b_n = 2.3869767
+      n = 10   a_n = 1.2554614   b_n = 2.3871827
+2. Theorem 2.1 of the source: b_2m/a_2m < b_2m-1/a_2m-1 < b_2m+1/a_2m+1
+ok    2025 cases on a grid with 900 pairs (a, b)
+3. The boundary beta(a) for 1 < a < e^(1/e) = 1.4446679
+ok    a = 1.05   u = 0.4500703   beta = 4.1232038   limits 1.5684225 < 9.2246115
+ok    a = 1.1    u = 0.5630113   beta = 2.7497497   limits 1.7559523 < 5.9071480
+ok    a = 1.2    u = 0.7246682   beta = 1.9514284   limits 2.0640461 < 3.9746708
+ok    a = 1.3    u = 0.8503782   beta = 1.6527282   limits 2.3405319 < 3.2412120
+ok    a = 1.4    u = 0.9568336   beta = 1.4939681   limits 2.6034398 < 2.8437222
+ok    a = 1.44   u = 0.9955965   beta = 1.4493820   limits 2.7063382 < 2.7303313
+4. The order changes between these values of b (n = height of the towers)
+ok    a = 1.1, n =    2: a_n < b_n at b = 43.55772, a_n > b_n at b = 43.55776
+ok    a = 1.1, n =    4: a_n < b_n at b = 7.07883, a_n > b_n at b = 7.07887
+ok    a = 1.1, n =    6: a_n < b_n at b = 4.48022, a_n > b_n at b = 4.48026
+ok    a = 1.1, n =   10: a_n < b_n at b = 3.37391, a_n > b_n at b = 3.37395
+ok    a = 1.1, n =   20: a_n < b_n at b = 2.91745, a_n > b_n at b = 2.91749
+ok    a = 1.1, n =  100: a_n < b_n at b = 2.75731, a_n > b_n at b = 2.75735
+ok    a = 1.1, n = 1000: a_n < b_n at b = 2.74981, a_n > b_n at b = 2.74985
+ok    a = 1.2, n =    2: a_n < b_n at b = 19.57630, a_n > b_n at b = 19.57634
+ok    a = 1.2, n =    4: a_n < b_n at b = 4.19548, a_n > b_n at b = 4.19552
+ok    a = 1.2, n =    6: a_n < b_n at b = 2.87587, a_n > b_n at b = 2.87591
+ok    a = 1.2, n =   10: a_n < b_n at b = 2.28979, a_n > b_n at b = 2.28983
+ok    a = 1.2, n =   20: a_n < b_n at b = 2.04291, a_n > b_n at b = 2.04295
+ok    a = 1.2, n =  100: a_n < b_n at b = 1.95555, a_n > b_n at b = 1.95559
+ok    a = 1.2, n = 1000: a_n < b_n at b = 1.95145, a_n > b_n at b = 1.95149
+ok    a = 1.4, n =    2: a_n < b_n at b = 9.26134, a_n > b_n at b = 9.26138
+ok    a = 1.4, n =    4: a_n < b_n at b = 2.65481, a_n > b_n at b = 2.65485
+ok    a = 1.4, n =    6: a_n < b_n at b = 1.98269, a_n > b_n at b = 1.98273
+ok    a = 1.4, n =   10: a_n < b_n at b = 1.67433, a_n > b_n at b = 1.67437
+ok    a = 1.4, n =   20: a_n < b_n at b = 1.54285, a_n > b_n at b = 1.54289
+ok    a = 1.4, n =  100: a_n < b_n at b = 1.49617, a_n > b_n at b = 1.49621
+ok    a = 1.4, n = 1000: a_n < b_n at b = 1.49397, a_n > b_n at b = 1.49401
+5. Single pairs
+ok    a = 1.1, b = 2.74: a_n < b_n for all even n up to 1000
+ok    a = 1.1, b = 2.8: a_n < b_n for n = 1, ..., 37, but a_38 = 3141.9 > b_38 = 343.9
+ok    a = 2, b = 3: 8 < 9, but 2^(3^8) > 3^(2^9)
+ok    a = 1.5, b = 7: a_4 > b_4, found from the logarithms of both numbers
+6. Planted errors: false statements must not pass
+ok    recognised as false: a_n < b_n for a = 1.1, b = 2.8, n = 38
+ok    recognised as false: a_n > b_n for a = 1.1, b = 2.7, n = 1000
+ok    recognised as false: beta(1.1) < 2.7497
+ok    recognised as false: beta(1.1) > 2.7498
+ok    recognised as false: b_2/a_2 > b_1/a_1 for a = 2, b = 3
+ok    recognised as false: 1.1^5 is at most 1.5
+ok    recognised as false: the towers for a = b = 1.1 differ at n = 2
+ALL CHECKS PASS

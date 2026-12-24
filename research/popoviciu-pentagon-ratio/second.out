@@ -1,0 +1,22 @@
+A, paper: t from 0.049186491 to 0.838115673
+  proved, 200 pieces, 4938990 boxes
+ALL PROVED
+B, third shape: t from 0.838117488 to 0.846022379
+  proved, 81 pieces, 28758391 boxes
+ALL PROVED
+C1, regular: t from 0.846024026 to 0.871643720
+  proved, 52 pieces, 95656705 boxes, 1708714 boxes for the second derivatives
+ALL PROVED
+C2, regular: t from 0.871643720 to 0.920313748
+  proved, 80 pieces, 57917135 boxes, 909296 boxes for the second derivatives
+ALL PROVED
+C3, regular: t from 0.920313748 to 1.000000000
+  proved, 150 pieces, 58607306 boxes, 903254 boxes for the second derivatives
+ALL PROVED
+planted errors
+  false claim: M(k) is the maximum for k near 5.19 -> REFUTED
+  false claim: M(k) is the maximum for k near 7 -> REFUTED
+  false claim: for k near 1 the bound can be a little smaller than M(k) -> REFUTED
+  false claim: the regular pentagon is the best for k near 5.4 -> REFUTED
+  false claim: the regular pentagon is the best for k near 2 -> REFUTED
+ALL PROVED

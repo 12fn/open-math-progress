@@ -1,0 +1,4 @@
+'FewRoots.Cfg.mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FewRoots.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FewRoots.konyagin_lev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FewRoots.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]

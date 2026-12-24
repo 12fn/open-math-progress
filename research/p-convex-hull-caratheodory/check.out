@@ -1,0 +1,26 @@
+1. The example in the plane, p = 1/2 (exact)
+    four points: coefficients 49/256, 25/256, 1/256, 9/256 | square roots 7/16, 5/16, 1/16, 3/16 | sum 1
+    three points: coefficients 1/4, 1/16, 1/16, 0 | square roots 1/2, 1/4, 1/4, 0 | sum 1
+    two points: only (1,0) and (0,1) give x, and then the sum of the square roots is 0.683
+2. Random sets with 0 in the hull: is there a representation with n + 1 affinely independent points?
+    n = 1, p = 1/2: 30 of 30
+    n = 1, p = 1/3: 30 of 30
+    n = 1, p = 1/5: 30 of 30
+    n = 2, p = 1/2: 30 of 30
+    n = 2, p = 1/3: 30 of 30
+    n = 2, p = 1/5: 30 of 30
+    n = 3, p = 1/2: 30 of 30
+    n = 3, p = 1/3: 30 of 30
+    n = 3, p = 1/5: 30 of 30
+    n = 4, p = 1/2: 12 of 12
+    n = 4, p = 1/3: 12 of 12
+    n = 4, p = 1/5: 12 of 12
+3. Sharpness: the vectors e_1, ..., e_n and (-1, ..., -1). The coefficients of 0 (exact)
+    n = 1, ..., 7: all n + 1 coefficients are equal, so none is 0
+4. Without 0: the numbers 1, 11/10, 12/10 on the line, p = 1/2 (exact)
+    coefficients 1/9, 1/9, 1/9 give 11/30 ; two of the points give at least 1/2
+5. False statements must fail
+    'n points are enough' (the example of section 1): recognised as false
+    'the condition on 0 is not needed': fails for 58 of 60 random sets of five points in the plane
+    a wrong coefficient in the example: recognised as false
+ALL CHECKS PASS

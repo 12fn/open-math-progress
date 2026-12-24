@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">The ratio of the two norms grows like the fourth root of the condition number</title>
+<desc id="d">Top: nine bars of heights 1, 1, 1, 1, 4, 1, 1, 1, 1. Their sum is 12, the sum of the squares is 24, and
+4 times 12 divided by 24 is 2. Bottom, both axes logarithmic: for tridiagonal matrices with condition numbers from 9 to 17 million
+the ratio of the largest row sum to the largest eigenvalue of the inverse goes from 1.2 to 32 and follows the line of half the fourth root.
+The upper line, 2.52 times the fourth root, is never crossed. Every horizontal line is crossed by the points.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.rule{stroke:#dcdcdc}.axis{stroke:#666;stroke-width:1.5}
+.p{fill:#257de0}.q{fill:#c2570c}.lq{stroke:#c2570c;stroke-width:1.5;stroke-dasharray:5 4}.lp{stroke:#257de0;stroke-width:2.5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.rule{stroke:#383838}.axis{stroke:#a5a5a5}
+.p{fill:#4a9bf0}.q{fill:#ea7a2f}.lq{stroke:#ea7a2f}.lp{stroke:#4a9bf0}}
+</style>
+<rect class="bg" width="900" height="640"/>
+<text class="ink" x="40" y="32" font-size="16" font-weight="600">The reason: one peak on a long flat plain</text>
+<rect class="p" x="60" y="158" width="30" height="32" rx="2"/>
+<text class="sub" x="75" y="210" text-anchor="middle">1</text>
+<rect class="p" x="102" y="158" width="30" height="32" rx="2"/>
+<text class="sub" x="117" y="210" text-anchor="middle">1</text>
+<rect class="p" x="144" y="158" width="30" height="32" rx="2"/>
+<text class="sub" x="159" y="210" text-anchor="middle">1</text>
+<rect class="p" x="186" y="158" width="30" height="32" rx="2"/>
+<text class="sub" x="201" y="210" text-anchor="middle">1</text>
+<rect class="q" x="228" y="62" width="30" height="128" rx="2"/>
+<text class="sub" x="243" y="210" text-anchor="middle">4</text>
+<rect class="p" x="270" y="158" width="30" height="32" rx="2"/>
+<text class="sub" x="285" y="210" text-anchor="middle">1</text>
+<rect class="p" x="312" y="158" width="30" height="32" rx="2"/>
+<text class="sub" x="327" y="210" text-anchor="middle">1</text>
+<rect class="p" x="354" y="158" width="30" height="32" rx="2"/>
+<text class="sub" x="369" y="210" text-anchor="middle">1</text>
+<rect class="p" x="396" y="158" width="30" height="32" rx="2"/>
+<text class="sub" x="411" y="210" text-anchor="middle">1</text>
+<path class="axis" d="M50 190H436"/>
+<text class="ink" x="480" y="90">sum: 4 + 8 × 1 = 12</text>
+<text class="ink" x="480" y="116">sum of squares: 16 + 8 × 1 = 24</text>
+<text class="ink" x="480" y="142" font-weight="600">peak × sum / sum of squares = 4 × 12 / 24 = 2</text>
+<text class="sub" x="480" y="168">10,000 entries with the best peak give 50.5.</text>
+<path class="rule" d="M40 236H860"/>
+<text class="ink" x="40" y="268" font-size="16" font-weight="600">Largest row sum of A⁻¹ divided by its largest eigenvalue, for tridiagonal matrices A</text>
+<path class="axis" d="M100 590.0H800"/>
+<text class="sub" x="90" y="595" text-anchor="end">1</text>
+<path class="rule" d="M100 534.7H800"/>
+<text class="sub" x="90" y="540" text-anchor="end">3</text>
+<path class="rule" d="M100 474.0H800"/>
+<text class="sub" x="90" y="479" text-anchor="end">10</text>
+<path class="rule" d="M100 418.7H800"/>
+<text class="sub" x="90" y="424" text-anchor="end">30</text>
+<path class="rule" d="M100 358.0H800"/>
+<text class="sub" x="90" y="363" text-anchor="end">100</text>
+<text class="sub" x="100" y="610" text-anchor="middle">1</text>
+<text class="sub" x="275" y="610" text-anchor="middle">10²</text>
+<text class="sub" x="450" y="610" text-anchor="middle">10⁴</text>
+<text class="sub" x="625" y="610" text-anchor="middle">10⁶</text>
+<text class="sub" x="800" y="610" text-anchor="middle">10⁸</text>
+<text class="sub" x="450" y="630" text-anchor="middle">condition number of A</text>
+<path class="lp" d="M100.0 543.4L800.0 311.4"/>
+<path class="lq" d="M205.4 590.0L800.0 392.9"/>
+<circle class="q" cx="183.5" cy="580.5" r="5.5"/>
+<circle class="q" cx="247.9" cy="562.5" r="5.5"/>
+<circle class="q" cx="305.8" cy="546.5" r="5.5"/>
+<circle class="q" cx="361.0" cy="530.8" r="5.5"/>
+<circle class="q" cx="414.9" cy="514.9" r="5.5"/>
+<circle class="q" cx="468.2" cy="498.8" r="5.5"/>
+<circle class="q" cx="521.1" cy="482.4" r="5.5"/>
+<circle class="q" cx="574.0" cy="465.7" r="5.5"/>
+<circle class="q" cx="626.7" cy="448.8" r="5.5"/>
+<circle class="q" cx="679.4" cy="431.8" r="5.5"/>
+<circle class="q" cx="732.1" cy="414.6" r="5.5"/>
+<text class="ink" x="438" y="413" text-anchor="end">proved: no tridiagonal matrix is above this line</text>
+<text class="ink" x="512" y="523">examples; dashed: half of the fourth root</text>
+</svg>

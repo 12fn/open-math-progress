@@ -1,0 +1,5 @@
+'SymCheb.Rn_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCheb.Sn_nonneg_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCheb.Sn_nonneg_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCheb.power_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SymCheb.R_two_const' depends on axioms: [propext, Classical.choice, Quot.sound]

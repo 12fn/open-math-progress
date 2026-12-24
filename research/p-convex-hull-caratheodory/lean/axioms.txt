@@ -1,0 +1,7 @@
+'PConvexHull.mem_pConvexHull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PConvexHull.zero_mem_pConvexHull_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PConvexHull.exists_affineIndependent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PConvexHull.mem_pConvexHull_iff_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PConvexHull.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PConvexHull.no_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PConvexHull.all_needed' depends on axioms: [propext, Classical.choice, Quot.sound]

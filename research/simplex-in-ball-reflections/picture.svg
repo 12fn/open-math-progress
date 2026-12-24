@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Mirror images of a point in the sides of a triangle</title>
+<desc id="d">Both parts show the circle with radius 5 around (0, 0) and the triangle with the corners (0, 5), (-4, -3), (4, -3).
+Left: the point x = (0, 1). Its mirror image in the lower side, (0, -7), is outside the circle. The mirror images in the two
+other sides, (3.2, 2.6) and (-3.2, 2.6), are inside. Right: the point x = (0, -1), where the three heights of the triangle meet.
+Its three mirror images (0, -5), (4.8, 1.4) and (-4.8, 1.4) are all on the circle.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.disc{fill:#eef4fb;stroke:#8a8a8a;stroke-width:1.5}
+.tri{fill:none;stroke:#191919;stroke-width:2.5;stroke-linejoin:round}.way{stroke:#8a8a8a;stroke-width:1.5;stroke-dasharray:4 4}
+.x{fill:#191919}.in{fill:#257de0}.no{fill:#c2570c}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.disc{fill:#1f2a36;stroke:#7a7a7a}
+.tri{stroke:#efefef}.way{stroke:#a5a5a5}.x{fill:#efefef}.in{fill:#4a9bf0}.no{fill:#ea7a2f}}
+</style>
+<rect class="bg" width="900" height="520"/>
+<text class="ink" x="230" y="32" text-anchor="middle" font-size="16" font-weight="600">One mirror image leaves the circle, two stay</text>
+<text class="sub" x="230" y="56" text-anchor="middle">x = (0, 1)</text>
+<circle class="disc" cx="230" cy="246" r="150"/>
+<path class="tri" d="M230 96L110 336L350 336Z"/>
+<path class="way" d="M230 216L230 456"/>
+<path class="way" d="M230 216L326 168"/>
+<path class="way" d="M230 216L134 168"/>
+<circle class="no" cx="230" cy="456" r="7"/>
+<text class="ink" x="244" y="461" text-anchor="start">(0, −7)</text>
+<circle class="in" cx="326" cy="168" r="7"/>
+<text class="ink" x="398" y="154" text-anchor="middle">(3.2, 2.6)</text>
+<circle class="in" cx="134" cy="168" r="7"/>
+<text class="ink" x="62" y="154" text-anchor="middle">(−3.2, 2.6)</text>
+<circle class="x" cx="230" cy="216" r="6"/>
+<text class="ink" x="242" y="210" font-weight="600">x</text>
+<text class="ink" x="670" y="32" text-anchor="middle" font-size="16" font-weight="600">For this point all three stay</text>
+<text class="sub" x="670" y="56" text-anchor="middle">x = (0, −1), where the heights meet</text>
+<circle class="disc" cx="670" cy="246" r="150"/>
+<path class="tri" d="M670 96L550 336L790 336Z"/>
+<path class="way" d="M670 276L670 396"/>
+<path class="way" d="M670 276L814 204"/>
+<path class="way" d="M670 276L526 204"/>
+<circle class="in" cx="670" cy="396" r="7"/>
+<text class="ink" x="684" y="418" text-anchor="start">(0, −5)</text>
+<circle class="in" cx="814" cy="204" r="7"/>
+<text class="ink" x="828" y="204" text-anchor="start">(4.8, 1.4)</text>
+<circle class="in" cx="526" cy="204" r="7"/>
+<text class="ink" x="512" y="204" text-anchor="end">(−4.8, 1.4)</text>
+<circle class="x" cx="670" cy="276" r="6"/>
+<text class="ink" x="682" y="296" font-weight="600">x</text>
+<circle class="in" cx="284" cy="496" r="7"/>
+<text class="ink" x="298" y="501">mirror image in the circle or on it</text>
+<circle class="no" cx="566" cy="496" r="7"/>
+<text class="ink" x="580" y="501">outside</text>
+</svg>

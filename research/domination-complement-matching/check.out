@@ -1,0 +1,33 @@
+1. All labelled graphs with 1 to 6 vertices: 33867 graphs, the theorem and Lemma 1 hold
+2. Larger graphs: name, vertices, gamma, gamma of the complement, product, matching number
+   rook 3 x 3 9 3 3 4 4
+   rook 3 x 4 12 3 3 4 6
+   rook 4 x 4 16 4 3 6 8
+   Paley 13 13 3 3 4 6
+   Paley 17 17 3 3 4 8
+   pentagon 5 2 2 1 2
+   random circulant graphs with 8 to 14 vertices: 175 all right; 2 of them with both numbers at least 3
+3. Section 3, p, q >= 3: is n <= 2pq + 1 possible in inequality (2)?
+   (3, 3) (n, smallest degree in G, in H): [(19, 8, 8), (19, 9, 9)]
+   the product of the two constants exceeds (p+q-1)^2 except for p + q <= 7
+4. Section 3, p = 2: the rules r -> r*g/n and r -> r-2, with g = n-1-(smallest degree in H)
+   pairs (q, n) with 3q+3 <= n <= 4q+1 that these rules do not exclude: [(3, 12), (3, 13), (4, 15), (4, 16), (4, 17), (5, 20), (5, 21)]
+   the bounds used for the seven pairs hold
+5. Section 5: the halving for q >= 3, r >= 2
+   right for r < 60
+6. Planted errors (each false statement must be found false)
+   "the matching number is always larger than the product": false, 3 x 3 rook graph
+   "gamma times gamma of the complement is at most the matching number": false, same graph
+   "(gamma - 1) times gamma of the complement": false, three separate edges: 3 2 3
+   "the rule r -> r-2 alone is enough": false for q = 5, n = 21
+n 2 graphs 2
+n 3 graphs 4
+n 4 graphs 11
+n 5 graphs 34
+n 6 graphs 156
+n 7 graphs 1044
+n 8 graphs 12346
+n 9 a 3 b 3 mu 4 slack 0 code 4135458444
+n 9 graphs with repetition 3160576
+violations 0
+n 9 gamma 3 cogamma 3 slack 0 : 1

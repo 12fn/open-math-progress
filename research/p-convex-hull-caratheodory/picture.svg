@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Four points in the plane, their p-convex hull for p = 1/2, and the way from two points to three</title>
+<desc id="d">Left: the points (1,0), (0,1), (-1,0), (0,-1) and their p-convex hull for p = 1/2, a star with four curved sides.
+The point x = (3/16, 1/16) lies inside. Right: all ways to write x with these four points. The horizontal axis is the
+coefficient s of (-1,0), the vertical axis the coefficient t of (0,-1). At the corner s = t = 0 only two points are used, and the
+sum of the square roots is 0.683. It grows along both axes. The curve where it is 1 begins on the horizontal axis at s = 1/16.
+There three points are used. A representation with all four points lies on the curve at s = 1/256, t = 9/256.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.axis{stroke:#666;stroke-width:1.5}.hull{fill:#257de0;fill-opacity:.16;stroke:#257de0;stroke-width:2}
+.a{fill:#257de0}.x{fill:#c2570c}.curve{fill:none;stroke:#191919;stroke-width:2}.walk{stroke:#c2570c;stroke-width:5}
+.ring{fill:#fff;stroke:#c2570c;stroke-width:2.5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.axis{stroke:#a5a5a5}
+.hull{fill:#4a9bf0;stroke:#4a9bf0}.a{fill:#4a9bf0}.x{fill:#ea7a2f}.curve{stroke:#efefef}.walk{stroke:#ea7a2f}.ring{fill:#191919;stroke:#ea7a2f}}
+</style>
+<rect class="bg" width="900" height="500"/>
+<text class="ink" x="30" y="32" font-size="16" font-weight="600">The hull for p = 1/2</text>
+<text class="ink" x="430" y="32" font-size="16" font-weight="600">All ways to write x with the four points</text>
+<path class="hull" d="M205.0 115.0L205.1 122.4L205.4 129.6L205.8 136.7L206.5 143.5L207.3 150.2L208.4 156.6L209.6 162.9L211.0 169.0L212.6 174.9L214.4 180.6L216.3 186.2L218.5 191.5L220.8 196.7L223.4 201.6L226.1 206.4L229.0 211.0L232.1 215.4L235.4 219.6L238.8 223.7L242.5 227.5L246.3 231.2L250.4 234.6L254.6 237.9L259.0 241.0L263.6 243.9L268.4 246.6L273.3 249.2L278.5 251.5L283.8 253.7L289.4 255.6L295.1 257.4L301.0 259.0L307.1 260.4L313.4 261.6L319.8 262.7L326.5 263.5L333.3 264.2L340.4 264.6L347.6 264.9L355.0 265.0L355.0 265.0L347.6 265.1L340.4 265.4L333.3 265.8L326.5 266.5L319.8 267.3L313.4 268.4L307.1 269.6L301.0 271.0L295.1 272.6L289.4 274.4L283.8 276.3L278.5 278.5L273.3 280.8L268.4 283.4L263.6 286.1L259.0 289.0L254.6 292.1L250.4 295.4L246.3 298.8L242.5 302.5L238.8 306.3L235.4 310.4L232.1 314.6L229.0 319.0L226.1 323.6L223.4 328.4L220.8 333.3L218.5 338.5L216.3 343.8L214.4 349.4L212.6 355.1L211.0 361.0L209.6 367.1L208.4 373.4L207.3 379.8L206.5 386.5L205.8 393.3L205.4 400.4L205.1 407.6L205.0 415.0L205.0 415.0L204.9 407.6L204.6 400.4L204.2 393.3L203.5 386.5L202.7 379.8L201.6 373.4L200.4 367.1L199.0 361.0L197.4 355.1L195.6 349.4L193.7 343.8L191.5 338.5L189.2 333.3L186.6 328.4L183.9 323.6L181.0 319.0L177.9 314.6L174.6 310.4L171.2 306.3L167.5 302.5L163.7 298.8L159.6 295.4L155.4 292.1L151.0 289.0L146.4 286.1L141.6 283.4L136.7 280.8L131.5 278.5L126.2 276.3L120.6 274.4L114.9 272.6L109.0 271.0L102.9 269.6L96.6 268.4L90.2 267.3L83.5 266.5L76.7 265.8L69.6 265.4L62.4 265.1L55.0 265.0L55.0 265.0L62.4 264.9L69.6 264.6L76.7 264.2L83.5 263.5L90.2 262.7L96.6 261.6L102.9 260.4L109.0 259.0L114.9 257.4L120.6 255.6L126.2 253.7L131.5 251.5L136.7 249.2L141.6 246.6L146.4 243.9L151.0 241.0L155.4 237.9L159.6 234.6L163.7 231.2L167.5 227.5L171.2 223.7L174.6 219.6L177.9 215.4L181.0 211.0L183.9 206.4L186.6 201.6L189.2 196.7L191.5 191.5L193.7 186.2L195.6 180.6L197.4 174.9L199.0 169.0L200.4 162.9L201.6 156.6L202.7 150.2L203.5 143.5L204.2 136.7L204.6 129.6L204.9 122.4L205.0 115.0Z"/>
+<circle class="a" cx="355" cy="265" r="6"/>
+<text class="ink" x="359" y="291" text-anchor="middle">(1, 0)</text>
+<circle class="a" cx="205" cy="115" r="6"/>
+<text class="ink" x="205" y="101" text-anchor="middle">(0, 1)</text>
+<circle class="a" cx="55" cy="265" r="6"/>
+<text class="ink" x="51" y="291" text-anchor="middle">(−1, 0)</text>
+<circle class="a" cx="205" cy="415" r="6"/>
+<text class="ink" x="205" y="441" text-anchor="middle">(0, −1)</text>
+<circle class="x" cx="233.1" cy="255.6" r="5"/>
+<text class="ink" x="267" y="203" font-weight="600">x = (3/16, 1/16)</text>
+<path class="axis" d="M271 209L239.1 248.6"/>
+<path class="axis" d="M480 420H860M480 420V70"/>
+<path class="curve" d="M480.0 159.2L480.1 164.9L480.3 170.6L480.8 176.3L481.4 182.0L482.2 187.7L483.1 193.4L484.3 199.1L485.6 204.7L487.0 210.4L488.7 216.1L490.5 221.7L492.5 227.4L494.7 233.0L497.0 238.6L499.5 244.2L502.2 249.8L505.1 255.3L508.1 260.9L511.3 266.3L514.7 271.8L518.3 277.2L522.0 282.6L525.9 288.0L530.0 293.3L534.3 298.5L538.7 303.8L543.3 308.9L548.1 314.0L553.0 319.1L558.1 324.1L563.4 329.0L568.9 333.9L574.5 338.7L580.3 343.4L586.3 348.0L592.5 352.6L598.8 357.1L605.3 361.5L612.0 365.7L618.9 369.9L625.9 374.0L633.1 378.0L640.5 381.8L648.1 385.5L655.8 389.1L663.7 392.6L671.8 395.9L680.0 399.0L688.4 402.0L697.0 404.8L705.8 407.4L714.7 409.8L723.8 412.0L733.1 414.0L742.6 415.7L752.2 417.2L762.0 418.4L772.0 419.3L782.2 419.8L792.5 420.0"/>
+<path class="walk" d="M480 420H792.5"/>
+<circle class="ring" cx="480" cy="420" r="7"/><circle class="x" cx="792.5" cy="420" r="7"/>
+<circle class="ring" cx="499.5" cy="244.2" r="6"/>
+<text class="ink" x="470" y="448">two points,</text>
+<text class="ink" x="470" y="466">sum 0.683</text>
+<text class="ink" x="792" y="448" text-anchor="middle" font-weight="600">three points, sum 1</text>
+<text class="sub" x="792" y="466" text-anchor="middle">s = 1/16</text>
+<text class="ink" x="514" y="236">four points, sum 1</text>
+<text class="sub" x="514" y="254">s = 1/256, t = 9/256</text>
+<text class="ink" x="680" y="270">on the curve the sum of</text>
+<text class="ink" x="680" y="288">the four square roots is 1</text>
+<path class="axis" d="M674 283L602 338"/>
+<text class="sub" x="492" y="82">t = coefficient of (0, −1)</text>
+<text class="sub" x="868" y="392" text-anchor="end">s = coefficient of (−1, 0)</text>
+</svg>

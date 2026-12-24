@@ -1,0 +1,48 @@
+1. The example p = (2, 3), exactly, with numbers u + v*sqrt(30)
+  sign +1: 3 x1 + 8 x2 = 1 and 15 x1^2 + 80 x2^2 = 1: ok
+     a = 0.497177 (two points), 0.179737 (three points)
+  the six values of Z have the second moment 1/3 and the fourth 1/5: ok
+  sign -1: 3 x1 + 8 x2 = 1 and 15 x1^2 + 80 x2^2 = 1: ok
+     a = 0.196288 (two points), 0.332493 (three points)
+  the six values of Z have the second moment 1/3 and the fourth 1/5: ok
+2. Solutions for many p (60 digits)
+   p                    a_1, ..., a_n                                         distance times p_1...p_n
+   (2,)                 0.577350                                              0.154701
+   (2, 2)               0.491123, 0.303531                                    0.249630
+   (2, 3)               0.497177, 0.179737                                    0.173785
+   (3, 2)               0.332493, 0.196288                                    0.187813
+   (2, 3, 4)            0.500004, 0.166563, 0.043236                          0.118025
+   (4, 3, 2)            0.250000, 0.083109, 0.049134                          0.190015
+   (2, 50, 2)           0.500000, 0.010000, 0.005774                          0.154800
+   (2, 2, 2, 2)         0.499999, 0.250085, 0.121749, 0.077256                0.289490
+   (2, 2, 2, 2, 2, 2)   0.500000, 0.250000, 0.125000, 0.062523, 0.030419, ... 0.292188
+   (2, ..., 2), n = 9   0.500000, 0.250000, 0.125000, 0.062500, 0.031250, ... 0.292366
+   all p with entries 2, 3, 4, 7, 50; largest distance for n = 1, 2, 3, 4: 0.154701 at (2,), 0.249630 at (2, 2), 0.281029 at (2, 2, 2), 0.289490 at (2, 2, 2, 2)
+  equations, order, all bounds of PROOF.md; for p_1...p_n <= 400 also the moments and one value in each part of the ruler: ok
+  p = (2, 3, 4) in all orders gives 6 different solutions of one system: ok
+   150 random tuples of real p_j >= 2: all bounds hold, largest distance 0.2809
+3. The box lemma (exact fractions)
+   product of (1 - 1/2)(1 - 1/4)(1 - 1/16)(1 - 1/32)... > 0.336032
+  three times the product is above 1: ok
+  H > 1 at 2160 test points in the box and at its corners, smallest value 1.0088: ok
+4. The constants of the last section (exact fractions, square roots rounded up)
+  218/217/4 < 0.252: ok
+  h(1.68) > 1 and h(2) > 1: ok
+  product with 1.68 is above 1/2.02: ok
+  product with 218/217 is above 0.68: ok
+  sqrt(S) < 1.25: ok
+  w + sqrt(w) > 1.91 for j = n - 1: ok
+  4/0.252 - 1 > 14.8: ok
+   the three parts: 0.3148 + 0.1161 + 0.0091 = 0.4401
+  the sum is below 0.45: ok
+5. Real numbers p_j below 2 (n = 2)
+   p = (sqrt 2, sqrt 6): two solutions x_1 > x_2 > 0 in the same order: (0.41982, 0.11604) and (0.21654, 0.15669)
+  they are different: ok
+6. Planted errors: each of these false statements must be refused
+  a third equation for n = 2 fails: ok
+  the plain values 1/2 and 1/6 fail: ok
+  the solution for (2, 3) fails for (3, 2): ok
+  the constant 0.29 is too small: ok
+  the box lemma fails if the bound 1/2 is replaced by 3/5: ok
+  n = 2 with P = (2.9, 2.9) has a negative discriminant: ok
+ALL CHECKS PASS

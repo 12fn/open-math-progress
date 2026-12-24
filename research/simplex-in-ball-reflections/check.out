@@ -1,0 +1,25 @@
+1. The triangle of the page: vertices (0,5), (-4,-3), (4,-3), centre (0,0), radius 5
+   x = 0 1 | mirror images (0, -7) (16/5, 13/5) (-16/5, 13/5) | squared distances 49 17 17
+   x = 0 -1 | mirror images (0, -5) (24/5, 7/5) (-24/5, 7/5) | squared distances 25 25 25
+2. Random simplices with fractions as coordinates
+   n = 2: 300 simplices, all four statements hold; the centre is inside in 218 cases, and there the smallest quotient (R^2 - |x-c|^2) / min d h is 4.730 (n^2 = 4)
+   n = 3: 300 simplices, all four statements hold; the centre is inside in 196 cases, and there the smallest quotient (R^2 - |x-c|^2) / min d h is 12.628 (n^2 = 9)
+   n = 4: 300 simplices, all four statements hold; the centre is inside in 180 cases, and there the smallest quotient (R^2 - |x-c|^2) / min d h is 27.146 (n^2 = 16)
+   n = 5: 120 simplices, all four statements hold; the centre is inside in 64 cases, and there the smallest quotient (R^2 - |x-c|^2) / min d h is 55.235 (n^2 = 25)
+   n = 6: 120 simplices, all four statements hold; the centre is inside in 63 cases, and there the smallest quotient (R^2 - |x-c|^2) / min d h is 143.705 (n^2 = 36)
+3. Regular simplices, x = centre: the constant n^2 is reached
+   n = 3: (R^2 - |x-c|^2) / (d h) = 9
+   n = 7: (R^2 - |x-c|^2) / (d h) = 49
+4. Flat simplices: the factor 2 of statement 1 cannot be larger (n = 3, R = 1)
+   t = 2: two feet have the distance 0.529412, so the smallest ball around the feet has at least half of it as radius
+   t = 10: two feet have the distance 0.980002, so the smallest ball around the feet has at least half of it as radius
+   t = 100: two feet have the distance 0.999800, so the smallest ball around the feet has at least half of it as radius
+5. The step from Egan's inequality: half axis a, distance D of the foci, K = a^2 - D^2/4
+   both identities hold, and the two inequalities agree: 936 times true, 1222 times false
+6. Planted errors: five false statements must be recognised
+   recognised: the constant 10 in place of 9 for n = 3
+   recognised: statement 2 for a ball that does not contain the triangle
+   recognised: all mirror images of every point lie in the ball
+   recognised: statement 1 with the factor 21/10 (last simplex of part 4)
+   recognised: statement 4 for a point on a side, without the flat triangle
+ALL TESTS PASS

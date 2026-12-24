@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 610" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">A balanced mean from a ruler with two scales</title>
+<desc id="d">Top: a ruler. Up to the number 0 its marks are 1 apart, after it they are 1/2 apart. Half marks lie in the middle
+of two neighbouring marks. The mean of -1/2 and 1/4 is 0, because these numbers are half marks and the mark between them is at 0.
+The same three points divide again: the quarter marks -1/4 and 1/8 are the means with 0, and their mean is 0 again.
+Bottom: the mean of 0 and d divided by d, for d from 1/2 to 16. It swings between 1/2 and 2/3. It is 1/2 at the powers of two and
+2/3 at 3/4, 3/2, 3, 6 and 12. The ordinary mean would be the constant 1/2.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.rule{stroke:#dcdcdc}.axis{stroke:#666;stroke-width:1.5}
+.m1{stroke:#191919;stroke-width:2.5}.m2{stroke:#666;stroke-width:1.8}.m3{stroke:#8a8a8a;stroke-width:1.2}
+.p{fill:#257de0}.q{fill:#c2570c}.lp{stroke:#257de0;stroke-width:2.5;fill:none}.arc{stroke:#c2570c;stroke-width:2;fill:none}
+.dash{stroke:#666;stroke-width:1.5;stroke-dasharray:5 5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.rule{stroke:#383838}.axis{stroke:#a5a5a5}
+.m1{stroke:#efefef}.m2{stroke:#a5a5a5}.m3{stroke:#7a7a7a}.p{fill:#4a9bf0}.q{fill:#ea7a2f}.lp{stroke:#4a9bf0}.arc{stroke:#ea7a2f}
+.dash{stroke:#a5a5a5}}
+</style>
+<rect class="bg" width="900" height="610"/>
+<text class="ink" x="40.0" y="34.0" font-size="16" font-weight="600">A ruler with two scales: marks 1 apart up to 0, and 1/2 apart after 0</text>
+<path class="axis" d="M40.5 190H819.5"/>
+<path class="m1" d="M50.0 190v-26"/>
+<path class="m3" d="M97.5 190v-9"/>
+<path class="m2" d="M145.0 190v-17"/>
+<path class="m3" d="M192.5 190v-9"/>
+<path class="m1" d="M240.0 190v-26"/>
+<path class="m3" d="M287.5 190v-9"/>
+<path class="m2" d="M335.0 190v-17"/>
+<path class="m3" d="M382.5 190v-9"/>
+<path class="m1" d="M430.0 190v-26"/>
+<path class="m3" d="M453.8 190v-9"/>
+<path class="m2" d="M477.5 190v-17"/>
+<path class="m3" d="M501.2 190v-9"/>
+<path class="m1" d="M525.0 190v-26"/>
+<path class="m3" d="M548.8 190v-9"/>
+<path class="m2" d="M572.5 190v-17"/>
+<path class="m3" d="M596.2 190v-9"/>
+<path class="m1" d="M620.0 190v-26"/>
+<path class="m3" d="M643.8 190v-9"/>
+<path class="m2" d="M667.5 190v-17"/>
+<path class="m3" d="M691.2 190v-9"/>
+<path class="m1" d="M715.0 190v-26"/>
+<path class="m3" d="M738.8 190v-9"/>
+<path class="m2" d="M762.5 190v-17"/>
+<path class="m3" d="M786.2 190v-9"/>
+<path class="m1" d="M810.0 190v-26"/>
+<text class="sub" x="50.0" y="212.0" text-anchor="middle">−2</text>
+<text class="sub" x="240.0" y="212.0" text-anchor="middle">−1</text>
+<text class="sub" x="430.0" y="212.0" text-anchor="middle">0</text>
+<text class="sub" x="525.0" y="212.0" text-anchor="middle">1/2</text>
+<text class="sub" x="620.0" y="212.0" text-anchor="middle">1</text>
+<text class="sub" x="715.0" y="212.0" text-anchor="middle">3/2</text>
+<text class="sub" x="810.0" y="212.0" text-anchor="middle">2</text>
+<path class="arc" d="M335.0 158Q382.5 114 430.0 158"/>
+<path class="arc" d="M430.0 158Q453.8 114 477.5 158"/>
+<circle class="p" cx="335.0" cy="190" r="6"/>
+<circle class="p" cx="477.5" cy="190" r="6"/>
+<circle class="q" cx="430.0" cy="190" r="6"/>
+<text class="p" x="335.0" y="118.0" text-anchor="middle" font-weight="600">x = −1/2</text>
+<text class="p" x="493.5" y="118.0" text-anchor="middle" font-weight="600">y = 1/4</text>
+<text class="q" x="430.0" y="104.0" text-anchor="middle" font-weight="600">mean 0</text>
+<text class="sub" x="40.0" y="246.0">The mean of two marks one step apart is the mark halfway between them. A step may be 1, 1/2, 1/4, …</text>
+<text class="sub" x="40.0" y="267.0">Here x and y are one step apart. The mark halfway between them is 0, although x is twice as far from 0 as y.</text>
+<path class="rule" d="M40 296H860"/>
+<text class="ink" x="40.0" y="330.0" font-size="16" font-weight="600">Where the mean of 0 and d lies, as a part of d</text>
+<path class="rule" d="M100 504.0H840"/>
+<text class="sub" x="88.0" y="509.0" text-anchor="end">1/2</text>
+<path class="rule" d="M100 384.0H840"/>
+<text class="sub" x="88.0" y="389.0" text-anchor="end">2/3</text>
+<path class="axis" d="M100 540.0H840"/>
+<path class="axis" d="M100.0 540.0v6"/>
+<text class="sub" x="100.0" y="564.0" text-anchor="middle">1/2</text>
+<path class="axis" d="M248.0 540.0v6"/>
+<text class="sub" x="248.0" y="564.0" text-anchor="middle">1</text>
+<path class="axis" d="M396.0 540.0v6"/>
+<text class="sub" x="396.0" y="564.0" text-anchor="middle">2</text>
+<path class="axis" d="M544.0 540.0v6"/>
+<text class="sub" x="544.0" y="564.0" text-anchor="middle">4</text>
+<path class="axis" d="M692.0 540.0v6"/>
+<text class="sub" x="692.0" y="564.0" text-anchor="middle">8</text>
+<path class="axis" d="M840.0 540.0v6"/>
+<text class="sub" x="840.0" y="564.0" text-anchor="middle">16</text>
+<text class="sub" x="470.0" y="588.0" text-anchor="middle">distance d (each step to the right doubles it)</text>
+<path class="lp" d="M100.0 504.0L102.3 500.1L104.6 496.3L106.9 492.5L109.2 488.7L111.6 485.0L113.9 481.4L116.2 477.7L118.5 474.1L120.8 470.6L123.1 467.0L125.4 463.6L127.7 460.1L130.1 456.7L132.4 453.4L134.7 450.0L137.0 446.7L139.3 443.5L141.6 440.2L143.9 437.0L146.2 433.9L148.6 430.8L150.9 427.7L153.2 424.6L155.5 421.6L157.8 418.6L160.1 415.6L162.4 412.7L164.8 409.8L167.1 407.0L169.4 404.1L171.7 401.3L174.0 398.6L176.3 395.8L178.6 393.1L180.9 390.4L183.2 387.8L185.6 385.1L186.6 384.0L187.9 386.9L190.2 392.1L192.5 397.1L194.8 402.2L197.1 407.1L199.4 412.1L201.8 416.9L204.1 421.7L206.4 426.5L208.7 431.2L211.0 435.9L213.3 440.5L215.6 445.1L217.9 449.6L220.2 454.0L222.6 458.5L224.9 462.8L227.2 467.1L229.5 471.4L231.8 475.6L234.1 479.8L236.4 484.0L238.8 488.1L241.1 492.1L243.4 496.1L245.7 500.1L248.0 504.0L250.3 500.1L252.6 496.3L254.9 492.5L257.2 488.7L259.6 485.0L261.9 481.4L264.2 477.7L266.5 474.1L268.8 470.6L271.1 467.0L273.4 463.6L275.8 460.1L278.1 456.7L280.4 453.4L282.7 450.0L285.0 446.7L287.3 443.5L289.6 440.2L291.9 437.0L294.2 433.9L296.6 430.8L298.9 427.7L301.2 424.6L303.5 421.6L305.8 418.6L308.1 415.6L310.4 412.7L312.8 409.8L315.1 407.0L317.4 404.1L319.7 401.3L322.0 398.6L324.3 395.8L326.6 393.1L328.9 390.4L331.2 387.8L333.6 385.1L334.6 384.0L335.9 386.9L338.2 392.1L340.5 397.1L342.8 402.2L345.1 407.1L347.4 412.1L349.8 416.9L352.1 421.7L354.4 426.5L356.7 431.2L359.0 435.9L361.3 440.5L363.6 445.1L365.9 449.6L368.2 454.0L370.6 458.5L372.9 462.8L375.2 467.1L377.5 471.4L379.8 475.6L382.1 479.8L384.4 484.0L386.8 488.1L389.1 492.1L391.4 496.1L393.7 500.1L396.0 504.0L398.3 500.1L400.6 496.3L402.9 492.5L405.2 488.7L407.6 485.0L409.9 481.4L412.2 477.7L414.5 474.1L416.8 470.6L419.1 467.0L421.4 463.6L423.8 460.1L426.1 456.7L428.4 453.4L430.7 450.0L433.0 446.7L435.3 443.5L437.6 440.2L439.9 437.0L442.2 433.9L444.6 430.8L446.9 427.7L449.2 424.6L451.5 421.6L453.8 418.6L456.1 415.6L458.4 412.7L460.8 409.8L463.1 407.0L465.4 404.1L467.7 401.3L470.0 398.6L472.3 395.8L474.6 393.1L476.9 390.4L479.2 387.8L481.6 385.1L482.6 384.0L483.9 386.9L486.2 392.1L488.5 397.1L490.8 402.2L493.1 407.1L495.4 412.1L497.8 416.9L500.1 421.7L502.4 426.5L504.7 431.2L507.0 435.9L509.3 440.5L511.6 445.1L513.9 449.6L516.2 454.0L518.6 458.5L520.9 462.8L523.2 467.1L525.5 471.4L527.8 475.6L530.1 479.8L532.4 484.0L534.8 488.1L537.1 492.1L539.4 496.1L541.7 500.1L544.0 504.0L546.3 500.1L548.6 496.3L550.9 492.5L553.2 488.7L555.6 485.0L557.9 481.4L560.2 477.7L562.5 474.1L564.8 470.6L567.1 467.0L569.4 463.6L571.8 460.1L574.1 456.7L576.4 453.4L578.7 450.0L581.0 446.7L583.3 443.5L585.6 440.2L587.9 437.0L590.2 433.9L592.6 430.8L594.9 427.7L597.2 424.6L599.5 421.6L601.8 418.6L604.1 415.6L606.4 412.7L608.8 409.8L611.1 407.0L613.4 404.1L615.7 401.3L618.0 398.6L620.3 395.8L622.6 393.1L624.9 390.4L627.2 387.8L629.6 385.1L630.6 384.0L631.9 386.9L634.2 392.1L636.5 397.1L638.8 402.2L641.1 407.1L643.4 412.1L645.8 416.9L648.1 421.7L650.4 426.5L652.7 431.2L655.0 435.9L657.3 440.5L659.6 445.1L661.9 449.6L664.2 454.0L666.6 458.5L668.9 462.8L671.2 467.1L673.5 471.4L675.8 475.6L678.1 479.8L680.4 484.0L682.8 488.1L685.1 492.1L687.4 496.1L689.7 500.1L692.0 504.0L694.3 500.1L696.6 496.3L698.9 492.5L701.2 488.7L703.6 485.0L705.9 481.4L708.2 477.7L710.5 474.1L712.8 470.6L715.1 467.0L717.4 463.6L719.8 460.1L722.1 456.7L724.4 453.4L726.7 450.0L729.0 446.7L731.3 443.5L733.6 440.2L735.9 437.0L738.2 433.9L740.6 430.8L742.9 427.7L745.2 424.6L747.5 421.6L749.8 418.6L752.1 415.6L754.4 412.7L756.8 409.8L759.1 407.0L761.4 404.1L763.7 401.3L766.0 398.6L768.3 395.8L770.6 393.1L772.9 390.4L775.2 387.8L777.6 385.1L778.6 384.0L779.9 386.9L782.2 392.1L784.5 397.1L786.8 402.2L789.1 407.1L791.4 412.1L793.8 416.9L796.1 421.7L798.4 426.5L800.7 431.2L803.0 435.9L805.3 440.5L807.6 445.1L809.9 449.6L812.2 454.0L814.6 458.5L816.9 462.8L819.2 467.1L821.5 471.4L823.8 475.6L826.1 479.8L828.4 484.0L830.8 488.1L833.1 492.1L835.4 496.1L837.7 500.1L840.0 504.0"/>
+<path class="dash" d="M100 504.0H840"/>
+<text class="p" x="482.6" y="372.0" text-anchor="middle" font-weight="600">d = 3: the mean is 2</text>
+<text class="sub" x="840.0" y="524.0" text-anchor="end">the ordinary mean (x + y)/2</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Six points that match the second and the fourth moment of the uniform law</title>
+<desc id="d">Three rows with six points each on the interval from -1 to 1. Row 1: the centres of six equal parts, at 1/6, 1/2, 5/6 and
+their negatives. The mean of the squares is 0.3241 and the mean of the fourth powers 0.1818. Row 2, two points first, then three:
+0.1377, 0.4972, 0.8567 and their negatives. Row 3, three points first, then two: 0.1963, 0.4687, 0.8613 and their negatives.
+In rows 2 and 3 the means are exactly 1/3 and 1/5.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.axis{stroke:#8a8a8a;stroke-width:2}.guide{stroke:#dcdcdc;stroke-width:1.5}
+.g{fill:#8a8a8a}.p{fill:#257de0}.q{fill:#c2570c}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.axis{stroke:#a5a5a5}.guide{stroke:#383838}
+.g{fill:#a5a5a5}.p{fill:#4a9bf0}.q{fill:#ea7a2f}}
+</style>
+<rect class="bg" width="900" height="400"/>
+<text class="ink" x="50" y="32" font-size="16" font-weight="600">Six equally likely points in place of the uniform law on [−1, 1]</text>
+<path class="guide" d="M50.0 52V356"/>
+<path class="guide" d="M183.3 52V356"/>
+<path class="guide" d="M316.7 52V356"/>
+<path class="guide" d="M450.0 52V356"/>
+<path class="guide" d="M583.3 52V356"/>
+<path class="guide" d="M716.7 52V356"/>
+<path class="guide" d="M850.0 52V356"/>
+<rect class="bg" x="50" y="70" width="800" height="24"/>
+<text class="ink" x="50" y="88" font-weight="600">Centres of six equal parts</text>
+<text class="sub" x="850" y="88" text-anchor="end">mean square 0.3241, mean fourth power 0.1818</text>
+<path class="axis" d="M50 122H850"/>
+<circle class="g" cx="116.7" cy="122" r="8"/>
+<circle class="g" cx="250.0" cy="122" r="8"/>
+<circle class="g" cx="383.3" cy="122" r="8"/>
+<circle class="g" cx="516.7" cy="122" r="8"/>
+<circle class="g" cx="650.0" cy="122" r="8"/>
+<circle class="g" cx="783.3" cy="122" r="8"/>
+<rect class="bg" x="50" y="170" width="800" height="24"/>
+<text class="ink" x="50" y="188" font-weight="600">p = (2, 3): ±0.4972, then +0.3595, 0 or −0.3595</text>
+<text class="sub" x="850" y="188" text-anchor="end">mean square 1/3, mean fourth power 1/5</text>
+<path class="axis" d="M50 222H850"/>
+<circle class="p" cx="107.3" cy="222" r="8"/>
+<circle class="p" cx="251.1" cy="222" r="8"/>
+<circle class="p" cx="394.9" cy="222" r="8"/>
+<circle class="p" cx="505.1" cy="222" r="8"/>
+<circle class="p" cx="648.9" cy="222" r="8"/>
+<circle class="p" cx="792.7" cy="222" r="8"/>
+<rect class="bg" x="50" y="270" width="800" height="24"/>
+<text class="ink" x="50" y="288" font-weight="600">p = (3, 2): +0.6650, 0 or −0.6650, then ±0.1963</text>
+<text class="sub" x="850" y="288" text-anchor="end">mean square 1/3, mean fourth power 1/5</text>
+<path class="axis" d="M50 322H850"/>
+<circle class="q" cx="105.5" cy="322" r="8"/>
+<circle class="q" cx="262.5" cy="322" r="8"/>
+<circle class="q" cx="371.5" cy="322" r="8"/>
+<circle class="q" cx="528.5" cy="322" r="8"/>
+<circle class="q" cx="637.5" cy="322" r="8"/>
+<circle class="q" cx="794.5" cy="322" r="8"/>
+<text class="sub" x="50" y="380" text-anchor="middle">−1</text>
+<text class="sub" x="450" y="380" text-anchor="middle">0</text>
+<text class="sub" x="850" y="380" text-anchor="middle">1</text>
+</svg>

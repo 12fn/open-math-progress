@@ -1,0 +1,6 @@
+'SimplexInBall.exists_dist_reflection_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexInBall.exists_reflection_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexInBall.exists_forall_reflection_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexInBall.feet_mem_closedBall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexInBall.two_mul_minRadius_feet_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SimplexInBall.circumradius_le_replace' depends on axioms: [propext, Classical.choice, Quot.sound]

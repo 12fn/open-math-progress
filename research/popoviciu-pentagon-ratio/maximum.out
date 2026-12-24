@@ -1,0 +1,29 @@
+A, paper: r from 0.012451172 to 0.284932048, k from 0.051731 to 5.177251
+  proved, 300 pieces, 8118250 boxes
+ALL PROVED
+gap 1, paper or third shape: r from 0.284932048 to 0.284932972, k from 5.177251 to 5.177320
+  box around the third shape: alpha 0.0170 to 0.0570, beta 0 to 0.0201, p 0.2291 to 0.2691, q 0.2926 to 0.3326; signs proved
+  proved, 1 pieces, 198823 boxes
+ALL PROVED
+B, third shape: r from 0.284932972 to 0.288983912, k from 5.177320 to 5.494451
+  proved, 61 pieces, 18868032 boxes
+ALL PROVED
+gap 2, third shape or regular: r from 0.288983912 to 0.288984761, k from 5.494451 to 5.494520
+  box around the third shape: alpha 0.0836 to 0.1236, beta 0 to 0.0201, p 0.2566 to 0.2966, q 0.2515 to 0.2915; signs proved
+  proved, 1 pieces, 823499 boxes, 54941 boxes for the second derivatives
+ALL PROVED
+C1, regular: r from 0.288984761 to 0.329986215, k from 5.494520 to 11.549217
+  proved, 152 pieces, 82963479 boxes, 662286 boxes for the second derivatives
+ALL PROVED
+C2, regular: r from 0.329986215 to 0.381966040, k from 11.549217 to infinity
+  proved, 200 pieces, 47957898 boxes, 110484 boxes for the second derivatives
+ALL PROVED
+planted errors
+  false claim: M(k) is the maximum for k near 5.19 -> REFUTED
+  false claim: M(k) is the maximum for k near 7 -> REFUTED
+  false claim: for k near 1 the bound can be a little smaller than M(k) -> REFUTED
+  false claim: the regular pentagon is the best for k near 5.4 -> REFUTED
+  false claim: the regular pentagon is the best for k near 2 -> REFUTED
+  false claim: f is concave on a cube of half side 0.05, k near 5.5 -> not proved
+  false claim: the third shape beats the regular pentagon for k near 5.6 -> not proved
+ALL PROVED

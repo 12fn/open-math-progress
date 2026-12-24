@@ -1,0 +1,3 @@
+'DominationMatching.domination_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationMatching.domination_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DominationMatching.rook_equality' depends on axioms: [propext, Classical.choice, Quot.sound]

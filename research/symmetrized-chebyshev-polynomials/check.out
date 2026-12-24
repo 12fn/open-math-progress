@@ -1,0 +1,53 @@
+1. The example: T_2 for two variables
+ok      c = 6/5: the constant coefficient is -7/25, all others are positive
+ok      constant coefficient of T_2 is c^2/k - 1, of U_2 it is 2c^2/k - 1 (k <= 5, several c)
+2. The two generating functions, with w = (k/c)^2
+ok      they agree with the recursions for T_n and U_n
+3. At the bound nothing is negative
+ok      T: k = 1, c = sqrt(1), n <= 30
+ok      T: k = 2, c = sqrt(2), n <= 24
+ok      T: k = 3, c = sqrt(3), n <= 13
+ok      T: k = 4, c = sqrt(4), n <= 9
+ok      T: k = 5, c = sqrt(5), n <= 7
+ok      U: k = 2, c = sqrt(2/2), n <= 24
+ok      U: k = 3, c = sqrt(3/2), n <= 13
+ok      U: k = 4, c = sqrt(4/2), n <= 9
+ok      U: k = 5, c = sqrt(5/2), n <= 7
+ok      U: k = 1, c = 1, n <= 30
+ok      U: k = 1, c^2 = 1/2 is not enough: first negative coefficient at n = 3
+4. A little below the bound T_2 and U_2 fail
+ok      T: k = 1..5, w = k + 1/100
+ok      U: k = 1..5, w = 2k + 1/100
+5. Gluing: G = AB/(1 - (A-1)(B-1))
+ok      A * B = H * (1 - (A-1)(B-1)) for 2 + 2 variables up to t^7
+ok      the same for T: N * (1 - (A-1)(B-1)) = N1 B + N2 A
+ok      smaller w (Lemma 1), k = 2, from w = 2 to w = 3/2, d = 1/2: H'(1 - d t^2 H) = H, N'(1 - d t^2 H) = N + 2d t^2 H
+6. Two variables: squares of Krawtchouk numbers
+ok      the formula agrees with the recursion for n <= 16
+ok      C(n,i) K(i,j) = C(n,j) K(j,i) for n <= 16
+7. Three variables: every step up to t^10
+ok      eta itself has exactly one negative coefficient, the constant -1 at t^2
+ok      s^2 - 4, s^3 - 9s, s^4 - 10s^2 + 4 in p_m and q_m
+ok      the first terms of W, X0 and F
+ok      (st - t^2) W = W - 1 + 3t^2 W
+ok      M = X0 + W(4t^4 + 4t^5 s + t^2 D)
+ok      D = 2F + 2K(4t^4 + 4t^5 s + t^2 D) + M^2 + t^4
+ok      K, X0, F, M, D, eta^2 - 1 have no negative coefficient
+ok      q = 2st + (s^2 - 2)t^2 + 2M + D, G - t^2 G = 1 + t^2 q G, B = eta G = 1 + t^2 q G + (st + M) G >= 0
+ok      eta/((1 - z t eta)(1 - t eta/z)) = 1/(1 - (s + z + 1/z)t + 6t^2) up to t^8
+ok      the part of this series with z^m is t^m eta^m B, for m <= 8
+8. Reduced and cyclically reduced words in the free group
+ok      formula (3) of the preprint, r = 2, lengths 1..8
+ok      r = 2: without the correction term only the constant for length 2 is negative: -2
+ok      r = 2: at least 4r(r-1) = 8 words with exponent sums 0 for every even length from 4 on
+ok      r = 2: reduced words are counted by (1 - t^2)/(1 - S t + (2r-1) t^2)
+ok      formula (3) of the preprint, r = 3, lengths 1..6
+ok      r = 3: without the correction term only the constant for length 2 is negative: -4
+ok      r = 3: at least 4r(r-1) = 24 words with exponent sums 0 for every even length from 4 on
+ok      r = 3: reduced words are counted by (1 - t^2)/(1 - S t + (2r-1) t^2)
+9. Planted errors: false statements must be recognised as false
+ok      T with the bound of U (k = 2, w = 4) has a negative coefficient
+ok      U with w = 2k + 1 (k = 3) has a negative coefficient
+ok      c = 1.01 is not enough for T with two variables
+ok      gluing without the -1 is wrong
+ALL CHECKS PASS

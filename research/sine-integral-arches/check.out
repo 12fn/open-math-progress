@@ -1,0 +1,39 @@
+areas |A_0|, |A_1|, |A_2|, |A_3|:  1.3482010120  0.5286539920  0.2988754187  0.2057746566
+areas |B_1|, |B_2|, |B_3|, |B_4|:  0.8184029346  0.3835821370  0.2439936084  0.1777265232
+|A_k|: first term k = 0
+   order   0:  1.3482010120529419688038   (error below 1e-138)
+   order   1:  0.8195470199865796872049   (error below 1e-137)
+   order   2:  0.5897684466288658217909   (error below 1e-137)
+   order   5:  0.2916593979321085896824   (error below 1e-136)
+   order  10:  0.1076086749661960799928   (error below 1e-135)
+   order  15:  0.0225100468174880951538   (error below 1e-133)
+   order  16:  0.0105258692528610083787   (error below 1e-133)
+   order  17: -0.0003491080411019495993   (error below 1e-133)
+   signs of orders 0..17 at the first term certified; first negative order: 17
+|B_k|: first term k = 1
+   order   0:  0.8184029346572080055875   (error below 1e-138)
+   order   1:  0.4348207976377994961855   (error below 1e-137)
+   order   2:  0.2952322691114864536444   (error below 1e-137)
+   order   5:  0.1457713740856086623500   (error below 1e-136)
+   order  10:  0.0743539946987043108006   (error below 1e-135)
+   order  50:  0.0094446825613488420479   (error below 1e-123)
+   order 100:  0.0024637915179767818122   (error below 1e-108)
+   order 150:  0.0005715547927501996660   (error below 1e-93)
+   order 182:  0.0000067341100991820300   (error below 1e-83)
+   order 183: -0.0000068133513026973164   (error below 1e-83)
+   signs of orders 0..183 at the first term certified; first negative order: 183
+|A_k|: first term k = 1
+   order   0:  0.5286539920663622815989   (error below 1e-138)
+   order   1:  0.2297785733577138654139   (error below 1e-137)
+   order   2:  0.1366778113300332129126   (error below 1e-137)
+   order   5:  0.0528505084915539040187   (error below 1e-136)
+   order  10:  0.0215381284262646061696   (error below 1e-135)
+   order  50:  0.0016583815660211272248   (error below 1e-123)
+   order 100:  0.0004389521257620054081   (error below 1e-108)
+   order 200:  0.0000854137061077500848   (error below 1e-77)
+   order 300:  0.0000198093151750868879   (error below 1e-47)
+   order 393:  0.0000000360430368369383   (error below 1e-19)
+   order 394: -0.0000000929429079889403   (error below 1e-19)
+   signs of orders 0..394 at the first term certified; first negative order: 394
+17th difference by the binomial sum: -0.0003491080411019495993
+ALL CHECKS PASSED
