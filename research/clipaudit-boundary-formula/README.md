@@ -43,7 +43,7 @@ where $`z=z_\alpha`$ is the point that a standard normal variable exceeds with p
 | 10,000 | 0.001 | 3.9001 | **3.8539** | 3.9813 |
 | 1,000,000 | $`10^{-10}`$ | 7.0290 | **6.4891** | 7.6101 |
 
-The exact multiplier is rounded up to four places, the two formulas to the nearest. In the last two rows formula (7) is below the exact multiplier. For example, at $`n=3000`$ and $`\alpha=0.001`$ the rule with multiplier (7) accepts a tie with probability 1.147 times $`\alpha`$.
+The exact multiplier is rounded up to four places, the two formulas to the nearest. The table counts a multiplier as good enough only if the risk is still at most $`\alpha`$ when the audit also stops on a value equal to the boundary. This matters in one row: for $`n=1000000`$ and $`\alpha=0.05`$ by an ordinary floating-point computation, the multiplier 3 itself is good enough for the rule as stated above, which stops only when the lead is larger than the boundary. The table shows one step more, 3.0001. In the last two rows formula (7) is below the exact multiplier. For example, at $`n=3000`$ and $`\alpha=0.001`$ the rule with multiplier (7) accepts a tie with probability 1.147 times $`\alpha`$.
 
 ## Exact statements
 
@@ -131,7 +131,7 @@ Two separately written programs do the work, and every step is rounded in the un
 | (7), $`n`$ above $`10^6`$ | `large.py`, with a table to $`t=4194304`$ from `freeA.cpp` | `check_free.py`, `check_large.py` |
 | (7), all $`\alpha`$, $`n`$ to 350 | `allalpha.py`, `n352.py` | `check_allok.py`, and exact counts of paths |
 | (7) fails, $`n`$ to 30000 | `failall.py`; larger $`n`$ on paper | `check_fail.py` |
-| First and last failure | `ranges.py`, `fixed_large.py` | `check_ranges.py` ($`n`$ to $`10^6`$) |
+| First and last failure | `ranges.py`, `fixed_large.py` | `check_ranges.py` (all $`n\ge100`$, for $`\alpha=1/500`$ and $`1/1000`$) |
 | G, $`n`$ to $`10^6`$ | `stairG.py` | `check_G.py` |
 | G, $`n`$ above $`10^6`$ | `largeG.py`, `closedG.py` | `check_freeG.py`, `check_largeG.py`, `check_closedG.py` (a grid only) |
 
@@ -159,7 +159,7 @@ From this folder. Needs a C++ compiler (g++) and Python 3 with numpy and mpmath.
 
 | Command | What it does | Time |
 |---|---|---|
-| `bash verify.sh` | A selection, listed below | about 2 minutes |
+| `bash verify.sh` | A selection, listed below | 2 to 4 minutes |
 | `bash verify.sh full` | Makes every table and certificate again, checks all of them with both programs, and compares them with the published files | about 1.5 hours |
 
 Times are for 4 cores. Memory stays below 3 GB. Set `PYTHON` or `CXX` to choose another interpreter or compiler. If a tool is missing, the script says so and ends with code 77.
