@@ -8,7 +8,7 @@
 
 ![Top: an equilateral triangle with side 13, each side divided 8 to 5. The inner triangle has the sides 7, 7, 7, and each corner has 5, 7, 8. Longest side plus half the perimeter is 17.5 inside and 18 in the corners. Bottom: a flat triangle, where area times perimeter is smallest for the inner triangle.](picture.svg)
 
-> **Status (24 December 2026):** settled, the conjecture is false in both directions. The proofs are by hand ([PROOF.md](PROOF.md)), except for one formula about isosceles triangles, which comes from a computer algebra system. One AI session found counterexamples for both directions and the general statement. A second one found the general statement independently, wrote the proofs and this page, and checked the counterexamples again. A further AI session (also a Claude model) refereed the proofs and this page on 24 December 2026. It proved the main theorem again, derived the formula from computer algebra again with its own program, and found no error in the main results. Its corrections are included, among them a wrong labelling in one example and the case of negative powers. No human expert has checked the page. We found no earlier answer in the places searched, see [prior work](#prior-work).
+> **Status (24 December 2026):** settled, the conjecture is false in both directions. The proofs are by hand ([PROOF.md](PROOF.md)), except for one formula about isosceles triangles, which comes from a computer algebra system. The main theorem and the failure of the conjecture in both directions are also **proved in Lean 4** ([lean/](lean/)), so a computer has checked every step of a proof; the directing session compared the definitions in Lean with this page. One AI session found counterexamples for both directions and the general statement. A second one found the general statement independently, wrote the proofs and this page, and checked the counterexamples again. A further AI session (also a Claude model) refereed the proofs and this page on 24 December 2026. It proved the main theorem again, derived the formula from computer algebra again with its own program, and found no error in the main results. Its corrections are included, among them a wrong labelling in one example and the case of negative powers. No human expert has checked the page. We found no earlier answer in the places searched, see [prior work](#prior-work).
 
 ## An example by hand
 
@@ -131,6 +131,8 @@ This is a small result on a remark at the end of a paper.
 ```sh
 sh check.sh     # about one second, needs Python 3.9
 ```
+
+[lean/](lean/) has a proof in Lean 4 with Mathlib, without gaps (`sorry`) and with the three standard axioms only: the main theorem for all triangles with three different sides, the conjecture in both directions, the example with side 13, and the classic fact for the area. The classic facts for perimeter and inradius and the part on isosceles triangles are not in Lean. [lean/README.md](lean/README.md) explains the statements.
 
 [check.py](check.py) works with exact fractions, and square roots are enclosed between two fractions ([check.out](check.out)). It checks all examples on this page. It tests the determinant for 16121 choices of sides and exponents, and it compares the first and second order with exact configurations. It also builds minimal configurations for eleven products in the triangle 13, 14, 15. At the end, six false statements must be recognised as false ("planted errors" in the output). The numerical search for isosceles triangles is not included. [picture.py](picture.py) draws the picture.
 
