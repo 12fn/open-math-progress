@@ -1,0 +1,15 @@
+1. m = 2, x = 2: a_2 = 1, a_3 = -8/3, S_2 = 1/4, S_3 = -1/12, and the value is 0.127547
+2. the coefficients agree with the recursions and with the printed values in both papers
+3. sign and size of the error are right in all 3744 cases (rigorous enclosures)
+4. the two sides of (3.12), for n = 0 to 12 and six values of N:
+   m = 2: right exchanged
+   m = 3: right as printed
+   m = 4: right exchanged
+   m = 5: right as printed
+   m = 6: right exchanged
+   m = 7: right as printed
+   m = 8: right exchanged
+   m = 9: right as printed
+5. the steps of the proof are right (exact), 6. so are the closed form (40 digits)
+   and the integral (9 digits, floating point)
+ALL TESTS PASS

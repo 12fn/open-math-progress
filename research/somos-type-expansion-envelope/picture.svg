@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 470" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Partial sums above and below the true value</title>
+<desc id="d">Eleven partial sums for m = 2 and x = 10, with 2 to 12 as the last index J. For even J
+the sum lies above the true value 0.0080849, for odd J below it. The distance first shrinks, is
+smallest near J = 7, and then grows.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.grid{stroke:#dcdcdc}.ref{stroke:#191919}.link{stroke:#9c9c9c}
+.up{fill:#257de0}.down{fill:#c2570c}.dot{stroke:#fff}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#9c9c9c}
+.grid{stroke:#383838}.ref{stroke:#efefef}.link{stroke:#6b6b6b}.up{fill:#4a9bf0}.down{fill:#ea7a2f}.dot{stroke:#191919}}
+</style>
+<rect class="bg" width="740" height="470"/>
+<text class="ink" x="90" y="28" font-size="16" font-weight="600">The partial sums jump over the true value at every step</text>
+<text class="sub" x="90" y="49">1000 · S_J for m = 2 and x = 10. S_J is the sum up to the term with 1/x^J.</text>
+<path class="grid" d="M90 390.0H640"/>
+<text class="sub" x="78" y="395.0" text-anchor="end">7.0</text>
+<path class="grid" d="M90 343.1H640"/>
+<text class="sub" x="78" y="348.1" text-anchor="end">7.5</text>
+<path class="grid" d="M90 296.2H640"/>
+<text class="sub" x="78" y="301.2" text-anchor="end">8.0</text>
+<path class="grid" d="M90 249.4H640"/>
+<text class="sub" x="78" y="254.4" text-anchor="end">8.5</text>
+<path class="grid" d="M90 202.5H640"/>
+<text class="sub" x="78" y="207.5" text-anchor="end">9.0</text>
+<path class="grid" d="M90 155.6H640"/>
+<text class="sub" x="78" y="160.6" text-anchor="end">9.5</text>
+<path class="grid" d="M90 108.7H640"/>
+<text class="sub" x="78" y="113.7" text-anchor="end">10.0</text>
+<text class="sub" x="90.0" y="413" text-anchor="middle">2</text>
+<text class="sub" x="145.0" y="413" text-anchor="middle">3</text>
+<text class="sub" x="200.0" y="413" text-anchor="middle">4</text>
+<text class="sub" x="255.0" y="413" text-anchor="middle">5</text>
+<text class="sub" x="310.0" y="413" text-anchor="middle">6</text>
+<text class="sub" x="365.0" y="413" text-anchor="middle">7</text>
+<text class="sub" x="420.0" y="413" text-anchor="middle">8</text>
+<text class="sub" x="475.0" y="413" text-anchor="middle">9</text>
+<text class="sub" x="530.0" y="413" text-anchor="middle">10</text>
+<text class="sub" x="585.0" y="413" text-anchor="middle">11</text>
+<text class="sub" x="640.0" y="413" text-anchor="middle">12</text>
+<text class="sub" x="365" y="442" text-anchor="middle">J = last index in the sum</text>
+<path class="link" fill="none" stroke-width="1" d="M90.0 108.7L145.0 358.8L200.0 250.9L255.0 313.2L310.0 268.3L365.0 307.2L420.0 267.9L475.0 313.2L530.0 254.4L585.0 339.2L640.0 204.6"/>
+<path class="ref" stroke-width="1.5" stroke-dasharray="6 4" d="M90 288.3H648"/>
+<text class="ink" x="654" y="285.3">true value</text>
+<text class="ink" x="654" y="303.3">8.0849</text>
+<circle class="up dot" stroke-width="2" cx="90.0" cy="108.7" r="6"/>
+<rect class="down dot" stroke-width="2" x="139.5" y="353.2" width="11" height="11"/>
+<circle class="up dot" stroke-width="2" cx="200.0" cy="250.9" r="6"/>
+<rect class="down dot" stroke-width="2" x="249.5" y="307.7" width="11" height="11"/>
+<circle class="up dot" stroke-width="2" cx="310.0" cy="268.3" r="6"/>
+<rect class="down dot" stroke-width="2" x="359.5" y="301.7" width="11" height="11"/>
+<circle class="up dot" stroke-width="2" cx="420.0" cy="267.9" r="6"/>
+<rect class="down dot" stroke-width="2" x="469.5" y="307.7" width="11" height="11"/>
+<circle class="up dot" stroke-width="2" cx="530.0" cy="254.4" r="6"/>
+<rect class="down dot" stroke-width="2" x="579.5" y="333.7" width="11" height="11"/>
+<circle class="up dot" stroke-width="2" cx="640.0" cy="204.6" r="6"/>
+<circle class="up" cx="240" cy="98" r="5"/><text class="ink" x="252" y="103">even J: always above</text>
+<rect class="down" x="235" y="117" width="10" height="10"/><text class="ink" x="252" y="127">odd J: always below</text>
+</svg>
