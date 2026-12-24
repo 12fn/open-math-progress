@@ -1,6 +1,6 @@
 # Proofs
 
-> AI-generated, read by one AI referee, no human review. The corrections the referee asked for are in this text; the referee has not read the corrected version. Nothing here is in Lean.
+> AI-generated, read by two AI referees, no human review. The second read the version corrected after the first report. The corrections both asked for are in this text. Nothing here is in Lean.
 
 **Theorem** and **Lemma** mean: proved here on paper. **Certified** means: computed with interval arithmetic, which keeps track of every rounding error. **Evidence** means: ordinary floating point only.
 
@@ -78,7 +78,7 @@ So $`G`$ has at most three changes of sign, and three only as $`(-,+,-,+)`$. If 
 
 *From $`G`$ to $`W`$.* $`W'=-Sx^2G`$. Let $`W`$ change sign at an age, and look at the next sign block of $`W`$ or, for the last one, at the end. For $`A=\infty`$, $`W`$ tends to 0 at the end. In each sign block of $`W`$ except the first, $`W`$ starts from 0. In each block except possibly the last, it returns to 0. If $`W>0`$ on a block that returns to 0, then $`G`$ is positive somewhere late in the block, because $`W`$ falls there; if $`W<0`$, then $`G`$ is negative there. For $`A=\infty`$ the last block returns to 0 as well. So the list of signs of $`W`$ is contained, in order, in the list of signs of $`G`$. For $`A<\infty`$ the end value of $`W`$ is $`S(A)x(A)^3>0`$, so the last sign of $`W`$ is $`+`$, and the list is contained in that of $`G`$ with $`+`$ appended. This proves the bound of three, the order, and the case $`p\le0`$.
 
-*Free arcs.* If $`W=0`$ on an interval then $`G=0`$ there. For juveniles this is impossible, since $`1+3k>0`$. For adults it means $`p=1+3k`$ and $`q=3kf`$. If $`A<\infty`$, then in that case $`W=S(A)x(A)^3>0`$ for all adults, so there is no free arc. If $`A=\infty`$, then $`W=0`$ at all adult ages, and $`G=(1+3k)x>0`$ for juveniles gives $`W>0`$ there. So juveniles are fished at full rate and the rule for adults is arbitrary, as long as $`R=B`$. All these rules have the same $`N-qE=pB`$, hence the same $`q`$. One of them leaves the adults alone up to an age and then fishes at full rate, since $`R`$ takes every value between the extremes: fish, leave, fish, with two switches. ∎
+*Free arcs.* Between two zeros of $`W`$ the function $`G`$ takes both signs or vanishes. $`G`$ is piecewise linear in $`x`$ with two pieces, so zeros of $`W`$ can only accumulate if $`G=0`$ on an interval. If $`W=0`$ on an interval then $`G=0`$ there. For juveniles this is impossible, since $`1+3k>0`$. For adults it means $`p=1+3k`$ and $`q=3kf`$. If $`A<\infty`$, then in that case $`W=S(A)x(A)^3>0`$ for all adults, so there is no free arc. If $`A=\infty`$, then $`W=0`$ at all adult ages, and $`G=(1+3k)x>0`$ for juveniles gives $`W>0`$ there. So juveniles are fished at full rate and the rule for adults is arbitrary, as long as $`R=B`$. All these rules have the same $`N-qE=pB`$, hence the same $`q`$. One of them leaves the adults alone up to an age and then fishes at full rate, since $`R`$ takes every value between the extremes: fish, leave, fish, with two switches. ∎
 
 **Remarks.** (a) The free arc needs $`A=\infty`$ and also $`x_b>0`$: $`W(0)=x_b^3-pB`$ must be positive. The source paper's argument, that the rate is always zero or full, does not mention this coincidence. Its conclusion is correct for its own problem, which has a finite age limit with births $`=n(0)-n(A)`$: there a free arc on adults needs $`W=0`$ at the end, so $`pB=x(A)^3`$, so $`W(0)=x_b^3-x(A)^3<0`$, while $`G>0`$ on juveniles forces $`W(0)>0`$. The coincidence never changes the best yield.
 
@@ -119,7 +119,7 @@ Now let $`A=\infty`$ and fix $`f`$. Take the rule with one minimum size: $`u=0`$
 \end{aligned}
 ```
 
-If this holds at a best food level of the whole model, one minimum size is best in the whole model. If one minimum size is best in the whole model, the condition holds at its food level.
+If this holds at a best food level of the whole model, one minimum size is best in the whole model. If one minimum size is best in the whole model, and $`0<c<\infty`$ at its food level, the condition holds there.
 
 *Proof.* By Lemmas 1 and 2 the rule is best exactly if, for some $`p`$, the function $`W=\int_a^\infty Sx^2G`$ formed with this $`S`$ and $`q`$ is $`\le0`$ before $`c`$ and $`\ge0`$ after. This forces $`W(c)=0`$, which fixes $`p`$.
 
@@ -141,7 +141,7 @@ D(f):=\int_0^{a_\infty}(x-m)\,x^2e^{-a}\,da\ \ge\ \frac{x_b^3}{1+3k},
 
 then at this food level one minimum size is best, for every $`\varphi\in(0,\infty]`$.
 
-*Proof.* Write $`S=e^{-a}P`$ with $`P`$ nonincreasing and $`0\le P\le1`$. Look at $`\int Sx^2(x-m)`$. For juveniles $`x-m<0`$, so $`P=1`$ gives the lowest value. For adults the integral is $`\int(1-m/x)e^{-a}x^3P`$, where $`\int e^{-a}x^3P=B`$ is fixed. Since $`1-m/x`$ increases with $`x`$, the least value has $`P=1`$ on $`[a_m,a_\infty]`$ and $`P=0`$ after. So every rule with $`R=B`$ has $`(1+3k)E(X-m)\ge x_b^3`$, which is $`x_*\ge m`$ by Lemma 3; for finite $`A`$, $`x_*`$ is larger still. So for the best rule $`G\le0`$ on all juveniles. If $`p\le0`$, use Theorem 1. If $`p>0`$, then $`G(m+)<G(m-)\le0`$, so on adults $`G`$ is $`-`$ or $`(-,+)`$, and $`W`$ changes sign at most once, from $`-`$ to $`+`$. (For $`\varphi=\infty`$ see Section 4; $`W`$ is replaced by $`H`$, with the same argument.) ∎
+*Proof.* Write $`S=e^{-a}P`$ with $`P`$ nonincreasing and $`0\le P\le1`$. Look at $`\int Sx^2(x-m)`$. For juveniles $`x-m<0`$, so $`P=1`$ gives the lowest value. For adults the integral is $`\int(1-m/x)e^{-a}x^3P`$, where $`\int e^{-a}x^3P=B`$ is fixed. Since $`1-m/x`$ increases with $`x`$, the least value has $`P=1`$ on $`[a_m,a_\infty]`$ and $`P=0`$ after. So every rule with $`R=B`$ has $`(1+3k)E(X-m)\ge x_b^3`$, which is $`x_*\ge m`$ by Lemma 3; for finite $`A`$, $`x_*`$ is larger still. So for the best rule $`G\le0`$ on all juveniles. If $`p\le0`$, use Theorem 1. If $`p>0`$, then $`G(m+)<G(m-)\le0`$, so on adults $`G`$ is $`-`$ or $`(-,+)`$, and $`W`$ changes sign at most once, from $`-`$ to $`+`$. (For $`\varphi=\infty`$ see Section 4; $`W`$ is replaced by $`H`$, with the same argument. It also works for finite $`A`$: fish left at age $`A`$ bring nothing, so all are taken by then, and $`H`$ has only one maximum.) ∎
 
 **Theorem 4 (which food level to test).** Let $`x_b=0`$. As long as $`a_\infty`$ exists, with $`A=\infty`$, the function $`fD(f)`$ is nonincreasing in $`f`$ if $`K\le M`$, nondecreasing if $`K\ge M`$, and constant if $`K=M`$.
 

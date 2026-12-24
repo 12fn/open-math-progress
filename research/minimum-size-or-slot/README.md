@@ -1,6 +1,6 @@
 # A minimum size, or a slot? How many size limits can the best fishing rule need?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Claude) wrote the proofs. One fresh AI referee (also Claude) read every proof and asked for corrections, which are applied; the referee has not read the corrected text. A separate AI audit looked for prior work. The results have not yet been re-checked on our other machine. **Nothing here is in Lean.**
+> **Checking status (24 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Claude) wrote the proofs. One fresh AI referee (also Claude) read every proof and asked for corrections, which are applied. A second AI referee (also Claude) then derived every proof again from the corrected text, recomputed the main numbers with its own programs on our other machine, and asked for small corrections, which are applied too. It did not compare our quotations and constants with the source paper, and it did not run the full mode of `verify.sh`. A separate AI audit looked for prior work. **Nothing here is in Lean.**
 
 **In the model studied here there is always a best rule with at most three switches between "leave the fish alone" and "fish at full rate". Three are needed only in the order leave, fish, leave, fish as the fish grow, and one explicit example needs all three.** We also give a simple test for when one minimum size is enough.
 
@@ -31,7 +31,7 @@ Follow one fish as it grows. A best rule can always be chosen as one of these, o
 | leave, fish, leave (a slot) | 2 |
 | leave, fish, leave, fish (a slot, and very large fish are caught again) | 3 |
 
-If fish have a positive size at birth, the first "leave" can be missing. This holds for every choice of the constants in the model.
+If fish have a positive size at birth, the first "leave" can be missing. This holds for every choice of the constants for which the model has a steady state.
 
 **What it covers.** The bound of three is proved if there is no age limit, or if there is a finite age limit and births replace all fish that die or reach it (births = $`n(0)`$ in the notation of the paper). **The paper's own problem with an age limit uses another balance**, births = $`n(0)-n(a_{\max})`$. For that one we prove only at most **four** switches. We found no case with four.
 
@@ -91,7 +91,7 @@ With the balance used in the paper for a finite age limit, $`W`$ can end at a ne
 
 * **No upper limit on fishing.** That a best harvest can then be taken at no more than two ages is a classical kind of result, by Murphy and Smith (1991), Arditi and Dacorogna (1992), and Dacorogna, Weissbaum and Arditi (1994). What we add is about growing limits. The paper says that "it seems" that the switching length converges as the highest rate grows. We prove this under a condition: if the best harvest without a limit is unique and takes everything at one size, and the best rules for high rates are single sizes, those sizes converge to it. For the plaice values the limit lies between 0.44963 and 0.44973 of the largest length (no age limit, stated model).
 * **Other growth laws.** The bound of three, the exact condition and the simple test hold for every growth law of the form $`w'=\alpha c-\beta w`$ (weight gain = food eaten minus upkeep), if weight per food eaten increases with age. The other theorems are not claimed there. The 1994 paper just named treats a general abstract problem. We have read only its abstract, and it could overlap with this. Without conditions on the shape of growth there is no bound at all.
-* **How large the gain can be.** If growth is very slow compared with natural death, the best rule beats every single size by a factor of at least $`C/k`$, where $`k=K/M\to0`$ and the other quantities of [Theorem 9](proof.md#6-the-size-of-the-gain) are fixed. That one age limit can be much less profitable was known (Arditi and Dacorogna 1992). For plaice-like values there was no gain in these model runs.
+* **How large the gain can be.** If growth is very slow compared with natural death, the best rule beats every single size by a factor of at least $`C/k`$, where $`k=K/M\to0`$ and the highest fishing rate, the maturity size, $`h`$ and the lifetime output of an unfished fish are fixed ([Theorem 9](proof.md#6-the-size-of-the-gain)). To keep the lifetime output fixed, the birth constant $`r`$ must grow enormously, so this is a mathematical limit and not a realistic stock. That one age limit can be much less profitable was known (Arditi and Dacorogna 1992). For plaice-like values there was no gain in these model runs.
 * **Maturity size can work both ways.** In one certified example a single size is best for early maturity, not best for later maturity, and best again for still later maturity.
 * **Two peaks.** In another certified example the best yield has two separate peaks as a function of the amount of food. So a search that climbs from one starting point can end at the wrong one.
 * **The smooth birth formula** used in the numerics of the paper also gives at most three switches, with the same limits as above: [smooth-births.md](smooth-births.md).
@@ -100,9 +100,9 @@ With the balance used in the paper for a finite age limit, $`W`$ can end at a ne
 
 Time is measured in units of $`1/M`$ and length in units of the largest possible length. $`M`$ is the natural death rate, $`K`$ the growth rate of von Bertalanffy, and $`k=K/M`$. $`\varphi`$ is the highest fishing rate over $`M`$. $`m`$ is the length at maturity, $`x_b`$ the length at birth, $`r`$ the birth constant and $`h`$ the amount of food at which fish eat at half their full rate. The food level $`f\in(0,1)`$ is the rate at which fish eat, as a share of the full rate.
 
-1. **Number of switches.** For all values of these constants there is a best rule with rate zero or full and at most three switches, and three occur only as leave, fish, leave, fish. This is for no age limit, or a finite age limit with births = $`n(0)`$. (Theorem 1. Existence, and the fact that the rate is zero or full, are not new.)
+1. **Number of switches.** For all values of these constants for which a steady state exists, there is a best rule with rate zero or full and at most three switches, and three occur only as leave, fish, leave, fish. This is for no age limit, or a finite age limit with births = $`n(0)`$. (Theorem 1. Existence, and the fact that the rate is zero or full, are not new.)
 2. **Exact condition.** At a given food level and with no age limit, one minimum size is best if and only if an explicit inequality between two integrals holds. (Theorem 2)
-3. **Sufficient condition**, for every highest rate and every age limit with births = $`n(0)`$. (Theorems 3 and 4)
+3. **Sufficient condition**, for every highest rate and every age limit with births = $`n(0)`$. (Theorem 3. Theorem 4 says which food level to test, for birth size 0 and no age limit.)
 4. **Every single size loses** if there is no age limit, the unfished stock can more than replace itself at this food level, and another explicit inequality holds. (Theorem 5)
 
 Without an age limit, Theorem 7 *assumes* that the integrals converge; it does not prove it.
@@ -120,7 +120,8 @@ We found no earlier proof of the bound of three, of the exact condition, or of t
 ## Limits
 
 * One species, constant natural death rate, steady state, no costs, no error in measuring fish, no fish lost after release. Real slot rules are chosen for many other reasons.
-* **The smooth formula of the paper.** For its numerics the paper replaces the jump in births at maturity by a smooth formula. In that formula, fish well below maturity have half the births per weight of mature fish, not zero. Our bound of three covers it. Our tests for one minimum size do not. The numbers of Table 1 of the paper fit this formula: our program agrees with the printed ratios within 0.002, and with the stated model within 0.019.
+* **The smooth formula of the paper.** For its numerics the paper replaces the jump in births at maturity by a smooth formula. In that formula, fish well below maturity have half the births per weight of mature fish, not zero. Our bound of three covers it. Our tests for one minimum size do not. The numbers of Table 1 of the paper fit this formula: with it our program matches the printed ratios within 0.002; with the stated model it differs from them by up to 0.019.
+* **Size rules and steady states.** A rule written in sizes can have more than one steady state. We take the best one. In the example each rule of the table has only one (floating-point check by the second referee).
 * The examples are chosen to show what can happen. They are not fitted to any stock.
 * The interval program `cert.cpp` assumes that the C library computes `exp` and `log` with a relative error below $`10^{-12}`$. This was tested, not proved.
 

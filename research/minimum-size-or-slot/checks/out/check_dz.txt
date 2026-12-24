@@ -10,4 +10,4 @@ f=0.8027 01 formula -20.7411056 numeric -20.7411062
 f=0.7701 010 formula 1.3833578 numeric 1.3833578
 f=0.8333 010 formula -3.9872490 numeric -3.9872490
 f=0.8838 010 formula -25.9315033 numeric -25.9315047
-ok
+12 cases: formula and difference quotient agree
