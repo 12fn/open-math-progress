@@ -1,0 +1,27 @@
+1. The example by hand, s = 1/2, alpha = 4: values of x, x^2, x^3
+    1/17160 1/14280 1/15960
+    10^6 x^2 + x^3 gives 1 / 14280.8 - larger than both values of the formula
+    the largest H_k for k = 2, ..., 6 is 1/14280, so this is the best constant for n = 3
+2. The known cases s = 1 and s = 2 agree with the formula
+    n = 1, ..., 12
+3. The key inequality D^2 < 2 E for finite sums, exact
+    1440 cases
+4. Random polynomials with nonnegative integer coefficients, exact
+    3840 polynomials; s = 1 with the two ends, s = 1/2 with the largest of H_2, H_4, ..., H_2n
+5. s >= 1: no H_k with 2 < k < 2n is above both ends (enclosures)
+    3640 cases
+6. The threshold alpha_n(s), cut after six decimal places (its sign change is enclosed)
+       n   s = 1         s = 3/2       s = 2         s = 3         s = 4       
+       2     0.590667     -0.078266     -0.333333     -0.521109     -0.589491  
+       3     0.581138     -0.219054     -0.500000     -0.687366     -0.750000  
+       5     0.573384     -0.381274     -0.666666     -0.827009     -0.873724  
+      10     0.567497     -0.565643     -0.818181     -0.926689     -0.952609  
+     100     0.562149     -0.890302     -0.980198     -0.996384     -0.998415  
+7. s < 1: some x^m is better than x and x^n (enclosures)
+    s = 1/2   alpha = 4, n = 3: x^2 is above x by the factor 1.2017 and above x^3 by 1.1176
+    s = 3/4   alpha = 5, n = 30: x^6 is above x by the factor 3.0731 and above x^30 by 1.4962
+    s = 9/10  alpha = 3, n = 200: x^11 is above x by the factor 2.8184 and above x^200 by 1.5150
+    s = 1/10  alpha = 40, n = 4: x^2 is above x by the factor 1.5756 and above x^4 by 1.4278
+8. Planted errors must be noticed
+    4 false statements recognised
+ALL CHECKS PASS

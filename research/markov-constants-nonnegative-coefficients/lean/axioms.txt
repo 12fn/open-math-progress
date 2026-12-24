@@ -1,0 +1,4 @@
+'MarkovNonneg.isLUB_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovNonneg.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovNonneg.false_of_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MarkovNonneg.best_all' depends on axioms: [propext, Classical.choice, Quot.sound]

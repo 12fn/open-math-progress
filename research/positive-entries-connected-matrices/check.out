@@ -1,0 +1,24 @@
+1. the example for M = 5; for every row the columns with a positive entry, and their number
+   power 1: {2,3,4,5} {1,2} {1} {1} {1}  k = 9
+   power 2: {1,2} {1,2,3,4,5} {2,3,4,5} {2,3,4,5} {2,3,4,5}  k = 19
+   power 3: {1,2,3,4,5} {1,2,3,4,5} {1,2} {1,2} {1,2}  k = 16
+   power 4: {1,2,3,4,5} {1,2,3,4,5} {1,2,3,4,5} {1,2,3,4,5} {1,2,3,4,5}  k = 25
+   M = 3..12: connected, symmetric, k = 2M-1, M^2-2M+4, 4M-4; the star with an arrow has the same three numbers
+2. all 0-1 matrices of order M: connected ones, those with a fall, largest exponent
+   M = 2: 3 0 2
+   M = 3: 121 0 4
+   M = 4: 23607 0 6
+3. 9000 random connected matrices of order 4 to 9: Lemmas 2 and 3 and the bound hold; the bound is attained 11 times
+   by largest matching: 2: 68, 3: 1394, 4: 5274, 5: 1723, 6: 213, 7: 169, 8: 105, 9: 54
+4. 272 matrices of the hub form, orders 4 to 7: the largest fall is (M-2)(M-4) = 0, 3, 8, 15
+5. the example of Sidak (order 9): 18, 16, ... it is not connected; Parrish: 9, 8, not irreducible; the four examples of Palacios agree
+6. triangle 1, 2, 3 with three leaves at 1: [12, 30, 27, 36] symmetric with zero diagonal; in general the fall is (M-3)(M-5)
+   order 6, two falls in one sequence: [12, 23, 21, 31, 30, 36]
+7. examples with a large exponent (lower bounds only)
+   M = 5: 10, the bound for all primitive matrices is 17
+   M = 6: 13, the bound for all primitive matrices is 26
+   M = 7: 18, the bound for all primitive matrices is 37
+   M = 8: 20, the bound for all primitive matrices is 50
+   M = 9: 26, the bound for all primitive matrices is 65
+8. 5 planted errors are caught
+ALL TESTS PASS

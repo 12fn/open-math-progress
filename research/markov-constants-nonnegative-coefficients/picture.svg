@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 372" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Which power of x has the largest quotient?</title>
+<desc id="d">Two charts of the value for x to the power m, for m from 1 to 10, as a share of the largest value. Left, s = 3/2 and
+alpha = -0.6: the values fall and then rise, so the largest one is at an end, here at m = 1. Right, s = 1/2 and alpha = 4: the
+values rise from m = 1 to m = 2 and then fall, so the largest one is at m = 2, which is not an end when n is at least 3.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.axis{stroke:#bdbdbd}.p{fill:#257de0}.q{fill:#c2570c}
+.lp{stroke:#257de0;stroke-width:2}.lq{stroke:#c2570c;stroke-width:2}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.axis{stroke:#5a5a5a}
+.p{fill:#4a9bf0}.q{fill:#ea7a2f}.lp{stroke:#4a9bf0}.lq{stroke:#ea7a2f}}
+</style>
+<rect class="bg" width="900" height="372"/>
+<text class="ink" x="235" y="32" text-anchor="middle" font-size="16" font-weight="600">s = 3/2, α = −0.6</text>
+<text class="sub" x="235" y="54" text-anchor="middle">value of ‖P′‖² / ‖P‖², scaled to the largest</text>
+<path class="axis" d="M45 290H425"/>
+<path class="lq" d="M64 290V100.0"/><circle class="q" cx="64" cy="100.0" r="5"/>
+<text class="sub" x="64" y="310" text-anchor="middle">1</text>
+<text class="ink" x="64" y="87" text-anchor="middle">largest</text>
+<path class="lp" d="M102 290V194.8"/><circle class="p" cx="102" cy="194.8" r="5"/>
+<text class="sub" x="102" y="310" text-anchor="middle">2</text>
+<path class="lp" d="M140 290V189.7"/><circle class="p" cx="140" cy="189.7" r="5"/>
+<text class="sub" x="140" y="310" text-anchor="middle">3</text>
+<path class="lp" d="M178 290V179.6"/><circle class="p" cx="178" cy="179.6" r="5"/>
+<text class="sub" x="178" y="310" text-anchor="middle">4</text>
+<path class="lp" d="M216 290V168.7"/><circle class="p" cx="216" cy="168.7" r="5"/>
+<text class="sub" x="216" y="310" text-anchor="middle">5</text>
+<path class="lp" d="M254 290V157.6"/><circle class="p" cx="254" cy="157.6" r="5"/>
+<text class="sub" x="254" y="310" text-anchor="middle">6</text>
+<path class="lp" d="M292 290V146.8"/><circle class="p" cx="292" cy="146.8" r="5"/>
+<text class="sub" x="292" y="310" text-anchor="middle">7</text>
+<path class="lp" d="M330 290V136.3"/><circle class="p" cx="330" cy="136.3" r="5"/>
+<text class="sub" x="330" y="310" text-anchor="middle">8</text>
+<path class="lp" d="M368 290V126.0"/><circle class="p" cx="368" cy="126.0" r="5"/>
+<text class="sub" x="368" y="310" text-anchor="middle">9</text>
+<path class="lp" d="M406 290V115.9"/><circle class="p" cx="406" cy="115.9" r="5"/>
+<text class="sub" x="406" y="310" text-anchor="middle">10</text>
+<text class="sub" x="235" y="332" text-anchor="middle">power m in P = xᵐ</text>
+<text class="ink" x="235" y="358" text-anchor="middle">s ≥ 1: down, then up. An end is the largest.</text>
+<text class="ink" x="665" y="32" text-anchor="middle" font-size="16" font-weight="600">s = 1/2, α = 4</text>
+<text class="sub" x="665" y="54" text-anchor="middle">value of ‖P′‖² / ‖P‖², scaled to the largest</text>
+<path class="axis" d="M475 290H855"/>
+<path class="lp" d="M494 290V131.9"/><circle class="p" cx="494" cy="131.9" r="5"/>
+<text class="sub" x="494" y="310" text-anchor="middle">1</text>
+<path class="lq" d="M532 290V100.0"/><circle class="q" cx="532" cy="100.0" r="5"/>
+<text class="sub" x="532" y="310" text-anchor="middle">2</text>
+<text class="ink" x="532" y="87" text-anchor="middle">largest</text>
+<path class="lp" d="M570 290V120.0"/><circle class="p" cx="570" cy="120.0" r="5"/>
+<text class="sub" x="570" y="310" text-anchor="middle">3</text>
+<path class="lp" d="M608 290V147.0"/><circle class="p" cx="608" cy="147.0" r="5"/>
+<text class="sub" x="608" y="310" text-anchor="middle">4</text>
+<path class="lp" d="M646 290V171.0"/><circle class="p" cx="646" cy="171.0" r="5"/>
+<text class="sub" x="646" y="310" text-anchor="middle">5</text>
+<path class="lp" d="M684 290V190.5"/><circle class="p" cx="684" cy="190.5" r="5"/>
+<text class="sub" x="684" y="310" text-anchor="middle">6</text>
+<path class="lp" d="M722 290V206.1"/><circle class="p" cx="722" cy="206.1" r="5"/>
+<text class="sub" x="722" y="310" text-anchor="middle">7</text>
+<path class="lp" d="M760 290V218.6"/><circle class="p" cx="760" cy="218.6" r="5"/>
+<text class="sub" x="760" y="310" text-anchor="middle">8</text>
+<path class="lp" d="M798 290V228.5"/><circle class="p" cx="798" cy="228.5" r="5"/>
+<text class="sub" x="798" y="310" text-anchor="middle">9</text>
+<path class="lp" d="M836 290V236.6"/><circle class="p" cx="836" cy="236.6" r="5"/>
+<text class="sub" x="836" y="310" text-anchor="middle">10</text>
+<text class="sub" x="665" y="332" text-anchor="middle">power m in P = xᵐ</text>
+<text class="ink" x="665" y="358" text-anchor="middle">s &lt; 1: a hump is possible. Here x² is the best.</text>
+</svg>

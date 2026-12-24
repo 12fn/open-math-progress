@@ -1,0 +1,22 @@
+1. one block, sigma = 1: S_n has the zeros w and w + d. Exact lower bound for |P_n/S_n| on the discs of radius d/2
+   round w and w + d, and the value of P_n(w) (w/sigma)^(n+1), which tends to 1/2
+   n = 12, w = 1.7, d = 1e-03: |P_n/S_n| > 28, scaled value 0.499832
+   n = 12, w = 1.7, d = 1e-06: |P_n/S_n| > 29205031, scaled value 0.499832
+   n = 24, w = 1.8, d = 1e-05: |P_n/S_n| > 32, scaled value 0.500000
+   n = 40, w = 1.9, d = 1e-08: |P_n/S_n| > 114, scaled value 0.500000
+   the example of the README: S_12 = 1 + p z^11 + q z^12, p = -3.4901118753e-02, q = 1.8813691838e-02
+2. two blocks, sigma = 1 (test with 170 digits): n = 5, w = 1.5, d = 0.01 and n = 250, w = 1.6, d = 1e-40
+   (the limit is for large n; n = 5 is far from it)
+   n = 5, d = 0: E = 1.00000000, scaled P_n(w) = -3.75518531, predicted limit E(2-E)/2 = 0.50000000
+   n = 250, d = 0: E = 0.38480994, scaled P_n(w) = 0.31077059, predicted limit E(2-E)/2 = 0.31077059
+      the second block is at most 1.9e-5 for |z| <= 1.5
+   both blocks together, n = 5: |P_n/S_n| > 9.2e+2 on both discs
+   both blocks together, n = 250: |P_n/S_n| > 5.2e+24 on both discs
+3. f(z) = 1/(2-z) + exp(z)/(2+iz)^2, rho = 2, sigma = 1.5 (rounded numbers): zeros of L_n and the uniform measure
+   n, part of the zeros with 1.8 < |z| < 2.2, largest error of a zero count in an arc from angle 0, as a part of n
+    20 0.50 0.056
+    40 0.93 0.029
+    80 0.99 0.015
+4. F(y) = 1 + y - y^2/25 + ...: the first 29 different sections of degree >= 2 have one zero between -1 and -0.9
+5. 3 planted errors are caught
+ALL TESTS PASS

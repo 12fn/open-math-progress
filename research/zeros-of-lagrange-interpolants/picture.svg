@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Two close zeros of the Taylor section, and what the interpolant does there</title>
+<desc id="d">Left: the twelve zeros of the Taylor section S and of the interpolant L in the disc of radius 2. Ten of them agree at this
+scale. Right: a strip of width 0.014 round 1.7. S has the zeros 1.7 and 1.701. The two zeros of L are at
+1.7006 plus and minus 0.0047 i, far outside the small circles of radius 0.0005 round the zeros of S.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.rule{stroke:#dcdcdc;fill:none}.axis{stroke:#8a8a8a;stroke-width:1.5;fill:none}
+.p{fill:#257de0}.q{fill:none;stroke:#c2570c;stroke-width:2.5}.c{fill:none;stroke:#257de0;stroke-width:1.5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.rule{stroke:#383838}.axis{stroke:#7a7a7a}
+.p{fill:#4a9bf0}.q{stroke:#ea7a2f}.c{stroke:#4a9bf0}}
+</style>
+<rect class="bg" width="900" height="480"/>
+<text class="ink" x="40.0" y="32.0" font-size="16" font-weight="600">All zeros in the disc |z| &lt; 2</text>
+<text class="ink" x="500.0" y="32.0" font-size="16" font-weight="600">Enlarged 400 times, round z = 1.7</text>
+<circle class="axis" cx="215" cy="235" r="160"/><path class="rule" d="M40 235H390M215 60V410"/>
+<circle class="axis" cx="215" cy="235" r="80" stroke-dasharray="4 4"/>
+<text class="sub" x="215.0" y="283.0" text-anchor="middle">nodes on</text>
+<text class="sub" x="215.0" y="301.0" text-anchor="middle">|z| = 1</text>
+<text class="sub" x="215.0" y="427.0" text-anchor="middle">|z| = 2</text>
+<circle class="p" cx="305.4" cy="166.2" r="4"/>
+<circle class="p" cx="253.3" cy="133.5" r="4"/>
+<circle class="p" cx="194.7" cy="131.2" r="4"/>
+<circle class="p" cx="144.4" cy="158.4" r="4"/>
+<circle class="p" cx="115.4" cy="206.9" r="4"/>
+<circle class="p" cx="115.4" cy="263.1" r="4"/>
+<circle class="p" cx="144.4" cy="311.6" r="4"/>
+<circle class="p" cx="194.7" cy="338.8" r="4"/>
+<circle class="p" cx="253.3" cy="336.5" r="4"/>
+<circle class="p" cx="305.4" cy="303.8" r="4"/>
+<circle class="p" cx="351.0" cy="235.0" r="4"/>
+<circle class="p" cx="351.1" cy="235.0" r="4"/>
+<circle class="q" cx="351.1" cy="234.6" r="8"/>
+<circle class="q" cx="305.4" cy="166.3" r="8"/>
+<circle class="q" cx="253.2" cy="133.6" r="8"/>
+<circle class="q" cx="194.6" cy="131.3" r="8"/>
+<circle class="q" cx="144.3" cy="158.4" r="8"/>
+<circle class="q" cx="115.2" cy="206.9" r="8"/>
+<circle class="q" cx="115.2" cy="263.1" r="8"/>
+<circle class="q" cx="144.3" cy="311.6" r="8"/>
+<circle class="q" cx="194.6" cy="338.7" r="8"/>
+<circle class="q" cx="253.2" cy="336.4" r="8"/>
+<circle class="q" cx="305.4" cy="303.7" r="8"/>
+<circle class="q" cx="351.1" cy="235.4" r="8"/>
+<rect class="axis" x="500" y="50" width="320" height="370"/><path class="rule" d="M500 235H820"/>
+<path class="axis" d="M516.0 420v6"/>
+<text class="sub" x="516.0" y="442.0" text-anchor="middle">1.696</text>
+<path class="axis" d="M580.0 420v6"/>
+<text class="sub" x="580.0" y="442.0" text-anchor="middle">1.698</text>
+<path class="axis" d="M644.0 420v6"/>
+<text class="sub" x="644.0" y="442.0" text-anchor="middle">1.700</text>
+<path class="axis" d="M708.0 420v6"/>
+<text class="sub" x="708.0" y="442.0" text-anchor="middle">1.702</text>
+<path class="axis" d="M772.0 420v6"/>
+<text class="sub" x="772.0" y="442.0" text-anchor="middle">1.704</text>
+<circle class="c" cx="644.0" cy="235" r="16.0"/><circle class="p" cx="644.0" cy="235" r="4.5"/>
+<circle class="c" cx="676.0" cy="235" r="16.0"/><circle class="p" cx="676.0" cy="235" r="4.5"/>
+<circle class="q" cx="664.1" cy="85.8" r="8"/>
+<text class="sub" x="682.1" y="90.8">1.7006 + 0.0047 i</text>
+<circle class="q" cx="664.1" cy="384.2" r="8"/>
+<text class="sub" x="682.1" y="389.2">1.7006 − 0.0047 i</text>
+<text class="sub" x="660.0" y="277.0" text-anchor="middle">zeros 1.700 and 1.701,</text>
+<text class="sub" x="660.0" y="297.0" text-anchor="middle">circles of radius 0.0005</text>
+<circle class="p" cx="50" cy="461" r="4.5"/><circle class="q" cx="290" cy="461" r="8"/>
+<text class="ink" x="64.0" y="466.0">zeros of the Taylor section S</text>
+<text class="ink" x="306.0" y="466.0">zeros of the interpolant L</text>
+</svg>
