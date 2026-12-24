@@ -65,13 +65,17 @@ On the other hand E(x)/x = E′(0) + E″(0)x/2 + E‴(0)x²/6 + … = E′(0)·
 
 with B(p, q) = ((r − 1)/4)(p − q)² − ((r − 2)/3)(u + v)(p²/v + q²/u).
 
-**Step 3: an upper bound for Σζ².** Let p, q > 0. Since (u + v)/v ≥ 1 and q ≥ 0,
+**Step 3: an upper bound for Σζ².** Since (u + v)p²/v = p² + (u/v)p² and (u + v)q²/u = q² + (v/u)q², we have
 
-∂B/∂p = ((r − 1)/2)(p − q) − (2(r − 2)/3)·((u + v)/v)·p ≤ ((r − 1)/2)·p − (2(r − 2)/3)·p = −((r − 5)/6)·p ≤ 0.
+−B(p, q) = ((r − 5)/12)(p² + q²) + ((r − 1)/2)·pq + ((r − 2)/3)·((u/v)p² + (v/u)q²).
 
-In the same way ∂B/∂q ≤ 0. So B(p, q) ≤ B(v², u²). With v² − u² = (v − u)(v + u) and u³ + v³ = (u + v)(u² − uv + v²) this gives
+As r ≥ 5, no coefficient is negative. So −B(p, q) does not become smaller when p or q grows, and with p ≥ v² and q ≥ u²
 
-Σζ_j² ≤ (r − 1)·[((r − 1)/4)(v − u)² − ((r − 2)/3)(u² − uv + v²)] = −(r − 1)·[((r − 5)/12)(u² + v²) + ((r + 1)/6)·uv]. (4)
+−B(p, q) ≥ −B(v², u²) = ((r − 5)/12)(u⁴ + v⁴) + ((r − 1)/2)u²v² + ((r − 2)/3)uv(u² + v²) = (u + v)²·[((r − 5)/12)(u² + v²) + ((r + 1)/6)uv].
+
+Together with (3) this gives
+
+Σζ_j² ≤ −(r − 1)·[((r − 5)/12)(u² + v²) + ((r + 1)/6)·uv]. (4)
 
 **Step 4: the discs.** Let ζ = 1/z be one of the ζ_j, and let x = Re ζ. Then Re z = x/|ζ|².
 
@@ -86,7 +90,7 @@ By our assumption one of the two cases holds for every j. The sum Σζ_j² is re
 
 2x₁ + 2x₂ = X with X = 2(p − q)/(u + v).
 
-Since (u + v)p²/v = p² + (u/v)p² and (u + v)q²/u = q² + (v/u)q², the bound (3) is
+By (3) and the formula for −B in step 3,
 
 Σζ_j² ≤ −4K/(u + v)² with K = 2pq + (u/v)p² + (v/u)q². (5)
 
@@ -98,7 +102,7 @@ This is larger than −4K/(u + v)². To see this, multiply the difference by (u 
 
 G(p, q) = (q − p)² − u(u + v)(q − p) + 2K = (1 + 2u/v)p² + (1 + 2v/u)q² + 2pq + u(u + v)p − u(u + v)q.
 
-For p > 0 and q ≥ u² we have ∂G/∂p > 0 and ∂G/∂q ≥ 2(1 + 2v/u)u² − u(u + v) = u² + 3uv > 0. So G(p, q) ≥ G(v², u²) = v(u + v)³ > 0. This contradicts (5).
+Since q ≥ u², we have (1 + 2v/u)q² ≥ (u² + 2uv)q > u(u + v)q. So G(p, q) > 0. This contradicts (5).
 
 *Both pairs on the right.* Reflect the line at 0. This exchanges the two sides.
 
@@ -111,13 +115,17 @@ This is larger than −4K/(u + v)². To see this, multiply the difference by (u 
 H(p, q) = 2(p − q)² − (v² − u²)(p − q) − (u + v)⁴/8 + 4K
  = (2 + 4u/v)p² + (2 + 4v/u)q² + 4pq − (v² − u²)p + (v² − u²)q − (u + v)⁴/8.
 
-For p ≥ v² and q ≥ u² we have ∂H/∂p ≥ 4p − v² > 0 and ∂H/∂q ≥ 4q − u² > 0. So H(p, q) ≥ H(v², u²) = (7/8)(u + v)⁴ > 0. This contradicts (5). ∎
+Since p ≥ v² and q ≥ u², we have (2 + 4u/v)p² ≥ (2v² + 4uv)p and (2 + 4v/u)q² ≥ (2u² + 4uv)q. So
+
+H(p, q) ≥ (u² + 4uv + v²)(p + q) + 4pq − (u + v)⁴/8 ≥ (u² + 4uv + v²)(u² + v²) + 4u²v² − (u + v)⁴/8 = (7/8)(u + v)⁴ > 0.
+
+This contradicts (5). ∎
 
 **Remark.** The proof for odd r ≥ 5 does not need a continuous weight. It works for ∫(x − t)^r dμ(t) with every finite positive measure μ on [a, b] that is not concentrated at one point. So f^(r+1) may also have zeros, if it does not change its sign on [a, b] and is not 0 everywhere there.
 
 ### 2.3. r = 3
 
-Step 3 needs r ≥ 5. For r = 3 the sign of (r − 5)/12 in (4) is wrong, and the theorem is false. The paper gives the example f(x) = x^(3/2), a = 1, b = 36. Here is the calculation. For this f,
+Step 3 needs r ≥ 5. For r = 3 the coefficient (r − 5)/12 is negative, and the theorem is false. The paper gives the example f(x) = x^(3/2), a = 1, b = 36. Here is the calculation. For this f,
 
 P_c(x) = (−c^(−3/2)x³ + 9c^(−1/2)x² + 9c^(1/2)x − c^(3/2))/16.
 

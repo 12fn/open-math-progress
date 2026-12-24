@@ -148,18 +148,21 @@ def upper(r, u, v):
 
 
 assert on_grid(lambda u, v, p, q: B(5, u, v, p, q) == -K(u, v, p, q))
+for r in (5, 7, 9):                                               # linear in r
+    assert on_grid(lambda u, v, p, q: -B(r, u, v, p, q) == F(r - 5, 12) * (p * p + q * q)
+                   + F(r - 1, 2) * p * q + F(r - 2, 3) * (u / v * p * p + v / u * q * q))
 assert on_grid(lambda u, v, p, q: G(u, v, p, q) == (q - p) ** 2 - u * (u + v) * (q - p) + 2 * K(u, v, p, q))
 assert on_grid(lambda u, v, p, q: H(u, v, p, q) == 2 * (p - q) ** 2 - (v * v - u * u) * (p - q)
                - (u + v) ** 4 / 8 + 4 * K(u, v, p, q))
 grid = [F(k) for k in range(1, 12)]
 for u in grid:
     for v in grid:
-        assert G(u, v, v * v, u * u) == v * (u + v) ** 3
+        assert (u * u + 4 * u * v + v * v) * (u * u + v * v) + 4 * u * u * v * v == (u + v) ** 4
         assert H(u, v, v * v, u * u) == F(7, 8) * (u + v) ** 4
         for r in (5, 7, 9):                      # without the factor r - 1 both sides are linear in r
             assert (r - 1) * B(r, u, v, v * v, u * u) == upper(r, u, v) * (u + v) ** 2
 must_fail(lambda: on_grid(lambda u, v, p, q: B(7, u, v, p, q) == -K(u, v, p, q)))
-must_fail(lambda: G(F(2), F(3), F(9), F(4)) == 2 * (F(2) + 3) ** 3)
+must_fail(lambda: H(F(2), F(3), F(9), F(4)) == F(3, 4) * (F(2) + 3) ** 4)
 
 
 # 3b. random measures: finitely many points t with weights w, exact fractions

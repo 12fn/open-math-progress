@@ -1,6 +1,6 @@
 #!/bin/sh
 # usage: FC=/path/to/project ./check.sh
-# Compiles TaylorNonreal.lean (a few seconds) and compares everything Lean prints with axioms.txt.
+# Compiles TaylorNonreal.lean (less than a minute) and compares everything Lean prints with axioms.txt.
 # So any error, any warning (also the one for sorry) and any axiom besides the three standard ones makes it fail.
 set -eu
 cd "$(dirname "$0")"

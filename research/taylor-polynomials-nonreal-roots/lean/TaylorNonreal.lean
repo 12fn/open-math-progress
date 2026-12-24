@@ -11,6 +11,10 @@ J. Class. Anal. 6 (2015) 1-28, p. 26, asks where the real parts of the nonreal r
 * `eval_D`: the integral formula for `P_b - P_a`.
 * `conjecture1_even`: Conjecture 1 holds for every even `r`: if `f^(r+1)` has no zero on `[a, b]`,
   some pair of conjugate nonreal roots has its real part in `(a, b)`.
+* `conjecture1_odd`: Conjecture 1 holds for every odd `r ≥ 5`; `conjecture1`: so it holds for every
+  `r ≥ 2` except `r = 3`.
+* `three_false`: the example of the paper for `r = 3`; `conjecture1_iff`: for `r ≥ 2` the statement of
+  Conjecture 1 is true exactly if `r ≠ 3`.
 * `log_concave_case`: for `r = 2, 3, 4` every nonreal root has its real part in `(a, b)`, if
   `log |f^(r+1)|` is concave on `[a, b]`.
 * `conjecture2_le_four`: so Conjecture 2 (the case `f(x) = x^n`) holds for `r ≤ 4`.
@@ -241,6 +245,670 @@ theorem conjecture1_even (hr : Even r) (hr0 : 0 < r) (ha : 0 < a) (hab : a < b)
   rw [← hx] at h8
   rw [← abs_of_pos h8, abs_mul, hσ, one_mul] at h7
   exact lt_irrefl _ h7
+
+/-! ## Conjecture 1 for odd `r ≥ 5` -/
+
+/-! ### The sums of the reciprocals of the roots and of their squares -/
+
+lemma prod_one_sub (s : Multiset ℂ) :
+    (s.map fun w => 1 - C w * X).prod.coeff 0 = 1 ∧
+    (s.map fun w => 1 - C w * X).prod.coeff 1 = -s.sum ∧
+    2 * (s.map fun w => 1 - C w * X).prod.coeff 2 = s.sum ^ 2 - (s.map fun w => w ^ 2).sum := by
+  induction s using Multiset.induction_on with
+  | empty => simp [coeff_one]
+  | cons w s ih =>
+    obtain ⟨h0, h1, h2⟩ := ih
+    simp only [Multiset.map_cons, Multiset.prod_cons, Multiset.sum_cons]
+    set q := (s.map fun w => 1 - C w * X).prod
+    have e : (1 - C w * X) * q = q - C w * (X * q) := by ring
+    rw [e]
+    refine ⟨?_, ?_, ?_⟩
+    · simp [h0]
+    · rw [coeff_sub, coeff_C_mul, coeff_X_mul, h0, h1]; ring
+    · rw [coeff_sub, coeff_C_mul, coeff_X_mul, h1, mul_sub, h2]; ring
+
+/-- If `Q(0) ≠ 0`, the coefficients of `Q` give the sum of the reciprocals of the roots and the sum
+of their squares. -/
+lemma power_sums {Q : ℂ[X]} (h : Q.coeff 0 ≠ 0) :
+    Q.coeff 1 = -(Q.coeff 0 * (Q.roots.map fun z => z⁻¹).sum) ∧
+    2 * Q.coeff 2 = Q.coeff 0 * ((Q.roots.map fun z => z⁻¹).sum ^ 2
+      - (Q.roots.map fun z => z⁻¹ ^ 2).sum) := by
+  have hQ : Q ≠ 0 := fun h0 => h (by simp [h0])
+  have hz : ∀ z ∈ Q.roots, z ≠ 0 := by
+    rintro z hz rfl
+    have := (mem_roots'.1 hz).2
+    rw [IsRoot, ← coeff_zero_eq_eval_zero] at this
+    exact h this
+  have hm : (Q.roots.map fun z => X - C z) = Q.roots.map fun z => C (-z) * (1 - C z⁻¹ * X) :=
+    Multiset.map_congr rfl fun z hz' => by
+      have h1 : (C z : ℂ[X]) * C z⁻¹ = 1 := by rw [← C_mul, mul_inv_cancel₀ (hz z hz'), C_1]
+      rw [C_neg]; linear_combination (-X : ℂ[X]) * h1
+  obtain ⟨k, hk⟩ : ∃ k : ℂ, Q = C k * ((Q.roots.map fun z => z⁻¹).map fun w => 1 - C w * X).prod := by
+    refine ⟨Q.leadingCoeff * (Q.roots.map fun z => -z).prod, ?_⟩
+    conv_lhs => rw [(IsAlgClosed.splits Q).eq_prod_roots, hm, Multiset.prod_map_mul]
+    rw [Multiset.map_map, C_mul, mul_assoc]
+    congr 2
+    rw [← Multiset.prod_hom, Multiset.map_map]; rfl
+  obtain ⟨h0, h1, h2⟩ := prod_one_sub (Q.roots.map fun z => z⁻¹)
+  set q := ((Q.roots.map fun z => z⁻¹).map fun w => 1 - C w * X).prod
+  rw [Multiset.map_map] at h2
+  have c0 : Q.coeff 0 = k := by conv_lhs => rw [hk, coeff_C_mul, h0, mul_one]
+  constructor
+  · rw [c0]; conv_lhs => rw [hk, coeff_C_mul, h1]
+    ring
+  · rw [c0]; conv_lhs => rw [hk, coeff_C_mul, mul_left_comm, h2]
+    rfl
+
+lemma sum_re_ge {s : Multiset ℂ} {m : ℝ} (h : ∀ w ∈ s, m ≤ w.re) : s.card * m ≤ s.sum.re := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons w s ih =>
+    have h1 := ih fun x hx => h x (by simp [hx])
+    have h2 := h w (by simp)
+    simp only [Multiset.card_cons, Multiset.sum_cons, Complex.add_re]
+    push_cast; linarith
+
+/-! ### The inequalities -/
+
+/-- `ζ = 1/z` with `Re z ≤ -α` or `Re z ≥ β` lies in one of two discs. -/
+lemma disc {z : ℂ} {α β u v : ℝ} (hα : 0 < α) (hβ : 0 < β) (hu : 1 ≤ α * u) (hv : 1 ≤ β * v)
+    (h : z.re ≤ -α ∨ β ≤ z.re) :
+    (z.re / Complex.normSq z ≤ 0 ∧ 1 / Complex.normSq z ≤ -(u * (z.re / Complex.normSq z))) ∨
+    (0 ≤ z.re / Complex.normSq z ∧ 1 / Complex.normSq z ≤ v * (z.re / Complex.normSq z)) := by
+  have hn : 0 < Complex.normSq z := by
+    rw [Complex.normSq_pos]; rintro rfl; rcases h with h | h <;> simp at h <;> linarith
+  have hu0 : 0 < u := by by_contra! h0; nlinarith
+  have hv0 : 0 < v := by by_contra! h0; nlinarith
+  rcases h with h | h
+  · refine Or.inl ⟨div_nonpos_of_nonpos_of_nonneg (by linarith) hn.le, ?_⟩
+    rw [show -(u * (z.re / Complex.normSq z)) = -(u * z.re) / Complex.normSq z by ring]
+    gcongr; nlinarith
+  · refine Or.inr ⟨div_nonneg (by linarith) hn.le, ?_⟩
+    rw [show v * (z.re / Complex.normSq z) = v * z.re / Complex.normSq z by ring]
+    gcongr; nlinarith
+
+/-- The data of the proof: normalised moments. -/
+structure Mom (u v p q R S : ℝ) : Prop where
+  hu : 0 < u
+  hv : 0 < v
+  hp : v ^ 2 ≤ p
+  hq : u ^ 2 ≤ q
+  hR : p ^ 2 ≤ v * R
+  hS : q ^ 2 ≤ u * S
+
+lemma Mom.swap {u v p q R S : ℝ} (h : Mom u v p q R S) : Mom v u q p S R :=
+  ⟨h.hv, h.hu, h.hq, h.hp, h.hS, h.hR⟩
+
+/-- `(u+v)(R+S) ≥ p² + q² + A + B` with `A = (u/v)p²`, `B = (v/u)q²`. -/
+lemma Mom.split {u v p q R S : ℝ} (h : Mom u v p q R S) : ∃ A B : ℝ,
+    p ^ 2 + q ^ 2 + A + B ≤ (u + v) * (R + S) ∧ u * v * p ≤ A ∧ u * v * q ≤ B := by
+  obtain ⟨hu, hv, hp, hq, hR, hS⟩ := h
+  have hp0 : 0 < p := lt_of_lt_of_le (by positivity) hp
+  have hq0 : 0 < q := lt_of_lt_of_le (by positivity) hq
+  refine ⟨u * p ^ 2 / v, v * q ^ 2 / u, ?_, ?_, ?_⟩
+  · have h1 : u * p ^ 2 / v ≤ u * R := by rw [div_le_iff₀ hv]; nlinarith
+    have h2 : v * q ^ 2 / u ≤ v * S := by rw [div_le_iff₀ hu]; nlinarith
+    linarith
+  · rw [le_div_iff₀ hv]; nlinarith [mul_le_mul_of_nonneg_left hp (mul_pos hu hp0).le]
+  · rw [le_div_iff₀ hu]; nlinarith [mul_le_mul_of_nonneg_left hq (mul_pos hv hq0).le]
+
+/-- `r ≥ 7`: the sum of the squares of the reciprocals is too negative. Here `ρ = r`. -/
+lemma upper_seven {u v p q R S ρ : ℝ} (h : Mom u v p q R S) (hρ : 7 ≤ ρ) :
+    ((ρ - 1) / 2 * (p - q)) ^ 2 - (ρ - 1) * (ρ - 2) / 3 * ((u + v) * (R + S))
+      < -((ρ - 1) * (max u v ^ 2 / 8)) * (u + v) ^ 2 := by
+  obtain ⟨A, B, h1, h2, h3⟩ := h.split
+  obtain ⟨hu, hv, hp, hq, -, -⟩ := h
+  have huv := mul_pos hu hv
+  have e1 : u * v * v ^ 2 ≤ A := (mul_le_mul_of_nonneg_left hp huv.le).trans h2
+  have e2 : u * v * u ^ 2 ≤ B := (mul_le_mul_of_nonneg_left hq huv.le).trans h3
+  have e3 : (v ^ 2) ^ 2 ≤ p ^ 2 := pow_le_pow_left₀ (by positivity) hp 2
+  have e4 : (u ^ 2) ^ 2 ≤ q ^ 2 := pow_le_pow_left₀ (by positivity) hq 2
+  have e5 : v ^ 2 * u ^ 2 ≤ p * q := mul_le_mul hp hq (by positivity) ((by positivity : (0:ℝ) ≤ v^2).trans hp)
+  have hM : max u v ^ 2 ≤ u ^ 2 + v ^ 2 := by
+    rcases max_choice u v with h | h <;> rw [h] <;> nlinarith
+  -- without the factor `ρ - 1`
+  have k1 : (ρ - 2) / 3 * (p ^ 2 + q ^ 2 + A + B) ≤ (ρ - 2) / 3 * ((u + v) * (R + S)) :=
+    mul_le_mul_of_nonneg_left h1 (by linarith)
+  have k2 : max u v ^ 2 / 8 * (u + v) ^ 2 ≤ (u ^ 2 + v ^ 2) / 8 * (u + v) ^ 2 := by gcongr
+  have k3 : (ρ - 1) / 4 * (p - q) ^ 2 - (ρ - 2) / 3 * (p ^ 2 + q ^ 2 + A + B)
+      < -((u ^ 2 + v ^ 2) / 8 * (u + v) ^ 2) := by
+    have m1 : (ρ - 5) / 12 * (v ^ 4 + u ^ 4) ≤ (ρ - 5) / 12 * (p ^ 2 + q ^ 2) :=
+      mul_le_mul_of_nonneg_left (by nlinarith) (by linarith)
+    have m2 : (ρ - 1) / 2 * (v ^ 2 * u ^ 2) ≤ (ρ - 1) / 2 * (p * q) :=
+      mul_le_mul_of_nonneg_left e5 (by linarith)
+    have m3 : (ρ - 2) / 3 * (u * v * v ^ 2 + u * v * u ^ 2) ≤ (ρ - 2) / 3 * (A + B) :=
+      mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+    have n1 : 1 / 6 * (v ^ 4 + u ^ 4) ≤ (ρ - 5) / 12 * (v ^ 4 + u ^ 4) :=
+      mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+    have n2 : 3 * (v ^ 2 * u ^ 2) ≤ (ρ - 1) / 2 * (v ^ 2 * u ^ 2) :=
+      mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+    have n3 : 5 / 3 * (u * v * v ^ 2 + u * v * u ^ 2) ≤ (ρ - 2) / 3 * (u * v * v ^ 2 + u * v * u ^ 2) :=
+      mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+    have n4 : 0 < u ^ 4 + v ^ 4 := by positivity
+    have n5 : 0 < u * v * v ^ 2 + u * v * u ^ 2 := by positivity
+    have n6 : 0 < v ^ 2 * u ^ 2 := by positivity
+    nlinarith
+  have k4 := mul_lt_mul_of_pos_left (show (ρ - 1) / 4 * (p - q) ^ 2 - (ρ - 2) / 3 * ((u + v) * (R + S))
+      < -(max u v ^ 2 / 8 * (u + v) ^ 2) by linarith) (show 0 < ρ - 1 by linarith)
+  linarith
+
+/-- `r = 5`, both pairs on the left. -/
+lemma five_left {u v p q R S x y m n : ℝ} (h : Mom u v p q R S)
+    (e1 : (x + y) * (u + v) = p - q) (e2 : (m + n + 4 * x * y) * (u + v) = 2 * (R + S))
+    (hm : m ≤ -(u * x)) (hn : n ≤ -(u * y)) : False := by
+  obtain ⟨A, B, h1, h2, h3⟩ := h.split
+  obtain ⟨hu, hv, hp, hq, -, -⟩ := h
+  have hp0 : 0 < p := lt_of_lt_of_le (by positivity) hp
+  have hq0 : 0 < q := lt_of_lt_of_le (by positivity) hq
+  have k1 : m + n + 4 * x * y ≤ (x + y) ^ 2 - u * (x + y) := by nlinarith [sq_nonneg (x - y)]
+  have k2 := mul_le_mul_of_nonneg_right k1 (sq_nonneg (u + v))
+  have k3 : ((x + y) ^ 2 - u * (x + y)) * (u + v) ^ 2 = (p - q) ^ 2 - u * (u + v) * (p - q) := by
+    rw [← e1]; ring
+  have k4 : (m + n + 4 * x * y) * (u + v) ^ 2 = 2 * ((u + v) * (R + S)) := by
+    linear_combination (u + v) * e2
+  have k5 : u ^ 2 * q ≤ q * q := mul_le_mul_of_nonneg_right hq hq0.le
+  have k6 := mul_pos hp0 hq0
+  have k7 : 0 < u * v * p := by positivity
+  have k8 : 0 < u * v * q := by positivity
+  have k9 : 0 < u ^ 2 * p := by positivity
+  nlinarith
+
+/-- `r = 5`, one pair on each side. -/
+lemma five_mid {u v p q R S x y m n : ℝ} (h : Mom u v p q R S)
+    (e1 : (x + y) * (u + v) = p - q) (e2 : (m + n + 4 * x * y) * (u + v) = 2 * (R + S))
+    (hm : m ≤ -(u * x)) (hn : n ≤ v * y) : False := by
+  obtain ⟨A, B, h1, h2, h3⟩ := h.split
+  obtain ⟨hu, hv, hp, hq, -, -⟩ := h
+  have hp0 : 0 < p := lt_of_lt_of_le (by positivity) hp
+  have hq0 : 0 < q := lt_of_lt_of_le (by positivity) hq
+  have k1 : m + n + 4 * x * y ≤ (x + y) ^ 2 + (v - u) / 2 * (x + y) + (u + v) ^ 2 / 16 := by
+    nlinarith [sq_nonneg (y - x - (u + v) / 4)]
+  have k2 := mul_le_mul_of_nonneg_right k1 (sq_nonneg (u + v))
+  have k3 : ((x + y) ^ 2 + (v - u) / 2 * (x + y) + (u + v) ^ 2 / 16) * (u + v) ^ 2
+      = (p - q) ^ 2 + (v - u) / 2 * (u + v) * (p - q) + (u + v) ^ 4 / 16 := by
+    rw [← e1]; ring
+  have k4 : (m + n + 4 * x * y) * (u + v) ^ 2 = 2 * ((u + v) * (R + S)) := by
+    linear_combination (u + v) * e2
+  have k5 : u ^ 2 * q ≤ q * q := mul_le_mul_of_nonneg_right hq hq0.le
+  have k6 : v ^ 2 * p ≤ p * p := mul_le_mul_of_nonneg_right hp hp0.le
+  have c : 0 < u ^ 2 + 4 * u * v + v ^ 2 := by positivity
+  have k7 := mul_le_mul_of_nonneg_left hp c.le
+  have k8 := mul_le_mul_of_nonneg_left hq c.le
+  have k9 : v ^ 2 * u ^ 2 ≤ p * q := mul_le_mul hp hq (by positivity) hp0.le
+  have k10 : 0 < (u + v) ^ 4 := by positivity
+  nlinarith
+
+/-! ### Some pair is inside -/
+
+lemma aeval_real (x : ℝ) (Q : ℝ[X]) : aeval (x : ℂ) Q = ((Q.eval x : ℝ) : ℂ) := by
+  rw [← Complex.coe_algebraMap, aeval_algebraMap_apply, coe_aeval_eq_eval]
+
+lemma normSq_eq (z : ℂ) : Complex.normSq z = z.re ^ 2 + z.im ^ 2 := by
+  rw [Complex.normSq_apply]; ring
+
+/-- A real quadratic factor for a nonreal root. -/
+lemma split_quad {Q : ℝ[X]} {z : ℂ} (hz : aeval z Q = 0) (hi : z.im ≠ 0) :
+    ∃ Q2 : ℝ[X], Q = (X ^ 2 - C (2 * z.re) * X + C (Complex.normSq z)) * Q2 := by
+  obtain ⟨Q2, h⟩ := quadratic_dvd_of_aeval_eq_zero_im_ne_zero Q hz hi
+  exact ⟨Q2, by rw [h, Complex.normSq_eq_norm_sq]⟩
+
+lemma natDegree_quad (s m : ℝ) : (X ^ 2 - C s * X + C m : ℝ[X]).natDegree = 2 := by
+  compute_degree!
+
+lemma coeff_quartic (c₀ c₁ c₂ c₃ c₄ : ℝ) :
+    (C c₀ + C c₁ * X + C c₂ * X ^ 2 + C c₃ * X ^ 3 + C c₄ * X ^ 4).coeff 0 = c₀ ∧
+    (C c₀ + C c₁ * X + C c₂ * X ^ 2 + C c₃ * X ^ 3 + C c₄ * X ^ 4).coeff 1 = c₁ ∧
+    (C c₀ + C c₁ * X + C c₂ * X ^ 2 + C c₃ * X ^ 3 + C c₄ * X ^ 4).coeff 2 = c₂ := by
+  refine ⟨?_, ?_, ?_⟩ <;> simp [coeff_X, coeff_C, coeff_X_pow]
+
+/-- The heart of the proof. `Q` is `E(x)/x` after moving the real root of `E` to `0`. -/
+lemma core {r : ℕ} (h57 : r = 5 ∨ 7 ≤ r) {Q : ℝ[X]} (hd : Q.natDegree + 1 = r)
+    {A u v p q R S α β : ℝ} (hA : A ≠ 0) (h : Mom u v p q R S) (hα : 0 < α) (hβ : 0 < β)
+    (hu : 1 ≤ α * u) (hv : 1 ≤ β * v) (c0 : Q.coeff 0 = A * (r * (u + v)))
+    (c1 : Q.coeff 1 = -(A * (r * (r - 1) / 2 * (p - q))))
+    (c2 : Q.coeff 2 = A * (r * (r - 1) * (r - 2) / 6 * (R + S)))
+    (hreal : ∀ x : ℝ, Q.eval x ≠ 0) :
+    ∃ z : ℂ, aeval z Q = 0 ∧ z.im ≠ 0 ∧ -α < z.re ∧ z.re < β := by
+  have him : ∀ z : ℂ, aeval z Q = 0 → z.im ≠ 0 := fun z hz hi => by
+    rw [show z = ((z.re : ℝ) : ℂ) by apply Complex.ext <;> simp [hi], aeval_real,
+      Complex.ofReal_eq_zero] at hz
+    exact hreal _ hz
+  by_contra! hcon
+  have hout : ∀ z : ℂ, aeval z Q = 0 → z.re ≤ -α ∨ β ≤ z.re := fun z hz => by
+    by_cases h1 : -α < z.re
+    · exact Or.inr (hcon z hz (him z hz) h1)
+    · exact Or.inl (not_lt.1 h1)
+  have hw : 0 < u + v := add_pos h.hu h.hv
+  have hr0 : (0 : ℝ) < r := by
+    have : 0 < r := by omega
+    exact_mod_cast this
+  have hc0 : Q.coeff 0 ≠ 0 := by rw [c0]; positivity
+  rcases h57 with h5 | h7
+  · -- `r = 5`: two conjugate pairs
+    subst h5
+    obtain ⟨y, hy⟩ := IsAlgClosed.exists_aeval_eq_zero ℂ Q (by
+      rw [degree_eq_natDegree (fun h => hc0 (by simp [h]))]; norm_cast; omega)
+    obtain ⟨Q2, h2⟩ := split_quad hy (him y hy)
+    have hQ2 : Q2 ≠ 0 := fun h => hc0 (by rw [h2, h]; simp)
+    have hq0 : (X ^ 2 - C (2 * y.re) * X + C (Complex.normSq y) : ℝ[X]) ≠ 0 := fun h => by
+      have := natDegree_quad (2 * y.re) (Complex.normSq y); rw [h] at this; simp at this
+    have d2 : Q2.natDegree = 2 := by
+      have := natDegree_mul hq0 hQ2
+      rw [← h2, natDegree_quad] at this; omega
+    obtain ⟨z, hz⟩ := IsAlgClosed.exists_aeval_eq_zero ℂ Q2 (by
+      rw [degree_eq_natDegree hQ2, d2]; norm_num)
+    have hzQ : aeval z Q = 0 := by rw [h2, map_mul, hz, mul_zero]
+    obtain ⟨Q3, h3⟩ := split_quad hz (him z hzQ)
+    have hQ3 : Q3 ≠ 0 := fun h => hQ2 (by rw [h3, h]; simp)
+    have hq0' : (X ^ 2 - C (2 * z.re) * X + C (Complex.normSq z) : ℝ[X]) ≠ 0 := fun h => by
+      have := natDegree_quad (2 * z.re) (Complex.normSq z); rw [h] at this; simp at this
+    have d3 : Q3.natDegree = 0 := by
+      have := natDegree_mul hq0' hQ3
+      rw [← h3, natDegree_quad] at this; omega
+    obtain ⟨k, hk⟩ := natDegree_eq_zero.1 d3
+    set M := Complex.normSq y with hM
+    set N := Complex.normSq z with hN
+    have e : Q = C (k * M * N) + C (-(2 * k * (y.re * N + z.re * M))) * X
+        + C (k * (M + N + 4 * y.re * z.re)) * X ^ 2 + C (-(2 * k * (y.re + z.re))) * X ^ 3
+        + C k * X ^ 4 := by
+      rw [h2, h3, ← hk]
+      simp only [C_mul, C_add, C_neg, C_ofNat]
+      ring
+    have e0 : Q.coeff 0 = k * M * N := by rw [e, (coeff_quartic ..).1]
+    have e1 : Q.coeff 1 = -(2 * k * (y.re * N + z.re * M)) := by
+      rw [e, (coeff_quartic ..).2.1]
+    have e2 : Q.coeff 2 = k * (M + N + 4 * y.re * z.re) := by
+      rw [e, (coeff_quartic ..).2.2]
+    have hM0 : M ≠ 0 := fun h => hc0 (by rw [e0, h]; ring)
+    have hN0 : N ≠ 0 := fun h => hc0 (by rw [e0, h]; ring)
+    have hk0 : k ≠ 0 := fun h => hc0 (by rw [e0, h]; ring)
+    rw [e0] at c0
+    rw [e1] at c1
+    rw [e2] at c2
+    push_cast at c0 c1 c2
+    have hkA : A = k * M * N / (5 * (u + v)) := by rw [c0]; field_simp
+    have f1 : (y.re / M + z.re / N) * (u + v) = p - q := by
+      rw [hkA] at c1; field_simp at c1 ⊢; linarith
+    have f2 : (1 / M + 1 / N + 4 * (y.re / M) * (z.re / N)) * (u + v) = 2 * (R + S) := by
+      rw [hkA] at c2; field_simp at c2 ⊢; linarith
+    have f1' : (z.re / N + y.re / M) * (u + v) = p - q := by rw [← f1]; ring
+    have f2' : (1 / N + 1 / M + 4 * (z.re / N) * (y.re / M)) * (u + v) = 2 * (R + S) := by
+      rw [← f2]; ring
+    rcases disc hα hβ hu hv (hout y hy) with ⟨-, g1⟩ | ⟨-, g1⟩ <;>
+      rcases disc hα hβ hu hv (hout z hzQ) with ⟨-, g2⟩ | ⟨-, g2⟩
+    · exact five_left h f1 f2 g1 g2
+    · exact five_mid h f1 f2 g1 g2
+    · exact five_mid h f1' f2' g2 g1
+    · refine five_left h.swap (x := -(y.re / M)) (y := -(z.re / N)) (m := 1 / M) (n := 1 / N)
+        (by linear_combination -f1) (by linear_combination f2) (by linarith) (by linarith)
+  · -- `r ≥ 7`: the sum of the squares is enough
+    have hρ : (7 : ℝ) ≤ r := by exact_mod_cast h7
+    set q' := Q.map (algebraMap ℝ ℂ) with hq'
+    have hcf : ∀ j, q'.coeff j = ((Q.coeff j : ℝ) : ℂ) := fun j => by simp [hq']
+    obtain ⟨p1, p2⟩ := power_sums (Q := q') (by rw [hcf]; exact_mod_cast hc0)
+    rw [hcf, hcf] at p1 p2
+    set s1 := (q'.roots.map fun z => z⁻¹).sum
+    set s2 := (q'.roots.map fun z => z⁻¹ ^ 2).sum with hs2
+    have p3 : ((Q.coeff 0 ^ 2 : ℝ) : ℂ) * s2
+        = ((Q.coeff 1 ^ 2 - 2 * Q.coeff 0 * Q.coeff 2 : ℝ) : ℂ) := by
+      push_cast; rw [p1]; linear_combination (Q.coeff 0 : ℂ) * p2
+    have p4 := congrArg Complex.re p3
+    rw [Complex.re_ofReal_mul, Complex.ofReal_re] at p4
+    have hcard : (q'.roots.card : ℝ) = r - 1 := by
+      rw [← (splits_map Q).natDegree_eq_card_roots, natDegree_map, ← hd]; push_cast; ring
+    have p5 : ((r : ℝ) - 1) * -(max u v ^ 2 / 8) ≤ s2.re := by
+      rw [← hcard, hs2, ← Multiset.card_map (fun z : ℂ => z⁻¹ ^ 2)]
+      refine sum_re_ge fun w hw => ?_
+      obtain ⟨z, hz, rfl⟩ := Multiset.mem_map.1 hw
+      have hz' : aeval z Q = 0 := by
+        have := (mem_roots'.1 hz).2
+        simpa [hq', aeval_def, eval_map, IsRoot] using this
+      have hn : 0 < Complex.normSq z := Complex.normSq_pos.2 fun h => him z hz' (by simp [h])
+      have hre : (z⁻¹ ^ 2).re = 2 * (z.re / Complex.normSq z) ^ 2 - 1 / Complex.normSq z := by
+        rw [pow_two, Complex.mul_re, Complex.inv_re, Complex.inv_im]
+        have := normSq_eq z
+        field_simp
+        linear_combination this
+      rw [hre]
+      have hu' := h.hu
+      have hv' := h.hv
+      have m1 : u ^ 2 ≤ max u v ^ 2 := pow_le_pow_left₀ hu'.le (le_max_left _ _) 2
+      have m2 : v ^ 2 ≤ max u v ^ 2 := pow_le_pow_left₀ hv'.le (le_max_right _ _) 2
+      rcases disc hα hβ hu hv (hout z hz') with ⟨-, g⟩ | ⟨-, g⟩
+      · nlinarith [sq_nonneg (4 * (z.re / Complex.normSq z) + u)]
+      · nlinarith [sq_nonneg (4 * (z.re / Complex.normSq z) - v)]
+    have p6 := upper_seven h hρ
+    have p7 : Q.coeff 1 ^ 2 - 2 * Q.coeff 0 * Q.coeff 2 = (A * r) ^ 2 *
+        (((r - 1) / 2 * (p - q)) ^ 2 - (r - 1) * (r - 2) / 3 * ((u + v) * (R + S))) := by
+      rw [c0, c1, c2]; ring
+    have hAr : 0 < (A * r) ^ 2 := by positivity
+    have p8 := mul_lt_mul_of_pos_left p6 hAr
+    rw [← p7, ← p4, c0] at p8
+    have p9 := mul_le_mul_of_nonneg_left p5 (sq_nonneg (A * (r * (u + v))))
+    nlinarith
+
+/-! ### The moments -/
+
+section moments
+variable {w g : ℝ → ℝ} {c d L : ℝ}
+
+/-- `∫_c^d w g^j`. -/
+def wm (w g : ℝ → ℝ) (c d : ℝ) (j : ℕ) : ℝ := ∫ t in c..d, w t * g t ^ j
+
+lemma wm_int (hcd : c ≤ d) (hw : ContinuousOn w (Icc c d)) (hg : Continuous g) (j : ℕ) :
+    IntervalIntegrable (fun t => w t * g t ^ j) MeasureTheory.volume c d := by
+  apply ContinuousOn.intervalIntegrable
+  rw [uIcc_of_le hcd]
+  exact hw.mul (by fun_prop)
+
+lemma wm_pos (hcd : c < d) (hw : ContinuousOn w (Icc c d)) (hp : ∀ t ∈ Icc c d, 0 < w t)
+    (hg : Continuous g) (h0 : ∀ t ∈ Icc c d, 0 ≤ g t) (h1 : ∃ t ∈ Icc c d, 0 < g t) (j : ℕ) :
+    0 < wm w g c d j := by
+  obtain ⟨t, ht, h1⟩ := h1
+  exact integral_pos hcd (hw.mul (by fun_prop)) (fun t ht => mul_nonneg
+    (hp t (Ioc_subset_Icc_self ht)).le (pow_nonneg (h0 t (Ioc_subset_Icc_self ht)) _))
+    ⟨t, ht, mul_pos (hp t ht) (pow_pos h1 _)⟩
+
+lemma wm_le (hcd : c ≤ d) (hw : ContinuousOn w (Icc c d)) (hp : ∀ t ∈ Icc c d, 0 < w t)
+    (hg : Continuous g) (h0 : ∀ t ∈ Icc c d, 0 ≤ g t) (hL : ∀ t ∈ Icc c d, g t ≤ L) (j : ℕ) :
+    wm w g c d (j + 1) ≤ L * wm w g c d j := by
+  rw [wm, wm, ← integral_const_mul]
+  refine integral_mono_on hcd (wm_int hcd hw hg _) ((wm_int hcd hw hg _).const_mul _) fun t ht => ?_
+  rw [pow_succ']
+  have := mul_le_mul_of_nonneg_right (hL t ht) (mul_nonneg (hp t ht).le (pow_nonneg (h0 t ht) j))
+  linarith
+
+/-- The inequality of Cauchy and Schwarz for the moments. -/
+lemma wm_sq (hcd : c ≤ d) (hw : ContinuousOn w (Icc c d)) (hp : ∀ t ∈ Icc c d, 0 < w t)
+    (hg : Continuous g) (h0 : ∀ t ∈ Icc c d, 0 ≤ g t) (j : ℕ) (hj : 0 < wm w g c d j) :
+    wm w g c d (j + 1) ^ 2 ≤ wm w g c d j * wm w g c d (j + 2) := by
+  set x := wm w g c d (j + 1) / wm w g c d j with hx
+  have h1 : 0 ≤ ∫ t in c..d, w t * g t ^ j * (g t - x) ^ 2 :=
+    integral_nonneg hcd fun t ht =>
+      mul_nonneg (mul_nonneg (hp t ht).le (pow_nonneg (h0 t ht) _)) (sq_nonneg _)
+  have h2 : ∫ t in c..d, w t * g t ^ j * (g t - x) ^ 2
+      = wm w g c d (j + 2) - 2 * x * wm w g c d (j + 1) + x ^ 2 * wm w g c d j := by
+    simp only [wm]
+    rw [← integral_const_mul, ← integral_const_mul, ← integral_sub (wm_int hcd hw hg _)
+      ((wm_int hcd hw hg _).const_mul _), ← integral_add ((wm_int hcd hw hg _).sub
+      ((wm_int hcd hw hg _).const_mul _)) ((wm_int hcd hw hg _).const_mul _)]
+    congr 1; ext t; ring
+  rw [h2] at h1
+  have h3 := mul_nonneg hj.le h1
+  have h4 : x * wm w g c d j = wm w g c d (j + 1) := by rw [hx]; field_simp
+  have h5 : wm w g c d j * (wm w g c d (j + 2) - 2 * x * wm w g c d (j + 1) + x ^ 2 * wm w g c d j)
+      = wm w g c d j * wm w g c d (j + 2) - wm w g c d (j + 1) ^ 2 := by
+    linear_combination (x * wm w g c d j - wm w g c d (j + 1)) * h4
+  linarith
+
+end moments
+
+lemma odd_core {w : ℝ → ℝ} (hab : a < b) (hw : ContinuousOn w (Icc a b))
+    (hp : ∀ t ∈ Icc a b, 0 < w t) (hr : Odd r) (h5 : 5 ≤ r) {F : ℝ[X]} (hd : F.natDegree = r)
+    (hF : ∀ x, F.eval x = ∫ t in a..b, w t * (x - t) ^ r) :
+    (∃ x₀, a < x₀ ∧ x₀ < b ∧ ∀ x, F.eval x = 0 ↔ x = x₀) ∧
+    ∃ z : ℂ, aeval z F = 0 ∧ z.im ≠ 0 ∧ a < z.re ∧ z.re < b := by
+  have hint : ∀ x, IntervalIntegrable (fun t => w t * (x - t) ^ r) MeasureTheory.volume a b :=
+    fun x => wm_int hab.le hw (g := fun t => x - t) (by fun_prop) r
+  -- the real root
+  have hmono : StrictMono fun x => F.eval x := fun x y hxy => by
+    simp only [hF]
+    refine integral_lt_integral_of_continuousOn_of_le_of_exists_lt hab (hw.mul (by fun_prop))
+      (hw.mul (by fun_prop)) (fun t ht => ?_) ⟨a, by simp [hab.le], ?_⟩
+    · exact mul_le_mul_of_nonneg_left (hr.strictMono_pow.monotone (by linarith))
+        (hp t (Ioc_subset_Icc_self ht)).le
+    · exact mul_lt_mul_of_pos_left (hr.strictMono_pow (by linarith)) (hp a (by simp [hab.le]))
+  have hb : 0 < F.eval b := by
+    rw [hF]
+    exact wm_pos (g := fun t => b - t) hab hw hp (by fun_prop) (fun t ht => by linarith [ht.2])
+      ⟨a, by simp [hab.le], by linarith⟩ r
+  have ha' : F.eval a < 0 := by
+    rw [hF, ← neg_pos, ← intervalIntegral.integral_neg]
+    have := wm_pos (g := fun t => t - a) hab hw hp (by fun_prop) (fun t ht => by linarith [ht.1])
+      ⟨b, by simp [hab.le], by linarith⟩ r
+    refine this.trans_eq (integral_congr fun t _ => ?_)
+    simp only
+    rw [show a - t = -(t - a) by ring, hr.neg_pow]; ring
+  obtain ⟨x₀, hx₀, h0⟩ := intermediate_value_Ioo hab.le F.continuous.continuousOn ⟨ha', hb⟩
+  simp only at h0
+  have hroot : ∀ x, F.eval x = 0 ↔ x = x₀ := fun x =>
+    ⟨fun h => hmono.injective (by simp only [h, h0]), fun h => by rw [h, h0]⟩
+  refine ⟨⟨x₀, hx₀.1, hx₀.2, hroot⟩, ?_⟩
+  -- the moments on both sides of `x₀`
+  have sR : Icc x₀ b ⊆ Icc a b := Icc_subset_Icc_left hx₀.1.le
+  have sL : Icc a x₀ ⊆ Icc a b := Icc_subset_Icc_right hx₀.2.le
+  set R := wm w (fun t => t - x₀) x₀ b with hR
+  set L := wm w (fun t => x₀ - t) a x₀ with hL
+  have wR := hw.mono sR
+  have wL := hw.mono sL
+  have R0 : ∀ j, 0 < R j := wm_pos hx₀.2 wR (fun t ht => hp t (sR ht)) (by fun_prop)
+    (fun t ht => by linarith [ht.1]) ⟨b, by simp [hx₀.2.le], by linarith [hx₀.2]⟩
+  have L0 : ∀ j, 0 < L j := wm_pos hx₀.1 wL (fun t ht => hp t (sL ht)) (by fun_prop)
+    (fun t ht => by linarith [ht.2]) ⟨a, by simp [hx₀.1.le], by linarith [hx₀.1]⟩
+  have R1 : ∀ j, R (j + 1) ≤ (b - x₀) * R j := wm_le hx₀.2.le wR (fun t ht => hp t (sR ht))
+    (by fun_prop) (fun t ht => by linarith [ht.1]) (fun t ht => by linarith [ht.2])
+  have L1 : ∀ j, L (j + 1) ≤ (x₀ - a) * L j := wm_le hx₀.1.le wL (fun t ht => hp t (sL ht))
+    (by fun_prop) (fun t ht => by linarith [ht.2]) (fun t ht => by linarith [ht.1])
+  have R2 : ∀ j, R (j + 1) ^ 2 ≤ R j * R (j + 2) := fun j => wm_sq hx₀.2.le wR
+    (fun t ht => hp t (sR ht)) (by fun_prop) (fun t ht => by linarith [ht.1]) j (R0 j)
+  have L2 : ∀ j, L (j + 1) ^ 2 ≤ L j * L (j + 2) := fun j => wm_sq hx₀.1.le wL
+    (fun t ht => hp t (sL ht)) (by fun_prop) (fun t ht => by linarith [ht.2]) j (L0 j)
+  -- the coefficients at `x₀`
+  have hN : ∀ j, wm w (fun t => x₀ - t) a b j = L j + (-1) ^ j * R j := fun j => by
+    have i := wm_int hab.le hw (g := fun t => x₀ - t) (by fun_prop) j
+    rw [wm, ← integral_add_adjacent_intervals (b := x₀)
+      (wm_int hx₀.1.le wL (g := fun t => x₀ - t) (by fun_prop) j)
+      (wm_int hx₀.2.le wR (g := fun t => x₀ - t) (by fun_prop) j), hL, hR, wm, wm,
+      ← integral_const_mul]
+    congr 2; ext t
+    rw [show x₀ - t = -1 * (t - x₀) by ring, mul_pow]; ring
+  have hsum : F.comp (X + C x₀) = ∑ m ∈ range (r + 1),
+      C (r.choose m * wm w (fun t => x₀ - t) a b (r - m)) * X ^ m := by
+    apply Polynomial.funext
+    intro y
+    rw [eval_comp, hF, eval_finsetSum]
+    have e1 : ∫ t in a..b, w t * ((X + C x₀).eval y - t) ^ r
+        = ∫ t in a..b, ∑ m ∈ range (r + 1), r.choose m * y ^ m * (w t * (x₀ - t) ^ (r - m)) := by
+      refine integral_congr fun t _ => ?_
+      simp only [eval_add, eval_X, eval_C]
+      rw [show y + x₀ - t = y + (x₀ - t) by ring, add_pow, mul_sum]
+      exact sum_congr rfl fun k _ => by ring
+    rw [e1, integral_finsetSum fun k _ =>
+      (wm_int hab.le hw (g := fun t => x₀ - t) (by fun_prop) (r - k)).const_mul _]
+    refine sum_congr rfl fun k _ => ?_
+    rw [integral_const_mul]
+    simp [wm]; ring
+  have hcoef : ∀ m ≤ r, (F.comp (X + C x₀)).coeff m
+      = r.choose m * wm w (fun t => x₀ - t) a b (r - m) := fun m hm => by
+    rw [hsum, finsetSum_coeff, sum_eq_single m]
+    · rw [coeff_C_mul, coeff_X_pow, if_pos rfl, mul_one]
+    · intro k _ hk; rw [coeff_C_mul, coeff_X_pow, if_neg hk.symm, mul_zero]
+    · intro h; exact absurd (Finset.mem_range.2 (by omega)) h
+  set G := F.comp (X + C x₀) with hG
+  obtain ⟨n, hn⟩ : ∃ n, r = n + 3 := ⟨r - 3, by omega⟩
+  have hev : Even n := by
+    rw [hn] at hr; by_contra h; rw [Nat.not_even_iff_odd] at h
+    exact absurd (h.add_odd (by decide : Odd 3)) (Nat.not_even_iff_odd.2 hr)
+  have s0 : (-1 : ℝ) ^ n = 1 := hev.neg_one_pow
+  have G0 : G.coeff 0 = 0 := by rw [coeff_zero_eq_eval_zero, hG, eval_comp]; simpa using h0
+  have hLR : L (n + 3) = R (n + 3) := by
+    have := hcoef 0 (by omega)
+    rw [G0, hN, hn] at this
+    simp [pow_succ, s0] at this
+    linarith
+  have G1 : G.coeff 1 = r * (L (n + 2) + R (n + 2)) := by
+    rw [hcoef 1 (by omega), hN, show r - 1 = n + 2 by omega]
+    simp [pow_succ, s0]
+  have ch2 : (r.choose 2 : ℝ) * 2 = r * (r - 1) := by
+    have := Nat.choose_succ_right_eq r 1
+    rw [Nat.choose_one_right] at this
+    have h1 : ((r - 1 : ℕ) : ℝ) = r - 1 := by rw [Nat.cast_sub (by omega)]; simp
+    rw [← h1]; exact_mod_cast this
+  have ch3 : (r.choose 3 : ℝ) * 3 = r.choose 2 * (r - 2) := by
+    have := Nat.choose_succ_right_eq r 2
+    have h1 : ((r - 2 : ℕ) : ℝ) = r - 2 := by rw [Nat.cast_sub (by omega)]; simp
+    rw [← h1]; exact_mod_cast this
+  have G2 : G.coeff 2 = -(r * (r - 1) / 2 * (R (n + 1) - L (n + 1))) := by
+    rw [hcoef 2 (by omega), hN, show r - 2 = n + 1 by omega]
+    simp only [pow_succ, s0]
+    linear_combination (L (n + 1) - R (n + 1)) / 2 * ch2
+  have G3 : G.coeff 3 = r * (r - 1) * (r - 2) / 6 * (R n + L n) := by
+    rw [hcoef 3 (by omega), hN, show r - 3 = n by omega, s0]
+    linear_combination (L n + R n) / 3 * ch3 + (L n + R n) * (r - 2) / 6 * ch2
+  -- divide by `X`
+  have hX : G = X * G.divX := by
+    conv_lhs => rw [← X_mul_divX_add G, G0, C_0, add_zero]
+  have hGd : G.natDegree = r := by rw [hG, natDegree_comp, natDegree_X_add_C, mul_one, hd]
+  have T := R0 (n + 3)
+  obtain ⟨z, hz, hi, h1, h2⟩ := core (r := r) (Q := G.divX) (by rcases hr with ⟨k, hk⟩; omega)
+    (by rw [natDegree_divX_eq_natDegree_tsub_one, hGd]; omega)
+    (A := R (n + 3)) (u := L (n + 2) / R (n + 3)) (v := R (n + 2) / R (n + 3))
+    (p := R (n + 1) / R (n + 3)) (q := L (n + 1) / R (n + 3)) (R := R n / R (n + 3))
+    (S := L n / R (n + 3)) (α := x₀ - a) (β := b - x₀) T.ne'
+    { hu := div_pos (L0 _) T
+      hv := div_pos (R0 _) T
+      hp := by
+        rw [div_pow, div_le_div_iff₀ (by positivity) T]
+        have := R2 (n + 1); nlinarith
+      hq := by
+        rw [div_pow, div_le_div_iff₀ (by positivity) T]
+        have := L2 (n + 1); rw [hLR] at this; nlinarith
+      hR := by
+        rw [div_pow, div_mul_div_comm, ← pow_two]
+        have := R2 n; gcongr; linarith
+      hS := by
+        rw [div_pow, div_mul_div_comm, ← pow_two]
+        have := L2 n; gcongr; linarith }
+    (by linarith [hx₀.1]) (by linarith [hx₀.2])
+    (by rw [← mul_div_assoc, le_div_iff₀ T, one_mul, ← hLR]; exact L1 _)
+    (by rw [← mul_div_assoc, le_div_iff₀ T, one_mul]; exact R1 _)
+    (by rw [coeff_divX, G1]; field_simp)
+    (by rw [coeff_divX, G2]; field_simp)
+    (by rw [coeff_divX, G3]; field_simp)
+    (fun x hx => by
+      have h3 : G.eval x = 0 := by rw [hX, eval_mul, hx, mul_zero]
+      rw [hG, eval_comp] at h3
+      have h4 : x = 0 := by
+        have := (hroot _).1 h3
+        simpa using this
+      rw [h4, ← coeff_zero_eq_eval_zero, coeff_divX, G1] at hx
+      have : 0 < (r : ℝ) * (L (n + 2) + R (n + 2)) :=
+        mul_pos (by exact_mod_cast (by omega : 0 < r)) (add_pos (L0 _) (R0 _))
+      exact this.ne' hx)
+  refine ⟨z + x₀, ?_, by simpa using hi, by simp; linarith, by simp; linarith⟩
+  have h3 : aeval z G = 0 := by rw [hX, map_mul, hz, mul_zero]
+  simpa [hG, aeval_comp] using h3
+
+/-- **Conjecture 1 holds for every odd `r ≥ 5`.** If `f^(r+1)` has no zero on `[a, b]`, then
+`P_b - P_a` has exactly one real root, it lies in `(a, b)`, and at least one pair of conjugate
+nonreal roots `z`, `conj z` has its real part strictly between `a` and `b`. -/
+theorem conjecture1_odd (hr : Odd r) (h5 : 5 ≤ r) (ha : 0 < a) (hab : a < b)
+    (hf : ContDiffOn ℝ (r + 1) f (Ioi 0)) (h0 : ∀ t ∈ Icc a b, iteratedDeriv (r + 1) f t ≠ 0) :
+    (∃ x₀, a < x₀ ∧ x₀ < b ∧ ∀ x : ℝ, (D f r a b).eval x = 0 ↔ x = x₀) ∧
+    ∃ z : ℂ, aeval z (D f r a b) = 0 ∧ aeval (starRingEnd ℂ z) (D f r a b) = 0 ∧
+      z.im ≠ 0 ∧ a < z.re ∧ z.re < b := by
+  have hI : Icc a b ⊆ Ioi 0 := fun t ht => ha.trans_le ht.1
+  have hc := (continuousOn_iter isOpen_Ioi hf).mono hI
+  obtain ⟨σ, hσ, hp⟩ : ∃ σ : ℝ, σ ≠ 0 ∧
+      ∀ t ∈ Icc a b, 0 < σ * (iteratedDeriv (r + 1) f t / r !) := by
+    rcases sign_const hc h0 with h | h
+    · exact ⟨1, one_ne_zero, fun t ht => by rw [one_mul]; exact div_pos (h t ht) (by positivity)⟩
+    · refine ⟨-1, by norm_num, fun t ht => ?_⟩
+      have := div_pos (neg_pos.2 (h t ht)) (show (0 : ℝ) < (r ! : ℝ) by positivity)
+      rw [neg_div] at this; linarith
+  have hw : ContinuousOn (fun t => σ * (iteratedDeriv (r + 1) f t / r !)) (Icc a b) :=
+    continuousOn_const.mul (hc.div_const _)
+  have hcr : (D f r a b).coeff r ≠ 0 := fun h => by
+    have h1 : 0 < ∫ t in a..b, σ * (iteratedDeriv (r + 1) f t / r !) :=
+      integral_pos hab hw (fun t ht => (hp t (Ioc_subset_Icc_self ht)).le)
+        ⟨a, by simp [hab.le], hp a (by simp [hab.le])⟩
+    rw [integral_const_mul, ← coeff_D isOpen_Ioi hf hab.le hI, h, mul_zero] at h1
+    exact lt_irrefl _ h1
+  have hdeg : (D f r a b).natDegree = r := le_antisymm natDegree_D_le (le_natDegree_of_ne_zero hcr)
+  obtain ⟨⟨x₀, h1, h2, h3⟩, z, hz, hi, h4, h5⟩ := odd_core hab hw hp hr h5
+    (F := C σ * D f r a b) (by rw [natDegree_C_mul hσ, hdeg]) (fun x => by
+      rw [eval_mul, eval_C, eval_D isOpen_Ioi hf hab.le hI, ← integral_const_mul]
+      simp only [mul_assoc])
+  have hz' : aeval z (D f r a b) = 0 := by simpa [hσ] using hz
+  exact ⟨⟨x₀, h1, h2, fun x => by rw [← h3 x, eval_mul, eval_C, mul_eq_zero, or_iff_right hσ]⟩,
+    z, hz', by rw [aeval_conj, hz', map_zero], hi, h4, h5⟩
+
+/-- **Conjecture 1** for every order `r ≥ 2` except `r = 3`. The conjecture was made for `r > 3`. -/
+theorem conjecture1 (hr : 2 ≤ r) (hr3 : r ≠ 3) (ha : 0 < a) (hab : a < b)
+    (hf : ContDiffOn ℝ (r + 1) f (Ioi 0)) (h0 : ∀ t ∈ Icc a b, iteratedDeriv (r + 1) f t ≠ 0) :
+    ∃ z : ℂ, aeval z (D f r a b) = 0 ∧ aeval (starRingEnd ℂ z) (D f r a b) = 0 ∧
+      z.im ≠ 0 ∧ a < z.re ∧ z.re < b := by
+  rcases Nat.even_or_odd r with h | h
+  · exact (conjecture1_even h (by omega) ha hab hf h0).2
+  · exact (conjecture1_odd h (by rcases h with ⟨k, hk⟩; omega) ha hab hf h0).2
+
+/-! ### `r = 3`: the example of the paper, `f(x) = x^(3/2)`, `a = 1`, `b = 36` -/
+
+lemma iter_rpow (k : ℕ) (x : ℝ) : iteratedDeriv k (fun x : ℝ => x ^ (3 / 2 : ℝ)) x
+    = (descPochhammer ℝ k).eval (3 / 2) * x ^ (3 / 2 - k : ℝ) := by
+  rw [iteratedDeriv_eq_iterate, Real.iter_deriv_rpow_const]
+
+lemma D_rpow : C (3456 / 5) * D (fun x : ℝ => x ^ (3 / 2 : ℝ)) 3 1 36
+    = (X - C 6) * (C 43 * X ^ 2 - C 66 * X + C 1548) := by
+  have h36 : ∀ y : ℝ, (36 : ℝ) ^ y = 6 ^ (2 * y) := fun y => by
+    rw [Real.rpow_mul (by norm_num)]; norm_num
+  have e0 : (36 : ℝ) ^ (3 / 2 : ℝ) = 216 := by
+    rw [h36, show (2 * (3 / 2) : ℝ) = ((3 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]; norm_num
+  have e1 : (36 : ℝ) ^ (3 / 2 - 1 : ℝ) = 6 := by
+    rw [h36, show (2 * (3 / 2 - 1) : ℝ) = 1 by norm_num, Real.rpow_one]
+  have e2 : (36 : ℝ) ^ (3 / 2 - 2 : ℝ) = 1 / 6 := by
+    rw [h36, show (2 * (3 / 2 - 2) : ℝ) = -1 by norm_num, Real.rpow_neg_one]; norm_num
+  have e3 : (36 : ℝ) ^ (3 / 2 - 3 : ℝ) = 1 / 216 := by
+    rw [h36, show (2 * (3 / 2 - 3) : ℝ) = -((3 : ℕ) : ℝ) by norm_num, Real.rpow_neg (by norm_num),
+      Real.rpow_natCast]; norm_num
+  apply Polynomial.funext
+  intro x
+  rw [eval_mul, eval_C, D, eval_sub, eval_P, eval_P]
+  simp only [sum_range_succ, range_zero, sum_empty, iter_rpow, Real.one_rpow]
+  simp only [descPochhammer_succ_right, descPochhammer_zero, Nat.cast_ofNat, Nat.cast_zero,
+    Nat.cast_one, sub_zero, e0, e1, e2, e3, Nat.factorial]
+  simp
+  ring
+
+/-- For `r = 3` the statement of Conjecture 1 is false (A. Horwitz): for `f(x) = x^(3/2)`,
+`a = 1`, `b = 36` every nonreal root of `P_b - P_a` has the real part `33/43 < 1`. -/
+theorem three_false :
+    ContDiffOn ℝ 4 (fun x : ℝ => x ^ (3 / 2 : ℝ)) (Ioi 0) ∧
+    (∀ t ∈ Icc (1 : ℝ) 36, iteratedDeriv 4 (fun x : ℝ => x ^ (3 / 2 : ℝ)) t ≠ 0) ∧
+    ∀ z : ℂ, aeval z (D (fun x : ℝ => x ^ (3 / 2 : ℝ)) 3 1 36) = 0 → z.im ≠ 0 → z.re = 33 / 43 := by
+  refine ⟨fun x hx => (Real.contDiffAt_rpow_const_of_ne (ne_of_gt hx)).contDiffWithinAt,
+    fun t ht => ?_, fun z hz hi => ?_⟩
+  · have ht0 : 0 < t := by linarith [ht.1]
+    rw [iter_rpow]
+    refine mul_ne_zero ?_ (Real.rpow_pos_of_pos ht0 _).ne'
+    simp only [descPochhammer_succ_right, descPochhammer_zero]
+    norm_num
+  · have h := congrArg (aeval z) D_rpow
+    rw [map_mul, hz, mul_zero] at h
+    simp only [map_mul, map_sub, map_add, map_pow, aeval_X, aeval_C, Complex.coe_algebraMap] at h
+    have h6 : z - ((6 : ℝ) : ℂ) ≠ 0 := fun h => hi (by simpa using congrArg Complex.im h)
+    have h2 := congrArg Complex.im ((mul_eq_zero.1 h.symm).resolve_left h6)
+    simp [pow_two] at h2
+    have h3 : 86 * z.re - 66 = 0 := by
+      apply mul_right_cancel₀ hi; linear_combination h2
+    linarith
+
+/-- **The full answer to Conjecture 1.** For `r ≥ 2` the statement of Conjecture 1 is true exactly
+if `r ≠ 3`. -/
+theorem conjecture1_iff (hr : 2 ≤ r) :
+    (∀ (f : ℝ → ℝ) (a b : ℝ), 0 < a → a < b → ContDiffOn ℝ (r + 1) f (Ioi 0) →
+      (∀ t ∈ Icc a b, iteratedDeriv (r + 1) f t ≠ 0) →
+      ∃ z : ℂ, aeval z (D f r a b) = 0 ∧ aeval (starRingEnd ℂ z) (D f r a b) = 0 ∧
+        z.im ≠ 0 ∧ a < z.re ∧ z.re < b) ↔ r ≠ 3 := by
+  constructor
+  · rintro h rfl
+    obtain ⟨h1, h2, h3⟩ := three_false
+    obtain ⟨z, hz, -, hi, h4, -⟩ := h _ 1 36 one_pos (by norm_num)
+      (h1.of_le (by norm_num)) h2
+    rw [h3 z hz hi] at h4
+    norm_num at h4
+  · intro h3 f a b ha hab hf h0
+    exact conjecture1 hr h3 ha hab hf h0
 
 /-! ## `r = 2, 3, 4`: all pairs, if `|f^(r+1)|` is log-concave -/
 
@@ -1041,6 +1709,10 @@ theorem example_12 : ∃ z : ℂ, aeval z (D (fun x => x ^ 12) 7 1 10) = 0 ∧
 end TaylorNonreal
 
 #print axioms TaylorNonreal.conjecture1_even
+#print axioms TaylorNonreal.conjecture1_odd
+#print axioms TaylorNonreal.conjecture1
+#print axioms TaylorNonreal.three_false
+#print axioms TaylorNonreal.conjecture1_iff
 #print axioms TaylorNonreal.log_concave_case
 #print axioms TaylorNonreal.conjecture2_le_four
 #print axioms TaylorNonreal.root_beyond

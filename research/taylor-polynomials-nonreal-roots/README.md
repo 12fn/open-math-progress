@@ -5,11 +5,11 @@
 - **Conjecture 1** says: at least one pair of nonreal meeting points has its real part between a and b. This is **true for every r > 3**. (It is also true for r = 2. For r = 3 it is false, and this was known.)
 - **Conjecture 2** says: for the powers xⁿ *every* pair has its real part between a and b. This is **true for r = 4 and false for every r ≥ 5**.
 
-So both questions have a complete answer. A counterexample to Conjecture 2: x¹² with r = 7, a = 1 and b = 10 has the pair 10.197 ± 5.880i.
+So both conjectures are decided for every order r. (For r ≥ 5 we do not know exactly for which n, a and b all pairs of xⁿ are inside.) A counterexample to Conjecture 2: x¹² with r = 7, a = 1 and b = 10 has the pair 10.197 ± 5.880i.
 
 ![The complex plane with the strip between real part 1 and real part 10. For x^12 and order 4 all four meeting points are in the strip. For order 7 five points are in the strip, and the pair 10.197 plus or minus 5.880 i is just to the right of it.](picture.svg)
 
-> **Status (24 December 2026):** all results are proved by hand ([PROOF.md](PROOF.md)). They are also proved in [Lean 4](lean/README.md), except Conjecture 1 for odd r ≥ 5 (and result 3 is there with b = 1; the decimals are not in Lean). Two other AI sessions refereed the parts on even r and on Conjecture 2, the first one an earlier version. The proof for odd r ≥ 5 was checked line by line by one other AI session; its text here is not yet refereed. No human expert has checked anything. We found no earlier proof in the places searched. More: [prior work](#prior-work), [checking](#checking).
+> **Status (24 December 2026):** all results are proved by hand ([PROOF.md](PROOF.md)) and in [Lean 4](lean/README.md) (result 3 there with b = 1; the decimals are not in Lean). Two other AI sessions refereed the parts on even r and on Conjecture 2, the first one an earlier version. A third one refereed the proof for odd r ≥ 5 and the Lean statements about it. No human expert has checked anything. We found no earlier proof in the places searched. More: [prior work](#prior-work), [checking](#checking).
 
 ## An example with numbers
 
@@ -51,7 +51,7 @@ Let 0 < a < b. Let P_c be the Taylor polynomial of order r of f at c. The conjec
 - **Conjecture 2, r ≤ 4.** The coefficients are moments of a log-concave weight. They satisfy inequalities that are just strong enough for the criterion of Routh and Hurwitz.
 - **Conjecture 2, r ≥ 5.** For very small a the polynomial is nearly 1 + ny + C(n, 2)y² + … + C(n, r)y^r, with x = b(1 + y). If all roots were on the left side, the odd part of this polynomial would have only real roots. Then Newton's inequality would hold for its last three coefficients. It does not.
 
-The [complete proofs](PROOF.md) take about four pages.
+The [complete proofs](PROOF.md) take about five pages.
 
 ## Prior work
 
@@ -67,14 +67,14 @@ The [complete proofs](PROOF.md) take about four pages.
 - **Known tools:** the criterion of Routh and Hurwitz, the theorem of Hermite and Biehler (we use one direction, with a proof), Newton's inequalities, and moments of log-concave weights. The zeros of the partial sums of the exponential series were studied by G. Szegő in 1924. That they are all in the left half plane only for small r may well be in the literature. We did not read a source for it, and the proof does not use one.
 
 **The search (24 December 2026).** We found no earlier proof or counterexample in the places searched:
-- zbMATH: for "Taylor polynomials nonreal roots" it shows only the source and a paper on another subject;
+- zbMATH: on this subject only the source and an older paper of A. Horwitz (*Means and Taylor polynomials*, 1990);
 - DataCite, web searches, and public lists of recent proofs by other AI-assisted projects: nothing on the conjectures. We searched again for odd r.
 
 **Not read, and it could matter:** the preprint versions, which may word the conjectures differently; papers that cite the source (we did not use a citation index); the literature on zeros of truncated binomial and exponential series. Crossref did not answer. arXiv and GitHub were not searched.
 
 ## Checking
 
-One AI session found the proof for even r and the counterexamples for r = 5 to 11. A second AI session refereed this and added the cases r = 4 and r ≥ 5. A third one proved every step again, replaced a limit argument by explicit degrees n, extended the case r ≤ 4 to log-concave weights, and wrote the Lean proof and the first form of this page. A fourth one refereed that page, its proofs and the Lean statements. A fifth one found the proof for odd r ≥ 5. The session that directs this work checked it line by line. A last one proved it again step by step and added it to this page. The new text has not been refereed yet. There has been no peer review.
+One AI session found the proof for even r and the counterexamples for r = 5 to 11. A second AI session refereed this and added the cases r = 4 and r ≥ 5. A third one proved every step again, replaced a limit argument by explicit degrees n, extended the case r ≤ 4 to log-concave weights, and wrote the Lean proof and the first form of this page. A fourth one refereed that page, its proofs and the Lean statements. A fifth one found the proof for odd r ≥ 5. The session that directs this work checked it line by line. Another one proved it again step by step and added it to this page and to the Lean file. A last one refereed this proof, the new text and the new Lean statements. There has been no peer review.
 
 ```sh
 sh check.sh        # a few seconds, needs Python 3.9
