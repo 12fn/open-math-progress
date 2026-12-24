@@ -72,14 +72,14 @@ We computed E₂ exactly for all trees with up to 16 vertices. The programs do n
 
 For up to four vertices the path is the only tree with the smallest value. From n = 6 on, the best tree is unique in this table. A *comb* is a path with one leaf attached to each of its vertices. "Two forks" is the tree in which two centres, three steps apart, have two more legs each: 2, 2 and 1, 2.
 
-**Does the gain grow with n?** We do not know, but the computations suggest that it does not. For the path, E₂ per vertex tends to 1 − e⁻² = 0.8647. The comb loses its advantage: it is above the path at 28 vertices, and per vertex it tends to about 0.8671. A long path with two legs of length 2 at both ends stays about 0.0230 below the path. We also tried some 4,500 periodic trees with floating-point numbers. None was below 1 − e⁻² per vertex. So the path may still be the best tree up to a bounded difference. This is an open question and not a result.
+**Does the gain grow with n?** No. The [second page](../greedy-colouring-trees-all-orders/README.md) proves, with a computer for one part, that no tree is below the path by more than 0.0604. The computations here had suggested it. For the path, E₂ per vertex tends to 1 − e⁻² = 0.8647. The comb loses its advantage: it is above the path at 28 vertices, and per vertex it tends to about 0.8671. A long path with two legs of length 2 at both ends stays about 0.0230 below the path. We also tried some 4,500 periodic trees with floating-point numbers. None was below 1 − e⁻² per vertex.
 
 ## What is known and what is added
 
 - **From the paper:** the question, and the theorem that the path has the smallest expected *first* class. This theorem stands. The method with arrival times is also in the paper and in older work that it cites.
 - **A second statement of the same section.** The authors also expected that the expected size of the first class can only grow under a certain change of the tree, called KC-transformation. This was answered by Xavier Cortés on 12 December 2026: it can also shrink, and the smallest examples have nine vertices ([doi:10.5281/zenodo.25134953](https://doi.org/10.5281/zenodo.25134953)). The same paper has a sharp lower bound for the first class. We claim nothing here about the first class.
 - **Not found elsewhere:** the answer for the first two classes, the formula for D(n), and the table.
-- **Not answered:** which tree is the best for each n, whether the gain stays bounded, and whether some trees have a value per vertex below 1 − e⁻².
+- **Not answered:** which tree is the best for each n. The [second page](../greedy-colouring-trees-all-orders/README.md) shows that the gain stays bounded, and that in the long run no trees have a value per vertex below 1 − e⁻².
 
 This is a small answer to a side question of a paper with other main results.
 

@@ -1,0 +1,117 @@
+picture.svg agrees
+== 1 constants
+t in (t_0,1): smallest slack 0.056321
+cells 0..183: 4070 inequalities, 0 not proved, smallest accepted lower bounds of slack C 2.8e-08 D 0.000475 E 7.27e-07
+== 2 pair rules
+E agrees with the text: yes ; 284 cells
+P 0..8176 of 8176: wrong form 0, margin below 0.000200: 0; smallest margin found 0.000201 ((((()))) (((())))); evaluations 9592, rules with >20: 35
+== 3 root rules
+E agrees with the text: yes ; 284 cells
+R 0..660 of 660: wrong form 0, margin below 0.000200: 0; smallest margin found 0.000241 ((()()()(())(())) -); evaluations 1245, rules with >20: 10
+== 4 thresholds
+open pairs 80, types 23, open pair of two longest arms: no
+ 0 ()                                 open with 0 1 9 10 11 13 14 15 16 17 18 19 20 22
+ 1 (())                               open with 0 1 2 3 4 5 6 7 8 9 10 13 14 16 17 18 22
+ 2 ((()))                             open with 1
+ 3 (((())))                           open with 1
+ 4 ((((()))))                         open with 1
+ 5 (((((())))))                       open with 1
+ 6 ((((((()))))))                     open with 1
+ 7 (((((((())))))))                   open with 1
+ 8 (()())                             open with 1 17
+ 9 (()(()))                           open with 0 1 9 10 11 12 13 14 15 16 17 22
+10 (((()(()))))                       open with 0 1 9 22
+11 ((())(()))                         open with 0 9 11 14 15 16 17
+12 (((())(())))                       open with 9 14
+13 (()()(()))                         open with 0 1 9 13 14 15 16 17 22
+14 (()(())(()))                       open with 0 1 9 11 12 13 14 15 16 17 18 19 22
+15 ((())(())(()))                     open with 0 9 11 13 14 15 16 20
+16 (()(())(())(()))                   open with 0 1 9 11 13 14 15 16 17 18 19 20
+17 (()()(())(()))                     open with 0 1 8 9 11 13 14 16 17 18 22
+18 (()()(())(())(()))                 open with 0 1 14 16 17 18 19 21
+19 (()(())(())(())(()))               open with 0 14 16 18 19 21
+20 ((())(())(())(()))                 open with 0 15 16 20
+21 (()()(())(())(())(()))             open with 18 19 21
+22 (()(()(())))                       open with 0 1 9 10 13 14 17 22
+many leaves: margin for >=11 leaves 0.04306
+sets Sigma: 195, largest n(Sigma) 16, smallest accepted margin 0.000201
+finite list: 189279 multisets (and 15 members of E left out)
+== 5 finite list, own thresholds
+open pairs 80, types 23, open pair of two longest arms: no
+multisets 0..100000000: 189279 tested, deletion rule 189095 (first pass 188463, optimised 632), root rule of the certificate 184, not covered 0; smallest accepted deletion margin 0.000202
+== 6 finite list, thresholds of check.py
+open pairs 80, types 23, open pair of two longest arms: no
+multisets 0..100000000: 373141 tested, deletion rule 372957 (first pass 372325, optimised 632), root rule of the certificate 184, not covered 0; smallest accepted deletion margin 0.000202
+== 7 long arms, base trees
+E closed: yes
+()                         lengths 7,8: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000050 for all j<=30 (worst j=9, q=188/1024; first seven 0.0000050)
+(()())                     lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000045 for all j<=30 (worst j=8, q=210/1024; first seven 0.0000045)
+(()(()))                   lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000042 for all j<=30 (worst j=8, q=214/1024; first seven 0.0000042)
+((())(()))                 lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000038 for all j<=30 (worst j=8, q=220/1024; first seven 0.0000038)
+(()()(()))                 lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000070 for all j<=30 (worst j=8, q=216/1024; first seven 0.0000070)
+(()(())(()))               lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000069 for all j<=30 (worst j=8, q=218/1024; first seven 0.0000069)
+((())(())(()))             lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000065 for all j<=30 (worst j=8, q=220/1024; first seven 0.0000065)
+(()(())(())(()))           lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000090 for all j<=30 (worst j=8, q=220/1024; first seven 0.0000090)
+(()()(())(()))             lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000095 for all j<=30 (worst j=8, q=220/1024; first seven 0.0000095)
+(()()(())(())(()))         lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000114 for all j<=30 (worst j=8, q=222/1024; first seven 0.0000114)
+(()(())(())(())(()))       lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000109 for all j<=30 (worst j=8, q=222/1024; first seven 0.0000109)
+((())(())(())(()))         lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000091 for all j<=30 (worst j=8, q=222/1024; first seven 0.0000091)
+(()()(())(())(())(()))     lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000122 for all j<=30 (worst j=8, q=222/1024; first seven 0.0000122)
+(()(()(())))               lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000037 for all j<=30 (worst j=8, q=214/1024; first seven 0.0000037)
+((())(((()(())))))         lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000037 for all j<=30 (worst j=8, q=218/1024; first seven 0.0000037)
+(()(((()(())))))           lengths 6,7: f(T_j) >= q f(T_i)+(1-q) f(T_i+1) - 0.0000041 for all j<=30 (worst j=8, q=212/1024; first seven 0.0000041)
+largest error, one long arm: 0.0000122 (first seven: 0.0000122); twice: 0.0000244 < 0.0002: yes
+largest change of f and of the functions between j=14 and j=30 (midpoints, not rigorous): 2.22e-08 ; text expression without penalties, first seven: 0.000229
+f(p_2)-v0 in [0.000325534,0.000325534]
+min f(p_j)-v0, 3<=j<=30: 0.020996
+spider 1,2,2 rooted as (((()(())))): f-v0 in [-2e-12,2e-12]
+spider 1,2,2 rooted as (((())(()))): f-v0 in [-1.8e-12,1.9e-12]
+other trees (j,e), 1<=j<=30: min f-v0 = 0.007427
+PARTS 4,5 OK
+== 8 self test (not part of the proof)
+points: smallest (pointwise minimum - rigorous bound) 0.000274, largest 0.026942, below 0: 0 of 40
+trees: 800 tests, smallest f(T)-sum p f(T')-margin 0.003187
+Prop. 5, largest I/bound: c+2 0.942 c+3 0.953 c+5 0.939 c+8 0.946 c+14 0.952 c-2 0.418 c-3 0.417 c-5 0.509 c-8 0.576 c-14 0.612 d+1 0.696 d+2 0.701 d-1 0.175 d-2 0.190 e+1 0.957 e+2 0.955 e+4 0.959 e+7 0.959 e-1 0.606 e-2 0.644 e-4 0.660 e-7 0.699
+ALL PARTS PROVED
+== check.py (second check, double precision)
+[    1 s] part 0: self-test: no bound is smaller than the plain value; plain margin minus margin of the program: 0.000236 to 0.055526
+[    2 s] part 1: constants verified on 183 cells for 22 functions; exponent for small t 2.3201, smallest exponent 1.9607
+[    8 s] part 2: 8176 pair rules, smallest margin 0.000473; open pairs 80
+[    8 s] part 3: at least 11 leaves: margin >= 0.00708
+[    9 s]          195 support sets, thresholds 6 to 18 , smallest margin 0.00051
+[  226 s]          660 root rules with weights, smallest margin 0.000244; 372481 deletion rules, smallest accepted margin 0.000385; skipped (short): 0
+[  227 s] part 4: long threads: largest error 6.749e-05 for the next seven lengths, at most 1.1e-07 more for all others; twice the sum with the reserve: 1.752e-04
+[  227 s] part 5: path+exceptional tree: smallest f-v0: [('-0.000000', 2, '[p1 p2]'), ('0.000000', 1, '[p2 p2]'), ('0.007427', 1, '[p2 p2 p2]'), ('0.007427', 2, '[p1 p2 p2]'), ('0.012932', 2, '[[p1 p2] p1]')]
+[  227 s]         paths: f-v0 is 0.000326 for n=2 and at least 0.020996 for n=3..15
+[  227 s] errors: largest bound of a function at distance 0.06: 5.8e+04; total error of a margin <= 3.8e-06 (reserve 2.0e-05); of kappa in the first cell <= 3.7e-05 (reserve 1.0e-04)
+[  227 s] ALL PARTS OK
+== plants.py (planted errors)
+ok   nothing changed -> accepted
+ok   all penalties of the rules halved -> refused: self-test: margins -0.040437
+ok   penalties of the uniform estimates halved -> refused: self-test: sign of D_Y
+ok   uniform estimates: sign error of an earlier version for D_Y -> refused: self-test: sign of D_Y
+ok   uniform estimates: loss at the parent left out -> refused: self-test: uniform estimate, a term is missing
+ok   uniform estimates: loss at the root left out -> refused: self-test: uniform estimate, a term is missing
+ok   uniform estimates: loss of the other arms left out -> refused: self-test: uniform estimate, a term is missing
+ok   uniform estimates: loss of the other arms halved -> refused: self-test: uniform estimate (0.14242987790899816, 0.043539541853447404, 0.0418027092466011
+ok   table of the penalties 5 % too small -> refused: the table thresholds.txt
+ok   table in the first cell halved -> refused: self-test: table, first cell
+ok   Psi 5 % too small -> refused: self-test: Psi 2.125552 2.235205
+ok   long threads: error halved -> refused: self-test: long threads
+ok   sign of I_B in the integrand of min(tau1,tau2) -> refused: self-test: margins far too small
+ok   sign of I_B in I_A -> refused: self-test: Q by all orders
+ok   constant c+_3 lowered by 1 % -> refused: start values
+ok   one unit of 2^-20 added to a weight -> refused: form of the rule p1 2[p1 p1 p2 p2]
+ok   weight 0.19 moved in 40 pair rules -> refused: pair p1 p3 -0.017484
+ok   one pair rule removed -> refused: the table thresholds.txt
+ALL PLANTED ERRORS FOUND
+== verify2.py
+Q(1,2,2)*24 = 13.0
+1. differential inequalities at 3000 random points: smallest reserve/(1+c) = 5.74e-06 time 4
+2. rules evaluated: 8836 of 8836; below 0.0002: 0; smallest margin 0.000913 for ('()', '((((())(()))))') time 26
+3. arms 128 pairs 8256 open pairs 80 types 23
+   random root multisets with the deletion rule: 2436 , with more than 17 arms: 514 , below 0.0002: 0 , smallest 0.00051 ((((())())())(((())())())(((())())())(((())())())(())(())) time 126
+== test_rules.py
+Q(1,2,2) = 13/24  value - (6/e^2-13/24) = 0.0e+00
+tests 4726 smallest difference 0.002461 (('pair', '(()(())(()))', '((())(((()(())))))'), [2, 1, 2, 1])  five smallest ['0.00246', '0.00256', '0.00256', '0.00277', '0.00289']
+CHECKS PASS

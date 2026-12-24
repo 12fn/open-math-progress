@@ -1,0 +1,33 @@
+The 14 finite cases of PROOF.md:
+5 6 6 ; 7 : none, PROOF OK 3870 steps, 512 kB
+5 6 7 ; 8 : none, PROOF OK 4955 steps, 644 kB
+5 6 8 ; 9 : none, PROOF OK 7851 steps, 1057 kB
+5 6 9 ; 10 : none, PROOF OK 8719 steps, 1273 kB
+5 6 10 ; 11 : none, PROOF OK 20180 steps, 2866 kB
+4 7 7 ; 8 : none, PROOF OK 17640 steps, 2460 kB
+4 7 8 ; 9 : none, PROOF OK 18289 steps, 2672 kB
+4 7 9 ; 10 : none, PROOF OK 36219 steps, 5549 kB
+4 7 10 ; 11 : none, PROOF OK 41053 steps, 6365 kB
+3 8 8 ; 9 : none, PROOF OK 123146 steps, 21054 kB
+3 8 9 ; 10 : none, PROOF OK 101732 steps, 16336 kB
+3 8 10 ; 11 : none, PROOF OK 122809 steps, 20233 kB
+5 7 7 ; 10 : none, PROOF OK 100504 steps, 19456 kB
+6 6 7 ; 10 : none, PROOF OK 146025 steps, 30969 kB
+last proof without its last line: REJECTED: no empty clause 146024
+last proof with hints removed: REJECTED: no contradiction 5846
+Controls, one point more (must be satisfiable):
+5 6 6 ; 8 : s SATISFIABLE
+4 7 7 ; 9 : s SATISFIABLE
+3 8 8 ; 10 : s SATISFIABLE
+5 7 7 ; 11 : s SATISFIABLE
+6 6 7 ; 11 : s SATISFIABLE
+Cases that the proof by hand covers:
+6 6 6 ; 8 : none, PROOF OK 18117 steps, 2645 kB
+3 9 9 ; 11 : none, PROOF OK 470852 steps, 100829 kB
+4 8 8 ; 10 : none, PROOF OK 113093 steps, 19940 kB
+5 7 8 ; 11 : none, PROOF OK 140582 steps, 30952 kB
+6 6 8 ; 11 : none, PROOF OK 179538 steps, 39084 kB
+6 7 7 ; 11 : none, PROOF OK 512302 steps, 143199 kB
+5 8 8 ; 12 : none, PROOF OK 569519 steps, 159117 kB
+7 7 7 ; 12 : none, PROOF OK 1943795 steps, 698602 kB
+FULL RUN DONE

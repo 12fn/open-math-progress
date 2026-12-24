@@ -1,0 +1,7 @@
+n = 2: 1 labelled s-maximal graphs, 0 without a good vertex, 0 of them complements of the n-cycle
+n = 3: 4 labelled s-maximal graphs, 0 without a good vertex, 0 of them complements of the n-cycle
+n = 4: 10 labelled s-maximal graphs, 0 without a good vertex, 0 of them complements of the n-cycle
+n = 5: 166 labelled s-maximal graphs, 0 without a good vertex, 0 of them complements of the n-cycle
+n = 6: 1393 labelled s-maximal graphs, 0 without a good vertex, 0 of them complements of the n-cycle
+n = 7: 99516 labelled s-maximal graphs, 360 without a good vertex, 360 of them complements of the n-cycle
+n = 8: 3026104 labelled s-maximal graphs, 0 without a good vertex, 0 of them complements of the n-cycle

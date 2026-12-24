@@ -1,0 +1,3 @@
+'EdgeDomatic.exists_choose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeDomatic.choose_dvd_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EdgeDomatic.exists_iff_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,3 @@
+'SwitchingMaximal.orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchingMaximal.seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SwitchingMaximal.many_deletions' depends on axioms: [propext, Classical.choice, Quot.sound]

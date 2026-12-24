@@ -1,0 +1,36 @@
+1. Seven people, by the definition itself
+   friendships: 14  most after any switching: 14
+   without any one person: 10 friendships, most after a switching: 11, for each of the 7 persons
+2. All labelled graphs with 2 to 6 vertices (7 and 8: exhaustive.cpp)
+   n = 2: 1 s-maximal graphs, 0 without a good vertex
+   n = 3: 4 s-maximal graphs, 0 without a good vertex
+   n = 4: 10 s-maximal graphs, 0 without a good vertex
+   n = 5: 166 s-maximal graphs, 0 without a good vertex
+   n = 6: 1393 s-maximal graphs, 0 without a good vertex
+3. The examples with n vertices, by all sets
+   n = 7: s-maximal, and no vertex can be deleted
+   n = 9: s-maximal, and no vertex can be deleted
+   n = 11: s-maximal, and no vertex can be deleted
+   n = 13: s-maximal, and no vertex can be deleted
+   n = 14: s-maximal, and no vertex can be deleted
+   n = 15: s-maximal, and no vertex can be deleted
+   n = 16: s-maximal, and no vertex can be deleted
+   n = 18: s-maximal, and no vertex can be deleted
+4. The conditions on the base graph, for all sets A (these give all larger n)
+   7 vertices: least S(A) for |L(A)| = 0, 1, 2, ...: [0, 0, 2, 8]
+   14 vertices: least S(A) for |L(A)| = 0, 1, 2, ...: [0, 1, 0, 5, 12, 21, 28]
+5. The formula for S with m pairs against the direct count
+   n = 11: equal for all 2048 sets
+   n = 18: equal for all 262144 sets
+6. Deleting several vertices
+   7 vertices, 1 deleted: 0 s-maximal graphs remain
+   7 vertices, 2 deleted: 14 s-maximal graphs remain
+   classes of at most 1 vertices, not all equal: at most 5 of 7 vertices can remain
+   classes of at most 2 vertices, not all equal: at most 11 of 14 vertices can remain
+   classes of at most 3 vertices, not all equal: at most 17 of 21 vertices can remain
+   classes of at most 4 vertices, not all equal: at most 22 of 28 vertices can remain
+   classes of at most 5 vertices, not all equal: at most 28 of 35 vertices can remain
+   classes of at most 6 vertices, not all equal: at most 34 of 42 vertices can remain
+7. Planted errors
+   5 false statements are recognised as false
+ALL CHECKS PASS
