@@ -1,12 +1,12 @@
 # Proofs
 
-> **Checking status (24 December 2026): AI-generated, read by one AI referee, no human review.** Sections 1 to 6 were written by an AI agent (Claude) and read by one fresh AI referee (Claude), who found no wrong step and asked for corrections of wording and scope. These are in. Sections 7 to 9 were written by that referee. One other AI session checked 7 and 8 by hand and 9 by an exact program and by reading. The AI session that built this page read 7 to 9 once more and wrote its own programs for them; it closed one small gap in section 8, marked there. That paragraph has been read by no referee. Sections 10 and 11 were added later: written by another AI session, read by a second fresh AI referee, who found no wrong step and asked for corrections of wording and scope and one missing sentence. These are in. Section 10.10 and one paragraph of section 11, both marked, have been read by no referee. Nothing here is proved in Lean.
+> **Checking status (24 December 2026): AI-generated, read by one AI referee, no human review.** Sections 1 to 6 were written by an AI agent (Claude) and read by one fresh AI referee (Claude), who found no wrong step and asked for corrections of wording and scope. These are in. Sections 7 to 9 were written by that referee. One other AI session checked 7 and 8 by hand and 9 by an exact program and by reading. The AI session that built this page read 7 to 9 once more and wrote its own programs for them; it closed one small gap in section 8, marked there. That paragraph has been read by no referee. Sections 10 and 11 were added later: written by another AI session, read by a second fresh AI referee, who found no wrong step and asked for corrections of wording and scope and one missing sentence. These are in. Section 10.10 and one paragraph of section 11, both marked, have been read by no referee. Sections 12 to 16 were added later still: written by another AI session, read by a third fresh AI referee, who found no wrong step and asked for corrections of wording and two extra asserts. These are in. Three additions in sections 14 and 16 come from that referee and were read by one other AI session only; they are marked. A closing remark in section 16 has been read by no referee. Nothing here is proved in Lean.
 
 "Centre" and "server" are the words of the literature for the "station" and "machine" of [README.md](README.md). Programs named below are in [checks/](checks/).
 
-**Contents.** [0 Model](#0-model-rule-credits) · [1 Comparison lemma](#1-comparison-lemma) · [2 Theorem A, when greedy can fail](#2-theorem-a-exactly-when-greedy-can-fail) · [3 Theorem B, many jobs](#3-theorem-b-greedy-is-right-for-large-n-when-workloads-and-c-are-fixed) · [4 Theorem C, prices](#4-theorem-c-a-price-per-server-and-stopping-when-the-profit-no-longer-rises) · [5 Theorem D, the loss](#5-theorem-d-the-loss-comes-arbitrarily-close-to-119-or-exceeds-it) · [6 Theorem E, averaged model](#6-theorem-e-at-least-half-in-the-averaged-model-only) · [7 Two centres](#7-two-centres-throughput-is-concave-in-each-server-number-and-supermodular) · [8 Theorem F, equal workloads](#8-theorem-f-equal-workloads) · [9 Proposition G](#9-proposition-g-three-centres-and-seven-servers-greedy-fails-for-every-large-n) · [10 Theorem H, at least half in the closed network](#10-theorem-h-at-least-half-in-the-closed-network) · [11 Theorem I, closed against open](#11-theorem-i-closed-against-open-and-a-changed-rule)
+**Contents.** [0 Model](#0-model-rule-credits) · [1 Comparison lemma](#1-comparison-lemma) · [2 Theorem A, when greedy can fail](#2-theorem-a-exactly-when-greedy-can-fail) · [3 Theorem B, many jobs](#3-theorem-b-greedy-is-right-for-large-n-when-workloads-and-c-are-fixed) · [4 Theorem C, prices](#4-theorem-c-a-price-per-server-and-stopping-when-the-profit-no-longer-rises) · [5 Theorem D, the loss](#5-theorem-d-the-loss-comes-arbitrarily-close-to-119-or-exceeds-it) · [6 Theorem E, averaged model](#6-theorem-e-at-least-half-in-the-averaged-model-only) · [7 Two centres](#7-two-centres-throughput-is-concave-in-each-server-number-and-supermodular) · [8 Theorem F, equal workloads](#8-theorem-f-equal-workloads) · [9 Proposition G](#9-proposition-g-three-centres-and-seven-servers-greedy-fails-for-every-large-n) · [10 Theorem H, at least half in the closed network](#10-theorem-h-at-least-half-in-the-closed-network) · [11 Theorem I, closed against open](#11-theorem-i-closed-against-open-and-a-changed-rule) · [12 Theorem J, a larger loss](#12-theorem-j-two-heavy-classes-are-worse-than-one) · [13 Theorem K, single moves in the averaged model](#13-theorem-k-in-the-averaged-model-single-moves-are-enough) · [14 Theorem L, at least 0.7 in the averaged model](#14-theorem-l-greedy-reaches-at-least-07-in-the-averaged-model) · [15 Theorem P, at most four jobs](#15-theorem-p-closed-networks-with-at-most-four-jobs) · [16 Theorem Q, five jobs or more](#16-theorem-q-from-five-jobs-on-single-moves-can-stop-too-early)
 
-**Weakest steps.** Six places deserve a sceptical reader first.
+**Weakest steps.** Nine places deserve a sceptical reader first.
 
 1. The local-limit estimate in Theorem D, step 3. It is a hand argument, and the two sides compared there are close (2.46874 and 2.46822).
 2. The comparison of poles and Lemma 2 in Theorem B, also by hand.
@@ -14,6 +14,9 @@
 4. In Theorem H, the hand estimate for 40 or more servers at one centre ([10.8](#108-pair-lemma-for-40-or-more-servers)). It has many constants.
 5. In Theorem H, the interval argument that turns 2 to 39 servers and all loads into finitely many exact comparisons ([10.7](#107-pair-lemma-for-2-to-39-servers-a-finite-exact-computation)). The comparisons themselves are done by a computer in exact fractions.
 6. The coupling table in the proof of Lemma 4 ([10.3](#103-lemma-4-throughput-is-concave-in-the-number-of-jobs)). The lemma itself is known.
+7. Lemma 5 in Theorem J ([section 12](#12-theorem-j-two-heavy-classes-are-worse-than-one)), a local limit expansion written by hand. It is used with small margins: 0.0009 in (N3) and 0.0005 in (N4).
+8. The list of cases behind the 0.7 of Theorem L in the averaged model ([section 14](#14-theorem-l-greedy-reaches-at-least-07-in-the-averaged-model)). The finite cases are done by a computer in exact fractions, and only a part of them by a second program.
+9. The expansion (16.1) in Theorem Q (b) ([section 16](#16-theorem-q-from-five-jobs-on-single-moves-can-stop-too-early)), by hand, to the third order in $`1/N`$.
 
 ## 0. Model, rule, credits
 
@@ -189,7 +192,7 @@ Programs: `check_charging_price.py` (normalising constants) and `check_charging_
 
 ## 5. Theorem D: the loss comes arbitrarily close to 1/19 (or exceeds it)
 
-**Theorem D.** Let the loss be $`1-\mathrm{TH}(\text{greedy})/\mathrm{TH}(\text{best})`$. Its supremum over all networks, with any choice at ties, is at least $`1/19=0.0526\ldots`$ So no guarantee above $`18/19`$ holds.
+**Theorem D.** Let the loss be $`1-\mathrm{TH}(\text{greedy})/\mathrm{TH}(\text{best})`$. Its supremum over all networks, with any choice at ties, is at least $`1/19=0.0526\ldots`$ So no guarantee above $`18/19`$ holds. [Theorem J](#12-theorem-j-two-heavy-classes-are-worse-than-one) improves this: at least $`169/3169=0.0533\ldots`$, with two classes of heavy centres.
 
 Only a limit is proved. No network with a loss of exactly $`1/19`$ is shown.
 
@@ -227,13 +230,13 @@ In exact fractions the two sides are $`2.46874\ldots`$ and $`2.46822\ldots`$ The
 
 **A finite example.** $`K=100`$, workloads 50 (light) and 157 (100 heavies), $`N=580`$, $`C=401`$. Greedy, with every choice between different kinds of centre strict, ends with 2 servers at the light centre, 4 at 99 heavies and 3 at one. The allocation $`(1;4,\ldots,4)`$ has the higher throughput, and greedy loses 4.0936 %. Two programs: exact integers (`check_large_loss_exact.py`), and direct convolution of the definition in extended precision with positive terms only, where every comparison has relative margin above $`10^{-5}`$ against an error bound of $`10^{-14}`$ (`check_large_loss_direct.cpp`).
 
-**Upper bound.** The trivial one is $`\mathrm{TH}(\text{best})\le N/\sum\rho_i\le N\,\mathrm{TH}(1,\ldots,1)\le N\,\mathrm{TH}(\text{greedy})`$. A bound that does not grow with $`N`$ is [Theorem H](#10-theorem-h-at-least-half-in-the-closed-network): greedy never loses more than one half. The exact supremum of the loss is open.
+**Upper bound.** The trivial one is $`\mathrm{TH}(\text{best})\le N/\sum\rho_i\le N\,\mathrm{TH}(1,\ldots,1)\le N\,\mathrm{TH}(\text{greedy})`$. A bound that does not grow with $`N`$ is [Theorem H](#10-theorem-h-at-least-half-in-the-closed-network): greedy never loses more than one half. The exact supremum of the loss is open; by [Theorem J](#12-theorem-j-two-heavy-classes-are-worse-than-one) it is at least $`169/3169`$.
 
 ## 6. Theorem E: at least half, in the averaged model only
 
 The *averaged model* replaces the closed network by independent open M/M/c queues whose common rate $`T`$ is tuned so that the mean total number of jobs is $`N`$: $`\sum_iL_{c_i}(\rho_iT)=N`$. $`N`$ may be any positive real. $`T`$ is increasing in the servers. It is a known kind of approximation; **Theorem E by itself says nothing exact about the closed network.** For the closed network the same factor is Theorem H, with another proof, and [Theorem I](#11-theorem-i-closed-against-open-and-a-changed-rule) compares the two models.
 
-**Theorem E.** In the averaged model greedy always reaches at least half of the best $`T`$.
+**Theorem E.** In the averaged model greedy always reaches at least half of the best $`T`$. (Added later: [Theorem L](#14-theorem-l-greedy-reaches-at-least-07-in-the-averaged-model) raises this to 0.7 in the averaged model. Its proof uses the one below.)
 
 *Proof.* Let $`g`$ be greedy's allocation, $`o`$ a best one, $`T_o\gt T_g`$. Then $`g_j\gt o_j`$ for some $`j`$. Let $`c`$ be greedy's allocation just before $`j`$ got its last server, and $`T'`$ the rate just after. So $`T'\le T_g`$ and $`c_j\ge o_j`$. Suppose $`T_o\ge 2T'`$. Put $`a_i=\rho_iT'`$ and $`\gamma_i=L_{c_i}(a_i)-L_{c_i+1}(a_i)`$, the gain at $`i`$.
 
@@ -357,7 +360,7 @@ Sections 10 and 11 were written later by another AI session (Claude) and read by
 
 **Corollary H.1.** Take any allocation of $`C`$ servers such that moving one server, from any centre with at least two to any other centre, does not raise TH. Then its throughput is at least $`\frac12\,\mathrm{TH}(\text{best})`$. In particular this holds for greedy followed by improving single moves until none is left.
 
-The constant $`1/2`$ is not claimed to be the best one. The smallest ratio known here is $`0.959064\ldots`$ (section 5, the finite example), and by Theorem D the infimum is at most $`18/19`$. A simpler rule also reaches $`1/2`$, by textbook bounds ([10.10](#1010-a-simpler-rule-with-the-same-guarantee)). So Theorem H is a statement about greedy and local search. It is not the first guarantee for the allocation problem.
+The constant $`1/2`$ is not claimed to be the best one. The smallest ratio known here is $`0.959064\ldots`$ (section 5, the finite example), and by [Theorem J](#12-theorem-j-two-heavy-classes-are-worse-than-one) the infimum is at most $`3000/3169=0.9466\ldots`$ A simpler rule also reaches $`1/2`$, by textbook bounds ([10.10](#1010-a-simpler-rule-with-the-same-guarantee)). So Theorem H is a statement about greedy and local search. It is not the first guarantee for the allocation problem.
 
 One part of the proof, 2 to 39 servers at one centre ([10.7](#107-pair-lemma-for-2-to-39-servers-a-finite-exact-computation)), is a finite computation in exact fractions (`check_half_pairs_exact.py`). A few numerical facts in 10.6 and 10.8 are checked by `check_half_constants.py`.
 
@@ -632,14 +635,393 @@ The second bound is an equality for one centre with $`N`$ servers.
 
 *Upper bound.* Let $`t=\lambda_N\le T`$. If $`t=T`$ there is nothing to prove. The total $`S`$ of the independent open queues has weights $`G(n)t^n`$. This is the law of a birth-death chain with births $`t`$ and deaths $`\mathrm{TH}_n`$. By Lemma 4 (concave, nondecreasing, $`\mathrm{TH}_0=0`$), $`\mathrm{TH}_n\ge(T/N)\min(n,N)`$ for all $`n`$. As $`tN/T\lt N`$, $`S`$ is stochastically below the M/M/N law with load $`y=tN/T`$. So $`N=E\,S\le L_N(y)`$ and $`y\ge y^*_N`$. ∎
 
-**The changed rule.** Choose an allocation of $`C`$ servers with the largest $`\lambda_N`$. This is easy to compute. At a fixed rate $`t`$ the smallest value of $`\sum L_{c_i}(\rho_it)`$ is reached by starting from $`c_i=\lfloor\rho_it\rfloor+1`$ and adding each server where the sum falls most ($`L_c(y)`$ is convex in $`c`$ for integers $`c\gt y`$, a known fact: Dyer and Proll 1977, title read only). If the starting numbers add up to more than $`C`$, no allocation is stable at rate $`t`$, and $`t`$ is too large. The largest $`t`$ for which the smallest sum is at most $`N`$ is found by bisection. The corollary does not use the convexity, only that $`\lambda_N`$ is largest.
+**The changed rule.** Choose an allocation of $`C`$ servers with the largest $`\lambda_N`$. This is easy to compute. At a fixed rate $`t`$ the smallest value of $`\sum L_{c_i}(\rho_it)`$ is reached by starting from $`c_i=\lfloor\rho_it\rfloor+1`$ and adding each server where the sum falls most ($`L_c(y)`$ is convex in $`c`$ for integers $`c\gt y`$, a known fact: Dyer and Proll 1977, abstract read; proof in [section 13](#13-theorem-k-in-the-averaged-model-single-moves-are-enough)). That adding servers one at a time is optimal at a fixed rate is due to Boxma, Rinnooy Kan and van Vliet (1990). If the starting numbers add up to more than $`C`$, no allocation is stable at rate $`t`$, and $`t`$ is too large. The largest $`t`$ for which the smallest sum is at most $`N`$ is found by bisection. The corollary does not use the convexity, only that $`\lambda_N`$ is largest.
 
 **Corollary I.1.** The throughput of the changed rule is at least $`(y^*_N/N)\,\mathrm{TH}(\text{best})`$, which exceeds $`(1-1/\sqrt N)\,\mathrm{TH}(\text{best})`$, in every network.
 
 *Proof.* $`\mathrm{TH}(\text{chosen})\ge\lambda_N(\text{chosen})\ge\lambda_N(\text{best})\ge(y^*_N/N)\,\mathrm{TH}(\text{best})`$. ∎
 
-So the loss of this rule tends to 0 uniformly as $`N`$ grows. The loss of greedy does not (Theorem D: at least $`1/19`$ in the limit, for networks with $`N\to\infty`$).
+So the loss of this rule tends to 0 uniformly as $`N`$ grows. The loss of greedy does not (Theorem J: at least $`169/3169`$ in the limit, for networks with $`N\to\infty`$).
 
 **Limits.** The rule has a better guarantee for many jobs, not better typical results. For $`N\le 4`$ the bound $`1-1/\sqrt N`$ says no more than $`1/2`$. The sharper factor $`y^*_N/N`$ is $`0.5`$, $`0.618`$, $`0.678`$, $`0.715`$, $`0.742`$, $`0.812`$, $`0.864`$, $`0.902`$ for $`N=1,2,3,4,5,10,20,40`$ (rounded). In 700 small random networks (`check_three_rules.py`, fixed seed) greedy always found the best allocation. The changed rule missed it in 101 of them and lost up to 7.05 %.
 
 (Tests: `check_open_comparison.py`, both bounds for every allocation of 150 networks; `check_three_rules.py`, a separate program.)
+
+---
+
+Sections 12 to 16 were written later still, by another AI session (Claude), and read by a third fresh AI referee (Claude), who found no wrong step and asked for corrections of wording and two extra asserts. These are in. Passages marked "found by the referee" come from that referee and were read by one other AI session only. Theorem letters skip $`M`$, $`N`$ and O, since $`M`$ and $`N`$ stand for numbers of centres and jobs. From here on "a single move" takes one server from a centre with at least two and gives it to another centre. $`L_c(y)`$ is the mean number of jobs in an open M/M/c queue with load $`y\lt c`$, and
+
+```math
+D_c(y)=L_c(y)-L_{c+1}(y) .
+```
+
+## 12. Theorem J: two heavy classes are worse than one
+
+**Theorem J.** The supremum of the loss $`1-\mathrm{TH}(\text{greedy})/\mathrm{TH}(\text{best})`$ over all networks, for any way of breaking ties, is at least $`169/3169=0.05332\ldots`$
+
+So no guarantee above $`3000/3169=0.94667`$ holds for greedy. ([Theorem D](#5-theorem-d-the-loss-comes-arbitrarily-close-to-119-or-exceeds-it) gives $`1/19=0.05263`$ with one class of heavy centres.) Only a limit is proved. Networks with a loss as near to $`169/3169`$ as wanted, or larger, exist, so networks with a loss above 0.0533 exist, but none is written down here. Nothing shows that $`169/3169`$ is the largest possible loss.
+
+**The family.** For $`k=1,2,\ldots`$: one *light* centre with workload 1; $`5k`$ *A-centres* with workload $`a=3169/1000`$; $`6k`$ *B-centres* with workload $`b=1301/625=2.0816`$. Put $`t_0=0.7422`$, $`T_1=0.8056`$,
+
+```math
+\nu=L_3(at_0)+\tfrac65L_2(bt_0)=9.20479\ldots,\qquad N=\lfloor 5k\nu\rfloor,\qquad C=1+4\cdot 5k+3\cdot 6k .
+```
+
+**Certified numbers.** Exact fractions, by two programs that share no code: `two_classes_certificate_1.py` (cells and monotonicity) and `two_classes_certificate_2.py` (root counting; full mode only).
+
+* (N1) $`L_4(a)+\frac65L_3(b)\lt\nu`$ (gap 0.00158).
+* (N2) $`L_3(aT_1)+\frac65L_3(bT_1)\gt\nu`$ (gap 0.0030), with $`aT_1\lt 3`$ and $`bT_1\lt 2`$.
+* (N3) $`D_1(t_0)\gt D_2(bt_0)`$ (gap 0.00093) and $`D_1(t_0)\gt D_3(at_0)`$ (gap 0.15).
+* (N4) $`D_2(bz)\gt D_3(az)`$ for all $`z\in[t_0,T_1]`$ (least value about 0.0005, at $`T_1`$).
+
+**Step 1: the order that holds in every network.** In any network that contains A- and B-centres, with $`N\ge 10`$ say:
+
+* (i) among the A-centres, and among the B-centres, a centre with fewer servers is strictly preferred. This is what the proof of [Theorem F](#8-theorem-f-equal-workloads) shows for two centres of equal workload in any network, if $`N`$ is larger than the smaller server number. Below, only smaller numbers up to 3 are used.
+* (ii) if some A-centre has 1 or 2 servers, an upgrade $`2\to3`$ of a B-centre is not chosen;
+* (iii) if some B-centre has 1 server, an upgrade $`3\to4`$ of an A-centre is not chosen.
+
+*Proof of (ii) and (iii).* Compare the wrong upgrade with a right one at the two centres involved. The pairs of server numbers (A,B) after the upgrade are
+
+| wrong $`W`$ | right $`R`$ |
+|---|---|
+| (1,3) | (2,2) |
+| (2,3) | (3,2) |
+| (4,1) | (3,2) |
+
+Let $`W_s`$, $`R_s`$ be the convolutions for the two centres. By [Lemma 1](#1-comparison-lemma) it is enough that $`W_s/R_s`$ is nondecreasing for all $`s`$ and not constant on $`0..N`$; then $`R`$ has the strictly larger throughput. Both sequences are log-concave, as convolutions of log-concave sequences, so $`W_{s+1}/W_s`$ and $`R_{s+1}/R_s`$ are nonincreasing. The generating function of $`f`$ with workload $`\rho`$ and $`c`$ servers is a polynomial divided by $`1-\rho z/c`$, so the limit of $`W_{s+1}/W_s`$ is $`w=\max(a/c_A,b/c_B)`$, and $`W_{s+1}/W_s\ge w`$ for all $`s`$. As soon as $`R_{s_0+1}/R_{s_0}\le w`$, the ratio $`W/R`$ is nondecreasing from $`s_0`$ on. Up to $`s_0`$, which is at most 3, this is checked exactly by both programs, and one strict step is found at some $`s\le3`$. ∎
+
+**Step 2: what greedy does first.** Call an upgrade $`3\to4`$ of an A-centre or $`2\to3`$ of a B-centre *big*. By (i) to (iii), just before the first big upgrade every A-centre has exactly 3 and every B-centre exactly 2 servers. Just before the first upgrade $`3\to4`$ of an A-centre, every A-centre has 3 servers and every B-centre at least 2; by (i) every B-centre then has 2 or 3 servers, or more only if all have at least 3.
+
+**Step 3: gains in a large network.**
+
+**Lemma 5.** Let $`Z`$ be a compact subset of $`(0,1)`$ and let $`\eta\gt0`$. Consider networks with a light centre (any number $`l\ge1`$ of servers), $`5k`$ A-centres with 3 servers, and $`6k`$ B-centres, $`m`$ of them with 3 servers and $`6k-m`$ with 2, $`0\le m\le6k`$. Suppose the solution $`z`$ of
+
+```math
+5k\,L_3(az)+m\,L_3(bz)+(6k-m)\,L_2(bz)+L_l(z)=N
+```
+
+lies in $`Z`$, and $`az\le3-\eta`$, $`bz\le2-\eta`$ on $`Z`$. Then there are numbers $`\varepsilon=\varepsilon(k,m,l)\gt0`$, between two positive multiples of $`1/k`$, such that one more server at a centre with workload $`\rho`$ and $`c`$ servers (any of the four kinds) multiplies $`\mathrm{TH}_N`$ by $`1+\varepsilon\,(D_c(\rho z)+o(1))`$ as $`k\to\infty`$, where $`o(1)`$ is uniform in $`m`$, $`l`$ and $`z\in Z`$.
+
+*Proof.* Let $`i`$ be the centre and $`q(n)=(c/(c+1))^{(n-c)^+}`$. The upgrade multiplies $`f_i(n)`$ by $`q(n)`$. So it multiplies $`\mathrm{TH}_N=G(N-1)/G(N)`$ by $`E_{N-1}q(n_i)/E_Nq(n_i)`$, where $`E_n`$ is the mean in the closed network with $`n`$ jobs before the upgrade. The closed law is the law of independent open queues at rate $`z`$, given that their total is $`n`$. Let $`\pi`$ be the open law of $`n_i`$, $`Y`$ the total of the other centres, $`u_j=P(Y=N-j)`$ and $`d_j=u_j-u_{j+1}`$. As $`u_{j+1}=P(Y=N-1-j)`$,
+
+```math
+\frac{E_{N-1}q}{E_Nq}=\frac{1-S_q}{1-S_1},\qquad S_h=\frac{\sum_j\pi(j)h(j)\,d_j}{\sum_j\pi(j)h(j)\,u_j} . \qquad\text{(12.1)}
+```
+
+Three facts are uniform in the parameters.
+
+* (U1) All open laws involved have tails $`O(x^n)`$ with one $`x\lt1`$: for the heavy centres because $`az/3`$ and $`bz/2`$ stay away from 1, for the light centre because its law is below that of M/M/1 with load $`z`$ in the likelihood-ratio order. So cumulants of order at most 3 are bounded.
+* (U2) For each heavy centre $`P(0)`$ and $`P(1)`$ are bounded below, and its characteristic function $`\varphi`$ satisfies $`\lvert\varphi(\theta)\rvert^2\le1-2P(0)P(1)(1-\cos\theta)`$. So $`\lvert\varphi_Y(\theta)\rvert\le\exp(-c_1k\theta^2)`$ for $`\lvert\theta\rvert\le\pi`$ (here $`\pi`$ is the number), with a constant $`c_1\gt0`$.
+* (U3) $`Y`$ has mean $`N-E_\pi n=N+O(1)`$ and variance $`\sigma^2k`$, with $`\sigma^2`$ between two positive constants. For $`\lvert\theta\rvert\le\theta_0`$: $`\varphi_Y(\theta)=\exp(iEY\,\theta-\sigma^2k\theta^2/2+O(k\lvert\theta\rvert^3))`$.
+
+Inversion, $`u_j=\frac1{2\pi}\int_{-\pi}^{\pi}\varphi_Y(\theta)\,e^{-i(N-j)\theta}\,d\theta`$, gives with $`\theta=x/\sqrt k`$ and dominated convergence:
+
+* $`u_j=(1+o(1))/(\sigma\sqrt{2\pi k})`$ for fixed $`j`$, and $`u_j=O(k^{-1/2})`$ uniformly in $`j`$;
+* $`d_j-d_{j-1}=-(u_{j-1}-2u_j+u_{j+1})=\frac1{2\pi}\int2(1-\cos\theta)\,\varphi_Y\,e^{-i(N-j)\theta}\,d\theta=(1+o(1))\,\kappa`$ for fixed $`j`$, with $`\kappa=1/(\sigma^3\sqrt{2\pi}\,k^{3/2})`$, and $`O(k^{-3/2})`$ uniformly in $`j`$;
+* $`d_0=\frac1{2\pi}\int(1-e^{i\theta})\,\varphi_Y\,e^{-iN\theta}\,d\theta=O(k^{-3/2})`$. For $`\lvert\theta\rvert\le\theta_0`$ the integrand is $`(-i\theta+O(\theta^2))\,e^{-\sigma^2k\theta^2/2}\,(1+O(\lvert\theta\rvert)+O(k\lvert\theta\rvert^3))`$. The leading term $`-i\theta\,e^{-\sigma^2k\theta^2/2}`$ is odd and integrates to 0, and the rest is $`O(k^{-3/2})`$. The part $`\lvert\theta\rvert\gt\theta_0`$ contributes $`O(e^{-c_2k})`$ with a constant $`c_2\gt0`$.
+
+(The Taylor remainder is used in the form $`\lvert e^w-1\rvert\le\lvert w\rvert e^{\lvert w\rvert}`$, with $`\theta_0`$ so small that the term $`O(k\lvert\theta\rvert^3)`$ stays below $`\sigma^2k\theta^2/4`$.) So $`d_j=d_0+j\kappa(1+o(1))`$ for fixed $`j`$, $`\lvert d_j\rvert=O((1+j)k^{-3/2})`$ and $`\lvert u_j-u_0\rvert=O((1+j)^2k^{-3/2})`$. By (U1) and dominated convergence, for $`h=q`$ and $`h=1`$,
+
+```math
+S_h=\frac{d_0+\kappa E_hn+o(k^{-3/2})}{u_0}+O(k^{-2}),\qquad E_hn=\frac{E_\pi[hn]}{E_\pi[h]}
+```
+
+($`E_\pi q`$ is bounded below). $`S_h=O(1/k)`$, so (12.1) equals $`1+(\kappa/u_0)(E_1n-E_qn)+o(1/k)`$. The term $`d_0`$ has cancelled. $`\pi q/E_\pi q`$ is the open M/M/(c+1) law with the same load, so $`E_1n-E_qn=D_c(\rho z)`$. Finally $`\kappa/u_0=(1+o(1))/(\sigma^2k)`$, and $`\sigma^2k`$ differs from the variance $`V`$ of the total of all centres by $`O(1)`$. Take $`\varepsilon=1/V`$; it is the same for all four kinds. For the light centre with $`l`$ servers $`D_l(z)\le L_1(z)`$ is bounded. ∎
+
+**Step 4: at (light 1; all A 3; all B 2) the light centre is strictly preferred, for $`k`$ large.** Here $`m=0`$, $`l=1`$. The solution $`z_k`$ of the equation tends to $`t_0`$, because $`N/(5k)\to\nu`$ and $`L_1(z)`$ is bounded near $`t_0`$. By (N3), continuity and Lemma 5 the light centre gains strictly more than a B-centre and strictly more than an A-centre.
+
+**Step 5: while an upgrade $`3\to4`$ of an A-centre competes with a B-centre at 2, the B-centre is strictly preferred, for $`k`$ large.** State: all A at 3, $`m\lt6k`$ B-centres at 3 and the others at 2, light centre at any $`l\ge1`$. Let $`\delta\gt0`$ be so small that (N4) holds with a gap on $`[t_0-\delta,T_1+\delta]`$, with $`a(T_1+\delta)\lt3`$ and $`b(T_1+\delta)\lt2`$. At $`z=t_0-\delta`$ the left side of the equation of Lemma 5 is at most $`5k(\nu-\text{const})+O(1)\lt N`$. At $`z=T_1+\delta`$ it is at least $`5k(L_3(az)+\frac65L_3(bz))\gt N`$ by (N2), as $`L_3\lt L_2`$. Both hold for $`k`$ large. So $`z`$ lies in $`[t_0-\delta,T_1+\delta]`$, uniformly in $`m`$ and $`l`$, and Lemma 5 with (N4) gives the claim for all $`k\ge k_0`$ and all $`m`$, $`l`$ at once.
+
+**Step 6: the end of greedy.** Let $`k`$ be large, and suppose that greedy ends with at least 4 servers at every A-centre. Look at the first upgrade $`3\to4`$ of an A-centre. By step 2 all A-centres have 3 then and all B-centres at least 2. By step 5 no B-centre has 2. So all B-centres have at least 3 servers. Next look at the state just before the first big upgrade: all A at 3, all B at 2. If the light centre had one server there, step 4 would contradict the choice of a big upgrade. So the light centre has at least 2. Altogether greedy uses at least $`2+4\cdot5k+3\cdot6k=C+1`$ servers, a contradiction. So some A-centre has at most 3 servers, and $`\mathrm{TH}(\text{greedy})\le3/a`$, as $`a\,\mathrm{TH}=E\min(n_i,c_i)`$. (If greedy never makes a big upgrade, the A-centres have at most 3 servers too.)
+
+**Step 7: (light 1; A 4; B 3) has $`\mathrm{TH}\to1`$.** It uses $`C`$ servers, and $`\mathrm{TH}\le1`$ because of the light centre. Suppose $`\mathrm{TH}_N\le\tau\lt1`$ for infinitely many $`k`$. As $`\mathrm{TH}_n=G(n-1)/G(n)`$ is nondecreasing in $`n`$, the weights $`G(n)\tau^n`$ are nondecreasing for $`n\le N`$. They are the weights of the total $`Q`$ of independent open queues at rate $`\tau`$. Its mean is $`5k(L_4(a\tau)+\frac65L_3(b\tau))+O(1)\le5k(\nu-3h)`$ with some $`h\gt0`$ for $`k`$ large, by (N1) and because $`L_4`$ and $`L_3`$ increase. By Chebyshev $`P(Q\le5k(\nu-2h))\to1`$. But the block of integers in $`(5k(\nu-2h),N]`$ has at least about $`2h/\nu`$ times as many elements as $`[0,5k(\nu-2h)]`$, with weights at least as large. So its probability stays above a positive multiple of $`P(Q\le5k(\nu-2h))`$, a contradiction.
+
+So the loss is at least $`1-(3/a)/(1-o(1))\to1-3000/3169=169/3169`$. Every choice that matters was strict, so ties do not matter. ∎
+
+## 13. Theorem K: in the averaged model single moves are enough
+
+This section contains no claim of novelty. At a fixed rate the exchange argument below is in the proof of Theorem 3 of Boxma, Rinnooy Kan and van Vliet (1990); the convexity (C2) is due to Dyer and Proll (1977). Both proofs are written out so that the page is complete, and because section 14 uses (C1) to (C3).
+
+*Averaged model* as in [section 6](#6-theorem-e-at-least-half-in-the-averaged-model-only): $`N\gt0`$ is any real number, and $`T(c)`$ is the root $`T\lt\min_ic_i/\rho_i`$ of $`\sum_iL_{c_i}(\rho_iT)=N`$. (In [section 11](#11-theorem-i-closed-against-open-and-a-changed-rule) this rate is called $`\lambda_N(c)`$.) Write $`\Phi_c(t)=\sum_iL_{c_i}(\rho_it)`$, infinite if some $`\rho_it\ge c_i`$. So for $`t\gt0`$: $`T(c)\ge t`$ exactly when $`\Phi_c(t)\le N`$.
+
+**Facts about one queue.** For $`0\lt y\lt c`$ let $`B_c`$ be the Erlang loss probability with $`c`$ servers and load $`y`$, $`A_c=y(1-B_c)`$ the mean number of busy servers in the loss system, $`P_c`$ the probability of waiting in M/M/c, and $`Q_c=L_c-y=P_c\,y/(c-y)`$. Then $`P_c=cB_c/(c-A_c)`$ and, from $`B_{c+1}=yB_c/(c+1+yB_c)`$, $`P_{c+1}=yB_c/(c+1-A_c)`$. Dividing,
+
+```math
+D_c(y)=P_{c+1}(y)\,X_c(y),\qquad X_c=1+\frac{y}{(c-y)(c+1-y)}+\frac{c}{(c-y)(c-A_c)} . \qquad\text{(13.1)}
+```
+
+(C1) *$`D_c(y)`$ increases with $`y`$.* $`P_{c+1}`$ does, and $`A_c`$ does, as $`y\,dA_c/dy`$ is the variance of the number of busy servers.
+
+(C2) *$`D_{c+1}(y)\lt D_c(y)`$ for $`y\lt c`$*, so $`L_c(y)`$ is strictly convex in the integer $`c\gt y`$ (known; Dyer and Proll 1977). First, $`P_{c+1}/P_c=(y/c)(c-A_c)/(c+1-A_c)\lt1`$, so $`P_c`$ decreases in $`c`$. In $`X_c`$ the first fraction decreases in $`c`$. In the second, $`c/(c-y)`$ decreases, and the mean idle number $`I_c=c-A_c`$ does not decrease: $`I_{c+1}=(c+1)(I_c+1)/(I_c+1+y)`$, and $`I_{c+1}\ge I_c`$ is equivalent to $`c+1\ge I_c\,yB_c`$. This holds, as the variance of the number of busy servers is $`A_c-yB_cI_c\ge0`$ and $`A_c\lt c`$.
+
+(C3) *The elasticity $`y\,D_c'(y)/D_c(y)`$ is at least 2.* For $`c=1`$, $`D_1(y)=y^2(4-y)/((1-y)(4-y^2))`$ has elasticity
+
+```math
+2+\frac{y}{1-y}-\frac{y}{4-y}+\frac{2y^2}{4-y^2}\ge2 ,
+```
+
+and this elasticity increases with $`y`$, since the derivative of the two middle terms is $`1/(1-y)^2-4/(4-y)^2\gt0`$. Let $`c\ge2`$. From $`1/P_n=(1-y/n)/B_n+y/n`$ and $`-y(1/B_n)'=(n-y+yB_n)/B_n`$ one gets
+
+```math
+-y\Bigl(\frac1{P_n}\Bigr)'-\frac{n-y}{P_n}=\frac yn\Bigl(\frac1{B_n}-1\Bigr)\ge0 ,
+```
+
+so $`P_n`$ has elasticity at least $`n-y`$. With $`n=c+1`$ this is at least 2 for $`y\le c-1`$, and $`X_c`$ increases. Now let $`d=c-y\in(0,1)`$. $`X_c-1`$ has a factor $`1/(c-y)`$, so its elasticity is at least $`y/d`$, and $`(X_c-1)/X_c\ge y/(y+d(1+d))\ge y/(y+2d)`$. So the elasticity of $`D_c`$ is at least
+
+```math
+1+d+\frac{y^2}{d(y+2d)}\ge1+d+\frac{(2-d)^2}{d(2+d)} ,
+```
+
+as $`y\ge2-d`$. This is at least 2, since $`(2-d)^2\ge1\gt(1-d)\,d\,(2+d)`$.
+
+**Theorem K.** In the averaged model let $`c`$ be an allocation such that no single move raises $`T`$. Then $`T(c)`$ is the largest value over all allocations with the same number of servers. So greedy followed by improving single moves until none is left ends at a best allocation.
+
+*Proof.* Let $`t=T(c)`$, so $`\Phi_c(t)=N`$. A move from $`j`$ to $`i`$ gives a higher rate exactly when $`\Phi`$ falls below $`N`$ at $`t`$. So for all $`i\ne j`$ with $`c_j\ge2`$: $`D_{c_i}(\rho_it)\le D_{c_j-1}(\rho_jt)`$, where the right side counts as infinite if $`\rho_jt\ge c_j-1`$. Let $`o`$ have as many servers as $`c`$. If $`\Phi_o(t)`$ is infinite, $`T(o)\lt t`$. Otherwise, by (C2),
+
+```math
+\Phi_o(t)-\Phi_c(t)\ \ge\ -\sum_{i:\,o_i\gt c_i}(o_i-c_i)\,D_{c_i}(\rho_it)+\sum_{j:\,o_j\lt c_j}(c_j-o_j)\,D_{c_j-1}(\rho_jt) .
+```
+
+Counted with multiplicity both sums have the same number of terms, and every term of the second is at least every term of the first. So $`\Phi_o(t)\ge N`$ and $`T(o)\le t`$. As there are finitely many allocations, improving moves end. ∎
+
+*So the averaged model can be solved exactly.* Theorem K is one way. The other is in [section 11](#11-theorem-i-closed-against-open-and-a-changed-rule): greedy at a fixed rate, and a search over the rate. Greedy on $`T`$ itself, without moves, can fail (Proposition 14.1).
+
+**Corollary K.1 (closed networks).** In a closed network with $`N`$ jobs let an allocation be such that no single move raises the averaged rate $`\lambda_N`$. Its throughput is at least $`(1-1/\sqrt N)`$ times the best.
+
+*Proof.* $`\lambda_N`$ is then largest by Theorem K, and [Corollary I.1](#11-theorem-i-closed-against-open-and-a-changed-rule) applies; its proof uses only that $`\lambda_N`$ is largest. ∎
+
+This concerns single moves that improve $`\lambda_N`$, not $`\mathrm{TH}_N`$. As in section 11, we could not read Whitt (1984) and make no claim that the comparison behind it is new.
+
+## 14. Theorem L: greedy reaches at least 0.7 in the averaged model
+
+**Theorem L.** In the averaged model $`T(\text{greedy})\ge0.7\,T(\text{best})`$, for all $`M`$, $`C`$, real $`N\gt0`$, all workloads and any way of breaking ties.
+
+The proof has finite parts, (A) to (D), that are done by a computer in exact fractions: `averaged_model_certificate.py`. For the closed network the constant proved here stays $`1/2`$ ([Theorem H](#10-theorem-h-at-least-half-in-the-closed-network)).
+
+*Setting.* Let $`g`$ be greedy's allocation and $`T_o`$ the best rate, scaled to $`T_o=1`$. Suppose $`T(g)\lt0.7`$. A greedy step is *overserving* for a best allocation $`o`$ if it gives a server to a centre $`j`$ that has at least $`o_j`$ already. The number of such steps is $`\sum_i(g_i-o_i)^+\gt0`$. Among the best allocations choose $`o`$ with the fewest overserving steps, and among these one whose last overserving step comes latest. Let this last overserving step take centre $`j`$ from $`b\ge o_j`$ to $`b+1`$ servers, let $`c`$ be the allocation before it (so $`c_j=b`$), and $`t`$ the rate after it. Put $`x=\rho_j`$. Then:
+
+* $`t\le T(g)\lt0.7`$. The step gives centre $`j`$ its last server, and $`g_j\gt o_j`$. For such a step the proof of [Theorem E](#6-theorem-e-at-least-half-in-the-averaged-model-only) shows that $`T_o`$ is less than twice the rate just after it. So $`t\gt1/2`$. Also $`x\lt o_j\le b`$.
+* $`N=\sum_{i\ne j}L_{c_i}(\rho_it)+L_{b+1}(xt)=\sum_iL_{o_i}(\rho_i)`$. As $`b+1\gt o_j`$ and $`t\lt1`$, the term of centre $`j`$ is smaller on the left than on the right. So some $`i\ne j`$ has
+
+```math
+L_{c_i}(\rho_it)\gt L_{o_i}(\rho_i),\qquad\text{which forces }\ o_i\gt c_i . \qquad\text{(14.1)}
+```
+
+Fix this $`i`$. From here on $`c`$, $`o`$, $`r`$ stand for the numbers $`c_i`$, $`o_i`$, $`\rho_i`$, and $`y=rt`$. So $`y\lt c`$, $`r\lt o`$, $`y\lt0.7r`$ and $`r\lt2y`$. Two more conditions hold.
+
+```math
+D_c(y)\le D_b(xt) . \qquad\text{(14.2)}
+```
+
+(Otherwise the server given to $`i`$ would make the mean total at $`t`$ smaller than $`N`$, that is, a rate above $`t`$.)
+
+```math
+r\ge o-1\quad\text{or}\quad D_{o-1}(r)\ge D_{o_j}(x)\ge D_b(x) . \qquad\text{(14.3)}
+```
+
+(Otherwise moving a server from $`i`$ to $`j`$ in $`o`$ would raise $`T_o`$. The second inequality is (C2).)
+
+*Bounds on the right sides.* Put $`R_b(v)=D_b(bv)/D_1(v)`$.
+
+* (14.4) For $`2\le b\le40`$, $`R_b`$ increases on $`(0,1)`$. This is part (C) of the program: after the substitution $`v=w/(1+w)`$ the numerator of the derivative has only nonnegative coefficients. As $`(1-v)D_b(bv)\to1`$ for $`v\to1`$ and every $`b`$, $`R_b\lt1`$.
+* (14.5) For $`b\ge41`$, $`D_b(0.7b)\le Q_b(0.7b)\le Q_{41}(28.7)\lt0.0473\lt D_1(1/4)=0.0793\ldots`$ Here $`Q_b(bv)=P_b(bv)\,v/(1-v)`$, and $`P_b(bv)`$ decreases in $`b`$, because $`1/B_b(bv)=\sum_k\prod_{h\lt k}(b-h)/(bv)`$ increases in $`b`$ and $`P=B/(1-v(1-B))`$ increases in $`B`$.
+
+So $`D_b(bv)\lt D_1(v)`$ for all $`b\ge2`$ and $`v\in[1/2,0.7]`$. As $`x\lt b`$, for every $`b\ge1`$
+
+```math
+D_c(y)\le D_b(xt)\lt D_1(t)\le D_1(0.7)=\tfrac{539}{351}=1.5356\ldots \qquad\text{(14.6)}
+```
+
+*Case $`c\ge15`$.* By (14.1) $`L_c(y)\gt r\gt y/0.7`$, so $`Q_c(y)\gt\frac37y`$, and with $`P_c\lt1`$, $`c-y\lt7/3`$. As $`P_{c+1}\lt P_c`$, $`Q_{c+1}\le Q_c\,(c-y)/(c+1-y)\lt0.7\,Q_c`$. So $`D_c(y)\gt0.3\cdot\frac37\,y\gt\frac9{70}(15-\frac73)=1.628\ldots`$, against (14.6).
+
+*Case $`2\le c\le14`$, $`o=c+1`$.* By (14.1) $`L_c(y)\gt L_{c+1}(y/0.7)`$. Part (A) of the program shows by exact computation that then $`D_c(y)\gt D_1(0.7)`$, against (14.6). (For $`c\ge3`$ the premise itself is impossible.)
+
+*Case $`2\le c\le14`$, $`o\ge c+2`$.* By (C3) $`D_b(xt)\le t^2D_b(x)`$. So (14.2) and (14.3) give: $`r\ge o-1`$, or $`D_{o-1}(r)/r^2\ge D_c(y)/y^2`$. Together with (14.1), (14.6) and $`y/0.7\lt r\lt2y`$ this is impossible, by exact computation on finitely many cells (part (A)). $`D_c`$, $`L_c`$ and $`D_c(y)/y^2`$ are increasing, so each cell needs values at its corners only. For large $`o`$ the inequality $`D_{o-1}(2y_1)/(2y_1)^2\lt D_c(y_0)/y_0^2`$ settles all further $`o`$ at once, where $`y_0`$ and $`y_1`$ are the ends of the range of $`y`$ left by (14.1) and (14.6).
+
+*Case $`c=1`$.* $`D_1(y)\lt D_1(t)`$ gives $`y\lt t`$, so $`r\lt1\le o-1`$.
+
+* $`o\ge3`$: $`D_{o-1}(r)\ge D_b(x)\ge D_b(xt)\ge D_1(rt)\ge D_1(r/2)\gt D_2(r)\ge D_{o-1}(r)`$, a contradiction. ($`D_1(r/2)\gt D_2(r)`$ on $`(0,1]`$ is part (B).)
+* $`o=2`$, $`b=1`$: (14.2) says $`D_1(rt)\le D_1(xt)`$, so $`r\le x`$, and (14.3) says $`D_1(r)\ge D_1(x)`$, so $`r\ge x`$. So $`\rho_i=\rho_j`$, $`o_i=2`$, $`o_j=1`$. Exchange the two centres in $`o`$; the result $`o'`$ is again best. If $`g_i=1`$, $`o'`$ has one overserving step less. If $`g_i\ge2`$, the number is the same, but the step $`1\to2`$ at centre $`i`$, which comes after the present one as $`c_i=1`$, is overserving for $`o'`$. Both contradict the choice of $`o`$.
+* $`o=2`$, $`2\le b\le40`$: put $`u=x/b\lt1`$. If $`u\le r`$: $`D_b(xt)=R_b(ut)D_1(ut)\lt D_1(ut)\le D_1(rt)`$, against (14.2). If $`u\gt r`$: as $`R_b`$ increases, and as $`D_1(vt)/D_1(v)`$ decreases in $`v`$ by (C3), $`D_b(xt)/D_b(x)\lt D_1(ut)/D_1(u)\lt D_1(rt)/D_1(r)`$. With $`D_b(x)\le D_1(r)`$ from (14.3), $`D_b(xt)\lt D_1(rt)`$, against (14.2).
+* $`o=2`$, $`b\ge41`$: if $`r\ge1/2`$, $`D_1(rt)\ge D_1(1/4)\gt D_b(0.7b)\gt D_b(xt)`$, against (14.2). Let $`r\lt1/2`$. $`D_1(v)/v^2`$ increases from 1, so $`D_1(rt)/D_1(r)\ge t^2/\kappa`$ with $`\kappa=4D_1(1/2)=28/15`$. The elasticity of $`D_b`$ at $`xs`$ is at least that of $`P_{b+1}`$, which is at least $`b-xs`$, so
+
+```math
+\frac{D_b(xt)}{D_b(x)}\le\exp\Bigl(-\int_t^1(b-xs)\,\frac{ds}s\Bigr)\le\exp\bigl(-b(\ln\tfrac1t-1+t)\bigr) .
+```
+
+And $`b(\ln\frac1t-1+t)\gt\ln\kappa+2\ln\frac1t`$ for $`1/2\le t\le0.7`$: the difference decreases in $`t`$ there, and at $`t=0.7`$ it is checked with rational bounds for $`b=41`$, hence for all larger $`b`$ (part (D)). So $`D_b(xt)\lt D_b(x)D_1(rt)/D_1(r)\le D_1(rt)`$, against (14.2).
+
+So $`T(g)\ge0.7`$. ∎
+
+*Remarks.* (a) The conditions (14.1) to (14.3) for two centres alone cannot give more than about 0.704, reached near $`b=1`$, $`x\to1`$, $`c=2`$, $`o=3`$ (numerical, not proved). (b) What is added to the proof of Theorem E is (14.3), the optimality of $`o`$. (c) A second program, `check_averaged_model_0_7.py` (full mode only), treats the cases $`2\le c\le14`$ again from the definitions, but $`o\ge c+2`$ only up to $`o=2c+11`$; larger $`o`$ are covered by the first program alone.
+
+**Proposition 14.1 (upper bound).** The constant in Theorem L cannot be raised above $`3000/3169=0.9467`$.
+
+*Proof.* Take the family of section 12 with greedy run on the averaged rate. Let two upgrades $`W`$ and $`R`$ be possible, let $`z`$ be the rate after $`W`$, and let $`D_W`$, $`D_R`$ be the drops of the mean total at rate $`z`$. After $`W`$ the mean total at $`z`$ is $`N`$, after $`R`$ it is $`N+D_W-D_R`$. (After $`W`$ the centre of $`R`$ still has its old number of servers and is stable at $`z`$. The formula needs $`D_W`$ to be finite at $`z`$; where it is used below, $`az\lt3`$ or $`bz\lt2`$ holds. If the centre of $`W`$ is not stable at $`z`$ with its old number of servers, then $`R`$ leaves the rate below $`z`$ anyway and is worse. In steps 4 and 5 this does not occur, and in (ii) and (iii) the centre of $`R`$ is stable at $`z`$, which bounds $`z`$ as shown.) So $`R`$ gives the larger rate if $`D_R\gt D_W`$ at $`z`$. The steps of section 12 become:
+
+* (i) Equal workloads: $`D_c(y)`$ decreases in $`c`$ by (C2).
+* (ii) $`W`$ is $`2\to3`$ at a B-centre while an A-centre has $`c=1`$ or 2 servers: $`az\lt2`$, so $`bz\lt2`$, and $`D_c(az)\ge D_2(az)\gt D_2(bz)`$, as $`a\gt b`$ and $`D_2`$ increases.
+* (iii) $`W`$ is $`3\to4`$ at an A-centre while a B-centre has one server: $`y=bz\lt1`$ and $`u=az=(a/b)y\lt3`$. Here $`D_3(u)\lt Q_3(u)=u^4/((3-u)(6+4u+u^2))`$. $`Q_3(u)/u^2`$ increases on $`(0,3)`$, since $`2p-up'=36+6u+u^3\gt0`$ for $`p=(3-u)(6+4u+u^2)`$. So $`D_3(u)\lt y^2Q_3(a/b)\lt0.26\,y^2`$, while $`D_1(y)\ge y^2`$, as $`D_1(y)/y^2`$ increases from 1.
+* Step 4: one upgrade changes the mean total by $`O(1)`$ and $`N`$ is of order $`k`$, so $`z\to t_0`$, and (N3) applies.
+* Step 5: for the same reason $`z`$ lies in $`[t_0-\delta,T_1+\delta]`$ for $`k`$ large, and (N4) applies.
+* Step 6 is unchanged: some A-centre keeps at most 3 servers, so $`T(\text{greedy})\lt3/a`$.
+* Step 7: at a fixed rate $`\tau\lt1`$ the mean total for (light 1; A 4; B 3) is at most $`5k(L_4(a)+\frac65L_3(b))+O(1)\lt N`$ for $`k`$ large, by (N1), so $`T\gt\tau`$. ∎
+
+(`check_averaged_upper_bound.py` tests (iii) at sample points in exact fractions and runs greedy itself in floating point.)
+
+**Corollary L.1 (closed networks, another greedy rule).** *Found by the referee and read by one other AI session only.* Let $`g`$ be the allocation that greedy reaches when it maximises the averaged rate $`\lambda_N`$ at each step, with any choice at ties. In the closed network with $`N`$ jobs
+
+```math
+\mathrm{TH}_N(g)\ \ge\ 0.7\,\Bigl(1-\frac1{\sqrt N}\Bigr)\,\mathrm{TH}_N(\text{best}) .
+```
+
+The factor is above $`1/2`$ exactly from $`N=13`$ on (0.4979 at $`N=12`$, 0.5059 at $`N=13`$).
+
+*Proof.* Let $`o`$ be best for $`\mathrm{TH}_N`$. By [Theorem I](#11-theorem-i-closed-against-open-and-a-changed-rule), Theorem L and (11.1), $`\mathrm{TH}_N(g)\ge\lambda_N(g)\ge0.7\max\lambda_N\ge0.7\,\lambda_N(o)\ge0.7\,(y^*_N/N)\,\mathrm{TH}_N(o)`$, and $`y^*_N/N\gt1-1/\sqrt N`$. The factor exceeds $`1/2`$ iff $`1/\sqrt N\lt2/7`$, that is $`4N\gt49`$. ∎
+
+This says nothing about greedy on $`\mathrm{TH}_N`$ itself, for which $`1/2`$ is still the best constant proved here. It is also weaker than Corollary K.1 and Corollary I.1, which need single moves or a search over the rate.
+
+## 15. Theorem P: closed networks with at most four jobs
+
+A *local optimum* is an allocation such that no single move raises $`\mathrm{TH}_N`$. From here on all networks are closed.
+
+**Lemma 6.** Let $`\rho_i\le\rho_j`$, let centre $`i`$ have $`k\ge2`$ servers and centre $`j`$ one. Moving one server from $`i`$ to $`j`$ does not lower $`\mathrm{TH}_N`$, in any network. If $`N\ge2`$ and there is at least one more centre, it raises $`\mathrm{TH}_N`$ strictly, unless $`\rho_i=\rho_j`$ and $`k=2`$.
+
+*Proof.* (a) *For the two centres alone with $`s`$ jobs, $`\mathrm{TH}_s(i{:}1,\,j{:}k)\ge\mathrm{TH}_s(i{:}k,\,j{:}1)`$.* Scale $`\rho_i=1`$, $`\rho_j=l\ge1`$. Let $`\beta(n)=\prod_{h\le n}\min(h,k)`$, and let $`A_s=\sum_{m\le s}l^m/\beta(m)`$ and $`B_s=\sum_{m\le s}l^{s-m}/\beta(m)`$ be the convolutions with the $`k`$ servers at $`j`$ and at $`i`$. Then $`A_{s+1}=A_s+l^{s+1}/\beta(s+1)`$ and $`B_{s+1}=l\,B_s+1/\beta(s+1)`$. The claim for $`s+1`$ jobs, $`A_{s+1}/A_s\le B_{s+1}/B_s`$, reads
+
+```math
+l^{s+1}B_s-A_s\le\beta(s+1)\,(l-1)\,A_sB_s .
+```
+
+The left side is $`(l-1)\sum_{m\le s}\frac1{\beta(m)}\sum_{h=m}^{2s-m}l^h`$. In both sides, divided by $`l-1`$ (for $`l=1`$ both are 0), compare the coefficients of $`l^e`$, $`0\le e\le2s`$, with $`d=\lvert e-s\rvert`$: on the left $`\sum_{n=0}^{s-d}1/\beta(n)`$, on the right $`\sum_{n=0}^{s-d}\beta(s+1)/(\beta(n)\beta(n+d))`$. As $`n+d\le s`$ and $`\beta`$ is nondecreasing, the right one is at least as large, term by term.
+
+(b) For the two centres alone $`\mathrm{TH}_s`$ is concave in the split of a fixed number of servers ([section 7](#7-two-centres-throughput-is-concave-in-each-server-number-and-supermodular), Corollary (a)). Let $`h(x)`$ be $`\mathrm{TH}_s`$ with $`x`$ servers at $`j`$ and $`k+1-x`$ at $`i`$. If $`h(1)\gt h(2)`$, then $`h`$ falls from 1 on, so $`h(1)\gt h(k)`$, against (a). So $`h(1)\le h(2)`$ for every $`s`$.
+
+(c) So $`W_s/R_s`$ is nondecreasing in $`s`$, where $`W`$ and $`R`$ are the convolutions of the pair before and after the move. By [Lemma 1](#1-comparison-lemma) the move does not lower $`\mathrm{TH}_N`$ in the network. (Lemma 1 states the strict form, for a ratio that is not constant on $`0..N`$. If the ratio is constant there, $`G`$ changes by one and the same factor for $`N-1`$ and $`N`$ jobs, and $`\mathrm{TH}_N`$ does not change.) $`W_1/R_1=1`$, and $`W_2-R_2`$ is $`\rho_j^2/2`$ for $`k\ge3`$ and $`(\rho_j^2-\rho_i^2)/2`$ for $`k=2`$. If this is positive, $`W/R`$ is not constant and the gain is strict. ∎
+
+*Consequence.* Let $`N\ge2`$ and $`M\ge3`$. If $`c`$ is a local optimum, $`c_i=1`$ and $`c_j\ge2`$, then $`\rho_i\le\rho_j`$. So in a local optimum the centres with more than one server are the heaviest ones. The lemma compares a centre with one server and a centre with several; it says nothing about two centres that both have at least two. Shanthikumar and Yao (1988, abstract) state that an *optimal* allocation gives more servers to centres with a higher workload.
+
+**Theorem P.** For $`N\le4`$, every $`M`$, every $`C`$ and all workloads, a local optimum has the largest throughput. So greedy followed by improving single moves is then optimal.
+
+(Greedy alone can fail at $`N=3`$ already, by [Theorem A](#2-theorem-a-exactly-when-greedy-can-fail). $`N=1`$ and $`N=2`$ are easy. For $`M\le2`$ the statement holds for all $`N`$, by Corollary (a) of section 7.)
+
+*Proof.* Let $`M\ge3`$. $`N=1`$ is trivial. Let $`c`$ be a local optimum, $`t=\mathrm{TH}_N(c)`$, and for an allocation $`u`$ put $`F(u)=t\,G(N)-G(N-1)`$, with $`G`$ formed for $`u`$. Then $`F(u)\lt0`$ iff $`\mathrm{TH}_N(u)\gt t`$, and $`F(c)=0`$. Suppose there is an allocation with $`F\lt0`$ and as many servers as $`c`$, and let $`o`$ be one that is as near to $`c`$ as possible, in the sum of $`\lvert o_i-c_i\rvert`$.
+
+*Step 1.* Either no centre has $`c_i=1\lt o_i`$, or no centre has $`o_j=1\lt c_j`$. Otherwise take such $`i`$ and $`j`$. By the consequence of Lemma 6, $`\rho_i\le\rho_j`$. By Lemma 6, applied to $`o`$, moving a server from $`i`$ to $`j`$ in $`o`$ does not lower TH, and the result is nearer to $`c`$, a contradiction.
+
+*Step 2, for $`N=4`$.* Fix a centre $`i`$ and write $`r=\rho_i`$. $`f_i(2)=r^2`$ for one server and $`r^2/2`$ for at least 2. $`f_i(3)`$ is $`r^3`$ times $`1,\frac14,\frac16`$ for 1, 2, at least 3 servers. $`f_i(4)`$ is $`r^4`$ times $`1,\frac18,\frac1{18},\frac1{24}`$ for 1, 2, 3, at least 4 servers. Let $`S=\sum\rho_i`$, $`s=S-r`$, $`e_2`$ the sum of $`\rho_k\rho_l`$ over the pairs $`k\lt l`$ without $`i`$, $`x_k=f_k(2)`$, $`X=\sum_{k\ne i}x_k`$ and $`g_2=e_2+X`$. With at most four jobs the only products of two factors that depend on servers are the $`x_ix_k`$. Giving centre $`i`$ its second, third and fourth server lowers $`F`$ by
+
+```math
+d_1=\frac{r^2}2(tg_2-s)+\frac34r^3(ts-1)+\frac78tr^4,\qquad d_2=\frac{r^3}{12}(ts-1)+\frac5{72}tr^4,\qquad d_3=\frac{tr^4}{72},
+```
+
+and later ones by 0. Only $`d_1`$ depends on the other allocations, through $`X`$. It increases with $`X`$, so it falls when other centres get a second server.
+
+(i) *If $`c_i\ge2`$, then $`d_2\ge d_3`$.* This reads $`t(S-r/3)\ge1`$. $`t`$ is at least the throughput $`H_3/H_4`$ with 2 servers at $`i`$ and one at each other centre, so it is enough that $`(s+2r/3)H_3\ge H_4`$. With $`h_n`$ the convolution of the other centres (one server each), $`H_3=r^3/4+r^2h_1/2+rh_2+h_3`$, $`H_4=r^4/8+r^3h_1/4+r^2h_2/2+rh_3+h_4`$ and $`s=h_1`$. The difference is
+
+```math
+\frac{r^4}{24}+\frac{r^3s}3+r^2\Bigl(\frac{s^2}2+\frac{h_2}6\Bigr)+r\Bigl(sh_2-\frac{h_3}3\Bigr)+(sh_3-h_4)\ge0 ,
+```
+
+as $`sh_n\ge h_{n+1}`$.
+
+(ii) *At $`X=X(c)`$: $`d_1\ge d_2`$ and $`d_1\ge d_3`$ for every $`i`$.* $`t`$ is at least the throughput with one server at $`i`$ and $`c_k`$ at the others. Let $`g_n`$ be the convolution of the others under $`c`$ ($`g_0=1`$, $`g_1=s`$, and $`g_2`$ is the number above). Then $`t\ge G_3/G_4`$ with $`G_3=r^3+r^2g_1+rg_2+g_3`$ and $`G_4=rG_3+g_4`$. After division by $`r^2`$ the first claim is $`t(g_2/2+2rs/3+29r^2/36)\ge s/2+2r/3`$, and it follows from
+
+```math
+G_3\Bigl(\frac{g_2}2+\frac{rs}6+\frac{5r^2}{36}\Bigr)\ge\Bigl(\frac s2+\frac{2r}3\Bigr)g_4 .
+```
+
+Without $`r`$: $`g_2g_3\ge g_1g_4`$ (log-concavity). At $`r^1`$: $`g_1g_3/6+g_2^2/2\ge2g_4/3`$, as $`g_1g_3\ge g_4`$ and $`g_2^2\ge g_1g_3\ge g_4`$ ($`g_n/g_{n-1}`$ is nonincreasing). The other terms on the left are at least 0. In the same way $`d_1\ge d_3`$ follows from
+
+```math
+G_3\Bigl(\frac{g_2}2+\frac{rs}4+\frac{r^2}9\Bigr)\ge\Bigl(\frac s2+\frac{3r}4\Bigr)g_4 ,
+```
+
+with $`g_1g_3/4+g_2^2/2\ge3g_4/4`$ at $`r^1`$.
+
+*Step 3.* Pass from $`c`$ to $`o`$, one server up and one down at a time, as many up as down. For $`o_i\gt c_i`$ let $`u_i`$ be the drop of $`F`$ when $`i`$ gets its first further server in $`c`$. For $`o_j\lt c_j`$ let $`v_j`$ be the rise of $`F`$ when $`j`$ loses its first server in $`c`$.
+
+* *If no centre has $`o_j=1\lt c_j`$,* the losses of servers do not touch any $`x`$, and they rise as they go on, by (i), so each costs at least $`v_j`$. The gains at $`i`$ are at most $`u_i`$ each: by (i) if $`c_i\ge2`$; if $`c_i=1`$ by (ii), and because the first drop at $`i`$ can only have become smaller when other centres got second servers.
+* *If no centre has $`c_i=1\lt o_i`$,* no gain touches any $`x`$, and by (i) each is at most $`u_i`$. The losses at $`j`$ cost at least $`v_j`$ each: by (i) and (ii), and because $`X`$ only grows when other centres fall to one server, which raises $`d_1`$.
+
+For all $`i`$, $`j`$ as above the single moves give $`v_j-u_i\ge0`$. This is exact, as in both cases one of the two changes leaves all $`x`$ fixed. So $`F(o)\ge F(c)=0`$, a contradiction.
+
+*$`N=3`$.* The same with $`d_1=\frac{r^2}2(tS+\frac{tr}2-1)`$, $`d_2=\frac{tr^3}{12}`$, then 0, and no product terms. $`d_1\ge d_2`$ as $`tS\ge1`$ ($`t\ge h_2/h_3\ge1/h_1`$ with one server everywhere, $`h_n`$ now the convolution of all centres). *$`N=2`$:* $`d_1=\frac{tr^2}2`$, then 0. ∎
+
+(Checks: `check_four_jobs_algebra.py`, every formula and inequality for $`N=4`$ symbolically, full mode only; `check_four_jobs.py`, 2000 random networks with their 2099 local optima, exact fractions. The second is a test on random networks.)
+
+## 16. Theorem Q: from five jobs on, single moves can stop too early
+
+**Theorem Q.** (a) For every $`M\ge4`$ and every $`N`$ from 5 to 200 there is a network with $`M`$ centres in which greedy itself ends at an allocation that every single move makes strictly worse and that is not best. (b) There is an $`N_1`$ such that for every $`M\ge4`$ and all $`N\ge N_1`$ there is a network with $`M`$ centres and a local optimum that is not best.
+
+The referee read (a) for $`M=4`$ and $`N\le40`$, and (b) for $`M=4`$. The steps to $`M\gt4`$ and to $`N`$ from 41 to 200 were *found by the referee and read by one other AI session only*. In (b) it is not said whether greedy ends at that allocation, and $`N_1`$ was not computed. So for $`M\ge4`$ Theorem P is sharp, apart from the numbers of jobs between 200 and $`N_1`$. For $`M=3`$ and $`N\ge5`$ the question is open.
+
+The losses in these examples are tiny and need workloads that are nearly tied. They have no practical weight.
+
+*Proof of (a) for $`M=4`$.* This is an exact computation. [checks/table_local_optima_N5_40.txt](checks/table_local_optima_N5_40.txt) and [checks/table_local_optima_N41_200.txt](checks/table_local_optima_N41_200.txt) list for each $`N`$ rational workloads $`(p,1,1,q)`$, the allocation of 10 servers at which greedy ends, and a strictly better one. The programs check every step of greedy and every single move. The only ties of greedy are between the two centres of workload 1 when they have equally many servers, and both choices lead to the same end. For $`N\le40`$ there are two separate programs: `local_optimum_certificate_1.py` (convolutions) and `local_optimum_certificate_2.py` (sums over states, throughput as a mean number of busy servers). For $`N`$ from 41 to 200 there is one program here, `local_optimum_certificate_41_200.py`; in the full mode it goes through the whole table, in the default mode it takes $`N=200`$ only. The first of these programs was also run on the second table, and so was a separate program of the referee, which is not published here. Both agree.
+
+*The example with five jobs.* Workloads $`\frac{37}{100}`$, 1, 1, $`\frac{228}{125}=1.824`$, ten servers. Greedy ends at $`(2,2,2,4)`$, and $`(1,3,3,3)`$ is better.
+
+| Allocation | Throughput | Compared with (2,2,2,4) |
+|---|---|---|
+| **(2,2,2,4)**, where greedy ends | 2268028972059000/2063906701614979 = 1.098901 | |
+| **(1,3,3,3)** | 11603948273569500/10559155596705131 = 1.098947 | better by 0.0000416 of it |
+| (1,2,3,4), (1,3,2,4) | 1.098675 | worse |
+| (2,3,2,3), (2,2,3,3) | 1.098670 | worse |
+| (1,2,2,5) | 1.069924 | worse |
+| (3,2,2,3) | 1.067513 | worse |
+| (2,1,3,4), (2,3,1,4) | 0.869153 | worse |
+| (2,1,2,5), (2,2,1,5) | 0.857480 | worse |
+| (3,1,2,4), (3,2,1,4) | 0.856566 | worse |
+
+The last twelve allocations are all the single moves from $`(2,2,2,4)`$. The best of them loses a fraction $`2.06\cdot10^{-4}`$.
+
+*Proof of (b) for $`M=4`$.* Take base servers $`c=(1,2,2,3)`$ for centres $`p,m,m',q`$, and two more servers. The workloads are $`\rho_i=c_i(1+a_i'/N^2)`$, $`a_i'=a_i+2w_i/N`$, with constants $`a_i`$, $`w_i`$ to be chosen. A *state* is the pair of centres that get no further server. These two have ratio $`\rho_i/c_i`$ near 1, the other two $`c/(c+1)`$. For a state $`\{i,j\}`$ the generating function is
+
+```math
+\sum_nG(n)z^n=\frac{R(z)}{(1-x_iz)(1-x_jz)},\qquad x_i=\rho_i/c_i ,
+```
+
+with $`R`$ analytic for $`z`$ of modulus below $`4/3`$. Let $`\hat r=R'(1)/R(1)`$, $`e_i=a_i'/N^2`$, $`s=a_i'+a_j'`$, $`\eta=a_i'^2+a_i'a_j'+a_j'^2`$. The coefficient of $`z^n`$ in $`1/((1-x_iz)(1-x_jz))`$ is $`\sum_hh_h(e_i,e_j)\binom{n+1}{h+1}`$, with $`h_h`$ the complete homogeneous polynomial. Expand $`R`$ at 1. (Its second-order term gives second differences, of size $`O(N^{-2})`$; the poles beyond 1 give exponentially small terms.) This gives
+
+```math
+\frac{G(N)}{R(1)}=N+1-\hat r+\frac s2+\frac1N\Bigl(\frac s2+\frac\eta6-\hat rs\Bigr)+O(N^{-2}),
+```
+
+```math
+\frac{G(N)-G(N-1)}{R(1)}=1+\frac sN+\frac1{N^2}\Bigl(\frac\eta2-\hat rs\Bigr)+O(N^{-3}) .
+```
+
+With $`K=\hat r+s/2`$ the quotient is
+
+```math
+1-\mathrm{TH}=\frac1N+\frac{K-1}{N^2}+\frac1{N^3}\Bigl[\frac\eta3-\frac s2+(1-K)^2+s(1-K)\Bigr]+O(N^{-4}) . \qquad\text{(16.1)}
+```
+
+$`\hat r`$ is a sum over the four centres: $`L_{c+1}(c)+O(N^{-2})`$ for a centre with $`c+1`$ servers, and $`c\,p_c'(c)/p_c(c)+O(N^{-2})`$ for one with $`c`$ servers, where $`p_c`$ is the polynomial of [section 3](#3-theorem-b-greedy-is-right-for-large-n-when-workloads-and-c-are-fixed). Let $`\Delta_i`$ be the difference of the two, that is $`(\log E_c)'(1)`$ in the notation of section 3: $`4/3`$ for $`c=1`$, $`43/18`$ for $`c=2`$, $`1630/477=3.4171\ldots`$ for $`c=3`$. Choose $`a_i=2(\Delta_i-\Delta_m)`$. Then $`K=K_0+(w_i+w_j)/N+O(N^{-2})`$ for the state $`\{i,j\}`$, with $`K_0`$ the same for all states. So in (16.1) the terms that depend on the state are $`N^{-3}`$ times
+
+```math
+y_i+y_j+\frac{a_ia_j}3,\qquad y_i=w_i+\frac{a_i^2}3-\frac{a_i}2+a_i(1-K_0),
+```
+
+and the $`y_i`$ can be given any values by the choice of the $`w_i`$. Take $`y_p=y_q=0`$ and $`y_m=y_{m'}=-y`$ with $`y\gt0`$. As $`a_m=a_{m'}=0`$, the state $`\{m,m'\}`$ costs $`-2y`$, the states $`\{p,m\},\{p,m'\},\{q,m\},\{q,m'\}`$ cost $`-y`$, and $`\{p,q\}`$ costs
+
+```math
+\frac{a_pa_q}3=\frac43\Bigl(\frac43-\frac{43}{18}\Bigr)\Bigl(\frac{1630}{477}-\frac{43}{18}\Bigr)=-\frac{2071}{1431}=-1.447\ldots
+```
+
+So for $`0\lt y\lt1.44`$, $`y\ne2071/2862=0.7236\ldots`$, and $`N`$ large, both $`\{m,m'\}`$ and $`\{p,q\}`$ have a strictly higher throughput than the four mixed states, and they differ from each other. Take the worse of the two. Its single moves are these. A server from an upgraded centre to one that is not upgraded gives a mixed state. A server from one upgraded centre to the other leaves three centres of ratio near 1, with $`1-\mathrm{TH}=2/N+O(N^{-2})`$. A server taken from a centre that is not upgraded and has $`c\ge2`$ leaves $`\mathrm{TH}\le(c-1)/c+o(1)`$. All are strictly worse for $`N`$ large. ∎
+
+(`check_local_optimum_expansion.py`, full mode only, compares (16.1) with 50-digit values up to $`N=400`$: the differences approach the predicted limits like $`1/N`$. A test.)
+
+*More than four centres.* Take the network with four centres and add $`M-4`$ centres with workload $`e\gt0`$ and one server each; $`C`$ grows by $`M-4`$. For fixed $`N`$ there are finitely many allocations, and for each of them $`\mathrm{TH}_N`$ tends, as $`e\to0`$, to the value for the first four centres alone, whatever number of servers the new centres have. So all strict inequalities of the network with four centres persist for small $`e`$. There are new options.
+
+* A move from a centre $`j`$ with $`c_j\ge2`$ to a new centre. Its limit is the throughput with one server less at $`j`$. This is strictly smaller, because $`c_j\le4\lt N`$ (consequence of [Lemma 1](#1-comparison-lemma)).
+* A move from a new centre does not exist, as the new centres have one server.
+* In greedy, a server for a new centre gains an amount that tends to 0. Every step of greedy in the network with four centres gains a fixed positive amount, as the centre has at most 3 servers before it, and $`3\lt N`$.
+
+The ties of greedy between the two equal centres stay exact ties by symmetry, and both choices lead to the same end. How small $`e`$ has to be may depend on $`N`$; $`N_1`$ does not depend on $`M`$. ∎ (`check_local_optimum_extensions.py` tests this with $`e=10^{-9}`$ and 1, 3 and 6 further centres, in exact fractions.)
+
+**How bad can a local optimum be?** An exact example (`check_local_optimum_loss_1.py` with two evaluators, `check_local_optimum_loss_2.py`): $`N=26`$, workloads 0.31288, 0.999653, 0.999653, 5.811506. The allocation $`(1,4,4,15)`$ loses the fraction 0.001802 against $`(2,3,3,16)`$, and every single move from it is worse; the best one loses only $`1.1\cdot10^{-7}`$. This is the largest loss that a floating-point search found. What is proved for all local optima is that they reach at least $`1/2`$ ([Corollary H.1](#10-theorem-h-at-least-half-in-the-closed-network)).
+
+**A remark on discrete concavity.** An M-concave function (Murota) lives on integer points with a fixed sum, and a local optimum under single exchanges is then a global one. So Theorem Q shows that $`\mathrm{TH}_N`$ is in general not M-concave on the allocations of a fixed number of servers. This can be seen directly at $`N=5`$. Let $`A=(2,2,2,4)`$ and $`B=(1,3,3,3)`$ in the example above. The exchange property would ask, for the first centre, where $`A`$ has more servers than $`B`$, that $`\mathrm{TH}(A)+\mathrm{TH}(B)`$ be at most $`\mathrm{TH}(1,3,2,4)+\mathrm{TH}(2,2,3,3)`$ or at most $`\mathrm{TH}(1,2,3,4)+\mathrm{TH}(2,3,2,3)`$. All four allocations on the right are single moves from $`A`$, so they are worse than $`A`$, which is worse than $`B`$. So both fail. M-natural concave functions are M-concave when restricted to a fixed sum (a standard fact, quoted from memory). So $`\mathrm{TH}_N`$ is in general not M-natural concave in the server numbers either. This remark was checked by the AI session that built this page and by no referee.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Runs the checks of this page. No network. Nothing is written outside a temporary folder. One job at a time, one core.
 #   bash verify.sh        needs Python 3.10 or newer (no packages) and a C++17 compiler
-#   bash verify.sh full   everything: also family_certificate_2.py, which needs the Python package mpmath
+#   bash verify.sh full   everything: also five programs that need the Python packages mpmath and sympy, and a table of 160 cases
 #   PYTHON and CXX name another Python or compiler.
 # Exit 0: everything passed. 1: a check failed. 64: unknown argument. 77: a tool is missing.
 set -euo pipefail
@@ -13,16 +13,18 @@ PY=${PYTHON:-python3}; CC=${CXX:-g++}
 command -v "$PY" >/dev/null || { echo "missing: $PY" >&2; exit 77; }
 "$PY" -c 'import sys; sys.exit(sys.version_info<(3,10))' || { echo "missing: Python 3.10 or newer" >&2; exit 77; }
 command -v "$CC" >/dev/null || { echo "missing: a C++ compiler ($CC)" >&2; exit 77; }
-if [ "$MODE" = full ]; then "$PY" -c 'import mpmath' 2>/dev/null || { echo "missing: the Python package mpmath" >&2; exit 77; }; fi
+if [ "$MODE" = full ]; then
+  for m in mpmath sympy; do "$PY" -c "import $m" 2>/dev/null || { echo "missing: the Python package $m" >&2; exit 77; }; done
+fi
 T=$(mktemp -d); trap 'rm -rf -- "$T"' EXIT
 trap 'echo "CHECK FAILED near line $LINENO" >&2' ERR
 fail(){ echo "CHECK FAILED: $*" >&2; exit 1; }
 step(){ echo; echo "== $*"; }
 RAN=0
-# run PROGRAM: it asserts its numbers and how often each case was reached; the last line must be CHECK PASSED
+# run PROGRAM [ARGUMENT]: it asserts its numbers and how often each case was reached; the last line must be CHECK PASSED
 run(){
-  echo "-- $1"
-  "$PY" "checks/$1" > "$T/out.txt" || fail "$1"
+  echo "-- $1${2:+ $2}"
+  "$PY" "checks/$1" ${2:+"$2"} > "$T/out.txt" || fail "$1"
   cat "$T/out.txt"
   [ "$(tail -n 1 "$T/out.txt")" = "CHECK PASSED" ] || fail "$1 did not finish"
   RAN=$((RAN+1)); cat "$T/out.txt" >> "$T/all.txt"
@@ -73,13 +75,31 @@ run check_half_failing_networks.py
 step "Theorem I, open against closed, and three rules side by side (tests; the proofs are on paper)"
 run check_open_comparison.py
 run check_three_rules.py
-if [ "$MODE" = full ]; then [ "$RAN" -eq 31 ] || fail "$RAN programs ran, not 31"; else [ "$RAN" -eq 30 ] || fail "$RAN programs ran, not 30"; fi
+step "Theorem J, the loss of 169/3169: the inequalities of the proof"
+run two_classes_certificate_1.py
+if [ "$MODE" = full ]; then run two_classes_certificate_2.py; fi
+step "Theorem L, at least 0.7 in the averaged model, and the ceiling 3000/3169"
+run averaged_model_certificate.py
+run check_averaged_upper_bound.py
+if [ "$MODE" = full ]; then run check_averaged_model_0_7.py; fi
+step "Theorem P, at most four jobs (tests; the proof is on paper)"
+run check_four_jobs.py
+if [ "$MODE" = full ]; then run check_four_jobs_algebra.py; fi
+step "Theorem Q: four stations where single moves stop too early, exact, for N = 5 to 40 and 41 to 200"
+run local_optimum_certificate_1.py
+run local_optimum_certificate_2.py
+if [ "$MODE" = full ]; then run local_optimum_certificate_41_200.py; else run local_optimum_certificate_41_200.py 200; fi
+if [ "$MODE" = full ]; then run check_local_optimum_expansion.py; fi
+run check_local_optimum_loss_1.py
+run check_local_optimum_loss_2.py
+run check_local_optimum_extensions.py
+if [ "$MODE" = full ]; then [ "$RAN" -eq 45 ] || fail "$RAN programs ran, not 45"; else [ "$RAN" -eq 40 ] || fail "$RAN programs ran, not 40"; fi
 
 step "The long fractions in README.md and proof.md are those of the programs"
 grep -ohE '[0-9]{5,}/[0-9]{5,}' README.md proof.md | sort -u > "$T/fractions.txt"
 while read -r x; do grep -qF -- "$x" "$T/all.txt" || fail "no program prints $x"; done < "$T/fractions.txt"
-[ "$(wc -l < "$T/fractions.txt")" -eq 9 ] || fail "number of long fractions on the page"
-echo "all 9 were found"
+[ "$(wc -l < "$T/fractions.txt")" -eq 11 ] || fail "number of long fractions on the page"
+echo "all 11 were found"
 
 step "Altered statements and certificates must be rejected"
 N=0
@@ -112,7 +132,12 @@ rejects "coupling table: a wrong rate" checks/check_half_sections.py 's/(1, 0, 1
 rejects "the factor, for 101 stations" checks/check_half_failing_networks.py 's/^FACTOR = Q(1, 2)/FACTOR = Q(96, 100)/' check_half_failing_networks.py "a guarantee of 0.96 in place of 1/2"
 rejects "the exchange step" checks/check_half_failing_networks.py 's/LIGHT = Q(1, 2)/LIGHT = Q(1)/' check_half_failing_networks.py "the exchange step with rho_j T < b in place of b/2"
 rejects "TH_N <= (N/y*_N) lam_N" checks/check_open_comparison.py 's/^SLACK = Q(1) /SLACK = Q(99, 100) /' check_open_comparison.py "the upper bound of Theorem I, lowered by one percent"
-[ "$N" -eq 17 ] || fail "not all alterations were tried"
+rejects "the limit of the loss" checks/two_classes_certificate_1.py 's/F(169,3169)/F(170,3169)/' two_classes_certificate_1.py "a limit loss of 170/3169 in place of 169/3169"
+rejects "a case fails" checks/averaged_model_certificate.py 's/^th=F(7,10)/th=F(705,1000)/' averaged_model_certificate.py "0.705 in place of 0.7 in the averaged model"
+rejects "B is not better" checks/table_local_optima_N5_40.txt 's/^\(5 .*\) 1824\/1000/\1 1842\/1000/' local_optimum_certificate_1.py "the workload 1.842 in place of 1.824 in the example with five jobs"
+rejects "a single move is not worse" checks/table_local_optima_N5_40.txt 's/^5 370\/1000/5 360\/1000/' local_optimum_certificate_2.py "the workload 0.36 in place of 0.37 in the same example"
+rejects "('B is not better', 5)" checks/local_optimum_certificate_1.py 's/assert a<b,/assert a>=b,/' local_optimum_certificate_1.py "\"no single move helps, so it is best\" for five jobs"
+[ "$N" -eq 22 ] || fail "not all alterations were tried"
 echo "$N alterations rejected"
 
 step "Every program refuses python -O, which would switch the checks off, and refuses unknown arguments"
@@ -125,9 +150,9 @@ for f in checks/*.py; do
   P=$((P+1))
 done
 if "$T/direct" nonsense > "$T/o.txt" 2>&1; then fail "the C++ program accepts an unknown argument"; fi
-[ "$P" -eq 31 ] || fail "$P programs in checks/, not 31"
+[ "$P" -eq 45 ] || fail "$P programs in checks/, not 45"
 echo "$P programs and the C++ program: yes"
 
 echo
-[ "$MODE" = full ] || echo "Not run in this mode: family_certificate_2.py, a second certificate for N >= 60 (needs mpmath)."
+[ "$MODE" = full ] || echo "Not run in this mode: five second checks that need mpmath or sympy (family_certificate_2.py, two_classes_certificate_2.py, check_averaged_model_0_7.py, check_four_jobs_algebra.py, check_local_optimum_expansion.py), and the examples of Theorem Q for N = 41 to 199."
 echo "ALL CHECKS OF THE MODE \"$MODE\" PASSED in $SECONDS s"
