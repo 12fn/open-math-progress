@@ -1,0 +1,83 @@
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=round,font=\footnotesize]
+\definecolor{holds}{HTML}{257DE0}
+\definecolor{fails}{HTML}{F47230}
+\definecolor{ink}{HTML}{191919}
+\definecolor{soft}{HTML}{666666}
+\definecolor{grid}{HTML}{D9D9D9}
+\node[anchor=mid west,inner sep=0pt,text=ink] at (0.0,8.0) {Where the bound is proved};
+\draw[grid,line width=0.4pt,line join=round] (92.0,20.0) -- (92.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (92.0,60.0) {$-$1};
+\draw[grid,line width=0.4pt,line join=round] (124.0,20.0) -- (124.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (124.0,60.0) {0};
+\draw[grid,line width=0.4pt,line join=round] (156.0,20.0) -- (156.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (156.0,60.0) {1};
+\draw[grid,line width=0.4pt,line join=round] (188.0,20.0) -- (188.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (188.0,60.0) {2};
+\draw[grid,line width=0.4pt,line join=round] (220.0,20.0) -- (220.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (220.0,60.0) {3};
+\draw[grid,line width=0.4pt,line join=round] (252.0,20.0) -- (252.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (252.0,60.0) {4};
+\draw[grid,line width=0.4pt,line join=round] (284.0,20.0) -- (284.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (284.0,60.0) {5};
+\draw[grid,line width=0.4pt,line join=round] (316.0,20.0) -- (316.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (316.0,60.0) {6};
+\draw[grid,line width=0.4pt,line join=round] (348.0,20.0) -- (348.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (348.0,60.0) {7};
+\draw[grid,line width=0.4pt,line join=round] (380.0,20.0) -- (380.0,50.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (380.0,60.0) {8};
+\node[anchor=mid west,inner sep=0pt,text=soft] at (394.0,60.0) {$\alpha$};
+\node[anchor=mid west,inner sep=0pt,text=soft] at (0.0,26.0) {known in 2011};
+\node[anchor=mid west,inner sep=0pt,text=soft] at (0.0,44.0) {this paper};
+\fill[holds] (108.0,26.0) circle[radius=2.6pt];
+\fill[holds] (124.0,26.0) circle[radius=2.6pt];
+\fill[holds] (140.0,26.0) circle[radius=2.6pt];
+\fill[holds] (156.0,26.0) circle[radius=2.6pt];
+\fill[holds] (172.0,26.0) circle[radius=2.6pt];
+\fill[holds] (188.0,26.0) circle[radius=2.6pt];
+\fill[holds] (204.0,26.0) circle[radius=2.6pt];
+\fill[holds] (220.0,26.0) circle[radius=2.6pt];
+\fill[holds] (236.0,26.0) circle[radius=2.6pt];
+\fill[holds] (252.0,26.0) circle[radius=2.6pt];
+\fill[holds] (268.0,26.0) circle[radius=2.6pt];
+\fill[holds] (284.0,26.0) circle[radius=2.6pt];
+\fill[holds] (300.0,26.0) circle[radius=2.6pt];
+\fill[holds] (316.0,26.0) circle[radius=2.6pt];
+\fill[holds] (332.0,22.0) rectangle (388.0,30.0);
+\fill[holds] (98.4,40.0) rectangle (388.0,48.0);
+\node[anchor=mid west,inner sep=0pt,text=ink] at (0.0,82.0) {Close to $-$1: the best constant in place of 1};
+\draw[grid,line width=0.4pt,line join=round] (92.0,200.0) -- (387.0,200.0);
+\node[anchor=mid east,inner sep=0pt,text=soft] at (86.0,200.0) {0};
+\draw[grid,line width=0.4pt,line join=round] (92.0,150.0) -- (387.0,150.0);
+\node[anchor=mid east,inner sep=0pt,text=soft] at (86.0,150.0) {0.5};
+\draw[grid,line width=0.4pt,line join=round] (92.0,100.0) -- (387.0,100.0);
+\node[anchor=mid east,inner sep=0pt,text=soft] at (86.0,100.0) {1};
+\draw[ink,line width=1.4pt,line join=round] (92.0,200.0) -- (94.9,192.3) -- (97.9,186.2) -- (100.8,180.7) -- (103.8,175.6) -- (106.7,170.8) -- (109.7,166.2) -- (112.6,161.9) -- (115.6,157.7) -- (118.5,153.7) -- (121.5,149.9) -- (124.4,146.2) -- (127.4,142.6) -- (130.3,139.1) -- (133.3,135.7) -- (136.2,132.4) -- (139.2,129.2) -- (142.1,126.1) -- (145.1,123.1) -- (148.0,120.2) -- (151.0,117.3) -- (153.9,114.5) -- (156.9,111.8) -- (159.8,109.1) -- (162.8,106.5) -- (165.8,103.9) -- (166.9,102.9) -- (168.1,102.0) -- (169.3,101.0) -- (170.5,100.0) -- (174.6,100.0) -- (186.4,100.0) -- (210.0,100.0) -- (269.0,100.0) -- (328.0,100.0) -- (387.0,100.0);
+\node[anchor=mid west,inner sep=0pt,text=ink] at (180.5,114.0) {the bound holds: constant 1};
+\node[anchor=mid west,inner sep=0pt,text=ink] at (129.8,164.0) {the bound fails};
+\node[anchor=mid west,inner sep=0pt,text=soft] at (0.0,214.0) {this paper};
+\fill[fails] (92.0,210.0) rectangle (162.3,218.0);
+\fill[fails!35] (163.3,210.0) rectangle (169.9,218.0);
+\fill[holds!35] (171.1,210.0) rectangle (327.5,218.0);
+\fill[holds] (328.5,210.0) rectangle (387.0,218.0);
+\draw[soft,line width=0.4pt,line join=round] (92.0,219.0) -- (92.0,222.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (92.0,230.0) {$-$1};
+\draw[soft,line width=0.4pt,line join=round] (162.8,219.0) -- (162.8,222.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (162.8,230.0) {$-$0.94};
+\draw[soft,line width=0.4pt,line join=round] (210.0,219.0) -- (210.0,222.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (210.0,230.0) {$-$0.9};
+\draw[soft,line width=0.4pt,line join=round] (269.0,219.0) -- (269.0,222.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (269.0,230.0) {$-$0.85};
+\draw[soft,line width=0.4pt,line join=round] (328.0,219.0) -- (328.0,222.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (328.0,230.0) {$-$0.8};
+\draw[soft,line width=0.4pt,line join=round] (387.0,219.0) -- (387.0,222.0);
+\node[anchor=mid,inner sep=0pt,text=soft] at (387.0,230.0) {$-$0.75};
+\node[anchor=mid west,inner sep=0pt,text=soft] at (401.0,230.0) {$\alpha$};
+\fill[holds] (92.0,246.0) rectangle (102.0,254.0);
+\node[anchor=mid west,inner sep=0pt,text=ink] at (106.0,250.0) {holds, by hand};
+\fill[holds!35] (174.0,246.0) rectangle (184.0,254.0);
+\node[anchor=mid west,inner sep=0pt,text=ink] at (188.0,250.0) {holds, computer};
+\fill[fails] (260.0,246.0) rectangle (270.0,254.0);
+\node[anchor=mid west,inner sep=0pt,text=ink] at (274.0,250.0) {fails, by hand};
+\fill[fails!35] (338.0,246.0) rectangle (348.0,254.0);
+\node[anchor=mid west,inner sep=0pt,text=ink] at (352.0,250.0) {fails, computer};
+\end{tikzpicture}

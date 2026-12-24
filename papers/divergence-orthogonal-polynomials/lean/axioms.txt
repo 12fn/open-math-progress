@@ -1,0 +1,3 @@
+'BinomialDivergence.binomial_divergence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialDivergence.kravchuk_normalised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialDivergence.poisson_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]

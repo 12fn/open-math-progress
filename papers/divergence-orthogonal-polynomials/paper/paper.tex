@@ -1,0 +1,390 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bin}{\mathrm{bin}}
+\newcommand{\Po}{\mathrm{Po}}
+\newcommand{\NB}{\mathrm{NB}}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\Var}{\mathrm{Var}}
+\newcommand{\case}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title[Lower bounds for the divergence]{Quadratic lower bounds for the information divergence\\ by second orthogonal polynomials}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/divergence-orthogonal-polynomials}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $K$ be the normalised second orthogonal polynomial of a probability law $Q$. We study the bound $D(P\|Q)\ge(\E_PK)^2/2$ for all laws $P$ with $\E_PK\le0$. For binomial laws P.~Harremo\"es and F.~Mat\'u\v s proved it if the mean is an integer, and conjectured it in general (2020). It was later announced without proof. We give a proof for all $n\ge2$ and $0<p<1$, without numerical cases. It rests on a lemma that uses only the least value and the mean absolute value of $K$. The lemma also gives a criterion by skewness and kurtosis, and the known Poisson case without numerical steps. For Poisson laws P.~Harremo\"es, O.~Johnson and I.~Kontoyiannis conjectured the analogous bound for the polynomials of every order $k$ (2016); we show that it fails for each $k\ge3$. For Gamma laws with density proportional to $x^\alpha e^{-x}$, P.~Harremo\"es and C.~Vignat conjectured the bound of order $2$ for all $\alpha>-1$. We prove it for $\alpha\ge-\frac45$ and disprove it for $\alpha\le-0.94$. With computer assistance these ranges become $\alpha\ge-0.933$ and $\alpha\le-0.934$. We also treat negative binomial laws with $r\ge2$ and with $r\le\frac14$.
+\end{abstract}
+\maketitle
+
+\section{Results}\label{sec:intro}
+
+\emph{The bound.} Logarithms are natural. For probability laws $P,Q$ let $D(P\|Q)=\E_P\log\frac{dP}{dQ}$ be the information divergence, with $D=\infty$ if $P$ is not absolutely continuous with respect to $Q$. Let $Q$ be a law on the line, not concentrated on two points or on one, with mean $m$, variance $\sigma^2$, skewness $\gamma$ and finite kurtosis $\beta=\E(\frac{x-m}\sigma)^4$. With $z=\frac{x-m}\sigma$ the normalised second orthogonal polynomial of $Q$ is
+\begin{equation}\label{K}
+K=\frac{z^2-\gamma z-1}{\sqrt{\beta-1-\gamma^2}},\qquad \E_QK=0,\quad \E_QK^2=1 .
+\end{equation}
+Indeed $\E_Q(z^2-\gamma z-1)^2=\beta-1-\gamma^2$, and this is positive. If $P$ has the same mean as $Q$ and the variance $v\sigma^2$, then $\E_PK=-(1-v)/\sqrt{\beta-1-\gamma^2}$. So $\E_PK\le0$ means that $P$ varies too little. We ask for which $Q$
+\begin{equation}\label{B}
+D(P\|Q)\ge\tfrac12(\E_PK)^2\qquad\text{for every law $P$ with }\E_PK\le0 .
+\end{equation}
+(As $K$ is bounded below, $\E_PK$ always makes sense.) Bounds of this form were studied by P.~Harremo\"es and coauthors \cite{H06,HV,HJK,HM}. They give the exact rate in several limit theorems. In a neighbourhood of $0$, that is for $-\varepsilon\le\E_PK\le0$, they follow from the sign of a third moment. The difficulty is to have them for all $\E_PK\le0$.
+
+\emph{Binomial laws.} Let $Q=\bin(n,p)$ with $n\ge2$, $0<p<1$, $q=1-p$. Then $K$ is the normalised Kravchuk polynomial
+\begin{equation}\label{Kbin}
+K(x)=\frac{(x-np)^2-(1-2p)(x-np)-npq}{pq\sqrt{2n(n-1)}} .
+\end{equation}
+Harremo\"es and Mat\'u\v s \cite[Theorem 3.3]{HM} proved $D(P\|Q)\ge\frac12(\E_PK)^2$ if $np$ is an integer and $-2^{-1/2}\le\E_P\mathcal K_2\le0$, where $\mathcal K_2$ is the polynomial in their normalisation. For $n\le13$ they checked $78$ cases numerically. Their Conjecture 3.4 reads: ``We conjecture that Theorem 3.3 holds without the conditions that $np$ is an integer.'' They note that for fixed $p$ it holds for all large $n$.
+
+\begin{theorem}\label{main}
+For all $n\ge2$ and $0<p<1$, the binomial law $\bin(n,p)$ satisfies \eqref{B}: for every probability vector $P$ on $\{0,\dots,n\}$ with $\E_PK\le0$ we have $D(P\|\bin(n,p))\ge\frac12(\E_PK)^2$.
+\end{theorem}
+No lower limit for $\E_PK$ is needed. If $P$ has the mean $np$ and the variance $v\,npq$ with $v\le1$, the bound is $\frac{n}{4(n-1)}(1-v)^2$. 
+
+\emph{Poisson laws.} Let $\lambda>0$ and let
+\begin{equation}\label{Ck}
+C_k(x)=(\lambda^kk!)^{-1/2}\sum_{l=0}^k\binom kl(-\lambda)^{k-l}\,x(x-1)\cdots(x-l+1)
+\end{equation}
+be the normalised Charlier polynomials. Harremo\"es, Johnson and Kontoyiannis \cite{HJK} write: ``Conjecture 17. For any random variable $X$ with values in $\N_0$ and for any $k\in\N$ we have $D(X\|\Po(\lambda))\ge\frac{\E[C_k^\lambda(X)]^2}2$ if $\E[C_k^\lambda(X)]\le0$.'' For $k=1$ this is elementary. For $k=2$ it is their Theorem~19, for every $\lambda>0$; parts of the proof there are checked numerically. Their Theorem 18 is the version of the conjecture near $0$, for every $k$.
+
+\begin{theorem}\label{poisson}
+\textup{(i) (Harremo\"es, Johnson, Kontoyiannis)} For every $\lambda>0$, $\Po(\lambda)$ satisfies \eqref{B}, with $K=C_2$.
+
+\textup{(ii)} Let $k\ge3$ and $0<\lambda\le1/k^2$, and let $X=k-1$ be constant. Then $\E\,C_k(X)<0$ and $D(X\|\Po(\lambda))<\frac12(\E\,C_k(X))^2$. So Conjecture 17 is false for each $k\ge3$.
+\end{theorem}
+What we add in (i) is a proof without numerical steps. An example for (ii) is $k=3$, $\lambda=\frac1{10}$, $X=2$: here $D(X\|\Po(\lambda))<5.399$, but the bound would be greater than $24.39$. Theorem 18 of \cite{HJK} is not affected. That such a bound can fail for higher orders was known before: Harremo\"es and Vignat \cite[Section V]{HV} found numerically a counterexample of order $3$ for a Gamma law.
+
+\emph{Gamma laws.} For $\alpha>-1$ let $\Ga_{\alpha+1}$ be the law with density $x^\alpha e^{-x}/\Ga(\alpha+1)$ on $(0,\infty)$. Here $K$ is the normalised Laguerre polynomial of order $2$, with positive leading coefficient. Harremo\"es and Vignat \cite[Conjecture 9]{HV} conjectured that \eqref{B} holds for these laws. (The words ``for any $k\in\N$'' stand in the conjecture, but there is no $k$ in the inequality, and the sentence before it says ``of order $2$''.) They proved it for $\alpha\ge\frac{13}2$ and, with numerical integration, if $2\alpha$ is an integer \cite[Theorems 15 and 16]{HV}. This includes the exponential law ($\alpha=0$).
+
+\begin{theorem}\label{gamma}
+\textup{(i)} For every real $\alpha\ge-\frac45$, the law $\Ga_{\alpha+1}$ satisfies \eqref{B}.
+
+\textup{(ii)} For $-1<\alpha\le-0.94$ it does not.
+
+\textup{(iii) (computer-assisted)} For $\alpha\ge-0.933$ it does, and for $-1<\alpha\le-0.934$ it does not.
+\end{theorem}
+So the conjecture is true except in a short interval next to $-1$; see Figure~\ref{fig}. We do not prove that there is only one change between $-0.934$ and $-0.933$.
+
+\begin{figure}[ht]
+\centering\input{../figure/gamma.tikz}
+\caption{The Gamma laws with density proportional to $x^\alpha e^{-x}$. Above: the values of $\alpha$ for which \eqref{B} was proved in \cite{HV} (dots: with numerical integration), and those of Theorem~\ref{gamma}(i). Below: the largest constant $c$ such that $D(P\|Q)\ge c\,(\E_PK)^2/2$ whenever $\E_PK\le0$. The curve is computed in floating point and proves nothing; it leaves the value $1$ at $\alpha\approx-0.9335$. The bar shows what is proved in Theorem~\ref{gamma}, and how.}\label{fig}
+\end{figure}
+
+\emph{General laws.} The next criterion needs no computation. It covers many laws at once.
+
+\begin{theorem}\label{crit}
+Let $Q$ have skewness $\gamma$ and finite kurtosis $\beta$ as above. If
+\begin{equation}\label{C}
+\beta\ge2+\tfrac32\gamma^2+\tfrac1{16}\gamma^4 ,
+\end{equation}
+then $Q$ satisfies \eqref{B}. In particular, let $\gamma=0$ and $\beta\ge2$. Then for every $P$ with $\E_P(x-m)^2=v\sigma^2$, $v\le1$,
+\[
+D(P\|Q)\ge\frac{(1-v)^2}{2(\beta-1)} .
+\]
+\end{theorem}
+
+\emph{Negative binomial laws.} For $r>0$ and $0<\theta<1$ let $\NB(r,\theta)$ be the law on $\N_0$ with the weights $\frac{\Ga(r+x)}{\Ga(r)\,x!}(1-\theta)^r\theta^x$.
+
+\begin{theorem}\label{nb}
+If $r\ge2$, then $\NB(r,\theta)$ satisfies \eqref{B} for all $0<\theta<1$. For $0<r\le\frac14$ and $\theta=\frac1{20}$ it does not, and the constant $X=1$ is a counterexample.
+\end{theorem}
+
+\emph{What was known about Theorem \ref{main}.} The statement is not ours, and it has been announced. In a paper of 2022 P.~Harremo\"es states a bound near $0$ for measures and continues \cite[Section VI]{H22}: ``For Gaussian distributions, Poisson distributions, and binomial distributions one may even drop the condition $E_p(X)\in[-\epsilon,0]$ as long as $E_p(X)\le0$ and the the orthogonal polynomials have sufficiently small order, but each case require special techniques and the proofs are computationally involved, but actually it gies some slight simplifications if we drop the condition that the measures should be normalized..'' The introduction of \cite{H22} says that ``most of the proofs are omitted'', and this one is not given. A paper of 2025 \cite[(126)]{H25} prints the inequality for binomial laws with a reference to \cite{HM}. It is printed there without a sign condition, after the remark that such inequalities may be extended to all positive or negative values ``in a number of important cases''. We found no published proof. Conjecture 3.4 is thus proved here in full, but the credit for the statement belongs to \cite{HM,H22}. 
+
+The bound for hypergeometric laws that follows from Theorem~\ref{main}, namely $D(\mathrm{hyp}(N,K,n)\|\bin(n,\frac KN))\ge\frac{n(n-1)}{4(N-1)^2}$, is not new: it is due to A.~J.~Stam \cite{S}, as reported in \cite[(7)]{JGK}, and it is (13) and Theorem 4.3 in \cite{HM}. See \cite{JGK} for more on this problem.
+
+\section{The lemma}\label{sec:lemma}
+
+\begin{proposition}\label{dual}
+Let $K$ be a random variable on a probability space with law $Q$, with $\E K=0$, $\E K^2=1$ and $K\ge-l$. Then \eqref{B} holds if and only if
+\begin{equation}\label{exp}
+\E e^{-tK}\le e^{t^2/2}\qquad\text{for all }t\ge0 .
+\end{equation}
+If \eqref{exp} is strict for $t>0$, then $D(P\|Q)>\frac12(\E_PK)^2$ whenever $\E_PK<0$. In \eqref{B} the constant $\frac12$ cannot be replaced by a larger one, for any such $Q$.
+\end{proposition}
+\begin{proof}
+Assume \eqref{exp}, and let $\mu=\E_PK\le0$ and $D(P\|Q)<\infty$. Let $f=dP/dQ$. As $\mu K$ is bounded above, Jensen's inequality gives
+\[
+\mu^2-D(P\|Q)=\E_P\log\frac{e^{\mu K}}f\le\log\E_P\frac{e^{\mu K}}f\le\log\E e^{\mu K}\le\tfrac12\mu^2 ,
+\]
+with strict inequality at the end if \eqref{exp} is strict and $\mu<0$.
+
+For $t\ge0$ let $\Lambda(t)=\log\E e^{-tK}$, let $P_t$ have the density $e^{-tK-\Lambda(t)}$ with respect to $Q$, and let $m=\Lambda'(t)=-\E_{P_t}K$. As $\Lambda$ is convex and $\Lambda'(0)=0$, we have $m\ge0$. Also $D(P_t\|Q)=tm-\Lambda(t)$. If \eqref{exp} fails at $t$, then $D(P_t\|Q)<tm-\frac{t^2}2\le\frac{m^2}2$, and \eqref{B} fails for $P_t$.
+
+Finally $K^2e^{-tK}\le e^{tl}K^2$ is integrable. So for $t\to0$ we have $\Lambda(t)=\frac{t^2}2+o(t^2)$ and $m=t+o(t)$, and $D(P_t\|Q)/m^2\to\frac12$.
+\end{proof}
+
+\begin{lemma}\label{key}
+Let $\E K=0$, $\E K^2=1$ and $K\ge-l$ with $l>0$. If $l^2\le3$ and $l\,\E|K|\le1$, then for $t>0$
+\[
+\E e^{-tK}\le1+\frac{\cosh(lt)-1}{l^2}<e^{t^2/2} .
+\]
+If $l\le1$, the condition $l\,\E|K|\le1$ holds by itself, because $\E|K|\le(\E K^2)^{1/2}=1$.
+\end{lemma}
+\begin{proof}
+Let $m=\E K^-=\E K^+=\frac12\E|K|>0$, so $lm\le\frac12$. Put $a=\E[K^2;K<0]$. Then $a\le lm\le\frac12$ and $\E[K^2;K>0]=1-a$. We estimate $\E[e^{-tK}-1+tK]=\E e^{-tK}-1$ separately for $K<0$ and $K>0$.
+
+\emph{Negative part.} The function $(e^y-1-y)/y^2$ increases for $y>0$. So for $-l\le K<0$ we have $e^{-tK}-1+tK\le K^2(e^{lt}-1-lt)/l^2$, and
+\[
+\E[e^{-tK}-1+tK;K<0]\le\frac{a}{l^2}\,A,\qquad A=e^{lt}-1-lt .
+\]
+
+\emph{Positive part.} For $k>0$ let $H(k)=\frac{1-e^{-tk}}k=\int_0^te^{-sk}ds$. This is a convex function, so it lies above its tangent at $c:=(1-a)/m$:
+\[
+1-e^{-tk}=kH(k)\ge kH(c)+H'(c)(k^2-ck) .
+\]
+We take the mean over $\{K>0\}$. The last term vanishes, because $\E[K^2-cK;K>0]=(1-a)-cm=0$. Hence $\E[1-e^{-tK};K>0]\ge mH(c)$ and
+\[
+\E[e^{-tK}-1+tK;K>0]\le m(t-H(c))=(1-a)\,t^2g(tc),\qquad g(y)=\frac{e^{-y}-1+y}{y^2}=\int_0^1(1-s)e^{-sy}ds .
+\]
+The function $g$ decreases. Moreover $c\ge l$, since $1-a-lm\ge1-2lm\ge0$. So the positive part is at most $\frac{1-a}{l^2}B$ with $B=e^{-lt}-1+lt$.
+
+\emph{Sum.} We have $A\ge B$ and $a\le\frac12$, so $\E e^{-tK}-1\le\frac{aA+(1-a)B}{l^2}\le\frac{A+B}{2l^2}=\frac{\cosh(lt)-1}{l^2}$.
+
+\emph{Second inequality.} We compare the coefficients of $t^{2j}$ in
+\[
+\frac{\cosh(lt)-1}{l^2}=\sum_{j\ge1}\frac{l^{2j-2}t^{2j}}{(2j)!}\qquad\text{and}\qquad e^{t^2/2}-1=\sum_{j\ge1}\frac{t^{2j}}{2^jj!} .
+\]
+We have $\frac{(2j)!}{2^jj!}=1\cdot3\cdot5\cdots(2j-1)\ge3^{j-1}\ge l^{2j-2}$. For $j=1$ there is equality, and for $j=3$ the inequality is strict.
+\end{proof}
+The number $3$ is best possible. For $l\ge1$ let $K=\pm l$ with probability $\frac1{2l^2}$ each, and $K=0$ otherwise. Then $l\,\E|K|=1$ and $\E e^{-tK}=1+(\cosh(lt)-1)/l^2$. The coefficient of $t^4$ is $l^2/24$. If $l^2>3$, it is larger than $\frac18$, and \eqref{exp} fails for small $t$.
+
+\begin{proof}[Proof of Theorem \ref{crit}]
+For all real $z$ we have $z^2-\gamma z-1\ge-(1+\frac{\gamma^2}4)$. So $K\ge-l$ with $l=(1+\frac{\gamma^2}4)/\sqrt{\beta-1-\gamma^2}$. The condition $l\le1$ is $\beta-1-\gamma^2\ge(1+\frac{\gamma^2}4)^2$, and this is \eqref{C}. Lemma~\ref{key} and Proposition~\ref{dual} give \eqref{B}. If $\gamma=0$, then $\E_PK=-(1-v)/\sqrt{\beta-1}$.
+\end{proof}
+\emph{Examples.} For the normal law ($\beta=3$) the bound is $\frac14(1-v)^2$. (This is elementary, since $D(P\|Q)\ge\frac12(v-1-\log v)$.) For the Laplace law ($\beta=6$) it is $\frac1{10}(1-v)^2$, and for the logistic law ($\beta=\frac{21}5$) it is $\frac5{32}(1-v)^2$. The uniform law has $\beta=\frac95$ and does not satisfy \eqref{C}. But Lemma~\ref{key} applies with $l^2=\frac54$ and $l\,\E|K|=\frac5{3\sqrt3}<1$, and \eqref{B} is $D(P\|Q)\ge\frac58(1-v)^2$. In C.~Morris's natural exponential families with quadratic variance function \cite{M}, $V(\mu)=v_0\mu^2+v_1\mu+v_2$, one has $\beta-1-\gamma^2=2(1+v_0)$ and $\gamma^2=V'(\mu)^2/V(\mu)=4v_0+\frac{\delta}{V}$ with $\delta=v_1^2-4v_0v_2$. So \eqref{C} says
+\[
+1+v_0+\frac{\delta}{4V}\le\sqrt{2(1+v_0)} .
+\]
+This holds for the Gamma laws with $\alpha\ge0$ (where $v_0=\frac1{\alpha+1}$, $\delta=0$), for the generalised hyperbolic secant laws with $V=\frac{\mu^2}r+r$, $r\ge1$ ($v_0=\frac1r$, $\delta=-4$), and for the Poisson laws with $\lambda\ge0.604$ ($v_0=0$, $\delta=1$, $V=\lambda$). For laws on the integers only the values of $K$ at integers matter, and this gives more.
+
+\section{Binomial laws}\label{sec:bin}
+
+By Proposition~\ref{dual} and Lemma~\ref{key}, Theorem~\ref{main} follows from the next lemma.
+\begin{lemma}\label{lem:bin}
+Let $x$ have the law $\bin(n,p)$ with $n\ge2$, and let $-l$ be the least value of $K(x)$ on $\{0,\dots,n\}$. Then $l\le\sqrt2$ and $l\,\E|K|\le1$.
+\end{lemma}
+\begin{proof}
+If $x$ is replaced by $n-x$ and $p$ by $q$, then $K$ does not change. So let $p\le\frac12$ and put $h=\frac pq\le1$. With $N=\sqrt{n(n-1)/2}$ and $y=n-x$ we have
+\begin{equation}\label{e2}
+N K(x)=\frac{x(x-1)}{2h}-xy+\frac{y(y-1)h}2 .
+\end{equation}
+Indeed, write $x$ as a sum of $n$ independent Bernoulli variables. After standardisation they take the value $h^{-1/2}$ for a success and $-h^{1/2}$ for a failure. The right side of \eqref{e2} is their second elementary symmetric polynomial $e_2$. If $S$ is their sum, then the sum of their squares is $n+\frac{1-2p}{\sqrt{pq}}S$, and $2e_2=S^2-\frac{1-2p}{\sqrt{pq}}S-n$ with $S=\frac{x-np}{\sqrt{pq}}$. This is \eqref{Kbin}. We also see that $\E K=0$ and $\E K^2=1$. So $l>0$. If $l\le1$, we are done by the last sentence of Lemma~\ref{key}. Let $l>1$.
+
+\case{Step 1: $K(x)<-1$ is possible only for $x=1$, and only if $n\ge3$.} If $x=0$ or $y=0$, then $K(x)>0$. For $n=2$ we have $K(1)=-1$. For $n\ge3$
+\begin{equation}\label{K1}
+K(1)=-\sqrt{\tfrac{2(n-1)}n}\,\Bigl(1-\tfrac{(n-2)h}2\Bigr)\ge-\sqrt2 .
+\end{equation}
+For $y=1$, $n\ge3$, the same formula holds with $\frac1h\ge1$ in place of $h$, so $K(n-1)\ge-\frac{\sqrt2}2$. Let $x,y\ge2$, so $n\ge4$. By the inequality of the means $NK(x)\ge\sqrt{x(x-1)y(y-1)}-xy=-xy(1-\rho)$ with
+\[
+\rho^2=\frac{(x-1)(y-1)}{xy}=1-\frac{n-1}{xy}\ge1-\frac{n-1}{2(n-2)}=\frac{n-3}{2(n-2)}\ge\frac14 .
+\]
+As $xy(1-\rho^2)=n-1$, we get $K(x)\ge-\frac{n-1}{N(1+\rho)}=-\sqrt{\frac{2(n-1)}n}\,\frac1{1+\rho}\ge-\frac{\sqrt2}{1.5}>-1$.
+
+So $n\ge3$ and $l=-K(1)\le\sqrt2$.
+
+\case{Step 2: $K(x)>0$ for all $x\ge2$.} Put $u=(n-2)h>0$ and $s=\sqrt{\frac{2n}{n-1}}$. By \eqref{K1}, $l>1$ says that $1-\frac u2>\frac s2$, that is, $u<u_0:=2-s$. By \eqref{e2}
+\[
+hNK(2)=1-2u+\kappa u^2,\qquad \kappa=\frac{n-3}{2(n-2)}=\frac12-\frac1{2(n-2)} .
+\]
+This decreases in $u$ on $[0,u_0]$, because $\kappa u<1$ there. Let $e=\frac1{n-1}\le\frac12$. Then $s^2=2+2e$ and $\frac1{n-2}=\frac e{1-e}\le2e$. For $u=u_0$ we have $1-2u_0+\frac12u_0^2=\frac12s^2-1=e$, and the value is
+\[
+e-\frac{u_0^2}2\cdot\frac e{1-e}\ge e(1-u_0^2)>0,
+\]
+since $0<u_0<2-\sqrt2<1$. Hence $K(2)>0$. As a function of a real variable, $K$ is a quadratic polynomial with positive leading coefficient, and $K(1)<0<K(2)$. So $K>0$ on $[2,\infty)$.
+
+\case{Step 3: $l\,\E|K|\le1$.} By the first two steps, $K(1)=-l$ is the only negative value. So $l\,\E|K|=2l\,\E K^-=2l^2\,\Pro(x=1)$. We use \eqref{K1}, where the bracket is positive, and $h\ge p$ and $1-w\le e^{-w}$:
+\[
+l^2\,\Pro(x=1)=2(n-1)\,p\,q^{n-1}\Bigl(1-\tfrac{(n-2)h}2\Bigr)^2\le2(n-1)\,p\,e^{-(n-1)p-(n-2)p}\le\frac{2(n-1)}{e\,(2n-3)} .
+\]
+The last step is $we^{-w}\le\frac1e$ with $w=(2n-3)p$. The right side decreases in $n$. For $n=3$ it is $\frac4{3e}<0.4906<\frac12$.
+\end{proof}
+
+\emph{Remarks.} (1) If $np$ is an integer, the least value of $K$ is $K(np)=-\sqrt{\frac n{2(n-1)}}\ge-1$ \cite{HM}. So the case of \cite[Theorem 3.3]{HM} needs only the easy part $l\le1$ of Lemma~\ref{key}, and no numerical cases. If $np$ is not an integer, $l$ can come close to $\sqrt2$. (2) The sign condition is needed. For example, let $n=2$, $p=\frac14$ and $X=2$. Then $K(2)=\frac{1}{h}=3$ and the bound would be $4.5$, but $D=\log16<2.8$. (3) Theorem~\ref{main} is about probability laws. For measures $P$ of any mass, with $D=\sum(P\log\frac PQ-P+Q)$, a bound near $0$ is given in \cite{H22,H25}. For all $\mu=\E_PK\le0$ it does not hold for every binomial law. Take $Q=\bin(2,\frac13)$ and $P=e^{-2K}Q$, with total mass $M=\frac49e^{-1}+\frac49e^2+\frac19e^{-4}>3.4$. Then $D=-2\mu-(M-1)<-2\mu-2\le\frac{\mu^2}2$. So a version for measures needs some restriction on $n$ and $p$.
+
+\section{Poisson laws}\label{sec:poisson}
+
+\begin{proof}[Proof of Theorem \ref{poisson}]
+(i) Let $Q_n=\bin(n,\frac\lambda n)$ with polynomial $K_n$. For fixed $x$ and $n\to\infty$ we have $Q_n(x)\to\Po(\lambda)(x)$, and by \eqref{e2}, with $nh\to\lambda$ and $N/n\to2^{-1/2}$,
+\[
+K_n(x)\to\frac{x(x-1)-2\lambda x+\lambda^2}{\sqrt2\,\lambda}=C_2(x) .
+\]
+By Lemma~\ref{lem:bin}, $0\le e^{-tK_n}\le e^{\sqrt2\,t}$ for $t\ge0$. As $\sum_x|Q_n(x)-\Po(\lambda)(x)|\to0$, the bound \eqref{exp} for $K_n$ gives \eqref{exp} for $C_2$. Proposition~\ref{dual} finishes the proof.
+
+(ii) Put $S=(\lambda^kk!)^{1/2}C_k(k-1)$. In \eqref{Ck} the term with $l=k$ vanishes at $x=k-1$. With $j=k-l$,
+\[
+S=\sum_{j=1}^k(-1)^jb_j,\qquad b_j=\binom kj\lambda^j\frac{(k-1)!}{(j-1)!} .
+\]
+We have $b_1=\lambda k!$ and $\frac{b_{j+1}}{b_j}=\frac{\lambda(k-j)}{j(j+1)}\le\frac{\lambda(k-1)}2<\frac1{2k}\le\frac16$. So $S\le-(b_1-b_2)\le-\frac56\lambda k!<0$, and
+\[
+\tfrac12C_k(k-1)^2\ge\tfrac{25}{72}\,k!\,\lambda^{2-k}=:L(\lambda) .
+\]
+On the other side,
+\[
+D(X\|\Po(\lambda))=-\log\Po(\lambda)(k-1)=\lambda+(k-1)\log\tfrac1\lambda+\log(k-1)!=:R(\lambda) .
+\]
+Let first $\lambda=\frac1{k^2}$. For $k=3$ we have $L=18.75$ and $R<5.3$. For $k\ge4$ we have $L\ge\frac{25}{72}\cdot24\,k^{2k-4}\ge8k^4\ge128k^2$ and $R\le1+3k\log k\le1+3k^2$. Now let $\lambda$ decrease, and put $w=\log\frac1\lambda$. Then $\frac{dL}{dw}=(k-2)L\ge L$ and $\frac{dR}{dw}=k-1-\lambda<k-1$. As $L\ge18.75$ for $k=3$ and $L\ge128k^2$ for $k\ge4$, $L$ grows faster than $R$, and $L>R$ for all $\lambda\le\frac1{k^2}$.
+\end{proof}
+The reason is simple. The point $k-1$ has a probability of the size $\lambda^{k-1}$, so its divergence is only of the size $\log\frac1\lambda$. But $C_k(k-1)^2$ is of the size $\lambda^{2-k}$. For $k=2$ this square stays bounded. The same happens for the Kravchuk polynomials of order $k\ge3$. If $np=\lambda$ is fixed and $n\to\infty$, then the weights and the normalised polynomials converge at each point to those of $\Po(\lambda)$. So for $\lambda\le\frac1{k^2}$ and all large $n$ the constant $X=k-1$ violates the bound of order $k$ for $\bin(n,\frac\lambda n)$. This agrees with the words ``sufficiently small order'' in \cite{H22}. For the normal law the bound of order $4$ is true \cite{H06,HV}, and the one of order $6$ is not \cite[Section V]{HV}.
+
+\section{Gamma laws}\label{sec:gamma}
+
+Let $s=\alpha+1>0$. The law $\Ga_s$ has mean and variance $s$, skewness $\frac2{\sqrt s}$ and kurtosis $3+\frac6s$. So \eqref{K} becomes
+\begin{equation}\label{Kg}
+K(x)=\frac{x^2-2(s+1)x+s(s+1)}{\sqrt{2s(s+1)}},\qquad \min K=K(s+1)=-l,\quad l^2=\frac{s+1}{2s} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{gamma}(i)]
+If $s\ge1$, then $l\le1$ and Lemma~\ref{key} applies. Let $\frac15\le s<1$. Then $l^2\le3$, and we have to show that $l\,\E|K|\le1$. Put $u=\sqrt{s+1}$. The zeros of $K$ are $r_\pm=u^2\pm u$, and
+\[
+x^{s-1}e^{-x}\bigl(x^2-2(s+1)x+s(s+1)\bigr)=\frac d{dx}\Bigl[x^se^{-x}(s+1-x)\Bigr] .
+\]
+As $s+1-r_\pm=\mp u$, integration from $r_-$ to $r_+$ gives $\E K^-$, and with $l\,\E|K|=2l\,\E K^-$ and $l=u/\sqrt{2s}$
+\begin{equation}\label{J}
+l\,\E|K|=\frac{u\,\bigl(r_+^se^{-r_+}+r_-^se^{-r_-}\bigr)}{\Ga(s+1)} .
+\end{equation}
+The function $x^se^{-x}$ has its maximum at $x=s$. So $r_-^se^{-r_-}\le s^se^{-s}$, which decreases for $s\in(0,1)$. For $x\ge1$, $x\ge s$, the function $x^se^{-x}$ decreases in $x$ and increases in $s$, and $r_+$ increases in $s$. Finally $\Ga(s+1)\ge0.8856$ for all $s\in(0,1)$, and $\Ga(s+1)\ge\Ga(\frac43)\ge0.8929$ for $s\le\frac13$. This gives upper bounds on three intervals:
+\[
+\begin{array}{c|c|c|c|c|c}
+s&u\le&r_+\ge&r_+^se^{-r_+}\le&s^se^{-s}\le&l\,\E|K|\le\\[1pt]\hline\rule{0pt}{11pt}
+{[\frac15,\frac13]}&1.1548&2.2954&2.2954^{1/3}e^{-2.2954}<0.1330&0.5935&0.94\\[3pt]
+{[\frac13,\frac35]}&1.2650&2.4880&2.4880^{3/5}e^{-2.4880}<0.1437&0.4969&0.92\\[3pt]
+{[\frac35,1]}&1.4143&2.8649&2.8649\,e^{-2.8649}<0.1634&0.4040&0.91
+\end{array}
+\]
+So Lemma~\ref{key} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{gamma}(ii)]
+Let $0<s\le0.06$. By Proposition~\ref{dual} we need one $t>0$ with $\E e^{-tK}>e^{t^2/2}$. Put $t=g\sqrt{2s(s+1)}$. Then $-tK(x)=g(s+1)-g(x-s-1)^2$ and $\frac{t^2}2=g^2s(s+1)$. The function $\varphi(x)=x^{s-1}e^{-x}$ is convex on $(0,\infty)$, because $s<1$. The Gaussian factor is symmetric about $s+1$. So on the interval $(0,2(s+1))$ we may replace $\varphi$ by $\varphi(s+1)$:
+\[
+\int_0^\infty\varphi(x)e^{-g(x-s-1)^2}dx\ge\varphi(s+1)\sqrt{\tfrac\pi g}\;\mathrm{erf}\bigl((s+1)\sqrt g\bigr) .
+\]
+We take $g=\frac1{2s}$ and use $\frac1{\Ga(s)}=\frac s{\Ga(s+1)}\ge s$. This gives $\log\E e^{-tK}-\frac{t^2}2\ge G(s)$ with
+\[
+G(s)=\frac1{4s}+\frac14-(s+1)-(1-s)\log(1+s)+\tfrac12\log2\pi+\tfrac32\log s+\log\mathrm{erf}\Bigl(\frac{s+1}{\sqrt{2s}}\Bigr) .
+\]
+$G$ decreases on $(0,0.06]$. Indeed $\frac1{4s}+\frac32\log s$ decreases for $s<\frac16$; the derivative of $-s-(1-s)\log(1+s)$ is $-1+\log(1+s)-\frac{1-s}{1+s}<0$; and $\frac{s+1}{\sqrt s}$ decreases for $s<1$. At $s=0.06$ the terms before the last one add up to more than $0.0007$. In the last one the argument is greater than $3.059$, and $1-\mathrm{erf}(z)\le e^{-z^2}<0.00009$ there. So $G(s)\ge G(0.06)>0.0006$.
+\end{proof}
+
+\emph{The range in between.} For $s<\frac15$ we have $l^2>3$, and Lemma~\ref{key} is not enough. A sharper form of it helps for small $t$.
+
+\begin{lemma}\label{sharp}
+Let $\E K=0$, $\E K^2=1$, $K\ge-l$, and let $\frac12l\,\E|K|\le b<1$. Put $\kappa=\frac{1-b}b$ and $y=lt\ge0$. Then
+\[
+\E e^{-tK}\le1+\frac{\Phi_b(y)}{l^2},\qquad\Phi_b(y)=b\,(e^y-1-y)+(1-b)\,\frac{e^{-\kappa y}-1+\kappa y}{\kappa^2} .
+\]
+\end{lemma}
+\begin{proof}
+Let $m$, $a$, $c$ and $H$ be as in the proof of Lemma~\ref{key}, and first let $b=lm$. The estimates there give $\E e^{-tK}-1\le\frac a{l^2}(e^y-1-y)+m\bigl(t-H(\frac{1-a}m)\bigr)$, without any condition on $lm$. The derivative of the right side in $a$ is $\frac{e^y-1-y}{l^2}+H'(c)$. It is not negative, since $e^y-1-y\ge\frac{y^2}2$ and $H'(c)=-\int_0^tse^{-sc}ds\ge-\frac{t^2}2$. So we may replace $a\le b$ by $b$. Then $c=\kappa l$, and we get the claim for $b=lm$. It remains to see that $\Phi_b(y)$ increases in $b$. At $y=0$ this function and its first derivative in $y$ vanish. Its second derivative in $y$ is $F=be^y+(1-b)e^{-\kappa y}$, and $\frac{\partial F}{\partial b}=e^y-e^{-\kappa y}+\frac{(1-b)y}{b^2}e^{-\kappa y}\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{gamma}(iii), computer-assisted]
+\emph{The bound holds.} By (i) we may assume $0.067\le s\le0.2$. So $l^2\le\frac{1.067}{0.134}<7.963$. We prove \eqref{exp} and distinguish three ranges of $y=lt$.
+
+If $y\ge2l^2$, then $t\ge2l$ and $\E e^{-tK}\le e^{lt}\le e^{t^2/2}$.
+
+Let $y\le0.34$. The program (part A) evaluates \eqref{J} on $14\,000$ small intervals and gives $\frac12l\,\E|K|\le0.4812=:b$. By Taylor's formula
+\[
+\Phi_b(y)\le\frac{y^2}2-\frac{(1-b)\kappa-b}6\,y^3+\frac{be^y+(1-b)\kappa^2}{24}\,y^4 ,
+\]
+and $l^2(e^{t^2/2}-1)\ge\frac{y^2}2+\frac{y^4}{8l^2}$. By Lemma~\ref{sharp} it is enough that
+\[
+\Bigl(\frac{be^y+(1-b)\kappa^2}{24}-\frac1{8\cdot7.963}\Bigr)\,y\le\frac{(1-b)\kappa-b}6 .
+\]
+The left side increases in $y$. At $y=0.34$ it is less than $0.0128$, and the right side is greater than $0.0130$.
+
+Let $0.34\le y\le2l^2$. With $t=g\sqrt{2s(s+1)}$ we have $y=g(s+1)$, so $\frac{0.34}{s+1}\le g\le\frac1s$. Now
+\begin{equation}\label{int}
+\E e^{-tK}=\frac1{\Ga(s+1)}\int_0^\infty e^{gP(x)-x}\,s\,x^{s-1}dx,\qquad P(x)=2(s+1)x-x^2-s(s+1) .
+\end{equation}
+The program (part B) covers the region of the pairs $(s,g)$ by about $7\,800$ boxes. (It halves a box until the test succeeds, and so it looks at about $15\,000$ boxes.) For each box it computes an upper sum for \eqref{int}: the $x$-axis is cut into cells, and in each cell every factor is replaced by its largest value over the cell and the box. In each of the $7\,800$ boxes the result is below the least value of $e^{g^2s(s+1)}$.
+
+\emph{The bound fails.} For $s\le0.06$ this is (ii). For $0.06\le s\le0.066$ the program (part C) computes lower sums for \eqref{int} on $600$ intervals of $s$. For each it finds a $g$ with $\log\E e^{-tK}-\frac{t^2}2>0.0018$ on the whole interval. Then Proposition~\ref{dual} applies.
+\end{proof}
+The program is \file{check/gamma\_cert.cpp}; it runs in two seconds. It uses double precision and moves every result outwards by $8$ units of $2^{-52}$, so it is rigorous if the functions $\exp$, $\log$, $x^y$ and $\Ga$ of the C library have relative errors below this. The output stays the same if $8$ is replaced by $100\,000$. Two other programs, written by other sessions, give the same ranges (Section~\ref{sec:status}). In floating point, $\sup_t(\log\E e^{-tK}-\frac{t^2}2)$ changes its sign at $s\approx0.066495$, with $t\approx2.45$.
+
+\section{Negative binomial laws}\label{sec:nb}
+
+Let $Q=\NB(r,\theta)$. The normalised second orthogonal polynomial (Meixner) is, with $N=\sqrt{r(r+1)/2}$,
+\begin{equation}\label{Knb}
+NK(x)=\frac{x(x-1)}{2\theta}-x(r+x)+\frac{(r+x)(r+x+1)\theta}2 .
+\end{equation}
+In particular, with $u=(r+2)\theta$,
+\begin{equation}\label{K1nb}
+K(0)>0,\qquad K(1)=-\sqrt{\tfrac{2(r+1)}r}\,\Bigl(1-\frac u2\Bigr) .
+\end{equation}
+
+\begin{proof}[Proof of Theorem \ref{nb}, $r\ge2$]
+\emph{The points $x\ge2$.} By the inequality of the means $NK(x)\ge-x(r+x)(1-\rho)$ with
+\[
+\rho^2=\frac{(x-1)(r+x+1)}{x(r+x)}=1-\frac{r+1}{x(r+x)}\ge1-\frac{r+1}{2(r+2)}=\frac{r+3}{2(r+2)} ,
+\]
+and so $K(x)\ge-\sqrt{\frac{2(r+1)}r}\,\frac1{1+\rho}$. If $2\le r\le2.2$, then $\rho^2\ge0.619$ and $(1+\rho)^2>3.19>3\ge\frac{2(r+1)}r$. If $r\ge2.2$, then $(1+\rho)^2>(1+2^{-1/2})^2>2.914>\frac{2(r+1)}r$. In both cases $K(x)>-1$.
+
+If $K(1)\ge-1$, then Lemma~\ref{key} applies with $l\le1$. Let $K(1)<-1$. Then $l=-K(1)$ and $l^2\le\frac{2(r+1)}r\le3$. Moreover $u<2-\sqrt{\frac{2r}{r+1}}\le2-\sqrt{\frac43}<0.8453$. We show that $B:=l\,\E K^-<\frac12$.
+
+\emph{$K(x)>0$ for $x\ge3$.} Let $u'=(r+3)\theta\le\frac54u<1.06$. Then $\theta NK(3)=3-3u'+\frac{r+4}{2(r+3)}u'^2>3-3u'+\frac12u'^2>0$, because $u'<3-\sqrt3$. As $K$ is a quadratic polynomial with positive leading coefficient and $K(1)<0<K(3)$, it is positive on $[3,\infty)$.
+
+\emph{The point $2$.} We have $\theta NK(2)=1-2u+\kappa u^2$ with $\kappa=\frac{r+3}{2(r+2)}>\frac12$.
+
+\emph{Case $K(2)\ge0$.} Then, with $1-w\le e^{-w}$ and $z=2(r+1)\theta$,
+\[
+B=l^2Q(1)=2(r+1)\theta\Bigl(1-\frac u2\Bigr)^2(1-\theta)^r\le ze^{-(r+2)\theta-r\theta}=ze^{-z}\le\frac1e .
+\]
+
+\emph{Case $K(2)<0$.} Then $1-2u+\frac12u^2<0$, so $u>2-\sqrt2>0.5857$. With $Q(1)=r\theta(1-\theta)^r$ and $Q(2)=N^2\theta^2(1-\theta)^r$ we get
+\[
+B=l\bigl(lQ(1)-K(2)Q(2)\bigr)=\Bigl(1-\frac u2\Bigr)(r+1)\theta(1-\theta)^r\bigl[(2-u)+(2u-1-\kappa u^2)\bigr] .
+\]
+Put $w=u(1-\frac u2)$. The square bracket is $1+u-\kappa u^2\le1+w$. Also $(r+1)\theta\le u$ and $(1-\theta)^r\le e^{-ru/(r+2)}\le e^{-u/2}$. So $B\le w(1+w)e^{-u/2}$, and $w$ increases for $u<1$. On $[0.5857,0.7]$ this is at most $0.6621\cdot0.7462<0.495$, on $[0.7,0.75]$ at most $0.6885\cdot0.7047<0.486$, and on $[0.75,0.8453]$ at most $0.7263\cdot0.6873<0.4993$. Hence $l\,\E|K|=2B<1$, and Lemma~\ref{key} applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{nb}, $r\le\frac14$]
+Let $\theta=\frac1{20}$, $X=1$ and $z=\frac1r\ge4$. By \eqref{K1nb}, $K(1)<0$ and
+\[
+\tfrac12K(1)^2=(1+z)\Bigl(1-\frac{r+2}{40}\Bigr)^2\ge0.8906\,(1+z),\qquad D(X\|Q)=-\log\bigl(r\theta(1-\theta)^r\bigr)\le\log z+\log20+0.0129 .
+\]
+At $z=4$ the left number is at least $4.453$, and the right one is less than $4.396$. For $z>4$ the first bound grows with slope $0.8906$ and the second one with slope at most $\frac14$.
+\end{proof}
+For $\frac14<r<2$ the theorem says nothing. For $\theta\to1$ the law of $(1-\theta)X$ tends to $\Ga_r$; so failure for small $r$ also fits Theorem~\ref{gamma}(ii). For the geometric laws ($r=1$) we saw no violation in floating point.
+
+\section{Open points, searches and status}\label{sec:status}
+
+\emph{Open points.} (1) Is there exactly one change of the answer for the Gamma laws between $\alpha=-0.934$ and $-0.933$? (2) Negative binomial laws with $\frac14<r<2$, those with $r\le\frac14$ and other values of $\theta$, and generalised hyperbolic secant laws with $r<1$. (3) Hypergeometric reference laws: in floating point the conditions of Lemma~\ref{key} held for the second Hahn polynomial in all cases with $N\le60$ and at least three possible values, but we have no proof. (This test is not in the repository.) (4) For which $\lambda$ does the Poisson bound of order $k\ge3$ hold?
+
+\emph{Programs.} The script \file{check/run.sh} runs the program for Theorem~\ref{gamma}(iii) and a set of tests: the moments, \eqref{e2} and Lemma~\ref{lem:bin} in exact arithmetic for $1482$ pairs $(n,p)$; the bound for random and for tilted laws; Lemma~\ref{key} and Theorem~\ref{crit} for random finite laws; the counterexamples; \eqref{J}, the table and $G$; and the conditions for Theorem~\ref{nb} on a grid. False statements are planted and must be refused. Except for Theorem~\ref{gamma}(iii), no proof uses a computer beyond evaluating a few elementary functions at single points.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, OpenCitations, the web, and public lists of recent proofs made with AI. We found no proof of Conjecture 3.4 of \cite{HM}, no refutation of Conjecture 17 of \cite{HJK}, and nothing on Conjecture 9 of \cite{HV} for the $\alpha$ added here. zbMATH, Crossref, GitHub and Google Scholar were not searched. OpenCitations lists two papers that cite \cite{HM}; we know only their abstracts. We read \cite{HM,HJK,HV,H22} in the arXiv versions, the relevant passage of \cite{H25}, and searched the text of \cite{JGK}. The papers \cite{H06,M,S} are cited after these sources. A search named two later texts that might be related, arXiv:1906.09152 and arXiv:2407.12921. In both a word search found nothing on these conjectures. An earlier conference paper of the authors of \cite{HJK} on the same subject (2008) was not read.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proofs and wrote the text and the programs. One AI session wrote the notes behind this paper. A second one refereed them on the same day. It found every step sound and asked for small fixes, which are included. It also contributed Theorem~\ref{poisson}(ii), the counterexample in Theorem~\ref{nb}, the example of the uniform law and remark (3) in Section~\ref{sec:bin}, and it had found Lemma~\ref{key} with the constant $3$, Theorem~\ref{crit} and the range $\alpha\ge-\frac45$ independently, the last with a small computed part. When this text was written, every step was proved again; the range $\lambda\le\frac1{k^2}$ in Theorem~\ref{poisson}(ii) and the equivalence in Proposition~\ref{dual} were added. For Theorem~\ref{gamma}(iii) there are three separately written programs, one from each of these three sessions. A further AI session refereed the text of this paper on 24 December 2026. It proved every statement again and found no gap; its corrections of the wording are included. With its own programs it checked Lemma~\ref{lem:bin} in exact arithmetic for $1435$ pairs $(n,p)$, the counterexamples in interval arithmetic, and Theorem~\ref{gamma}(iii) at $14$ single values of $s$ by another method (a series in place of sums over cells). Theorem~\ref{main} is also proved in Lean~4 with Mathlib (folder \file{lean/}), for all $n\ge2$ and $0<p<1$ and every probability vector $P$, and so is the failure of the Poisson bound for $k=3$, $\lambda=\frac1{10}$; there is no \texttt{sorry}, and only the three standard axioms are used. Another AI session compared the Lean statements with the paper. The other results are not in Lean. No human expert has checked the paper, and it is not peer reviewed.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{H06} P. Harremo\"es, \emph{Lower bounds for divergence in the central limit theorem}, in: General Theory of Information Transfer and Combinatorics, Lecture Notes in Computer Science 4123, Springer, 2006, pp.~578--594.
+\bibitem{H22} P. Harremo\"es, \emph{Unnormalized measures in information theory}, 2022, \href{https://arxiv.org/abs/2202.02668}{arXiv:2202.02668}.
+\bibitem{H25} P. Harremo\"es, \emph{Probability via expectation measures}, Entropy \textbf{27} (2025), 102, \href{https://doi.org/10.3390/e27020102}{doi:10.3390/e27020102}.
+\bibitem{HJK} P. Harremo\"es, O. Johnson, I. Kontoyiannis, \emph{Thinning and information projections}, 2016, \href{https://arxiv.org/abs/1601.04255v1}{arXiv:1601.04255v1}.
+\bibitem{HM} P. Harremo\"es, F. Mat\'u\v s, \emph{Bounds on the information divergence for hypergeometric distributions}, Kybernetika \textbf{56} (2020), 1111--1132, \href{https://doi.org/10.14736/kyb-2020-6-1111}{doi:10.14736/kyb-2020-6-1111}, \href{https://arxiv.org/abs/2002.03002}{arXiv:2002.03002}.
+\bibitem{HV} P. Harremo\"es, C. Vignat, \emph{Lower bounds on information divergence}, 2011, \href{https://arxiv.org/abs/1102.2536v1}{arXiv:1102.2536v1}.
+\bibitem{JGK} O. Johnson, L. Gavalakis, I. Kontoyiannis, \emph{Relative entropy bounds for sampling with and without replacement}, 2024, \href{https://arxiv.org/abs/2404.06632v1}{arXiv:2404.06632v1}.
+\bibitem{M} C. Morris, \emph{Natural exponential families with quadratic variance functions}, Ann. Statist. \textbf{10} (1982), 65--80.
+\bibitem{S} A. J. Stam, \emph{Distance between sampling with and without replacement}, Statistica Neerlandica \textbf{32} (1978), 81--91.
+\end{thebibliography}
+\end{document}

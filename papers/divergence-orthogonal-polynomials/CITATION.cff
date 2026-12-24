@@ -1,0 +1,61 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite P. Harremoës and F. Matúš, P. Harremoës, O. Johnson and I. Kontoyiannis, and P. Harremoës and C. Vignat for the questions and the earlier results."
+title: "Quadratic lower bounds for the information divergence by second orthogonal polynomials"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. Let K be the normalised second orthogonal polynomial of a probability
+  law Q. The bound D(P||Q) >= (E_P K)^2/2 for all laws P with E_P K <= 0 is proved for all binomial laws (Conjecture 3.4
+  of P. Harremoës and F. Matúš, 2020, later announced without proof), for Gamma laws with alpha >= -4/5, for negative
+  binomial laws with r >= 2, and under a condition on skewness and kurtosis. The Poisson case, known from P. Harremoës,
+  O. Johnson and I. Kontoyiannis, follows without numerical steps, and their Conjecture 17 on orders k >= 3 is shown to be
+  false. For Gamma laws with alpha <= -0.94 the bound fails (Conjecture 9 of P. Harremoës and C. Vignat, 2011); with
+  computer assistance it holds for alpha >= -0.933 and fails for alpha <= -0.934.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/divergence-orthogonal-polynomials"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/divergence-orthogonal-polynomials"
+license: Apache-2.0
+keywords:
+  - information divergence
+  - relative entropy
+  - binomial distribution
+  - Poisson distribution
+  - Gamma distribution
+  - orthogonal polynomials
+references:
+  - type: article
+    authors:
+      - family-names: Harremoës
+        given-names: Peter
+      - family-names: Matúš
+        given-names: František
+    title: "Bounds on the information divergence for hypergeometric distributions"
+    journal: "Kybernetika"
+    volume: 56
+    year: 2020
+    start: 1111
+    end: 1132
+    doi: 10.14736/kyb-2020-6-1111
+    url: "https://arxiv.org/abs/2002.03002"
+  - type: article
+    authors:
+      - family-names: Harremoës
+        given-names: Peter
+      - family-names: Johnson
+        given-names: Oliver
+      - family-names: Kontoyiannis
+        given-names: Ioannis
+    title: "Thinning and information projections"
+    year: 2016
+    url: "https://arxiv.org/abs/1601.04255"
+  - type: article
+    authors:
+      - family-names: Harremoës
+        given-names: Peter
+      - family-names: Vignat
+        given-names: Christophe
+    title: "Lower bounds on information divergence"
+    year: 2011
+    url: "https://arxiv.org/abs/1102.2536"

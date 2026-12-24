@@ -71,6 +71,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [How likely is a beta variable to stay below its mean, or below a point near it?](beta-distribution-shifted-mean/) (partly computer-assisted)
 - [Baccara: is there only one optimal way to play?](baccara-equilibrium-uniqueness/) (computer-assisted)
 - [How far is a normal pair from independence, if we count the work of moving probability?](earth-movers-correlation-normal/) (**partly Lean**)
+- [How far from the binomial law are data that vary too little? Quadratic bounds for the information divergence](divergence-orthogonal-polynomials/) (main theorem in **Lean**, one part computer-assisted)
 
 ## Analysis, polynomials and recurrences
 

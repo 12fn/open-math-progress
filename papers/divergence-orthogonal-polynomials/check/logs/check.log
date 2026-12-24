@@ -1,0 +1,43 @@
+A  (l E|K|)/2 <= 0.4812 for 0.067 <= s <= 0.2: certified
+B  the bound holds for s in [0.067, 0.0675]: certified, 762 boxes
+B  the bound holds for s in [0.0675, 0.068]: certified, 406 boxes
+B  the bound holds for s in [0.068, 0.069]: certified, 482 boxes
+B  the bound holds for s in [0.069, 0.07]: certified, 344 boxes
+B  the bound holds for s in [0.07, 0.075]: certified, 1216 boxes
+B  the bound holds for s in [0.075, 0.08]: certified, 1018 boxes
+B  the bound holds for s in [0.08, 0.09]: certified, 1826 boxes
+B  the bound holds for s in [0.09, 0.1]: certified, 1460 boxes
+B  the bound holds for s in [0.1, 0.12]: certified, 2178 boxes
+B  the bound holds for s in [0.12, 0.15]: certified, 2732 boxes
+B  the bound holds for s in [0.15, 0.2]: certified, 2758 boxes
+C  the bound fails for every s in [0.06, 0.066]: certified, least excess 0.0018
+GAMMA CERTIFICATE COMPLETE
+planted: (l E|K|)/2 <= 0.4812 for s >= 0.06    refused
+planted: the bound holds for s in [0.066, 0.067]  refused
+planted: the bound fails for s in [0.0665, 0.0675] refused
+ok    binomial, exact: moments, formula (7), l^2 <= 2, l E|K| <= 1, one negative value if l > 1 (1482 pairs (n,p), 456 with l > 1, largest l E|K| = 1)
+ok    planted error caught: l^2 <= 3/2 for binomial laws
+ok    planted error caught: the negative value is at x = 2
+ok    binomial: D >= mu^2/2 for 6000 random or tilted laws P
+ok    planted error caught: the constant 0.51 in place of 1/2
+ok    planted error caught: the bound for positive moments
+ok    10 tosses, always 5 heads: D = 1.4020, bound 0.2778
+ok    10 tosses, 4, 5, 6 heads with probabilities 1/4, 1/2, 1/4: D = 0.4535, bound 0.1778
+ok    lemma: 7282 random laws with l^2 <= 3 and l E|K| <= 1
+ok    skewness and kurtosis criterion: 2662 random laws
+ok    three-point law with l^2 = 3: the bound holds
+ok    planted error caught: l^2 <= 3.2 in place of l^2 <= 3
+ok    Poisson, order k = 3..30, X = k-1, lambda <= 1/k^2: the bound of order k fails; k = 3, lambda = 1/10: D = 5.3983, bound 24.3901
+ok    planted error caught: the same example for k = 2 (there the bound is true)
+ok    Poisson, order 2: E exp(-tC) <= exp(t^2/2) on a grid
+ok    Gamma: closed formula for l E|K|
+ok    Gamma: l E|K| below 0.94, 0.92, 0.91 in the three rows of the table
+ok    Gamma: the three estimates of the table
+ok    Gamma: the bound on a grid for s = 0.067 ... 2
+ok    planted error caught: the bound for Gamma laws with alpha = -0.934
+ok    Gamma: G(0.06) = 0.000701 > 0 and G decreases
+ok    Gamma: the estimate for g(s+1) <= 0.34
+ok    negative binomial, r >= 2: moments, l^2 <= 3, l E|K| <= 1 on a grid, largest 0.685
+ok    planted error caught: the same conditions for r = 1
+ok    negative binomial, X = 1, theta = 1/20, r <= 1/4: the bound fails; r = 1/4: D = 4.3948, bound 4.4533
+ALL TESTS PASS
