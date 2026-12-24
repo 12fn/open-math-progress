@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite P. J. Bickel and A. M. Krieger for the conjecture, the extremal law and the reduction for sums."
+title: "A sharp Chebyshev inequality for symmetric infinitely divisible laws"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. For a symmetric infinitely divisible random variable L with variance 1 and
+  every c > 0, the probability of |L| >= c is at most 1 - exp(-1/c^2) I_0(1/c^2), with equality only for c times the
+  difference of two independent Poisson variables with mean 1/(2c^2). This was conjectured by P. J. Bickel and
+  A. M. Krieger in 1992. The proof is computer-assisted (interval arithmetic) for c >= 1/20 and by hand for c <= 1/20.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/chebyshev-infinitely-divisible"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/chebyshev-infinitely-divisible"
+license: Apache-2.0
+keywords:
+  - Chebyshev inequality
+  - infinitely divisible distribution
+  - compound Poisson distribution
+  - interval arithmetic
+references:
+  - type: article
+    authors:
+      - family-names: Bickel
+        given-names: "Peter J."
+      - family-names: Krieger
+        given-names: "Abba M."
+    title: "Extensions of Chebychev's inequality with applications"
+    journal: "Probability and Mathematical Statistics"
+    volume: 13
+    year: 1992
+    start: 293
+    end: 310
+    url: "https://www.math.uni.wroc.pl/~pms/files/13.2/Article/13.2.11.pdf"

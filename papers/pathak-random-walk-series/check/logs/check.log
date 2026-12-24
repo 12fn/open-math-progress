@@ -1,0 +1,32 @@
+1. The three inequalities of Lemma 5, exact. In (i) only the cases with n <= 6 are tested.
+  ok      (i)   P(I_8n > -3b) <= 8p + 28e^2: 1435 cases, 158 of them say something
+  ok      (ii)  n g(2b) >= (1 - 7(e+p)) b: 2009 cases, 159 of them say something
+  ok      (iii) p >= n P(X >= 5b) (a - p): 2009 cases, 705 of them say something
+2. The plateau of Lemma 3, exact: P(S_k >= 2d for T <= k <= T+n, some T in (n, 2n]) >= P(I_n >= -d)^2 P(M_n >= 4d).
+  ok      312 cases, 298 with a positive right side
+3. Lemma 4, exact: P(|S_n| <= r)^2 sigma n / r^2 <= 49.
+  ok      160 cases, largest value 2.587
+4. Constants.
+  ok      Step 1: 28 delta^2 + 8p = 0.0053 < delta
+  ok      Step 2: 1 - 7(delta + p) > 1/2
+  ok      Step 3: delta - p > delta/2
+  ok      Step 4: 2 * 2 * 8^2 * (2/delta) = 51200
+  ok      Lemma 4: (1 - 1/24)^-2 < 1.09 and 1.09^2 * 10 pi < 49
+  ok      Symmetric laws: 0.99 - 2p > 0.98, q > 1/16800, 32 * 0.98 > 5^2
+5. Planted errors.
+  ok      caught: (i) without the trials that rise
+  ok      caught: (i) with p in place of 8p
+  ok      caught: (i) without the failed trials
+  ok      caught: (ii) without the factor n
+  ok      caught: (ii) with 2 in place of 7
+  ok      caught: (ii) with 2b on the right
+  ok      caught: (iii) with a in place of a - p
+  ok      caught: (iii) with 3b in place of 5b
+  ok      caught: plateau at 5d in place of 2d
+  ok      caught: plateau without the condition I_n >= -d
+  ok      caught: Lemma 4 with 1 in place of 49
+  ok      caught: Step 1 with p = delta/8
+6. Illustrations (floating point).
+  the fair game of the README, P(ahead after n rounds): n = 1: 0.307, n = 4: 0.200, n = 16: 0.231, n = 64: 0.221, n = 256: 0.191, n = 1024: 0.159
+  ok      simulation in jumps = simulation step by step
+ALL TESTS PASS

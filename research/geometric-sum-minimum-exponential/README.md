@@ -8,7 +8,7 @@
 
 ![Two panels with the probability that a part lives longer than x. Left, without the random sum: a wobbling curve around the exponential law falls everywhere, so it is a true law. Right, with the random sum: the curve that starts with a wobble of the same size rises between about 1.7 and 2.3 and is negative from about 3.6 to the right edge at 5, so it is not a law.](picture.svg)
 
-> **Status (24 December 2026):** the answer is yes. The proof is by hand and complete ([PROOF.md](PROOF.md)). One AI session found a proof under the condition of the question, and the directing session read it and found it correct. Another AI session proved that again, found the proof without the condition, and wrote this page. A further AI session (also a Claude model) refereed both proofs and this page on 24 December 2026. It proved every step again and found no gap. Its corrections to the text are included. Its own programs agree with the table below. No human expert has checked the proofs. We found no earlier answer in the places searched, see [prior work](#prior-work).
+> **Status (24 December 2026):** the answer is yes. The proof is by hand and complete ([PROOF.md](PROOF.md)). Theorem 1 and its converse are also **proved in Lean 4** ([lean/](lean/)), so a computer has checked every step of a proof of it. The directing session compared the statement in Lean with the theorem. One AI session found a proof under the condition of the question, and the directing session read it and found it correct. Another AI session proved that again, found the proof without the condition, and wrote this page. A further AI session (also a Claude model) refereed both proofs and this page on 24 December 2026. It proved every step again and found no gap. Its corrections to the text are included. Its own programs agree with the table below. No human expert has checked the proofs. We found no earlier answer in the places searched, see [prior work](#prior-work).
 
 ## The two sides, with an example
 
@@ -109,6 +109,8 @@ This is a short answer to a special question. It says nothing about how to test 
 ```sh
 sh check.sh        # about a second, needs Python 3.9
 ```
+
+[lean/](lean/) has the proof of Theorem 1 and of its converse in Lean 4 with Mathlib, without gaps (`sorry`) and with the three standard axioms only. It follows the plan of PROOF.md but is shorter in some places. Theorem 2 and the remarks are not in Lean.
 
 [check.py](check.py) checks with exact fractions that, among power series, only the exponential one solves the equation up to order 10, for five pairs (p, n). It tests the inequality for the tail of S_ν and two bounds of the proof on 40 random laws. Then it computes the table above, and tests the solution with ε = 0.1 with a second method ([check.out](check.out)). At the end five false statements must be recognised as false. These are tests, not a proof. The proof is not in Lean. [picture.py](picture.py) draws the picture.
 

@@ -1,0 +1,436 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.75in,bottom=0.7in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\omega}
+\newcommand{\ka}{\kappa}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1}\ }
+
+\title[Chebyshev for symmetric infinitely divisible laws]{A sharp Chebyshev inequality\\ for symmetric infinitely divisible laws}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/chebyshev-infinitely-divisible}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $L$ be a symmetric infinitely divisible random variable with variance $1$, and let $c>0$. We show that $\PP(|L|\ge c)\le1-e^{-1/c^2}I_0(1/c^2)$, where $I_0$ is the modified Bessel function. Equality holds only if $L=c(Z_1-Z_2)$ with independent Poisson variables $Z_1,Z_2$ of mean $1/(2c^2)$. This was conjectured by P.~J.~Bickel and A.~M.~Krieger in 1992. They found the extremal law and proved that it is a local maximum for $c\ge.924$. By their reduction, the same number is the limit, as $n\to\infty$, of the best bound for $\PP(|X_1+\dots+X_n|\ge c\sqrt n)$ over independent symmetric $X_i$ with variance~$1$. The proof is \emph{computer-assisted} for $c\ge1/20$: it reduces the claim by hand to an inequality in at most three real parameters, which two programs without common code prove with interval arithmetic. For $c\le1/20$ the proof is by hand.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+If a random variable $L$ has mean $0$ and variance $1$, Chebyshev's inequality says that $\PP(|L|\ge c)\le1/c^2$ for every $c>0$. For $c\ge1$ there is equality for a law with three atoms $-c,0,c$. How much better is the bound if $L$ is a sum of many small independent effects? The laws that can arise in the limit are the infinitely divisible ones: $L$ is \emph{infinitely divisible} if for every $n$ it has the law of a sum of $n$ independent, identically distributed variables. The three atoms are then impossible. We consider the symmetric case.
+
+\begin{theorem}[computer-assisted for $c\ge1/20$]\label{main}
+Let $c>0$, and let $L$ be symmetric and infinitely divisible with $\EE L^2=1$. Then
+\begin{equation}\label{bound}
+\PP(|L|\ge c)\le1-e^{-1/c^2}I_0(1/c^2),\qquad I_0(x)=\sum_{i\ge0}\frac{(x/2)^{2i}}{i!^2}.
+\end{equation}
+Equality holds if and only if $L$ has the law of $c(Z_1-Z_2)$, where $Z_1,Z_2$ are independent Poisson variables with mean $1/(2c^2)$.
+\end{theorem}
+
+\begin{corollary}\label{sums}
+Let $c>0$, and let $s_n(c)$ be the supremum of $\PP(|X_1+\dots+X_n|\ge c\sqrt n)$ over independent symmetric $X_1,\dots,X_n$ with variance $1$. Then $s_n(c)\ge1-e^{-1/c^2}I_0(1/c^2)$ for every $n$, and $s_n(c)$ converges to this number as $n\to\infty$. The same holds if the $X_i$ must also have the same law.
+\end{corollary}
+
+The right side of \eqref{bound} is $c^{-2}-\frac34c^{-4}+O(c^{-6})$ as $c\to\infty$. So for large $c$ the assumption helps little, while the normal tail is much smaller (Figure~\ref{fig}). The reason is the extremal law: $L$ can still be $0$ most of the time and jump to $\pm c$ rarely.
+
+\begin{figure}[ht]
+\centering\input{../figure/bound.tikz}
+\caption{Upper bounds for $\PP(|L|\ge c)$. Top: Chebyshev's bound $\min(1,1/c^2)$ for all laws. Middle: the bound of Theorem~\ref{main} for symmetric infinitely divisible laws. Bottom: the exact value for the normal law. At $c=1,2,3$ the values are $1$, $.2500$, $.1111$ (top), $.5342$, $.2090$, $.1024$ (middle) and $.3173$, $.0455$, $.0027$ (bottom).}\label{fig}
+\end{figure}
+
+\emph{What was known.} The conjecture is from page 300 of the paper of Bickel and Krieger \cite{BK}. With $\Omega_\infty=\{F$ infinitely divisible, symmetric about $0$, $E_F(L^2)=1\}$ and with $G_\infty$ for the law of $c(Z_1-Z_2)$, they write: ``We conjecture that $P_{G_\infty}[|L|\ge c]=\max_{\Omega_\infty}P_F[|L|\ge c]$. We can only show the following local maximum result.'' The value is their formula (3.4). The local result \cite[Theorem 3.4]{BK} says: if $c\ge\frac12(2+\sqrt2)^{1/2}=.924$, then the probability decreases to first order when the extremal law is mixed, in its L\'evy--Khintchine measure, with another one. They also reduce the problem for sums to $\Omega_\infty$ \cite[p.~300]{BK}: a limit law of $(X_1+\dots+X_n)/\sqrt n$ ``must be infinitely divisible, symmetric about 0, with variance $\le1$''. We give the details in Section~\ref{sec:proof}. The conjecture is stated without a range for $c$. The assumption $c\ge1$ on their page 298 is made ``to avoid restrictions on $n$'' for their laws with $n$ summands. H.~Robbins \cite{R} had shown that Chebyshev's bound is asymptotically right for some infinitely divisible law as $c\to\infty$; we know this through \cite{BK}.
+
+\emph{The case $c=1$.} J.~Zhang, Z.-C.~Hu and W.~Sun \cite{ZHS} asked how much probability an infinitely divisible law must have within one standard deviation of its mean. For the one-parameter family of the laws of $Z_1-Z_2$ with equal Poisson means they found the infimum $e^{-1}I_0(1)=.46576$ \cite[Theorem 4.3]{ZHS}, and they left the infimum over \emph{all} infinitely divisible laws as an open problem. P.~Sun, Z.-C.~Hu and W.~Sun \cite[Conjecture 6.2]{SHS} conjectured that it is the same number (we know this paper only through \cite{K}). S.~Kang \cite{K} refuted this with the laws of $N+2M$, where $N,M$ are independent Poisson variables, which come down to $e^{-1}$. These laws are not symmetric. Kang also proved the lower bound $.3037$ for all infinitely divisible laws. Theorem~\ref{main} adds that $.46576$ is the right number for the class of \emph{all symmetric} infinitely divisible laws: $\PP(|L|<1)\ge e^{-1}I_0(1)$, with equality for one law only. For the closed interval, $\PP(|L|\le1)$ has the same infimum, which is not attained (Section~\ref{sec:remarks}).
+
+Sharp inequalities of Chebyshev type under other shape assumptions, such as symmetry, unimodality or log-concavity, are in R.~A.~Ion, C.~A.~J.~Klaassen and E.~R.~van den Heuvel \cite{IKH} and in B.~Grechuk and M.~Zabarankin \cite{GZ}. They do not treat infinitely divisible laws with given variance.
+
+\emph{The idea.} Measure lengths in units of $c$. We have to show that $|L|<1$ has at least the probability $p_0$ that it has for the extremal law. The extremal law lives on the integers. We look for a function $h$ that is at most $1$ inside $(-1,1)$ and at most $0$ outside. Then $\PP(|L|<1)\ge\EE h(L)$ for every $L$. We want equality for the extremal law, so $h$ must be $1$ at $0$ and $0$ at the other integers. Now write $h$ as a mixture of cosines. The expectations $\EE\cos(tL)=e^{-\psi(t)}$ are known, and the exponent $\psi$ is \emph{linear} in the measure that describes the jumps of $L$. Where the weight of the cosine is positive, we replace $e^{-\psi}$ by its tangent at the extremal law, which lies below. Where the weight is negative, we use that $e^{-\psi}$ is convex (Jensen's inequality). After that the jump measure enters only through an average. So it is enough to look at one jump size $y$. Small jumps are treated separately, by their total variance $\alpha$. \emph{Three numbers remain instead of a measure: $1/c^2$, $\alpha$ and $y$.} Both steps lose nothing at the extremal law, and one free parameter of $h$ is chosen so that the remaining inequality has a double zero there.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l|l|l|l}
+part & $\lambda=1/c^2$ & how it is proved & checked\\\hline
+reduction, all $c$ & $\lambda>0$ & by hand (Sections \ref{sec:red}, \ref{sec:exact}) & by three readers\\
+$c\ge1$ (the range on p.~298 of \cite{BK}) & $0<\lambda\le1$ & by program, for $\lambda,\alpha,y$ (Section~\ref{sec:small}) & by two programs\\
+$1/\sqrt3\le c\le1$ & $1\le\lambda\le3$ & by program, for $\lambda,\alpha,y$ (Section~\ref{sec:small}) & by two programs\\
+$1/20\le c\le1/\sqrt3$ & $3\le\lambda\le400$ & by program, for $\lambda,y$ (Section~\ref{sec:large}) & by two programs\\
+$c\le1/20$ & $\lambda\ge400$ & by hand (Appendix~\ref{app}) & by two readers
+\end{tabular}
+\smallskip
+\caption{The parts of the proof. The two programs have no common code. The inequality $h\le1_{(-1,1)}$ is proved by the programs for $\lambda\le3$ and by hand for $\lambda\ge3$ (Section~\ref{sec:h}). The readers are AI sessions; see Section~\ref{sec:remarks}.}\label{ranges}
+\end{table}
+
+\emph{What has to be trusted.} The programs use intervals of double precision numbers. The computer part was done twice, by two programs without common code, written by different AI sessions. The reader has to trust the proof by hand, the reading of the programs, the compiler and the processor. Section~\ref{sec:computer} gives the details.
+
+\section{Reduction to three numbers}\label{sec:red}
+
+\emph{Scaling.} We replace $L$ by $L/c$. So $L$ now has variance $\lambda=1/c^2$, and we have to show $\PP(|L|<1)\ge p_0$, where
+\[
+p_0=e^{-\lambda}I_0(\lambda)=\PP(L_0=0),\qquad L_0=Z_1-Z_2,\quad Z_i\text{ independent, Poisson with mean }\lambda/2 .
+\]
+Since $L$ is symmetric with finite variance, Kolmogorov's formula gives a symmetric measure $N$ on $\R$ with total mass $\lambda$ and
+\[
+\EE e^{itL}=e^{-\psi(t)},\qquad \psi(t)=\int\psi_x(t)\,dN(x),\qquad\psi_x(t)=\frac{1-\cos(tx)}{x^2}\ (x\ne0),\quad\psi_0(t)=\frac{t^2}2 .
+\]
+An atom of $N$ at $0$ is the Gaussian part. As $\psi_x=\psi_{-x}$, we regard $N$ as a measure on $[0,\infty)$. For $L_0$ the measure is $\lambda\delta_1$, and the exponent is $\lambda\psi_1$. We always write $t=2\pi s$.
+
+\emph{The test function.} Let $\ka$ be an even function with $\int(\ka+|\ka'|)<\infty$ and $\hat\ka(x)=\int\ka(u)\cos(2\pi ux)\,du$. For real numbers $A$ and $K$ let
+\begin{equation}\label{h}
+h(x)=\sin^2(\pi x)\Bigl[\frac1{(\pi x)^2}+\frac A{\pi^2(1-x^2)}+K\hat\ka(x)\Bigr].
+\end{equation}
+In the same way we allow several terms $K_m\hat\ka_m$. We have $h(0)=1$ and $h(k)=0$ for all integers $k\ne0$. Moreover
+\begin{gather}\label{f}
+h(x)=2\int_0^\infty f(s)\cos(2\pi sx)\,ds,\\
+f(s)=\Bigl(1-s+\frac{A\sin(2\pi s)}{2\pi}\Bigr)1_{\{s\le1\}}+K\Bigl(\frac{\ka(s)}2-\frac{\ka(s-1)+\ka(s+1)}4\Bigr).\nonumber
+\end{gather}
+Indeed, the first two terms are the transforms of $1-|s|$ and $\frac1{2\pi}\sin(2\pi|s|)$ on $[-1,1]$. The third one follows from $\sin^2(\pi x)=\frac12-\frac14(e^{2\pi ix}+e^{-2\pi ix})$. If
+\begin{equation}\label{H}
+h\le1\text{ on }(-1,1)\quad\text{and}\quad h\le0\text{ on }\{|x|\ge1\},
+\end{equation}
+then
+\begin{equation}\label{Eh}
+\PP(|L|<1)\ge\EE h(L)=2\int_0^\infty f(s)\,e^{-\psi(2\pi s)}\,ds .
+\end{equation}
+
+\emph{The two bounds for the exponential.} Let $f=f_+-f_-$ with $f_\pm\ge0$. Fix $x_0\ge0$. Let $\alpha=N([0,x_0))$ and $\beta=\lambda-\alpha$. If $x_0>0$, we assume that $x_0\le\frac12$ and that $f(s)=0$ for $s>2$. For $\alpha\in[0,\lambda]$ and $y\ge x_0$ let
+\begin{equation}\label{C}
+\begin{aligned}
+C(\alpha,y)=\ &2\int f_+\,e^{-\beta\psi_1-\alpha t^2/2}\bigl(1+\beta(\psi_1-\psi_y)\bigr)\,ds
+-2\int f_-\,e^{-\beta\psi_y-\alpha\psi_{x_0}}\,ds,\qquad\beta=\lambda-\alpha .
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{reduction}
+If $\beta>0$, then $\EE h(L)\ge\frac1\beta\int_{[x_0,\infty)}C(\alpha,y)\,dN(y)$. If $\beta=0$, then $\EE h(L)\ge C(\lambda,y)$, which does not depend on $y$.
+\end{proposition}
+\begin{proof}
+\emph{On $f_+$.} Put $r=\beta\psi_1+\alpha t^2/2$. Since $\exp$ is convex, $e^{-\psi}\ge e^{-r}(1+r-\psi)$. As $\psi_x\le t^2/2$ for all $x$, we have $\psi\le\alpha t^2/2+\int_{[x_0,\infty)}\psi_y\,dN(y)$, so $1+r-\psi\ge1+\int_{[x_0,\infty)}(\psi_1-\psi_y)\,dN(y)$. This is the average of $1+\beta(\psi_1-\psi_y)$ over the probability measure $N/\beta$ on $[x_0,\infty)$.
+
+\emph{On $f_-$.} The function $(1-\cos z)/z^2=\frac12\bigl(\frac{\sin(z/2)}{z/2}\bigr)^2$ decreases on $[0,2\pi]$. If $f(s)\ne0$ and $x\le x_0$, then $tx_0\le4\pi\cdot\frac12=2\pi$, and so $\psi_x(t)\ge\psi_{x_0}(t)$. Hence $\psi\ge\alpha\psi_{x_0}+\int_{[x_0,\infty)}\psi_y\,dN(y)$. By Jensen's inequality $e^{-\int\psi_y\,dN}$ is at most the average of $e^{-\beta\psi_y}$ over the same measure $N/\beta$.
+\end{proof}
+
+So it is enough to prove $D:=C(\alpha,y)-p_0\ge0$ for all $\alpha\in[0,\lambda]$ and $y\ge x_0$. If $x_0=0$, then $\alpha=0$, and only $D=D(y)$ with $y\ge0$ is needed.
+
+\emph{Why $f$ needs a negative part.} Suppose that a function $h$ as in \eqref{f} gives the exact value $\EE h(L_0)=p_0$ and has $f\ge0$, $f\ne0$. For the normal law with variance $\lambda$ we get $\EE h=2\int fe^{-\lambda t^2/2}ds<2\int fe^{-\lambda(1-\cos t)}ds=p_0$. So such an $h$ cannot prove the theorem, and the splitting $f=f_+-f_-$ cannot be avoided.
+
+\section{Exactness at the extremal law}\label{sec:exact}
+
+For $\alpha=0$, $y=1$ both bounds are equalities with $\psi=\lambda\psi_1$, and $C(0,1)=\EE h(L_0)=\PP(L_0=0)=p_0$, because $L_0$ is an integer. So $D(0,1)=0$. To have $D\ge0$ near this point we need $\partial_yD(0,1)=0$. Both parts of \eqref{C} give the same expression:
+\[
+\partial_yC(0,1)=-2\lambda\int fe^{-\lambda\psi_1}\,\partial_y\psi_y\big|_{y=1}\,ds,\qquad \partial_y\psi_y|_{y=1}=t\sin t-2(1-\cos t).
+\]
+Let $u(x)=\EE h(x+L_0)=2\int fe^{-\lambda\psi_1}\cos(tx)\,ds$ and $p_k=\PP(L_0=k)=e^{-\lambda}I_k(\lambda)$. Then $\partial_yC(0,1)=\lambda\bigl(u'(1)+2(u(0)-u(1))\bigr)$ and $u(0)=p_0$, $u(1)=p_1$. From \eqref{h}, $h'(\pm1)=\mp A/2$, and $h'(k)=0$ for all other integers $k$. So $u'(1)=-\frac A2(p_0-p_2)$. Since $p_0-p_2=\frac2\lambda p_1$, we get $\partial_yC(0,1)=2\lambda(p_0-p_1)-Ap_1$. \emph{From now on we take}
+\begin{equation}\label{A}
+A=2\lambda\Bigl(\frac{I_0(\lambda)}{I_1(\lambda)}-1\Bigr),\qquad a:=A-1 .
+\end{equation}
+Then $D(0,1)=\partial_yD(0,1)=0$. This proves:
+
+\begin{lemma}\label{double}
+Let $U\ni1$ be an interval and $\alpha_0>0$. If $\partial_y^2D(0,y)>0$ for $y\in U$ and $\partial_\alpha D(\alpha,y)>0$ for $0\le\alpha\le\alpha_0$, $y\in U$, then $D(\alpha,y)>0$ on $[0,\alpha_0]\times U$ except at $(0,1)$.
+\end{lemma}
+
+\begin{lemma}\label{bessel}
+The function $a$ satisfies $a'=-2a+\frac{3+2a-a^2}{2\lambda}$. It decreases from $a(0+)=3$, and $a>0$. For $\lambda\ge40$ we have $\frac3{4\lambda}\le a\le\frac3{4\lambda}+\frac1{\lambda^2}$.
+\end{lemma}
+\begin{proof}
+The equation follows from $I_0'=I_1$ and $I_1'=I_0-I_1/\lambda$. The series give $A=4-2\lambda+O(\lambda^2)$, so $a'(0+)=-2$. Clearly $a>-1$. If $a'$ had a first zero, then there $a\in(-1,3)$ and $a''=-(3+2a-a^2)/(2\lambda^2)<0$, which is impossible. So $a'<0$, and $4\lambda a>(3-a)(1+a)>0$. If $a\le2$, then $3+2a-a^2\ge3$, and $a\ge\frac3{4\lambda}$. For the upper bound let $u=\frac3{4\lambda}+\frac1{\lambda^2}$. Then $u'-\bigl(-2u+\frac{3+2u-u^2}{2\lambda}\bigr)=\frac1{2\lambda^2}-\frac3{\lambda^3}+\frac{u^2}{2\lambda}>0$ for $\lambda\ge6$. So $a$ cannot cross $u$ from below. At $\lambda=40$ we have $1600\,a-30=.7757\ldots<1$, that is, $a<u$.
+\end{proof}
+
+\section{The two families of test functions}\label{sec:h}
+
+\emph{For $\lambda\le3$} we use two terms with the kernels $\ka_m(u)=\cos^{2m}(\pi u/2)$ on $[-1,1]$ (and $0$ outside), $m=1$ and $m=4$, with $K_1=a_1+b_1\lambda$ and $K_4=a_4+b_4\lambda$, and the split point $x_0$. Table~\ref{cells} has the numbers. Here $f(s)=0$ for $s\ge2$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{c|c|rr|rr}
+$\lambda$ & $x_0$ & $a_1$ & $b_1$ & $a_4$ & $b_4$\\\hline
+$(0,.1]$ & $.35$ & $.002$ & $-1.398$ & $-.14$ & $2.915$\\
+$[.1,.2]$ & $.4$ & $.171$ & $-1.767$ & $-.446$ & $3.559$\\
+$[.2,.3]$ & $.45$ & $.129$ & $-1.156$ & $-.361$ & $2.408$\\
+$[.3,.5]$ & $.5$ & $.12$ & $-.824$ & $-.331$ & $1.765$\\
+$[.5,.8]$ & $.5$ & $-.046$ & $-.495$ & $.01$ & $1.088$\\
+$[.8,1.2]$ & $.5$ & $0$ & $-.566$ & $.026$ & $1.089$\\
+$[1.2,2]$ & $.5$ & $-.679$ & $-.005$ & $1.181$ & $.134$\\
+$[2,3]$ & $.5$ & $.077$ & $-.22$ & $.25$ & $.268$
+\end{tabular}
+\smallskip
+\caption{The parameters for $\lambda\le3$. They were found by a numerical search. The proof does not use how.}\label{cells}
+\end{table}
+
+\emph{For $\lambda\ge3$} we use one Gaussian term and no split:
+\begin{equation}\label{gauss}
+\ka(u)=e^{-bu^2},\qquad K=\frac1\lambda,\qquad 6\sqrt\lambda\le b\le6.72\sqrt\lambda,\qquad x_0=0 .
+\end{equation}
+
+\begin{lemma}\label{Hlemma}
+\textup{(a)} [computer-assisted] For $0<\lambda\le3$ the function $h$ with Table~\ref{cells} satisfies \eqref{H}.
+
+\textup{(b)} For $\lambda\ge3$ the function $h$ with \eqref{gauss} satisfies \eqref{H}.
+\end{lemma}
+\begin{proof}
+(a) The program \file{check/testfn.cpp} covers the plane of $(\lambda,x)$ with boxes. For $0\le x\le1$ it proves $(1-h)/x^2>0$. For $1<x\le8$ it proves that $-\pi^2x^2(x^2-1)h/\sin^2(\pi x)=1+ax^2-\pi^2x^2(x^2-1)(K_1\hat\ka_1+K_4\hat\ka_4)$ is positive. For $x\ge8$ it uses $\hat\ka_m(x)=2\binom{2m}m4^{-m}\frac{\sin2\pi x}{2\pi x}\prod_{i=1}^m\bigl(1-\frac{4x^2}{i^2}\bigr)^{-1}$, so that $x\,(4x^2-1)|\hat\ka_1|\le\frac1{2\pi}$, and the bound for $x^4|\hat\ka_4|$ decreases.
+
+(b) Let $v=x^2$, $M=\pi^2x^2K\hat\ka(x)/(x^2e^{-\pi^2x^2/b})=\frac{\pi^2}\lambda\sqrt{\pi/b}$ and $c'=\pi^2/b$. By \eqref{h},
+\[
+h=\Bigl(\frac{\sin\pi x}{\pi x}\Bigr)^2\Bigl[\frac{1+av}{1-v}+Mve^{-c'v}\Bigr].
+\]
+\emph{Inside, $0<v<1$.} Let $\gamma=\frac{\pi^2}6-1$. From $\frac{\sin\pi x}{\pi x}=\prod_{n\ge1}(1-v/n^2)$ we get $\bigl|\frac{\sin\pi x}{\pi x}\bigr|\le(1-v)e^{-\gamma v}$. So $h\le e^{-2\gamma v}\bigl[(1-v)(1+av)+Mv(1-v)^2\bigr]\le e^{-2\gamma v}\bigl[1+(M+a-1)v\bigr]$. This is less than $1$ if $M\le2\gamma+1-a$. Here $M$ and $a$ decrease in $\lambda$, and at $\lambda=3$ we have $M\le1.81$ and $2\gamma+1-a\ge1.88$.
+
+\emph{Outside, $v>1$.} The claim $h\le0$ means $1+av\ge Mv(v-1)e^{-c'v}$. Since $v(v-1)\le(v-\frac12)^2$, the right side is at most $M\max_{w>0}w^2e^{-c'w}\cdot e^{-c'/2}=4e^{-2}Mc'^{-2}e^{-c'/2}$. With $b=\rho\sqrt\lambda$ this is $4e^{-2}\pi^{-3/2}\rho^{3/2}\lambda^{-1/4}\exp(-\pi^2/(2\rho\sqrt\lambda))$. It increases in $\rho$, and for $\rho=6.72$ it decreases in $\lambda\ge3$. At $\rho=6.72$, $\lambda=3$ it is at most $.85$.
+\end{proof}
+
+\begin{lemma}\label{onezero}
+In case \eqref{gauss} there is a number $s_0\in(\frac12,1)$ with $f>0$ on $[0,s_0)$ and $f<0$ on $(s_0,\infty)$.
+\end{lemma}
+\begin{proof}
+The function $\ka$ decreases on $[0,\infty)$. For $0\le s\le\frac12$ we have $\sin(2\pi s)\ge0$ and $\ka(s)\ge\ka(1-s)\ge\ka(1+s)$, so $f\ge1-s>0$. For $s>1$ we have $2\ka(s)<\ka(s-1)$, because $e^{-b(2s-1)}\le e^{-b}<\frac12$. So $f<0$. Now let $s=1-v$ with $0\le v\le\frac12$:
+\[
+f=v-\frac{A\sin(2\pi v)}{2\pi}+K\Bigl(\frac{\ka(1-v)}2-\frac{\ka(v)}4-\frac{\ka(2-v)}4\Bigr).
+\]
+Since $A>1$, there is $v_*\in(0,\frac14)$ with $A\cos(2\pi v_*)=1$. For $v\le v_*$ the first two terms have a sum $\le0$, and $2\ka(1-v)<\ka(v)$, because $e^{-b(1-2v)}\le e^{-b/2}<\frac12$. So $f<0$. For $v_*<v\le\frac12$ we have $1-A\cos(2\pi v)>0$, and the $K$-term has the derivative $Kb\bigl[(1-v)\ka(1-v)+\frac v2\ka(v)-(1-\frac v2)\ka(2-v)\bigr]\ge0$, since $\ka(2-v)$ is at most $\ka(1-v)$ and at most $\ka(v)$. So $f$ increases there. As $f(\frac12)>0$, there is exactly one zero.
+\end{proof}
+
+\section{The range \texorpdfstring{$0<\lambda\le3$}{0 < lambda <= 3}}\label{sec:small}
+
+\begin{proposition}[computer-assisted]\label{smallprop}
+Let $0<\lambda\le3$ and take $h$ and $x_0$ from Table~\ref{cells}. Then $D(\alpha,y)>0$ for all $\alpha\in[0,\lambda]$ and $y\ge x_0$, except at $\alpha=0$, $y=1$.
+\end{proposition}
+
+The program \file{check/small.cpp} works with $H=D/\lambda$ and $\theta=\alpha/\lambda\in[0,1]$. Since $2\int f\,ds=h(0)=1$, we have $H=\frac{1-p_0}\lambda-2\int f\cdot\frac{1-\chi}\lambda\,ds$, where $\chi$ is the factor of $f_\pm$ in \eqref{C}. This can be written without a division by $\lambda$, so $\lambda\to0$ is included. The program proves:
+\begin{enumerate}
+\item[(i)] $\partial_y^2H>0$ for $\theta=0$, $.87\le y\le1.18$;
+\item[(ii)] $\partial_\theta H>0$ for $0\le\theta\le.06$ and the same $y$;
+\item[(iii)] $H>0$ for $\theta\in[.06,1]$ and the same $y$; for all $\theta$ and $y\in[x_0,.87]\cup[1.18,6]$; and for all $\theta$ and $y\ge6$.
+\end{enumerate}
+With Lemma~\ref{double} this gives the proposition. In (iii) the program uses on each box the value at the centre and bounds for the three partial derivatives. A box is halved if this is not enough. For $y\ge6$ it first replaces $\psi_y$ by $0$ on $f_-$ and by $\frac2{36}$ on $f_+$. As $0\le\psi_y\le2/y^2$, this makes $H$ smaller for every $y\ge6$. The double zero itself is not computed: that $H$ and $\partial_yH$ vanish there is Section~\ref{sec:exact}.
+
+\section{The range \texorpdfstring{$\lambda\ge3$}{lambda >= 3}}\label{sec:large}
+
+Now $h$ is given by \eqref{gauss}, there is no split, and
+\begin{equation}\label{D}
+D(y)=2\int_0^{s_0}f\,\lambda e^{-\lambda\psi_1}(\psi_1-\psi_y)\,ds+2\int_{s_0}^\infty p\,\bigl(e^{-\lambda\psi_1}-e^{-\lambda\psi_y}\bigr)ds,\qquad p:=-f .
+\end{equation}
+For large $\lambda$ the function $e^{-\lambda\psi_y}$ has narrow peaks at the points $j/y$. Differentiation in $y$ moves the peaks, and the integrand of $D''$ is much larger than its integral. An integration by parts removes this.
+
+\begin{lemma}\label{parts}
+Let $q=\lambda\psi_y(2\pi s)$ and $G=e^{-q}$, as functions of $s$. Then
+\begin{equation}\label{identity}
+y^2\frac{d^2}{dy^2}\int_{s_0}^\infty pG\,ds=a\,G(1)+s_0^2\,p'(s_0+)\,G(s_0)+\int_{s_0}^\infty\bigl[s^2p''+4sp'(1-q)+p\,(2-10q+4q^2)\bigr]G\,ds .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $\vartheta=s\,\partial_s$. As $q$ is $y^{-2}$ times a function of $sy$, we have $y\,\partial_yq=\vartheta q-2q$ and $y\,\partial_yG=\vartheta G+2qG$. This gives $y^2\partial_y^2G=\vartheta(\vartheta-1)G+4\vartheta(qG)-6qG+4q^2G=s^2\partial_s^2G+4\vartheta(qG)-6qG+4q^2G$. We integrate by parts over $[s_0,1]$ and $[1,\infty)$. We have $p(s_0)=0$, and $p$ and $p'$ decay like a Gaussian at infinity. The function $p$ is smooth except at $s=1$, where $p'$ jumps by $a$: the part $-(1-s+\frac A{2\pi}\sin2\pi s)$ of $p$ has the left derivative $1-A=-a$. So $\int p\,s^2G''ds=aG(1)+s_0^2p'(s_0+)G(s_0)+\int(s^2p)''G\,ds$ and $\int p\,\vartheta(qG)\,ds=-\int(sp)'qG\,ds$. The sum is \eqref{identity}.
+\end{proof}
+
+\begin{proposition}[computer-assisted for $\lambda\le400$]\label{largeprop}
+Let $\lambda\ge3$. For $\lambda\le400$ let $b=6.0006\sqrt{\lambda_{k+1}}$ on the cell $[\lambda_k,\lambda_{k+1}]$, where $\lambda_k=3(400/3)^{k/22}$ and $0\le k\le21$. For $\lambda\ge400$ let $b=6\sqrt\lambda$. Then $D(y)>0$ for all $y\ge0$ except $y=1$.
+\end{proposition}
+Since $(400/3)^{1/44}<1.118$, these $b$ satisfy \eqref{gauss}. For $\lambda\ge400$ the proof is in Appendix~\ref{app}. For $3\le\lambda\le400$ the program \file{check/large.cpp} proves $D''>0$ on a window $[y_l,y_r]$ around $y=1$. It uses \eqref{identity} for the second integral in \eqref{D}, and $y^2\partial_y^2\psi_y=y^2t^4g''(ty)$ with $g(z)=(1-\cos z)/z^2$ for the first. Outside the window it proves $D>0$ with the value at the centre of a box and bounds for the derivatives. For $y\ge Y=\max(8,2.6\sqrt\lambda)$ it replaces $\psi_y$ by $0$ on $p$ and by $2/Y^2$ on $f_+$.
+
+\section{Proof of the theorem and of the corollary}\label{sec:proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemma~\ref{Hlemma}, \eqref{Eh} and Propositions \ref{reduction}, \ref{smallprop} and \ref{largeprop}, $\PP(|L|<1)\ge\EE h(L)\ge p_0$ for the rescaled $L$. This is \eqref{bound}. If there is equality, then $\beta>0$, since $D(\lambda,y)>0$, and $D(\alpha,y)=0$ for $N$-almost all $y\ge x_0$. So $\alpha=0$ and $N=\lambda\delta_1$, that is, $L$ has the law of $L_0$. Conversely, $\PP(|L_0|<1)=\PP(L_0=0)=p_0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{sums}]
+Let $B(c)$ be the right side of \eqref{bound} and $L=c(Z_1-Z_2)$. For given $n$ let $X_i$ be independent with the law of $\sqrt n$ times a variable whose $n$-fold convolution is the law of $L$. They are symmetric with variance $1$, and $X_1+\dots+X_n$ has the law of $\sqrt nL$. So $s_n(c)\ge B(c)$, also for identically distributed $X_i$.
+
+The upper bound is the argument of \cite[p.~300]{BK}. Choose $X_1,\dots,X_n$ (depending on $n$) with probability at least $s_n(c)-\frac1n$. The variables $S_n=(X_1+\dots+X_n)/\sqrt n$ have variance $1$, so a subsequence along which $s_n(c)$ tends to its upper limit converges in law to some $L$. Since $\max_i\PP(|X_i|\ge\eta\sqrt n)\le\frac1{n\eta^2}\to0$ for $\eta>0$, the limit is infinitely divisible. It is symmetric, and $\EE L^2=\sigma^2\le1$. The set $\{|x|\ge c\}$ is closed, so $\limsup s_n(c)\le\PP(|L|\ge c)$. If $\sigma=0$, this is $0$. Otherwise it is at most $B(c/\sigma)\le B(c)$, because $1-B(c)=e^{-1/c^2}I_0(1/c^2)=\frac1\pi\int_0^\pi e^{-(1-\cos\tau)/c^2}d\tau$ increases in $c$.
+\end{proof}
+
+\section{What the computer does, and what has to be trusted}\label{sec:computer}
+
+\emph{Arithmetic.} The programs compute with intervals of double precision numbers. Each basic operation is widened outwards by one unit in the last place, on both sides. The results of $\exp$ and $\mathrm{expm1}$ in the C library are widened by the relative amount $10^{-15}$, those of $\sin$ and $\cos$ by $3\cdot10^{-15}$. \emph{This assumes that their error is below four units in the last place.} A few functions of one variable are computed at a point in ordinary double precision and then widened by an allowance for rounding and truncation, which was estimated by hand: $g,g',g''$ (see below) in \file{large.cpp}, $(1-e^{-z})/z$ and its derivative in \file{small.cpp}, and $\hat\ka_1$, $\hat\ka_4$, $\frac{\sin\pi x}{\pi x}$ and $(\frac{z^2}2-1+\cos z)/z^4$ in \file{testfn.cpp}. A comparison with $40$ digits at $60\,000$ random points gave errors below a third of the allowance. The second program does not need this.
+
+\emph{Integrals.} The range of $s$ is cut into pieces on which $f$ has a proved sign. On them the integrand is analytic, and the Gauss--Legendre rule with $20$ points is used. For an integrand that is bounded by $M$ on the ellipse with foci at the ends of the interval and with $\rho=4$, the error, divided by the half length of the interval, is at most $\frac{64}{15}M\rho^{-38}/(1-\rho^{-2})$ \cite{T}. Here is a proof. The coefficient of the Chebyshev polynomial $T_k$ in the expansion of the integrand is at most $2M\rho^{-k}$. The rule is exact for $k\le39$ and for odd $k$. For even $k\ge40$ its error on $T_k$ is at most $2+\frac2{k^2-1}<2.01$. The sum is at most $4.02\,M\rho^{-40}/(1-\rho^{-2})$, which is smaller. In all cases the sum of these errors is below $2\cdot10^{-12}$ (\file{check/check.py} computes such a bound). The programs allow $10^{-9}$ for $\lambda\le3$ and $10^{-10}$ for $\lambda\ge3$. For very large $y$ such an $M$ does not exist. This is why $\psi_y$ is first replaced by a constant for $y\ge6$ and for $y\ge Y$; the value and the derivatives in the program belong to this comparison function. On the small pieces that contain a zero of $f$ the integrand is enclosed directly. For $\lambda\ge3$ the integral over $s>3$ is below $10^{-15}$ and is included in the allowance.
+
+\emph{Monotone quantities.} The programs use that $A$ decreases in $\lambda$ (Lemma~\ref{bessel}), that $(1-e^{-z})/z$ decreases and its derivative increases in $z\ge0$, that $\frac{1-p_0}\lambda=\frac1\pi\int_0^\pi\frac{1-e^{-\lambda(1-\cos\tau)}}\lambda d\tau$ is a convex function of $\lambda$ (so its derivative increases), and for $g(z)=(1-\cos z)/z^2=\int_0^1(1-r)\cos(zr)\,dr$ that $|g''|\le\frac1{12}$ and $|g'''|\le\frac1{20}$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l|l|r|r}
+program, claim & range & boxes & seconds\\\hline
+\file{testfn}, Lemma~\ref{Hlemma}(a) & $0<\lambda\le3$ & $11\,102\,644$ & $2$\\
+\file{small}, Proposition~\ref{smallprop} & $0<\lambda\le1$ & $632\,377$ & $120$\\
+\file{small}, Proposition~\ref{smallprop} & $1\le\lambda\le3$ & $3\,805\,685$ & $535$\\
+\file{large}, Proposition~\ref{largeprop} & $3\le\lambda\le400$ & $247\,072$ & $125$
+\end{tabular}
+\smallskip
+\caption{Size of the computation. The times are for one processor core and are rounded.}\label{sizes}
+\end{table}
+
+\emph{How far the message can be trusted.} The programs print \file{PROVED} if all boxes are done. The double zero at $\alpha=0$, $y=1$ comes from Section~\ref{sec:exact} and is not checked by them. \emph{So the message alone is weak evidence.} We planted errors to see this: with $A$ too large by the factor $1.0001$, with a wrong term in a derivative, or without the term $aG(1)$ in \eqref{identity}, the programs still print \file{PROVED} on the cells that we tried. Therefore \file{check/check.py} compares the enclosures of $H$, $D$, $h$ and of all derivatives at sample points with an own quadrature, written separately. This test notices $14$ of $15$ planted errors. One is noticed by nobody: the case $y\ge6$ left out. This number is flattering, because the $14$ all change a computed value. \emph{The comparison sees wrong values, but not wrong coverings.} The session that refereed this text planted six more errors. The two that change a computed value were noticed. A gap in the range of $y$, a gap in the range of $\alpha$, and two bounds on boxes that were too small were noticed by nobody. Against such errors there is only the reading of the programs and the second program. False claims that are not only wrong at the double zero, such as $D>.01$, are rejected by the programs themselves.
+
+\emph{Second program.} An AI session that refereed the computer part wrote its own programs, in \file{check/second}. They share with the first ones only the numbers of Table~\ref{cells} and the reduction of Sections \ref{sec:red} and \ref{sec:exact}. They use the directed rounding of the processor and their own $\exp$, $\sin$ and $\cos$, so they do not trust the C library. The integrals come from Taylor polynomials with remainder instead of the Gauss rule. The value of $A$ comes from a continued fraction, and $D''$ is computed without \eqref{identity}. For $\lambda\ge3$ they take $b=6\sqrt\lambda$ for every $\lambda$ instead of a constant $b$ on each cell. They prove Lemma~\ref{Hlemma}(a), Proposition~\ref{smallprop} and, for this $b$, the claim of Proposition~\ref{largeprop} for $3\le\lambda\le400$. With Lemma~\ref{Hlemma}(b) this gives Theorem~\ref{main} for $c\ge1/20$ a second time. It takes about one to two minutes and needs a processor with AVX-512 instructions. The enclosures of this program were compared with values from $80$-bit arithmetic at $88$ parameter boxes, $48$ for $\lambda\le3$ and $40$ for $\lambda\ge3$. (The programs for this comparison are not included here.)
+
+\emph{What the reader has to trust.} The proof by hand, in particular the reduction in Sections \ref{sec:red} and \ref{sec:exact}, which both programs share; that the programs evaluate the stated formulas; the compiler; and the arithmetic of the processor. Who uses only the first programs has to trust the C library as described. No statement of the proof rests on floating point numbers without a bound for their error. There is no formal proof.
+
+\section{Remarks, searches and status}\label{sec:remarks}
+
+\emph{Other forms.} (1) If $\EE L^2=\sigma^2$, then $\PP(|L|\ge r)\le1-e^{-\sigma^2/r^2}I_0(\sigma^2/r^2)$ for $r>0$. So for a symmetric L\'evy process $(L_t)$ with $\EE L_t^2=\sigma^2t$, the probability of $|L_t|\ge r$ is at most $1-e^{-\sigma^2t/r^2}I_0(\sigma^2t/r^2)$, for each fixed time $t$. (2) For the open event $|L|>c$ the bound is still the supremum: take the extremal law for a slightly larger $c$. It is not attained, since $\PP(|L|>c)=B(c)$ would imply equality in \eqref{bound} and $\PP(|L|=c)=0$. (3) If $L$ is in addition unimodal, Gauss' inequality is stronger than \eqref{bound}. This class contains for example the normal law.
+
+\emph{Open points.} (1) A proof without a computer, for example for $c\ge1$. The estimates of Appendix~\ref{app} have room, and the border $\lambda=400$ can probably be lowered. For small $\lambda$ we have no idea how to avoid three parameters. (2) The best bound without symmetry. For $c=1$ the infimum of $\PP(|L-\EE L|<1)$ lies between $.3037$ and $e^{-1}$ \cite{K}. (3) The number $s_n(c)$ for fixed $n\ge3$. For $n=2$ see \cite[Section 2]{BK}.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, the web (three extended searches, on tail bounds for infinitely divisible laws with given variance, on probabilities within $c$ standard deviations, and on papers that cite \cite{BK}), OpenCitations for \cite{SHS,ZHS}, and public lists of recent proofs made with AI. In these places we found no proof of the conjecture and no other treatment of the class of all symmetric infinitely divisible laws. \emph{Gaps:} one title search in zbMATH showed nothing on the question, our other queries there and those to Crossref gave no answer. We know no DOI of \cite{BK}, so papers that cite it were searched only on the web. GitHub, Google Scholar and MathSciNet were not searched. Of \cite{K} we read the opening pages and searched the rest. The papers \cite{R,SHS} were not read by us.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proof and wrote the text and the programs. One AI session found the test functions, the reduction and the first version of the proof. A second session refereed all parts by hand on 24 December 2026, found them sound with fixes, and proposed the Gaussian kernel \eqref{gauss} in place of powers of cosines, the proof of Lemma~\ref{Hlemma}(b) and the remark at the end of Section~\ref{sec:red}. A third session refereed the computer part on the same day. It read the programs line by line, found them sound with fixes, wrote the second program, and searched for counterexamples among about $19\,000$ jump measures in floating point without finding one. The fixes are included. They concern a wrong coefficient and too small rounding allowances in one function of \file{large.cpp}, and the proof of Lemma~\ref{onezero}; they do not change a result. When this text was written, every step was proved again, and the programs were put into a more readable form. A fourth session read the proof for $\lambda\ge400$ with the Gaussian kernel, which the second session had written, and found it sound with fixes. It replaced the remaining numerical step by an estimate by hand and introduced the Poisson summation. When Appendix~\ref{app} was written, both versions were compared and a few steps were simplified again. A fifth session refereed the present text on 24 December 2026. It proved every step by hand again, Appendix~\ref{app} before everything else, computed all constants again, and read and ran both programs. It found no false statement in the proof. It asked for one more sentence in the bound for $Q_1$ in Appendix~\ref{app}, for a proof of the error bound of the Gauss rule, and for a more exact description of the rounding and of what planted errors show. These changes are included. No human expert has checked the text, and it is not peer reviewed.
+
+\appendix
+\section{The range \texorpdfstring{$\lambda\ge400$}{lambda >= 400} by hand}\label{app}
+
+Let $\eps=\lambda^{-1/2}\le\frac1{20}$, $K=\eps^2$, $b=6/\eps$. We prove $D(y)>0$ for $y\ge0$, $y\ne1$. No computer is needed for this. As a check, \file{check/hand.cpp} recomputes the numerical constants with interval arithmetic. Unless we say something else, the worst case is $\eps=\frac1{20}$, because the terms are powers of $\eps$ with positive exponents, or products of a power of $1/\eps$ with an exponential of $-\mathrm{const}\cdot\eps^{-2/3}$ or smaller.
+
+\subsection{Preparations}
+\step{The function $f$.} Let $v=1-s$; so $v<0$ for $s>1$. By Lemma~\ref{bessel}, $.75\,\eps^2\le a\le.7525\,\eps^2$ and $A\le1.0019$. Let $v_0=1-s_0$. For $0\le v\le\frac12$
+\begin{equation}\label{fbounds}
+\begin{aligned}
+f&\le-av+6.5798\,Av^3-\tfrac K4\ka(v)+\tfrac K2\ka(1-v),\\
+f&\ge-av+6.5797\,Av^3-12.99\,Av^5-\tfrac K4\ka(v)-\tfrac K4\ka(2-v),
+\end{aligned}
+\end{equation}
+since $\frac{4\pi^2}6=6.57973\ldots$ and $\frac{(2\pi)^4}{120}<12.99$. We claim that
+\begin{equation}\label{v0}
+.32\,\eps^{2/3}\le v_0\le.36\,\eps^{2/3}.
+\end{equation}
+Put $x=\eps^{1/3}\le.3685$. At $v=.32\,\eps^{2/3}$ the first line of \eqref{fbounds}, divided by $\eps^2$, is at most $.2161-\frac14(1-.6144\,x)-.24\,x^2+10^{-9}<-.009$. At $v=.36\,\eps^{2/3}$ the second line, divided by $\eps^2$, is at least $.3069-\frac14e^{-.7776x}-.2709\,x^2-.0788\,x^4-10^{-9}$. This is a concave function of $x$, and it is positive at $x=0$ and at $x=.3685$. By Lemma~\ref{onezero} this proves \eqref{v0}.
+
+For $v\in[v_0,\frac12]$ we have $0\le f\le6.6\,v^3$. On $s\ge s_0$ we have
+\begin{equation}\label{pbound}
+0\le p\le\tfrac K4\ka(v)+\ell(v),\qquad \ell(v)=\bigl(.7525\,\eps^2v-6.54\,v^3\bigr)_+1_{\{v>0\}},
+\end{equation}
+because $12.99\,v^2\le.032$ for $v\le v_0$, $\ka(2-v)\le\ka(1-v)$ for $v\ge0$, and $\ka(s+1)\le\ka(s)$. By calculus, $2\lambda\max\ell\le.1965\,\eps$ and $\frac{2\lambda}P\int\ell\,ds\le.1086\,\eps$, where $P=\frac\eps{\sqrt{2\pi}}$. The terms with $\ka(s)$ and $\ka(s+1)$ for $s\ge s_0$ are below $e^{-5/\eps}$. We call a contribution \emph{tiny} if it is at most $10^{-6}\eps$ for all $\eps\le\frac1{20}$. Such contributions are included in the rounding of the constants.
+
+\step{Peaks.} Let $w=\frac\eps{2\pi}$. Near $s=\frac jy$ we write $s=\frac jy+wz$. Then $\lambda\psi_y=\frac{1-\cos(\eps yz)}{\eps^2y^2}$. Let $z$ be a standard normal variable, with density $\varphi$ and distribution function $\Phi$. For the interval $I_j=[\frac{j-1/2}y,\frac{j+1/2}y]$ and every $F$
+\[
+\frac1P\int_{I_j}F(s)e^{-\lambda\psi_y}ds=\EE\bigl[F(\tfrac jy+wz)\,\om;\ |\eps yz|\le\pi\bigr],\qquad
+\om=\exp\Bigl(\frac{z^2}2-\lambda\psi_y\Bigr),\quad1\le\om\le\exp\Bigl(\frac{\eps^2y^2z^4}{24}\Bigr).
+\]
+We do not write the condition $|\eps yz|\le\pi$ any more. We have $\om e^{-z^2/2}\le e^{-2z^2/\pi^2}$, since $1-\cos x\ge\frac{2x^2}{\pi^2}$ for $|x|\le\pi$, and so $\EE\om\le\frac\pi2$ always. With $X=\frac1{\eps^2y^2}$ one has exactly $\EE\om=\sqrt{2\pi X}e^{-X}I_0(X)$. By \eqref{A} its logarithmic derivative is $-\frac{a(X)(2X-1)-1}{2X(2X+A(X))}$. By Lemma~\ref{bessel} this lies between $-\frac{.125}{X^2}-\frac{.3125}{X^3}$ and $0$ for $X\ge40$. As $\EE\om\to1$ for $X\to\infty$, we get
+\begin{equation}\label{om}
+\EE\om-1\le.13\,\eps^2y^2\qquad\text{if }\eps^2y^2\le\tfrac1{40}.
+\end{equation}
+For $\eps y\le.051$ the moments in Table~\ref{constants} follow from $\om\le1+1.46\,\eps^2y^2\frac{z^4}{24}$ for $|z|\le9$ and from $\om e^{-z^2/2}\le e^{-2z^2/\pi^2}$ for $|z|>9$.
+
+\step{The first integral near $s_0$.} Let $R=2\lambda\int_{v_0}^{1/2}f e^{-\lambda\psi_1}dv$ (this is the part $s\in[\frac12,s_0]$). We have $\lambda\psi_1=2\lambda\sin^2\pi v$, and $\sin\pi v\ge3.09\,v$ for $v\le.1$, $\sin\pi v\ge2v$ for $v\le\frac12$. So
+\[
+R\le13.2\,\lambda\Bigl(\int_{v_0}^\infty v^3e^{-19\lambda v^2}dv+\int_{.1}^\infty v^3e^{-8\lambda v^2}dv\Bigr),\qquad
+\int_\nu^\infty v^3e^{-\mu v^2}dv=\frac{\mu\nu^2+1}{2\mu^2}\,e^{-\mu\nu^2}.
+\]
+Here $19\lambda v_0^2\ge1.9456\,\eps^{-2/3}\ge14.3$ and $8\lambda\cdot.01\ge32$. This gives $\frac{\lambda R}P\le\min(10^{-5},2\cdot10^{-4}\eps)$.
+
+\step{Differences of $\psi$.} From $g(z)=\frac{1-\cos z}{z^2}=\int_0^1(1-r)\cos(zr)\,dr$ we get $-\frac z{12}\le g'(z)\le-\frac z{12}+\frac{z^3}{180}$, $|g''|\le\frac1{12}$ and $g''(z)\le-\frac1{12}+\frac{z^2}{60}$. Since $\psi_y=t^2g(ty)$, for all $t$
+\begin{equation}\label{psidiff}
+\psi_y-\psi_1\le\frac{t^4(1-y^2)}{24}\ (y\le1),\qquad\psi_1-\psi_y\ge\frac{t^4(y^2-1)}{24}-\frac{t^6(y^4-1)}{720}\ (y\ge1).
+\end{equation}
+
+\step{Three parts.} We have $\mathcal E:=\lambda D/P=J+Q_1-Q_y$ with
+\[
+J=\frac{2\lambda^2}P\int f_+e^{-\lambda\psi_1}(\psi_1-\psi_y)\,ds,\qquad Q_y=\frac{2\lambda}P\int pe^{-\lambda\psi_y}ds .
+\]
+\emph{Consider $J$.} On $s\le\frac12$ we have $1-6.58\,s^3\le f\le1.0022$, and with $s=wz$ we have $t=\eps z$, $\lambda^2t^4=z^4$ and $\lambda^2t^6=\eps^2z^6$. By symmetry, $\frac2P\int_0^{1/2}F(s)e^{-\lambda\psi_1}ds=\EE[F(w|z|)\,\om]$, with the $\om$ for $y=1$. So \eqref{psidiff} gives for $y\le1$
+\[
+J\ge-\frac{1-y^2}{24}\Bigl(1.0022\,\EE z^4\om+(2\pi)^4\frac{\lambda R}P\Bigr),
+\]
+and similarly for $y\ge1$, where we use $\om\ge1$ in the main term, and $\psi_1-\psi_y\ge-\frac2{y^2}\ge-2$ for $s\ge\frac12$. With Table~\ref{constants} the result is
+\begin{equation}\label{J}
+J\ge-.1267(1-y^2)\ (y\le1),\qquad J\ge(y^2-1)\bigl[.12499-.0212\,\eps^2(y^2+1)\bigr]-4\cdot10^{-4}\eps\ (y\ge1).
+\end{equation}
+\emph{Consider $Q_1$.} As $p\ge0$ for $s\ge s_0$ and $\om\ge1$, we may replace $\om$ by $1$. By \eqref{fbounds}, $p\ge\frac K4\ka(v)+(.75\,\eps^2v-6.5798\,Av^3)1_{\{v>0\}}$ up to tiny terms. The part with $\ka$ gives $\frac12\EE\,\ka(wz)=\frac12(1+2bw^2)^{-1/2}\ge\frac12-\frac12bw^2$ with $bw^2=\frac{6\eps}{4\pi^2}$. The other part gives $\eps\bigl(\frac{.75}\pi\varphi(0)-\frac{13.19}{(2\pi)^3}2\varphi(0)\bigr)\ge.0528\,\eps$. The cut at $s_0$ is tiny. So
+\begin{equation}\label{N1}
+Q_1\ge\tfrac12-.0233\,\eps .
+\end{equation}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l|l|l}
+quantity & used & computed, rounded\\\hline
+$1600\,a(40)-30$ & $\le1$ & $.77573$\\
+$\lambda R/P$ at $\eps=\frac1{20}$ & $\le10^{-5}$ & $8.4\cdot10^{-6}$\\
+$\EE z^2\om$; $\EE z^4\om$; $\EE z^6\om$ for $\eps y\le.051$ & $1.01$; $3.017$; $15.2$ & $1.0025$; $3.015$; $15.13$\\
+$\EE(\frac{z^2}2-1)_+\om$; $\EE(1-q)^2\om$ & $.14$; $.78$ & $.1296$; $.7521$\\
+$\EE(2+z^4)\om$; $\EE[\om;z>1.8849]$ & $5.02$; $.0305$ & $5.016$; $.0299$\\
+$h_0=2\pi\cdot.32\,\eps^{-1/3}$ at $\eps=\frac1{20}$ & $\ge5.45$ & $5.4577$\\
+$p'(s_0+)/\eps^{4/3}$ & $\le2.9$ & $2.860$\\
+$2\lambda\max\ell/\eps$; $\frac{2\lambda}P\int\ell/\eps$ & $.1965$; $.1086$ & $.19650$; $.10852$\\
+largest value of $S(h)$ & $\le-1.29$ & $-1.516$
+\end{tabular}
+\smallskip
+\caption{The main constants. The last column is from \file{check/hand.cpp}. There the moments are upper bounds from a sum over cells.}\label{constants}
+\end{table}
+
+\subsection{The window \texorpdfstring{$|y-1|\le.3\,\eps$}{|y-1| <= .3 eps}}
+We show $D''>0$. With $D(1)=D'(1)=0$ this gives $D>0$ for $y\ne1$ in the window. Let $h=\frac{2\pi(y-1)}{\eps y}\in[-1.92,1.89]$ and $X=h-z$. On $I_1$ we have $v=1-s=wX$. Let $h_0=2\pi\cdot.32\,\eps^{-1/3}$; so $v_0\ge wh_0$.
+
+\emph{The first integral in \eqref{D}} contributes $-\frac{2\lambda^2}P\int f_+e^{-\lambda\psi_1}y^2t^4g''(ty)\,ds$ to $\frac\lambda Py^2D''$. By the bounds for $g''$, the part $s\le\frac12$ is at least $y^2\bigl(\frac1{12}\EE f z^4-\frac{\eps^2y^2}{60}\EE fz^6\om\bigr)\ge.24\,y^2$, and the rest is at least $-\frac{(2\pi)^4}{12}y^2\frac{\lambda R}P\ge-.002\,y^2$. So this contribution is positive, and we drop it.
+
+\emph{The second integral.} We multiply \eqref{identity} by $\frac{2\lambda}P$ and bound each term from above. An integral $\int F\,G\,ds$ over $I_1$ becomes $2\lambda\,\EE[F\om]$. The results are given times $\eps$.
+\begin{itemize}
+\item[1.] $aG(1)$: here $\lambda\psi_y(2\pi)=\frac{1-\cos2\pi(y-1)}{\eps^2y^2}\ge.4996\,h^2$. This gives $3.7725\,e^{-.4996h^2}$.
+\item[2.] $s^2p''$, the part without $K$, on $0<v\le v_0$: $p''=-2\pi A\sin(2\pi v)\le0$. We drop it.
+\item[3.] $s^2p''$, the part $\frac K4\ka''$: since $\ka''(v)\le-2b+6b^2v^2$, $s^2\ge1-2wX$, $\om\ge1$ and $\EE[X^2s^2\om]\le1.1(h^2+1)$ (by $s\le1+w|X|$, Table~\ref{constants}, and the inequality of Cauchy and Schwarz for $|X|^3$), it gives $\frac\eps2\EE[s^2\ka''\om]\le-\eps b\,\EE[s^2\om(1-3bw^2X^2);X\le v_0/w]$, which is at most $-6\bigl[1-2wh-\Phi(h-h_0)-.5016\,\eps(h^2+1)\bigr]$.
+\item[4.] $s_0^2p'(s_0+)G(s_0)$: at $v_0$ we have $p'\le2\pi^2Av_0^2-a+3\eps v_0\le(2.564+1.08\,x-.75\,x^2)\eps^{4/3}\le2.9\,\eps^{4/3}$ up to tiny terms, and $\lambda\psi_y(2\pi s_0)\ge.49(h_0-h)^2$. This gives $5.0133\cdot2.9\,\eps^{-2/3}e^{-.49(h_0-h)^2}$.
+\item[5.] $4sp'(1-q)$: on $0<v\le v_0$ the part of $p'$ without $K$ is $A(1-\cos2\pi v)-a\in[-a,\frac A2\eps^2X^2]$. So this part of $p'(1-q)$ is at most $a(q-1)_++\frac A2\eps^2X^2$. As $q\le\frac{z^2}2$, it gives $\eps\bigl(6.021\cdot.14+4.13(h^2+1)\bigr)$. The part $\frac K4\ka'$ has absolute value at most $\frac3{2\pi}\eps^2|X|$. By the inequality of Cauchy and Schwarz it gives $\eps\frac{12}\pi\sqrt{1.1(h^2+1)}\sqrt{.78}\le3.6\,\eps\sqrt{h^2+1}$.
+\item[6.] $p(2-10q+4q^2)$: we have $0\le2\lambda p\le.51$ by \eqref{pbound}, and $2-10q+4q^2\le2+z^4$. This gives $\eps\cdot.51\cdot5.02\le2.6\,\eps$.
+\item[7.] The parts of the integral outside $I_1$ are tiny: there $\ka(v)\le e^{-1.3/\eps}$, and $qG$, $q^2G$ are bounded.
+\end{itemize}
+
+Let $S(h)$ be the sum of these bounds, with $.001$ for item 7. We have shown $\frac{\lambda}Py^2D''\ge-S(h)/\eps$. For fixed $h$ the function $S$ increases in $\eps$: in term 3 because $3(h^2+1)+1.9\,h>0$, and in term 4 because $x^{-2}\exp(-.49(2.01/x-h)^2)$ increases in $x=\eps^{1/3}\le.3685$ for $h\le1.89$. So let $\eps=\frac1{20}$, and put $\tau=h^2\le3.7$. By convexity the first term is at most $3.7725-.85\tau$. Term 3 is at most $-6+.152+.151\tau+.096|h|$, term 4 is at most $.21$, and the terms 5 to 7 give at most $.56+.207\tau+.09\tau$. The sum is at most $-1.305-.4\tau+.096|h|<-1.29$. So $D''>0$ in the window.
+
+\subsection{Outside the window}
+We show $\mathcal E=J+Q_1-Q_y>0$, with \eqref{J} and \eqref{N1}. In $Q_y$ we insert \eqref{pbound}. For the part with $\ka$ we note that $\frac{2\lambda}P\cdot\frac K4=\frac1{2P}$ and
+\begin{equation}\label{conv}
+\EE\,\ka(d+wz)=(1+2bw^2)^{-1/2}\exp\Bigl(-\frac{bd^2}{1+2bw^2}\Bigr)\le e^{-5.91d^2/\eps}.
+\end{equation}
+
+\step{(a) $0\le y\le1-.3\,\eps$.} Let $d=1-y$. For $s\in I_0$ with $s\ge s_0$ we have $\lambda\psi_y\ge8\lambda s^2$, and for $s\ge\frac3{2y}$ we have $\ka(v)\le e^{-3/(2\eps)}$. Both parts are tiny. (For $y=0$ there is only $I_0=[0,\infty)$.) On $I_1$ we have $v=-(\frac1y-1+wz)$ and $\frac1y-1\ge d$. So the $\ka$-part is at most $\frac12e^{-5.91d^2/\eps}+\frac12\EE(\om-1)$. The part with $\ell$ needs $z\le-\frac dw\le-1.8849$, so it is at most $.1965\,\eps\cdot.0305$. Together $Q_y\le\frac12e^{-u}+.0095\,\eps$ with $u=5.91\,d^2/\eps$. So
+\[
+\mathcal E\ge\tfrac12(1-e^{-u})-.1267(1-y^2)-.0328\,\eps .
+\]
+If $u\le\frac12$, then $\frac12(1-e^{-u})\ge(1-e^{-1/2})u\ge.697\,d$, because $d\ge.3\,\eps$. With $1-y^2\le2d$ we get $\mathcal E\ge.44\,d-.0328\,\eps\ge.09\,\eps$. If $u\ge\frac12$, then $\mathcal E\ge.196-.1267-.0328\,\eps\ge.06$.
+
+\step{(b) $1+.3\,\eps\le y\le1.2$.} The part of $Q_y$ with $\ell$ is at most $\frac{2\lambda}P\int\ell\,ds\le.1086\,\eps$. On $I_1$ now $v=1-\frac1y-wz$. The points $s\ge\frac3{2y}$ have $|v|\ge\frac14$ and contribute at most $\frac1{2P}\int_{1/4}^\infty\ka\le.01\,\eps$. With \eqref{om} and $u=5.91(1-\frac1y)^2/\eps$,
+\[
+\mathcal E\ge.1244(y^2-1)+\tfrac12(1-e^{-u})-(.0233+.0004+.0047+.1086+.01)\,\eps .
+\]
+This increases in $y$. At $y=1+.3\,\eps$ the first two terms are at least $(.0746+.2548)\,\eps$. So $\mathcal E\ge.18\,\eps$.
+
+\step{(c) $1.2\le y\le2.05/\eps$.} For fixed $z$ we add the contributions of all peaks to the $\ka$-part. By Poisson summation $\sum_{j}\ka(\frac jy-\tau)=y\sum_k\hat\ka(ky)\cos(2\pi ky\tau)$, and $\hat\ka>0$. So the sum is largest at $\tau=0$, and
+\[
+Q_y\le\tfrac12\,\Theta(y)\,\EE\om+.1086\,\eps,\qquad\Theta(y)=\sum_{j\in\mathbb Z}e^{-bj^2/y^2}\le1+y\sqrt{\pi/b}\le1+.7237\sqrt\eps\,y .
+\]
+\emph{If $y\le3$}, then $\Theta(y)\le1+2.01\,e^{-120/9}\le1.00001$ and $\EE\om\le1.003$, so $Q_y\le.5016+.1086\,\eps$. As $J\ge.1244(y^2-1)-4\cdot10^{-4}\eps\ge.0547-4\cdot10^{-4}\eps$, we get $\mathcal E\ge.04$. \emph{If $y\ge3$}, we use $\EE\om\le\frac\pi2$. The bracket in \eqref{J} is at least $.1215$ for $y\le8$ and at least $.0358$ for $y\le2.05/\eps$. The resulting lower bounds for $\mathcal E$ increase in $y$ on $[3,8]$ and on $[8,2.05/\eps]$, and at the left ends they are at least $.29$ and $.9$.
+
+\step{(d) $y\ge2.05/\eps$.} Here $\lambda\psi_y\le\frac{2\lambda}{y^2}\le\frac2{2.05^2}<.476$. On $s\le\frac12$ we have $\lambda\psi_1\ge\frac{z^2}2-\frac{\eps^2z^4}{24}\ge0$. So $J\ge\frac1{\eps^2}\EE\bigl[f(w|z|)\bigl(\frac{z^2}2-\frac{\eps^2z^4}{24}-.476\,\om\bigr)\bigr]-4\cdot10^{-4}\eps\ge\frac{.0212}{\eps^2}$. With $e^{-\lambda\psi_y}\le1$ we get $Q_y\le\frac1{2P}\int\ka+.1086\,\eps\le.907\,\eps^{-1/2}+.1086\,\eps$. At $\eps=\frac1{20}$ the two bounds are $8.48$ and less than $4.07$, and their ratio grows as $\eps$ decreases.
+
+This proves Proposition~\ref{largeprop} for $\lambda\ge400$.\qed
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{BK} P. J. Bickel, A. M. Krieger, \emph{Extensions of Chebychev's inequality with applications}, Probab. Math. Statist. \textbf{13} (1992), 293--310, \href{https://www.math.uni.wroc.pl/~pms/files/13.2/Article/13.2.11.pdf}{article at the journal}.
+\bibitem{GZ} B. Grechuk, M. Zabarankin, \emph{Sharp Chebyshev inequalities for log-concave densities and distribution functions}, \href{https://arxiv.org/abs/2612.03524}{arXiv:2612.03524} (2026).
+\bibitem{IKH} R. A. Ion, C. A. J. Klaassen, E. R. van den Heuvel, \emph{Sharp inequalities of Bienaym\'e--Chebyshev and Gau\ss{} type for possibly asymmetric intervals around the mean}, \href{https://arxiv.org/abs/2208.08813}{arXiv:2208.08813} (2022).
+\bibitem{K} S. Kang, \emph{Within one standard deviation of the mean: an explicit lower bound for infinitely divisible laws}, \href{https://doi.org/10.5281/zenodo.25529151}{doi:10.5281/zenodo.25529151} (2026).
+\bibitem{R} H. Robbins, \emph{Some remarks on the inequality of Tchebycheff}, in: Studies and Essays Presented to R. Courant on his 60th Birthday, Interscience, New York, 1948. Cited after \cite{BK}.
+\bibitem{SHS} P. Sun, Z.-C. Hu, W. Sun, Stat. Papers \textbf{65} (2024), 4405--4429, \href{https://doi.org/10.1007/s00362-024-01561-1}{doi:10.1007/s00362-024-01561-1}. Cited after \cite{K}.
+\bibitem{T} L. N. Trefethen, \emph{Is Gauss quadrature better than Clenshaw--Curtis?}, SIAM Rev. \textbf{50} (2008), 67--87. Quoted from memory; Section~\ref{sec:computer} has a proof of what we use.
+\bibitem{ZHS} J. Zhang, Z.-C. Hu, W. Sun, \emph{On the measure concentration of infinitely divisible distributions}, Acta Math. Sci. \textbf{45B} (2025), 473--492, \href{https://arxiv.org/abs/2310.03471}{arXiv:2310.03471}.
+\end{thebibliography}
+\end{document}

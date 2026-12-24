@@ -193,6 +193,8 @@ The same method, applied to Ressel's theorem, proves Theorem~\ref{thm:main} for 
 
 \textbf{Niculescu's Theorem~17 and Proposition~2} \cite{Ni} are for vectors in the positive cone $\RR^N_+$ and have other forms. Theorem~17 says that $f(\n{x+y}^2)+f(\n{y+z}^2)+f(\n{z+x}^2)\ge f(\n x^2+\n y^2+\n z^2)+f(\n{x+y+z}^2)+f(0)$ for nondecreasing concave $f$. Proposition~2 says that $\frac13(f(\n x)+f(\n y)+f(\n z))+f(\n{x+y+z})\ge\frac23(f(\n{x+y})+f(\n{y+z})+f(\n{z+x}))$ if $f(0)=0$, $f$ is nondecreasing and $f(\sqrt u)$ is convex. The paper adds: ``We leave open the problem whether Propositions 17 and 2 still work for all triplets of vectors in $\RR^N$.'' (Theorem~17 is meant.) Taken literally, they do not, already for $N=1$. This says nothing about versions with other conditions on $f$. For Theorem~17 take $x=y=1$, $z=-1$ and $f(u)=\sqrt u$: the claim would be $2\ge\sqrt3+1$ (the paper itself notes that its inequality (7.1), the case of the square root, fails for arbitrary vectors). For Proposition~2 take $x=1$, $y=-1$, $z=0$ and $f(t)=t^2$: the claim would be $\frac23\ge\frac43$.
 
+\textbf{General functions.} The inequality for real functions on groups and vector spaces was studied by W. Fechner \cite{Fe}, who by the review describes all solutions under additional assumptions. We know only the review; it does not mention functions of the norm.
+
 \textbf{What was searched and read.} We found no earlier proof of the general statement in the places searched (24 December 2026: DataCite, web searches, the public lists named above; no citation index was used). We read \cite{Re} and \cite{MN} completely, of \cite{Ni} and \cite{Le} Section~7, of \cite{MN3} Section~6, and of \cite{NS} the first pages. N.~El Idrissi and H.~Zoubeir \cite{EZ} prove a related product inequality; it has no functions of the norm. \textbf{Not read:} the journal version of the survey, \emph{A new look at the Hornich--Hlawka inequality} \cite{MN2}; it may contain more than the preprint. Also not read: \cite{BW,Ho}.
 
 \section{Programs, Lean, and status}\label{sec:status}
@@ -207,6 +209,7 @@ The same method, applied to Ressel's theorem, proves Theorem~\ref{thm:main} for 
 \begin{thebibliography}{99}\raggedright\small
 \bibitem{BW} R. P. Boas, D. V. Widder, \emph{Functions with positive differences}, Duke Math. J. \textbf{7} (1940), 496--503. Not read.
 \bibitem{EZ} N. El Idrissi, H. Zoubeir, \emph{Two Hornich--Hlawka-type and Gram matrix-based inequalities}, preprint, 2026, \href{https://arxiv.org/abs/2601.18768}{arXiv:2601.18768}.
+\bibitem{Fe} W. Fechner, \emph{Hlawka's functional inequality}, Aequationes Math. \textbf{87} (2014), 71--87, \href{https://doi.org/10.1007/s00010-012-0178-2}{doi:10.1007/s00010-012-0178-2}. Only the review read.
 \bibitem{Ho} H. Hornich, \emph{Eine Ungleichung f\"ur Vektorl\"angen}, Math. Z. \textbf{48} (1942), 268--274. Not read.
 \bibitem{Le} S. Lee, \emph{Constructions and reductions on the Hornich--Hlawka inequality and its generalizations}, preprint, 2026, \href{https://arxiv.org/abs/2610.23785}{arXiv:2610.23785}.
 \bibitem{MN} D.-\c S. Marinescu, C. P. Niculescu, \emph{A survey of the Hornich--Hlawka inequality}, preprint, 2024, \href{https://arxiv.org/abs/2407.03278}{arXiv:2407.03278}.

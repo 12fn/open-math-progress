@@ -1,0 +1,4 @@
+'GeometricMinimum.exponential_of_geomSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometricMinimum.geomSum_expMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometricMinimum.geometric_sum_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GeometricMinimum.geometric_sum_minimum_converse' depends on axioms: [propext, Classical.choice, Quot.sound]

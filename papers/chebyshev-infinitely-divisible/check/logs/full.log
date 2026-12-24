@@ -1,0 +1,103 @@
+== Appendix A (lam >= 400) and Lemma 3(b): the constants with interval arithmetic
+ok   S(h) on [-1.92,1.89], largest value                                [-1.515602, -1.515602] <= -1.29
+78 constants confirmed
+== the programs against own formulas in floating point. Tests, not proofs
+transform of h, value and slope at the extremal law: largest error 3.3e-15
+150 random laws: P(|L|<1) - E h(L) >= 7.8e-05 and (E h(L) - p0)/p0 >= 4.0e-04
+lam = 400, 900, 2500: outside the window lam D/(P eps) >= 0.245, in the window eps lam y^2 D''/P >= 4.69
+error of the Gauss rule: below 2e-15 (allowed 1e-9) for small.cpp and below 1e-12 (allowed 1e-10) for large.cpp
+the bound 1 - exp(-1/c^2) I_0(1/c^2): c = 1: 0.534240, c = 1.5: 0.326763, c = 2: 0.208983, c = 3: 0.102397
+360 enclosures of small.cpp agree with an own quadrature
+224 enclosures of large.cpp agree with an own quadrature
+90 enclosures of testfn.cpp agree with the formula for h
+bound.tikz agrees with the stored file
+bound.svg agrees with the stored file
+== planted errors. Who notices them?
+small, error 1, noticed by values: A too large by the factor 1.0001
+small, error 2, noticed by values: a stronger bound, by .001 lam, is claimed
+small, error 3, noticed by values: t^2/2 instead of kappa on the negative part
+small, error 4, noticed by values: tangent term too large by the factor 1.0001
+small, error 5, noticed by values: a term of the derivative in theta is missing
+small, error 6, noticed by values: wrong factor .99 in the second derivative in y
+small, error 7, noticed by nobody: jumps y >= 6 are left out
+large, error 1, noticed by values: A too large by the factor 1.0001
+large, error 2, noticed by values: tangent term too large by the factor 1.0001
+large, error 3, noticed by values: a term of the derivative in lam is missing
+large, error 4, noticed by values: 9.99 instead of 10 in Lemma 5
+large, error 5, noticed by values: the term at s = 1 in Lemma 5 is missing
+large, error 6, noticed by values: the term at s0 in Lemma 5 is missing
+testfn, error 1, noticed by values: K4 too large by 5 percent
+testfn, error 2, noticed by values: A too small by .02
+== false claims that the programs themselves have to reject
+FAILED lam in [0,0.1] part 1 of 1: 0 lam-boxes, 117 boxes, l
+FAILED lam in [3,3.74722] b=11.6158: 0 lam-boxes, 49 boxes, 
+FAILED h <= 1_(-1,1) for lam in [0,0.1]: 47610 boxes, least 
+== c >= 1, that is lam <= 1. Proof
+PROVED h <= 1_(-1,1) for lam in [0,0.1]: 71898 boxes, least margin inside 1.9e-07, outside 4.7e-03
+PROVED h <= 1_(-1,1) for lam in [0.1,0.2]: 102438 boxes, least margin inside 1.1e-05, outside 5.7e-04
+PROVED h <= 1_(-1,1) for lam in [0.2,0.3]: 50380 boxes, least margin inside 3.0e-07, outside 4.1e-04
+PROVED h <= 1_(-1,1) for lam in [0.3,0.5]: 131144 boxes, least margin inside 5.3e-07, outside 4.5e-03
+PROVED h <= 1_(-1,1) for lam in [0.5,0.8]: 406424 boxes, least margin inside 1.7e-06, outside 7.1e-05
+PROVED h <= 1_(-1,1) for lam in [0.8,1]: 425686 boxes, least margin inside 1.8e-05, outside 4.4e-04
+PROVED h <= 1_(-1,1) for lam in [1,1.2]: 603950 boxes, least margin inside 1.6e-06, outside 1.0e-04
+PROVED h <= 1_(-1,1) for lam in [1.2,2]: 3794086 boxes, least margin inside 1.7e-06, outside 1.0e-06
+PROVED h <= 1_(-1,1) for lam in [2,3]: 5516638 boxes, least margin inside 1.0e-01, outside 8.6e-06
+PROVED lam in [0,0.1] part 1 of 1: 24 lam-boxes, 4656 boxes, least bounds H 8.0e-05, H_theta 8.0e-04, H_yy 1.6e-01, 3 s
+PROVED lam in [0.1,0.2] part 1 of 1: 40 lam-boxes, 10158 boxes, least bounds H 8.7e-06, H_theta 2.0e-05, H_yy 4.8e-03, 4 s
+PROVED lam in [0.2,0.3] part 1 of 1: 40 lam-boxes, 14262 boxes, least bounds H 5.0e-05, H_theta 1.2e-06, H_yy 3.2e-04, 4 s
+PROVED lam in [0.3,0.5] part 1 of 1: 160 lam-boxes, 100254 boxes, least bounds H 3.9e-07, H_theta 2.1e-06, H_yy 1.8e-03, 22 s
+PROVED lam in [0.5,0.8] part 1 of 1: 315 lam-boxes, 244501 boxes, least bounds H 1.6e-06, H_theta 5.4e-08, H_yy 7.3e-05, 45 s
+PROVED lam in [0.8,1] part 1 of 1: 320 lam-boxes, 258546 boxes, least bounds H 3.2e-06, H_theta 6.6e-06, H_yy 2.5e-05, 42 s
+== 1 <= lam <= 3
+PROVED lam in [1,1.2] part 1 of 1: 320 lam-boxes, 239128 boxes, least bounds H 1.3e-06, H_theta 3.6e-07, H_yy 9.5e-04, 38 s
+PROVED lam in [1.2,2] part 1 of 2: 640 lam-boxes, 350356 boxes, least bounds H 6.4e-07, H_theta 7.4e-06, H_yy 2.6e-05, 41 s
+PROVED lam in [1.2,2] part 2 of 2: 1104 lam-boxes, 537786 boxes, least bounds H 8.0e-07, H_theta 1.2e-06, H_yy 5.1e-05, 70 s
+PROVED lam in [2,3] part 1 of 3: 1056 lam-boxes, 533005 boxes, least bounds H 2.5e-08, H_theta 6.0e-06, H_yy 7.7e-06, 94 s
+PROVED lam in [2,3] part 2 of 3: 1905 lam-boxes, 986254 boxes, least bounds H 6.8e-09, H_theta 1.2e-06, H_yy 3.8e-05, 147 s
+PROVED lam in [2,3] part 3 of 3: 2176 lam-boxes, 1159156 boxes, least bounds H 1.4e-07, H_theta 2.8e-06, H_yy 4.2e-06, 145 s
+== 3 <= lam <= 400
+PROVED lam in [3,3.74722] b=11.6158: 8 lam-boxes, 2534 boxes, least bounds lam^1.5 D 6.7e-05, lam^1.5 y^2 D_yy 2.6e-01, 0 s
+PROVED lam in [3.74722,4.68056] b=12.9821: 8 lam-boxes, 2726 boxes, least bounds lam^1.5 D 5.3e-05, lam^1.5 y^2 D_yy 2.0e-02, 0 s
+PROVED lam in [4.68056,5.84636] b=14.5090: 8 lam-boxes, 2908 boxes, least bounds lam^1.5 D 2.9e-04, lam^1.5 y^2 D_yy 1.8e-01, 1 s
+PROVED lam in [5.84636,7.30254] b=16.2155: 8 lam-boxes, 3134 boxes, least bounds lam^1.5 D 5.5e-04, lam^1.5 y^2 D_yy 3.7e-02, 1 s
+PROVED lam in [7.30254,9.12141] b=18.1228: 8 lam-boxes, 3204 boxes, least bounds lam^1.5 D 8.3e-05, lam^1.5 y^2 D_yy 8.2e-03, 1 s
+PROVED lam in [9.12141,11.3933] b=20.2544: 8 lam-boxes, 3310 boxes, least bounds lam^1.5 D 1.2e-04, lam^1.5 y^2 D_yy 1.3e+00, 1 s
+PROVED lam in [11.3933,14.2311] b=22.6367: 8 lam-boxes, 3900 boxes, least bounds lam^1.5 D 5.2e-04, lam^1.5 y^2 D_yy 9.2e-01, 1 s
+PROVED lam in [14.2311,17.7757] b=25.2993: 8 lam-boxes, 4514 boxes, least bounds lam^1.5 D 2.7e-04, lam^1.5 y^2 D_yy 2.6e-01, 1 s
+PROVED lam in [17.7757,22.2031] b=28.2750: 8 lam-boxes, 5202 boxes, least bounds lam^1.5 D 2.7e-04, lam^1.5 y^2 D_yy 9.8e-01, 1 s
+PROVED lam in [22.2031,27.7334] b=31.6006: 8 lam-boxes, 6018 boxes, least bounds lam^1.5 D 9.0e-05, lam^1.5 y^2 D_yy 1.8e-01, 2 s
+PROVED lam in [27.7334,34.641] b=35.3175: 8 lam-boxes, 7150 boxes, least bounds lam^1.5 D 2.0e-04, lam^1.5 y^2 D_yy 2.9e-02, 2 s
+PROVED lam in [34.641,43.2692] b=39.4715: 8 lam-boxes, 7896 boxes, least bounds lam^1.5 D 3.5e-04, lam^1.5 y^2 D_yy 1.6e+00, 3 s
+PROVED lam in [43.2692,54.0464] b=44.1142: 8 lam-boxes, 9080 boxes, least bounds lam^1.5 D 5.4e-04, lam^1.5 y^2 D_yy 1.5e+00, 3 s
+PROVED lam in [54.0464,67.508] b=49.3029: 8 lam-boxes, 11142 boxes, least bounds lam^1.5 D 6.1e-04, lam^1.5 y^2 D_yy 1.9e-01, 4 s
+PROVED lam in [67.508,84.3224] b=55.1019: 8 lam-boxes, 12816 boxes, least bounds lam^1.5 D 7.9e-04, lam^1.5 y^2 D_yy 4.1e-02, 5 s
+PROVED lam in [84.3224,105.325] b=61.5829: 8 lam-boxes, 14016 boxes, least bounds lam^1.5 D 4.7e-05, lam^1.5 y^2 D_yy 1.6e+00, 6 s
+PROVED lam in [105.325,131.559] b=68.8263: 8 lam-boxes, 15844 boxes, least bounds lam^1.5 D 2.5e-04, lam^1.5 y^2 D_yy 1.0e-01, 7 s
+PROVED lam in [131.559,164.326] b=76.9216: 8 lam-boxes, 19516 boxes, least bounds lam^1.5 D 2.7e-04, lam^1.5 y^2 D_yy 6.8e-02, 10 s
+PROVED lam in [164.326,205.256] b=85.9691: 8 lam-boxes, 23790 boxes, least bounds lam^1.5 D 1.4e-04, lam^1.5 y^2 D_yy 4.5e-02, 13 s
+PROVED lam in [205.256,256.38] b=96.0808: 8 lam-boxes, 25774 boxes, least bounds lam^1.5 D 4.4e-06, lam^1.5 y^2 D_yy 5.2e-01, 16 s
+PROVED lam in [256.38,320.237] b=107.3818: 8 lam-boxes, 28360 boxes, least bounds lam^1.5 D 1.4e-05, lam^1.5 y^2 D_yy 3.7e-01, 19 s
+PROVED lam in [320.237,400] b=120.0120: 8 lam-boxes, 34238 boxes, least bounds lam^1.5 D 2.7e-04, lam^1.5 y^2 D_yy 1.7e+00, 26 s
+== second program, by the AI session that refereed the computer part
+(H) family 0 lam [0,0.1]: PROVED; lam-boxes 5 x-boxes 688; least lower bounds inside 2.92e-03 outside 1.76e+00
+(H) family 1 lam [0.1,0.2]: PROVED; lam-boxes 5 x-boxes 776; least lower bounds inside 2.99e-04 outside 2.80e-01
+(H) family 2 lam [0.2,0.3]: PROVED; lam-boxes 5 x-boxes 880; least lower bounds inside 2.49e-03 outside 6.56e-01
+(H) family 3 lam [0.3,0.5]: PROVED; lam-boxes 10 x-boxes 1904; least lower bounds inside 2.74e-03 outside 6.09e-02
+(H) family 4 lam [0.5,0.8]: PROVED; lam-boxes 15 x-boxes 3712; least lower bounds inside 1.22e-04 outside 2.66e-03
+(H) family 5 lam [0.8,1.2]: PROVED; lam-boxes 20 x-boxes 6712; least lower bounds inside 3.81e-04 outside 2.55e-02
+(H) family 6 lam [1.2,2]: PROVED; lam-boxes 40 x-boxes 15552; least lower bounds inside 2.46e-04 outside 1.86e-03
+(H) family 7 lam [2,3]: PROVED; lam-boxes 50 x-boxes 19152; least lower bounds inside 1.32e-01 outside 8.32e-04
+ALL PROVED
+family 0 lam [0,0.1] x0 0.35: PROVED; lam-boxes 10 boxes 1818 evaluations 3478; least lower bounds: H 4.78e-04, H_yy 5.85e-02, H_theta 2.79e-03; 0.4 s
+family 1 lam [0.1,0.2] x0 0.4: PROVED; lam-boxes 10 boxes 2280 evaluations 4296; least lower bounds: H 2.13e-04, H_yy 1.27e-01, H_theta 5.67e-04; 0.7 s
+family 2 lam [0.2,0.3] x0 0.45: PROVED; lam-boxes 10 boxes 3015 evaluations 5368; least lower bounds: H 1.56e-04, H_yy 2.41e-02, H_theta 5.11e-04; 0.7 s
+family 3 lam [0.3,0.5] x0 0.5: PROVED; lam-boxes 20 boxes 8969 evaluations 14876; least lower bounds: H 2.56e-05, H_yy 6.94e-03, H_theta 1.66e-05; 1.0 s
+family 4 lam [0.5,0.8] x0 0.5: PROVED; lam-boxes 25 boxes 12858 evaluations 20398; least lower bounds: H 5.06e-05, H_yy 6.71e-04, H_theta 5.34e-05; 0.8 s
+family 5 lam [0.8,1.2] x0 0.5: PROVED; lam-boxes 20 boxes 9164 evaluations 14860; least lower bounds: H 3.48e-05, H_yy 7.64e-04, H_theta 1.15e-04; 0.6 s
+family 6 lam [1.2,2] x0 0.5: PROVED; lam-boxes 40 boxes 17008 evaluations 28744; least lower bounds: H 1.23e-05, H_yy 2.27e-04, H_theta 1.91e-04; 0.7 s
+family 7 lam [2,3] x0 0.5: PROVED; lam-boxes 50 boxes 22504 evaluations 38968; least lower bounds: H 8.69e-06, H_yy 6.87e-05, H_theta 1.04e-04; 1.1 s
+family 10 lam [3,40] x0 0: PROVED; lam-boxes 52 boxes 27840 evaluations 41720; least lower bounds: H 4.66e-06, H_yy 1.11e-07, H_theta 9.00e+00; 2.6 s
+family 10 lam [40,150] x0 0: PROVED; lam-boxes 27 boxes 42996 evaluations 63451; least lower bounds: H 1.73e-08, H_yy 1.80e-08, H_theta 9.00e+00; 6.6 s
+family 10 lam [150,270] x0 0: PROVED; lam-boxes 17 boxes 79425 evaluations 100638; least lower bounds: H 5.60e-08, H_yy 6.35e-11, H_theta 9.00e+00; 16.1 s
+family 10 lam [270,400] x0 0: PROVED; lam-boxes 14 boxes 70128 evaluations 94322; least lower bounds: H 2.03e-08, H_yy 4.74e-12, H_theta 9.00e+00; 23.7 s
+ALL CHECKS PASS

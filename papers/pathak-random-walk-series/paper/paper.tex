@@ -1,0 +1,238 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\E}{\mathbb E}
+\renewcommand{\P}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\step}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title[Long positive stretches of random walks]{Long positive stretches of mean-zero random walks}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/pathak-random-walk-series}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $S_n=X_1+\dots+X_n$, where the $X_j$ are independent copies of an integrable random variable $X\ne0$ with mean zero. We show that there is a constant $c>0$ such that, almost surely, $S_k\ge c\sqrt T$ holds for all $k$ from $T$ to $\frac32T$, for infinitely many $T$. Consequently $\sum_n S_n^+/n^{3/2}=\infty$ almost surely. No other assumption on the law is made. It may happen that $\P(S_n>0)\to0$. The exponent $3/2$ cannot be raised in a statement for all such $X$. A corollary answers a question that P.~K.~Pathak entered in the New Scottish Book in 1977: for mean zero, $\sum_n S_n^+/n$ is almost surely finite only in the trivial case $X=0$. This weaker statement also follows quickly from a theorem of C.~Stone on the growth of random walks.
+\end{abstract}
+\maketitle
+
+\section{The result}\label{sec:intro}
+
+Let $X,X_1,X_2,\dots$ be independent and identically distributed real random variables, $S_0=0$, $S_n=X_1+\dots+X_n$, and $x^+=\max(x,0)$. We write $X=0$ if $\P(X=0)=1$.
+
+\begin{theorem}\label{main}
+Let $\E|X|<\infty$, $\E X=0$ and $X\neq0$. Then there is $c>0$ such that, almost surely, there are infinitely many integers $T\ge1$ with
+\begin{equation}\label{plateau}
+S_k\ge c\sqrt T\qquad\text{for all integers $k$ with }T\le k\le\tfrac32T .
+\end{equation}
+Moreover, $\displaystyle\sum_{n\ge1}n^{-3/2}S_n^+=\infty$ almost surely.
+\end{theorem}
+
+The theorem applies to $-X$ as well, so the same holds for the negative parts. The sum diverges also with any weights $a_n\ge a\,n^{-3/2}$, $a>0$, in place of $n^{-3/2}$.
+
+\begin{corollary}\label{cor}
+Let $\E|X|<\infty$, and let $a_n=n^{-1}$ for all $n$, or $a_n=n^{-3/2}$ for all $n$. Then $\sum a_nS_n^+<\infty$ almost surely if and only if $\E X<0$ or $X=0$.
+\end{corollary}
+\begin{proof}
+If $\E X<0$, then $S_n\to-\infty$ by the law of large numbers, and only finitely many terms are not $0$. If $\E X=\mu>0$, then $S_n\ge\mu n/2$ for all large $n$, and the sum is infinite. The case $\E X=0$ is Theorem~\ref{main}, because $n^{-1}\ge n^{-3/2}$.
+\end{proof}
+
+\emph{The question.} Problem P~1059 in \cite{P}, dated 17 May 1977 and also Problem 931 of the New Scottish Book, reads:
+\begin{quote}
+\emph{Does there exist a sequence $(X_n)$ of independent and identically distributed random variables with $\mathbf E X_n=0$ and for which $\sum_{n=1}^\infty S_n^+/n<\infty$ with probability $1$, where $S_n^+=\max(0,X_1+\dots+X_n)$?}
+\end{quote}
+By Corollary~\ref{cor} the answer is no, except for the trivial case $X=0$, which the text does not mention. We do not regard this answer as the main point. Section~\ref{sec:stone} shows how it follows in a few lines from an older theorem of C.~Stone, which we quote from memory. The content of this paper is the exponent $3/2$ and the length of the stretches in \eqref{plateau}.
+
+\emph{The exponent.} If $\E X=0$ and $\E X^2=s^2<\infty$, then $\E S_n^+=\frac12\E|S_n|\le\frac12s\sqrt n$. So $\sum a_nS_n^+<\infty$ almost surely whenever $a_n\ge0$ and $\sum a_n\sqrt n<\infty$. Hence $3/2$ cannot be raised in a statement for all $X$ as in Theorem~\ref{main}, and a factor $(\log n)^{-1-\varepsilon}$ cannot be added. For a single law with infinite variance a larger exponent may be possible.
+
+\emph{Related work.} The question comes after a paper of L.~H.~Koopmans, N.~Martin, P.~K.~Pathak and C.~Qualls \cite{KMPQ} on the divergence of a random series. V.~F.~Gaposhkin \cite{G} and C.~Deo \cite{D} cite this paper. We could not read these three works and know only their titles. M.~J.~Klass, D.~Li and A.~Rosalsky \cite{KLR} treat series $\sum f_n(\|S_n\|)$ for random variables in a Banach space, with $f_n\ge0$ nondecreasing. According to their abstract, which is all that we have read, the series diverges almost surely if $\sum f_n(cn^{1/2})=\infty$ for some $c>0$. For real $X$ and $f_n(x)=n^{-3/2}x$ this is the divergence of $\sum n^{-3/2}|S_n|$. Here only the positive part is counted, and it can be much smaller, as the next example shows.
+
+\section{Why one side is harder, and the idea of the proof}\label{sec:idea}
+
+\emph{An example.} Pay $1$ in each round and win $2^k$ with probability $2^{-k}/(k(k+1))$, $k\ge1$. The mean gain is $X=Y-1$ with $\E Y=\sum_k1/(k(k+1))=1$, so the game is fair in the sense that $\E X=0$. It is known from the book of W.~Feller \cite[Chapter~X]{F} as a fair game in which one loses. Indeed, $\P(S_n>0)\to0$. To see this, let $m=\lfloor\log_2n\rfloor$ and $r=m-\lfloor\log_2m\rfloor$. With probability at least $1-n\sum_{k>r}2^{-k}/(k(k+1))\ge1-n2^{-r}/r^2=1-O(1/m)$ none of the first $n$ wins is larger than $2^r$. The sum of the wins that are at most $2^r$, minus $n$, has mean $-n/(r+1)$ and variance at most $n\sum_{k\le r}2^k/(k(k+1))=O(n2^r/r^2)=O(n^2/m^3)$. By Chebyshev's inequality it is negative with probability $1-O(1/m)$.
+
+So the walk is negative most of the time, and about $-n/\log_2n$. It becomes positive only by rare large jumps, and one has to show that they come often enough. The time after such a jump is what counts. If a jump lifts the walk to a height of order $\sqrt n$ or more at a time of order $n$, and the walk stays up for a time of order $n$, then the sum $\sum n^{-3/2}S_n^+$ grows by at least a constant.
+
+\emph{The idea.} Let $b_n$ be the depth such that the walk stays above $-b_n$ up to time $n$ with probability about $\frac1{100}$. If $b_n$ is smaller than any multiple of $\sqrt n$ for infinitely many $n$, then the walk is high often enough, because it cannot stay in an interval of length $o(\sqrt n)$. Otherwise the walk usually makes a long decline, by at least $b_n$. Since $\E X=0$, something must balance the decline, and it can only be jumps larger than $2b_n$. This gives $b_n\le2n\,\E(X-2b_n)^+$. Suppose now that in the time scales $n=8^i$ the walk rises to $4b_n$ only with probabilities $p_i$ that have a finite sum. Then jumps of size $5b_n$ have at most the probability $200\,p_i/n$ each. So the function $g(u)=\E(X-u)^+$ decreases from one scale to the next only by a factor $1+O(p_i)$. The product of these factors is finite, and $g$ stays away from $0$. But $g(u)\to0$ for every integrable $X$. This contradiction shows that $\sum p_i=\infty$, and a Borel--Cantelli argument finishes the proof.
+
+\begin{figure}[ht]
+\centering
+\input{../figure/plateau.tikz}\hfill\input{../figure/sums.tikz}
+\caption{Left: a sketch of the event in Lemma~\ref{crit}. Up to time $n$ the walk stays above $-d$. At a time $T\in(n,2n]$ it has gone up by at least $4d$ since time $n$, and for the next $n$ steps it does not lose more than $d$. Right: why numbers mislead here. The curves are simulated sums $\sum_{n\le N}n^{-3/2}S_n^+$ for $40$ paths with $N\le2^{21}$ (logarithmic scale), for the law of Section~\ref{sec:num}; eight of them leave the picture. For $35$ of the paths the sum does not change at all after $N=2^{15}$. By Theorem~\ref{main} each of these sums tends to infinity almost surely.}\label{fig}
+\end{figure}
+
+\section{A criterion}\label{sec:crit}
+
+Let $M_n=\max_{0\le j\le n}S_j$, $I_n=\min_{0\le j\le n}S_j$, and let $\F_n$ be the $\sigma$-field of $X_1,\dots,X_n$. The next two lemmas do not use a mean.
+
+\begin{lemma}\label{crit}
+Let $a,c>0$, let $n_1<n_2<\dots$ be positive integers with $n_{i+1}\ge3n_i$, and let $d_i\ge c\sqrt{n_i}$ be such that
+\[
+\P(I_{n_i}\ge-d_i)\ge a\ \text{ for all }i,\qquad\text{and}\qquad\sum_i\P(M_{n_i}\ge4d_i)=\infty .
+\]
+Then the conclusions of Theorem~\ref{main} hold, with $\sqrt2\,c$ in place of $c$ in \eqref{plateau}.
+\end{lemma}
+\begin{proof}
+Let $p_i=\P(M_{n_i}\ge4d_i)$ and $G_i=\{S_{n_i}\ge-d_i\}$. Let $T_i$ be the smallest $n\in(n_i,2n_i]$ with $S_n-S_{n_i}\ge4d_i$, if there is one, and let $D_i$ be the event that $T_i$ exists and $S_{T_i+j}-S_{T_i}\ge-d_i$ for $0\le j\le n_i$ (Figure~\ref{fig}, left). By the strong Markov property $\P(D_i)=p_i\P(I_{n_i}\ge-d_i)\ge ap_i$. The event $D_i$ depends only on steps with indices in $(n_i,3n_i]$. So it is independent of $\F_{n_i}$, and it lies in $\F_{n_{i+1}}$.
+
+On $G_i\cap D_i$ we have $S_k\ge-d_i+4d_i-d_i=2d_i$ for $T_i\le k\le T_i+n_i$. Since $T_i\le2n_i$, this interval contains all $k$ from $T_i$ to $\frac32T_i$, and $2d_i\ge2c\sqrt{n_i}\ge\sqrt2\,c\sqrt{T_i}$. Moreover,
+\begin{equation}\label{gain}
+\sum_{k=T_i}^{T_i+n_i}k^{-3/2}S_k^+\ \ge\ n_i\,(3n_i)^{-3/2}\,2c\sqrt{n_i}\ =\ \frac{2c}{3\sqrt3}.
+\end{equation}
+The intervals $[T_i,T_i+n_i]\subset(n_i,3n_i]$ are disjoint for different $i$. So it is enough to show that almost surely $G_i\cap D_i$ occurs for infinitely many $i$.
+
+The conditional probability of $G_i\cap D_i$ given $\F_{n_i}$ is $1_{G_i}\P(D_i)\ge a\,p_i1_{G_i}$. By L\'evy's extension of the Borel--Cantelli lemma, infinitely many of these events occur almost surely on the event $\{\sum_ip_i1_{G_i}=\infty\}$. Put $s_N=p_1+\dots+p_N$ and $Y_N=\sum_{i\le N}p_i1_{G_i}$. Then $0\le Y_N\le s_N$ and $\E Y_N\ge as_N$, because $\P(G_i)\ge\P(I_{n_i}\ge-d_i)\ge a$. From $\E Y_N\le\frac a2s_N+s_N\P(Y_N\ge\frac a2s_N)$ we get $\P(Y_N\ge\frac a2s_N)\ge\frac a2$. So with probability at least $\frac a2$ we have $Y_N\ge\frac a2s_N$ for infinitely many $N$. Since $s_N\to\infty$, the sum $\sum_ip_i1_{G_i}$ is then infinite.
+
+Hence both conclusions of Theorem~\ref{main} hold with probability at least $\frac a2>0$. A permutation of finitely many of the $X_j$ changes only finitely many of the $S_n$, so it does not change these two events. By the Hewitt--Savage zero-one law their probability is $1$.
+\end{proof}
+
+\begin{lemma}\label{conc}
+Let $X$ be not constant. There are $K$ and $r_0$ such that $\P(|S_n|\le r)\le Kr/\sqrt n$ for all $n\ge1$ and $r\ge r_0$.
+\end{lemma}
+\begin{proof}
+This is a special case of the Kolmogorov--Rogozin inequality. Here is a direct proof. Let $W=X-X'$ with an independent copy $X'$ of $X$. Since $W\ne0$, we can choose $m$ with $\sigma=\E[W^2;|W|\le m]>0$. Let $\varphi(t)=\E e^{itX}$. For $|x|\le1$ we have $1-\cos x\ge x^2/5$. So for $|t|\le1/m$
+\[
+1-|\varphi(t)|^2=\E(1-\cos tW)\ge\tfrac15\sigma t^2,\qquad|\varphi(t)|^n\le e^{-n\sigma t^2/10}.
+\]
+Let $h(x)=\bigl(\frac{\sin(x/2)}{x/2}\bigr)^2$. Then $h\ge0$, $h(x)\ge(1-\frac1{24})^2\ge1/1.09$ for $|x|\le1$, and $h(x/r)=r\int_{-1/r}^{1/r}(1-r|t|)e^{itx}\,dt$. For $r\ge m$ this gives
+\[
+\P(|S_n|\le r)\le1.09\,\E h(S_n/r)\le1.09\,r\int_{-1/r}^{1/r}|\varphi(t)|^n\,dt\le1.09\,r\sqrt{\frac{10\pi}{n\sigma}}\le\frac{7r}{\sqrt{\sigma n}}.\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem \ref{main}}\label{sec:proof}
+
+Fix $\delta=\frac1{100}$. Let $b_n\ge0$ be the smallest $b\ge0$ with $\P(I_n\ge-b)\ge\delta$. It exists because $b\mapsto\P(I_n\ge-b)$ is right-continuous. Then
+\begin{equation}\label{b}
+\P(I_n\ge-b_n)\ge\delta,\qquad\P(I_n>-b_n)\le\delta .
+\end{equation}
+The second inequality holds for $b_n=0$ because $I_n\le S_0=0$, and for $b_n>0$ because $\P(I_n\ge-b)<\delta$ for all $b<b_n$.
+
+\step{Case A: for every $c>0$ there are infinitely many $n$ with $b_n<c\sqrt n$.} Take $K,r_0$ from Lemma~\ref{conc}, and fix $c>0$ with $2Kc\le\delta/2$. Let $n$ be one of these infinitely many numbers, with $2c\sqrt n\ge r_0$. By \eqref{b}, $\P(I_n\ge-c\sqrt n)\ge\delta$, and by Lemma~\ref{conc}, $\P(|S_n|\le2c\sqrt n)\le\delta/2$. On $\{I_n\ge-c\sqrt n\}$ we have $S_n\ge-c\sqrt n$, so
+\[
+\P\bigl(I_n\ge-c\sqrt n,\ S_n>2c\sqrt n\bigr)\ge\delta/2 .
+\]
+We use this for the steps $1,\dots,n$ and again for the steps $n+1,\dots,2n$. With probability at least $a=(\delta/2)^2$ both events occur, and then $I_{2n}\ge-c\sqrt n$ and $S_{2n}>4c\sqrt n$. Choose a sequence $m_1,m_2,\dots$ of such $n$ with $m_{i+1}\ge3m_i$, and apply Lemma~\ref{crit} with $n_i=2m_i$ and $d_i=c\sqrt{m_i}=\frac c{\sqrt2}\sqrt{n_i}$. Each term of $\sum\P(M_{n_i}\ge4d_i)$ is at least $a$, so the sum is infinite.
+
+\step{Case B: there are $c>0$ and $n_0$ with $b_n\ge c\sqrt n$ for all $n\ge n_0$.} This is the opposite of Case A. We need three inequalities. Let $g(u)=\E(X-u)^+$ for $u\ge0$. This function is nonincreasing, and $g(u)\to0$ as $u\to\infty$, because $X$ is integrable.
+
+\begin{lemma}\label{three}
+Let $\E X=0$, $n\ge1$ and $b>0$. Put $e=\P(I_n>-b)$, $a=\P(I_n\ge-b)$ and $p=\P(M_n\ge4b)$. Then
+\begin{align*}
+&\textup{(i)}\quad\P(I_{8n}>-3b)\le8p+28e^2,\\
+&\textup{(ii)}\quad n\,g(2b)\ge\bigl(1-7(e+p)\bigr)\,b,\\
+&\textup{(iii)}\quad p\ge n\,\P(X\ge5b)\,(a-p).
+\end{align*}
+\end{lemma}
+\begin{proof}
+(i) Run eight trials, one after the other. A trial starts at the place and time where the previous one ended. It stops when the walk is at or below $-b$, seen from the start of the trial, and at the latest after $n$ steps. The trials are independent, have the same law, and together take at most $8n$ steps. A trial \emph{fails} if it does not get to $-b$ or below. This has probability $e$. The probability of two or more failures is at most $\binom82e^2=28e^2$. The probability that the walk rises to $4b$ or more above the start in at least one trial is at most $8p$. Outside these events seven trials end at $-b$ or below, and the eighth one ends below $4b$, each seen from its start. So at the end of the trials the walk is below $-7b+4b=-3b$ or equal to it, and $I_{8n}\le-3b$.
+
+(ii) Let $t=\min(n,\min\{j:S_j\ge4b\})$. This is a bounded stopping time, so $\E S_t=0$. Let $r$ be the first $j$ with $S_j\le-b$, and $H=\{r\le t\}$. Since $H\in\F_{r\wedge t}$, optional stopping gives $\E[S_t;H]=\E[S_r;H]\le-b\,\P(H)$. So $\E[S_t;H^c]\ge b\,\P(H)$. If $I_n\le-b$ and $M_n<4b$, then $t=n$ and $H$ occurs. Hence $h:=\P(H^c)\le e+p$. Next,
+\[
+S_t\le6b+(X_t-2b)^+ .
+\]
+This is clear if $S_t<4b$. Otherwise $S_{t-1}<4b$ and $S_t<4b+X_t\le6b+(X_t-2b)^+$. Finally, $\E(X_t-2b)^+\le\sum_{j\le n}\E(X_j-2b)^+=n\,g(2b)$. Together we get $b(1-h)\le6bh+n\,g(2b)$, which is (ii).
+
+(iii) For $1\le j\le n$ let $E_j=\{M_{j-1}<4b,\ I_{j-1}\ge-b,\ X_j\ge5b\}$. On $E_j$ the walk is at $4b$ or above at time $j$, and not before. So these events are disjoint and contained in $\{M_n\ge4b\}$. Since $X_j$ is independent of $\F_{j-1}$, we have $\P(E_j)\ge\P(X\ge5b)\,\P(M_n<4b,\ I_n\ge-b)\ge\P(X\ge5b)(a-p)$. Sum over $j$.
+\end{proof}
+
+Now let $n_i=8^i$, $B_i=b_{n_i}$ and $p_i=\P(M_{n_i}\ge4B_i)$, for all $i$ with $n_i\ge n_0$. Then $B_i\ge c\sqrt{n_i}>0$ and $B_i\to\infty$. If $\sum p_i=\infty$, then Lemma~\ref{crit} with $d_i=B_i$ and $a=\delta$ finishes the proof. \textbf{Assume that $\sum p_i<\infty$.} We show that this is impossible. From now on $i$ is so large that $p_i\le\frac1{3200}$. We use Lemma~\ref{three} with $n=n_i$ and $b=B_i$; by \eqref{b}, $e\le\delta\le a$.
+
+\step{Step 1: $B_{i+1}\ge3B_i$.} By (i), $\P(I_{n_{i+1}}>-3B_i)\le\frac8{3200}+\frac{28}{10^4}=0.0053<\delta$. If $B_{i+1}<3B_i$, then \eqref{b} would give $\delta\le\P(I_{n_{i+1}}\ge-B_{i+1})\le\P(I_{n_{i+1}}>-3B_i)<\delta$.
+
+\step{Step 2: $B_i\le2n_i\,g(2B_i)$.} This is (ii), because $7(\delta+p_i)<\frac12$.
+
+\step{Step 3: $n_i\,\P(X\ge5B_i)\le200\,p_i$.} This is (iii), because $a-p_i\ge\delta-p_i\ge\frac\delta2=\frac1{200}$.
+
+\step{Step 4: the contradiction.} By Step~1, $5B_{i+1}\le2B_{i+2}$ and $5B_i\le2B_{i+2}$. As $g$ is nonincreasing and $g(u)-g(v)=\int_u^v\P(X>x)\,dx$ for $u\le v$, we get
+\begin{align*}
+g(5B_i)-g(5B_{i+1})&\le g(5B_i)-g(2B_{i+2})\le2B_{i+2}\,\P(X\ge5B_i)\\
+&\le4n_{i+2}\,g(2B_{i+2})\,\P(X\ge5B_i)&&\text{(Step 2 for $i+2$)}\\
+&\le4\cdot64\cdot200\,p_i\;g(2B_{i+2})&&\text{(Step 3, and $n_{i+2}=64n_i$)}\\
+&\le51200\,p_i\;g(5B_{i+1}).
+\end{align*}
+So $g(5B_i)\le(1+51200\,p_i)\,g(5B_{i+1})$ for all $i\ge i_1$, say. Since $\sum p_i<\infty$, the product $\Pi=\prod_{i\ge i_1}(1+51200\,p_i)$ is finite, and
+\[
+g(5B_j)\ge g(5B_{i_1})/\Pi\qquad\text{for all }j\ge i_1 .
+\]
+Here $g(5B_{i_1})\ge g(2B_{i_1+2})>0$ by Step~2. But $B_j\to\infty$, so $g(5B_j)\to0$. This is a contradiction, and Theorem~\ref{main} is proved. \qed
+
+\section{Symmetric laws}\label{sec:sym}
+
+Integrability was used only in Case~B, for $\E S_t=0$ and for $g(u)\to0$. Without a mean the theorem can fail: if $\E X^+<\infty$ and $\E X^-=\infty$, then $S_n\to-\infty$. For symmetric laws no moment is needed.
+
+\begin{proposition}\label{sym}
+Let $X\neq0$ be symmetric, that is, $X$ and $-X$ have the same law. Then the conclusions of Theorem~\ref{main} hold.
+\end{proposition}
+\begin{proof}
+Case A did not use the mean. In Case~B we show that $p_i$ does not tend to $0$; then $\sum p_i=\infty$, and Lemma~\ref{crit} applies as before. Let $n=n_i=8^i\ge64$, $B=B_i>0$, $p=p_i$, and suppose that $p\le\frac1{3200}$.
+
+By \eqref{b} and symmetry, $\P(M_n\ge B)=\P(I_n\le-B)\ge0.99$. By L\'evy's inequality, $\P(|S_n|\ge B)=2\P(S_n\ge B)\ge\P(M_n\ge B)\ge0.99$. If $|X_j|>8B$ for some $j\le n$, then $|S_j|>4B$ or $|S_{j-1}|>4B$. By symmetry this has probability at most $2p$. Let $X_j'=X_j1_{\{|X_j|\le8B\}}$, let $S'_k$ be the sums of the $X'_j$, and $V=\E S_n'^2=n\,\E X_1'^2$. Then $\P(|S'_n|\ge B)\ge0.99-2p\ge0.98$, so $V\ge0.98B^2$.
+
+Cut the $n$ steps into $64$ blocks of equal length. Let $Z$ be the sum of the $X_j'$ in one block, and $v=\E Z^2=V/64$. Since the $X_j'$ are symmetric and $X_j'^4\le64B^2X_j'^2$, we have $\E Z^4\le3v^2+64B^2v$. By the Paley--Zygmund inequality
+\[
+\P\bigl(Z^2\ge\tfrac v2\bigr)\ge\frac{v^2}{4\,\E Z^4}\ge\frac1{4(3+64B^2/v)}\ge\frac1{4(3+4096/0.98)}>\frac1{16800}=:q .
+\]
+By symmetry and independence, with probability at least $(q/2)^{64}$ all $64$ block sums are at least $\sqrt{v/2}$. Then $S'_n\ge64\sqrt{V/128}=\sqrt{32V}>5B$. As $S_n=S'_n$ outside an event of probability $2p$, we get $p\ge(q/2)^{64}-2p$. So $p_i\ge\min\bigl(\frac1{3200},\frac13(q/2)^{64}\bigr)$ for all large $i$.
+\end{proof}
+
+\section{The weight \texorpdfstring{$1/n$}{1/n} and a theorem of Stone}\label{sec:stone}
+
+According to a theorem of C.~Stone \cite{S}, which we cite from memory and could not check, every random walk with $X\neq0$ satisfies one of the following almost surely: $S_n\to\infty$, or $S_n\to-\infty$, or $\limsup n^{-1/2}S_n=\infty$ and $\liminf n^{-1/2}S_n=-\infty$. If $\E X=0$ and $X\ne0$, then the walk oscillates, and the third case applies. In particular, there is $K>0$ such that almost surely
+\begin{equation}\label{stone}
+S_n\ge K\sqrt n\qquad\text{for infinitely many }n .
+\end{equation}
+Theorem~\ref{main} contains \eqref{stone} with $K=c$. So nothing in this paper depends on the quotation. But \eqref{stone} alone is enough for the question of Pathak.
+
+\begin{proposition}\label{short}
+Let $\E X=0$, and suppose that \eqref{stone} holds almost surely for some $K>0$. Then $\sum S_n^+/n=\infty$ almost surely.
+\end{proposition}
+\begin{proof}
+Given $N\ge1$, let $T$ be the first $n\ge N$ with $S_n\ge K\sqrt n$, and $J=\lfloor\sqrt T\rfloor$. By the law of large numbers $S_j/j\to0$, so $\frac1m\min_{0\le j\le m}S_j\to0$ almost surely as $m\to\infty$. So there is $m_0$ such that $\P(I_m\ge-\frac K2m)\ge\frac12$ for all $m\ge m_0$. Let $\sqrt N\ge m_0+1$. By the strong Markov property at time $T$, with probability at least $\frac12$ we have $S_{T+j}\ge K\sqrt T-\frac K2J\ge\frac K2\sqrt T$ for all $j$ with $0\le j\le J$. In this case, since $J+1\ge\sqrt T$ and $T+J\le2T$,
+\[
+\sum_{n\ge N}\frac{S_n^+}n\ \ge\ \sum_{n=T}^{T+J}\frac{S_n^+}n\ \ge\ \sqrt T\cdot\frac{K\sqrt T}2\cdot\frac1{2T}=\frac K4 .
+\]
+So the event that $\sum_{n\ge N}S_n^+/n\ge\frac K4$ has probability at least $\frac12$ for all large $N$. These events decrease as $N$ grows. Hence with probability at least $\frac12$ all of them occur, and then the sum is infinite. The Hewitt--Savage law gives probability $1$.
+\end{proof}
+
+This argument keeps the walk up only for about $\sqrt T$ steps after the time $T$. For the exponent $3/2$ one needs a number of steps of order $T$, as in \eqref{plateau}.
+
+\section{Remarks}\label{sec:num}
+
+\emph{Computations mislead here.} Let $X=Y-1$, where $\P(Y=2^k)=2^{-k}w_k$ for $k\ge1$ with $w_k=\frac1{1+\log_2k}-\frac1{1+\log_2(k+1)}$, and $Y=0$ otherwise. The $w_k$ have the sum $1$, so $\E X=0$ and the theorem applies. Figure~\ref{fig} (right) shows $40$ simulated paths. After $2^{21}$ steps $14$ of the $40$ sums are still $0$, and the median is $1.22$. One would guess that the sums converge. But the wins above $2^{60}$, which no simulation will ever show, still carry the part $1/(1+\log_261)\approx14\%$ of the mean of $Y$. In this example $g(u)$ is of order $1/\log\log u$. A rough calculation suggests that the number of large positive stretches up to time $n$ grows only like $\log\log\log n$. So a simulation can neither support nor refute the theorem, and we do not use one as evidence.
+
+\emph{Open.} For which weights $a_n\ge0$ is $\sum a_nS_n^+=\infty$ almost surely for every integrable $X\ne0$ with mean zero? The condition $\sum a_n\sqrt n=\infty$ is necessary, by Section~\ref{sec:intro}. By the abstract of \cite{KLR} it is sufficient for $|S_n|$ in place of $S_n^+$. We do not know whether it is sufficient for $S_n^+$, even for $a_n=n^{-3/2}/\log n$. The proof above gives no rate for the divergence of $\sum p_i$, and the example suggests that it can be very slow.
+
+\section{Programs, searches and status}\label{sec:status}
+
+\emph{Programs.} The script \file{check/run.sh} takes less than a minute. With exact rational arithmetic it tests the three inequalities of Lemma~\ref{three} for $41$ mean-zero laws on the integers ($2009$ cases, for (i) only the $1435$ cases with $n\le6$), the probability bound behind Lemma~\ref{crit} for small $n$, the bound of Lemma~\ref{conc}, and the constants. Twelve planted errors have to be noticed. It also repeats the simulation of Figure~\ref{fig} with a fixed seed. These are tests. The proof does not use the computer.
+
+\emph{Searches.} On 24 December 2026 we searched zbMATH, DataCite, OpenCitations, the web (one extended search), the problem pages of Colloquium Mathematicum from volume 36 to volume 58 as far as we could get them, and public lists of recent proofs made with AI. We found no answer to P~1059 and no statement like Theorem~\ref{main} in these places. OpenCitations lists three papers that cite \cite{KMPQ}, namely \cite{G}, \cite{D} and \cite{KLR}. We could not get the texts of \cite{KMPQ}, \cite{G}, \cite{D}, \cite{KLR} and \cite{S}. A remark on positive parts in one of them cannot be excluded. GitHub, Crossref and Google Scholar were not searched.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proof and wrote the text and the programs. The notes behind this paper were written by one AI session. A second session read the proof line by line. A third one refereed the notes without knowing these readings. It proved every step again, found no gap, and asked for changes of the wording, which are included. It also pointed out the theorem of Stone, with the proof of Proposition~\ref{short}, and it proposed Proposition~\ref{sym} and the example of Section~\ref{sec:num}. When this text was written, a fourth session proved every statement again. It added the proof of Lemma~\ref{conc}, which was a quotation before, and the calculation for Feller's game. These two parts, Proposition~\ref{sym} and Proposition~\ref{short} have had fewer readers than the proof of Theorem~\ref{main}. A fifth session refereed the present text on 24 December 2026. It proved every step by hand again, before it read the notes, and found no gap. It repeated the simulation with a program of its own and planted twelve more errors in the programs; three of them were not noticed, and one test was made sharper. It asked for changes of the wording, which are included. There is no formal proof (Lean). No human expert has checked the paper, and it is not peer reviewed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{D} C.~Deo, \emph{On a random series in a Hilbert space}, Canad. J. Statist. \textbf{6} (1978), 91--94. Not read.
+\bibitem{F} W.~Feller, \emph{An Introduction to Probability Theory and Its Applications}, Vol.~I, 3rd ed., Wiley, 1968. Cited from memory.
+\bibitem{G} V.~F.~Gaposhkin, \emph{Necessary convergence conditions for series $\sum a_nS_n$ in the case of identically distributed independent random quantities}, Mat. Zametki \textbf{20} (1976), 529--536; Math. Notes \textbf{20} (1976), 852--857, \href{https://doi.org/10.1007/BF01098902}{doi:10.1007/BF01098902}. Not read.
+\bibitem{KLR} M.~J.~Klass, D.~Li, A.~Rosalsky, \emph{Divergence criterion for a class of random series related to the partial sums of i.i.d.\ random variables}, J. Theoret. Probab. \textbf{35} (2022), 1556--1573, \href{https://doi.org/10.1007/s10959-021-01101-9}{doi:10.1007/s10959-021-01101-9}. Only the abstract was read.
+\bibitem{KMPQ} L.~H.~Koopmans, N.~Martin, P.~K.~Pathak, C.~Qualls, \emph{On the divergence of a certain random series}, Ann. Probab. \textbf{2} (1974), 546--550, \href{https://doi.org/10.1214/aop/1176996674}{doi:10.1214/aop/1176996674}. Not read.
+\bibitem{P} P.~K.~Pathak, \emph{P 1059}, Probl\`emes, Colloq. Math. \textbf{40} (1979), 349.
+\bibitem{S} C.~J.~Stone, \emph{The growth of a random walk}, Ann. Math. Statist. \textbf{40} (1969), 2203--2206, \href{https://doi.org/10.1214/aoms/1177697300}{doi:10.1214/aoms/1177697300}. Not read; the theorem is quoted from memory.
+\end{thebibliography}
+\end{document}

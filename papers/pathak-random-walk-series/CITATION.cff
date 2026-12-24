@@ -1,0 +1,45 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite P. K. Pathak for the question."
+title: "Long positive stretches of mean-zero random walks"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. For a random walk S_n with integrable, independent, identically distributed
+  steps of mean zero that are not all zero, there is a constant c > 0 such that almost surely, for infinitely many T,
+  S_k >= c sqrt(T) for all k from T to 3T/2. Hence the series of S_n^+ / n^(3/2) diverges almost surely. The exponent 3/2
+  cannot be raised in a statement for all such walks. A corollary answers a question of P. K. Pathak (New Scottish Book,
+  Problem 931; Colloq. Math. P 1059) about the series of S_n^+ / n. This answer also follows from a theorem of C. J. Stone
+  (1969), which is quoted from memory.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/pathak-random-walk-series"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/pathak-random-walk-series"
+license: Apache-2.0
+keywords:
+  - random walk
+  - mean zero
+  - positive part
+  - almost sure divergence
+  - New Scottish Book
+references:
+  - type: article
+    authors:
+      - family-names: Pathak
+        given-names: "P. K."
+    title: "P 1059 (Problèmes)"
+    journal: "Colloquium Mathematicum"
+    volume: 40
+    year: 1979
+    start: 349
+  - type: article
+    authors:
+      - family-names: Stone
+        given-names: "C. J."
+    title: "The growth of a random walk"
+    journal: "Annals of Mathematical Statistics"
+    volume: 40
+    year: 1969
+    start: 2203
+    end: 2206
+    doi: 10.1214/aoms/1177697300

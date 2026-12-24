@@ -1,6 +1,6 @@
 # Geometric sum and minimum characterise the exponential law: the proof
 
-This page belongs to [README.md](README.md), which has the question, the references and the status. An AI session that did not write the proof has refereed it. No human expert has read it. Section 1 has the statement, Section 2 the behaviour near 0, Section 3 the behaviour at infinity, Section 4 the comparison with exponential laws, Section 5 the end of the proof. Section 6 says what the condition (C) is good for, and Section 7 has a second theorem, for a random number of parts. Only standard facts about distribution functions are used.
+This page belongs to [README.md](README.md), which has the question, the references and the status. An AI session that did not write the proof has refereed it. No human expert has read it. A proof of Theorem 1 in Lean 4 is in [lean/](lean/). Section 1 has the statement, Section 2 the behaviour near 0, Section 3 the behaviour at infinity, Section 4 the comparison with exponential laws, Section 5 the end of the proof. Section 6 says what the condition (C) is good for, and Section 7 has a second theorem, for a random number of parts. Only standard facts about distribution functions are used.
 
 ## 1. The statement
 

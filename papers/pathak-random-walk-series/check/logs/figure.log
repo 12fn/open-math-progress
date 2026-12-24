@@ -1,0 +1,10 @@
+Simulated: 40 paths with 2^21 steps, seed 1059. Sums of S_n^+/n^(3/2) up to 2^j:
+  j =  3: median 0.00, largest 13.99, still 0 for 25 paths
+  j =  6: median 0.11, largest 14.60, still 0 for 19 paths
+  j =  9: median 0.44, largest 15.96, still 0 for 17 paths
+  j = 12: median 0.55, largest 17.65, still 0 for 15 paths
+  j = 15: median 0.55, largest 50.02, still 0 for 15 paths
+  j = 18: median 1.22, largest 235.31, still 0 for 14 paths
+  j = 21: median 1.22, largest 1554.51, still 0 for 14 paths
+  no change after 2^15: 35 paths; above 10 at the end: 8; share of n in (2^20, 2^21] with S_n > 0: 0.0500
+figure files: as stored

@@ -1,0 +1,32 @@
+% written by figure.py
+\begin{tikzpicture}[line join=round]
+\definecolor{c222222}{HTML}{222222}
+\definecolor{cB4B4B0}{HTML}{B4B4B0}
+\definecolor{c2A78D6}{HTML}{2A78D6}
+\definecolor{cDCE9F9}{HTML}{DCE9F9}
+\definecolor{cE4E4E0}{HTML}{E4E4E0}
+\fill[cDCE9F9] (3.100,1.350) rectangle (5.100,2.590);
+\draw[c222222,line width=0.4pt] (0.000,1.350) -- (6.300,1.350);
+\draw[c222222,line width=0.4pt] (0.000,0.172) -- (0.000,4.202);
+\draw[c222222,line width=0.5pt,densely dashed] (0.000,0.730) -- (2.000,0.730);
+\draw[c2A78D6,line width=0.9pt,densely dashed] (3.100,2.590) -- (5.100,2.590);
+\draw[c222222,line width=0.9pt] (0.000,1.350) -- (0.167,1.505) -- (0.333,1.381) -- (0.500,1.226) -- (0.667,1.319) -- (0.833,1.133) -- (1.000,1.040) -- (1.167,1.164) -- (1.333,0.978) -- (1.500,0.885) -- (1.667,1.009) -- (1.833,0.916) -- (2.000,0.978) -- (2.183,0.854) -- (2.367,0.761) -- (2.550,0.637) -- (2.733,0.730) -- (2.917,0.544) -- (3.100,0.451) -- (3.100,3.675) -- (3.267,3.582) -- (3.433,3.675) -- (3.600,3.489) -- (3.767,3.396) -- (3.933,3.489) -- (4.100,3.303) -- (4.267,3.210) -- (4.433,3.272) -- (4.600,3.117) -- (4.767,3.179) -- (4.933,3.241) -- (5.100,3.086);
+\draw[c222222,line width=0.4pt] (2.000,1.300) -- (2.000,1.400);
+\node[font=\scriptsize,inner sep=1.5pt] at (2.000,1.150) {$n$};
+\draw[c222222,line width=0.4pt] (3.100,1.300) -- (3.100,1.400);
+\node[font=\scriptsize,inner sep=1.5pt] at (3.270,1.150) {$T$};
+\draw[c222222,line width=0.4pt] (4.000,1.300) -- (4.000,1.400);
+\node[font=\scriptsize,inner sep=1.5pt] at (4.000,1.150) {$2n$};
+\draw[c222222,line width=0.4pt] (5.100,1.300) -- (5.100,1.400);
+\node[font=\scriptsize,inner sep=1.5pt] at (5.100,1.150) {$T+n$};
+\draw[c222222,line width=0.4pt] (6.000,1.300) -- (6.000,1.400);
+\node[font=\scriptsize,inner sep=1.5pt] at (6.000,1.150) {$3n$};
+\draw[c222222,line width=0.4pt] (-0.050,0.730) -- (0.050,0.730);
+\node[font=\scriptsize,inner sep=1.5pt,anchor=east] at (-0.100,0.730) {$-d$};
+\draw[c222222,line width=0.4pt] (-0.050,1.350) -- (0.050,1.350);
+\node[font=\scriptsize,inner sep=1.5pt,anchor=east] at (-0.100,1.350) {$0$};
+\draw[c222222,line width=0.4pt] (-0.050,2.590) -- (0.050,2.590);
+\node[font=\scriptsize,inner sep=1.5pt,anchor=east] at (-0.100,2.590) {$2d$};
+\node[font=\scriptsize,inner sep=1.5pt,anchor=east] at (3.000,2.714) {up by $\ge4d$};
+\node[font=\scriptsize,inner sep=1.5pt] at (4.100,1.970) {at least $n\cdot2d$};
+\end{tikzpicture}
