@@ -91,7 +91,7 @@ In the table, $`P^*`$ is the best path. In all positive results it is unique and
 | F1 | additive growth, no loss on $`P^*`$ | $`P^*`$ meets the rest only at s and d, and the rest is acyclic | every | converges |
 | D | constant | every directed cycle loses something | near 1, depending on the graph, leakage and inflow | converges |
 | A, B | constant | every directed cycle loses something | every | list of all steady states; only the one on $`P^*`$ is stable |
-| I1, I2 | additive growth, no loss | the network drawn above | every | convergence fails for an open set of starts (graph with a directed cycle) |
+| I1, I2 | additive growth, no loss | the network drawn above | every | convergence fails for an open set of starts, and for some starts without ants inside (graph with a directed cycle) |
 | J | constant | the network drawn above, with exactly no loss at u and x | every | convergence fails for an open set of starts |
 | [L](proof-lossy-cycle.md) | constant | s→v→d, s→w→d, v→x→v; every interior vertex loses ants, at most $`(1-\delta)^2/12`$ at v and x and $`(1-\delta)^2/10`$ at w | every | convergence fails for an open set of starts |
 | [N](proof-multiplicative.md) | multiplicative growth, no loss, factor $`A`$ close to 1: $`1<A\le1+(1-\delta)^2/48`$ if $`f=b`$ | the network drawn above (graph with a directed cycle) | every | convergence fails for an open set of starts |
@@ -116,7 +116,7 @@ These are numbers in floating point. They are evidence, not proof.
 
 * **Constant inflow, lossy cycles:** 620,000 random networks and starts, 200,000 of them acyclic. All converged. Structured starts do fail, see result L. So these runs show that failures are rare among random starts, not that there are none.
 * **Multiplicative growth:** 59,930 of 60,000 random runs converged. In the other 70 the share was still rising. Structured starts do fail, see result N. With $`\delta=0.9`$ and the paper's factor 1.1, a start of that kind recovered.
-* **Additive growth, random networks, many with cycles:** 1,500 runs. Most were unfinished after 100,000 steps, because convergence is so slow. In 13 the share fell at some stage, all on networks with directed cycles. We followed these to 30 million steps. In 2 it collapsed, to about $`10^{-247}`$ and $`10^{-199}`$. In 8 it had stopped falling. In 3 it was still falling, more and more slowly, and we draw no conclusion from those.
+* **Additive growth, random networks, many with cycles:** 1,500 runs. Most were unfinished after 100,000 steps, because convergence is so slow. In 13 the share fell at some stage, all on networks with directed cycles. We followed these to 30 million steps. In 2 it collapsed, to below $`10^{-190}`$. (The program never lets pheromone fall below $`10^{-280}`$. Without this floor, in quadruple precision, the two runs end at about $`10^{-257}`$ and $`10^{-703}`$.) In 8 it had stopped falling. In 3 it was still falling, more and more slowly, and we draw no conclusion from those.
 * **Additive growth, acyclic networks:** 4,000 runs. In 8 the share fell at some stage. Followed to 30 million steps, all 8 turned upward.
 * **The network above from ordinary starts:** 3,600 runs with no ants inside, with scent 1 everywhere, or uniform in (0,1), or scaled scent between 0.1 and 10, for $`\delta=0.1,0.5,0.9`$. None was trapped.
 * **The network above from wide starts:** scent spread over more than six powers of ten. Here 1.5 to 3.7 percent of the runs kept a share below $`10^{-6}`$ through the second half of the run. The [open questions](CONJECTURES.md) give the exact ranges.

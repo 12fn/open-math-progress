@@ -1,4 +1,5 @@
 // Steps equations (1)-(5) directly on random digraphs. mode: const | add | mult
+// Pheromone is never allowed to fall below 1e-280, so a share that small is set by this floor and is not a result.
 // usage: hunt mode seed runs T0 stages gapmax lenmax dmin dmax
 #include <cstdio>
 #include <cstdlib>

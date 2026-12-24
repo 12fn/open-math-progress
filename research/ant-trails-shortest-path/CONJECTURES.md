@@ -11,7 +11,7 @@
 
 2. **Constant inflow, directed cycles that lose ants: which losses are enough for a given $`\delta`$?** Open. That every cycle loses *something* is not enough.
    * Known: [Theorem L](proof-lossy-cycle.md) gives a failure for every $`\delta`$, with losses of order $`(1-\delta)^2/10`$ and ants inside at time 0. Theorem D gives convergence for fixed losses and $`\delta`$ close enough to 1.
-   * 620,000 random networks and starts, showed no failure. In 420,000 of them cycles were allowed. A junction lost either nothing or between 1 and 70 percent. A hill climb looked for slow cases, and the 17 networks where it ended all recover to a share above 0.99. (The climb itself was run once by the author's program and not repeated.) Structured starts do fail. So these runs say how rare the failure is among random starts, not that it is absent.
+   * 620,000 random networks and starts showed no failure. In 420,000 of them cycles were allowed. A junction lost either nothing or between 1 and 70 percent. A hill climb looked for slow cases, and the 17 networks where it ended all recover to a share above 0.99. (The climb itself was run once by the author's program and not repeated.) Structured starts do fail. So these runs say how rare the failure is among random starts, not that it is absent.
 
 3. **Additive growth on acyclic graphs, every $`\delta`$: convergence to the unique shortest path.** Theorem F1 proves it when the shortest path meets the rest only at s and d.
    * Evidence: moderate. In 4,000 random runs on acyclic graphs only 253 passed a share of 0.999 within 100,000 steps, because convergence is so slow. In 8 the share fell at some stage. Followed to 30 million steps, all 8 turned upward.
