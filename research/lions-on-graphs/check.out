@@ -1,0 +1,12 @@
+   lions on 2 and y - clean: y 1 2
+   lions on x and 3 - clean: x y 2 3
+   lions on 1 and y - clean: x y 1 2 3
+1. the three steps clear the graph for k = 2, ..., 8
+2. k = 2, ..., 5: k lions clear G_k without stacking, never politely; k + 1 polite lions do; k = 2, 3, 4: k - 1 lions never do
+3. k = 2, 3, 4: all clean <- S <- S, A or C; C <- nothing; A <- B; B <- A; no start among them
+4. connected graphs with 2 vertices: 1 | polite needs more lions: 0
+   connected graphs with 3 vertices: 2 | polite needs more lions: 0
+   connected graphs with 4 vertices: 6 | polite needs more lions: 0
+   connected graphs with 5 vertices: 21 | polite needs more lions: 2
+5. 3 planted errors are caught
+ALL TESTS PASS
