@@ -1,0 +1,4 @@
+n=1000 alpha=1/100000: exact risk at threshold 4503506/10^6 > F is 0.000015914 = 1.5914 alpha > alpha
+n=3000 alpha=1/500: exact risk at threshold 3615191/10^6 > F is 0.002054354 = 1.0272 alpha > alpha
+n=3000 alpha=1/1000: exact risk at threshold 3763641/10^6 > F is 0.001146798 = 1.1468 alpha > alpha
+ALL OK

@@ -1,0 +1,3 @@
+monotonicity assertions 1287 ok
+odd, b=sqrt2: ['1/3', '3/10', '2/7', '37/126', '145/462', '183/572', '2107/6435']
+ALL OK

@@ -1,0 +1,16 @@
+fails at all eight end points
+open blocks 38
+open blocks 28
+open blocks 32
+open blocks 22
+open blocks 12
+open blocks 8
+open blocks 4
+open blocks 6
+open blocks 2
+open blocks 2
+open blocks 0
+holds on 309 blocks up to 5.3e6
+500 n>5.2e6: worst risk/alpha 0.80811 closed end 0.40419
+1000 n>5.2e6: worst risk/alpha 0.91283 closed end 0.66438
+ALL OK

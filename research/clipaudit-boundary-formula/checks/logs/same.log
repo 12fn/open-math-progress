@@ -1,0 +1,16 @@
+cert_small 102263 equal
+cert_mid_0 54110 equal
+cert_mid_1 54726 equal
+cert_fail 8730 equal
+cert_G_small_0 91231 equal
+cert_G_small_1 101906 equal
+cert_G_mid_0 18256 equal
+cert_G_mid_1 18620 equal
+free_table 7000 equal
+free7 4 equal
+freeB 1875 equal
+freeG_table 26936 equal
+freeGB 7215 equal
+betatab 297 equal
+betatab_odd 264 equal
+ALL OK

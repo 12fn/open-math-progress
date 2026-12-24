@@ -1,0 +1,3 @@
+alpha 1/1000 parity 0 range 100..1000000 first failure 1400 last failure 210576
+alpha 1/1000 parity 1 range 101..1000001 first failure 1277 last failure 210575
+ALL OK

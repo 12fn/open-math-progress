@@ -1,0 +1,7 @@
+350 value s/sqrt t: s=51 t=77 risk/alpha (B upper) 0.983440444, exact 0.983440443853807
+350 value s/sqrt t: s=88 t=242 risk/alpha (B upper) 0.983303233, exact 0.983303232591451
+352 value s/sqrt t: s=51 t=77 risk/alpha (B upper) 1.001829557, exact 1.00182955675021
+352 value s/sqrt t: s=88 t=242 risk/alpha (B upper) 0.999730916, exact 0.999730915746242
+354 value s/sqrt t: s=100 t=250 risk/alpha (B upper) 1.021500125, exact 1.02150012531506
+354 value s/sqrt t: s=51 t=77 risk/alpha (B upper) 1.020353001, exact 1.02035300113006
+ALL OK

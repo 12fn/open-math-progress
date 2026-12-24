@@ -1,0 +1,21 @@
+control cert accepted
+control fail accepted
+control G accepted
+rejected: formula (7): a new alpha lowered by 1e-6 of its value
+rejected: formula (7): threshold raised by 3e-6
+rejected: formula (7): risk of program A changed by 1e-5 of its value
+rejected: formula (7): risk replaced by nan
+rejected: formula (7): one line removed
+rejected: formula (7): n=40 removed
+rejected: statement "(7) holds for n=3": the certificate does not cover it
+rejected: failures: one alpha tripled
+rejected: failures: one alpha divided by three
+rejected: failures: one n removed
+rejected: failures: statement "the first even n is 356"
+rejected: formula G: a new alpha lowered by 1e-6 of its value
+rejected: formula G: threshold raised by 3e-6
+rejected: formula G: risk of program A changed by 1e-5 of its value
+rejected: formula G: n=104 removed
+rejected: statement with 0.20 in place of 0.25 in G
+16 altered inputs rejected
+ALL OK
