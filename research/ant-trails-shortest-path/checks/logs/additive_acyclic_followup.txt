@@ -1,0 +1,29 @@
+DROP cyc=0 r=1186 stage 1 2.43257e-06 -> 1.11663e-06
+UN r=1186 n=25 M=30 k=5 del=0.1713 val=-5 v2=-6 osc=2.07e-05 tr: 0.00000 0.00000 0.00001 0.00006 0.00029 al=0.0907 A=1
+mode add seed 41 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 0)
+DROP cyc=0 r=1433 stage 1 4.84808e-05 -> 1.95956e-05
+DROP cyc=0 r=1433 stage 2 1.95956e-05 -> 9.91125e-06
+UN r=1433 n=35 M=45 k=2 del=0.5665 val=-2 v2=-3 osc=3.36e-07 tr: 0.00005 0.00002 0.00001 0.00001 0.00002 al=6.73 A=1
+mode add seed 41 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 0)
+UN r=1600 n=18 M=28 k=2 del=0.1860 val=-2 v2=-3 osc=1.22e-05 tr: 0.00002 0.00003 0.00006 0.00014 0.00033 al=1.5 A=1
+mode add seed 41 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 0)
+DROP cyc=0 r=1952 stage 1 5.88151e-05 -> 4.87451e-05
+DROP cyc=0 r=1952 stage 2 4.87451e-05 -> 4.35658e-05
+DROP cyc=0 r=1952 stage 3 4.35658e-05 -> 4.35594e-05
+UN r=1952 n=32 M=41 k=2 del=0.7206 val=-2 v2=-3 osc=3.68e-07 tr: 0.00006 0.00005 0.00004 0.00004 0.00005 al=3.29 A=1
+mode add seed 41 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 0)
+DROP cyc=0 r=2182 stage 1 1.92136e-07 -> 1.91526e-07
+DROP cyc=0 r=2182 stage 2 1.91526e-07 -> 1.77816e-07
+DROP cyc=0 r=2182 stage 3 1.77816e-07 -> 1.66156e-07
+UN r=2182 n=27 M=39 k=3 del=0.0863 val=-3 v2=-4 osc=1.99e-09 tr: 0.00000 0.00000 0.00000 0.00000 0.00000 al=0.0634 A=1
+mode add seed 41 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 0)
+DROP cyc=0 r=2262 stage 1 3.31748e-05 -> 3.21435e-05
+UN r=2262 n=27 M=33 k=3 del=0.5915 val=-3 v2=-5 osc=1.16e-05 tr: 0.00003 0.00003 0.00005 0.00011 0.00028 al=0.142 A=1
+mode add seed 41 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 0)
+DROP cyc=0 r=3748 stage 2 2.22334e-05 -> 1.80319e-05
+UN r=3748 n=29 M=36 k=3 del=0.1286 val=-3 v2=-5 osc=3.66e-04 tr: 0.00000 0.00002 0.00002 0.00016 0.00299 al=0.108 A=1
+mode add seed 41 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 0)
+DROP cyc=0 r=3911 stage 1 2.15403e-07 -> 1.58823e-07
+DROP cyc=0 r=3911 stage 2 1.58823e-07 -> 1.35598e-07
+UN r=3911 n=23 M=29 k=4 del=0.2545 val=-4 v2=-5 osc=1.46e-08 tr: 0.00000 0.00000 0.00000 0.00000 0.00000 al=0.159 A=1
+mode add seed 41 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 0)

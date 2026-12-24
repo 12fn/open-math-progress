@@ -1,0 +1,54 @@
+DROP cyc=1 r=264 stage 2 8.21098e-06 -> 3.43117e-06
+DROP cyc=1 r=264 stage 3 3.43117e-06 -> 1.79963e-06
+DROP cyc=1 r=264 stage 4 1.79963e-06 -> 1.66797e-06
+UN r=264 n=33 M=47 k=2 del=0.6999 val=-2 v2=-3 osc=1.71e-08 tr: 0.00001 0.00001 0.00000 0.00000 0.00000 al=3.26 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=322 stage 1 8.99428e-07 -> 8.15363e-07
+UN r=322 n=64 M=85 k=3 del=0.0280 val=-3 v2=-5 osc=9.90e-05 tr: 0.00000 0.00000 0.00001 0.00008 0.00093 al=6.25 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=395 stage 1 9.90254e-09 -> 4.94707e-09
+UN r=395 n=28 M=35 k=3 del=0.1560 val=-3 v2=-7 osc=6.10e-05 tr: 0.00000 0.00000 0.00000 0.00001 0.00037 al=0.127 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=475 stage 1 0.000136428 -> 8.1747e-05
+DROP cyc=1 r=475 stage 2 8.1747e-05 -> 4.50161e-05
+UN r=475 n=29 M=43 k=2 del=0.3511 val=-2 v2=-3 osc=4.76e-06 tr: 0.00014 0.00008 0.00005 0.00006 0.00014 al=0.227 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=567 stage 1 1.06755e-05 -> 8.6393e-06
+DROP cyc=1 r=567 stage 2 8.6393e-06 -> 5.42589e-06
+UN r=567 n=51 M=63 k=3 del=0.0016 val=-3 v2=-4 osc=5.52e-06 tr: 0.00001 0.00001 0.00001 0.00002 0.00008 al=2.33 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=880 stage 1 2.07405e-08 -> 2.56399e-19
+DROP cyc=1 r=880 stage 2 2.56399e-19 -> 3.12608e-43
+DROP cyc=1 r=880 stage 3 3.12608e-43 -> 8.0406e-136
+DROP cyc=1 r=880 stage 4 8.0406e-136 -> 5.78508e-247
+UN r=880 n=24 M=28 k=4 del=0.0069 val=-4 v2=-6 osc=2.81e-148 tr: 0.00000 0.00000 0.00000 0.00000 0.00000 al=0.082 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+UN r=982 n=20 M=23 k=3 del=0.1399 val=-3 v2=-5 osc=2.56e-05 tr: 0.00000 0.00000 0.00000 0.00004 0.00033 al=3.63 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=993 stage 1 1.04765e-16 -> 1.58988e-39
+DROP cyc=1 r=993 stage 2 1.58988e-39 -> 8.96499e-69
+DROP cyc=1 r=993 stage 3 8.96499e-69 -> 5.35497e-224
+UN r=993 n=24 M=28 k=8 del=0.0355 val=-8 v2=-11 osc=1.37e-149 tr: 0.00000 0.00000 0.00000 0.00000 0.00000 al=0.551 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=997 stage 1 8.79969e-05 -> 3.73444e-05
+DROP cyc=1 r=997 stage 2 3.73444e-05 -> 2.00708e-05
+UN r=997 n=16 M=25 k=3 del=0.0760 val=-3 v2=-4 osc=3.05e-06 tr: 0.00009 0.00004 0.00002 0.00003 0.00007 al=0.713 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=1151 stage 1 8.28577e-06 -> 5.24983e-06
+DROP cyc=1 r=1151 stage 2 5.24983e-06 -> 3.44014e-06
+DROP cyc=1 r=1151 stage 3 3.44014e-06 -> 2.49158e-06
+DROP cyc=1 r=1151 stage 4 2.49158e-06 -> 2.16062e-06
+UN r=1151 n=37 M=45 k=4 del=0.6646 val=-4 v2=-5 osc=3.88e-09 tr: 0.00001 0.00001 0.00000 0.00000 0.00000 al=0.834 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=1226 stage 1 8.92462e-09 -> 5.82385e-09
+DROP cyc=1 r=1226 stage 2 5.82385e-09 -> 3.90329e-09
+UN r=1226 n=23 M=29 k=3 del=0.0821 val=-3 v2=-4 osc=3.25e-10 tr: 0.00000 0.00000 0.00000 0.00000 0.00000 al=0.324 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=1251 stage 1 1.07371e-09 -> 7.02224e-10
+UN r=1251 n=24 M=33 k=2 del=0.2285 val=-2 v2=-3 osc=7.89e-08 tr: 0.00000 0.00000 0.00000 0.00000 0.00000 al=0.63 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)
+DROP cyc=1 r=1423 stage 2 0.00112499 -> 0.000698786
+DROP cyc=1 r=1423 stage 3 0.000698786 -> 0.000506263
+DROP cyc=1 r=1423 stage 4 0.000506263 -> 0.000504002
+UN r=1423 n=21 M=30 k=5 del=0.1050 val=-5 v2=-6 osc=3.86e-06 tr: 0.00027 0.00112 0.00070 0.00051 0.00050 al=1.03 A=1
+mode add seed 31 runs 1 converged 0 by stage: 0 0 0 0 0 unconverged 1 (lossless cycles in 1)

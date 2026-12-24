@@ -1,0 +1,4 @@
+mode const seed 11 runs 300000 converged 300000 by stage: 278739 21153 108 0 unconverged 0 (lossless cycles in 0)
+mode const seed 12 runs 60000 converged 60000 by stage: 51973 7993 34 0 unconverged 0 (lossless cycles in 0)
+mode const seed 13 runs 60000 converged 60000 by stage: 51502 8076 416 6 unconverged 0 (lossless cycles in 0)
+mode const seed 51 runs 200000 converged 200000 by stage: 181465 18270 265 0 unconverged 0 (lossless cycles in 0)

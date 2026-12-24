@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" width="640" height="330" role="img" aria-label="Network with junctions s, u, x, a, b, d. Short path s to u to d. Edges in both directions between u and x. Long path s to a to b to d.">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1a7f37"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b35900"/></marker>
+    <marker id="k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
+  </defs>
+  <rect width="640" height="330" fill="#ffffff"/>
+  <g fill="none" stroke-width="3">
+    <path d="M91 167L296 137" stroke="#1a7f37" marker-end="url(#g)"/>
+    <path d="M342 137L549 167" stroke="#1a7f37" marker-end="url(#g)"/>
+    <path d="M311 113Q298 82 310 54" stroke="#b35900" marker-end="url(#r)"/>
+    <path d="M330 54Q342 82 329 113" stroke="#b35900" marker-end="url(#r)"/>
+    <path d="M89 180L197 246" stroke="#57606a" marker-end="url(#k)"/>
+    <path d="M242 258L397 258" stroke="#57606a" marker-end="url(#k)"/>
+    <path d="M441 246L551 180" stroke="#57606a" marker-end="url(#k)"/>
+  </g>
+  <g fill="#ffffff" stroke="#1f2328" stroke-width="2">
+    <circle cx="70" cy="170" r="21"/><circle cx="320" cy="134" r="21"/><circle cx="320" cy="34" r="21"/>
+    <circle cx="220" cy="258" r="21"/><circle cx="420" cy="258" r="21"/><circle cx="570" cy="170" r="21"/>
+  </g>
+  <g fill="#1f2328" font-family="sans-serif" font-size="20" font-style="italic" text-anchor="middle">
+    <text x="70" y="176">s</text><text x="320" y="140">u</text><text x="320" y="40">x</text>
+    <text x="220" y="265">a</text><text x="420" y="265">b</text><text x="570" y="176">d</text>
+  </g>
+  <g font-family="sans-serif" font-size="14">
+    <text x="112" y="136" fill="#1a7f37">short path: 2 edges</text>
+    <text x="352" y="84" fill="#b35900">the pair of edges u-x and x-u</text>
+    <text x="320" y="300" fill="#57606a" text-anchor="middle">long path: 3 edges</text>
+  </g>
+</svg>
