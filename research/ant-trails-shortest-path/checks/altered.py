@@ -1,5 +1,6 @@
 """Altered statements and altered certificates. Each entry changes one line of a check program (in a temporary folder) and runs it.
-The changed program must stop with a failed assertion. If it still passes, or stops for any other reason, this program fails.
+The changed program must stop with a failed assertion (a C++ program: with exit code 1 and a line that says FAILED).
+If it still passes, or stops for any other reason, this program fails. Set CXX to choose the C++ compiler.
 usage: altered.py [NUMBER]"""
 import os, subprocess, sys, tempfile
 if not __debug__: sys.exit("refuses to run under -O")
@@ -23,12 +24,25 @@ CASES=[  # what is altered, program, arguments, old text, new text
  ("statement N: the growth A-1 may be four times larger","check_mult.py",[],"q/(4*L)                      #","q/L                          #"),
  ("statement N: 2 percent of the ants walking back lost at x","check_mult.py",[],"fl[e]+=w; H[e[0]]+=w","fl[e]+=w; H[e[0]]+=w*D('.98') if e[0]=='x' else w"),
  ("model: wrong backward arrival at x","check_llc.py",[],"(b_[1]+b_[2],mx*b_[3])","(b_[1]+b_[2],mx*b_[2])"),
+ ("statement P: no correction for the lag of the ants","check_series.cpp",["4","1"],"#define LAG 1","#define LAG 0"),
+ ("model for P: ants walking back leave only 90 percent of the scent","check_series.cpp",["4","1"],"p[e]=dl*(p[e]+y+z)/A;","p[e]=dl*(p[e]+y+.9*z)/A;"),
+ ("statement P1: lag bound 0.9 M instead of 2 M","check_smallest.py",[],"LAG=2;","LAG=.9;"),
+ ("statement Q: the backward bunch starts one vertex further on","check_long_cycle.py",[],"F['v']=B['v']=mpf(1)","F['v']=B['x1']=mpf(1)"),
+ ("statement Q: 2 percent of the ants extra lost at one vertex of the cycle","check_long_cycle.py",[],"sv['w1']=sv['w2']=sqrt(K0)","sv['w1']=sv['w2']=sqrt(K0);sv['x1']*=mpf('.98')"),
+ ("statement L': scent 1e3 instead of 1e40 on the edge pair is enough","cert_lossy_empty.py",[],"I(10)**k,2500)\n    assert r and","I(10)**3,2500)\n    assert r and"),
+ ("statement N': the growth A-1 may be 100 times larger","cert_mult_empty.py",[],"1+I(1)/I(10)**l","1+I(100)/I(10)**l"),
+ ("identity (R.2): the two weights swapped","check_ties.py",["30"],"**2/c[j]+(x[j]-avout(lambda q:x[q],E[j][0]))**2/(1-c[j])","**2/(1-c[j])+(x[j]-avout(lambda q:x[q],E[j][0]))**2/c[j]"),
+ ("identity (T.2): the term (1-delta)^2 dropped","check_periodic.py",[],"Y=2*B*(1-e+e*e)+2-e","Y=2*B*(1-e)+2-e"),
 ]
 only=[int(sys.argv[1])] if len(sys.argv)>1 else range(1,len(CASES)+1)
 with tempfile.TemporaryDirectory() as T:
     for n in only:
         what,prog,args,old,new=CASES[n-1]; s=open(os.path.join(here,prog)).read(); assert s.count(old)==1,("text to alter not found exactly once",prog,old)
         f=os.path.join(T,prog); open(f,"w").write(s.replace(old,new))
+        if prog.endswith(".cpp"):
+            x=f[:-4]; subprocess.run([os.environ.get("CXX","g++"),"-std=c++17","-O2","-o",x,f],check=True)
+            r=subprocess.run([x]+args,capture_output=True,text=True); assert r.returncode==1 and "FAILED" in r.stdout,("NOT NOTICED",what,r.returncode,r.stdout[-300:])
+            print("rejected %2d: %s"%(n,what),flush=True); continue
         r=subprocess.run([sys.executable,f]+args,capture_output=True,text=True); last=(r.stderr.strip().split("\n") or [""])[-1]
         assert r.returncode!=0 and last.startswith("AssertionError"),("NOT NOTICED",what,r.returncode,r.stdout[-300:],last)
         print("rejected %2d: %s"%(n,what),flush=True)

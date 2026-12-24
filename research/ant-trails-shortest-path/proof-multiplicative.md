@@ -6,10 +6,10 @@ This file is about a mathematical model, not about real ants. The model and the 
 
 **The limits first.**
 
-* Only growth factors close to 1 are covered: at most $`1+(1-\delta)^2/48`$, and often less.
-* Ants are inside at time 0, in unequal groups, and the shortest path starts with very little pheromone. This is a special start.
+* Only growth factors close to 1 are covered here: at most $`1+(1-\delta)^2/48`$, and often less. With a long cycle larger factors can fail too: [Corollary Q1](proof-long-cycle-and-empty-starts.md#q-a-long-cycle-visited-by-two-bunches).
+* Ants are inside at time 0, in unequal groups, and the shortest path starts with very little pheromone. This is a special start. ([Theorem N′](proof-long-cycle-and-empty-starts.md#n-the-trap-of-theorem-n-from-a-start-without-ants) has starts without ants inside, with very much pheromone on the pair of edges.)
 * The graph has a pair of opposite edges, so it has a directed cycle.
-* The simulations in the paper use $`\delta=0.9`$ and $`A=1.1`$. For $`\delta=0.9`$ the theorem stops at $`A=1.00021`$. So they lie far outside its range.
+* The simulations in the paper use $`\delta=0.9`$ and $`A=1.1`$. For $`\delta=0.9`$ the theorem stops at $`A=1.00021`$. So they lie far outside the range of Theorem N. They are only just outside the range of Q1; what separates them from Q1 is mainly the start and the long cycle.
 
 ## The statement
 
@@ -140,8 +140,8 @@ In original units the two groups in the cycle keep their size, up to at most $`\
 
 ## What this does not say
 
-* Nothing for larger growth factors. (N.0) is sufficient. We do not know the exact border.
-* Nothing for a start without ants inside.
+* Nothing for larger growth factors on this graph. (N.0) is sufficient. We do not know the exact border. For graphs with a long cycle see [Q1](proof-long-cycle-and-empty-starts.md#q-a-long-cycle-visited-by-two-bunches).
+* Nothing for a start without ants inside. For that see [N′](proof-long-cycle-and-empty-starts.md#n-the-trap-of-theorem-n-from-a-start-without-ants).
 * Nothing on graphs without directed cycles.
 * Nothing against the theorems or the simulations in the paper. The paper proves its Theorem 2 for two parallel paths.
 
