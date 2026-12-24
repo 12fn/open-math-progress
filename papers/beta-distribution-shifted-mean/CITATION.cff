@@ -1,0 +1,52 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite K. Hornik for the question and the case u = 1, and I. Arab, P. E. Oliveira and T. Wiklund for the case u = 0."
+title: "Monotonicity of beta distribution functions at a shifted mean"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. Let p(a) be the probability that a beta variable with parameters a and b is
+  at most (a-u)/(a+b-u). K. Hornik proved that p decreases in a for u = 0 and increases for u = 1, and asked about other
+  shifts u. The paper proves for every b > 0 that p is strictly increasing if and only if u >= 1/2, and strictly decreasing
+  if and only if u <= 0. For 0 < u < 1/2 it rises at first and falls for all large a. A computer-assisted proof with
+  interval arithmetic shows exactly one maximum if b >= 1, or if b < 1 and u >= 1/5.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/beta-distribution-shifted-mean"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/beta-distribution-shifted-mean"
+license: Apache-2.0
+keywords:
+  - beta distribution
+  - gamma distribution
+  - incomplete beta function
+  - monotonicity
+  - interval arithmetic
+references:
+  - type: article
+    authors:
+      - family-names: Hornik
+        given-names: Kurt
+    title: "Two Monotonicity Results for Beta Distribution Functions"
+    journal: "Entropy"
+    volume: 26
+    year: 2024
+    start: 938
+    doi: 10.3390/e26110938
+  - type: article
+    authors:
+      - family-names: Arab
+        given-names: Idir
+      - family-names: Oliveira
+        given-names: Paulo Eduardo
+      - family-names: Wiklund
+        given-names: Tilo
+    title: "Convex transform order of Beta distributions with some consequences"
+    year: 2020
+    url: "https://arxiv.org/abs/2005.08204"
+  - type: article
+    authors:
+      - family-names: Pinelis
+        given-names: Iosif
+    title: "Monotonicity properties of the gamma family of distributions"
+    year: 2020
+    url: "https://arxiv.org/abs/2012.13578"

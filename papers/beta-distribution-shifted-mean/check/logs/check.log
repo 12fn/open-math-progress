@@ -1,0 +1,12 @@
+exact examples: ok
+the formulas for p' and J_b, the Laplace transform, the facts on P, against numerical values: ok
+J_b falls at its zero, D increases in z, 7 pairs (b,u): ok
+shape of p on a grid of real a, 140 pairs (b,u): ok
+chord lemma, 300 random triples; the border U(a,b) and the table: ok
+planted error noticed: D with t and b exchanged
+planted error noticed: weight e^-q instead of e^-bq
+planted error noticed: increasing for u = 0.49
+planted error noticed: decreasing for u = 1/3, b = 5, integers
+planted error noticed: chord lemma in the other direction
+planted error noticed: border at 1/3 for b = 1
+ALL TESTS PASS

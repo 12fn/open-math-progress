@@ -1,0 +1,353 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\PP}{\mathbf P}
+\newcommand{\EE}{\mathbf E}
+\newcommand{\Beta}{\mathrm{Beta}}
+\newcommand{\om}{\omega}
+\newcommand{\ka}{\kappa}
+
+\title[Beta distribution functions at a shifted mean]{Monotonicity of beta distribution functions at a shifted mean}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/beta-distribution-shifted-mean}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+For $b>0$ and real $u$ let $p(a)$ be the probability that a beta variable with parameters $a$ and $b$ is at most $(a-u)/(a+b-u)$. For $u=0$ this point is the mean, for $u=1$ the harmonic mean. K.~Hornik proved that $p$ decreases for $u=0$ and increases for $u=1$, and asked about other values of $u$. We prove for every $b>0$ that $p$ is strictly increasing if and only if $u\ge\frac12$, and strictly decreasing if and only if $u\le0$. For $0<u<\frac12$ it rises at first and falls for all large $a$. For $b\ge1$, and for $b<1$ and $u\ge\frac15$, we show that it has exactly one maximum. This last part is computer-assisted: it uses one inequality in three variables, which was checked with interval arithmetic. For $b<1$ and $0<u<\frac15$ we have no proof. The case $u\le0$, and the case $u\ge1$, follow quickly from published theorems. As a corollary of this part we get exactly one maximum in the corresponding statement for the gamma distribution, for $0<u<\frac13$.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+\emph{Notation.} Let $b>0$ and $u\in\mathbb R$. For $a>\max(u,0)$ put
+\[
+p(a)=p_u(a)=\PP\Bigl(\Beta(a,b)\le\frac{a-u}{a+b-u}\Bigr).
+\]
+The point $(a-u)/(a+b-u)$ is the mean of $\Beta(a-u,b)$. For $u=0$ it is the mean of $\Beta(a,b)$ itself, and for $u=1$ the harmonic mean. ``Increasing'' and ``decreasing'' are meant in the strict sense. In all cases $p(a)\to\pi_b:=\PP(G_b\ge b)$ as $a\to\infty$, where $G_b$ has the gamma distribution with shape $b$. Indeed, $\Beta(a,b)$ is the law of $G_a/(G_a+G_b)$ with independent $G_a,G_b$, so $p(a)=\PP(G_b\ge bG_a/(a-u))$.
+
+\emph{The question.} I.~Arab, P.~E.~Oliveira and T.~Wiklund \cite[Corollary 7]{AOW} proved that $\PP(X\ge\EE X)$ for $X\sim\Beta(a,b)$ is increasing in $a$ and decreasing in $b$. So $p_0$ is decreasing. K.~Hornik proved this in another way, and also that $p_1$ is increasing \cite[Theorems 1 and 2]{H}. Then the paper says, with $\alpha,\beta$ for $a,b$ \cite[end of Section 2]{H}:
+\begin{quote}
+``Numerical experiments suggest that for $\beta>1$, $\alpha\mapsto p_{\alpha,\beta,u}$ is decreasing iff $u\le1/3$ and increasing iff $u\ge0.5$, but we have thus far been unable to obtain rigorous monotonicity results for $u\notin\{0,1\}$.''
+\end{quote}
+This is a report on experiments, not a conjecture. The half with $\frac12$ is right, for all $b>0$. The half with $\frac13$ is a fair reading of numbers, but it is not right as it stands; see below.
+
+\begin{theorem}\label{main}
+Let $b>0$. For every $a>0$ there is exactly one number $U(a,b)$ with
+\[
+0<U(a,b)<\min(a,\tfrac12)
+\]
+such that $p_u'(a)$ has the sign of $u-U(a,b)$ for all $u<a$. Consequently:
+\begin{enumerate}
+\item[(i)] $p_u$ is increasing if and only if $u\ge\frac12$;
+\item[(ii)] $p_u$ is decreasing if and only if $u\le0$;
+\item[(iii)] if $0<u<\frac12$, then $p_u'>0$ on an interval $(u,u+\varepsilon)$, $p_u(a)\to0$ as $a\to u$, and $p_u'(a)<0$ for all sufficiently large $a$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[computer-assisted]\label{one}
+Let $0<u<\frac12$. Let $b\ge1$, or let $0<b<1$ and $u\ge\frac15$. Then $p_u$ has exactly one maximum: there is a number $a^*>u$ with $p_u'>0$ on $(u,a^*)$ and $p_u'<0$ on $(a^*,\infty)$.
+\end{theorem}
+
+Theorem~\ref{main} is proved by hand in Sections \ref{sec:derivative} to \ref{sec:proof}. The proof of Theorem~\ref{one} in Section~\ref{sec:one} is a reduction by hand to one inequality on a bounded set of three variables, without $b$. Two programs with interval arithmetic check this inequality. For $b<1$ and $u<\frac15$ numerical values also show exactly one maximum, but we have no proof.
+
+\begin{figure}
+\centering
+\input{../figure/shapes.tikz}
+\caption{Left: $p_u$ for $b=5$. The dots are the maxima for $u=0.2$ and $u=\frac13$. Right: the border $U(a,b)$. Above a curve $p_u'(a)>0$, below it $p_u'(a)<0$. The dots at $a=1$ are the borders for ``decreasing on $a\ge1$''. Computed values.}\label{fig}
+\end{figure}
+
+\emph{What this says about $\frac13$.} On the range $a>\max(u,0)$ of the question, $p_u$ is not decreasing for any $u>0$, for the simple reason that it is positive and tends to $0$ at $a=u$. This looks like a matter of the range, but the maximum need not be close to $a=u$. For $u=\frac13$ and $b=5$,
+\[
+p(1)=\frac{660482}{1419857},\qquad p(2)=\frac{1909}{4096},\qquad p(2)-p(1)=\frac{5172741}{5815734272}>0,
+\]
+so $p$ is not decreasing on the integers $a\ge1$. For $u=\frac13$ and $b=1000$ one finds $p(1)<p(2)<\dots<p(14)>p(15)$ in exact arithmetic. The following corollary has the right form of the statement for a range $a\ge A$.
+
+\begin{corollary}[computer-assisted]\label{border}
+Let $b\ge1$. Then $a\mapsto U(a,b)$ is increasing, with limits $0$ at $a=0$ and $\frac12$ at $a=\infty$. For $A>0$ and $u<A$ the function $p_u$ is decreasing on $[A,\infty)$ if and only if $u\le U(A,b)$. The sequence $p_u(1),p_u(2),p_u(3),\dots$ with $u<1$ is decreasing if and only if $p_u(1)>p_u(2)$, and this holds exactly for $u<V(b)$ with a number $V(b)\in(0,\frac12)$.
+\end{corollary}
+
+\begin{table}
+\centering
+\begin{tabular}{l|ccccccc}
+$b$ & $1$ & $2$ & $5$ & $10$ & $100$ & $1000$ & gamma law\\\hline
+$U(1,b)$, real $a\ge1$ & $0.3492$ & $0.3265$ & $0.2986$ & $0.2838$ & $0.2661$ & $0.2641$ & $0.2638$\\
+$V(b)$, integers $a\ge1$ & $0.3820$ & $0.3601$ & $0.3290$ & $0.3102$ & $0.2852$ & $0.2821$ & $0.2817$
+\end{tabular}
+\caption{The borders in $u$ for a decreasing $p_u$ on $a\ge1$. Computed values. Exact are $V(1)=(3-\sqrt5)/2$ and, for the gamma law, $V=3-e$.}\label{tab}
+\end{table}
+
+Table~\ref{tab} has the borders for $a\ge1$. They depend on $b$ and lie on both sides of $\frac13$. So a grid of moderate $a$ and $b$ easily leads to the number $\frac13$. This number also has a meaning of its own: it is the border for the limit $b\to\infty$, but there it belongs to ``increasing''. I.~Pinelis \cite[Theorem 1]{P} proved the following for a gamma variable $G_a$ with shape $a$: the probability $\PP(G_a-a>c)$ is increasing in $a$ for $c\ge0$, decreasing for $c\le-\frac13$, and not monotone for $-\frac13<c<0$, always for $a>\max(0,-c)$. The part $c\ge0$ was obtained before by W.~Chojnacki; see \cite{P}. With $c=-u$, the function $a\mapsto\PP(G_a\le a-u)$ is the limit of $p_u$ for $b\to\infty$.
+
+\begin{corollary}[computer-assisted]\label{gamma}
+For $0<u<\frac13$ the function $a\mapsto\PP(G_a\le a-u)$ on $(u,\infty)$ first increases and then decreases. It has exactly one maximum.
+\end{corollary}
+
+In the limit the border is $\frac13$, and for each finite $b$ it is $\frac12$. There is no contradiction: for $\frac13\le u<\frac12$ the limit is increasing, and so the maximum of $p_u$ moves to infinity with $b$.
+
+\emph{What is known and what is added.} In Section~\ref{sec:known} we show that a theorem of Arab, Oliveira and Wiklund gives a comparison between different shifts. With it, the case $u\le0$ follows from $u=0$, and the case $u\ge1$ from Hornik's theorem for $u=1$. So these two cases should be credited to them. We did not find the following elsewhere: the range $\frac12\le u<1$, the statement that the borders $0$ and $\frac12$ are exact, and the results for $0<u<\frac12$. Section~\ref{sec:status} says where we searched.
+
+\section{The derivative}\label{sec:derivative}
+
+Put $t=a-u>0$ and $F(a,t)=\PP(\Beta(a,b)\le t/(t+b))$, so that $p_u(a)=F(a,a-u)$. Then $F(a,t)=\int_0^tw(a,x)\,dx$ with
+\[
+w(a,x)=\frac{b^b}{B(a,b)}\,x^{a-1}(x+b)^{-a-b},\qquad\text{and}\qquad p_u'(a)=w(a,t)+\frac{\partial F}{\partial a}(a,t).
+\]
+
+\begin{lemma}\label{ratio}
+For $a,b,t>0$ let
+\[
+R(a,t)=t(t+b)\iint_{0<s<y<1}\frac{s^{a-1}y^{b-1}}{D}\,ds\,dy,\qquad D=t(1-s)+b(1-y).
+\]
+Then $p_u'(a)=w(a,t)\,(1-R(a,t))$ with $t=a-u$. For fixed $a$ the number $R(a,t)$ is continuous and increasing in $t$. Moreover
+\begin{equation}\label{bound}
+R(a,t)\le(t+b)\,(t/b)^{1-\theta}\,B(a,1-\theta)\,B(b,\theta)\qquad(0<\theta<1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the weighted inequality of the means, $D\ge(t(1-s))^\theta(b(1-y))^{1-\theta}$. If we integrate over the whole square, we get \eqref{bound}. So the double integral, called $I$ from now on, is finite. The factor $t/D=1/(1-s+(b/t)(1-y))$ increases with $t$, and so does $t+b$. This gives the second claim; the continuity follows by monotone convergence.
+
+To show: $-\partial F/\partial a=wR$. Both sides tend to $0$ as $t\to0$ with fixed $a$. For the right side this follows from $w=O(t^{a-1})$ and \eqref{bound} with $\theta<a$. So we compare the derivatives with respect to $t$. Since $\partial w/\partial a=-kw$ with
+\[
+k=k(t)=\log(1+b/t)-(\psi(a+b)-\psi(a)),
+\]
+the derivative of $-\partial F/\partial a$ is $kw$. The logarithmic derivative of $w$ in $t$ is $\frac{a-1}t-\frac{a+b}{t+b}$. So the derivative of $wR$ is $w$ times
+\[
+(t+ab-bt)\,I+t(t+b)\frac{dI}{dt}
+=\iint_{0<s<y<1}\Bigl\{b\,\frac{\partial}{\partial s}\frac{s^ay^{b-1}}D-t\,\frac{\partial}{\partial y}\frac{s^{a-1}y^b}D\Bigr\}ds\,dy .
+\]
+Here $dI/dt=-\iint s^{a-1}y^{b-1}(1-s)/D^2$ converges, because $(1-s)/D^2\le1/(tD)$. The equality holds for the integrands: the braces are $s^{a-1}y^{b-1}$ times $(ab-tb)/D+bt(s-y)/D^2$, and the difference of both sides is $s^{a-1}y^{b-1}t/D^2$ times $D-(t+b)(1-s)-b(s-y)=0$.
+
+Now integrate over $0<s<y<1-\varepsilon$ and let $\varepsilon\to0$. On the side $s=y$ we have $D=(t+b)(1-y)$, and the two terms together give $\int_0^{1-\varepsilon}y^{a+b-1}/(1-y)\,dy$. The side $s=0$ gives nothing, since $a>0$. The side $y=1-\varepsilon$ gives
+\[
+-(1-\varepsilon)^b\int_0^{1-\varepsilon}\frac{s^{a-1}}{1-s+b\varepsilon/t}\,ds .
+\]
+Since $\int_0^{1-\varepsilon}\frac{ds}{1-s+b\varepsilon/t}=\log\frac1\varepsilon-\log(1+\frac bt)+o(1)$ and $\int_0^{1-\varepsilon}\frac{ds}{1-s}=\log\frac1\varepsilon$, the sum tends to
+\[
+\int_0^1\frac{s^{a+b-1}-s^{a-1}}{1-s}\,ds+\log\Bigl(1+\frac bt\Bigr)=-(\psi(a+b)-\psi(a))+\log\Bigl(1+\frac bt\Bigr)=k .\qedhere
+\]
+\end{proof}
+
+So $p_u'(a)$ has the sign of $1-R(a,a-u)$, and this is increasing in $u$. If $p_{u_0}'(a)\ge0$, then $p_u'(a)>0$ for $u_0<u<a$.
+
+\section{A Laplace transform}\label{sec:laplace}
+
+For $h>0$ and $z\ge0$ let $W_h(z)$ be the solution $x\ge0$ of $x+h(1-e^{-x})=z$. In this section $u$ is fixed and $a=t+u$, with $t>\max(0,-u)$.
+
+\begin{lemma}\label{laplace}
+We have
+\[
+\frac{R(t+u,t)-1}{t(t+b)}=\int_0^\infty e^{-tX}J_b(X)\,dX,\qquad J_b(X)=\int_0^Xe^{-bq}\,(P(q,X)-1)\,dq,
+\]
+where, with $\om=W_h(X)$ and $\ka=W_h(q)$,
+\begin{equation}\label{P}
+P(q,X)=\int_0^\infty\frac{e^{-u\om}\,dh}{(1+he^{-\om})(1+he^{-\ka})}
+\end{equation}
+does not depend on $b$ and $t$. The Laplace integral converges absolutely.
+\end{lemma}
+\begin{proof}
+Write $1/D=\int_0^\infty e^{-hD}dh$, $s=e^{-\om}$ and $y=e^{-\ka}$ with $0<\ka<\om$. The integrand becomes the exponential of $-u\om-tX-bq$ with $X=\om+h(1-e^{-\om})$ and $q=\ka+h(1-e^{-\ka})$. For fixed $h$ take $X$ and $q$ as new variables. Both come from the same increasing map, so the region is $0<q<X$, and $d\om=dX/(1+he^{-\om})$, $d\ka=dq/(1+he^{-\ka})$. Everything is positive, so the order of integration does not matter. Finally $\iint_{0<q<X}e^{-tX-bq}\,dq\,dX=1/(t(t+b))$.
+\end{proof}
+
+\begin{lemma}\label{Pfacts}
+\textup{(a)} $P(q,X)$ is increasing in $q$.
+\textup{(b)} With $h=(X-\om)/(1-e^{-\om})$ as a function of $\om\in(0,X)$ and $\ka=W_h(q)$,
+\[
+P(q,X)=\int_0^X\frac{e^{-u\om}\,d\om}{1-e^{-\om}+(X-\om)e^{-\ka}} .
+\]
+\textup{(c)} $\displaystyle\int_0^XP(q,X)\,dq=\int_0^X\frac{\om e^{-u\om}}{1-e^{-\om}}\,d\om$.
+\end{lemma}
+\begin{proof}
+(a) For fixed $h$ the number $\ka$ increases with $q$. (b) For fixed $X$ the number $\om$ falls from $X$ to $0$ as $h$ runs from $0$ to $\infty$, and $|dh/d\om|=(1+he^{-\om})/(1-e^{-\om})$. (c) For fixed $h$ we have $\int_0^Xdq/(1+he^{-\ka})=W_h(X)=\om$. Then substitute as in (b).
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}\label{sec:proof}
+
+\emph{Let $u\ge\frac12$.} Then $\om e^{-u\om}/(1-e^{-\om})\le(\om/2)/\sinh(\om/2)<1$ for $\om>0$. By Lemma~\ref{Pfacts}(c), $\int_0^X(P-1)\,dq<0$ for every $X>0$. If $P-1\le0$ on $(0,X)$, then $J_b(X)<0$. Otherwise $P-1$ changes its sign once, from $-$ to $+$, at some $q_0$. Then $(e^{-bq}-e^{-bq_0})(P-1)\le0$, and $J_b(X)\le e^{-bq_0}\int_0^X(P-1)\,dq<0$. So $R<1$ by Lemma~\ref{laplace}, and $p_u'>0$ by Lemma~\ref{ratio}.
+
+\emph{Let $u\le0$.} For $q=0$ we have $\ka=0$, and Lemma~\ref{Pfacts}(b) gives
+\[
+P(0,X)=\int_0^X\frac{e^{-u\om}\,d\om}{X-(\om-1+e^{-\om})}>\int_0^X\frac{d\om}X=1 .
+\]
+By Lemma~\ref{Pfacts}(a), $P>1$ for all $q$. So $J_b>0$, $R>1$ and $p_u'<0$.
+
+\emph{The number $U(a,b)$.} Fix $a$. By Lemma~\ref{ratio}, $u\mapsto1-R(a,a-u)$ is continuous and increasing on $(-\infty,a)$. It is negative for $u\le0$. It is positive for $\frac12\le u<a$, and because of \eqref{bound} with $\theta=\frac12$ also for $u$ close to $a$. So it has exactly one zero, and this zero lies in $(0,\min(a,\frac12))$.
+
+\emph{Near $a=u$.} Let $0<u<\frac12$. As $a\to u$ we have $t\to0$ and $a\to u>0$, so $R(a,a-u)\to0$ by \eqref{bound}. So $p_u'>0$ on some interval $(u,u+\varepsilon)$. Also $p_u(a)=\int_0^{a-u}w(a,x)\,dx\to0$. The second statement, and that $p_u$ is not decreasing, holds for all $u>0$.
+
+\emph{Large $a$.} Let $0<u<\frac12$ and let $X$ be small. The denominator in Lemma~\ref{Pfacts}(b) lies between $Xe^{-X}$ and $X$, because $\om\ge1-e^{-\om}\ge\om e^{-X}$ and $0\le\ka\le X$. So $P-1=O(X)$, uniformly for $0<q<X$. By Lemma~\ref{Pfacts}(c),
+\[
+\int_0^X(P-1)\,dq=\int_0^X\Bigl(\frac{\om e^{-u\om}}{1-e^{-\om}}-1\Bigr)d\om=\bigl(\tfrac12-u\bigr)\frac{X^2}2+O(X^3),
+\]
+and the weight $e^{-bq}$ changes this only by $O(X^3)$. So
+\begin{equation}\label{small}
+J_b(X)=\bigl(\tfrac12-u\bigr)\frac{X^2}2+O(X^3)\qquad(X\to0).
+\end{equation}
+The Laplace integral converges absolutely for every $t>0$. By Watson's lemma, $R-1=(\frac12-u)/t+O(t^{-2})$ as $t\to\infty$. This is positive for large $t$, and then $p_u'<0$.
+
+This proves the first claim, (iii), and the ``if'' parts of (i) and (ii). For $u\le0$ and for $0<u<\frac12$ the function $p_u$ is not increasing, and for $u>0$ it is not decreasing.\qed
+
+\section{Exactly one maximum}\label{sec:one}
+
+Let $0<u<\frac12$. By \eqref{small}, $J_b>0$ near $0$.
+
+\begin{lemma}\label{reduce}
+Suppose that $J_b(X)=0$ implies $J_b'(X)<0$, for every $X>0$. Then Theorem~\ref{one} holds for $b$ and $u$.
+\end{lemma}
+\begin{proof}
+$J_b$ has at most one zero. It has one, $X_0$, because otherwise $J_b>0$ and $R>1$ for all $t$, against (iii). So $J_b>0$ on $(0,X_0)$ and $J_b<0$ on $(X_0,\infty)$. The function
+\[
+e^{tX_0}\,\frac{R(t+u,t)-1}{t(t+b)}=\int_0^\infty e^{-t(X-X_0)}J_b(X)\,dX
+\]
+of $t$ has the derivative $-\int_0^\infty(X-X_0)e^{-t(X-X_0)}J_b(X)\,dX>0$. So $R-1$ has at most one zero, where it goes from $-$ to $+$. By (iii) it takes both signs.
+\end{proof}
+
+From now on let $J_b(X)=0$. Since $P(q,X)-1$ increases in $q$, it goes from $-$ to $+$ inside $(0,X)$, and so $P(0,X)<1<P(X,X)$. If a function with such a change of sign has integral $0$, then multiplication by an increasing positive weight makes the integral positive, and by a decreasing one negative. We use this several times. Here it shows
+\begin{equation}\label{signs}
+J_0(X)>0;\qquad J_1(X)>0\ \text{ if }b>1;\qquad J_1(X)<0\ \text{ if }b<1 .
+\end{equation}
+
+\emph{Derivatives.} Put $\rho=1/(1+he^{-\om})$ and $r=1/(1+he^{-\ka})$. For fixed $h$ we have $d\om/dX=\rho$ and $d\rho/dX=\rho^2(1-\rho)$, and in the same way $d\ka/dq=r$ and $dr/dq=r^2(1-r)$. So
+\begin{equation}\label{derivatives}
+P_X+uP=\int_0^\infty e^{-u\om}\rho r(1-\rho)(\rho+u)\,dh,\qquad P_q=\int_0^\infty e^{-u\om}\rho\,r^2(1-r)\,dh>0 .
+\end{equation}
+The logarithmic derivative of $e^{-u\om}\rho$ in $X$ is $\rho(1-u-\rho)$, and that of $r^2(1-r)$ in $q$ is $r(2-3r)$.
+
+\emph{Another form of $J_b$.} Put $m=1-e^{-\om}$ and $c_0=\int_0^Xe^{-bq}dq=(1-e^{-bX})/b$. For fixed $h$ we have $hm=X-\om$, and with $n=(1-e^{-\ka})/m$
+\[
+\int_0^X\frac{e^{-bq}\,dq}{1+he^{-\ka}}=\int_0^\om e^{-b\ka-bh(1-e^{-\ka})}\,d\ka=m\int_0^1e^{-bn(X-\om)}(1-nm)^{b-1}\,dn .
+\]
+We multiply by $e^{-u\om}/(1+he^{-\om})$ and take $\om$ instead of $h$ as in Lemma~\ref{Pfacts}(b). This gives
+\begin{equation}\label{other}
+J_b(X)+c_0=\int_0^X\!\!\int_0^1e^{-u\om-bn(X-\om)}(1-nm)^{b-1}\,dn\,d\om .
+\end{equation}
+For $b=1$ the inner integral is $(1-e^{-z})/z$ with $z=X-\om$. So $J_1(X)=\int_0^Xe^{-u(X-z)}\frac{1-e^{-z}}z\,dz-(1-e^{-X})$, and hence
+\begin{equation}\label{Jone}
+J_1'(X)+uJ_1(X)=(1-e^{-X})(A(X)-u),\qquad A(X)=\frac1X-\frac1{e^X-1} .
+\end{equation}
+The function $A$ decreases from $\frac12$ to $0$, because $\frac12-A(x)=\ell(x):=\frac12\coth\frac x2-\frac1x$ is half of the Langevin function at $x/2$.
+
+\emph{The case $b=1$.} By \eqref{Jone}, $e^{uX}J_1$ first increases from $0$ and then decreases. So at a zero of $J_1$ we have $A(X)<u$ and $J_1'(X)<0$. (Directly: $p_u(a)=(t/(t+1))^a$, and $p_u'(a)$ has the sign of $u-(t(t+1)\log(1+1/t)-t)$; the function in the brackets increases from $0$ to $\frac12$.)
+
+\emph{Case A: $b>1$ and $u\ge A(X)$.} We have
+\[
+J_b'+uJ_b=e^{-bX}(P(X,X)-1)+\int_0^Xe^{-bq}(P_X+uP-u)\,dq .
+\]
+By \eqref{derivatives} and Lemma~\ref{Pfacts}(a), $P_X+uP$ increases in $q$, and $P(X,X)>1$. So this is the integral of $e^{-bq}$ against a measure that is first negative (perhaps nowhere) and then positive, with a point mass at the end. Let $q_0\in[0,X]$ be the place of the change. Comparison of $e^{-bq}$ with $e^{-(b-1)q_0}e^{-q}$ gives $J_b'+uJ_b<e^{-(b-1)q_0}(J_1'+uJ_1)\le0$, by \eqref{Jone}. So $J_b'(X)<0$.
+
+\emph{Case B: $b<1$ and $u\ge\Gamma(X):=\frac1X\log\frac X{1-e^{-X}}$.} Put $\om=Xv$ in \eqref{other}. Let $\EE$ be the mean for the probability density proportional to $e^{-bXn}$ on $0<n,v<1$, and let $f=e^{(bn-u)\om}(1-nm)^{b-1}$. Then $J_b(X)+c_0=c_0\EE f$, so $\EE f=1$. By \eqref{other}, and since $\int_0^1(1-nm)^{b-1}dn=(1-e^{-bX})/(bm)$ for $\om=X$,
+\[
+J_b'(X)+e^{-bX}=c_0\,\frac{e^{-uX}}{1-e^{-X}}-bc_0\,\EE[fn].
+\]
+Also $bc_0\,\EE[n]=c_0/X-e^{-bX}$. Together,
+\[
+-\frac{J_b'(X)}{c_0}=b\,(\EE[fn]-\EE[n])+\frac1X-\frac{e^{-uX}}{1-e^{-X}} .
+\]
+Since $\partial\log f/\partial n=b\om+(1-b)m/(1-nm)>0$ and $n$ and $v$ are independent, $\EE[fn]>\EE[f]\,\EE[n]=\EE[n]$. The rest is $\ge0$ by assumption. So $J_b'(X)<0$.
+
+\emph{The main case.} Put $T(z,X)=P(zX,X)-1$ for $0\le z\le1$, so that $J_b(X)=X\int_0^1e^{-bXz}T\,dz$ and $T_z=XP_q>0$. Let
+\[
+g(x)=\frac{xe^{-ux}}{1-e^{-x}}-1,\qquad J_0(X)=\int_0^Xg(x)\,dx,\qquad L=\frac d{dX}\log\frac{J_0(X)}X=\frac{g(X)}{J_0(X)}-\frac1X .
+\]
+The formula for $J_0$ is Lemma~\ref{Pfacts}(c), and $J_0(X)>0$ by \eqref{signs}.
+
+\begin{lemma}\label{claim}
+If $\Delta:=T_X-LT$ is increasing in $z$, then $J_b'(X)<0$.
+\end{lemma}
+\begin{proof}
+By the choice of $L$ we have $\int_0^1\Delta\,dz=0$. So $\Delta$ goes from $-$ to $+$, and $\int_0^1e^{-bXz}\Delta\,dz<0$. As $J_b(X)=0$, this says $\int_0^1e^{-bXz}T_X\,dz<0$. Also $\int_0^1ze^{-bXz}T\,dz>0$, since $T$ goes from $-$ to $+$. So $(J_b/X)'=-b\int_0^1ze^{-bXz}T\,dz+\int_0^1e^{-bXz}T_X\,dz<0$.
+\end{proof}
+
+We have $\Delta_z=T_z\,(\partial_X\log T_z-L)$. By the logarithmic derivatives after \eqref{derivatives}, taken at $q=zX$, $\partial_X\log T_z=\frac1X+M$. Here $M$ is the mean of
+\[
+\rho(1-u-\rho)+z\,r(2-3r)\quad\text{for the density proportional to}\quad e^{-u\om}\,r^2(1-r)/m\quad\text{on }0<\om<X .
+\]
+So $\Delta$ is increasing in $z$ if $2/X-g(X)/J_0(X)+M>0$ for all $z$. We multiply by $J_0(X)/X^2>0$. Since $g(0)=0$, integration by parts gives $J_0(X)=\int_0^X(X-x)g'(x)\,dx$ and
+\[
+2J_0(X)-Xg(X)=\int_0^X(X-2x)\,g'(x)\,dx=-\int_0^Xx(X-x)\,g''(x)\,dx .
+\]
+With $x=Xv$ the condition becomes
+\begin{equation}\label{Q}
+Q(X,z,u):=-\int_0^1v(1-v)\,g''(Xv)\,dv+M\int_0^1(1-v)\,g'(Xv)\,dv>0\qquad(0\le z\le1).
+\end{equation}
+Here $g'=(g+1)(\frac12-u-\ell)$ and $g''=(g+1)((\frac12-u-\ell)^2-\ell')$. The number $b$ has disappeared, and nothing is singular at $X=0$.
+
+\emph{The region.} Let $b>1$, and exclude Case A. Then $u<A(X)<1/X$. We also know $P(0,X)<1$, where by Lemma~\ref{Pfacts}(b)
+\[
+P(0,X)=\int_0^1\frac{e^{-uXv}\,dv}{1-v+(1-e^{-Xv})/X} .
+\]
+This decreases in $u$. At $u=1/X$ it is $\int_0^1e^{-v}(1-v+(1-e^{-Xv})/X)^{-1}dv$, which increases in $X$ and is larger than $1$ for $X=4.75$. So $X<4.75$. Let $b<1$, and exclude Case B. Then $u<\Gamma(X)$. The function $\Gamma$ is decreasing, because $\Gamma(X)$ is the mean of $A$ over $(0,X)$, and $\Gamma(12.75)<0.1999$. So $u\ge\frac15$ gives $X<12.75$. We also know $J_1(X)<0$.
+
+\begin{lemma}[computer-assisted]\label{cert}
+\textup{(a)} At each point of $0<X\le4.75$, $0\le z\le1$, $0\le u\le\frac12$ at least one of the following holds: $u\ge A(X)$; $P(0,X)>1$; $J_0(X)\le0$; $Q(X,z,u)>0$.
+\textup{(b)} At each point of $0<X\le12.75$, $0\le z\le1$, $0.1999\le u\le\frac12$ at least one of the following holds: $u\ge\Gamma(X)$; $J_1(X)>0$; $J_0(X)\le0$; $Q(X,z,u)>0$.
+\end{lemma}
+\begin{proof}
+The program \file{check/cert.cpp} cuts the closed box into smaller boxes and proves one of the conditions on each of them, with interval arithmetic. (For $J_0$ it uses $J_0(X)=X^2\int_0^1(1-v)g'(Xv)\,dv$.) Integrals are replaced by sums over cells with enclosures of the integrand. Every operation is rounded outward. The numbers $\ka$ are found by Newton's method, and then an upper and a lower bound are verified; this uses that $\ka$ increases in $q$ and decreases in $h$. For the values of $\ell$ and $\ell'$ it is used that $\ell$ increases and $\ell'$ decreases. It is assumed that the functions \file{exp} and \file{expm1} of the C library are accurate to four units in the last place. The program ends with success after $11\,102$ boxes for (a) and $62\,840+114\,718$ boxes for (b), where the range of $X$ is cut at $X=9$. These numbers include the boxes that were cut again. It also proves the inequality at $X=4.75$ and $\Gamma(12.75)<0.1999$.
+
+The program \file{check/own.cpp} was written separately, from the formulas. It uses the rounding mode of the processor and its own exponential function, so that nothing is assumed about the library, and it bounds $Q$ in another way. It succeeds with $5\,728$ boxes for (a) and $5\,710+82\,260$ boxes for (b), with a cut at $X=6$.
+\end{proof}
+
+\emph{End of the proof of Theorem~\ref{one}.} Let $J_b(X)=0$. In Cases A and B, and for $b=1$, we have $J_b'(X)<0$. Otherwise $(X,z,u)$ lies in the region of Lemma~\ref{cert} for every $z\in[0,1]$, and all conditions except the last are excluded. So $Q>0$ for all $z$, and $J_b'(X)<0$ by Lemma~\ref{claim}. Lemma~\ref{reduce} finishes the proof.\qed
+
+\emph{Where the method stops.} For $b<1$ and small $u$ the inequality \eqref{Q} fails, for example near $X=12$, $z=0$, $u=0.15$. In the numerical tests $\Delta$ still goes from $-$ to $+$ there, which would be enough, but it is not monotone.
+
+\emph{Proof of Corollary~\ref{border}.} By Theorem~\ref{one}, for $0<u<\frac12$ the set of all $a>u$ with $U(a,b)<u$ is $(u,a^*)$, and $U(a,b)=u$ only at $a^*$. For $a\le u$ we have $U(a,b)<a\le u$. So $\{a:U(a,b)<u\}=(0,a^*)$ for each such $u$, and this means that $U(\cdot,b)$ is increasing. It tends to $0$ at $a=0$ since $U(a,b)<a$, and to $\frac12$ by (iii). The function $p_u$ is decreasing on $[A,\infty)$ if and only if $u\le U(a,b)$ for all $a\ge A$, that is, $u\le U(A,b)$. Now consider integers. If $p_u(1)>p_u(2)$, then $u<\frac12$, and either $u\le0$ or the maximum lies at $a^*<2$; so $p_u$ decreases on $[2,\infty)$. For $u=0$ we have $p_u(1)>p_u(2)$, and for $u=\frac12$ the opposite. Both numbers are continuous in $u$. So by Lemma~\ref{chord} below they are equal for exactly one $u=V(b)$ between $0$ and $\frac12$, and $p_u(1)>p_u(2)$ exactly for $u<V(b)$.\qed
+
+\emph{Proof of Corollary~\ref{gamma}.} As $b\to\infty$ we have $G_b/b\to1$ in probability, and so $p_u(a)\to\PP(G_a\le a-u)$ for each $a>u$. By Theorem~\ref{one} the limit is a limit of functions that rise and then fall. So it is first non-decreasing and then non-increasing, where one of the two parts may be missing. It is real-analytic and not constant, so it is constant on no interval. It is not monotone by \cite[Theorem 1 (III)]{P}. So both parts are there, and they are strict.\qed
+
+\section{Comparison of shifts, and two inequalities}\label{sec:known}
+
+The following lemma was proposed by the AI session that refereed the notes. It shows how much follows from published theorems without the integrals above.
+
+\begin{lemma}\label{chord}
+Let $b>0$, $0<a<a'$ and $u_0<u<a$. If $p_{u_0}(a)\le p_{u_0}(a')$, then $p_u(a)<p_u(a')$.
+\end{lemma}
+\begin{proof}
+Let $F_a$ be the distribution function of $\Beta(a,b)$. By \cite[Theorem 3]{AOW}, $\Beta(a',b)$ is smaller than $\Beta(a,b)$ in the convex transform order. This means that $\varphi=F_a^{-1}\circ F_{a'}$ is convex on $[0,1]$; and $\varphi(1)=1$. Put $x_u=1-b/(a+b-u)$ and $x_u'=1-b/(a'+b-u)$. Then $p_u(a)\le p_u(a')$ if and only if $x_u\le\varphi(x_u')$. Let $N=a+b-u_0$, $N'=a'+b-u_0$ and $d=u-u_0>0$. Since $x_u'<x_{u_0}'$, the slopes of the chords to the point $(1,1)$ give
+\[
+1-\varphi(x_u')\le(1-\varphi(x_{u_0}'))\,\frac{1-x_u'}{1-x_{u_0}'}\le\frac bN\cdot\frac{N'}{N'-d}<\frac b{N-d}=1-x_u .
+\]
+The last inequality is $N'(N-d)<N(N'-d)$, that is, $N<N'$.
+\end{proof}
+So if $p_{u_0}$ is increasing, even in the weak sense, then $p_u$ is increasing for $u>u_0$. By contraposition, if $p_{u_0}$ is decreasing, then $p_u$ is decreasing for $u<u_0$. With $u_0=0$ and \cite[Corollary 7]{AOW} or \cite[Theorem 1]{H} we get the case $u\le0$, and with $u_0=1$ and \cite[Theorem 2]{H} the case $u\ge1$. Lemma~\ref{ratio} has a local form of the same fact: $1-R(a,a-u)$ increases in $u$.
+
+\emph{Two inequalities.} By (i) and (ii), $p_u$ tends to $\pi_b=\PP(G_b\ge b)$ from below for $u=\frac12$ and from above for $u=0$. So for all $a,b>0$
+\[
+\PP\Bigl(\Beta(a,b)\le\frac{a-\frac12}{a+b-\frac12}\Bigr)<\PP(G_b\ge b)<\PP\Bigl(\Beta(a,b)\le\frac a{a+b}\Bigr),
+\]
+where the left side is $0$ if $a\le\frac12$. By (iii) neither of the shifts $\frac12$ and $0$ can be replaced by a number between them. For integers $0\le k<n$ take $a=n-k$ and $b=k+1$. With binomial variables $S_{n,q}$ and a Poisson variable $N_\lambda$ this reads
+\[
+\PP(S_{n,q'}\le k)<\PP(N_{k+1}\le k)<\PP(S_{n,q}\le k),\qquad q'=\frac{k+1}{n+\frac12},\quad q=\frac{k+1}{n+1} .
+\]
+The inequality on the right is contained in the results of \cite{AOW} and \cite{H} for $u=0$.
+
+\section{Programs, searches and status}\label{sec:status}
+
+\emph{Programs.} The script \file{check/run.sh} takes less than a minute. It compares Lemmas \ref{ratio} to \ref{Pfacts}, \eqref{Jone}, \eqref{other}, the sign of $J_b'$ at the zero and the monotonicity of $\Delta$ with numerical values; it checks the shape of $p_u$ on a grid of real $a$ for $140$ pairs $(b,u)$, Lemma~\ref{chord} for $300$ random triples, the exact fractions of Section~\ref{sec:intro} and Table~\ref{tab}. These are tests. It also runs both programs for Lemma~\ref{cert}(a), and \file{check/run.sh long} runs them for (b), in about six minutes. Planted errors, in the tests and in \file{cert.cpp}, have to be noticed.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, OpenCitations (no work that cites \cite{H}), the web (extended searches), and public lists of recent proofs made with AI. We found no statement about $p_u$ for a fixed $u\notin\{0,1\}$. We read \cite{P} in full. We searched \cite{AOW} and the papers on neighbouring questions \cite{As,W,PTV} for such statements. Crossref did not answer and was not searched. GitHub and Google Scholar were not searched.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proofs and wrote the text and the programs. The notes behind this paper were written by one AI session. Another AI session refereed them and found both parts sound, with fixes, which are included. It proposed Lemma~\ref{chord} and the comparison of the borders with $\frac13$, and it wrote \file{own.cpp}. When this text was written, every step was proved again. The bound \eqref{bound}, the number $U(a,b)$ in Theorem~\ref{main} and Corollary~\ref{border} in this form were added then. A third AI session refereed the present text on 24 December 2026. It proved every step again, read both programs line by line, ran them with the box counts given above, and found no gap; its corrections of the wording and of one credit are included. No human expert has checked the text, and it is not peer reviewed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{AOW} I. Arab, P. E. Oliveira, T. Wiklund, \emph{Convex transform order of Beta distributions with some consequences}, \href{https://arxiv.org/abs/2005.08204v4}{arXiv:2005.08204v4} (2020). Numbers follow this version.
+\bibitem{As} D. Askitis, \emph{Logarithmic concavity of the inverse incomplete beta function with respect to parameter}, \href{https://arxiv.org/abs/1710.09708}{arXiv:1710.09708} (2017).
+\bibitem{H} K. Hornik, \emph{Two monotonicity results for beta distribution functions}, Entropy \textbf{26} (2024), 938, \href{https://doi.org/10.3390/e26110938}{doi:10.3390/e26110938}.
+\bibitem{P} I. Pinelis, \emph{Monotonicity properties of the gamma family of distributions}, \href{https://arxiv.org/abs/2012.13578v1}{arXiv:2012.13578v1} (2020). There also: W. Chojnacki, Ann. Polon. Math. \textbf{94} (2008), 283--291.
+\bibitem{PTV} S. Portnoy, N. Torrado, J. J. P. Veerman, \emph{The bunching and monotonicity properties of families of probability distributions}, \href{https://arxiv.org/abs/2406.02894}{arXiv:2406.02894} (2024).
+\bibitem{W} T. Wiklund, \emph{Another look at binomial and related distributions exceeding values close to their centre}, \href{https://arxiv.org/abs/2308.05435}{arXiv:2308.05435} (2023).
+\end{thebibliography}
+\end{document}

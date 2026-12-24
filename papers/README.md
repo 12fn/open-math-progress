@@ -68,6 +68,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [How many steps from any state to any other? The lifted TASEP, a particle model on a ring](lifted-tasep-diameter/) (**Lean**)
 - [Which network spreads a product most slowly? Bounds for the Bass model with recovery](bass-sir-network-bounds/)
 - [Can every simple dependence between two quantities be mixed from associative ones? Two questions on copulas](associative-copula-mixtures/) (**partly Lean**)
+- [How likely is a beta variable to stay below its mean, or below a point near it?](beta-distribution-shifted-mean/) (partly computer-assisted)
 
 ## Analysis, polynomials and recurrences
 
