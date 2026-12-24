@@ -1,6 +1,6 @@
 # When does a bucket brigade balance itself?
 
-> **Checking status (24 December 2026): AI-generated, read by three AI referees, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Three AI referees (Claude), each in a separate session, read them: one Sections 1 to 5, one Section 6, one what was added after those two reports. Each said "sound with fixes", and the fixes are in. Theorem 14 was found by the third referee and has been checked by one other AI session only. A separate AI audit looked for prior work, but Theorems 13 and 14 were not part of that search. There is no Lean proof. No human has read any of this, and the page has not been re-checked on our other machine yet.
+> **Checking status (24 December 2026): AI-generated, read by three AI referees, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Three AI referees (Claude), each in a separate session, read them: one Sections 1 to 5, one Section 6, one what was added after those two reports. Each said "sound with fixes", and the fixes are in. Theorem 14 was found by the third referee and has been checked by two other AI sessions only, the second one on our other machine. That session read the paper version of all these proofs, with its own programs, and found it sound with small fixes. A separate AI audit looked for prior work, but Theorems 13 and 14 were not part of that search. There is no Lean proof. No human has read any of this, and the page has not been re-checked on our other machine yet.
 
 Workers stand along a line. Each carries one item forward at a constant speed. Nobody can overtake: a fast worker behind a slow one has to walk at the slow speed. When the last worker finishes, everybody walks back at once and takes over the item of the worker behind. The first worker starts a new item. Such a line is called a bucket brigade.
 
@@ -74,7 +74,7 @@ Other kinds of traps:
 | (8, 1, 38, 38, 40) | 3 | 0.9865 | yes | Theorem 12 |
 | (1, 7, 20, 25, 12) | 3 | 57/65 = 0.877 | no | second family, Theorem 13 |
 
-**Items finished in time 0.** In both families several items are finished at one instant: a group of workers waits at the end of the line, and after the next item is done the following ones are done in time 0. That follows from the rules of the model, and the 1999 paper itself counts such items in its three-worker cycles. All slower cycles that we give for six workers and more contain them. The four examples from Theorem 12, for four and five workers, contain none.
+**Items finished in time 0.** In both families several items are finished at one instant: a group of workers waits at the end of the line, and after the next item is done the following ones are done in time 0. That follows from the rules of the model, and the 1999 paper itself counts such items in its three-worker cycles. All slower cycles that we give for six workers and more contain them. The "only if" parts of Theorems 1 and 10 also use such items in some cases. The four examples from Theorem 12, for four and five workers, contain none.
 
 ## Proved, computed, open
 
@@ -85,10 +85,10 @@ Other kinds of traps:
 | Every n from 4 on: an open set of speeds with a stable balance and an attracting slower cycle; explicit speeds | Proved (Theorems 4, 5) |
 | Output of that cycle: $`(n-1)(v_1+v_n)/V`$ of the best; always above $`(n-1)/2^{n-2}`$, which is approached but not reached | Proved for this family only (Theorem 6) |
 | Any n: $`v_1+\dots+v_{n-1}\lt v_n`$ is enough | Proved (Theorem 7). That a constant above 1 is not enough follows, for a stable balance, from the 1999 paper |
-| Any n with $`v_{n-1}\lt v_n`$: an explicit inequality that allows small departures from increasing speeds, for example (51, 50, 80, 100) | Proved (Theorem 9). The inequality is clumsy |
+| Any n with $`v_{n-1}\lt v_n`$: an explicit inequality that allows small departures from increasing speeds, for example (51, 50, 80, 100) | Proved (Theorem 9). The inequality is clumsy. That sufficiently small departures from strictly increasing speeds do no harm already follows from the 1996 paper by continuity |
 | Any n: if every middle worker has $`v_i\ge v_1+v_n`$, the line does not balance from every start | Proved (Section 5d) |
 | Any n from 3 on: a second family of slower cycles; from n = 5 on it contains lines that pass the root test | Proved (Theorem 13). Not part of the prior-work search |
-| Any n from 3 on: only worker 1 out of order, with the inequality of result 3 | Proved (Theorem 14). Sufficient, not necessary. Read by one other AI session only; not part of the prior-work search |
+| Any n from 3 on: only worker 1 out of order, with the inequality of result 3 | Proved (Theorem 14). Sufficient, not necessary. Read by two other AI sessions only; not part of the prior-work search |
 | Four workers, $`v_3\ge v_4`$ and $`v_2\ge v_1`$: exact condition for stable and balanced from every start | Proved (Theorem 10) |
 | Four workers, $`v_3\lt v_2\le v_4`$ and $`v_1\le\frac89v_3`$: balance from every start | Proved (Theorem 11) |
 | The conditions of Theorem 10 are not enough for all four-worker lines; stable with $`v_2\le v_3\le v_4\le v_5`$ is not enough for five | Proved by exact cycles (Theorem 12) |

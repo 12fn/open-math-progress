@@ -1,6 +1,6 @@
 # When does a bucket brigade balance itself? Proofs
 
-*AI-generated. Three AI referees read these proofs in separate sessions: one Sections 1 to 5, one Section 6, the third everything added after their reports (Theorem 13, the line (8, 1, 38, 38, 40) in Theorem 12, and the sentences on what follows from [BBE99]). All found the text sound with fixes, and the fixes are in. Theorem 14 was found by the third referee and has been checked by hand by one other AI session only. No human has checked any of this, and there is no Lean proof. Section 7 says what was checked by program.*
+*AI-generated. Three AI referees read these proofs in separate sessions: one Sections 1 to 5, one Section 6, the third everything added after their reports (Theorem 13, the line (8, 1, 38, 38, 40) in Theorem 12, and the sentences on what follows from [BBE99]). All found the text sound with fixes, and the fixes are in. Theorem 14 was found by the third referee and has been checked by hand by two other AI sessions only. No human has checked any of this, and there is no Lean proof. Section 7 says what was checked by program.*
 
 Back to the [README](README.md).
 
@@ -115,7 +115,7 @@ Q&=a(D_++D_-)^2+b(1+a)(D_++D_-)D+\bigl(b^2+(1-a)(2-b)\bigr)D^2\\
 
 Since $`b\lt a\lt1`$, $`b^2(1-a)/(4a)\lt\frac14`$ and $`c>0`$. So $`P`$ increases by at least $`\frac c2(T_{k+1}-T_k)^2`$ at each step. $`P`$ is bounded, so again $`\sum(T_{k+1}-T_k)^2\lt\infty`$.
 
-**End of the proof of "if".** In both cases $`T_{k+1}-T_k\to0`$. By (3) every limit point $`t`$ of $`T_k`$ satisfies $`t=\max(0,1-(a+b)t,(1-b)t)`$. $`t=0`$ would give $`0\ge1`$. For $`t>0`$ we have $`t>(1-b)t`$, so $`t=1-(a+b)t`$, that is $`t=T^*`$. So $`T_k\to T^*`$, $`x_3\to1-T^*=x^*_3`$, and $`x_2=\min(aT_{k-1},1-T_k)\to\min(aT^*,(a+b)T^*)=x^*_2`$. (Near $`x^*`$ the map is linear, so by Section 3 the approach is exponential.)
+**End of the proof of "if".** In both cases $`T_{k+1}-T_k\to0`$. By (3) every limit point $`t`$ of $`T_k`$ satisfies $`t=\max(0,1-(a+b)t,(1-b)t)`$. $`t=0`$ would give $`0\ge1`$. For $`t>0`$ we have $`t>(1-b)t`$, so $`t=1-(a+b)t`$, that is $`t=T^*`$. So $`T_k\to T^*`$, $`x_3\to1-T^*=x^*_3`$, and $`x_2=\min(aT_{k-1},1-T_k)\to\min(aT^*,(a+b)T^*)=x^*_2`$. (The roots of $`z^2+bz+a`$ lie inside the unit circle exactly if $`a\lt1`$ and $`b\lt1+a`$. So the line passes the root test, and by Section 3 the approach is exponential.)
 
 **"Only if".** Outside the region one of the following holds.
 
