@@ -93,7 +93,7 @@ must_fail "order not decided at a leaf" "a changed entry in a certificate for th
 alter stop_examples.py 's/^CONVEX, CONCAVE = /CONCAVE, CONVEX = /'
 must_fail "convex phi = max(u+2,0): best" "the stopping examples with the two utilities exchanged" "$PY" "$A/stop_examples.py"
 alter check_n_1.py 's|assert (b, w) == (1, F(241, 243))|claim(b, w)|'
-must_fail "rule 241/243 against 1" "the rule is best for two wins with four arms in random order" "$PY" "$A/check_n_1.py"
+must_fail "rule 241/243 against 1" "the rule is best for two wins with four plays, arms in random order" "$PY" "$A/check_n_1.py"
 # four errors planted by the referee that the programs did not notice at first
 alter many_laws.py 's/return min(vals) if rule else max(vals)/return max(vals)/'
 must_fail "AssertionError: ties" "second program of many_laws.py with luck in ties" "$PY" "$A/many_laws.py"

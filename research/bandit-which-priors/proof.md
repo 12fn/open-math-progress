@@ -1,6 +1,6 @@
 # The proofs: for which starting knowledge is the likeliest good arm the best one?
 
-> AI-generated, read by one AI referee, no human review, not in Lean. Theorem E is computer-assisted. Not advice on clinical trials.
+> AI-generated, read by two AI referees, no human review, not in Lean. Theorem E is computer-assisted. Not advice on clinical trials.
 
 An *arm* is a slot machine. This page builds on the proof of the [earlier page](../feldman-bandit-many-arms/proof.md) and does not repeat it. Where a step from there is used, the section is linked.
 
@@ -45,7 +45,7 @@ A tilt multiplies all three $`\alpha_i`$ by the same factor. So (M) does not cha
 
 1. *Sufficient.* Let $`W\ge0`$ satisfy (M); zero weights are allowed. Then the rule is optimal for all $`F,G,n,u,\phi`$ with (C).
 2. *Necessary, over tilts.* Let $`W\ge0`$ violate (M). Then for every pair $`0\le b\lt a\le1`$ there is a tilt of $`W`$ with a unique likeliest arm which is not an optimal first play for two plays and the goal "at least one win".
-3. *Necessary, for $`W`$ itself.* Let $`W\ge0`$ violate (M), and let $`W(\{1\}),W(\{2\}),W(\{3\})\gt0`$. Take $`0\lt b\lt a\lt1`$ with $`\log(a/b)/\log((1-b)/(1-a))`$ irrational, for example $`a=1/2`$, $`b=1/3`$. Then there are $`n`$ and $`k`$ such that the rule, started from $`W`$, with any choice in ties, is not optimal for "at least $`k`$ wins in $`n`$ plays".
+3. *Necessary, for $`W`$ itself.* Let $`W\ge0`$ violate (M), and let $`W(\{1\}),W(\{2\}),W(\{3\})\gt0`$. Take $`0\lt b\lt a\lt1`$ with $`\log(a/b)/\log((1-b)/(1-a))`$ irrational, for example $`a=1/2`$, $`b=1/3`$. Fix any way of breaking ties (it may depend on the history, but not on $`n`$ and $`k`$). Then there are $`n`$ and $`k`$ such that the rule with this way of breaking ties, started from $`W`$, is not optimal for "at least $`k`$ wins in $`n`$ plays". The numbers $`n`$ and $`k`$ may depend on the way of breaking ties.
 
 So for strictly positive $`W`$ the rule is optimal for all laws and all goals **if and only if** (M) holds. Win/lose goals with the one pair of chances $`1/2`$, $`1/3`$ already decide it.
 
@@ -584,7 +584,7 @@ This completes the induction. The rule for stopping is the first consequence of 
 
 ## 10. Weakest steps, and what the programs do
 
-* **The simultaneous induction with 12 claims in section 3** is the weakest step of Theorem A, above all C1, C2 and Sp. One AI referee has read it and found no error. [checks/check_claims.py](checks/check_claims.py) tests every claim with exact fractions for decks of up to 3 cards.
+* **The simultaneous induction with 12 claims in section 3** is the weakest step of Theorem A, above all C1, C2 and Sp. Two AI referees have read it and found no error. [checks/check_claims.py](checks/check_claims.py) tests every claim with exact fractions for decks of up to 3 cards.
 * **In Theorem G** it is case 1 of $`\mathrm{Cross}_n`$ and the factor lemma (Fac). They are not in the earlier proof. [checks/stop_claims.cpp](checks/stop_claims.cpp) tests the claims in floating point.
 * **Theorem E** depends on a computer check: exact, two programs by one AI agent, and a third by the referee.
 * **Finite computations that belong to a proof:** Theorem C, Theorem E, Theorem F (c), and the examples in 7.4, 8 and 9.1. All other runs only test statements that are proved on paper. They do not replace the proofs.

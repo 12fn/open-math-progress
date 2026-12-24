@@ -1,6 +1,6 @@
 # When is the slot machine most likely to be good also the best one to play?
 
-> **Checking status (24 December 2026): AI-generated, read by one AI referee, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). One fresh AI referee (Claude) read every proof and wrote programs of its own. It found no false theorem, two gaps that were easy to close, and some wording to correct; this is done. A separate AI audit looked for prior work. There is no Lean proof. The page has not been re-checked on our other machine yet.
+> **Checking status (24 December 2026): AI-generated, read by two AI referees, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Two fresh AI referees (Claude), working separately, read every proof and wrote programs of their own. They found no false theorem. The first found two gaps that were easy to close. The second, on our other machine, found one statement that said slightly more than its proof (Theorem A, part 3, on ties) and some wording to correct. All of this is done. The short version of the checks also passed on that machine; the full version was not run there. A separate AI audit looked for prior work. There is no Lean proof.
 
 A row of slot machines stands in front of you. Each one is good or bad. You know how often a good and a bad machine wins, and you have some knowledge of which machines are good. For example: "one of these two is good, but hardly both". After every play you learn a little more.
 
@@ -51,7 +51,7 @@ E\,\phi(u+X^F)\ge E\,\phi(u+X^G)\qquad\text{for every }u.\qquad\text{(C)}
 
 This condition is due to Chen, Lin and Zhang. A *tilt* of $`W`$ multiplies $`W(K)`$ by a positive factor for each arm in $`K`$. The results of plays change $`W`$ by tilts.
 
-1. **Three arms, all weights positive: an exact answer.** The rule is best for all laws, all $`n`$ and all $`\phi`$ with (C) **if and only if** (M) holds. For "only if", the goals "at least $`k`$ wins" with win chances $`1/2`$ and $`1/3`$ are enough. "All weights positive" excludes the prior "exactly one good arm", which the [earlier page](../feldman-bandit-many-arms/) treats. So neither result contains the other. The condition (M) itself is known in another field, see [below](#who-proved-what). What we add is that it decides the bandit question. ([Theorem A](proof.md#1-set-up-and-results-for-one-play-at-a-time))
+1. **Three arms, all weights positive: an exact answer.** The rule is best for all laws, all $`n`$ and all $`\phi`$ with (C) **if and only if** (M) holds. For "only if", the goals "at least $`k`$ wins" with win chances $`1/2`$ and $`1/3`$ are enough. The number of plays needed can be large, and the loss can be tiny. For 153 of 954 priors in a test of the first referee, no failure appeared up to 17 plays; there only the proof says that one comes. "All weights positive" excludes the prior "exactly one good arm". For three arms, the "if" part also holds with zero weights (item 3), and it then contains the theorem of the [earlier page](../feldman-bandit-many-arms/). That theorem holds for any number of arms, and this one does not. The condition (M) itself is known in another field, see [below](#who-proved-what). What we add is that it decides the bandit question. ([Theorem A](proof.md#1-set-up-and-results-for-one-play-at-a-time))
 2. **The earlier condition is not necessary.** The earlier page assumes that the arms are independent, or independent and then reweighted by the number of good arms (condition (P)). For three arms and positive weights this means $`\alpha_1=\alpha_2=\alpha_3`$. Take weight 1 for all eight sets, except $`W(\{1,2\})=2`$. Then the products are 1, 1, 2. So (M) holds, (P) does not, and the rule is best.
 3. **Three arms, some weights 0.** (M) is still enough. If (M) fails, the rule fails for some tilt of $`W`$, already for two plays and the goal "one win". If the three weights of "exactly one good arm" are positive, the rule also fails from $`W`$ itself, for suitable $`n`$ and $`k`$. Without that we do not claim a failure from $`W`$ itself.
 4. **Four or more arms: a necessary condition only.** Let all weights be positive. If the rule is best at every tilt of $`W`$, then every three arms pass the test, whatever is known about the others. This is condition (HTP) in [Theorem B](proof.md#1-set-up-and-results-for-one-play-at-a-time). We do not know whether it is enough. Our searches found no failure. But the literature on such exchange conditions was not searched for this question.
@@ -59,7 +59,7 @@ This condition is due to Chen, Lin and Zhang. A *tilt* of $`W`$ multiplies $`W(K
    * *Four rounds can fail.* Three arms, exactly one of them bad: arm 1, 2, 3 with chance $`1/8`$, $`3/8`$, $`1/2`$. A good arm wins with chance $`5/6`$, a bad one with chance $`1/3`$. There are four rounds of two plays, and at least 3 wins of 8 are wanted. The likeliest pair, arms 1 and 2, reaches $`185671/186624=1114026/1119744`$ at best. Arms 1 and 3 reach $`1114033/1119744`$. ([Theorem C](proof.md#71-four-rounds-of-two-arms-the-rule-can-fail))
    * *Two rounds* of any sizes are fine, for any number of arms. ([Theorem D](proof.md#72-two-rounds-the-rule-is-optimal))
    * *Three rounds* of two plays with three arms are fine. This proof is computer-assisted. ([Theorem E](proof.md#73-three-rounds-of-two-of-three-arms-the-rule-is-optimal-computer-assisted))
-   * That such rules can fail with several arms per round was known. Wang and Chen gave an example with two rounds for channel sensing. It does not contradict our result on two rounds: there a *round* pays if at least one of its channels is good, and this is not a function of the total.
+   * That such rules can fail with several arms per round was known. Wang and Chen gave an example with two rounds for channel sensing. It does not contradict our result on two rounds. There a *round* pays if at least one of its channels is good, and this is not a function of the total. Also, their channels change between rounds, and our arms do not.
 6. **Win/lose arms in random order.** Each arm has its own win chance. There may be any number of possible chances, and the arms are exchangeable: their order carries no information. The rule plays an arm with the largest chance to win now. ([Theorem F](proof.md#8-more-than-two-kinds-of-arms))
    * The goals "at least one win" and "all plays win" are fine for every $`n`$. This is a short corollary of Muirhead's inequality of 1902, and we print it as such.
    * Up to three plays are fine for every $`k`$.
@@ -81,6 +81,7 @@ This condition is due to Chen, Lin and Zhang. A *tilt* of $`W`$ multiplies $`W(K
 
 ## Who proved what
 
+* **Feldman** (1962, two arms) and **Rodman** (1978, many arms): for the expected number of wins the rule was already known to be best in their settings. We read only the abstract of Rodman, and know Feldman only as described by others. So for this goal we make no claim that item 1 is new.
 * **Nouiehed and Ross** ([J. Appl. Probab. 55 (2018), 318–324](https://doi.org/10.1017/jpr.2018.19)) conjectured that the rule is best if one arm differs from the rest. The conjecture is true, and a proof is on the [earlier page](../feldman-bandit-many-arms/). We read only the abstract.
 * **Chen, Lin and Zhang** ([J. Appl. Probab. 61 (2024), 121–136](https://doi.org/10.1017/jpr.2023.24)): the condition (C), and two arms.
 * **Reijnierse, van Gellekom and Potters** (2002), described in [Murota's survey](https://arxiv.org/abs/2212.03598): the condition (M) as an object. In economics it is a part of the test for "gross substitutes".
@@ -92,7 +93,7 @@ We do not claim priority. What was read of each source, and what was not searche
 
 ## The limits
 
-* **The weakest step** of item 1 is the induction with twelve statements in [section 3 of proof.md](proof.md#3-three-arms-the-induction), above all the three called C1, C2 and Sp. In item 7 it is case 1 of the cross-comparison and the factor lemma, which are not in the earlier proof. Only one AI referee has read them.
+* **The weakest step** of item 1 is the induction with twelve statements in [section 3 of proof.md](proof.md#3-three-arms-the-induction), above all the three called C1, C2 and Sp. In item 7 it is case 1 of the cross-comparison and the factor lemma, which are not in the earlier proof. Two AI referees have read them, and no human.
 * **Three rounds of two plays** rest on a computer check with exact fractions. Two programs by the same AI agent do it, and the referee wrote a third.
 * **The examples** in items 5 to 7 are finite computations, each done by two programs. The first counterexample can be checked by hand.
 * **It is a model.** The two laws are known, and only the types of the arms are unknown. This page says nothing about real slot machines. It is not advice on clinical trials, gambling or experiments.
@@ -118,7 +119,7 @@ bash verify.sh full     # everything, about 6 minutes
 The programs
 
 * compute every number on this page with exact fractions, and draw the picture;
-* compare the rule with the best play for 1,500 random priors with (M), and for all 456 priors with weights 0, 1, 2 and (M), up to eight plays;
+* compare the rule with the best play for 1,500 random priors with (M), up to eight plays, and for all 456 priors with (M) whose six weights that matter are 0, 1 or 2, up to five plays;
 * test the twelve statements of the induction, the result on two rounds, the corollary of Muirhead's inequality and the result on stopping in random cases;
 * verify the 5,050 parts of the certificate for three rounds;
 * change statements or certificates on purpose, and require that they are rejected.
