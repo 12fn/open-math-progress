@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">The risk term h has one peak because the numbers c(k) rise and then fall</title>
+<desc id="d">Left: bars for the numbers c(0) to c(9) with l = 2, a = 2 and known variance: -1.19, 1.08, 1.73, 1.29, 0.68, 0.28 and then
+nearly zero. They rise up to k = 2 and then fall. Right: h as a function of lambda from 0 to 7 for l = 2, a = 2, with nu = 1, nu = 5 and
+known variance. Each curve starts below zero, rises to one peak near lambda = 2.2 to 3 and falls to zero.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.p{fill:#257de0}.q{fill:#c2570c}.g{fill:#1c7f5c}
+.lp{stroke:#257de0}.lq{stroke:#c2570c}.lg{stroke:#1c7f5c}.c{fill:none;stroke-width:2.5}.rule{stroke:#dcdcdc}.axis{stroke:#666;stroke-width:1.5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.p{fill:#4a9bf0}.q{fill:#ea7a2f}.g{fill:#3fb58a}
+.lp{stroke:#4a9bf0}.lq{stroke:#ea7a2f}.lg{stroke:#3fb58a}.rule{stroke:#383838}.axis{stroke:#a5a5a5}}
+</style>
+<rect class="bg" width="900" height="400"/>
+<text class="ink" x="40" y="32" font-size="16" font-weight="600">The numbers c(k): up, then down</text>
+<text class="sub" x="40" y="54">l = 2, a = 2, variance known</text>
+<text class="ink" x="470" y="32" font-size="16" font-weight="600">The curve h(λ): one peak</text>
+<text class="sub" x="470" y="54">l = 2, a = 2, three kinds of variance estimate</text>
+<path class="rule" d="M70 320H420"/>
+<text class="sub" x="62" y="325" text-anchor="end">−1</text>
+<path class="rule" d="M70 140H420"/>
+<text class="sub" x="62" y="145" text-anchor="end">1</text>
+<rect class="p" x="80" y="230.0" width="22" height="106.9"/>
+<text class="sub" x="91" y="372" text-anchor="middle">0</text>
+<text class="ink" x="91" y="355" text-anchor="middle" font-size="12">−1.19</text>
+<rect class="p" x="114" y="132.6" width="22" height="97.4"/>
+<text class="sub" x="125" y="372" text-anchor="middle">1</text>
+<text class="ink" x="125" y="126" text-anchor="middle" font-size="12">1.08</text>
+<rect class="p" x="148" y="74.4" width="22" height="155.6"/>
+<text class="sub" x="159" y="372" text-anchor="middle">2</text>
+<text class="ink" x="159" y="67" text-anchor="middle" font-size="12">1.73</text>
+<rect class="p" x="182" y="113.6" width="22" height="116.4"/>
+<text class="sub" x="193" y="372" text-anchor="middle">3</text>
+<text class="ink" x="193" y="107" text-anchor="middle" font-size="12">1.29</text>
+<rect class="p" x="216" y="169.1" width="22" height="60.9"/>
+<text class="sub" x="227" y="372" text-anchor="middle">4</text>
+<text class="ink" x="227" y="162" text-anchor="middle" font-size="12">0.68</text>
+<rect class="p" x="250" y="205.1" width="22" height="24.9"/>
+<text class="sub" x="261" y="372" text-anchor="middle">5</text>
+<text class="ink" x="261" y="198" text-anchor="middle" font-size="12">0.28</text>
+<rect class="p" x="284" y="221.6" width="22" height="8.4"/>
+<text class="sub" x="295" y="372" text-anchor="middle">6</text>
+<rect class="p" x="318" y="227.6" width="22" height="2.4"/>
+<text class="sub" x="329" y="372" text-anchor="middle">7</text>
+<rect class="p" x="352" y="229.4" width="22" height="1.0"/>
+<text class="sub" x="363" y="372" text-anchor="middle">8</text>
+<rect class="p" x="386" y="229.9" width="22" height="1.0"/>
+<text class="sub" x="397" y="372" text-anchor="middle">9</text>
+<path class="axis" d="M70 230H420"/>
+<text class="sub" x="62" y="235" text-anchor="end">0</text>
+<text class="sub" x="426" y="372">k</text>
+<path class="rule" d="M510 295H846"/>
+<text class="sub" x="502" y="300" text-anchor="end">−0.5</text>
+<path class="rule" d="M510 165H846"/>
+<text class="sub" x="502" y="170" text-anchor="end">0.5</text>
+<path class="rule" d="M510 100H846"/>
+<text class="sub" x="502" y="105" text-anchor="end">1</text>
+<path class="axis" d="M510 230H846"/>
+<text class="sub" x="502" y="235" text-anchor="end">0</text>
+<text class="sub" x="510" y="372" text-anchor="middle">0</text>
+<text class="sub" x="558" y="372" text-anchor="middle">1</text>
+<text class="sub" x="606" y="372" text-anchor="middle">2</text>
+<text class="sub" x="654" y="372" text-anchor="middle">3</text>
+<text class="sub" x="702" y="372" text-anchor="middle">4</text>
+<text class="sub" x="750" y="372" text-anchor="middle">5</text>
+<text class="sub" x="798" y="372" text-anchor="middle">6</text>
+<text class="sub" x="846" y="372" text-anchor="middle">7</text>
+<text class="sub" x="860" y="372">λ</text>
+<path class="c lp" d="M510.0 307.2L512.4 307.0L514.8 306.5L517.2 305.6L519.6 304.3L522.0 302.7L524.4 300.7L526.8 298.4L529.2 295.7L531.6 292.8L534.0 289.6L536.4 286.1L538.8 282.3L541.2 278.3L543.6 274.1L546.0 269.7L548.4 265.2L550.8 260.5L553.2 255.7L555.6 250.8L558.0 245.8L560.4 240.8L562.8 235.8L565.2 230.9L567.6 225.9L570.0 221.1L572.4 216.3L574.8 211.7L577.2 207.2L579.6 202.9L582.0 198.7L584.4 194.8L586.8 191.1L589.2 187.7L591.6 184.5L594.0 181.5L596.4 178.9L598.8 176.5L601.2 174.4L603.6 172.6L606.0 171.1L608.4 169.9L610.8 169.0L613.2 168.3L615.6 167.9L618.0 167.8L620.4 168.0L622.8 168.3L625.2 168.9L627.6 169.8L630.0 170.8L632.4 172.0L634.8 173.4L637.2 174.9L639.6 176.5L642.0 178.3L644.4 180.1L646.8 182.0L649.2 184.0L651.6 186.1L654.0 188.1L656.4 190.2L658.8 192.3L661.2 194.4L663.6 196.5L666.0 198.5L668.4 200.5L670.8 202.4L673.2 204.3L675.6 206.1L678.0 207.8L680.4 209.5L682.8 211.1L685.2 212.6L687.6 214.0L690.0 215.4L692.4 216.7L694.8 217.9L697.2 219.0L699.6 220.0L702.0 221.0L704.4 221.9L706.8 222.7L709.2 223.5L711.6 224.2L714.0 224.8L716.4 225.4L718.8 225.9L721.2 226.4L723.6 226.8L726.0 227.2L728.4 227.5L730.8 227.8L733.2 228.1L735.6 228.3L738.0 228.6L740.4 228.7L742.8 228.9L745.2 229.1L747.6 229.2L750.0 229.3L752.4 229.4L754.8 229.5L757.2 229.6L759.6 229.6L762.0 229.7L764.4 229.7L766.8 229.8L769.2 229.8L771.6 229.8L774.0 229.9L776.4 229.9L778.8 229.9L781.2 229.9L783.6 229.9L786.0 229.9L788.4 230.0L790.8 230.0L793.2 230.0L795.6 230.0L798.0 230.0L800.4 230.0L802.8 230.0L805.2 230.0L807.6 230.0L810.0 230.0L812.4 230.0L814.8 230.0L817.2 230.0L819.6 230.0L822.0 230.0L824.4 230.0L826.8 230.0L829.2 230.0L831.6 230.0L834.0 230.0L836.4 230.0L838.8 230.0L841.2 230.0L843.6 230.0L846.0 230.0"/>
+<circle class="p" cx="618.0" cy="167.8" r="5"/>
+<path class="c lp" d="M690 78h26"/>
+<text class="ink" x="724" y="83">variance known</text>
+<path class="c lg" d="M510.0 296.9L512.4 296.7L514.8 296.3L517.2 295.5L519.6 294.5L522.0 293.2L524.4 291.6L526.8 289.7L529.2 287.6L531.6 285.3L534.0 282.6L536.4 279.8L538.8 276.7L541.2 273.5L543.6 270.1L546.0 266.5L548.4 262.7L550.8 258.8L553.2 254.8L555.6 250.8L558.0 246.6L560.4 242.4L562.8 238.1L565.2 233.9L567.6 229.6L570.0 225.3L572.4 221.1L574.8 217.0L577.2 212.9L579.6 208.9L582.0 205.1L584.4 201.3L586.8 197.7L589.2 194.3L591.6 191.0L594.0 187.9L596.4 184.9L598.8 182.2L601.2 179.7L603.6 177.3L606.0 175.2L608.4 173.3L610.8 171.6L613.2 170.2L615.6 168.9L618.0 167.9L620.4 167.1L622.8 166.5L625.2 166.1L627.6 165.9L630.0 165.9L632.4 166.0L634.8 166.4L637.2 166.9L639.6 167.6L642.0 168.4L644.4 169.4L646.8 170.5L649.2 171.7L651.6 173.1L654.0 174.5L656.4 176.0L658.8 177.6L661.2 179.2L663.6 180.9L666.0 182.6L668.4 184.4L670.8 186.2L673.2 188.0L675.6 189.8L678.0 191.6L680.4 193.4L682.8 195.2L685.2 197.0L687.6 198.7L690.0 200.4L692.4 202.0L694.8 203.6L697.2 205.2L699.6 206.7L702.0 208.2L704.4 209.6L706.8 210.9L709.2 212.2L711.6 213.5L714.0 214.6L716.4 215.7L718.8 216.8L721.2 217.8L723.6 218.7L726.0 219.6L728.4 220.5L730.8 221.3L733.2 222.0L735.6 222.7L738.0 223.3L740.4 223.9L742.8 224.4L745.2 225.0L747.6 225.4L750.0 225.9L752.4 226.3L754.8 226.6L757.2 227.0L759.6 227.3L762.0 227.5L764.4 227.8L766.8 228.0L769.2 228.2L771.6 228.4L774.0 228.6L776.4 228.8L778.8 228.9L781.2 229.0L783.6 229.1L786.0 229.2L788.4 229.3L790.8 229.4L793.2 229.5L795.6 229.5L798.0 229.6L800.4 229.6L802.8 229.7L805.2 229.7L807.6 229.8L810.0 229.8L812.4 229.8L814.8 229.8L817.2 229.9L819.6 229.9L822.0 229.9L824.4 229.9L826.8 229.9L829.2 229.9L831.6 229.9L834.0 230.0L836.4 230.0L838.8 230.0L841.2 230.0L843.6 230.0L846.0 230.0"/>
+<circle class="g" cx="630.0" cy="165.9" r="5"/>
+<path class="c lg" d="M690 100h26"/>
+<text class="ink" x="724" y="105">ν = 5</text>
+<path class="c lq" d="M510.0 278.6L512.4 278.5L514.8 278.2L517.2 277.7L519.6 277.1L522.0 276.2L524.4 275.2L526.8 274.0L529.2 272.6L531.6 271.1L534.0 269.4L536.4 267.5L538.8 265.5L541.2 263.3L543.6 261.1L546.0 258.7L548.4 256.2L550.8 253.5L553.2 250.8L555.6 248.0L558.0 245.2L560.4 242.2L562.8 239.2L565.2 236.2L567.6 233.2L570.0 230.1L572.4 227.0L574.8 223.9L577.2 220.8L579.6 217.7L582.0 214.6L584.4 211.6L586.8 208.6L589.2 205.7L591.6 202.8L594.0 200.0L596.4 197.3L598.8 194.6L601.2 192.0L603.6 189.5L606.0 187.1L608.4 184.8L610.8 182.6L613.2 180.5L615.6 178.5L618.0 176.6L620.4 174.8L622.8 173.2L625.2 171.6L627.6 170.2L630.0 168.9L632.4 167.7L634.8 166.6L637.2 165.6L639.6 164.7L642.0 164.0L644.4 163.4L646.8 162.8L649.2 162.4L651.6 162.1L654.0 161.9L656.4 161.8L658.8 161.8L661.2 161.8L663.6 162.0L666.0 162.3L668.4 162.6L670.8 163.0L673.2 163.5L675.6 164.1L678.0 164.7L680.4 165.4L682.8 166.2L685.2 167.0L687.6 167.8L690.0 168.7L692.4 169.7L694.8 170.7L697.2 171.8L699.6 172.8L702.0 173.9L704.4 175.1L706.8 176.2L709.2 177.4L711.6 178.6L714.0 179.8L716.4 181.0L718.8 182.3L721.2 183.5L723.6 184.8L726.0 186.0L728.4 187.3L730.8 188.5L733.2 189.7L735.6 191.0L738.0 192.2L740.4 193.4L742.8 194.6L745.2 195.8L747.6 196.9L750.0 198.1L752.4 199.2L754.8 200.3L757.2 201.4L759.6 202.5L762.0 203.6L764.4 204.6L766.8 205.6L769.2 206.6L771.6 207.5L774.0 208.4L776.4 209.4L778.8 210.2L781.2 211.1L783.6 211.9L786.0 212.7L788.4 213.5L790.8 214.3L793.2 215.0L795.6 215.7L798.0 216.4L800.4 217.0L802.8 217.7L805.2 218.3L807.6 218.9L810.0 219.4L812.4 220.0L814.8 220.5L817.2 221.0L819.6 221.5L822.0 221.9L824.4 222.3L826.8 222.8L829.2 223.2L831.6 223.5L834.0 223.9L836.4 224.3L838.8 224.6L841.2 224.9L843.6 225.2L846.0 225.5"/>
+<circle class="q" cx="658.8" cy="161.8" r="5"/>
+<path class="c lq" d="M690 122h26"/>
+<text class="ink" x="724" y="127">ν = 1</text>
+</svg>

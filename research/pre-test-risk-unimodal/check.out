@@ -1,0 +1,17 @@
+1. 346 choices of (l, nu, a), 1 <= nu <= 60 and nu infinite: the differences c(k+1) - c(k) change sign exactly once, from + to -
+   (in 2 of them one difference is zero)
+2. formula h = sum p_k c_k / l against the definition by numerical integration, 64 values: largest difference below 0.000001
+3. Table 3 of the paper (minimax regret), computed again: l, nu, a, h*
+    1   15 1.887 0.607   printed 1.887 0.607
+    1  inf 1.875 0.599   printed 1.875 0.599
+    2   60 1.897 0.442   printed 1.897 0.442
+   10   60 1.773 0.158   printed 1.773 0.158
+    5  inf 1.813 0.248   printed 1.813 0.248
+   10   15 1.881 0.203   printed 1.881 0.203
+   25  inf 1.610 0.049   printed 1.610 0.049
+4. example l = 2, known variance, a = 2: c(0), ..., c(5) = -1.188 1.083 1.729 1.293 0.677 0.277
+   h(0) = -0.594, peak 0.478 at lambda = 2.247
+   80 curves h on a grid of 91 points: each rises and then falls
+5. V with only two values, l a V = 4 or 100 with probability 0.98 and 0.02, l = 1: h at 0, 2.4, 4.4, 8.8, 14 = -0.744 1.558 0.462 1.358 0.000
+   4 planted errors are caught
+ALL TESTS PASS
