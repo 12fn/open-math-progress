@@ -1,0 +1,30 @@
+# Prior work and credit
+
+An AI audit looked for prior work on 24 December 2026. No cited work was read from beginning to end. Each entry says in brackets how much was read. "Not found" below means: not found in that search.
+
+## In short
+
+* **"At most $`n-1`$ falls" for a common pace:** a short consequence of a published rule. The number $`n-1`$ (as $`k-1`$ for $`k`$ groups) is reported as a proposal of the source paper. We did not find a printed proof for this question.
+* **Not found elsewhere:** the examples that reach the bound for every $`n`$, the wider class of baselines in Theorem B, and everything about different paces: at most 4 turns for two groups, and $`4(n-1)`$ turns for $`n`$ groups.
+* **Conditions for no fall:** easy observations. We did not find the closed form for two Gompertz groups or the two constants of Section 4.2. The Weibull case of Section 4.1 may be covered by Jiang and Murthy (1998). A threshold on the mixing share is a known idea (Block, Langberg and Savits, 2012).
+* **We have not read the source paper**, so we do not compare our results with it.
+
+## Credit
+
+1. The ratio rule we use is not new. Z.-X. Mao and J.-F. Tian proved it for power series with any number of changes of direction (Appl. Anal. Discrete Math., 2026, [doi:10.2298/AADM250601011M](https://doi.org/10.2298/AADM250601011M); [arXiv:2404.18168](https://arxiv.org/abs/2404.18168)), and the version for general measures follows from theirs by a limit. *[Preprint: rule 2.6 and its proof read. Journal version: abstract only.]*
+2. The step for ratios of integrals goes back to I. Pinelis's l'Hospital-type rules for monotonicity and oscillation (JIPAM, 2001 and [2006](https://pages.mtu.edu/~ipinelis/lhosp/borwein.pdf)), and our proof uses the same auxiliary function. *[2006: relevant passages read. 2001: abstract only.]*
+3. M. K. Kwong gave rules of this kind without differentiability ([arXiv:1502.07805](https://arxiv.org/abs/1502.07805)). *[Abstract only.]*
+4. The question of how often the death rate of a mixed Gompertz population can turn was raised by C. R. Heathcote, B. D. Puza and S. P. Roberts, "The use of aggregate data to estimate Gompertz-type old-age mortality in heterogeneous populations" (Aust. N. Z. J. Stat. 51, 2009, 481-497, [doi:10.1111/j.1467-842X.2009.00559.x](https://doi.org/10.1111/j.1467-842X.2009.00559.x)), who called the general problem open. *[Abstract only.]*
+5. According to E. Wrigley-Field, "Mortality deceleration and mortality selection: three unexpected implications of a simple model" (Demography 51, 2014, 51-71, [doi:10.1007/s13524-013-0256-7](https://doi.org/10.1007/s13524-013-0256-7)), they proposed that $`k`$ groups give at most $`k-1`$ intervals of deceleration; we have not been able to read their paper. "Deceleration" may mean something else there than a falling rate. *[Wrigley-Field: only passages quoted in an earlier audit of ours.]*
+6. For two groups, Wrigley-Field credits the rise-fall-rise pattern to J. W. Vaupel and A. I. Yashin (Amer. Statist. 39, 1985, 176-185, [doi:10.1080/00031305.1985.10479424](https://doi.org/10.1080/00031305.1985.10479424)). *[Vaupel-Yashin: not read; second-hand.]*
+7. J. Gurland and J. Sethuraman (Technometrics 36, 1994, [doi:10.1080/00401706.1994.10485848](https://doi.org/10.1080/00401706.1994.10485848); J. Amer. Statist. Assoc. 90, 1995, [doi:10.1080/01621459.1995.10476647](https://doi.org/10.1080/01621459.1995.10476647)) showed that pooling groups with rapidly increasing failure rates can produce a decreasing one. *[Abstracts only.]*
+8. R. Jiang and D. N. P. Murthy (Appl. Stochastic Models Data Anal. 14, 1998, 47-65, [doi:10.1002/(SICI)1099-0747(199803)14:1&lt;47::AID-ASM306&gt;3.0.CO;2-E](https://doi.org/10.1002/%28SICI%291099-0747%28199803%2914%3A1%3C47%3A%3AAID-ASM306%3E3.0.CO%3B2-E)) classified the failure-rate shapes of two mixed Weibull laws, and E. T. Wondmagegnehu (Naval Res. Logist. 51, 2004, [doi:10.1002/nav.20009](https://doi.org/10.1002/nav.20009)) studied two Weibull laws with increasing failure rates. *[Abstracts only.]*
+9. H. W. Block, T. H. Savits and E. T. Wondmagegnehu (J. Appl. Probab. 40, 2003, [doi:10.1239/jap/1053003558](https://doi.org/10.1239/jap/1053003558)) treated two linear failure rates, and Block, N. A. Langberg and Savits (Probab. Engrg. Inform. Sci. 26, 2012, [doi:10.1017/S0269964812000204](https://doi.org/10.1017/S0269964812000204)) all mixtures of an exponential and a gamma law, including a threshold on the mixing share. *[2003: abstract only. 2012: main text read in part, not the appendix.]*
+10. T. H. Savits (J. Appl. Probab. 40, 2003, [doi:10.1017/S0021900200019434](https://doi.org/10.1017/S0021900200019434)) studied failure-rate-type functions with more than one change of monotonicity. *[Abstract only.]*
+11. The formula for the slope of a mixed failure rate is standard; see M. S. Finkelstein (MPIDR Working Paper 2009-031, [doi:10.4054/MPIDR-WP-2009-031](https://doi.org/10.4054/MPIDR-WP-2009-031)), who credits J. Navarro and P. J. Hernandez (Probab. Engrg. Inform. Sci. 18, 2004, [doi:10.1017/S0269964804184076](https://doi.org/10.1017/S0269964804184076)). *[Finkelstein: section 2 read. Navarro-Hernandez: not read.]*
+
+## Not opened, not searched
+
+* **Not opened, and most likely to matter:** the text of Heathcote, Puza and Roberts (2009) and of Jiang and Murthy (1998); M. Franco, J. M. Vivo and N. Balakrishnan (2011, [doi:10.1016/j.jspi.2011.02.012](https://doi.org/10.1016/j.jspi.2011.02.012)), on Weibull components with a common shape, the likeliest place for a count with $`n`$ groups; Franco, Balakrishnan, D. Kundu and Vivo (2014, [doi:10.1007/s11749-014-0362-x](https://doi.org/10.1007/s11749-014-0362-x)).
+* **Not followed up:** most works that cite Jiang and Murthy, Wondmagegnehu, Savits or Franco and co-authors; the works that cite Wrigley-Field, Vaupel and Yashin, or Gurland and Sethuraman.
+* **Not searched:** Semantic Scholar, MathOverflow, GitHub, and the authors' home pages (except one). Searches in OpenAlex and Crossref ended early, because the services limited the number of queries. There was no separate search for the constants of Section 4.2.
