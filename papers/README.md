@@ -15,6 +15,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [Grasshoppers on the corners of an icosahedron](grasshoppers-icosahedron/) (**Lean**)
 - [Which pairs of points have these distances?](pairs-from-summed-distances/)
 - [When does an extra junction help to move masses between three points?](lipschitz-free-p-spaces-three-points/)
+- [How long is a piece of a closed geodesic on a doubled polygon the shortest way?](doubled-polygon-geodesics/)
 
 ## Points, masses and charges in balance
 
@@ -72,6 +73,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [Take terms out of 1 − x + x²/2 − x³/6 + …, and divide 1 by the rest](thinned-exponential-reciprocals/)
 - [Do these sequences settle down? Nine conjectures on rational recurrences](rational-recurrences-finite-limits/) (**Lean**)
 - [Does it always settle down? Stable equilibria and eight-cycles](stable-equilibria-and-eight-cycles/)
+- [The Hornich–Hlawka inequality for functions of the norm](hlawka-functions-of-the-norm/) (**Lean**)
 
 ## Applied models
 

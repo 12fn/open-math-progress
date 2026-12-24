@@ -1,0 +1,58 @@
+% written by figure/figure.py
+\definecolor{c1f5fa8}{HTML}{1F5FA8}
+\definecolor{cb5361c}{HTML}{B5361C}
+\definecolor{cf3dfa6}{HTML}{F3DFA6}
+\definecolor{c000000}{HTML}{000000}
+\definecolor{cffffff}{HTML}{FFFFFF}
+\begin{tikzpicture}[x=0.0195cm,y=-0.0195cm]
+\path[fill=cffffff] (97.1,321.8) -- (282.9,321.8) -- (340.3,145.2) -- (190.0,36.0) -- (39.7,145.2) -- cycle;
+\path[draw=cf3dfa6,line width=4.62pt,line join=round] (265.1,90.6) -- (190.0,90.6);
+\path[draw=cf3dfa6,line width=4.62pt,line join=round] (114.9,90.6) -- (190.0,90.6);
+\path[draw=cf3dfa6,line width=4.62pt,line join=round] (190.0,90.6) -- (114.9,90.6);
+\path[draw=cf3dfa6,line width=4.62pt,line join=round] (190.0,90.6) -- (265.1,90.6);
+\path[draw=c000000,line width=0.92pt,line join=round] (97.1,321.8) -- (282.9,321.8) -- (340.3,145.2) -- (190.0,36.0) -- (39.7,145.2) -- cycle;
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (190.0,87.6) -- (114.9,87.6);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (117.7,91.5) -- (71.3,234.4);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (66.7,235.9) -- (188.2,324.3);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (188.2,319.4) -- (309.8,231.1);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (314.4,232.6) -- (268.0,89.7);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (265.1,93.6) -- (114.9,93.6);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (112.0,89.7) -- (65.6,232.6);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (70.2,231.1) -- (191.8,319.4);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (191.8,324.3) -- (313.3,235.9);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (308.7,234.4) -- (262.3,91.5);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (265.1,87.6) -- (190.0,87.6);
+\fill (190.0,36.0) circle[radius=4.5];
+\node[font=\small,inner sep=0pt] at (190.0,19.0) {$V$};
+\fill (265.1,90.6) circle[radius=4.5];
+\node[font=\small,inner sep=0pt] at (283.1,82.6) {$A$};
+\fill (114.9,90.6) circle[radius=4.5];
+\node[font=\small,inner sep=0pt] at (96.9,82.6) {$B$};
+\node[font=\small,inner sep=0pt] at (190.0,354.0) {over-under curve: 10 segments,};
+\node[font=\small,inner sep=0pt] at (190.0,378.0) {every piece of length $L/10$ is shortest};
+\path[fill=cffffff] (720.3,145.2) -- (570.0,36.0) -- (419.7,145.2) -- (477.1,321.8) -- (662.9,321.8) -- cycle;
+\path[draw=cf3dfa6,line width=4.62pt,line join=round] (543.7,61.7) -- (545.0,54.2);
+\path[draw=cf3dfa6,line width=4.62pt,line join=round] (596.3,61.7) -- (595.0,54.2);
+\path[draw=cf3dfa6,line width=4.62pt,line join=round] (545.0,54.2) -- (596.3,61.7);
+\path[draw=cf3dfa6,line width=4.62pt,line join=round] (595.0,54.2) -- (543.7,61.7);
+\path[draw=c000000,line width=0.92pt,line join=round] (720.3,145.2) -- (570.0,36.0) -- (419.7,145.2) -- (477.1,321.8) -- (662.9,321.8) -- cycle;
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (593.1,181.7) -- (463.3,113.5);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (463.3,113.5) -- (499.1,321.8);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (499.1,321.8) -- (545.0,54.2);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (545.0,54.2) -- (607.6,63.3);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (607.6,63.3) -- (691.6,233.5);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (691.6,233.5) -- (523.6,321.8);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (523.6,321.8) -- (467.6,292.4);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (467.6,292.4) -- (587.7,48.9);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (587.7,48.9) -- (436.4,196.4);
+\path[draw=cb5361c,line width=1.01pt,line join=round,dash pattern=on 3.2pt off 2.3pt] (436.4,196.4) -- (691.6,233.5);
+\path[draw=c1f5fa8,line width=1.01pt,line join=round] (691.6,233.5) -- (593.1,181.7);
+\fill (570.0,36.0) circle[radius=4.5];
+\node[font=\small,inner sep=0pt] at (570.0,19.0) {$V$};
+\fill (543.7,61.7) circle[radius=4.5];
+\node[font=\small,inner sep=0pt] at (525.7,53.7) {$A$};
+\fill (596.3,61.7) circle[radius=4.5];
+\node[font=\small,inner sep=0pt] at (614.3,53.7) {$B$};
+\node[font=\small,inner sep=0pt] at (570.0,354.0) {a longer closed geodesic: 10 segments,};
+\node[font=\small,inner sep=0pt] at (570.0,378.0) {here one has to go down to $L/34$};
+\end{tikzpicture}

@@ -1,0 +1,73 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Adelstein and Fong (2019) and Adelstein, Azvolinsky, Hinman and Schlesinger (2021) for the question and the upper bound, and Veech (1989, 1992) for the double n-gon."
+title: "The minimizing index of doubled regular polygons with an odd number of sides"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. A closed geodesic of length L is a 1/k-geodesic if it is a shortest path on all
+  subintervals of length L/k. For the doubled regular n-gon with n odd the least possible k is 2q, where q is the least prime
+  factor of n. The upper bound is due to Adelstein, Azvolinsky, Hinman and Schlesinger (2021), who left open whether it is sharp for
+  odd n. For odd primes n this is Conjecture 3.2 of Adelstein and Fong (2019). The proof uses the double n-gon of Veech and an
+  invariant modulo n that is due to Veech.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/doubled-polygon-geodesics"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/doubled-polygon-geodesics"
+license: Apache-2.0
+keywords:
+  - closed geodesics
+  - doubled polygons
+  - minimizing index
+  - regular polygons
+  - translation surfaces
+references:
+  - type: article
+    authors:
+      - family-names: Adelstein
+        given-names: "Ian M."
+      - family-names: Fong
+        given-names: "Adam Y. W."
+    title: "Closed geodesics on doubled polygons"
+    journal: "Involve"
+    volume: 12
+    year: 2019
+    start: 1219
+    end: 1227
+    doi: "10.2140/involve.2019.12.1219"
+  - type: article
+    authors:
+      - family-names: Adelstein
+        given-names: "Ian M."
+      - family-names: Azvolinsky
+        given-names: Arthur
+      - family-names: Hinman
+        given-names: Joshua
+      - family-names: Schlesinger
+        given-names: Alexander
+    title: "Minimizing closed geodesics on polygons and disks"
+    journal: "Involve"
+    volume: 14
+    year: 2021
+    start: 11
+    end: 52
+    url: "https://arxiv.org/abs/1909.09274"
+  - type: article
+    authors:
+      - family-names: Veech
+        given-names: "William A."
+    title: "The billiard in a regular polygon"
+    journal: "Geometric and Functional Analysis"
+    volume: 2
+    year: 1992
+    start: 341
+    end: 379
+    doi: "10.1007/BF01896876"
+  - type: article
+    authors:
+      - family-names: Ferudun
+        given-names: Alper
+    title: "On seven conjectures of Fuchs on billiard trajectories in regular polygons and geodesics on the regular dodecahedron"
+    journal: "Zenodo"
+    year: 2026
+    doi: "10.5281/zenodo.23267641"

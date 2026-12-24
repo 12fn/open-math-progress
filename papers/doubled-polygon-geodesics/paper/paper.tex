@@ -1,0 +1,257 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\minind}{\mathrm{minind}}
+
+\title[The minimizing index of doubled regular polygons]{The minimizing index of doubled regular polygons with an odd number of sides}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/doubled-polygon-geodesics}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Glue two copies of a regular $n$-gon along their boundaries. A closed geodesic of length $L$ on this surface $X_n$ is a $1/k$-geodesic if it is a shortest path on every subinterval of length $L/k$. The least $k$ that occurs is the minimizing index of $X_n$. I.~M.~Adelstein and A.~Y.~W.~Fong conjectured that it is $2p$ if $n=p$ is an odd prime. I.~M.~Adelstein, A.~Azvolinsky, J.~Hinman and A.~Schlesinger proved that it is at most $2q$ for every $n$, where $q$ is the least prime factor of $n$, and left open whether this is sharp for odd $n$. We show that it is: the minimizing index is $2q$ for every odd $n\ge3$. For $n\ge5$ only the curves of these authors attain it. The proof compares each closed geodesic with a vertex near it. This gives a lower bound for $k$ in terms of a cylinder on the double $n$-gon, a translation surface that was studied by W.~A.~Veech. The bound is then evaluated with a descent for the directions of the cylinders and with an invariant modulo $n$ that is due to Veech.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+Let $n\ge3$ and let $X_n$ be the \emph{doubled regular $n$-gon}: two copies of a regular $n$-gon $P$, the top face and the bottom face, glued along their common boundary. It is a sphere, flat except at the $n$ vertices. A closed geodesic is a closed curve that is locally a shortest path. It is not constant here. It contains no vertex, because the total angle at a vertex is less than $2\pi$ \cite[Lemma 2.1]{AF}. At an edge it passes to the other face, like a billiard path. C.~Sormani \cite{So} calls a closed geodesic $\gamma$ of length $L$ a \emph{$1/k$-geodesic} if it is a shortest path on all subintervals of length $L/k$. The \emph{minimizing index} $\minind(X)$ is the least integer $k$ such that $X$ has a $1/k$-geodesic.
+
+For even $n$ we have $\minind(X_n)=2$ \cite[Proposition 2.2]{AF}, quoted there from \cite{Ad}. For odd $n$ there is the \emph{over-under curve} through the midpoints of adjacent edges (Figure~\ref{fig}, left). It has $2n$ segments and is a $1/2n$-geodesic \cite[Theorem 2.4]{AF}. Adelstein and Fong write \cite[Section 3]{AF}:
+\begin{quote}
+``\textbf{Conjecture 3.2.} \emph{If $p$ is an odd prime, then $\minind(X_p)=2p$.}''
+\end{quote}
+They include a proof for $p=3$, which they credit to the authors of \cite{AAHS} and to a referee. In the sequel \cite{AAHS} we read:
+\begin{quote}
+``\textbf{Corollary 1.2.} \emph{For all $n$, $\minind(X_n)\le 2d$, where $d$ is the smallest prime divisor of $n$.} This corollary gives an upper bound on the minimizing index of the doubled regular $n$-gon, which is conjectured to be tight for odd $n$. Whether this bound is tight remains an open problem, but we are able to provide the following limiting lower bound: \textbf{Theorem 1.3.} \emph{For $p$ prime, as $p\to\infty$, the minimizing index of $X_p$ tends towards infinity.}''
+\end{quote}
+
+\begin{theorem}\label{main}
+Let $n\ge3$ be odd and let $q$ be the least prime factor of $n$. Then $\minind(X_n)=2q$.
+\end{theorem}
+The upper bound is Corollary~1.2 of \cite{AAHS}. We give a short proof of it in Section~\ref{sec:upper}. The lower bound contains Conjecture~3.2 and Theorem~1.3, and for odd $n$ also \cite[Theorem 4.16]{AAHS}, the form of Theorem~1.3 for composite $n$. The proof also shows where equality holds.
+\begin{theorem}\label{equal}
+Let $n\ge5$ be odd. A closed geodesic on $X_n$ is a $1/2q$-geodesic if and only if it meets the edges only in their midpoints and has $2q$ segments. As a figure in $P$ it is a regular $q$-gon or a regular star with $q$ points, with vertices at midpoints of edges.
+\end{theorem}
+That these curves have index $2q$ is \cite[Lemma 3.3]{AAHS}. For $n=3$ there is another one: the curve with four segments in \cite[Figure 7]{AF} has index $6$.
+
+\begin{figure}[ht]
+\centering\input{../figure/image.tikz}
+\caption{Two closed geodesics on the doubled pentagon. Solid: top face, dashed: bottom face (on the left the two faces are drawn slightly apart). Lemma~\ref{vertex} in both cases: near the vertex $V$ there are two paths of the same length from $A$ to $B$ (shaded), one on the geodesic and one that arises from it by exchanging the faces and reflecting. So the geodesic is not a shortest path beyond $A$ or~$B$.}\label{fig}
+\end{figure}
+
+\emph{The idea.} Every closed geodesic lies in a strip of parallel closed geodesics. On the boundary of the strip there is a vertex $V$, and there the total angle is small. A piece of the geodesic that cuts this corner too widely has a competitor of the same length on the other side of $V$. This bounds $k$ from below by $L/(h\cot\frac\pi n)$, where $h$ is the height of the strip (Lemma~\ref{vertex}). The rest is a computation of all pairs $(L,h)$. The strips of $X_n$ correspond to the cylinders on the \emph{double $n$-gon}, a translation surface with many affine symmetries. In the end $k\ge2c\abs v^2$, where $\abs v\ge1$ is a stretching factor and $c$ says how often the geodesic winds around its cylinder. If $c>1$, then $c\ge q$. If $c=1$, then an integer $F$ that belongs to the direction is divisible by a divisor $n'>1$ of $n$, and we show $\abs v^2\ge q$, for $n\ge7$ by the estimate $\abs v^2>F$.
+
+\emph{Notation.} From now on $n$ is odd, $\theta=\pi/n$, and $P$ has its centre at $0$ and circumradius $1$. Then the edges have length $2\sin\theta$, the inradius is $\cos\theta$, and the angle at a vertex is $\pi-2\theta$. The edges are numbered by $e\in\Z/n$ so that the outward normal of edge $e$ has the angle $-\frac\pi2+2e\theta$. Edge $0$ is horizontal, at the bottom.
+
+\section{A vertex near the geodesic}\label{sec:vertex}
+Let $\gamma\colon\R\to X_n$ be a closed geodesic, parametrized by arc length, with period $L$. Then the map $s\mapsto\gamma(s)$ extends to a local isometry from a strip $\R\times(-a,b)$ to $X_n$ without the vertices, $\gamma(s)$ being the image of $(s,0)$. We take $a,b>0$ as large as possible, and call $h=a+b$ the \emph{height} of the strip. As $\gamma$ closes up smoothly and $X_n$ is orientable, the extended map also has the period $L$ in $s$. We have $h\le2$. Otherwise a disc of radius greater than $1$ is mapped to $X_n$ by a local isometry and without meeting a vertex. But every point of $P$ has a distance at most $1$ from some vertex, and the straight segment to this vertex lifts to the disc. So $a$ and $b$ are finite. The map extends continuously to the two boundary lines, and each of them contains a point that is mapped to a vertex. Otherwise, by periodicity, the strip could be made wider. Let $d=\min(a,b)$ be the distance to the nearer boundary line, so $d\le h/2\le1$.
+
+\begin{lemma}\label{vertex}
+If $\gamma$ is a shortest path on all subintervals of length $L/k$, then
+\[
+k\ \ge\ \frac L{2d\cot\theta}\ \ge\ \frac L{h\cot\theta}.
+\]
+\end{lemma}
+\begin{proof}
+We may assume that $d=b$ and that $(0,d)$ is mapped to a vertex $V$. Put $m=d\cot\theta$. The triangle with the corners $(0,d)$ and $(\pm m,0)$ has at its apex the angle $2\arctan(m/d)=\pi-2\theta$. Except for the apex it lies in the open strip. So there are segments of equal length from $V$ to $A=\gamma(-m)$ and to $B=\gamma(m)$, and at $V$ they enclose the angle $\pi-2\theta$.
+
+Let $r$ be the isometry of $X_n$ that exchanges the two faces and reflects $P$ in its axis through $V$. It preserves the orientation and fixes $V$, and $r^2=1$. The total angle at $V$ is $2(\pi-2\theta)$. So $r$ turns the directions at $V$ by half of it, $\pi-2\theta$, and exchanges the two segments. Hence $r(A)=B$ and $r(B)=A$. The path $\sigma(s)=r(\gamma(-s))$, $-m\le s\le m$, also goes from $A$ to $B$ and has the length $2m$.
+
+We claim $\sigma\ne\gamma$ on $[-m,m]$. Otherwise $r$ fixes $\gamma(0)$. But the fixed points of $r$ are $V$ and the midpoint $M$ of the edge opposite to $V$. Now $\gamma(0)\ne V$, and the distance of $\gamma(0)$ to $V$ is at most $d\le1$. The distance of $M$ to $V$ is $1+\cos\theta>1$, as the map $X_n\to P$ that forgets the face does not increase lengths.
+
+Suppose $L/k>2m$. Then there is an interval of length $L/k$ with $-m$ as left end that contains $m$ in its interior. On it $\gamma$ is a shortest path. Replace $\gamma$ on $[-m,m]$ by $\sigma$. The new path has the same length and the same ends, so it is a shortest path too, and hence a geodesic. It coincides with $\gamma$ after $m$. A geodesic without vertices is determined by any part of it, so $\sigma=\gamma$, a contradiction. So $L/k\le2m=2d\cot\theta\le h\cot\theta$.
+\end{proof}
+On the left of Figure~\ref{fig} the arc from $A$ to $B$ is one segment of the curve, and $\sigma$ is the same segment on the other face. For special curves this argument is in \cite{AF} and \cite{AAHS}, see Section~\ref{sec:status}.
+
+\section{The double $n$-gon}\label{sec:double}
+Let $-P$ be the image of $P$ under $x\mapsto-x$, and let edge $e$ of $-P$ be the image of edge $e$ of $P$. Glue, for each $e$, edge $e$ of $P$ to edge $e$ of $-P$ by a translation. The result is the \emph{double $n$-gon} $Y$. All its transition maps are translations, so directions make sense on $Y$. All vertices are one point, which we treat as a marked point also for $n=3$. Strips and heights are defined on $Y$ as on $X_n$. For a closed path $g$ on $Y$ that avoids the vertex, starts in $P$ and crosses the edges $f_1,f_2,\dots,f_{2r}$, so that it goes from $P$ to $-P$ and back in turn, let
+\begin{equation}\label{phi}
+\Phi(g)=\sum_{i=1}^{2r}(-1)^if_i\in\Z/n,\qquad E(g)=\sum_{i=1}^{2r}(-1)^if_i^2\in\Z/n .
+\end{equation}
+
+\begin{lemma}\label{cover}
+Let $\gamma$ be a closed geodesic on $X_n$ of length $L$ that starts inside the top face, and let $\delta$ be the geodesic on $Y$ with the same starting point in $P$ and the same direction. Then $\delta$ is closed, and it has the same height $h$ as $\gamma$. Let $\ell$ be its least period and let $c$ be the order of $\Phi(\delta)$ in the group $\Z/n$, for one turn of $\delta$. Then $L$ is a multiple of $c\ell$, and $\gamma$ closes up after the length $c\ell$.
+\end{lemma}
+\begin{proof}
+Unfold $X_n$ along $\gamma$. This gives polygons $P_0=P,P_1,P_2,\dots$ in the plane, where $P_{i+1}$ is the mirror image of $P_i$ in the edge that is crossed. The mirror image of $P$ in one of its edges is also the image of $P$ under the rotation by $\pi$ about the midpoint of this edge. So it is a translate of $-P$, and in the same way that of $-P$ is a translate of $P$. So $P_i$ is a translate of $(-1)^iP$, and $\delta$ runs through the same polygons in the plane. The same holds for paths near $\gamma$, and for every strip without vertices. So the heights agree.
+
+The top face is placed on $P_{2i}$ by a rotation by $2a_i\theta$ and a translation, with $a_i\in\Z/n$ and $a_0=0$. Let $\delta$ leave $P_{2i}$ through edge $f$ and $P_{2i+1}$ through edge $f'$. Then $P_{2i+2}$ arises from $P_{2i}$ by a reflection in a line of the direction $2f\theta$ and then by one in a line of the direction $2f'\theta$. Together this is a rotation by $4(f'-f)\theta$, so $a_{i+1}=a_i+2(f'-f)$. Hence $m$ turns of $\delta$ change $a$ by $2m\Phi(\delta)$.
+
+In the plane the direction is constant. If $\gamma$ is back at its start with the same direction, then there $a=0$, and so $\delta$ is back at its start. Conversely, let $\delta$ be back after $m$ turns. Then $\gamma$ is back with the same direction if and only if $2m\Phi(\delta)=0$. As $2$ is invertible modulo $n$, this means $c\mid m$.
+\end{proof}
+
+\emph{Affine maps.} The following maps of $Y$ to itself are well known; see Section~\ref{sec:status} for their origin.
+\begin{itemize}
+\item[$\varrho$:] the rotation by $\theta$. It exchanges $P$ and $-P$ and maps edge $e$ to edge $e+m_0$, where $m_0=\frac{1-n}2$, so $2m_0=1$ in $\Z/n$. Moreover $\varrho^n$ is the rotation by $\pi$.
+\item[$\kappa$:] the reflection $(x,y)\mapsto(x,-y)$. It exchanges $P$ and $-P$ and maps edge $e$ to edge $-e$.
+\item[$\tau$:] an affine map with the derivative $T=\bigl(\begin{smallmatrix}1&2\cot\theta\\0&1\end{smallmatrix}\bigr)$, described now.
+\end{itemize}
+The horizontal lines through the vertices of $P$ have the levels $y_j=-\cos((2j+1)\theta)$, $0\le j\le\frac{n-1}2$. For $1\le j\le\frac{n-1}2$ the part of $P$ between $y_{j-1}$ and $y_j$ is bounded on the right by edge $j$ and on the left by edge $-j$. Its widths at the bottom and at the top are $2\sin((2j-1)\theta)$ and $2\sin((2j+1)\theta)$. Together with the corresponding part of $-P$ it forms a horizontal cylinder $C_j$ with the circumference and height
+\begin{equation}\label{cyl}
+\ell_j=4\sin(2j\theta)\cos\theta,\qquad h_j=y_j-y_{j-1}=2\sin(2j\theta)\sin\theta=\tfrac12\ell_j\tan\theta .
+\end{equation}
+These cylinders fill $Y$, and the vertex lies on all their boundaries. As $2\cot\theta\cdot h_j=\ell_j$, there is for each $j$ a shear of $C_j$ with the derivative $T$ that fixes all boundary points. So together they form the map $\tau$. It makes one full twist in each $C_j$.
+
+Let $G$ be the group generated by $\varrho,\tau,\kappa$, and let $O$ be the set of the vectors $v=g'e_1$, where $g'$ is the derivative of some $g\in G$ and $e_1=(1,0)$. We identify $\R^2$ with the complex plane. Then $O$ is closed under rotations by $\theta$, under $v\mapsto-v$ and $v\mapsto\bar v$, and under $T$ and $T^{-1}$. We write $\Sigma=\{x+iy:x>0,\ \abs y\le x\tan\frac\theta2\}$. Every vector different from $0$ can be rotated into this sector by a multiple of $\theta$.
+
+\begin{lemma}\label{directions}
+\begin{enumerate}
+\item[(a)] Every closed geodesic $\delta$ on $Y$ lies in a cylinder $g(C_j)$ with $g\in G$. If $v=g'e_1$, then this cylinder has the circumference $\ell=\abs v\ell_j$ and the height $h=\ell_j\tan\theta/(2\abs v)$.
+\item[(b)] Every disc contains only finitely many elements of $O$. All $v\in O$ have $\abs v\ge1$, and $e_1$ is the only element of $O$ on the positive real axis.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+A \emph{saddle connection} is a straight segment from the vertex to itself without a vertex in its interior. For every $B$ there are only finitely many of length at most $B$. This is a standard fact on compact flat surfaces; for $Y$ and $n\ge4$ there is an elementary proof in \cite[Lemma 2.11]{Fe}, and for $n=3$ the surface is a flat torus.
+
+(a) The boundary of the strip of $\delta$ contains a saddle connection $s$ in the direction of $\delta$. Among all images of $s$ under $G$ choose a shortest one, and rotate it so that its vector $x+iy$ lies in $\Sigma$. If $y\ne0$, then $0<2\abs y\cot\theta\le2x\tan\frac\theta2\cot\theta<x$, because $2\tan\frac\theta2<\tan\theta$. So $T$ or $T^{-1}$ maps $x+iy$ to $x-2\abs y\cot\theta+iy$, which is shorter. This is impossible, so $y=0$. Hence some $g^{-1}\in G$ maps $\delta$ to a horizontal closed geodesic, and this lies in some $C_j$. The derivative of $g$ multiplies horizontal lengths by $\abs v$ and preserves areas. With \eqref{cyl} this gives the formulas.
+
+(b) Edge $0$ is a saddle connection with the vector $2\sin\theta\cdot e_1$. So the vectors in $2\sin\theta\cdot O$ belong to saddle connections, and $O$ has finitely many elements in each disc. If $\mu e_1\in O$ with $\mu>0$, let $g'e_1=\mu e_1$. Then $\mu^ie_1\in O$ for all $i\in\Z$, so $\mu=1$. A shortest element of $O$ can be rotated into $\Sigma$, and as in (a) it is then real. So it has the length $1$.
+\end{proof}
+
+From Lemmas \ref{vertex}, \ref{cover} and \ref{directions} we get for every $1/k$-geodesic $\gamma$ on $X_n$
+\begin{equation}\label{bound}
+k\ \ge\ \frac L{2d\cot\theta}\ \ge\ \frac L{h\cot\theta}\ \ge\ \frac{c\,\abs v\ell_j}{\cot\theta}\cdot\frac{2\abs v}{\ell_j\tan\theta}\ =\ 2c\abs v^2 .
+\end{equation}
+
+\section{The number of turns}\label{sec:turns}
+The next lemma computes $c$. In substance it is due to Veech \cite{Ve92}, see Section~\ref{sec:status}. We give a direct proof.
+\begin{lemma}\label{number}
+\begin{enumerate}
+\item[(a)] For closed paths on $Y$ without the vertex, $\Phi$ and $E$ depend only on the homology class in $Y$ without the vertex, and they are additive. The maps act on the pairs $(\Phi,E)$ as follows:
+\[
+\varrho\colon(\Phi,E)\mapsto-(\Phi,E+\Phi),\qquad\kappa\colon(\Phi,E)\mapsto(\Phi,-E),\qquad\tau\colon(\Phi,E)\mapsto(\Phi+2E,E).
+\]
+\item[(b)] The closed geodesics of $C_j$, oriented to the right, have $(\Phi,E)=-2j\,(1,0)$.
+\item[(c)] Write $g\in G$ as a word in the generators and their inverses, and let $F,D$ be integers such that $(F,D)$ is modulo $n$ the image of $(1,0)$ under the corresponding maps. Then the closed geodesics $\delta$ of $g(C_j)$ have $\Phi(\delta)=\pm2jF$, and $c=n/\gcd(n,jF)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(a) $\Phi$ and $E$ count the crossings with the edges, from $-P$ to $P$ positive and from $P$ to $-P$ negative, with the weights $e$ and $e^2$. This gives the first statement. The sum of the signs is $0$. So $\varrho$ gives $\Phi\mapsto-\Phi$ and $E\mapsto-\sum(-1)^i(f_i+m_0)^2=-(E+2m_0\Phi)=-(E+\Phi)$. The rule for $\kappa$ is clear. For $\tau$ let $u_j(g)$ be the number of upward crossings of $C_j$ by $g$ minus the number of downward crossings. As $T$ shears upper points to the right, $g$ is mapped to the class $g+\sum_ju_j(g)\,C_j$, with $C_j$ oriented to the right. By (b), $E$ does not change and $\Phi$ changes by $-2\sum_jj\,u_j(g)$. So we have to show
+\begin{equation}\label{twist}
+\sum_jj\,u_j(g)=-E(g)\quad\text{in }\Z/n .
+\end{equation}
+Represent the edges by the numbers $e$ with $\abs e\le\frac{n-1}2$. Then for $e\ne0$ edge $e$ runs through $C_{\abs e}$ from one boundary line to the other, and edge $0$ lies on the boundary of $C_1$. We may assume that $g$ crosses every edge in its midpoint and is straight in between. To count the crossings of $C_j$ use a closed geodesic of $C_j$ slightly below half its height. In $P$ the cylinders lie above each other in the order $C_1,C_2,\dots$. A segment in $P$ from the midpoint of edge $a$ to that of edge $b$ with $\abs a<\abs b$ crosses the curves with the numbers $\abs a+1,\dots,\abs b$ upwards. So in all cases it contributes $\alpha(b)-\alpha(a)$ to the sum, with $\alpha(e)=\frac12\abs e(\abs e+1)$. In $-P$ the order is reversed. A segment from $b$ to $a$ with $\abs a<\abs b$ crosses the curves with the numbers $\abs b-1,\dots,\abs a$ upwards (number $0$ has the weight $0$). So it contributes $\beta(b)-\beta(a)$, with $\beta(e)=\frac12\abs e(\abs e-1)$, and this holds in all cases. An edge $f_i$ where $g$ leaves $P$ thus contributes $\alpha(f_i)+\beta(f_i)=f_i^2$ in total, and an edge where $g$ enters $P$ contributes $-f_i^2$. The sum is $-\sum_i(-1)^if_i^2$.
+
+(b) Such a geodesic leaves $P$ through edge $j$ and returns through edge $-j$. So $\Phi=-j+(-j)$ and $E=-j^2+j^2$.
+
+(c) The maps are linear, so $\Phi(\delta)=\pm2jF$ in $\Z/n$. The order of this element is $n/\gcd(n,2jF)$, and $n$ is odd.
+\end{proof}
+\emph{A check of the sign.} The derivative $TR^{-1}$ of $\tau\varrho^{-1}$, with $R$ the rotation by $\theta$, has the trace $2\cos\theta-2\cot\theta\sin\theta=0$ and the determinant $1$. So its square is the rotation by $\pi$, which acts on $(\Phi,E)$ as $-1$. By the lemma $\tau\varrho^{-1}$ acts as $(\Phi,E)\mapsto(\Phi-2E,\Phi-E)$, and the square of this is indeed $-1$. With the other sign for $\tau$ it is not, for any odd $n\ge3$.
+
+\section{The vectors in the orbit}\label{sec:orbit}
+We compare $\abs v^2$ with the integer $F$. For this we choose a good word for $v$.
+\begin{lemma}\label{descent}
+For every $v\in O\cap\Sigma$ there is a $g\in G$ with $g'e_1=v$ and integers $(F,D)$ as in Lemma~\textup{\ref{number}(c)}, up to a common sign, such that: $F>0$ is odd, $\abs D\le\frac12F$, and $D=0$ or $D$ has the sign of $\mathrm{Im}\,v$. If $v\ne e_1$, then after a reflection $v\mapsto\bar v$, $D\mapsto-D$, if necessary, we have
+\begin{equation}\label{step}
+v=2t\eta+\eps x_w+iy,\qquad w=x_w+iy=e^{ik\theta}v_1,\qquad F=2t(kF_1+D_1)+\eps F_1,\qquad D=kF_1+D_1,
+\end{equation}
+where $y>0$, $\eta=y\cot\theta$, $0\le x_w\le\eta$, $\eps=\pm1$, $1\le k\le\frac{n-1}2$, $t\ge1$, and $t\ge2$ if $\eps=-1$. Here $v_1\in O\cap\Sigma$ has $\abs{v_1}<\abs v$, and $(F_1,D_1)$ belongs to $v_1$.
+\end{lemma}
+\begin{proof}
+For $v=e_1$ take $g=1$ and $(F,D)=(1,0)$. By Lemma~\ref{directions}(b) this is the only real vector in $O\cap\Sigma$, and we can use induction on $\abs v$. Let $v=x+iy\in O\cap\Sigma$ with $y>0$. As in the proof of Lemma~\ref{directions}, $x>2\eta$. So we can write $x=2t\eta+\eps x_w$ with $0\le x_w\le\eta$ and an integer $t\ge1$, and $t\ge2$ if $\eps=-1$. Now $T^{-t}v=\eps x_w+iy$, so $w=x_w+iy\in O$ (for $\eps=-1$ use $z\mapsto-\bar z$). Clearly $\abs w<\abs v$. As $\tan(\arg w)=y/x_w\ge\tan\theta$, we have $\theta\le\arg w\le\frac\pi2=(\frac{n-1}2+\frac12)\theta$. So $w=e^{ik\theta}v_1$ with $v_1\in\Sigma$ and $1\le k\le\frac{n-1}2$.
+
+Let $g_1$ and $(F_1,D_1)$ belong to $v_1$. We go from $v_1$ to $v$ by $\varrho^k$, then by $\varrho^n\kappa$ if $\eps=-1$, and then by $\tau^t$. Up to a common sign and modulo $n$, Lemma~\ref{number}(a) gives $(F_1,D_1)\to(F_1,D)$ with $D=D_1+kF_1$, then $\to(\eps F_1,D)$, and then $\to(\eps F_1+2tD,D)$. So the integers $F,D$ in \eqref{step} belong to $v$. By induction $\abs{D_1}\le\frac12F_1$, so $D\ge\frac12F_1>0$. If $\eps=1$, then $F>2D$. If $\eps=-1$, then $F\ge4D-F_1\ge2D$. Finally $F\equiv F_1\equiv1$ modulo $2$.
+\end{proof}
+
+\begin{lemma}\label{growth}
+Let $v\in O\cap\Sigma$, $v\ne e_1$, and let $F$ be the integer of Lemma~\textup{\ref{descent}}.
+\begin{enumerate}
+\item[(a)] If $n\ge7$, then $\abs v^2>F$.
+\item[(b)] If $n=3$, then $\abs v^2\ge3$. If $n=5$, then $\abs v^2>6$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In \eqref{step} we have $\abs v^2=\abs w^2+4t^2\eta^2+4\eps t\eta x_w$ and $0\le x_w\le\eta$. Hence
+\begin{equation}\label{size}
+\abs v^2\ge\abs w^2+4t^2\eta^2\quad(\eps=1),\qquad\abs v^2\ge\abs w^2+4t(t-1)\eta^2\quad(\eps=-1).
+\end{equation}
+
+(a) Put $\psi=\arg w\in[\theta,\frac\pi2]$ and $z=k+D_1/F_1>0$. As $\abs w=\abs{v_1}$, we have $\eta=\abs{v_1}\sin\psi\cot\theta$. We claim
+\begin{equation}\label{key}
+2\sin^2\psi\cot^2\theta>z .
+\end{equation}
+This suffices. If $\eps=1$, then $\abs v^2/\abs{v_1}^2\ge1+4t^2\sin^2\psi\cot^2\theta>1+2t^2z\ge1+2tz=F/F_1$. If $\eps=-1$, then $t\ge2$ and $\abs v^2/\abs{v_1}^2>1+2t(t-1)z\ge1+2tz>F/F_1$. So in each step $\abs v^2/F$ increases, and it starts with $1$ at $e_1$.
+
+To prove \eqref{key} write $\psi=k\theta+\varphi$ with $\varphi=\arg v_1$, $\abs\varphi\le\frac\theta2$. If $\varphi\ge0$, then $z\le k+\frac12\le\psi/\theta+\frac12$. If $\varphi<0$, then $D_1\le0$, so $z\le k\le\psi/\theta+\frac12$. So it is enough to show that
+\[
+f(\psi)=2\cot^2\theta\sin^2\psi-\frac\psi\theta-\frac12
+\]
+is positive on $[\theta,\frac\pi2]$. We have $\theta\le\frac\pi7<\frac\pi6$, so $f(\theta)=2\cos^2\theta-\frac32>0$. On $[\theta,\frac\pi4]$ the function $\sin^2$ is convex, and
+\[
+f'(\theta)=\frac{4\cos^3\theta}{\sin\theta}-\frac1\theta>\frac{4\cos^3\theta-1}\theta>0 .
+\]
+So $f$ increases there. On $[\frac\pi4,\frac\pi2]$ the function $f$ is concave. So it is positive if it is positive at $\frac\pi2$. From $\cos\theta\ge\cos\frac\pi7>0.9$ we get $\cot\theta>0.9/\theta$ and $f(\frac\pi2)=2\cot^2\theta-\frac{n+1}2>0.16\,n^2-\frac{n+1}2>0$ for $n\ge7$.
+
+(b) By \eqref{step}, $\abs v$ increases with each step, so it is enough to look at the first one, where $v_1=e_1$. Then $\abs w=1$ and $\eta=\sin(k\theta)\cot\theta$. If $k=1$, then $\eta=x_w=\cos\theta$, and in both cases $\abs v^2\ge1+8\cos^2\theta$. This is $3$ for $n=3$ and greater than $6.2$ for $n=5$. If $k=2$, then $n=5$, $\eta=2\cos^2\theta$, and by \eqref{size} $\abs v^2\ge1+4\eta^2=1+16\cos^4\frac\pi5>7$.
+\end{proof}
+
+\section{Curves through midpoints, and the proofs}\label{sec:upper}
+\begin{lemma}[{\cite[Lemma 3.3]{AAHS}}]\label{mid}
+Let $\gamma$ be a closed geodesic on $X_n$ that meets the edges only in midpoints, and let $N$ be the number of its segments. Then $\gamma$ is a $1/N$-geodesic.
+\end{lemma}
+\begin{proof}
+We scale $P$ so that the inscribed circle has the radius $1$. The segments are chords of this circle. As $\gamma$ is reflected in the tangents, all these chords have the same length $s$, and consecutive segments differ by a rotation by a fixed angle $\beta\in(0,\pi)$, up to orientation. Let $S=\sin\frac\beta2$ and $C=\cos\frac\beta2$. Then $s=2S$ and $L=Ns$. An arc of length $s$ is a segment, and then a shortest path, or it has its ends $p$ and $p'$ on two consecutive segments, on opposite faces. In the second case the rotation by $\beta$ maps $p$ to $p'$. So $\abs p=\abs{p'}=r$, and the angle between $p$ and $p'$ is $\beta$. We have to show $\abs{pz}+\abs{zp'}\ge s$ for every $z$ on the boundary of $P$.
+
+First let $z$ be on the circle, at the angle $\varphi$ from the bisector of $p$ and $p'$. Put $w=\cos\varphi$ and $A=1+r^2-2rCw$. The squares of $a=\abs{pz}$ and $b=\abs{zp'}$ are $A\pm2rS\sin\varphi$. With $S^2+C^2=1$ one finds
+\[
+a^2b^2-(2S^2-A)^2=4S^2(A-S^2)-4r^2S^2(1-w^2)=4S^2(C-rw)^2\ge0 .
+\]
+So $ab\ge2S^2-A$ and $(a+b)^2=2A+2ab\ge4S^2=s^2$. A point $z$ on the boundary of $P$ is on the circle or outside it. If it is outside, the segment $pz$ leaves the disc at a point $z_1$ of the circle, and $\abs{pz}+\abs{zp'}\ge\abs{pz_1}+\abs{z_1p'}\ge s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+\emph{Upper bound.} Go straight from the midpoint of an edge to the midpoint of the $(n/q)$-th next one, and so on, changing the face each time. By symmetry this is a geodesic. After $q$ segments it is back at its start, but on the other face, because $q$ is odd. So it closes up smoothly after $2q$ segments. By Lemma~\ref{mid} it is a $1/2q$-geodesic.
+
+\emph{Lower bound.} Let $\gamma$ be a $1/k$-geodesic. We may assume that it starts inside the top face. Then \eqref{bound} holds, with a cylinder $g(C_j)$ and $v=g'e_1$. After a rotation of $Y$ by a multiple of $\theta$ we may assume $v\in\Sigma$, because $\varrho$ does not change the order $c$ and the length $\abs v$. In the direction $v$ we may use the $g$ of Lemma~\ref{descent}. Indeed, if $g$ and $\tilde g$ in $G$ have the same vector $v$, then $\tilde g^{-1}g$ preserves the horizontal direction and horizontal lengths. So the cylinders in the direction $v$ are the $\tilde g(C_i)$, and the one that contains $\delta$ has the circumference $\abs v\ell_i$ for some $i$. The bound \eqref{bound} holds with $\tilde g$ and this $i$ in place of $g$ and $j$.
+
+If $c>1$, then $c\ge q$, because $c$ divides $n$. As $\abs v\ge1$, we get $k\ge2q$.
+
+If $c=1$, then $n$ divides $jF$ by Lemma~\ref{number}(c). As $1\le j\le\frac{n-1}2$, the number $n'=n/\gcd(n,j)$ is a divisor of $n$ with $n'>1$, so $n'\ge q$. It divides $F$, so $F\ge n'\ge q$. In particular $F\ne1$ and $v\ne e_1$. For $n\ge7$ Lemma~\ref{growth}(a) gives $\abs v^2>F\ge q$. For $n=3$ and $n=5$ Lemma~\ref{growth}(b) gives $\abs v^2\ge3=q$ and $\abs v^2>6>q$. So $k\ge2q$ in all cases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{equal}]
+If $\gamma$ meets the edges only in midpoints and has $2q$ segments, use Lemma~\ref{mid}. Conversely, let $\gamma$ be a $1/2q$-geodesic. By the last proof, $c=1$ would give $\abs v^2>q$ and $k>2q$, since $n\ge5$. So $c\ge q$, and by \eqref{bound} $c=q$, $\abs v=1$, $d=h/2$ and $L=c\ell$. By Lemma~\ref{descent} every vector in $O\cap\Sigma$ except $e_1$ is longer than $1$, so $v$ is $e_1$ up to a rotation by a multiple of $\theta$. So after such a rotation $\delta$ lies in some $C_j$, and as $d=h/2$ it is the middle line of $C_j$. This line meets the edges only in the midpoints of $j$ and $-j$, twice in one turn. So $\gamma$ has $2c=2q$ segments and meets the edges only in midpoints. The segments are equal chords of the inscribed circle, and $\gamma$ is a regular $q$-gon or star, traversed twice.
+\end{proof}
+
+\section{Earlier work, programs, status}\label{sec:status}
+\emph{The question and the upper bound} are due to the authors of \cite{AF} and \cite{AAHS}. In \cite{AAHS} the upper bound is obtained from a theorem on the doubled disk (Theorem~1.1 there): the index of a closed geodesic is the number of its segments. The step from the circle to the polygon in our proof of Lemma~\ref{mid} is theirs, the computation on the circle is different. Our proof is included to make the paper complete.
+
+\emph{Veech's work.} W.~A.~Veech \cite{Ve89} proved that the derivatives of the affine maps of $Y$ form a lattice in $SL_2(\R)$. The cylinders $C_j$ and the maps $\varrho$ and $\tau$ go back to that paper. We use from it only what is stated and proved in Section~\ref{sec:double}, apart from the finiteness of short saddle connections. In \cite{Ve92} Veech determined how the cylinders of $Y$ are covered by those of the translation surface of the billiard in the regular $n$-gon. For odd $n$ this contains Lemma~\ref{number}(c). \emph{We have read neither paper.} We know their contents through A.~Ferudun \cite{Fe}, who quotes for this Lemmas 4.3 and 4.10, Proposition~8.11 and formulas (7.7) and (8.16) of \cite{Ve92}. Theorem~H(b) of \cite{Fe}, which is credited to Veech there, says: for odd $n\ge5$ the factor of the $j$-th band in a class of parallel closed billiard trajectories is $n'/\gcd(n',j)$, where $n'$ is a divisor of $n$ that depends only on the class. This factor is our $c$, and $n'=n/\gcd(n,F)$. Ferudun also gives a second proof by an action on homology modulo $n$. Lemma~\ref{cover} corresponds to Lemmas 8.5 and 8.6 of \cite{Fe}, and the descent in Lemma~\ref{directions}(a) to Lemma~2.12. For the pentagon, such factors and lengths are due to D.~Davis, D.~Fuchs and S.~Tabachnikov \cite{DFT}, as cited in \cite{Fe}. The question of \cite{Fe} is a different one. Minimizing geodesics do not occur there.
+
+\emph{Two paths around a vertex.} For special curves the argument of Lemma~\ref{vertex} is in the source papers: in the proof of \cite[Proposition 3.3]{AF} for the curves with four segments on $X_3$, and in \cite[Section 5.1]{AAHS} for the V-shaped geodesics on $X_n$, $n$ odd. The bound found there is $L/(2d\cot\theta)$ for these curves. In \cite[Lemma 4.6]{AAHS} a similar argument shows that the index grows without bound if a sequence of geodesics comes close to vertices.
+
+\emph{What we did not find elsewhere} is Lemma~\ref{vertex} for every closed geodesic, the bound \eqref{bound}, and the comparison of $\abs v^2$ with $F$ in Lemma~\ref{growth}. We found no earlier answer to the question in the places searched. These were, on 24 December 2026: DataCite, zbMATH, OpenCitations (one paper that cites \cite{AF}, namely \cite{AAHS}), two extended web searches, and public lists of recent proofs made with AI. GitHub was not searched, and Crossref did not answer. The preprint \emph{Geodesic nets on flat spheres} (\href{https://arxiv.org/abs/2201.04761}{arXiv:2201.04761}) treats nets on doubled polygons; a word search in its text finds nothing on the minimizing index.
+
+\emph{What we have read.} \cite{AF} and \cite{AAHS} in the arXiv versions, to which all numbers refer: the first one completely, of the second one Sections 1 to 3, Section 5.1, the proof of Lemma 4.6, and the statements in the rest of Sections 4 and~5. Of \cite{Fe} the parts on earlier work and on the double $n$-gon that are cited here. The other papers in the list are cited from these three.
+
+\emph{Programs.} The proofs use no computer. \file{check/run.sh} tests the statements in a few seconds. It finds closed geodesics on $X_n$ for $n=3,5,7,9,15,21$ by unfolding, without any theory, and follows them. For each of them it tests Lemma~\ref{vertex} and finds an arc of length $L/(2q-1)$ that is not a shortest path. The least index that occurs is $2q$. It tests Lemma~\ref{mid} for all odd $n\le45$, the identity in its proof with rational numbers, formula \eqref{twist} on random paths, Lemmas \ref{descent} and \ref{growth} on lists of orbit vectors, the integers $F$ against exact arithmetic in $\Z[e^{2\pi i/p}]$, and the lengths and heights in Lemma~\ref{directions} with the number $c$ of Lemma~\ref{number} against traced geodesics. The tests are repeated with planted errors, which have to be noticed. These are tests, not proofs. In all examples with a small bound the index of $\gamma$ was the least integer $k\ge L/(2d\cot\theta)$. We have not tried to prove this.
+
+\emph{Status.} One AI session found the proof. A second one refereed these notes, found the theorem proved up to corrections, and asked for a proof of the sign in the action of $\tau$, for a full proof of the upper bound and for the credit to Veech. It supplied the proof of Lemma~\ref{mid} and the check of the sign after Lemma~\ref{number}. When this paper was written, every step was proved again. On this occasion three parts were changed: the proof of \eqref{twist} is direct, Lemma~\ref{directions} replaces the reference to Veech's theorem, and the proof of Lemma~\ref{growth}(a) is a shorter one, which replaces a longer distinction of cases. Theorem~\ref{equal} was added. A third session then refereed the text of this paper, with these changes, and tested it with its own programs. It found both theorems proved. Its corrections are included: the integers $F,D$ in Lemmas \ref{number}(c) and \ref{descent} are given by the word only modulo $n$, the credit for the two paths around a vertex, and some wording. Nothing is checked in Lean. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the search for earlier work and the text were made by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Ad} I. M. Adelstein, \emph{Existence and non-existence of half-geodesics on $S^2$}, Proc. Amer. Math. Soc. \textbf{144} (2016), 3085--3091. Searched in the version arXiv:1408.6216.
+\bibitem{AAHS} I. M. Adelstein, A. Azvolinsky, J. Hinman, A. Schlesinger, \emph{Minimizing closed geodesics on polygons and disks}, Involve \textbf{14} (2021), 11--52, \href{https://arxiv.org/abs/1909.09274}{arXiv:1909.09274}.
+\bibitem{AF} I. M. Adelstein, A. Y. W. Fong, \emph{Closed geodesics on doubled polygons}, Involve \textbf{12} (2019), 1219--1227, \href{https://doi.org/10.2140/involve.2019.12.1219}{doi:10.2140/involve.2019.12.1219}, \href{https://arxiv.org/abs/1909.09275}{arXiv:1909.09275}.
+\bibitem{DFT} D. Davis, D. Fuchs, S. Tabachnikov, \emph{Periodic trajectories in the regular pentagon}, Mosc. Math. J. \textbf{11} (2011), 439--461. Not read here.
+\bibitem{Fe} A. Ferudun, \emph{On seven conjectures of Fuchs on billiard trajectories in regular polygons and geodesics on the regular dodecahedron}, Zenodo, October 2026, \href{https://doi.org/10.5281/zenodo.23267641}{doi:10.5281/zenodo.23267641}.
+\bibitem{So} C. Sormani, \emph{Convergence and the length spectrum}, Adv. Math. \textbf{213} (2007), 405--439. Not read here.
+\bibitem{Ve89} W. A. Veech, \emph{Teichm\"uller curves in moduli space, Eisenstein series and an application to triangular billiards}, Invent. Math. \textbf{97} (1989), 553--583. Not read here.
+\bibitem{Ve92} W. A. Veech, \emph{The billiard in a regular polygon}, Geom. Funct. Anal. \textbf{2} (1992), 341--379. Not read here.
+\end{thebibliography}
+\end{document}

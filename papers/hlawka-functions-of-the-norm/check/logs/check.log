@@ -1,0 +1,33 @@
+1. Hlawka's identity, expanded with integer coefficients (this is a proof)
+   delta (a+b+c+d) = the sum of three products, up to the difference of the two sides of Frechet's identity
+   planted error found: one factor changed
+2. Lemma 4 for real numbers, with exact fractions
+   20000 random cases, no violation; equality in 3161 cases
+   planted error found: min(t, s), which is concave but has no convex derivative
+3. Vectors in dimension 2 to 4, floating point
+   kernels: 60000 random cases, no violation
+   t^0.7: 60000 random cases, no violation
+   ln(1+t): 60000 random cases, no violation
+   t/(1+t): 60000 random cases, no violation
+   1-e^(-t): 60000 random cases, no violation
+   1-(1-t)_+^3: 60000 random cases, no violation
+   ln(1+t) - 5 t^2: 60000 random cases, no violation
+   1-e^(-t) + 7 t^2: 60000 random cases, no violation
+   planted error found: 1-(1-t)_+^1.5
+   planted error found: t^1.5
+   planted error found: t^3
+   planted error found: 1-e^(-t^2)
+   planted error found: t^2 - t
+4. The function of Proposition 6, with exact fractions
+   f(t) = 6 times the mean of h(t u) over 0 <= u <= 1: 2000 values of t
+   h satisfies the inequality for real numbers: 20000 random cases
+   f satisfies it for vectors: 16000 random cases, floating point
+   third difference of f at 5, 6, 7, 8: -1/35 < 0
+   planted error found: 4 kappa_1 - kappa_2 without the term 5t
+   planted error found: 3 kappa_1 instead of 4 kappa_1
+5. The small examples of the paper, exact
+   min(t, 1) at x = y = z = 1/2: gap -1/2
+   the values in the figure at s = 1, 2, 3: min(t, s) gives 1, -1, 0; kappa_s/(2s) gives 1/2, 1/4, 0
+   Theorem 17 and Proposition 2 of Niculescu fail for these real numbers of both signs
+   planted error found: the same test of Proposition 2 for x = y = z = 1
+ALL TESTS PASS

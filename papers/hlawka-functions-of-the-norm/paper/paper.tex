@@ -1,0 +1,219 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1in,top=0.75in,bottom=0.75in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\A}{\mathcal A}
+\newcommand{\n}[1]{|#1|}
+
+\title[The Hornich--Hlawka inequality for functions of the norm]{The Hornich--Hlawka inequality for functions of the norm}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs, logs and Lean file:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/hlawka-functions-of-the-norm}.}
+\date{December 2026 (draft)}
+
+\setlength{\textfloatsep}{10pt plus 2pt}\setlength{\intextsep}{9pt plus 2pt}\setlength{\abovecaptionskip}{6pt}\setlength{\belowcaptionskip}{0pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+For three vectors in an inner product space, Hornich and Hlawka proved $\n x+\n y+\n z+\n{x+y+z}\ge\n{x+y}+\n{y+z}+\n{z+x}$. P.~Ressel (2015) proved this for real numbers with $f(\n\cdot)$ in place of $\n\cdot$, for every $3$-alternating function $f\ge0$, in particular for every Bernstein function, and left the case of vectors open. We prove it for vectors: if $f$ is continuous on $[0,\infty)$ with $f'\ge0$, $f''\le0$, $f'''\ge0$, then $f(\n x)+f(\n y)+f(\n z)+f(\n{x+y+z})\ge f(\n{x+y})+f(\n{y+z})+f(\n{z+x})+f(0)$ in every real or complex inner product space. One can add $bt^2$ to $f$ for any real $b$. Among functions with $f'''\ge0$ no others are possible. An example shows that $f'''\ge0$ itself is not necessary. The theorem and the statement on functions with $f'''\ge0$ are also proved in Lean~4. The powers $t^a$ with $0<a\le1$ were known, and the case $\ln(1+t)$ is in public lists of 9 December 2026.
+\end{abstract}
+\maketitle
+\vspace{-1em}
+
+\section{The question and the answer}\label{sec:intro}
+\textbf{An example.} Walk $3$ steps east and then $4$ steps north. You are $5$ steps from the start. Which functions $f$ of the distance satisfy $f(3)+f(4)\ge f(5)+f(0)$? The square gives equality, $9+16=25$. The square root and $\ln(1+t)$ satisfy it, and $t^3$ does not, since $27+64<125$. This is a special case of an inequality for three vectors. Write $\n v$ for the norm, and for vectors $x,y,z$ and a function $f$ on $[0,\infty)$ let
+\begin{equation}\label{gap}
+\Delta_f(x,y,z)=f(\n x)+f(\n y)+f(\n z)+f(\n{x+y+z})-f(\n{x+y})-f(\n{y+z})-f(\n{z+x})-f(0).
+\end{equation}
+For $x=(3,0)$, $y=(0,4)$, $z=-y$ this is $2\bigl(f(3)+f(4)-f(5)-f(0)\bigr)$. In every inner product space Fr\'echet's identity says that $\Delta_f=0$ for $f=t^2$, and the Hornich--Hlawka inequality \cite{Ho} says that $\Delta_f\ge0$ for $f=t$. We ask for which $f$ we have $\Delta_f\ge0$ for all $x,y,z$.
+
+\textbf{The question, in three sources.} P.~Ressel \cite{Re} proved $\Delta_f\ge0$ for all \emph{real numbers} $x,y,z$ and all $f\ge0$ that are $3$-alternating (defined below). On vectors in $\RR^n$ Ressel writes on p.~885: ``If an analogue of Theorem~1 holds likewise in this generality, perhaps `only' for Bernstein functions, remains open for the time being.'' C.~P.~Niculescu \cite[Section~7]{Ni} writes: ``One may think of the Hornich-Hlawka inequality as a particular case of a functional inequality attached to Fr\'echet's identity and including the square root function in its domain. So far, no such functional inequality is known, despite a great deal of attention received by the Hornich-Hlawka inequality over the years.'' D.-\c S.~Marinescu and C.~P.~Niculescu \cite{MN}, after Theorem~9, write on $f=\ln(1+t)$: ``No extension of this remark to the case of inner product spaces is known.'' (Two public lists have an entry on this last case; see Section~\ref{sec:prior}.)
+
+\textbf{The class.} Let $\A$ be the set of functions $f$ that are continuous on $[0,\infty)$ and differentiable on $(0,\infty)$, such that $f'$ is nonnegative, nonincreasing and convex on $(0,\infty)$. If $f$ is three times differentiable, this means $f'\ge0$, $f''\le0$, $f'''\ge0$. A function is \emph{$3$-alternating} if its differences satisfy $\delta_af\ge0$, $\delta_a\delta_bf\le0$ and $\delta_a\delta_b\delta_cf\ge0$ for all $a,b,c\ge0$, where $(\delta_af)(t)=f(t+a)-f(t)$. Functions in $\A$ are $3$-alternating. Bernstein functions are in $\A$, for example $t^a$ with $0<a\le1$, $\ln(1+t)$, $\frac t{1+t}$ and $1-e^{-t}$.
+
+\begin{theorem}\label{thm:main}
+Let $f\in\A$, or let $f$ be continuous and $3$-alternating. Let $b\in\RR$. In every real or complex inner product space
+\[
+\Delta_{f+bt^2}(x,y,z)\ge0\qquad\text{for all }x,y,z.
+\]
+\end{theorem}
+So the answer to Ressel's question is yes, and not only for Bernstein functions. The condition $f\ge0$ is not needed because of the term $f(0)$ in \eqref{gap}. For $b<0$ the function $f+bt^2$ is decreasing for large $t$.
+
+\textbf{In terms of squares.} Fr\'echet's identity is about squares of norms. With $f(t)=g(t^2)$ the theorem says
+\[
+g(\n x^2)+g(\n y^2)+g(\n z^2)+g(\n{x+y+z}^2)\ge g(\n{x+y}^2)+g(\n{y+z}^2)+g(\n{z+x}^2)+g(0)
+\]
+whenever $g'\ge0$, $g'+2ug''\le0$ and $3g''+2ug'''\ge0$ for $u>0$. This is a functional inequality attached to Fr\'echet's identity, and $g(u)=\sqrt u$ is one of its functions. Others are $\ln(1+\sqrt u)$ and $u^{a}$ with $0<a\le\frac12$. Equality for all vectors holds for $g(u)=u$.
+
+\begin{theorem}\label{thm:sharp}
+Let $f$ be continuous on $[0,\infty)$ and differentiable on $(0,\infty)$ with $f'$ convex (that is $f'''\ge0$, if it exists). The following are equivalent:
+\begin{itemize}
+\item[(i)] $\Delta_f(x,y,z)\ge0$ for all $x,y,z$ in every inner product space;
+\item[(ii)] $\Delta_f(t,t,-t)\ge0$ for all real $t\ge0$, that is $f(2t)+3f(0)\le4f(t)$;
+\item[(iii)] $f=g+bt^2$ with $g\in\A$ and $b\in\RR$.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{cor:shift}
+Let $f$ be continuous on $[0,\infty)$. The inequality $\Delta_{f(s+\cdot)}(x,y,z)\ge0$ holds for all $s\ge0$ and all vectors $x,y,z$ in all inner product spaces if and only if $f=g+bt^2$ with $g\in\A$ and $b\ge0$.
+\end{corollary}
+Without shifts, $f'''\ge0$ is not necessary: Section~\ref{sec:nec} has an example. The exact class of functions with $\Delta_f\ge0$ remains open here.
+
+\begin{figure}[b]
+\centering\input{../figure/gap.tikz}
+\caption{$\Delta_f$ for $x=y=z$ with $\n x=1$, that is $3f(1)+f(3)-3f(2)-f(0)$. Blue: the functions $f=\kappa_s/(2s)$ from \eqref{kernel}, of which the functions in $\A$ are mixtures, up to a term $kt$ and a constant. Orange: $f(t)=\min(t,s)$, which is nondecreasing and concave, but has no convex derivative.}\label{fig}
+\end{figure}
+
+\section{Eight numbers}\label{sec:eight}
+Let $w=-(x+y+z)$, so that $x+y+z+w=0$. Let $a\ge b\ge c\ge d$ be the four norms $\n x,\n y,\n z,\n w$ in order, and let $p\ge q\ge r$ be the norms of $x+y$, $y+z$, $z+x$ in order. We use only three facts:
+\begin{align}
+&a^2+b^2+c^2+d^2=p^2+q^2+r^2, \label{F}\\
+&\delta:=a+b+c+d-p-q-r\ge0, \label{HH}\\
+&r\le c+d. \label{T}
+\end{align}
+\eqref{F} is Fr\'echet's identity; expand both sides. \eqref{HH} is the Hornich--Hlawka inequality. For completeness, here is Hlawka's proof: with $u=\n{x+y+z}$, \eqref{F} gives
+\[
+\delta\,(a+b+c+d)=\sum\bigl(\n x+\n y-\n{x+y}\bigr)\bigl(\n z+u-\n{x+y}\bigr),
+\]
+with the sum over the three pairs, and all factors are $\ge0$ by the triangle inequality. For \eqref{T}: each of the three sums is, up to sign, the sum of two of the four vectors $x,y,z,w$ and also the sum of the other two. So one of $p,q,r$ is the norm of the sum of the two vectors with norms $c$ and $d$.
+
+Let $t_+=\max(t,0)$. For $s\ge0$ let
+\begin{equation}\label{kernel}
+\kappa_s(t)=s^2-(s-t)_+^2 .
+\end{equation}
+\begin{lemma}\label{lem:core}
+For all $s\ge0$ we have $\Delta_{\kappa_s}(x,y,z)\ge0$. Equivalently, $G(s)\le0$, where
+\[
+G(s)=(s-a)_+^2+(s-b)_+^2+(s-c)_+^2+(s-d)_+^2-(s-p)_+^2-(s-q)_+^2-(s-r)_+^2-s^2 .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Step 1: $s\le b$.} The terms with $a$ and $b$ are $0$. If $s\le c$, then $G(s)\le(s-d)_+^2-s^2\le0$. If $c\le s\le c+d$, then $s-c$ and $s-d$ are $\ge0$ and their sum $2s-c-d$ is at most $s$, so $(s-c)^2+(s-d)^2\le s^2$. If $s>c+d$, then $s-r\ge s-c-d>0$ by \eqref{T}, and
+\[
+(s-c)^2+(s-d)^2=s^2+(s-c-d)^2-2cd\le s^2+(s-r)^2 .
+\]
+
+\emph{Step 2: $s\ge b$ and $s\ge q$, and either $s\ge p$ or $a\ge p$.} By \eqref{F}, the expression for $G(s)$ without the signs $+$ is $-2\delta s$. Since $u_+^2=u^2-(-u)_+^2$, and only $a$ and $p$ can be larger than $s$,
+\[
+G(s)=-2\delta s-(a-s)_+^2+(p-s)_+^2\le0 .
+\]
+
+\emph{Step 3: the other $s$.} If $a\ge p$, these are the $s$ with $b<s<q$. On $[b,q]$ we have
+\[
+G(s)=(s-b)^2+(s-c)^2+(s-d)^2-s^2-(s-r)^2+(r-s)_+^2,
+\]
+because $s\le q\le p\le a$. The squares without $+$ add up to $s^2$ plus a linear function, so $G$ is convex on $[b,q]$. At the ends $G\le0$ by Steps 1 and 2. So $G\le0$ on $[b,q]$.
+If $p>a$, the other $s$ satisfy $b<s<p$. On $[b,p]$ we have
+\[
+G(s)=(s-b)^2+(s-c)^2+(s-d)^2-s^2-(s-q)^2-(s-r)^2+(s-a)_+^2+(q-s)_+^2+(r-s)_+^2 .
+\]
+The squares without $+$ add up to a linear function, so $G$ is convex on $[b,p]$. At $b$ and at $p$ we have $G\le0$ by Steps 1 and 2.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+Let $f\in\A$ and $k=\lim_{t\to\infty}f'(t)\ge0$. A nonincreasing convex function on $(0,\infty)$ with limit $k$ has the form $f'(t)=k+\int_{(0,\infty)}(s-t)_+\dd\nu(s)$ with a measure $\nu\ge0$, its second derivative (for smooth $f$, $\dd\nu=f'''(s)\dd s$). We have $\int_0^t(s-v)_+\dd v=\frac12\kappa_s(t)$. All terms are $\ge0$, so by Tonelli's theorem
+\begin{equation}\label{mix}
+f(t)=f(0)+kt+\frac12\int_{(0,\infty)}\kappa_s(t)\dd\nu(s).
+\end{equation}
+Constants give $\Delta=0$, the function $t$ gives $\delta\ge0$, and $\kappa_s$ gives $-G(s)\ge0$. So $\Delta_f=k\delta-\frac12\int G(s)\dd\nu(s)\ge0$. The term $bt^2$ adds $0$ by \eqref{F}.
+
+Now let $f$ be continuous and $3$-alternating. Let $\varphi\ge0$ be smooth with support in $(0,1)$ and integral $1$, and $f_\eps(t)=\int_0^1f(t+\eps u)\varphi(u)\dd u$ for $\eps>0$. Then $f_\eps$ is smooth on $[0,\infty)$, and it is $3$-alternating as a mean of shifts of $f$. So its derivatives have the right signs and $f_\eps\in\A$. For $\eps\to0$ we have $f_\eps\to f$ at every point, and $\Delta_f\ge0$ is the limit of $\Delta_{f_\eps}\ge0$.\qed
+
+\smallskip
+The Lean file avoids the measure. For $f$ three times differentiable on $[0,\infty)$ replace $f(t)$, for $t<s$, by the value at $t$ of the Taylor polynomial of degree $2$ of $f$ at $s$. This changes $\Delta_f$ to a function $D(s)$ with $D'(s)=\frac12f'''(s)\,G(s)\le0$. We have $D(0)=\Delta_f$, and for $s=M$ larger than all eight numbers $D(M)=\delta f'(M)-M\delta f''(M)\ge0$. Then use $f(t+\eps)$ and $\eps\to0$.
+
+\begin{corollary}
+In every inner product space:
+\begin{itemize}
+\item[(a)] $(1+\n x)(1+\n y)(1+\n z)(1+\n{x+y+z})\ge(1+\n{x+y})(1+\n{y+z})(1+\n{z+x})$ (known, see Section~\ref{sec:prior});
+\item[(b)] $e^{-\n x}+e^{-\n y}+e^{-\n z}+e^{-\n{x+y+z}}\le1+e^{-\n{x+y}}+e^{-\n{y+z}}+e^{-\n{z+x}}$;
+\item[(c)] if $f$ is as in Theorem~\ref{thm:main} and $\varphi(x)=f(\n x)+b\n x^2-f(0)$, then for $2\le k<n$ and all $x_1,\dots,x_n$
+\[
+\sum_{i_1<\dots<i_k}\varphi(x_{i_1}+\dots+x_{i_k})\le\binom{n-2}{k-1}\sum_{i=1}^n\varphi(x_i)+\binom{n-2}{k-2}\,\varphi(x_1+\dots+x_n).
+\]
+\end{itemize}
+\end{corollary}
+Part (c) follows from Theorem~\ref{thm:main} by the theorem of P.~M.~Vasi\'c and D.~D.~Adamovi\'c \cite[Theorem~11]{MN}.
+
+\section{Which functions are possible?}\label{sec:nec}
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+(iii)$\Rightarrow$(i) is Theorem~\ref{thm:main}, and (i)$\Rightarrow$(ii) is clear. Let (ii) hold and let $D=f-f(0)$. Then $D(2t)\le4D(t)$, so $D(2^nt)\le4^nD(t)$. As $f'$ is convex, $f'(t)/t$ has a limit $L\in(-\infty,\infty]$ for $t\to\infty$, and then $D(t)/t^2\to\frac L2$. So
+\[
+\frac{D(t)}{t^2}\ge\frac{D(2^nt)}{(2^nt)^2}\longrightarrow\frac L2\qquad(t>0).
+\]
+Hence $L<\infty$ and $g:=f-\frac L2t^2\ge f(0)$. The function $g'=f'-Lt$ is convex and $g'(t)/t\to0$, so $g'$ is nonincreasing. So $g$ is concave. A concave function on $[0,\infty)$ that is bounded below is nondecreasing, so $g'\ge0$. Hence $g\in\A$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:shift}]
+If $f=g+bt^2$ with $g\in\A$ and $b\ge0$, then $f(s+t)=g(s+t)+2bst+bt^2+bs^2$, and $g(s+t)+2bst$ is in $\A$ as a function of $t$. Conversely, take $x,y,z\ge0$ real. Then $\Delta_{f(s+\cdot)}\ge0$ says that $f$ has nonnegative third differences. By a classical theorem \cite{BW}, $f$ is differentiable on $(0,\infty)$ and $f'$ is convex. So $f=g+bt^2$ with $g\in\A$ by Theorem~\ref{thm:sharp}, for $s=0$. Condition (ii) for $f(s+\cdot)$ and $t>0$ is
+\[
+0\le3\bigl(g(s+t)-g(s)\bigr)-\bigl(g(s+2t)-g(s+t)\bigr)+4bst\le3tg'(s)+4bst .
+\]
+So $3g'(s)+4bs\ge0$ for all $s>0$, and $g'$ is bounded for $s\ge1$. Hence $b\ge0$.
+\end{proof}
+
+\textbf{The exponent $2$ in $\kappa_s$.} \emph{Let $\beta\ge1$. For $f(t)=1-(1-t)_+^\beta$ we have $\Delta_f\ge0$ for all vectors if and only if $\beta\ge2$.} For $\beta\ge2$ we have $f\in\A$. For $1<\beta<2$ we have $f'''<0$ on $(0,1)$, so $\Delta_f(t,t,t)<0$ for $0<t<\frac13$. For $\beta=1$ we have $f=\min(t,1)$, which is concave, and $\Delta_f(\frac12,\frac12,\frac12)=-\frac12$. So ``nondecreasing and concave'' is not enough.
+
+\textbf{Simple necessary conditions.} Let $\Delta_f\ge0$ for all vectors. For $y\perp x$ and $z=-y$ we get $f(\sqrt{a^2+b^2})+f(0)\le f(a)+f(b)$. So $f(\sqrt u)-f(0)$ is subadditive. If $f$ is differentiable on $(0,\infty)$ and has a finite right derivative $f'(0)$, take $x,y\ge0$ real and $z\downarrow0$. We get $f'(x)+f'(y)\le f'(x+y)+f'(0)$. So $f'(0)-f'$ is subadditive. It is concave for $f\in\A$, but this is not necessary:
+
+\begin{proposition}\label{prop:ex}
+Let $f(t)=27t-6t^2$ for $0\le t\le1$, $f(t)=24+3t+2t^2-\frac8t$ for $1\le t\le2$, and $f(t)=15t+\frac8t$ for $t\ge2$. Then $\Delta_f\ge0$ in every inner product space, but $f'''(t)=-48/t^4<0$ for $t>2$.
+\end{proposition}
+\begin{proof}
+\emph{Real numbers.} Let $h=5t+4\kappa_1-\kappa_2$. Then $h'=9-6t$, $1+2t$, $5$ on $[0,1]$, $[1,2]$, $[2,\infty)$, so $3\le h'\le9$. We show $\Delta_h\ge0$ on $\RR$. The numbers $x,y,z,w$ have sum $0$, and $\Delta_h$ does not change if we permute them or change all signs. So there are two cases.
+
+First, three of them are $\ge0$, say $x,y,z$. Then $\Delta_h$ is a third difference at $0$. It is $0$ for the function $t$. For $\kappa_s$ it is $2W(s)$, where $W(s)$ is the area of the set of all $(u,v)\in[0,x]\times[0,y]$ with $0\le s-u-v\le z$. (Write each of the three differences of $-(s-t)_+^2$ as an integral.) The map $(u,v)\mapsto(\frac u2,\frac v2)$ sends the set for $s=2$ into the set for $s=1$, so $W(2)\le4W(1)$ and $\Delta_h=8W(1)-2W(2)\ge0$.
+
+Second, two are $\ge0$ and two are $\le0$. Let $m$ be the smallest absolute value, $m+u$ and $m+v$ the two of the other sign. The fourth one is $m+u+v$, and the sums have absolute values $u$, $v$, $2m+u+v$. So
+\[
+\Delta_h=\int_0^m\bigl[h'(t)+h'(t+u)+h'(t+v)-h'(t+m+u+v)\bigr]\dd t\ge\int_0^m(3+3+3-9)\dd t=0 .
+\]
+
+\emph{Vectors} (F.~W.~Levi's method \cite[Section~6]{MN}). Three vectors span a real space of dimension at most $3$, so we may work in $\RR^3$. Let $e$ be a random unit vector, uniform on the sphere. By Archimedes, $\n{\langle v,e\rangle}$ is uniform on $[0,\n v]$. So the mean of $\Delta_h(\langle x,e\rangle,\langle y,e\rangle,\langle z,e\rangle)\ge0$ is $\Delta_F(x,y,z)$ with $F(t)=\int_0^1h(tu)\dd u$. Since $\int_0^1\kappa_s(tu)\dd u$ is $st-\frac{t^2}3$ for $t\le s$ and $s^2-\frac{s^3}{3t}$ for $t\ge s$, we get $6F=f$.
+\end{proof}
+The same method, applied to Ressel's theorem, proves Theorem~\ref{thm:main} for those $f$ for which $(tf(t))'$ is in $\A$. This does not cover, for example, $1-e^{-t}$, where the derivative of $(tf(t))'$ is $(2-t)e^{-t}$.
+
+\section{Earlier work}\label{sec:prior}
+\textbf{Known cases.} \emph{Powers.} For $f=t^{1/2^n}$ see \cite[Corollary~2]{Re}; for $t^a$ with $0<a\le1$ see \cite[Theorem~9]{MN}, by Levi's method, which needs a homogeneous $f$ there. The powers with $a>2$ fail for $x=y=-z$ \cite[Remark~1]{Re}. S.~Lee \cite[Section~7]{Le} shows that $1<a<2$ and $a>2$ are not possible in any nonzero normed space. \emph{The case $\ln(1+t)$}, in the multiplicative form with factors $1+\n x$, is in two public lists of machine-assisted results, lean4human (`MultiplicativeHornichHlawkaInnerProductSpaces') and trureturing (`marinescu-niculescu-2024-multiplicative-hornich-hlawka'), with the date 9 December 2026. We saw only the titles. We do not count this case as a result of this paper.
+
+\textbf{Real numbers and cones.} For real $x,y,z$ Theorem~\ref{thm:main} is Ressel's Theorem~1. D.-\c S.~Marinescu and C.~P.~Niculescu \cite[Theorems~7 and~9]{MN3} state it without the condition $f\ge0$, and also for $n$ real numbers. For $x,y,z\ge0$ it is enough that $f'''\ge0$; this is a result of T.~Popoviciu from 1946, see \cite{NS}. C.~P.~Niculescu and S.~Sra \cite{NS} study functions on convex cones with positive differences, for example determinants of positive semidefinite matrices; there $x,y,z$ lie in the cone. For determinants see also the work of M.~Lin and D.~Serre cited in \cite{NS,MN}. Here $x,y,z$ are arbitrary vectors, and signs matter: $t^3$ has $f'''\ge0$ but violates (ii).
+
+\textbf{Niculescu's Theorem~17 and Proposition~2} \cite{Ni} are for vectors in the positive cone $\RR^N_+$ and have other forms. Theorem~17 says that $f(\n{x+y}^2)+f(\n{y+z}^2)+f(\n{z+x}^2)\ge f(\n x^2+\n y^2+\n z^2)+f(\n{x+y+z}^2)+f(0)$ for nondecreasing concave $f$. Proposition~2 says that $\frac13(f(\n x)+f(\n y)+f(\n z))+f(\n{x+y+z})\ge\frac23(f(\n{x+y})+f(\n{y+z})+f(\n{z+x}))$ if $f(0)=0$, $f$ is nondecreasing and $f(\sqrt u)$ is convex. The paper adds: ``We leave open the problem whether Propositions 17 and 2 still work for all triplets of vectors in $\RR^N$.'' (Theorem~17 is meant.) Taken literally, they do not, already for $N=1$. This says nothing about versions with other conditions on $f$. For Theorem~17 take $x=y=1$, $z=-1$ and $f(u)=\sqrt u$: the claim would be $2\ge\sqrt3+1$ (the paper itself notes that its inequality (7.1), the case of the square root, fails for arbitrary vectors). For Proposition~2 take $x=1$, $y=-1$, $z=0$ and $f(t)=t^2$: the claim would be $\frac23\ge\frac43$.
+
+\textbf{What was searched and read.} We found no earlier proof of the general statement in the places searched (24 December 2026: DataCite, web searches, the public lists named above; no citation index was used). We read \cite{Re} and \cite{MN} completely, of \cite{Ni} and \cite{Le} Section~7, of \cite{MN3} Section~6, and of \cite{NS} the first pages. N.~El Idrissi and H.~Zoubeir \cite{EZ} prove a related product inequality; it has no functions of the norm. \textbf{Not read:} the journal version of the survey, \emph{A new look at the Hornich--Hlawka inequality} \cite{MN2}; it may contain more than the preprint. Also not read: \cite{BW,Ho}.
+
+\section{Programs, Lean, and status}\label{sec:status}
+\begingroup\small
+\emph{Lean.} \file{lean/HlawkaNorm.lean} proves in Lean~4 with Mathlib, for all real and complex inner product spaces: \eqref{F}, \eqref{HH}, Lemma~\ref{lem:core}, Theorem~\ref{thm:main} for $f$ that are continuous on $[0,\infty)$ and three times differentiable on $(0,\infty)$ with $f'\ge0$, $f''\le0$, $f'''\ge0$, with the term $bt^2$, the examples $\ln(1+t)$, $\frac t{1+t}$, $1-e^{-t}$, $t^a$, and Theorem~\ref{thm:sharp} for three times differentiable $f$, with real numbers in (i). Not in Lean: functions in $\A$ without a third derivative other than $\kappa_s$, $3$-alternating functions defined by differences, Corollary~\ref{cor:shift}, part (c) for $n$ vectors, and the rest of Section~\ref{sec:nec}.
+
+\emph{Programs.} \file{check/check.py} expands Hlawka's identity with integer coefficients, tests Lemma~\ref{lem:core} with exact fractions for real numbers and with floating point numbers for vectors, tests the theorem for several functions, and checks the examples. Planted errors must be found. The proofs do not depend on it.
+
+\emph{Status and use of AI.} The proofs, the programs, the search for earlier work and the writing were done by AI agents (Claude models, Anthropic). One session wrote notes with a proof of Theorem~\ref{thm:main}, and one other AI session refereed these notes. The session that wrote this paper proved every step again, found the shorter proof of Lemma~\ref{lem:core}, added Section~\ref{sec:nec} and the Lean file. Another session refereed this text, the Lean statements and the check program, with its own programs. It found no wrong statement and no gap. Its corrections are included here: credit, one side remark, and wording. No human expert has checked this work.
+\par\endgroup
+
+\begin{thebibliography}{99}\raggedright\small
+\bibitem{BW} R. P. Boas, D. V. Widder, \emph{Functions with positive differences}, Duke Math. J. \textbf{7} (1940), 496--503. Not read.
+\bibitem{EZ} N. El Idrissi, H. Zoubeir, \emph{Two Hornich--Hlawka-type and Gram matrix-based inequalities}, preprint, 2026, \href{https://arxiv.org/abs/2601.18768}{arXiv:2601.18768}.
+\bibitem{Ho} H. Hornich, \emph{Eine Ungleichung f\"ur Vektorl\"angen}, Math. Z. \textbf{48} (1942), 268--274. Not read.
+\bibitem{Le} S. Lee, \emph{Constructions and reductions on the Hornich--Hlawka inequality and its generalizations}, preprint, 2026, \href{https://arxiv.org/abs/2610.23785}{arXiv:2610.23785}.
+\bibitem{MN} D.-\c S. Marinescu, C. P. Niculescu, \emph{A survey of the Hornich--Hlawka inequality}, preprint, 2024, \href{https://arxiv.org/abs/2407.03278}{arXiv:2407.03278}.
+\bibitem{MN2} D.-\c S. Marinescu, C. P. Niculescu, \emph{A new look at the Hornich--Hlawka inequality}, Results Math. \textbf{80} (2025), 149, \href{https://doi.org/10.1007/s00025-025-02464-9}{doi:10.1007/s00025-025-02464-9}. Not read.
+\bibitem{MN3} D.-\c S. Marinescu, C. P. Niculescu, \emph{Old and new on the $3$-convex functions}, Math. Inequal. Appl. \textbf{26} (2023), 911--933, \href{https://doi.org/10.7153/mia-2023-26-56}{doi:10.7153/mia-2023-26-56}.
+\bibitem{Ni} C. P. Niculescu, \emph{Functional inequalities in the framework of Banach spaces}, preprint, version 2, 15 August 2024, \href{https://arxiv.org/abs/2405.20097v2}{arXiv:2405.20097v2}.
+\bibitem{NS} C. P. Niculescu, S. Sra, \emph{The Hornich--Hlawka functional inequality for functions with positive differences}, preprint, 2023, \href{https://arxiv.org/abs/2301.08342}{arXiv:2301.08342}.
+\bibitem{Re} P. Ressel, \emph{The Hornich--Hlawka inequality and Bernstein functions}, J. Math. Inequal. \textbf{9} (2015), 883--888, \href{https://doi.org/10.7153/jmi-09-72}{doi:10.7153/jmi-09-72}.
+\end{thebibliography}
+\end{document}

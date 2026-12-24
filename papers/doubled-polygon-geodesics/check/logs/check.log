@@ -1,0 +1,29 @@
+1. Closed geodesics on the doubled n-gon, traced without theory (middle lines of the strips)
+   n =  3:  13 geodesics, least index  6 = 2*3; smallest (index, segments): [(6, 4), (6, 6)]
+   n =  5:  30 geodesics, least index 10 = 2*5; smallest (index, segments): [(10, 10), (10, 10), (19, 4), (19, 8)]
+   n =  7:  45 geodesics, least index 14 = 2*7; smallest (index, segments): [(14, 14), (14, 14), (14, 14), (39, 4)]
+   n =  9:  54 geodesics, least index  6 = 2*3; smallest (index, segments): [(6, 6), (17, 6), (18, 18), (18, 18)]
+   n = 15:  82 geodesics, least index  6 = 2*3; smallest (index, segments): [(6, 6), (10, 10), (10, 10), (18, 6)]
+   n = 21:  96 geodesics, least index  6 = 2*3; smallest (index, segments): [(6, 6), (14, 14), (14, 14), (14, 14)]
+2. Curves through midpoints of edges (Lemma 7)
+   253 pairs (n, step), n <= 45: each arc as long as one segment is a shortest path; identity exact at 500 rational points
+3. The invariants Phi and E on the double n-gon (Lemma 4)
+   weighted crossings of the cylinders equal -E on 760 random closed paths, n <= 39 (E taken with the labels -m..m)
+4. Orbit vectors (Lemmas 5 and 6)
+   n =  3:   407 vectors with |v|^2 <= 900, least |v|^2/F for v not horizontal 1.0000
+   n =  5:   225 vectors with |v|^2 <= 900, least |v|^2/F for v not horizontal 1.8944
+   n =  7:   177 vectors with |v|^2 <= 900, least |v|^2/F for v not horizontal 2.4980
+   n =  9:    95 vectors with |v|^2 <= 500, least |v|^2/F for v not horizontal 2.6881
+   n = 15:    50 vectors with |v|^2 <= 300, least |v|^2/F for v not horizontal 2.8847
+   n = 21:    35 vectors with |v|^2 <= 200, least |v|^2/F for v not horizontal 2.9408
+   n = 35:    21 vectors with |v|^2 <= 150, least |v|^2/F for v not horizontal 2.9786
+   the estimate of Lemma 6 holds on a grid for odd n from 7 to 401, and fails for n = 5
+5. F mod p equals the class of v modulo 1 - zeta in Z[zeta], exact, 300 words for each p = 3, 5, 7, 11, 13, 17
+6. Lengths and heights of the strips (Lemmas 2 to 4) against traced geodesics
+   n =  3: 12 directions, gcd(F, n) in [1, 3], 144 geodesics, all as predicted
+   n =  5: 10 directions, gcd(F, n) in [1, 5], 120 geodesics, all as predicted
+   n =  7: 10 directions, gcd(F, n) in [1, 7], 120 geodesics, all as predicted
+   n =  9: 12 directions, gcd(F, n) in [1, 3, 9], 144 geodesics, all as predicted
+   n = 15: 11 directions, gcd(F, n) in [1, 3, 5], 132 geodesics, all as predicted
+   n = 21: 10 directions, gcd(F, n) in [1, 3, 7], 120 geodesics, all as predicted
+ALL TESTS PASS
