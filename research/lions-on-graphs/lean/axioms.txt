@@ -1,0 +1,6 @@
+'Lions.path_one_lion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lions.path_recontamination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lions.lionGraph_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lions.no_polite_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lions.nonStacked_but_not_polite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Lions.converse_false' depends on axioms: [propext, Classical.choice, Quot.sound]

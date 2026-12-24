@@ -7,7 +7,7 @@
 
 ![Four pictures of the graph K 2,3. Lions start on x and 1, go to 2 and y, then to x and 3, then to 1 and y. The clean set grows from two to three, four and five vertices.](picture.svg)
 
-> **Status (24 December 2026):** true. The proof is by hand ([PROOF.md](PROOF.md)). It was found and written by an AI session. A complete computer search confirms the theorem for k = 2, 3, 4, 5. For K_{2,3} a second program, written by another AI session, gives the same answer. A further AI session (also a Claude model) refereed the proof and this page on 24 December 2026. It proved the theorem on its own before it read the proof, found every step right, and confirmed the computed statements with its own programs. Its corrections to the text are included. No human expert has checked the proof. We found no earlier answer in the places searched. The question is quoted from the conference paper of 2022. We have not read the journal version of 2023, and an answer could be there, see [prior work](#prior-work).
+> **Status (24 December 2026):** true. The proof is by hand ([PROOF.md](PROOF.md)). The theorem is also **proved in Lean 4** for every k ≥ 2 ([lean/](lean/)), so a computer has checked every step of a proof of it; the directing session compared the rules of the game in Lean with those of the paper. It was found and written by an AI session. A complete computer search confirms the theorem for k = 2, 3, 4, 5. For K_{2,3} a second program, written by another AI session, gives the same answer. A further AI session (also a Claude model) refereed the proof and this page on 24 December 2026. It proved the theorem on its own before it read the proof, found every step right, and confirmed the computed statements with its own programs. Its corrections to the text are included. No human expert has checked the proof. We found no earlier answer in the places searched. The question is quoted from the conference paper of 2022. We have not read the journal version of 2023, and an answer could be there, see [prior work](#prior-work).
 
 ## The game
 
@@ -74,6 +74,8 @@ For k = 2 this is K_{2,3}. The other k − 2 vertices of G_k are joined to every
 ```sh
 sh check.sh        # a few seconds, needs Python 3.9
 ```
+
+[lean/](lean/) has a proof in Lean 4 with Mathlib, without gaps (`sorry`) and with the three standard axioms only. It is shorter than the one in PROOF.md and gives a more general reason: if a graph has at least k + 3 vertices, and the pairs of vertices that are *not* joined contain no path with 4 vertices, then k polite lions always leave at least two vertices dirty. [lean/README.md](lean/README.md) explains the definitions and this proof. The comparison of all graphs with at most 5 vertices is not in Lean.
 
 [check.py](check.py) plays the three steps for k = 2, …, 8. It searches all positions for k = 2, …, 5. For k = 2, 3, 4 it also tests the backward argument of the proof on all states and all polite steps. It tries all connected graphs with at most 5 vertices. Three changed situations must give the opposite answer; the output calls them "planted errors" ([check.out](check.out)). [picture.py](picture.py) draws the picture.
 
