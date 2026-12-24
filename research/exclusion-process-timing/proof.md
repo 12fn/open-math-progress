@@ -1,10 +1,10 @@
 # Proofs
 
-> **Checking status (24 December 2026): AI-generated, read by one AI referee, no human review.** Sections 0 to 7 were written by an AI agent (Claude) and read by one fresh AI referee (Claude), who found no wrong step and asked for corrections of wording and of tests. These are in. Sections 8 and 9 were written by that referee and checked by one other AI session. Changes made while this page was built, which no referee has read, are marked "(added on this page)". Nothing here is proved in Lean.
+> **Checking status (24 December 2026): AI-generated, read by one AI referee, no human review.** Sections 0 to 7 were written by an AI agent (Claude) and read by one fresh AI referee (Claude), who found no wrong step and asked for corrections of wording and of tests. These are in. Sections 8 and 9 were written by that referee and checked by one other AI session. Changes made while this page was built, which no referee has read, are marked "(added on this page)". Sections 10 to 15 came later and were read by another fresh AI referee; their status is given [there](#which-bonds-can-gain). Nothing here is proved in Lean.
 
 Programs named below are in [checks/](checks/). The question, the results in plain words and the credits are in [README.md](README.md); the sources are in [PRIOR_WORK.md](PRIOR_WORK.md).
 
-**Contents.** [0 Tools](#0-tools) · [1 A gain with three sites](#1-an-explicit-gain-with-three-sites) · [2 Every length from three on](#2-every-length-from-three-on) · [3 One and two sites](#3-no-gain-with-one-or-two-sites) · [4 Entry only or exit only](#4-entry-only-or-exit-only-no-gain-for-any-length) · [5 Upper bounds](#5-how-large-can-the-gain-be) · [6 Fast modulation](#6-fast-modulation) · [7 Small smooth modulation](#7-small-smooth-modulation) · [8 Entry and exit in every line](#8-additions-by-the-referee-entry-and-exit-in-every-line) · [9 Time reversal](#9-additions-by-the-referee-reversing-the-schedule)
+**Contents.** [0 Tools](#0-tools) · [1 A gain with three sites](#1-an-explicit-gain-with-three-sites) · [2 Every length from three on](#2-every-length-from-three-on) · [3 One and two sites](#3-no-gain-with-one-or-two-sites) · [4 Entry only or exit only](#4-entry-only-or-exit-only-no-gain-for-any-length) · [5 Upper bounds](#5-how-large-can-the-gain-be) · [6 Fast modulation](#6-fast-modulation) · [7 Small smooth modulation](#7-small-smooth-modulation) · [8 Entry and exit in every line](#8-additions-by-the-referee-entry-and-exit-in-every-line) · [9 Time reversal](#9-additions-by-the-referee-reversing-the-schedule) · [10 Every pair of bonds](#10-every-pair-of-bonds-can-gain) · [11 Three sites, and one inner bond](#11-storage-functions-three-sites-and-one-inner-bond-at-fixed-rates) · [12 Small variations](#12-small-variations-one-inner-bond-and-equal-rates) · [13 One store](#13-one-store-of-any-capacity-and-one-common-rhythm-behind-the-entry) · [14 Larger gains](#14-larger-gains-for-long-lines) · [15 The weakest steps](#15-the-weakest-steps-of-sections-10-to-14)
 
 **Setting.** Sites $`1..L`$, at most one particle per site. Bond 0 is the entry (rate $`a_0(t)`$, if site 1 is empty), bond $`i`$ is the hop $`i\to i+1`$ (rate $`a_i(t)`$, if $`i`$ is full and $`i+1`$ empty), bond $`L`$ is the exit (rate $`a_L(t)`$). Rates are positive, bounded, measurable and jointly $`T`$-periodic. $`J_{\mathrm{per}}`$ is the long-run mean number of particles passed per unit time; $`J_{\mathrm{av}}`$ is the current when each rate is replaced by its mean. The gain is $`J_{\mathrm{per}}/J_{\mathrm{av}}-1`$. $`M_k`$ is the integral of $`a_k`$ over one period. The law obeys $`x'=A(t)x`$ with $`A=\sum_k a_kQ_k`$. $`J_L(r)`$ is the steady current at constant rates $`r`$. $`N_k(t)`$ counts the hops on bond $`k`$.
 
@@ -20,6 +20,13 @@ Programs named below are in [checks/](checks/). The question, the results in pla
 | Proposition 7 | a small sinusoidal modulation gives a very small gain at $`L=3`$ (exact second-order coefficient) |
 | Theorem 8 | bonds 0 and 3 both vary: a gain for every $`L\ge3`$ (for $`L=3`$ these are entry and exit) |
 | Theorem 9 | reversing the schedule in time does not change the current |
+| Theorem 10 | for every $`L\ge3`$ and every pair of bonds: small variations of just these two give a gain, around suitable constant rates, in general unequal |
+| Theorem 11 | $`L=3`$, all rates vary: $`J_{\mathrm{per}}\le(2A_0+3A_1+3A_2+2A_3)/28`$, so no gain with equal averages (computer-assisted) |
+| Theorem 12 | only one inner bond varies, any amplitude: no gain at nine sets of rates for $`L=3`$ and at equal rates for $`L=4`$ (computer-assisted) |
+| Theorem 13 | only one inner bond varies, small variations, all rates, $`2\le L\le4`$: always a loss (computer-assisted) |
+| Theorem 14 | small variations around equal rates, $`2\le L\le5`$: always a loss, unless all bonds vary by the same function (computer-assisted) |
+| Theorem 15 | one store of any capacity: never a gain; a line of any length in which all rates but the entry (or all but the exit) follow one rhythm: never a gain |
+| Proposition 16 | gains above 0.22 % for every $`L\ge4`$, 0.32 % for every $`L\ge5`$, 0.38 % for every $`L\ge6`$ (computer-assisted) |
 
 ## 0. Tools
 
@@ -160,7 +167,7 @@ E\iint v(x)v(y)\,D_xD_yF(X)\,dx\,dy=-E\sum_{\text{classes }C}\Bigl(\int_C v\Bigr
 
 With $`a_1..a_L`$ constant, $`J_{\mathrm{per}}`$ is unchanged when $`a_0`$ is shifted in time. The mean over all shifts is the constant mean rate. Concavity and continuity (T3) give $`J_{\mathrm{per}}(a_0)\le J_{\mathrm{per}}(\text{mean})=J_{\mathrm{av}}`$. For the exit, exchange particles and holes and reverse the chain. ∎
 
-*Remarks.* With Theorem 1 this is sharp in one sense: varying only the entry and one inner bond can give a gain, and so can varying only the entry and the exit (Example 4a). For an inner bond $`F`$ is a matroid *intersection* number and the pathwise statement is false (`check_entry.py` finds failures), so this proof does not cover it. The same program tests the equivalence relation, compares the path count with a max-flow solver, and tests concavity from the master equation.
+*Remarks.* With Theorem 1 this is sharp in one sense: varying only the entry and one inner bond can give a gain, and so can varying only the entry and the exit (Example 4a). More generally, every pair of bonds can give a gain, for every $`L\ge3`$ ([Theorem 10](#10-every-pair-of-bonds-can-gain)). For an inner bond $`F`$ is a matroid *intersection* number and the pathwise statement is false (`check_entry.py` finds failures), so this proof does not cover it. The same program tests the equivalence relation, compares the path count with a max-flow solver, and tests concavity from the master equation.
 
 **Example 4a (entry and exit together).** $`L=3`$, two phases of length $`3/50`$, rates
 
@@ -194,7 +201,7 @@ We do not claim that these bounds are sharp.
 
 the difference has a denominator with positive coefficients and a numerator equal to a polynomial with nonnegative coefficients plus six terms $`m_1+m_2-2\sqrt{m_1m_2}`$. ∎
 
-The $`4/3`$ cannot be improved by comparing with the two-site bounds alone: rates $`(1,B,B,1)`$, $`B\to\infty`$, reach it. The gains actually found are far smaller ([CONJECTURES.md](CONJECTURES.md)).
+The $`4/3`$ cannot be improved by comparing with the two-site bounds alone: rates $`(1,B,B,1)`$, $`B\to\infty`$, reach it. The gains actually found are far smaller, below 0.4 % ([CONJECTURES.md](CONJECTURES.md), and [section 14](#14-larger-gains-for-long-lines)).
 
 ## 6. Fast modulation
 
@@ -283,3 +290,247 @@ Then the imaginary part of $`H`$ is a symmetric matrix, and $`c(p+iq)=c(p)+c(q)`
 In words: to second order, a modulation with phase shifts between the bonds does exactly as much as two modulations without them, added up. So if the size is measured by a weighted sum of $`\lvert v_k\rvert^2`$, the best modulation of a single frequency needs no phase shift other than 0 or half a period. With separate limits $`\lvert v_k\rvert\le r_k`$ for three or more bonds we do not know whether this is still true.
 
 (`time_reversal.py` tests the step $`N-L\le M\le N`$ and the reversal of paths on random ring orders, compares certified currents of 21 random schedules with their reversals, looks for an odd power of $`T`$, and compares $`H`$ with its transpose in exact fractions. These are tests, not part of the proofs.)
+
+---
+
+# Which bonds can gain
+
+*Status of sections 10 to 15: AI-generated, read by one AI referee, no human review. Sections 10, 11, 12 and 14 were written by an AI agent (Claude), later than sections 0 to 9. One fresh AI referee (Claude) read them, found no mathematical error and asked for corrections of wording and one more assertion in a program; these are in ([report](audit/AUDIT-which-bonds.md)). Section 13 and the larger gains in section 14 were found by that referee. Section 13 was checked by hand by one other AI session only. Not in Lean. The notation is that of the sections above.*
+
+A rate that *varies* is not constant. All rates that are not said to vary are constant and positive. $`A_b`$ is the time average of $`a_b`$.
+
+## 10. Every pair of bonds can gain
+
+**Theorem 10.** For every $`L\ge3`$ and every pair of bonds $`0\le j\lt k\le L`$ there are positive constant rates $`r_0,\dots,r_L`$, in general unequal, and a frequency $`\omega\gt0`$ and numbers $`v_j,v_k\ne0`$, such that the rates
+
+```math
+a_i(t)=r_i(1+\varepsilon v_i\cos\omega t)\quad(i=j,k),\qquad a_i(t)=r_i\quad(i\ne j,k)
+```
+
+have $`J_{\mathrm{per}}\gt J_{\mathrm{av}}`$ for all small $`\varepsilon\gt0`$. How small is not estimated.
+
+So for every $`L\ge3`$ and every set of at least two bonds, some schedule that varies only bonds of this set has a gain: take two bonds of the set. For $`L\le2`$ no schedule has a gain (Theorem 3). The word *unequal* matters: around equal rates there is no gain at $`L=3`$ (Theorem 11), and small variations give none for $`L\le5`$ (Theorem 14).
+
+The proof has three parts. Distance $`k-j=1,2,3`$ is settled by exact numbers at $`L=3`$. For larger distances we use a limit in which entries and exits are rare. Then other bonds are added on either side.
+
+**Step 1: the formula.** Let $`A=\sum r_iQ_i`$, $`A\pi=0`$, and let $`J`$ be the current at the rates $`r`$. Let $`e_i`$ be the row that is 1 on the states in which bond $`i`$ can move. Count the current at one fixed bond $`b`$. Let $`h`$ be a row with $`hA+r_be_b=J\cdot(1,\dots,1)`$ and put $`g_i=hQ_i+1\{i=b\}e_b`$. In this section let $`V_i=r_iv_i`$, $`g_V=\sum V_ig_i`$ and $`Q_V=\sum V_iQ_i`$. As in [Proposition 7](#7-small-smooth-modulation),
+
+```math
+J_{\mathrm{per}}=J+c\,\varepsilon^2+O(\varepsilon^3),\qquad c=\tfrac12\,\mathrm{Re}\,g_V(i\omega-A)^{-1}Q_V\pi .\qquad\text{(1)}
+```
+
+$`J_{\mathrm{av}}=J`$, because the cosine has mean 0. So $`c\gt0`$ gives a gain for all small $`\varepsilon\gt0`$.
+
+**Step 2: distances 1, 2 and 3.** At $`L=3`$ the program `two_bonds_exact.py` evaluates (1) in exact fractions. In each case $`c\gt0`$.
+
+| pair | rates $`r`$ | $`v`$ | $`\omega`$ | $`c/J`$ |
+|---|---|---|---|---|
+| 0, 1 | 1/3, 14, 1/3, 1 | 7, 4, 0, 0 | 12 | $`5.99\cdot10^{-3}`$ |
+| 1, 2 | 9/2, 5/4, 75, 1 | 0, 10, 3, 0 | 90 | $`5.96\cdot10^{-3}`$ |
+| 0, 2 | 1/4, 10, 1/4, 1 | 3, 0, −4, 0 | 12 | $`5.10\cdot10^{-3}`$ |
+| 0, 3 | 3/5, 100000, 32, 1 | 2, 0, 0, −1 | 30 | $`4.91\cdot10^{-4}`$ |
+
+**Step 3: entry and exit, $`L\ge4`$.** *Claim.* Let $`L\ge4`$, $`r_1=r_{L-1}=\Lambda`$ with $`\Lambda\ge L^2`$, $`r_i=1`$ for $`2\le i\le L-2`$, and
+
+```math
+a_0=\eta(1+\varepsilon\cos\omega t),\qquad a_L=\eta(1-\varepsilon\cos\omega t).
+```
+
+Choose a suitable $`\omega\gt0`$, then $`\eta\gt0`$ small, then $`\varepsilon\gt0`$ small. Then there is a gain.
+
+*Proof.* Count at the exit, $`b=L`$. Let $`A_{\mathrm{in}}=\sum_{1\le i\le L-1}r_iQ_i`$, so $`A=A_{\mathrm{in}}+\eta(Q_0+Q_L)`$. Let $`c(\eta)`$ be the coefficient (1) for $`V=(\eta,0,\dots,0,-\eta)`$. We compute the limit of $`c(\eta)/\eta^2`$ as $`\eta\to0`$ with $`\omega`$ fixed.
+
+*(a) The inner motion.* $`A_{\mathrm{in}}`$ keeps the number $`N`$ of particles, and particles move only to the right. For each $`N=0,\dots,L`$ the only absorbing state is $`s_N`$, in which the $`N`$ particles are packed on the sites $`L-N+1..L`$. It is reached from every state with $`N`$ particles. No closed loop of moves exists, so $`A_{\mathrm{in}}`$ is triangular in a suitable order of the states, and its eigenvalues are real. So $`i\omega-A_{\mathrm{in}}`$ is invertible and $`(i\omega-A)^{-1}\to(i\omega-A_{\mathrm{in}})^{-1}`$.
+
+*(b) The stationary law.* A limit point $`p`$ of $`\pi`$ as $`\eta\to0`$ satisfies $`A_{\mathrm{in}}p=0`$. So $`p=\sum_Np_Ns_N`$, where $`s_N`$ also denotes the point mass. Let $`1_N`$ be the row that is 1 on the states with $`N`$ particles. Since $`1_NA_{\mathrm{in}}=0`$, we have $`1_N(Q_0+Q_L)\pi=0`$ for every $`\eta`$, and in the limit $`1_N(Q_0+Q_L)p=0`$. In $`s_N`$ the entry is possible if and only if $`N\le L-1`$, and the exit if and only if $`N\ge1`$. So $`(p_N)`$ is stationary for the walk on $`0..L`$ with steps $`+1`$ and $`-1`$ at equal rates, that is $`p_N=1/(L+1)`$. Hence $`\pi\to\frac1{L+1}\sum_Ns_N`$ and $`J/\eta\to L/(L+1)`$.
+
+*(c) The row $`h`$.* Normalise $`h(s_0)=0`$. *Claim:* $`h\to H(N(\text{state}))`$ with
+
+```math
+D_N:=H(N+1)-H(N)=\frac{L-N}{L+1},\qquad 0\le N\le L-1 .
+```
+
+First let $`h^*`$ be any limit point of $`h/\max(1,\lVert h\rVert_\infty)`$. As $`J`$ and $`\eta`$ tend to 0, $`h^*A_{\mathrm{in}}=0`$. So $`h^*`$ does not change along the inner motion to the absorbing state, and $`h^*=H^*(N)`$. Now apply $`hA+\eta e_L=J\cdot(1,\dots,1)`$ to $`s_N`$, where $`A_{\mathrm{in}}s_N=0`$, and divide by $`\eta`$:
+
+```math
+h(Q_0+Q_L)s_N+1\{N\ge1\}=J/\eta .\qquad\text{(2)}
+```
+
+If $`\lVert h\rVert_\infty`$ were unbounded, division of (2) by it would give, along a subsequence, $`H^*(Q_0+Q_L)s_N=0`$ for all $`N`$. Then $`H^*`$ is harmonic for the walk on $`0..L`$, so it is constant and equal to $`H^*(0)=0`$, against $`\lVert h^*\rVert_\infty=1`$. So $`h`$ stays bounded, every limit point has the form $`H(N)`$ with $`H(0)=0`$, and (2) becomes in the limit
+
+```math
+1\{N\lt L\}D_N+1\{N\ge1\}(1-D_{N-1})=\frac L{L+1}.
+```
+
+So $`D_0=L/(L+1)`$ and $`D_N=D_{N-1}-1/(L+1)`$. This proves the claim. In the limit, at a state $`x`$ with $`N`$ particles,
+
+```math
+g_0(x)=1\{\text{site 1 empty}\}\,D_N,\qquad g_L(x)=1\{\text{site }L\text{ full}\}\,(1-D_{N-1}),\qquad 1-D_{N-1}=\frac N{L+1}.
+```
+
+*(d) The four kernels.* Let $`K_{ij}(t)=g_ie^{A_{\mathrm{in}}t}q_j`$ with the limits $`g_i`$ and $`q_j=Q_jp`$. By (a), $`e^{A_{\mathrm{in}}t}`$ converges exponentially fast as $`t\to\infty`$. A constant part $`C`$ of $`K_{ij}`$ contributes $`C/(i\omega)`$ to $`g_i(i\omega-A_{\mathrm{in}})^{-1}q_j`$. Its real part is 0, so only the decaying part counts. Let $`T_1,\dots,T_{L-1}`$ be independent, $`T_i`$ exponential with rate $`r_i`$, let $`\tau=T_1+\dots+T_{L-1}`$ and $`S=1+2+\dots+(L-1)=L(L-1)/2`$.
+
+* $`K_{00}`$: from $`s_N`$ with $`N\le L-1`$ a particle is put on site 1. Now there are $`N+1`$ particles, and $`g_0`$ is $`D_{N+1}`$ once site 1 is empty; for $`N=L-1`$ it is 0. For $`N\le L-2`$ site 2 is empty in $`s_N`$, so site 1 becomes empty after the time $`T_1`$ and stays empty. The decaying part is $`-P(T_1\gt t)\frac1{L+1}\sum_{N=0}^{L-2}D_{N+1}=-P(T_1\gt t)\,S/(L+1)^2`$.
+* $`K_{LL}`$: from $`s_N`$ with $`N\ge1`$ the particle on site $`L`$ is removed. For $`N\ge2`$ site $`L-1`$ is full, so site $`L`$ is refilled after $`T_{L-1}`$ and stays full; the weight is $`(N-1)/(L+1)`$. The decaying part is $`-P(T_{L-1}\gt t)\,S/(L+1)^2`$.
+* $`K_{L0}`$: a particle is put on site 1, and $`g_L`$ asks for site $`L`$. If $`N\ge1`$, site $`L`$ is full in $`s_N`$ and stays full: a constant. If $`N=0`$, the single particle needs the time $`\tau`$ to reach site $`L`$, and the weight is $`1/(L+1)`$. The decaying part is $`-P(\tau\gt t)/(L+1)^2`$.
+* $`K_{0L}`$: a particle leaves from site $`L`$ of $`s_N`$, and $`g_0`$ asks for site 1. If $`N\le L-1`$, site 1 is empty and stays empty: a constant. If $`N=L`$, the hole reaches site 1 after $`T_{L-1}+\dots+T_1`$, which is distributed as $`\tau`$, and the weight is $`D_{L-1}=1/(L+1)`$. The decaying part is $`-P(\tau\gt t)/(L+1)^2`$.
+
+*(e) The limit.* With $`C_X(\omega)=\int_0^\infty P(X\gt t)\cos(\omega t)\,dt`$, and because $`V_0V_L=-\eta^2`$,
+
+```math
+\lim_{\eta\to0}\frac{c(\eta)}{\eta^2}=\frac1{(L+1)^2}\Bigl[C_\tau(\omega)-\frac S2\bigl(C_{T_1}(\omega)+C_{T_{L-1}}(\omega)\bigr)\Bigr].\qquad\text{(3)}
+```
+
+As $`\omega\to0`$, $`C_X(\omega)\to E\,X`$, and the bracket tends to
+
+```math
+E\,\tau-\frac S\Lambda=(L-3)+\frac2\Lambda-\frac{L(L-1)}{2\Lambda}\ \gt\ (L-3)-\frac{L^2}{2\Lambda}\ \ge\ \frac12 .
+```
+
+Fix an $`\omega\gt0`$ for which (3) is positive, then $`\eta`$, then $`\varepsilon`$. ∎
+
+*Why it works.* Entries and exits are rare. An extra entry helps a later exit if the line was empty, and an extra exit helps a later entry if it was full, each only after the crossing time $`\tau`$. Two extra entries hinder each other only for the short time $`1/\Lambda`$. So it pays to let entry and exit take turns, with a period comparable with $`\tau`$.
+
+**Step 4: adding bonds outside.**
+
+**Lemma E.** Let a chain with $`m`$ sites have rates $`a_0,\dots,a_m`$ that are continuous, positive and $`T`$-periodic, and a gain. Add bonds $`m+1..L`$ with the constant rate $`R`$. For all large $`R`$ the chain with $`L`$ sites has a gain. The same holds if the new bonds are added in front of bond 0.
+
+*Proof.* This is the argument of [Theorem 2](#2-every-length-from-three-on) without numbers. Let $`u=\max a_m`$ and $`R\gt u`$. The sites $`m+1..L`$ receive particles at rate at most $`u`$. By the attractive coupling they stay below the exclusion process with entry rate $`u`$, inner rates $`R`$ and exit rate $`R-u`$, whose stationary law is the product law of density $`u/R`$. So in the periodic regime $`P(\text{site }m+1\text{ full})\le u/R`$ at all times.
+
+The law $`y`$ of the sites $`1..m`$ satisfies $`y'=A(t)y+s(t)`$. Here $`A(t)`$ is the generator of the chain with $`m`$ sites, and $`s`$ corrects the exits blocked by site $`m+1`$, so $`\lVert s\rVert_1\le2u^2/R`$. The chain with $`m`$ sites contracts vectors of sum 0 by a fixed factor over some number of periods, since it is irreducible with positive rates. So $`y-x\to0`$ uniformly in $`t`$ as $`R\to\infty`$, where $`x`$ is its periodic law. The current is the mean of $`a_0P(\text{site 1 empty})`$, so $`J_{\mathrm{per}}(L)\to J_{\mathrm{per}}(m)`$. By (T1), $`J_{\mathrm{av}}(L)\le J_{\mathrm{av}}(m)`$. So the gain survives. For bonds in front, exchange particles and holes and number the bonds backwards (bond $`k`$ becomes $`m-k`$); this keeps all currents. ∎
+
+**Step 5: all pairs.** Let $`d=k-j`$. Place a chain with a gain from Steps 2 and 3 on consecutive bonds of $`0..L`$. Lemma E, used on the right and then on the left, adds the other bonds.
+
+* $`d\ge4`$: Step 3 with $`d`$ sites, on the bonds $`j..k`$.
+* $`d=3`$: the pair 0, 3 at $`L=3`$, on the bonds $`j..k`$.
+* $`d=2`$: if $`k\lt L`$, the pair 0, 2 at $`L=3`$, on the bonds $`j..j+3`$. If $`k=L`$, then $`j=L-2\ge1`$; take the mirror image (particles and holes exchanged), which varies the bonds 1 and 3, on the bonds $`j-1..k`$.
+* $`d=1`$: if $`L-k\ge2`$, the pair 0, 1 at $`L=3`$, on the bonds $`j..j+3`$. If $`j\ge2`$, its mirror image, which varies the bonds 2 and 3, on $`j-2..k`$. Otherwise $`L\le k+1=j+2\le3`$, so $`L=3`$ and $`j=1`$: the pair 1, 2. ∎
+
+*Tests.* `two_bonds_exact.py` also evaluates (1) exactly for entry and exit at $`L=4,5`$ and approaches the limit (3) as $`\eta\to0`$. `two_bonds_check.py` works from the definition, in floating point: matrix exponentials of a schedule that is constant on many short pieces, exits counted. It reproduces the four coefficients within 3 %, and it finds a gain of at least $`4.9\cdot10^{-5}`$ for each of the 52 pairs with $`3\le L\le6`$, with the rate $`10^6`$ on the added bonds.
+
+## 11. Storage functions: three sites, and one inner bond at fixed rates
+
+**Lemma S.** Let $`K`$ be a set of bonds, $`r`$ a vector of positive rates, $`J=J_{\mathrm{av}}(r)`$, and $`c_0,\dots,c_L`$ numbers with $`\sum_bc_br_b=J`$. Suppose that a polynomial $`V`$ satisfies for all laws $`x`$ (that is $`x\ge0`$ with sum 1)
+
+* (i) $`DV(x)\cdot Q_bx+1\{b=0\}\,e_0x\le c_b`$ for each $`b`$ in $`K`$;
+* (ii) the sum over all $`b`$ outside $`K`$ of $`r_b`$ times the left side of (i) is at most $`\sum_{b\notin K}c_br_b`$.
+
+Then for every schedule with bounded measurable rates $`a_b(t)\ge0`$ for $`b`$ in $`K`$ and $`a_b=r_b`$ for the other bonds,
+
+```math
+J_{\mathrm{per}}\le J+\sum_{b\in K}c_b\,(A_b-r_b).
+```
+
+*Proof.* Multiply (i) by $`a_b(t)`$ and add (ii):
+
+```math
+\frac{d}{dt}V(x(t))+a_0(t)\,e_0x(t)\le J+\sum_{b\in K}c_b\,(a_b(t)-r_b).
+```
+
+Integrate over one period of the periodic law. $`V`$ returns to its value. ($`V`$ is bounded on the set of laws, so the same bound holds for the long-run average of rates that are not periodic.) ∎
+
+*How it is used.* If the bound is to be sharp, all inequalities must be equalities at $`x=\pi`$, so $`c_b=\partial J_{\mathrm{av}}/\partial a_b(r)`$. Make $`V`$ homogeneous of degree $`d`$ with the help of $`s=\sum x_i`$. Then (i) and (ii) hold if the right side times $`s^d`$ minus the left side is of the form
+
+```math
+\sum_\mu x^\mu\,y^{\mathsf T}G_\mu\,y,\qquad y=x-\pi s,
+```
+
+where $`x^\mu`$ runs over the monomials of degree $`d-2`$ and every $`G_\mu`$ is positive definite. `storage_certificates.py` proves such identities in exact fractions. The coefficients of $`V`$ and the $`G_\mu`$ are in [checks/certificates/](checks/certificates/); they were found by semidefinite programming and then rounded. Storage functions and polynomial certificates of this kind are known tools; see [PRIOR_WORK.md](PRIOR_WORK.md).
+
+**Theorem 11 (three sites, all rates may vary).** For $`L=3`$ and every schedule, of any amplitude,
+
+```math
+J_{\mathrm{per}}\le\frac{2A_0+3A_1+3A_2+2A_3}{28}.
+```
+
+So if the four averages are equal, $`J_{\mathrm{per}}\le J_{\mathrm{av}}`$. (Computer-assisted, exact.)
+
+*Proof.* Lemma S with $`K=\{0,1,2,3\}`$, $`r=(1,1,1,1)`$, $`J=5/14`$, $`c=(\frac1{14},\frac3{28},\frac3{28},\frac1{14})`$ and $`V`$ of degree 5: `three_sites_all_bonds.json`. If all $`A_b=m`$, the right side is $`5m/14=J_{\mathrm{av}}`$. ∎
+
+**Theorem 12 (one inner bond, any amplitude, fixed rates).** $`J_{\mathrm{per}}\le J_{\mathrm{av}}`$ whenever only bond $`k`$ varies, with any amplitude and shape, its mean is $`r_k`$, and the other rates are the constants $`r_b`$, in these cases:
+
+* $`L=3`$, $`k=1`$, nine sets of rates: $`(1,1,1,1)`$, $`(1,\frac14,1,1)`$, $`(1,4,1,1)`$, $`(1,1,2,3)`$, $`(2,1,1,\frac12)`$, $`(3,1,2,1)`$, $`(\frac45,1,\frac27,\frac14)`$, $`(\frac14,1,\frac25,\frac1{10})`$, $`(1,1,\frac12,2)`$;
+* $`L=4`$, rates $`(1,1,1,1,1)`$, $`k=1`$ and $`k=2`$;
+* all multiples of these rates, and the mirror images (rates read backwards, bond $`L-k`$).
+
+*Proof.* Lemma S with $`K=\{k\}`$ and $`V`$ of degree 3 or 4: the files `three_sites_bond_1_a.json` to `three_sites_bond_1_i.json`, `four_sites_bond_1.json` and `four_sites_bond_2.json`. (Computer-assisted, exact.) A multiple is a change of the unit of time. ∎
+
+*Test.* `storage_check.py` tests the inequality of the proof of Lemma S and the bound itself in floating point, for all certificates, from its own copy of the chain.
+
+## 12. Small variations: one inner bond, and equal rates
+
+**Theorem 13 (one inner bond, small variations, all rates, up to four sites).** Let $`2\le L\le4`$ and $`1\le k\le L-1`$. Let the constant rates be any positive numbers, and let $`v(t)`$ be bounded and $`T`$-periodic with mean 0, not almost everywhere 0. If $`a_k=r_k+\varepsilon v(t)`$ and the other rates are constant, then $`J_{\mathrm{per}}\lt J_{\mathrm{av}}`$ for all small $`\varepsilon\ne0`$. (Computer-assisted, exact. The size of "small" depends on $`v`$ and on the rates; it is not estimated.)
+
+*Proof.* Let $`v_n`$ be the Fourier coefficients of $`v`$ and $`\omega=2\pi/T`$. Formula (1) applies to each Fourier mode, and different modes do not interact at order $`\varepsilon^2`$. So
+
+```math
+J_{\mathrm{per}}-J_{\mathrm{av}}=2\varepsilon^2\sum_{n\ge1}\lvert v_n\rvert^2\,\mathrm{Re}\,g_k(in\omega-A)^{-1}Q_k\pi+O(\varepsilon^3).
+```
+
+Scale time so that $`r_k=1`$. With the other rates and $`W=\omega^2`$ as variables, `one_inner_bond_exact.py` computes
+
+```math
+\mathrm{Re}\,g_k(i\omega-A)^{-1}Q_k\pi=\frac{F\,N}{d^2\,\lvert p(i\omega)\rvert^2}
+```
+
+exactly. $`F`$ and $`d`$ are polynomials with positive coefficients, and $`p(s)=\det(s-A)/s`$, which is not zero at $`s=i\omega`$. All coefficients of $`N`$ are negative (15 terms at $`L=2`$, 1915 at $`L=3`$, 546299 at $`L=4`$, $`k=2`$), with one exception: at $`L=4`$, $`k=1`$, one of the 511178 coefficients is $`+4`$, and the same happens for the mirror image $`k=3`$. Two negative terms absorb it, by the inequality of the arithmetic and geometric mean: $`c_1x^{m+u}+c_2x^{m-u}\le-2\sqrt{c_1c_2}\,x^m`$ for $`c_1,c_2\lt0`$, and here $`4c_1c_2\ge4^2`$. So $`N\lt0`$ for all positive rates and all $`\omega\ne0`$. ∎
+
+*Test.* `one_inner_bond_check.py` compares the exact polynomials at random rates with the coefficient found from the definition.
+
+**Theorem 14 (small variations around equal rates, up to five sites).** Let $`2\le L\le5`$ and $`a_b=1+\varepsilon v_b(t)`$ for all bonds, with all $`v_b`$ bounded and $`T`$-periodic with mean 0, and not all equal to one function. Then $`J_{\mathrm{per}}\lt J_{\mathrm{av}}`$ for all small $`\varepsilon\ne0`$. (Computer-assisted, exact. The size of "small" depends on $`v`$; it is not estimated.)
+
+If all $`v_b`$ are the same function, the variation is a change of clock, and $`J_{\mathrm{per}}=J_{\mathrm{av}}`$ exactly.
+
+*Proof.* As above, with the Hermitian part $`H(\omega)`$ of the matrix $`\bigl(g_i(i\omega-A)^{-1}Q_j\pi\bigr)_{ij}`$; here $`p(s)=\det(s-A)`$. The vector $`(1,\dots,1)`$ is in the kernel of $`H(\omega)`$: it is the change of clock. `equal_rates_exact.py` shows that the leading minors of $`-\lvert p(i\omega)\rvert^2H(\omega)/\omega^2`$, with the last row and column left out, are non-zero polynomials in $`\omega^2`$ without a negative coefficient. So $`H(\omega)\le0`$, with kernel spanned by $`(1,\dots,1)`$, for every $`\omega\ne0`$. ∎
+
+*Test.* `equal_rates_check.py` finds the largest eigenvalue of $`H(\omega)`$ in floating point with another construction, for one to nine sites.
+
+## 13. One store of any capacity, and one common rhythm behind the entry
+
+*Status: found and written by the referee of sections 10 to 12, checked by hand by one other AI session only. The session that built this page wrote it out in full. The result for one place is known, and the statements below may be known or a short corollary of known work; see [PRIOR_WORK.md](PRIOR_WORK.md). We do not call them new.*
+
+**Theorem 15.**
+
+* (a) *One store of capacity $`C\ge1`$.* It holds $`n`$ particles, $`0\le n\le C`$. If $`n\lt C`$, a particle enters at rate $`a(t)`$; if $`n\gt0`$, one leaves at rate $`d(t)`$. Let $`a`$ and $`d`$ be positive, bounded and jointly $`T`$-periodic, and $`d`$ bounded below by a positive number. Then $`J_{\mathrm{per}}\le J_{\mathrm{av}}`$, the current at the two averages.
+* (b) *A line of any length $`L`$.* Let $`a_b(t)=r_bf(t)`$ for all $`b\ge1`$, with constants $`r_b\gt0`$ and $`f`$ positive, bounded, bounded below by a positive number and $`T`$-periodic. Let $`a_0(t)`$ be any positive, bounded, $`T`$-periodic rate. Then $`J_{\mathrm{per}}\le J_{\mathrm{av}}`$. The same holds if the exit is arbitrary and all other rates are proportional to one function.
+
+*Proof.*
+
+*Step 1: change of clock.* Let $`D`$ be the mean of $`d`$ and $`s(t)=\frac1D\int_0^td`$. As $`d`$ is bounded and bounded below, $`s`$ is a strictly increasing map with Lipschitz inverse, and $`s(t+T)=s(t)+T`$. Measure time by $`s`$. The exit rate becomes the constant $`d\,dt/ds=D`$. The entry rate becomes $`a\,D/d`$. It is again $`T`$-periodic and bounded, and its integral over one period is the same, since $`\int a\,\frac Dd\,ds=\int a\,dt`$. The jumps are the same and come in the same order. So the mean number of passages per period does not change, and neither does either average rate. In (a) we may therefore take the exit rate constant.
+
+In (b) use $`f`$ in place of $`d`$. All rates but $`a_0`$ become constant, and all averages stay the same. Now [Theorem 4](#4-entry-only-or-exit-only-no-gain-for-any-length) gives (b). For the exit, exchange particles and holes and reverse the line.
+
+It remains to show (a) when only the entry varies.
+
+*Step 2: the graph.* Start empty and fix the exit rings on $`[0,t]`$. For a finite set $`X`$ of entry rings let $`F(X)`$ be the number of accepted entries. Cut the time axis at all rings. The cuts are vertices, in the order of time. Two neighbouring vertices are joined by $`C`$ parallel unit edges, directed forwards in time. At each entry ring in $`X`$ a unit edge leads from the source to its vertex. At each exit ring a unit edge leads from its vertex to the sink. The last vertex, at time $`t`$, is joined to the sink by $`C`$ parallel unit edges. A path from the source to the sink is a particle that enters, waits in one of the $`C`$ places, and leaves or is still there at time $`t`$.
+
+*$`F(X)`$ is the maximum number of edge-disjoint paths.* The process itself is a system of $`F(X)`$ edge-disjoint paths. Let another system be given. Let $`N'_0`$ and $`N'_1`$ count its paths that have entered and left so far, and let $`N_0`$ and $`N_1`$ be the numbers of entries and exits of the process. We show $`N'_0\le N_0`$ and $`N'_1\le N_1`$ by induction over the rings.
+
+* *At an entry ring used by a path.* Only the case $`N'_0=N_0`$ before the ring matters. The path needs a free place, so $`N'_0-N'_1\lt C`$ before the ring. Since $`N'_1\le N_1`$, $`N_0-N_1\le N'_0-N'_1\lt C`$. So the store of the process has room, and the process accepts too.
+* *At an exit ring used by a path.* Only the case $`N'_1=N_1`$ before the ring matters. The path was in the store, so $`N'_0\ge N'_1+1`$. Then $`N_0\ge N'_0\ge N'_1+1=N_1+1`$. So the store of the process is not empty, and a particle leaves there too.
+
+At the end $`N'_0\le N_0=F(X)`$.
+
+*Step 3: concavity.* The sets of source edges that can be linked to the sink by edge-disjoint paths are the independent sets of a gammoid, as in section 4, and $`F`$ is its rank function. The rest of the proof of Theorem 4 applies without a change. Being parallel in a contraction is an equivalence relation, so the second derivative of the mean of $`F`$ in a direction $`v`$ is minus a mean of sums of squares, and the current is concave in $`a(\cdot)`$. As the exit rate is constant, the current does not change if $`a`$ is shifted in time. The mean over all shifts is the constant $`A_0`$, so $`J_{\mathrm{per}}\le J_{\mathrm{av}}`$. ∎
+
+*Tests.* `one_store.py` compares random schedules with two phases in ball arithmetic, for stores of capacity 1, 2, 3 and 5 and for lines of 2 to 4 sites: always a loss, and no difference if both rates follow one function. It compares the process with the maximum flow in the graph of Step 2 and tests the rank property. These are tests, not part of the proof.
+
+## 14. Larger gains for long lines
+
+**Proposition 16.** Some schedule has $`J_{\mathrm{per}}/J_{\mathrm{av}}\gt1.0022`$ for every $`L\ge4`$, some has more than $`1.0032`$ for every $`L\ge5`$, and some has more than $`1.0038`$ for every $`L\ge6`$. (Computer-assisted, exact fractions for the first and rigorous rounding for the other two. The rate of the added bonds depends on $`L`$ and is not estimated.)
+
+*Proof.* The schedules are *pulse protocols*: one bond after the other gets a short, high pulse. A pulse of mass $`m`$ on bond $`k`$ lets this bond ring at least once with probability $`u=1-e^{-m}`$. A second ring in the same pulse changes nothing, because the bond is blocked after the first. So the probability vector is multiplied by $`1+uQ_k`$, and the current per period solves a finite linear system.
+
+* *$`L\ge4`$.* `pulses_exact.py` has a protocol of 36 pulses for four sites, with rational $`u`$. The current is computed exactly. The averaged current is bounded from above: it is monotone in the rates (T2), and the masses are rounded up. The gain is above 0.2233 %. (The same program has a protocol for five sites with a gain above 0.2693 % in exact fractions.)
+* *$`L\ge5`$ and $`L\ge6`$.* `pulses_ball.py` encloses the gains of the protocols in [checks/pulses.json](checks/pulses.json) in 400-bit ball arithmetic. The gain is 0.0032630691… for five sites, 0.0038254183… for six and 0.0038840178… for seven. `pulses_ball_check.py`, a separate program, iterates the protocols from the definition with 60 digits and finds the same ten decimals.
+
+Continuous positive rates come arbitrarily close to the pulses, and $`J_{\mathrm{per}}`$ and the averages converge. So continuous positive rates have the same strict bounds. Lemma E carries them to larger $`L`$. ∎
+
+So the largest gain does not tend to 0 as $`L`$ grows. Theorem 5 bounds $`J_{\mathrm{per}}/J_{\mathrm{av}}`$ by 4 for every $`L`$. The protocols were found by search, and nothing shows that they are the best.
+
+## 15. The weakest steps of sections 10 to 14
+
+* **Theorem 10, Step 3 (c)**, the limit of the row $`h`$ as entries and exits become rare, and **Lemma E**, the added fast bonds. Both are short arguments on paper. Exact numbers for $`L=4,5`$ and floating ones for all 52 pairs with $`L\le6`$ agree with them.
+* **Theorems 11 and 12** rest on certificates of 10 to 214 kB. One exact program checks them, and a separate program tests the inequality from the definition in floating point. The referee checked them with a second exact program, which is not published.
+* **Theorem 13 at $`L=4`$** rests on one symbolic computation with about half a million terms. It was compared with the definition only at a few random rates.
+* **Theorem 15** has been read by fewer readers than the rest: the referee who wrote it, one other AI session, and the session that wrote it out here.

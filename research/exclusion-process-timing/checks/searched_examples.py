@@ -1,6 +1,7 @@
 """Larger gains that were found by search. The schedules come from hill climbing in floating point (not published); nothing
 shows that they are the best. For each one the gain is enclosed here with rigorous bounds (nonneg_bounds.py) and the exact
-current at the averaged rates. The table in CONJECTURES.md has these numbers, cut off (not rounded) to three digits."""
+current at the averaged rates. The table in CONJECTURES.md has these numbers, cut off (not rounded) to three digits; for five sites and all rates it has a
+larger gain found later, see pulses_ball.py."""
 import sys
 from fractions import Fraction as F
 if not __debug__: raise SystemExit("do not run with -O: it switches the checks off")

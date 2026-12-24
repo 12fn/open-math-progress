@@ -1,10 +1,12 @@
 # Can good timing move more particles along a line?
 
-> **Checking status (24 December 2026): AI-generated, read by one AI referee, no human review.** The proofs in [proof.md](proof.md) were written by an AI agent (Claude). One fresh AI referee (Claude) read them, found no wrong step and asked for corrections, which are in. A separate AI audit looked for prior work. No human has read any of this, it has not been re-checked on our other machine yet, and nothing here is proved in Lean. Details are [below](#who-did-what).
+> **Checking status (24 December 2026): AI-generated, read by one AI referee, no human review.** The proofs in [proof.md](proof.md) were written by an AI agent (Claude). One fresh AI referee (Claude) read them, found no wrong step and asked for corrections, which are in. The later part on which bonds can gain (sections 10 to 15) was read by another fresh AI referee (Claude), with the same outcome; one theorem in it has been read by fewer readers. A separate AI audit looked for prior work. No human has read any of this, it has not been re-checked on our other machine yet, and nothing here is proved in Lean. Details are [below](#who-did-what).
 
-**Particles hop one way along a line, one per site. The rates at which they enter, hop and leave go up and down in a fixed rhythm. Can this move more particles than constant rates with the same averages? With one or two sites, never. From three sites on it can, for every length, but only by a little: 0.04 % in our certified example with three sites.**
+**Particles hop one way along a line, one per site. The rates at which they enter, hop and leave go up and down in a fixed rhythm. Can this move more particles than constant rates with the same averages? With one or two sites, never. From three sites on it can, for every length, but only by a little: 0.04 % in our first certified example with three sites, and 0.39 % at most in anything we have found.**
 
-**Links:** [proofs](proof.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [referee report](audit/AUDIT.md) · [programs](checks/)
+**It is enough to vary two of the rates, and any two will do: for every length from three on and every pair, there are suitable constant rates, in general unequal, around which small variations of just these two raise the current (partly computer-assisted). If all average rates are equal, timing never helps with three sites (computer-assisted), and small variations do not help with up to five (computer-assisted).**
+
+**Links:** [proofs](proof.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · [referee report](audit/AUDIT.md) and [second report](audit/AUDIT-which-bonds.md) · [programs](checks/)
 
 ## In plain words
 
@@ -16,7 +18,10 @@ Now let the rates vary periodically in time. After a while the process settles i
 * **Three or more sites:** some rhythms do. One set of four rates works for every length, with rate $`10^6`$ on every added bond, and gains more than 0.038 %.
 * **Only the entry varies, or only the exit:** no gain, for any length.
 * **Entry and exit vary together:** a gain is possible. It is 0.013 % in a certified example with three sites.
-* **Size:** the largest gains we know are 0.11 % for three sites, 0.23 % for four and 0.26 % for five. They were found by unproved search, and larger ones may exist.
+* **Any two rates vary together:** a gain is possible for every pair, from three sites on, around suitable constant rates, in general unequal. This is for small variations; how small is not estimated. Partly computer-assisted.
+* **Only one hop inside the line varies:** we know no gain. Small variations always lose, for up to four sites (computer-assisted). In general this is open.
+* **All average rates equal:** no gain with three sites. Small variations around equal rates give no gain for up to five sites. Both are computer-assisted. Longer lines are open.
+* **Size:** the largest gains we know are 0.11 % for three sites, 0.23 % for four, 0.33 % for five, 0.38 % for six and 0.39 % for seven. The schedules were found by unproved search, and larger gains may exist. The gains of these schedules are certified by computer.
 
 **Whose question.** The question for this process is ours. It is suggested by Massas and Margaliot ([arXiv 2607.25435](https://arxiv.org/abs/2607.25435)). They proved that timing never helps in the *ribosome flow model*, a deterministic averaged version of this process, and asked "which nonlinear transport systems exhibit an analogous no-GOE property?" (GOE is the *gain of entrainment*, the gain described above.) They name the exclusion process as background but do not single it out.
 
@@ -81,7 +86,7 @@ $`J_{\mathrm{per}}`$ is the long-run current with periodic rates, $`J_{\mathrm{a
 
 **5. Entry and exit together can give a gain,** 0.013 % in a certified example with three sites. We had guessed the opposite. The guess and the example are in [CONJECTURES.md](CONJECTURES.md).
 
-**6. Upper bounds.** $`J_{\mathrm{per}}/J_{\mathrm{av}}`$ is at most $`4/3`$ for three sites and below 4 for every length. If all average rates are equal, it is below $`8/5`$ from two sites on. We do not claim that these bounds are sharp. The gains we know are far smaller.
+**6. Upper bounds.** $`J_{\mathrm{per}}/J_{\mathrm{av}}`$ is at most $`4/3`$ for three sites and below 4 for every length. If all average rates are equal, it is below $`8/5`$ from two sites on. We do not claim that these bounds are sharp. The gains we know are far smaller, below 0.4 %.
 
 **7. Very fast rhythms.** As the period $`T`$ goes to 0, the gain vanishes like $`T^2`$: there is no term of first order in $`T`$, for any length. The method, averaging and Magnus expansions, is standard. The term in $`T^2`$ can be positive.
 
@@ -91,6 +96,26 @@ $`J_{\mathrm{per}}`$ is the long-run current with periodic rates, $`J_{\mathrm{a
 
 * Running the schedule backwards in time does not change the current, for any length. This rests on a known idea, the reversibility of production lines (Muth 1979 and later papers), and we do not claim it as new. So for fast rhythms only even powers of $`T`$ occur.
 * With rate $`10^6`$ on every added bond, the example of result 5 also gives a gain for every length: there the entry and the third hop vary.
+
+**Which bonds can gain.** *Results 9 to 14 were added later. Status: AI-generated, read by one AI referee, no human review. Result 13 and the larger gains in result 14 were found by that referee; result 13 was checked by hand by one other AI session only. Not in Lean.*
+
+**9. Every pair of bonds can gain.** For every $`L\ge3`$ and every pair of bonds there are suitable constant rates, in general unequal, around which varying just these two rates raises the current. The variations are small, and how small is not estimated. Partly computer-assisted: the proof is on paper, with four exact computations for three sites.
+
+**10. Three sites, all rates vary.** With $`A_0,\dots,A_3`$ the average rates and any amplitude,
+
+```math
+J_{\mathrm{per}}\le\frac{2A_0+3A_1+3A_2+2A_3}{28}.
+```
+
+So if the four averages are equal, timing never helps. Computer-assisted, in exact fractions. The method, a storage function with a polynomial certificate, is known.
+
+**11. One hop inside the line varies alone.** (a) No gain, for any amplitude, at nine sets of constant rates with three sites, and at equal rates with four sites. (b) Small variations always lose, for all constant rates, with up to four sites. Both are computer-assisted and exact. In (b), how small is not estimated. The general statement is open.
+
+**12. Small variations around equal rates** always lose, for two to five sites, unless all bonds vary by the same function. In that case nothing changes. Computer-assisted, exact; how small is not estimated. This is why result 9 needs unequal rates, at least up to five sites.
+
+**13. One store, and one common rhythm.** (a) A single store with room for any number $`C`$ of particles never gains, even if both the entry and the exit vary. (b) In a line of any length nothing is gained if all rates except the entry follow one common rhythm, or all except the exit. Both follow from the argument of result 4 after a change of clock. The case $`C=1`$ of (a) is known: it is the case of one site in result 3, and Fond and Ross ([1978](https://doi.org/10.1002/nav.3800250310), abstract only) treated rates that alternate at random. For constant service, (a) is close to work of Chang, Chao and Pinedo. We do not claim that (a) or (b) is new.
+
+**14. The gain does not die out in long lines.** Some schedule gains more than 0.22 % for every $`L\ge4`$, some more than 0.32 % for every $`L\ge5`$, and some more than 0.38 % for every $`L\ge6`$. Computer-assisted: exact fractions for the first, rigorous rounding for the other two. The schedules use short, high pulses.
 
 ## Why it works
 
@@ -104,12 +129,16 @@ $`J_{\mathrm{per}}`$ is the long-run current with periodic rates, $`J_{\mathrm{a
 
 *Entry only.* Fix the random clocks of all other bonds. The number of entries is then the largest number of disjoint paths that can be drawn through the space-time picture of the process. Such numbers are matroid ranks. "Parallel" elements of a matroid form classes, and this makes the second derivative of the average minus a sum of squares. So the current is concave in the entry rate, and levelling the rate cannot lower the current.
 
+*Entry and exit in a long line.* Let entries and exits be rare. An extra entry helps a later exit if the line was empty. An extra exit helps a later entry if the line was full. Each helps only after the time a particle, or a gap, needs to cross the line. Two entries in a row hinder each other only for a short time if the first hop is fast. So it pays to let entry and exit take turns.
+
+*Three sites with equal averages.* We look for a quantity, computed from the eight probabilities, that rises at least as fast as the current exceeds its bound. Over one period this quantity returns to its value, so on average the current stays below the bound. The computer finds such a quantity, a polynomial of degree five, and a program proves the inequality in exact fractions.
+
 ## What is open
 
-* **C1.** Can one varying hop rate, inside the line, ever help? We think not.
-* **C3.** If all average rates are equal, is there never a gain? We found none.
-* **C4.** How large can the gain be, and does the best gain keep growing with the length? Our searches reached 0.11 %, 0.23 % and 0.26 % for three, four and five sites. The proved bounds are far above that.
-* **C5.** Which pairs of varying bonds can help for small rhythms?
+* **C1.** Can one varying hop rate, inside the line, ever help? We think not. It is excluded for two sites, for small variations with up to four sites, and for any amplitude at some fixed rates (result 11).
+* **C3.** If all average rates are equal, is there never a gain? This is proved for two and three sites, and for small variations with up to five (results 3, 10 and 12). For longer lines it is open.
+* **C4.** How large can the gain be, and does the best gain keep growing with the length? Our searches reached 0.11 %, 0.23 %, 0.33 %, 0.38 % and 0.39 % for three to seven sites. The proved upper bounds are far above that.
+* **C5.** That every pair of bonds can help is now proved (result 9). Open: for which constant rates does a given pair help, and how much?
 
 C2, our guess that entry and exit together never help, is false. See [CONJECTURES.md](CONJECTURES.md) for the evidence.
 
@@ -120,15 +149,19 @@ C2, our guess that entry and exit together never help, is false. See [CONJECTURE
 * **The same pattern (none, none, gain) in a modified averaged model:** Zhou.
 * **Matroid rank to concavity:** Dughmi, Roughgarden and Yan.
 * **One site:** Massas and Margaliot; Svoronos and Green; Chang, Chao and Pinedo.
+* **One store with both rates varying:** S. Fond and S. M. Ross (1978) for one place, with rates that alternate at random; Chang, Chao and Pinedo for a finite buffer and constant service. We read only the abstracts.
+* **Storage functions:** D. Angeli, R. Amrit and J. B. Rawlings (2012) use them to show that steady operation is best on average. We saw only the title.
+* **Polynomial bounds on time averages:** I. Tobasco, D. Goluskin and C. R. Doering ([arXiv 1705.07096](https://arxiv.org/abs/1705.07096)), and C. R. Doering and A. McMillan for periodically driven systems ([arXiv 2008.07856](https://arxiv.org/abs/2008.07856)). We read the abstracts.
 * **Steady current at constant equal rates:** Derrida, Evans, Hakim and Pasquier (1993).
 
-We found no earlier statement of results 1, 2, 5 and 6 or of the two-site case, as of 24 December 2026. This does not show that none exists. See [PRIOR_WORK.md](PRIOR_WORK.md).
+We found no earlier statement of results 1, 2, 5, 6, 9 to 12 and 14 or of the two-site case, as of 24 December 2026. This does not show that none exists. See [PRIOR_WORK.md](PRIOR_WORK.md).
 
 ## Limits
 
 * These are statements about a mathematical model. They are not advice for cells, for medicine or for roads.
 * The gains are tiny. A rhythm chosen without care usually lowers the current.
-* The gains of 0.11 to 0.26 % come from searches. A program computes each of them with rigorous bounds, but nothing shows that they are the largest.
+* The schedules with gains of 0.11 to 0.39 % come from searches. Programs compute each gain with rigorous bounds, but nothing shows that they are the largest.
+* Results 9, 11 (b) and 12 are about small variations only. How small is not estimated. For result 14, the rate needed on the added bonds is not estimated.
 
 ## Who did what
 
@@ -136,11 +169,12 @@ We found no earlier statement of results 1, 2, 5 and 6 or of the two-site case, 
 * One fresh AI referee (Claude) read them. The [report](audit/AUDIT.md) is published here in an edited form. The referee also found the example with varying entry and exit, and wrote sections 8 and 9.
 * The AI session that built this page checked sections 8 and 9 and wrote further programs. No referee has read its additions; they are marked in proof.md.
 * A separate AI audit looked for prior work.
+* The part on which bonds can gain (results 9 to 14, sections 10 to 15 of proof.md) came later. An AI agent (Claude) wrote the proofs and programs. One fresh AI referee (Claude) read them. This [second report](audit/AUDIT-which-bonds.md) is published here in an edited form. The referee also found result 13 and the schedules behind the larger gains in result 14. One other AI session checked result 13 by hand. Another separate AI audit looked for prior work. The AI session that added this part to the page wrote out result 13 in full and wrote the program `one_store.py`; no referee has read that.
 * No human has read the proofs. They have not been re-checked on our other machine yet.
 
 ## Running the checks
 
-From this folder, run `bash verify.sh`. It needs Python 3.10 or newer with numpy, scipy, sympy, networkx and mpmath, and no network. It takes about one minute. `bash verify.sh full` also runs one slow altered statement, for the bound $`4/3`$.
+From this folder, run `bash verify.sh`. It needs Python 3.10 or newer with numpy, scipy, sympy, networkx, mpmath and python-flint, and no network. It takes about two minutes. `bash verify.sh full` takes about three minutes and 350 MB of memory. It also runs the part of Theorem 13 with four sites, and one slow altered statement for the bound $`4/3`$.
 
 | Statement | Programs in `checks/` |
 |---|---|
@@ -152,6 +186,12 @@ From this folder, run `bash verify.sh`. It needs Python 3.10 or newer with numpy
 | Upper bound $`4/3`$ (Theorem 5) | `ceil3.py` (needed by the proof) |
 | Fast and small rhythms (Theorem 6, Proposition 7) | `cert_small.py` (needed by the proof of Proposition 7); `check_ext.py` |
 | Time reversal (Theorem 9) | `time_reversal.py` (test; the proof is on paper) |
-| Larger gains found by search | `searched_examples.py` |
+| Every pair of bonds (Theorem 10) | `two_bonds_exact.py` (needed by the proof); `two_bonds_check.py` |
+| Three sites, and one hop at fixed rates (Theorems 11 and 12) | `storage_certificates.py` with the files in `checks/certificates/` (needed by the proof); `storage_check.py` |
+| One hop, small variations (Theorem 13) | `one_inner_bond_exact.py` (needed by the proof); `one_inner_bond_check.py`; with four sites only in `verify.sh full` |
+| Small variations around equal rates (Theorem 14) | `equal_rates_exact.py` (needed by the proof); `equal_rates_check.py` |
+| One store, one common rhythm (Theorem 15) | `one_store.py` (test; the proof is on paper) |
+| Gains for long lines (Proposition 16) | `pulses_exact.py`, `pulses_ball.py` with `pulses.json` (needed by the proof); `pulses_check.py`, `pulses_ball_check.py` |
+| Larger gains found by search | `searched_examples.py`, `pulses_ball.py` |
 
 `check_ext_core.py` is a small library for two of the tests. The first two programs share no code, and neither shares code with `nonneg_bounds.py` or `three_site_example.py`. The script also changes statements on purpose and makes sure that the programs reject them.
