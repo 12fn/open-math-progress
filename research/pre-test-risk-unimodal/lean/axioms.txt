@@ -1,0 +1,3 @@
+'PretestRisk.pretest_risk_unimodal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PretestRisk.hasLaw_chiSq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PretestRisk.exists_variables' depends on axioms: [propext, Classical.choice, Quot.sound]

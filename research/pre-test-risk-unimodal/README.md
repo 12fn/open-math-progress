@@ -10,7 +10,7 @@
 
 (In the picture and in the programs, a stands for the threshold α.)
 
-> **Status (24 December 2026):** the conjecture is proved for all parameters ([PROOF.md](PROOF.md)). An AI session found a proof for ν ≥ 2 and for known variance. Another AI session found the shorter proof given here, which covers every ν > 0, and wrote this page. A further AI session (also a Claude model) refereed the proof and this page on 24 December 2026. It proved every step again and found no wrong step. Its corrections to this page are included. Its own program, which integrates the definition directly, found one peak in all 200 cases tried. No human expert has checked the proof. We found no earlier proof in the places searched, see [prior work](#prior-work).
+> **Status (24 December 2026):** the conjecture is proved for all parameters ([PROOF.md](PROOF.md)). The whole theorem is also **proved in Lean 4** ([lean/](lean/)), so a computer has checked every step of a proof; the directing session compared the definition of h in Lean with formula (3.8) of the paper. An AI session found a proof for ν ≥ 2 and for known variance. Another AI session found the shorter proof given here, which covers every ν > 0, and wrote this page. A further AI session (also a Claude model) refereed the proof and this page on 24 December 2026. It proved every step again and found no wrong step. Its corrections to this page are included. Its own program, which integrates the definition directly, found one peak in all 200 cases tried. No human expert has checked the proof. We found no earlier proof in the places searched, see [prior work](#prior-work).
 
 ## The setting in plain words
 
@@ -87,7 +87,9 @@ So the conjecture and the conclusions that the authors draw from it in this pass
 sh check.sh             # about three seconds, needs Python 3.9
 ```
 
-[check.py](check.py) tests the sign pattern for 346 choices of l, ν and α, with exact fractions and safe bounds for the infinite sums. It compares the Poisson formula with a direct numerical integration of the definition, and it computes seven of the 27 choices in Table 3 again. These seven agree with the paper. The three numbers that differ are not in check.py; two AI sessions computed them with separate programs. It also checks the example above and the two peaks for the other law of V. At the end, four false statements must be recognised as false. The output is in [check.out](check.out). [picture.py](picture.py) draws the picture. The proof does not use the computations. It has not been formalised in Lean.
+[lean/](lean/) has a proof of the whole theorem in Lean 4 with Mathlib, for definition (3.8) with its random variables, without gaps (`sorry`) and with the three standard axioms only. [lean/README.md](lean/README.md) explains the statement. The linear model behind the definition, the remarks and the tables are not in Lean.
+
+[check.py](check.py) tests the sign pattern for 346 choices of l, ν and α, with exact fractions and safe bounds for the infinite sums. It compares the Poisson formula with a direct numerical integration of the definition, and it computes seven of the 27 choices in Table 3 again. These seven agree with the paper. The three numbers that differ are not in check.py; two AI sessions computed them with separate programs. It also checks the example above and the two peaks for the other law of V. At the end, four false statements must be recognised as false. The output is in [check.out](check.out). [picture.py](picture.py) draws the picture. The proof does not use the computations.
 
 ## Use of AI
 
