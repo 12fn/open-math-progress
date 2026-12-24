@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 690" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Where the two Taylor polynomials of x^12 at 1 and at 10 meet in the complex plane</title>
+<desc id="d">A vertical strip between real part 1 and real part 10. For order 4 all four roots are in
+the strip. For order 7 five roots are in the strip, and the pair 10.197 plus or minus 5.880 i is just to
+the right of it.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.grid{stroke:#c2c2c2}.ref{stroke:#666}
+.strip{fill:#257de0;fill-opacity:.09}.f1{fill:#257de0}.f2{fill:#d1481f}.ring{fill:none;stroke:#191919}
+.dot{stroke:#fff}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#9c9c9c}
+.grid{stroke:#474747}.ref{stroke:#9c9c9c}.strip{fill-opacity:.17}.f1{fill:#338ced}.f2{fill:#f0703f}
+.ring{stroke:#efefef}.dot{stroke:#191919}}
+</style>
+<rect class="bg" width="740" height="690"/>
+<text class="ink" x="70" y="28" font-size="16" font-weight="600">One pair leaves the strip</text>
+<text class="sub" x="70" y="49">Complex points where the Taylor polynomials of x¹² at a = 1 and at b = 10 are equal</text>
+<rect class="strip" x="110" y="70" width="360" height="560"/>
+<path class="grid" d="M70 365H550"/>
+<path class="ref" stroke-width="1.5" stroke-dasharray="6 4" d="M110 70V630"/>
+<text class="ink" x="110" y="650" text-anchor="middle">a = 1</text>
+<path class="ref" stroke-width="1.5" stroke-dasharray="6 4" d="M470 70V630"/>
+<text class="ink" x="470" y="650" text-anchor="middle">b = 10</text>
+<text class="sub" x="310" y="674" text-anchor="middle">real part</text>
+<text class="sub" x="60" y="610" text-anchor="end">−6i</text>
+<text class="sub" x="60" y="530" text-anchor="end">−4i</text>
+<text class="sub" x="60" y="450" text-anchor="end">−2i</text>
+<text class="sub" x="60" y="370" text-anchor="end">0</text>
+<text class="sub" x="60" y="290" text-anchor="end">2i</text>
+<text class="sub" x="60" y="210" text-anchor="end">4i</text>
+<text class="sub" x="60" y="130" text-anchor="end">6i</text>
+<circle class="ring" stroke-width="2" cx="446.4" cy="462.2" r="5"/>
+<circle class="ring" stroke-width="2" cx="446.4" cy="267.8" r="5"/>
+<circle class="ring" stroke-width="2" cx="404.7" cy="335.0" r="5"/>
+<circle class="ring" stroke-width="2" cx="404.7" cy="395.0" r="5"/>
+<circle class="f1 dot" stroke-width="2" cx="391.6" cy="237.3" r="6"/>
+<circle class="f1 dot" stroke-width="2" cx="363.9" cy="307.1" r="6"/>
+<circle class="f2 dot" stroke-width="2" cx="477.9" cy="129.8" r="7"/>
+<circle class="f1 dot" stroke-width="2" cx="356.7" cy="365.0" r="6"/>
+<circle class="f1 dot" stroke-width="2" cx="363.9" cy="422.9" r="6"/>
+<circle class="f2 dot" stroke-width="2" cx="477.9" cy="600.2" r="7"/>
+<circle class="f1 dot" stroke-width="2" cx="391.6" cy="492.7" r="6"/>
+<text class="ink" x="493.9" y="134.8">10.197 + 5.880i</text>
+<text class="ink" x="493.9" y="605.2">10.197 − 5.880i</text>
+<circle class="ring" stroke-width="2" cx="580" cy="325" r="5"/>
+<text class="ink" x="594" y="330">order 4: all inside</text>
+<circle class="f1" cx="580" cy="351" r="6"/>
+<text class="ink" x="594" y="356">order 7, inside</text>
+<circle class="f2" cx="580" cy="377" r="7"/>
+<text class="ink" x="594" y="382">order 7, outside</text>
+</svg>

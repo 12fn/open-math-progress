@@ -1,0 +1,6 @@
+'TaylorNonreal.conjecture1_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaylorNonreal.log_concave_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaylorNonreal.conjecture2_le_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaylorNonreal.root_beyond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaylorNonreal.conjecture2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TaylorNonreal.example_12' depends on axioms: [propext, Classical.choice, Quot.sound]
