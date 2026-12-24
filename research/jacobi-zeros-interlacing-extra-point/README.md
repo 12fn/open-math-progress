@@ -4,12 +4,12 @@
 
 In 2011 K. Driver, A. Jooste and K. Jordaan proved such results for t = 0, 1, 2, 3, 4, each time with a formula for a point in the empty gap. They conjectured that the formula for t = 0, 1, 2 also works for all t between 0 and 2.
 
-- **The conjecture is false.** For n = 2, α = 0, β = 3/2, t = 1/2 the point of the formula falls into a gap that is already occupied, and the empty gap stays empty. This can be checked by hand.
+- **The conjecture is false.** We are not the first to say so. Jingzhi Chen announced a disproof in a preprint registered on 21 December 2026 ([doi 10.5281/zenodo.25468826](https://doi.org/10.5281/zenodo.25468826)). We found our example without knowing of it. For n = 2, α = 0, β = 3/2, t = 1/2 the point of the formula falls into a gap that is already occupied, and the empty gap stays empty. This can be checked by hand.
 - **But the picture behind it is right in most cases.** The n − 1 zeros do lie in different gaps for all t with 0 < t ≤ 4, not only up to 2, whenever α ≥ −t/2. For instance for every α ≥ 0. (The only exception: one of them can be a zero of the first polynomial too.) We prove this with a classical method of Sturm. Only the formula for the point in the empty gap fails.
 
 > **Checking status (23 December 2026):** short hand proofs, with exact computer tests. The notes behind this page were refereed once, by a separate AI session with its own programs. That referee found the counterexample sound, and added the simpler example shown here and the theorem. For this page the theorem was proved again from the start, partly in a different way, and tested with a new program. The text of this page, with all proofs, was then refereed once, by another AI session, against page images of the source and with its own programs. It found no error in the proofs. Its corrections, all small, are included. Nothing is checked in Lean. There has been no peer review, and no human expert has checked it.
 
-> **Prior work (23 December 2026):** we found no earlier counterexample and no earlier proof of the theorem. But the conjecture is from 2011, the authors are still active in this field, and our search was limited. So an earlier answer may exist. See [Not checked](#not-checked) and [audit/PRIOR_WORK.md](audit/PRIOR_WORK.md).
+> **Prior work (24 December 2026):** Jingzhi Chen's preprint *Separation and vacant gaps of Laguerre zeros with an application to Jacobi polynomials* ([doi 10.5281/zenodo.25468826](https://doi.org/10.5281/zenodo.25468826), registered on 21 December 2026) came before this page. Its abstract says that it disproves this conjecture, and that it "classifies the universally valid shifts in three gap formulas". So the disproof is Chen's result first. We have read only the abstract. We do not know whether the paper has our example or our theorem. We found no earlier proof of the theorem, but our search was limited. See [Not checked](#not-checked) and [audit/PRIOR_WORK.md](audit/PRIOR_WORK.md).
 
 ## The source
 
@@ -86,6 +86,7 @@ Set `PYTHON` to choose an interpreter. [check.py](check.py) works with fractions
 
 ## Not checked
 
+- **Not read: the preprint of Jingzhi Chen** ([doi 10.5281/zenodo.25468826](https://doi.org/10.5281/zenodo.25468826)), except for its abstract. It may contain our theorem, or answer one of the open points above.
 - We have no list of the papers that cite the source. Some queries to zbMATH on the authors failed, and Crossref could not be used.
 - **Not read:** K. Driver, K. Jordaan, N. Mbuyi, *Interlacing of the zeros of Jacobi polynomials with different parameters*, Numer. Algorithms 49 (2008), 143–152. By the description in the source it treats degrees that are equal or differ by one.
 - **Not read:** D. K. Dimitrov, M. E. H. Ismail, F. R. Rafaeli, *Interlacing of zeros of orthogonal polynomials under modification of the measure*, J. Approx. Theory 175 (2013), 64–76, [doi 10.1016/j.jat.2013.07.007](https://doi.org/10.1016/j.jat.2013.07.007). As far as we know, it treats equal and consecutive degrees. Here the degrees n + 1 and n − 1 differ by two.
