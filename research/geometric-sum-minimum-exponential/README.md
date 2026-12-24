@@ -112,7 +112,7 @@ sh check.sh        # about a second, needs Python 3.9
 
 [lean/](lean/) has the proof of Theorem 1 and of its converse in Lean 4 with Mathlib, without gaps (`sorry`) and with the three standard axioms only. It follows the plan of PROOF.md but is shorter in some places. Theorem 2 and the remarks are not in Lean.
 
-[check.py](check.py) checks with exact fractions that, among power series, only the exponential one solves the equation up to order 10, for five pairs (p, n). It tests the inequality for the tail of S_ν and two bounds of the proof on 40 random laws. Then it computes the table above, and tests the solution with ε = 0.1 with a second method ([check.out](check.out)). At the end five false statements must be recognised as false. These are tests, not a proof. The proof is not in Lean. [picture.py](picture.py) draws the picture.
+[check.py](check.py) checks with exact fractions that, among power series, only the exponential one solves the equation up to order 10, for five pairs (p, n). It tests the inequality for the tail of S_ν and two bounds of the proof on 40 random laws. Then it computes the table above, and tests the solution with ε = 0.1 with a second method ([check.out](check.out)). At the end five false statements must be recognised as false. These are tests, not a proof. [picture.py](picture.py) draws the picture.
 
 ## Use of AI
 
