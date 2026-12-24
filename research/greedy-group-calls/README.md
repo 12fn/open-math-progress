@@ -1,6 +1,6 @@
 # Whom should you connect if there are too few group calls to tell everybody everything?
 
-> **Checking status (23 December 2026): AI-generated, main theorem checked in Lean, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Two AI referees in separate sessions of the same model family read them line by line. One of them worked on our other machine. Each wrote programs of its own before opening ours. Neither found a mathematical gap; the corrections they asked for are included. A third AI session read the proofs again in their present wording, with [equality.md](equality.md), and found no gap. A separate AI audit looked for prior work. Later another AI session proved the theorem in [Lean](lean/README.md), for all $`n`$, $`k`$ and $`m`$ that it covers, and also the formula for the largest total, the gap, the statement on smaller calls and the counterexamples. One known fact quoted below is not proved in Lean: fewer than $`2g-2`$ calls never inform everybody.
+> **Checking status (23 December 2026): AI-generated, main theorem checked in Lean, no human review.** An AI agent (Claude) wrote the [proofs](proof.md). Two AI referees in separate sessions of the same model family read them line by line. One of them worked on our other machine. Each wrote programs of its own before opening ours. Neither found a mathematical gap; the corrections they asked for are included. A third AI session read the proofs again in their present wording, with [equality.md](equality.md), and found no gap. A separate AI audit looked for prior work. Later another AI session proved the theorem in [Lean](lean/README.md), for all $`n`$, $`k`$ and $`m`$ that it covers, and also the formula for the largest total, the gap, the statement on smaller calls, the counterexamples, and the known formula for the least number of calls that informs everybody.
 
 There are $`n`$ people, and each knows one piece of news. In a group call of $`k`$ people everybody shares everything they know. Only $`m`$ calls are possible. Whom should you connect?
 
@@ -105,6 +105,6 @@ The short run
 * runs programs of both referees;
 * changes statements on purpose, for example "greedy is best for every $`m`$", and requires that the programs reject them.
 
-For the Lean proof run `FC=/path/to/project ./check.sh` in [lean/](lean/README.md) (Lean 4.33.1 with Mathlib, about one minute, up to 6 GB).
+For the Lean proof run `FC=/path/to/project ./check.sh` in [lean/](lean/README.md) (Lean 4.33.1 with Mathlib, one to two minutes, up to 6 GB).
 
 The runs of `verify.sh` support the proof. They do not replace it. What each program does is written at its top; ours are in [checks/](checks), those of the referees in [audit/](audit).

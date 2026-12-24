@@ -23,12 +23,16 @@ Further theorems, always for $`2\le k\le n`$. Here `gOf n k` is $`g=\lceil(n-1)/
 | `GG.gap` | For $`g\ge2`$ and `m = 2g − 2` calls of at most `k` people: nothing is missing, or at least $`r^2`$ pairs (person, item) are missing. |
 | `GG.end_state` | [Proposition 12](../equality.md): if exactly $`r^2`$ pairs are missing, then `r` people miss the same `r` items, and everybody else knows everything. |
 | `GG.canComplete_iff` | For $`g\ge2`$: `2g − 2` calls can inform everybody if and only if $`g\ge r+2`$. |
+| `GG.not_canComplete` | Fewer than `2g − 2` calls never inform everybody. |
+| `GG.canComplete_iff_minCalls` | `m` calls can inform everybody if and only if `m ≥ minCalls n k`. Here `minCalls n k` is `2g − 2` if $`g\ge r+2`$, and `2g − 1` otherwise. |
+| `GG.not_canCompleteLe`, `GG.canCompleteLe_iff_minCalls` | The same two statements for calls of at most `k` people. |
+| `GG.greedy_optimal_explicit`, `GG.greedyLe_optimal_explicit` | The theorem with the condition written as `m < minCalls n k`, for exactly `k` and for at most `k` people. |
 | `GG.greedy_fails` | For $`g\ge r+2`$: some list of `2g − 2` calls informs everybody, and no greedy list of that length does. So the condition on `m` is needed. |
 | `GG.counterexample_4_2_4`, `_5_2_6`, `_6_3_4` | The three rows of the table on the page. |
 
 ## Definitions
 
-They are in the first two parts of the file, before the first proof. Whoever wants to know what is proved has to read only these and the statements.
+They are in the first two parts of the file, before the first proof, except `minCalls`, which stands near the end. Whoever wants to know what is proved has to read only these and the statements.
 
 * An item is named after the person who knows it at the start. A state gives for every person the set of known items.
 * `start`: everybody knows only the own item. `call K c`: everybody in `c` now knows what the people in `c` knew together. `run L`: the state after the calls of the list `L`.
@@ -38,11 +42,9 @@ They are in the first two parts of the file, before the first proof. Whoever wan
 * `IsValidLe`, `IsGreedyLe`, `CanCompleteLe`: the same three notions with "at most `k`" in place of "exactly `k`". A greedy call is then compared with all calls of at most `k` people.
 * `CanComplete V k m`: some valid list of `m` calls ends with everybody knowing everything.
   The conjecture speaks of `m` less than the minimal number of calls needed. For `2 <= k <= n` that is the same as
-  `¬ CanComplete V k m`, because a complete list stays complete when more calls are added. (This remark is not a Lean theorem here.)
+  `¬ CanComplete V k m`, because a complete list stays complete when more calls are added. `canComplete_iff_minCalls` confirms this.
 
-## Not in the file as a theorem
-
-* that `2g − 3` calls never inform everybody. This is known (Lebensold; Kleitman and Shearer). No theorem in the file uses it.
+The least number of calls is a known result (Lebensold 1973; Kleitman and Shearer 1980). We did not read those two papers. The proof in the file uses the counting of missing pairs from this page.
 
 The proof follows [proof.md](../proof.md), with other arguments in some places. No step of proof.md or equality.md turned out to be wrong or to need a further condition.
 
@@ -52,6 +54,6 @@ The proof follows [proof.md](../proof.md), with other arguments in some places. 
 FC=/path/to/project ./check.sh
 ```
 
-`FC` is a Lean 4.33.1 project with a built Mathlib v4.33.1 (commit `0df444a360eaa60ab8c11dca51a86af692955474`). The check takes about one minute, needs up to 6 GB, and ends with `LEAN CHECK PASSED`.
+`FC` is a Lean 4.33.1 project with a built Mathlib v4.33.1 (commit `0df444a360eaa60ab8c11dca51a86af692955474`). The check takes one to two minutes, needs up to 6 GB, and ends with `LEAN CHECK PASSED`.
 
-The Lean proof was written by a Claude model (Anthropic). The supervising AI session compared the definitions with the conjecture as Williams states it. So did another AI session on our other machine, for the definitions behind `greedy_optimal`; it also compiled that part of the file, but did not read all of the proof. No human expert has checked it.
+The Lean proof was written by a Claude model (Anthropic). The supervising AI session compared the definitions with the conjecture as Williams states it. So did another AI session on our other machine, for the definitions behind `greedy_optimal`; it also compiled that part of the file, but did not read all of the proof. The theorems on the least number of calls were added later; the supervising session read their statements and `minCalls`, and compiled the file again. No human expert has checked it.

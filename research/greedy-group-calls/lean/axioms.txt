@@ -125,3 +125,60 @@ GG.explicit_four : GG.IsGreedy 2 [{0, 1}, {1, 2}, {2, 3}, {0, 3}] ∧
   GG.total (GG.run [{0, 1}, {1, 2}, {2, 3}, {0, 3}]) = 15 ∧
     GG.IsValid 2 [{0, 1}, {2, 3}, {0, 2}, {1, 3}] ∧ GG.total (GG.run [{0, 1}, {2, 3}, {0, 2}, {1, 3}]) = 16
 'GG.explicit_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.not_canComplete : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k → k ≤ Fintype.card V → m < 2 * GG.gOf (Fintype.card V) k - 2 → ¬GG.CanComplete V k m
+'GG.not_canComplete' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.not_canCompleteLe : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k → k ≤ Fintype.card V → m < 2 * GG.gOf (Fintype.card V) k - 2 → ¬GG.CanCompleteLe V k m
+'GG.not_canCompleteLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.canComplete_two_g_sub_one : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k : ℕ),
+  2 ≤ k → k ≤ Fintype.card V → GG.CanComplete V k (2 * GG.gOf (Fintype.card V) k - 1)
+'GG.canComplete_two_g_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.canComplete_iff_of_le : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k →
+    k ≤ Fintype.card V →
+      GG.rOf (Fintype.card V) k + 2 ≤ GG.gOf (Fintype.card V) k →
+        (GG.CanComplete V k m ↔ 2 * GG.gOf (Fintype.card V) k - 2 ≤ m)
+'GG.canComplete_iff_of_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.canComplete_iff_of_lt : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k →
+    k ≤ Fintype.card V →
+      GG.gOf (Fintype.card V) k < GG.rOf (Fintype.card V) k + 2 →
+        (GG.CanComplete V k m ↔ 2 * GG.gOf (Fintype.card V) k - 1 ≤ m)
+'GG.canComplete_iff_of_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.canComplete_iff_minCalls : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k → k ≤ Fintype.card V → (GG.CanComplete V k m ↔ GG.minCalls (Fintype.card V) k ≤ m)
+'GG.canComplete_iff_minCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.canCompleteLe_iff_minCalls : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k → k ≤ Fintype.card V → (GG.CanCompleteLe V k m ↔ GG.minCalls (Fintype.card V) k ≤ m)
+'GG.canCompleteLe_iff_minCalls' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.greedy_optimal_explicit : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k →
+    k ≤ Fintype.card V →
+      m < GG.minCalls (Fintype.card V) k →
+        ∀ (A : List (Finset V)),
+          GG.IsGreedy k A →
+            A.length = m →
+              ∀ (L : List (Finset V)), GG.IsValid k L → L.length = m → GG.total (GG.run L) ≤ GG.total (GG.run A)
+'GG.greedy_optimal_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+@GG.greedyLe_optimal_explicit : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] (k m : ℕ),
+  2 ≤ k →
+    k ≤ Fintype.card V →
+      m < GG.minCalls (Fintype.card V) k →
+        ∀ (A : List (Finset V)),
+          GG.IsGreedyLe k A →
+            A.length = m →
+              ∀ (L : List (Finset V)), GG.IsValidLe k L → L.length = m → GG.total (GG.run L) ≤ GG.total (GG.run A)
+'GG.greedyLe_optimal_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+GG.minCalls_examples : GG.minCalls 2 2 = 1 ∧
+  GG.minCalls 3 2 = 3 ∧
+    GG.minCalls 4 2 = 4 ∧
+      GG.minCalls 5 2 = 6 ∧
+        GG.minCalls 6 2 = 8 ∧ GG.minCalls 5 5 = 1 ∧ GG.minCalls 4 3 = 3 ∧ GG.minCalls 6 3 = 4 ∧ GG.minCalls 7 3 = 5
+'GG.minCalls_examples' does not depend on any axioms
+@GG.miss_ne_zero : ∀ {V : Type u_1} [inst : Fintype V] [inst_1 : DecidableEq V] {ι : Type u_2} [inst_2 : LinearOrder ι]
+  [inst_3 : Fintype ι] {q r G : ℕ} {c : ι → Finset V} {P : Finset V},
+  1 ≤ r →
+    Fintype.card ι + 1 = 2 * G →
+      (∀ (t : ι), c t ⊆ P) → (∀ (t : ι), (c t).card ≤ q + 1) → P.card = 1 + G * q + r → GG.miss c P ≠ 0
+'GG.miss_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]

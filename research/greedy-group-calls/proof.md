@@ -1,6 +1,6 @@
 # Greedy group calls: proofs
 
-Status: AI-generated. Two AI referees in separate sessions read every line of an earlier wording, each with own programs. A third AI session read the text as it now stands, section 7 included. No human has read it. The Main theorem, the closed form, Theorem 3 and the Corollary in section 7 are also proved in [Lean](lean/README.md), with other arguments in some places. So is the remark on completion for $`2g-2`$ calls. That $`2g-3`$ calls never inform everybody is quoted, and not a Lean theorem.
+Status: AI-generated. Two AI referees in separate sessions read every line of an earlier wording, each with own programs. A third AI session read the text as it now stands, section 7 included. No human has read it. The Main theorem, the closed form, Theorem 3 and the Corollary in section 7 are also proved in [Lean](lean/README.md), with other arguments in some places. So is the least number of calls that completes (section 6), which is quoted here.
 
 There are $`n`$ people, each with one item of news. In a *call* exactly $`k`$ people take part, and afterwards each of them knows everything that any of them knew. A *schedule* is a sequence of $`m`$ calls. Its *total* is the sum, over the people, of the number of items known at the end (the own item counts). Its *deficit* $`D`$ is $`n^2`$ minus the total, that is, the number of pairs (person, item) with the item unknown to the person. A schedule *completes* if $`D=0`$. A schedule is *greedy* if every call raises the total by the largest amount possible at that moment; ties may be broken in any way.
 
@@ -411,7 +411,7 @@ Let $`m`$ be such that $`m`$ calls cannot complete. As $`2g-1`$ greedy calls com
 * $`2g-2\ge g`$ calls complete if and only if $`g\ge r+2`$. "If" is Proposition 11. "Only if": everything is known in at most $`g-1`$ calls, and everybody must end in one of them, so $`n\le k(g-1)`$, that is $`r+2\le g`$.
 * $`g\le m\le2g-4`$ calls never complete, because $`D_g>0`$ in Theorem 1; nor do $`m<g`$ calls.
 
-That $`2g-3`$ calls never complete is quoted, not proved here. Nothing above depends on it: Theorem 2 only says what happens if $`D\ge1`$.
+That $`2g-3`$ calls never complete is quoted, not proved in this text. It is proved in [Lean](lean/README.md) (`not_canComplete`), as is the formula for the least number of calls (`canComplete_iff_minCalls`). Nothing above depends on it: Theorem 2 only says what happens if $`D\ge1`$.
 
 ## 7. Calls of at most k people
 
