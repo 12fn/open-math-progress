@@ -19,7 +19,7 @@ The question about S/n was entered by P. K. Pathak in 1977 in the *New Scottish 
 
 *Left: the event that the proof looks for. Right: 40 simulated accounts with S/(n√n), up to 2²¹ rounds. Most of them seem to stop. In truth they all grow beyond all bounds, with probability 1.*
 
-**Status.** Draft, 6 pages. The proof is by hand and does not use a computer. It was found and written by AI sessions. Two other AI sessions refereed it: one the notes behind the paper, the other the paper itself. No human expert has checked the work. Details are [below](#status).
+**Status.** Draft, 6 pages. The proof is by hand. The main result is also **proved in Lean 4**, so a computer has checked every step of a proof of it. All proofs were found and written by AI sessions. Two other AI sessions refereed it: one the notes behind the paper, the other the paper itself. No human expert has checked the work. Details are [below](#status).
 
 ## An example that you can follow
 
@@ -73,6 +73,7 @@ A theorem of C. Stone says, as far as we remember it, that such a walk exceeds e
 | Path | Contents |
 |---|---|
 | [paper/paper.pdf](paper/paper.pdf) | The draft paper, 6 pages. **Start here.** Section 1 has the result, Section 2 the idea, Sections 3 and 4 the proof, Section 5 symmetric laws, Section 6 the theorem of Stone, Section 8 searches and status |
+| [lean/](lean/) | The proof of the main result in Lean 4 with Mathlib. Its README says how to read the statement and how to check it |
 | [check/run.sh](check/run.sh) | Runs all tests and compares with the stored output in [check/logs](check/logs) |
 | [check/check.py](check/check.py) | The tests, with planted errors |
 | [check/walk.py](check/walk.py) | The simulation for the right picture |
@@ -110,7 +111,8 @@ If something is wrong, the script stops with a line `CHECKS FAILED` and a non-ze
 - **The notes were refereed by another AI session** (also a Claude model) on 24 December 2026. It proved every step again and found no gap. It asked for changes of the wording, which are included. It pointed out the theorem of Stone and the short argument for S/n, and it proposed the result on symmetric laws and the example of the right picture.
 - **When the paper was written,** a further AI session proved every statement again. It added a short proof of a known estimate that was only quoted before, and the calculation for the example above. These parts, the symmetric case and the short argument for S/n have had fewer readers than the main proof.
 - **The text of the paper was refereed by a further AI session** on 24 December 2026. It proved every step by hand again, before it read the notes, and found no gap. It repeated the simulation with its own program. It planted twelve more errors in the programs; three of them were not noticed, and one test was made sharper. It corrected a false sentence about the game of the right picture, the lemma numbers in the programs, one count of tests and some wording.
-- **Not done:** a comparison with the printed text of Stone's theorem, and a formal proof (Lean).
+- **In Lean 4** ([lean/](lean/)): Theorem 1, the corollary for all weights that are at least n^(−3/2), and the answer to the question of Pathak, without gaps (`sorry`) and with the three standard axioms only. An AI session wrote this proof, and another one compared the statement with Theorem 1. The proof in Lean uses other tools in some places. Symmetric laws without a mean, the part on Stone's theorem and the remarks are not in Lean.
+- **Not done:** a comparison with the printed text of Stone's theorem.
 - No peer review, no human expert.
 
 ## Use of AI

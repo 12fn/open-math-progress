@@ -75,7 +75,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [Many transmitters and a receiver that hears only plus or minus: taking turns is optimal for up to 102328 transmitters, not for 102329](one-bit-receiver-many-users/) (computer-assisted)
 - [How many ways can a B-tree grow? A conjectured formula that is right up to m = 28 and wrong from m = 29](b-tree-histories-asymptotics/) (by hand from 29 on, computer-assisted up to 28)
 - [How far from its mean can a sum of many small symmetric effects be? A sharp Chebyshev inequality for symmetric infinitely divisible laws](chebyshev-infinitely-divisible/) (computer-assisted, two independent programs; by hand for small distances)
-- [How long does a fair game keep you ahead? Long positive stretches of mean-zero random walks](pathak-random-walk-series/) (proof by hand)
+- [How long does a fair game keep you ahead? Long positive stretches of mean-zero random walks](pathak-random-walk-series/) (main theorem in **Lean**)
 
 ## Analysis, polynomials and recurrences
 
