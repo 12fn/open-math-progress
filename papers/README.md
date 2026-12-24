@@ -59,6 +59,8 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [The median and the mode of the Poisson distribution of order k](poisson-order-k-median-mode/)
 - [Correlation of paths in random orientations of G(n,p)](random-orientation-path-correlation/)
 - [First-fit deposition on finite graphs: the average density of a multilayer parking model](first-fit-deposition-graphs/)
+- [When does a stretched random error contain the original error?](generalized-gaussian-zeros/)
+- [Will a favourable mutation survive the first n generations? Bounds for generalized Poisson offspring](survival-bounds-generalized-poisson/)
 - [Constrained-degree percolation on regular trees: exact critical time and monotonicity](constrained-degree-percolation-trees/)
 - [The partition function of the two-species open exclusion process at roots of unity](asep-partition-function-roots-of-unity/)
 

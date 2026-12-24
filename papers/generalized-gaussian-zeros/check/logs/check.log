@@ -1,0 +1,30 @@
+series against integral: OK (8 values, 30 digits)
+  planted error in p: noticed
+Lemma 4: product for F: OK (p = 4, 6, ..., 12, k <= 8, 250 digits)
+  planted error in A: noticed
+Lemma 1: tail with error bound: OK (p = 5/2, 3, 7/2, 29/7, 9/2, 5, t = 5, 12, 25, 50)
+  planted error in sign: noticed
+  planted error in exponent: noticed
+number of positive zeros, certified: OK (p=5/2: 1, last 2.8509; p=3: 3, last 6.4678; p=7/2: 3, last 7.7715; p=9/2: 8, last 18.5148; p=5: 10, last 23.3365)
+  planted error in table: noticed
+Lemma 5: phase for even p: OK (s^2 * rest at k = 9, 39: p=4: -0.112, -0.112; p=6: -0.129, -0.129; p=8: -0.120, -0.129; p=10: -0.093, -0.123)
+  planted error in d: noticed
+  planted error in delta: noticed
+  planted error in K: noticed
+gaps between zeros: OK (p = 4, 6, 8, 10: decreasing up to number 40)
+  planted error in order: noticed
+zeros in a disc: OK (p=4: 80 complex, 80 real; p=6: 80 complex, 80 real; p=8: 24 complex, 24 real; p=3: 54 complex, 6 real; p=5: 28 complex, 20 real)
+  planted error in number: noticed
+Lemma 5: maximum on the line: OK (p = 4, 6, ..., 40, floating point)
+  planted error in height: noticed
+Theorem 1, step 9: q = p = 4, integer L: OK (at k = 1, 7: L=4: 0.5772, 0.6196, limit 0.6315; L=7: 1.0586, 1.1336, limit 1.1547; L=10: 1.5296, 1.6369, limit 1.6671)
+  planted error in d: noticed
+Theorem 1, zeros do not match, certified: OK (498 triples (q, p, alpha), alpha = 0.1, 0.2, ..., 10)
+  planted error in alpha = 1: noticed
+Lemma 2: the critical ray: OK (quotient at R = 40, 160: p=5/4: 0.9846, 1.0004; p=3/2: 1.0067, 1.0028; p=9/5: 1.0013, 1.0001; p=3: 0.9999, 1.0000)
+  planted error in angle: noticed
+zeros for p = 3/2: OK (11 zeros, the first 1.4995+1.6633j, degrees 47.96, 52.84, 54.80, 55.88, 56.57, 57.05, 57.41, 57.68, 57.90, 58.08, 58.23)
+  planted error in equal arguments: noticed
+table of zeros: OK (zeros for p = 4 and 6 as printed)
+  planted error in digit: noticed
+ALL TESTS PASS

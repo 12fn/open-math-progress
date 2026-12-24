@@ -1,0 +1,368 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[lemma]{Corollary}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\RE}{Re}
+\DeclareMathOperator{\IM}{Im}
+\DeclareMathOperator{\Var}{Var}
+
+\title[Decompositions of generalized Gaussian laws]{Additive decompositions of generalized Gaussian laws and the zeros of their characteristic functions}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs and logs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/generalized-gaussian-zeros}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+Let $X_p$ have the density $c_p\exp(-\abs x^p/2)$. For which $p,q,\alpha>0$ is $\alpha X_q$ in law the sum of $X_p$ and an independent random variable? We show that this happens only if $p=q$, and then exactly if $\alpha=1$, or $\alpha>1$ and $p\in(0,1]\cup\{2\}$. For $p<1$ the existence is quoted from the literature. The case $2<q\le p$ is Conjecture~2 of A.~Dytso, R.~Bustin, H.~V.~Poor and S.~Shamai (2018), who had settled several other cases. For $p=q>1$ not an even integer the proof counts complex zeros of the characteristic function on rays. For even $p$ and $q$ it uses up to three terms of the classical expansion of the real zeros. Conjecture~1 of the same paper says that the real zeros do not appear periodically for $2<p<\infty$. This follows in a few lines from a theorem of G.~P\'olya (1923) and the classical asymptotics. We read P\'olya's theorem in the survey of D.~K.~Dimitrov and P.~K.~Rusev, not in the original.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+For $p>0$ let $X_p$ have the density $c_pe^{-\abs x^p/2}$ on $\R$, and let $\varphi_p(t)=\E e^{itX_p}$. These are the generalized Gaussian laws, written $\mathcal N_p(0,1)$ in \cite{DBPS}. For $p=1$ we have the Laplace law and for $p=2$ the normal law. In \cite[Section~6.2]{DBPS} the authors ask when there is a random variable $\hat X_\alpha$, independent of $Z_p\sim\mathcal N_p(0,1)$, such that
+\begin{equation}\label{dec}
+\alpha X_q\overset d=\hat X_\alpha+Z_p .
+\end{equation}
+This means that the quotient $\varphi_{(q,p,\alpha)}(t)=\varphi_q(\alpha t)/\varphi_p(t)$ is a characteristic function. As $\varphi_p$ may have zeros, we read this as follows: there is a characteristic function $\psi$ with
+\begin{equation}\label{psi}
+\varphi_q(\alpha t)=\psi(t)\,\varphi_p(t)\qquad(t\in\R).
+\end{equation}
+The authors make two conjectures \cite[pages 18 and 24]{DBPS}:
+\begin{quote}
+``\textbf{Conjecture 1} \emph{For $p\in(2,\infty)$ zeros of $\phi_p(t)$ do not appear periodically.}''\\
+``\textbf{Conjecture 2} \emph{For $2<q\le p<\infty$, $\phi_{(q,p,\alpha)}(t)$ is not a characteristic function for all $\alpha>1$.}''
+\end{quote}
+We read ``not \dots\ for all $\alpha>1$'' in the stronger sense, ``for no $\alpha>1$''. The text before the conjecture shows that this is meant.
+
+\begin{theorem}\label{main}
+Let $p,q,\alpha>0$ be real numbers. The decomposition \eqref{dec} exists if and only if $p=q$ and one of the following holds: $\alpha=1$; or $\alpha>1$ and $p\in(0,1]$; or $\alpha>1$ and $p=2$.
+\end{theorem}
+
+In particular Conjecture~2 is true, for every $\alpha>0$ except in the trivial case $q=p$, $\alpha=1$. Table~\ref{who} says where the cases come from. The existence for $p=q<1$ is \emph{quoted}, everything else is proved below, also where it was known.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lll@{}}
+case & scales $\alpha>0$ with \eqref{dec} & source\\\hline\noalign{\smallskip}
+$q>p$ & none & \cite{DBPS}\\
+$q<p$, $q\le2$ & none & \cite{DBPS}\\
+$2<q<p$, $p$ even, $q$ not even & none & \cite{DBPS}, remark after Conjecture 2\\
+$2<q<p$, all others & none & \cite{DBPS} for almost all $\alpha\ge1$; here for all\\
+$p=q>1$, $p\ne2$ & $\alpha=1$ & here; \cite{DBPS}: not all $\alpha>1$ at once\\
+$p=q=2$ or $p=q=1$ & $\alpha\ge1$ & classical, see \cite{DBPS}\\
+$p=q<1$ & $\alpha\ge1$ & quoted: \cite{DBPS}, after \cite{Bo,BS}
+\end{tabular}
+\caption{The cases of Theorem~\ref{main}. ``Even'' means an even integer. In \cite{DBPS} always $\alpha\ge1$.}\label{who}
+\end{table}
+
+\emph{The case $p=q$ in the source.} Theorem~6 of \cite{DBPS} says, for a set of pairs that contains all $p=q\in(1,\infty)\setminus\{2\}$, that the quotient ``is not a characteristic function for any $\alpha\ge1$''. For $\alpha=1$ the quotient is $1$, so $\alpha>1$ must be meant. The first paragraph of the proof (Appendix~K, page~36) treats these pairs. It uses that self-decomposable laws are infinitely divisible and that $\varphi_p$ is not infinitely divisible \cite[Theorem~5]{DBPS}. So $\varphi_p$ is not self-decomposable. Self-decomposable means that the quotient is a characteristic function for \emph{every} $\alpha\ge1$. So the argument gives that some $\alpha>1$ fails, and it leaves single values of $\alpha$ open. For $p=q>2$ the authors include the question in Conjecture~2. We found no answer for $1<p=q<2$ in \cite{DBPS}.
+
+\emph{Use.} The authors write that the existence of the decomposition ``guarantees the achievability of Shannon's bound on the capacity'' of channels with such noise, and refer to a conference paper \cite{DBPS2}, which we have not read. By Theorem~\ref{main} this sufficient condition holds for finite $p,q$ only in the cases listed there. We do not claim more. The theorem says nothing about the capacity itself, or about other ways to reach the bound.
+
+\emph{Why finite $p$.} For $p=\infty$ the law is uniform on $[-1,1]$ and $\varphi_\infty(t)=\sin(t)/t$. For every integer $\alpha\ge2$ the quotient $\varphi_\infty(\alpha t)/\varphi_\infty(t)$ is the characteristic function of a uniform law on $\alpha$ equidistant points. So the statement fails there, as the authors point out for $\alpha=2$. The zeros $\pm\pi,\pm2\pi,\dots$ are periodic apart from the gap at $0$.
+
+\emph{Zeros.} The second theorem collects what we need about zeros. Part (a) is known.
+\begin{theorem}\label{zeros}
+Let $2<p<\infty$.
+\begin{enumerate}
+\item[(a)] \emph{(P\'olya 1923.)} If $p$ is not an even integer, then $\varphi_p$ has only finitely many real zeros, at least $\lfloor p/2\rfloor$ of them positive, and infinitely many complex zeros. If $p$ is an even integer, then $\varphi_p$ has infinitely many real zeros, and all its complex zeros are real.
+\item[(b)] The set of real zeros of $\varphi_p$ contains no infinite arithmetic progression $a,a+T,a+2T,\dots$ with $T>0$.
+\item[(c)] If $p$ is even, the distances between consecutive positive zeros tend to $0$.
+\end{enumerate}
+\end{theorem}
+\emph{Periodicity.} We say that the zeros \emph{appear periodically} if there are $T>0$ and $t_0$ such that for all $t\ge t_0$ we have $\varphi_p(t)=0$ if and only if $\varphi_p(t+T)=0$, and there is at least one zero beyond $t_0$. We ask for this only from $t_0$ on, because otherwise not even the zeros of $\sin(t)/t$ would qualify. If the zeros appear periodically, they contain an infinite arithmetic progression. So (b) excludes this, and also every weaker form in which only ``if $t$ is a zero, then $t+T$ is a zero'' is asked. This is Conjecture~1.
+
+\begin{figure}[ht]
+\centering\input{../figure/image.tikz}
+\caption{Left: $(1+t^4)\varphi_3(t)$. It tends to a negative constant (dashed), so there are finitely many zeros. Right: $\varphi_4(t)$, multiplied by the positive function $(1+t)^{1/3}e^{\gamma t^{4/3}}$ with $\gamma=\frac38\,2^{-1/3}$. The zeros go on for ever and come closer to each other.}\label{fig}
+\end{figure}
+
+\section{The behaviour on rays}\label{sec:rays}
+For $p>1$ Young's inequality gives $\abs{zx}\le\abs x^p/4+C\abs z^{\rho}$ with
+\[
+\rho=\rho_p=\frac p{p-1},
+\]
+so $\varphi_p(z)=c_p\int_\R e^{-\abs x^p/2+izx}dx$ is an entire function of order at most $\rho$. Moreover $\varphi_p(-z)=\varphi_p(z)$, $\varphi_p(\bar z)=\overline{\varphi_p(z)}$ and $\varphi_p(0)=1$. We write $\varphi_p(z)=c_p\bigl(J(-iz)+J(iz)\bigr)$ with $J(\zeta)=\int_0^\infty e^{-\zeta x-x^p/2}dx$. Powers of $\zeta$ have their principal values.
+
+\begin{lemma}\label{tail}
+Let $p>0$ be not an even integer and $C_p=c_p\Gamma(p+1)\sin(\pi p/2)$. Then $C_p\ne0$.
+\begin{enumerate}
+\item[(a)] For real $t\to\infty$ we have $\varphi_p(t)=C_pt^{-p-1}+O(t^{-2p-1})$. The error is at most
+\[
+\frac{c_p\Gamma(2p+1)}{4\,(t\sin\eta)^{2p+1}},\qquad\eta=\min\Bigl(\frac\pi{2p},\frac\pi2\Bigr).
+\]
+\item[(b)] If $p>1$ and $0\le\beta<\frac\pi{2p}$, then $\varphi_p(z)=C_pz^{-p-1}+O(\abs z^{-2p-1})$ for $\arg z=\beta$, $\abs z\to\infty$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $\chi=\arg\zeta$, and let $\omega_0$ be an angle with $\abs{\omega_0}\le\min(\frac\pi{2p},\frac\pi2)$ and $\abs{\chi+\omega_0}<\frac\pi2$. We want to turn the path of $J(\zeta)$ from the positive axis to the ray $\arg x=\omega_0$. On the arc $x=Ye^{i\omega}$, with $\omega$ between $0$ and $\omega_0$, the integrand has modulus
+\begin{equation}\label{arc}
+\exp\bigl(-\abs\zeta Y\cos(\chi+\omega)-\tfrac12Y^p\cos(p\omega)\bigr),\qquad\cos(p\omega)\ge0 .
+\end{equation}
+In (a) we take $\zeta=\mp it$, $\chi=\mp\frac\pi2$ and $\omega_0=\pm\eta$. Then $\cos(\chi+\omega)=\sin\abs\omega\ge0$. For $\abs\omega\le\eta/2$ we have $\cos(p\omega)\ge\cos\frac\pi4$, and for $\abs\omega\ge\eta/2$ we have $\sin\abs\omega\ge\sin\frac\eta2$. So the arcs contribute nothing as $Y\to\infty$. In (b) we take $\zeta=-iz$, $\chi=\beta-\frac\pi2$, $\omega_0=\frac\pi{2p}$, and $\zeta=iz$, $\chi=\beta+\frac\pi2$, $\omega_0=-\frac\pi{2p}$. Since $0\le\beta<\frac\pi{2p}<\frac\pi2$, we have $\abs{\chi+\omega_0}<\frac\pi2$. Between $0$ and $\omega_0$ the number $\cos(p\omega)$ vanishes only at $\omega_0$, and there $\cos(\chi+\omega)>0$. So near $\omega_0$ the first term in the exponent is at most $-cY$, and elsewhere the second one is at most $-cY^p$ with $p>1$, which beats the first. Again the arcs contribute nothing.
+
+On the ray $\arg x=\omega_0$ the number $w=x^p/2$ has $\RE w\ge0$, so $\abs{e^{-w}-1+w}\le\abs w^2/2$. The integrals $\int x^ae^{-\zeta x}dx=\Gamma(a+1)\zeta^{-a-1}$ over the ray give
+\[
+J(\zeta)=\frac1\zeta-\frac{\Gamma(p+1)}2\,\zeta^{-p-1}+r,\qquad \abs r\le\frac18\int_0^\infty y^{2p}e^{-\abs\zeta y\cos(\chi+\omega_0)}dy=\frac{\Gamma(2p+1)}{8(\abs\zeta\cos(\chi+\omega_0))^{2p+1}} .
+\]
+Add this for $\zeta=-iz$ and $\zeta=iz$. The terms $1/\zeta$ cancel, and $(-iz)^{-p-1}+(iz)^{-p-1}=2\cos\frac{\pi(p+1)}2z^{-p-1}=-2\sin\frac{\pi p}2z^{-p-1}$.
+\end{proof}
+
+\begin{lemma}\label{saddle}
+Let $p>1$ and $\frac\pi{2p}\le\beta\le\frac\pi2$. Then $r\abs{\varphi_p(re^{i\beta})}\to\infty$ as $r\to\infty$.
+\end{lemma}
+\begin{proof}
+Let $z=re^{i\beta}$. First, $\abs{J(-iz)}\le\int_0^\infty e^{-rx\sin\beta}dx=1/(r\sin\beta)$. In $J(iz)$ we go through the point $x_0$ with $\frac p2x_0^{p-1}=-iz$, that is
+\[
+x_0=\abs{x_0}e^{-i\gamma},\qquad\gamma=\frac{\pi/2-\beta}{p-1}\in\Bigl[0,\frac\pi{2p}\Bigr],\qquad r=\frac p2\abs{x_0}^{p-1}.
+\]
+Put $R=\abs{x_0}^p$ and $x=x_0u$. Then $-izx-\frac12x^p=x_0^p\,g(u)$ with $g(u)=\frac12(pu-u^p)$, and
+\begin{equation}\label{Jg}
+J(iz)=x_0\int_0^\infty e^{Mg(u)}du,\qquad M=x_0^p=Re^{-ip\gamma},\qquad 0\le p\gamma\le\tfrac\pi2 .
+\end{equation}
+\emph{The path may be turned.} If $p\gamma<\frac\pi2$, then $\cos(p\omega)\ge\cos(p\gamma)>0$ for $-\gamma\le\omega\le0$ in \eqref{arc}, and $p>1$. If $p\gamma=\frac\pi2$, then $\beta=\gamma=\frac\pi{2p}$. For $\omega=-\gamma+\xi$, $0\le\xi\le\gamma$, the exponent in \eqref{arc} is
+\[
+rY\sin\xi-\tfrac12Y^p\sin(p\xi)\le\xi\bigl(rY-\tfrac p\pi Y^p\bigr)\le-c\,\xi Y^p\qquad(Y\ge Y_0),
+\]
+because $\sin y\ge2y/\pi$ on $[0,\frac\pi2]$. So the arc contributes at most $Y\int_0^\infty e^{-c\xi Y^p}d\xi=O(Y^{1-p})$, which tends to $0$, and \eqref{Jg} holds as an improper integral.
+
+\emph{Size.} The function $g$ on $(0,\infty)$ has the only critical point $u=1$, a strict maximum, with $g(1)=\frac{p-1}2$ and $g''(1)=-\frac{p(p-1)}2$. If $p\gamma<\frac\pi2$, then $\RE M=R\cos(p\gamma)\to\infty$ with constant $\arg M$, and Laplace's method applies. If $p\gamma=\frac\pi2$, then $M=-iR$, and the method of stationary phase applies: the end $u=0$ and the part near $\infty$ contribute $O(1/R)$ by one integration by parts, because $g'(0)=\frac p2\ne0$, $g''$ is integrable at $0$ as $p>1$, and $1/g'$ tends monotonically to $0$ at $\infty$. In both cases
+\[
+\abs{J(iz)}=(1+o(1))\,\abs{x_0}\Bigl(\frac{4\pi}{p(p-1)R}\Bigr)^{1/2}\exp\Bigl(\frac{p-1}2\,R\cos(p\gamma)\Bigr).
+\]
+Since $r\abs{x_0}=\frac p2R$, we get $r\abs{J(iz)}\ge c\,R^{1/2}$ with $c>0$ for large $r$, while $r\abs{J(-iz)}\le1/\sin\beta$.
+\end{proof}
+
+\begin{corollary}\label{rays}
+Let $p>1$ be not an even integer. Then $\varphi_p$ has infinitely many complex zeros, but on each ray from $0$ only finitely many.
+\end{corollary}
+\begin{proof}
+Suppose there are only finitely many zeros. By Hadamard's theorem $\varphi_p=Qe^P$ with polynomials $P,Q$. On the real axis $\varphi_p$ is real and $\abs{\varphi_p(t)}\sim\abs{C_p}t^{-p-1}$. So $\RE P(t)=-(p+1)\log t-\log\abs{Q(t)}+O(1)$ grows at most like $\log t$. Hence the polynomial $\RE P(t)$ is constant, and $\abs{\varphi_p}$ is a constant times $\abs Q$ on $\R$. This does not tend to $0$, a contradiction.
+
+By the symmetries it is enough to look at rays with $0\le\beta\le\frac\pi2$. Lemma~\ref{tail}(b) for $\beta<\frac\pi{2p}$ and Lemma~\ref{saddle} for $\beta\ge\frac\pi{2p}$ show that $\varphi_p$ has no zeros far out on the ray. In a bounded set it has finitely many.
+\end{proof}
+
+\section{Even \texorpdfstring{$p$}{p}: all zeros are real, and where they are}\label{sec:even}
+\begin{lemma}[P\'olya]\label{polya}
+Let $p\ge4$ be an even integer. Then all complex zeros of $\varphi_p$ are real.
+\end{lemma}
+This is due to P\'olya, who used a theorem of Laguerre: if an entire function $F$ of order less than $2$ is real on $\R$ and has only negative zeros, then $\sum_kF(k)w^k/k!$ has only negative zeros (quoted after \cite[p.~39]{DR}). We give the short proof of both.
+\begin{proof}
+Let $p=2m$. From $\E X_p^{2k}=2^{k/m}\Gamma(\frac{2k+1}{2m})/\Gamma(\frac1{2m})$ we get
+\[
+\Gamma\bigl(\tfrac1{2m}\bigr)\varphi_p(z)=\sum_{k\ge0}F(k)\frac{w^k}{k!},\qquad w=-2^{1/m}z^2,\qquad F(k)=\Gamma\Bigl(\frac{2k+1}{2m}\Bigr)\frac{k!}{(2k)!}.
+\]
+We have $(2k)!=4^kk!\,\Gamma(k+\frac12)/\sqrt\pi$. Gauss' formula
+\[
+\Gamma(mv)=(2\pi)^{(1-m)/2}m^{mv-1/2}\prod_{j=0}^{m-1}\Gamma\Bigl(v+\frac jm\Bigr)\qquad\text{with }v=\frac{2y+1}{2m}
+\]
+shows that $F$ is the restriction to integers of
+\[
+F(y)=\sqrt\pi\,(2\pi)^{(m-1)/2}\,(4m)^{-y}\prod_{j=1}^{m-1}\frac1{\Gamma\bigl(\frac{2y+1+2j}{2m}\bigr)} .
+\]
+This function is entire. Its zeros are the numbers $-\frac12-j-mn$, $n\ge0$, $1\le j<m$. By Weierstrass' product for $1/\Gamma$
+\[
+F(y)=F(0)\,e^{cy}\prod_{n\ge1}\Bigl(1+\frac y{a_n}\Bigr)e^{-y/a_n},\qquad F(0)>0,\ c\in\R,\ a_n>0,\ \sum a_n^{-2}<\infty .
+\]
+\emph{Laguerre's theorem for this $F$.} Let $Q$ be a real polynomial of degree $N$ with only negative zeros, and $a>0$. Then $Q+wQ'/a$ has the same property. For $\abs w^aQ(w)$ vanishes at $0$ and at the zeros of $Q$, and on $w<0$ its derivative is $\frac aw\abs w^a(Q+wQ'/a)$. By Rolle's theorem, a zero of $Q$ of multiplicity $\mu$ remains one of multiplicity $\mu-1$, and there is another zero in each gap between different zeros and between the largest zero and $0$. These are $N$ zeros. The map $Q\mapsto Q+wQ'/a$ multiplies the coefficient of $w^k$ by $1+k/a$. Start with $(1+w/N)^N$, use $a_1,\dots,a_n$, and rescale $w$ by the positive factor $\exp(c-\sum_{l\le n}1/a_l)$. So
+\[
+\sum_{k=0}^N\binom NkN^{-k}F_n(k)w^k,\qquad F_n(y)=F(0)\,e^{cy}\prod_{l\le n}\Bigl(1+\frac y{a_l}\Bigr)e^{-y/a_l},
+\]
+has only negative zeros. Here $0\le F_n(k)\le F(0)e^{ck}$, because $(1+x)e^{-x}\le1$ for $x\ge0$, and $\binom NkN^{-k}\le1/k!$. So we may let $N\to\infty$ and then $n\to\infty$, locally uniformly in $w$. By Hurwitz' theorem the limit $\sum_kF(k)w^k/k!$, which is $F(0)\ne0$ at $w=0$, has only negative zeros. If $\varphi_p(z)=0$, then $w=-2^{1/m}z^2<0$, so $z$ is real.
+\end{proof}
+
+For even $p\ge4$ put
+\[
+\theta=\frac\pi{2(p-1)},\quad \lambda=\Bigl(\frac2p\Bigr)^{1/p},\quad b=\frac{\cos\theta}\rho,\quad\delta=\frac{(p-2)\theta}2,\quad d=\frac{(p-2)(2p-1)}{24(p-1)}\cos\theta,\quad s=(\lambda t)^\rho .
+\]
+We add an index $p$ when it is needed. Note that $b>0$ and, what will matter, $d>0$.
+\begin{lemma}\label{phase}
+Let $p\ge4$ be an even integer. There are a continuous function $\Phi$ on some interval $[s_*,\infty)$ and a positive function $A$ such that $\varphi_p(t)=A(s)\cos\Phi(s)$ for $s\ge s_*$, and
+\[
+\Phi(s)=bs-\delta-\frac ds+O(s^{-2})\qquad(s\to\infty).
+\]
+\end{lemma}
+\begin{proof}
+Substitute $x=\lambda y$ and then $y=(\lambda t)^{1/(p-1)}u$ in the integral. Since $\lambda^p/2=1/p$, this gives
+\[
+\varphi_p(t)=c_p\lambda(\lambda t)^{1/(p-1)}\int_\R e^{sh(u)}du,\qquad h(u)=iu-\frac{u^p}p .
+\]
+The point $u_0=e^{i\theta}$ satisfies $u_0^{p-1}=i$. So $h'(u_0)=0$ and $h(u_0)=iu_0/\rho$. The integrand is small at both ends of the strip $0\le\IM u\le\sin\theta$. So we may integrate over the line $u=v+i\sin\theta$, $v\in\R$.
+
+\emph{The maximum of $\RE h$ on this line.} We have $\frac d{dv}\RE h=\RE h'(u)=-\RE u^{p-1}$. This vanishes exactly for $\arg u=\beta_j=(2j+1)\theta$, $j=0,\dots,p-2$. There $\abs u=\sin\theta/\sin\beta_j$, and
+\[
+\cos(p\beta_j)=\cos\bigl((2j+1)\tfrac\pi2+\beta_j\bigr)=-(-1)^j\sin\beta_j,\qquad
+\RE h=-\sin\theta-\frac{\RE u^p}p=-\sin\theta\Bigl(1-\frac{(-1)^j}p\abs u^{p-1}\Bigr).
+\]
+As $\sin\beta_j\ge\sin\theta$, we have $\abs u\le1$, with equality only for $j=0$ and $j=p-2$. Both numbers are even. So $\RE h$, which tends to $-\infty$ at both ends, has its maximum exactly at $u_0$ and $-\bar u_0$, which are different points. Moreover $\RE h''(u_0)=-(p-1)\cos((p-2)\theta)<0$.
+
+\emph{One half is enough.} As $p$ is even, $h(-\bar u)=\overline{h(u)}$. So the integral is exactly $2\RE I(s)$ with $I(s)=\int_0^\infty e^{sh(v+i\sin\theta)}dv$, and on this half line $\RE h$ has its maximum only at the interior point $v=\cos\theta$.
+
+\emph{Laplace's method with two terms.} Write $h_j=h^{(j)}(u_0)$ and $h(u_0+v)=h(u_0)+\frac{h_2}2v^2+\frac{h_3}6v^3+\frac{h_4}{24}v^4+\dots$. The part with $\abs v\ge s^{-2/5}$ is smaller than the main term by a factor $O(e^{-cs^{1/5}})$. For $\abs v\le s^{-2/5}$ let $E$ be the exponent without its quadratic term. Then $E=O(s\abs v^3)$ is bounded, and $e^E=1+E+\frac12E^2+\frac16E^3+O(s^4v^{12})$. So
+\[
+e^{s(h(u_0+v)-h(u_0))}=e^{sh_2v^2/2}\Bigl(1+\frac{sh_3}6v^3+\frac{sh_4}{24}v^4+\frac{s^2h_3^2}{72}v^6+\dots\Bigr).
+\]
+A term $s^iv^j$ contributes the order $s^{i-j/2}$ relative to the first one, and nothing if $j$ is odd. The terms left out have $j$ odd or $i-j/2\le-2$. With the Gaussian moments $\int v^{2n}e^{sh_2v^2/2}dv=\frac{(2n)!}{2^nn!}(-sh_2)^{-n}\bigl(\frac{2\pi}{-sh_2}\bigr)^{1/2}$ this gives
+\[
+I(s)=e^{sh(u_0)}\Bigl(\frac{2\pi}{-sh_2}\Bigr)^{1/2}\Bigl(1+\frac\kappa s+O(s^{-2})\Bigr),\qquad\kappa=\frac{h_4}{8h_2^2}-\frac{5h_3^2}{24h_2^3}.
+\]
+From $h_2=-(p-1)u_0^{p-2}$, $h_3=-(p-1)(p-2)u_0^{p-3}$, $h_4=-(p-1)(p-2)(p-3)u_0^{p-4}$ we get
+\[
+\kappa=\frac{(p-2)\bigl(5(p-2)-3(p-3)\bigr)}{24(p-1)}u_0^{-p}=\frac{(p-2)(2p-1)}{24(p-1)}u_0^{-p},\qquad u_0^{-p}=\frac1{iu_0}=-\sin\theta-i\cos\theta .
+\]
+In particular $I(s)\ne0$ for large $s$. The arguments of the three factors are $s\RE(u_0)/\rho=bs$, then $-\frac12(p-2)\theta=-\delta$, and $\IM\kappa/s+O(s^{-2})=-d/s+O(s^{-2})$. Take for $\Phi$ the sum.
+\end{proof}
+
+So for $s\ge s_*$ we have $\varphi_p(t)=0$ if and only if $\Phi(s)\in\frac\pi2+\pi\Z$. As $\Phi$ is continuous and tends to $\infty$, for every large integer $k$ there is a zero $t_k$ with
+\begin{equation}\label{sk}
+\Phi(s_k)=\frac\pi2+\pi k,\qquad s_k=(\lambda t_k)^\rho=\frac{\pi k+\frac\pi2+\delta}b+O\Bigl(\frac1k\Bigr).
+\end{equation}
+
+\begin{lemma}\label{integers}
+Let $1<\sigma<2$, $B>0$ and $c,c'\in\R$. There are no integers $n_k$ with $n_k=B(k+c)^\sigma+c'+o(1)$ as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+The second differences of $(k+c)^\sigma$ are $O(k^{\sigma-2})$ and tend to $0$. So the integers $n_{k+2}-2n_{k+1}+n_k$ tend to $0$ and are $0$ from some $k$ on. Then $n_k$ grows at most linearly. But $\sigma>1$ and $B>0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{zeros}: Conjecture 1}\label{sec:conj1}
+(a) Let $p$ be not even. By Lemma~\ref{tail}(a) there are no large real zeros, so there are finitely many. The complex zeros are in Corollary~\ref{rays}. For the lower bound let $m=\lfloor p/2\rfloor$, so $2m<p$. By Lemma~\ref{tail}(a) the function $t^{2m}\varphi_p(t)$ is integrable. So the density $f(x)=\frac1{2\pi}\int\varphi_p(t)e^{-itx}dt$ has $2m$ continuous derivatives. As $f(x)=f(0)+O(\abs x^p)$, the derivatives of the orders $1,\dots,2m$ vanish at $0$, and $\int t^{2j}\varphi_p(t)dt=0$ for $1\le j\le m$. If $\varphi_p$ changed its sign on $(0,\infty)$ only at $\tau_1,\dots,\tau_n$ with $n<m$, then $t^2\prod_i(t^2-\tau_i^2)\varphi_p(t)$ would have a constant sign and the integral $0$. This is impossible. For even $p$ use \eqref{sk} and Lemma~\ref{polya}.
+
+(b) For $p$ not even this follows from (a). Let $p$ be even and let all $a+nT$, $n\ge0$, be zeros. By Lemma~\ref{phase} there are integers $m_n$ with
+\[
+\pi m_n+\tfrac\pi2=\Phi\bigl((\lambda(a+nT))^\rho\bigr)=b(\lambda T)^\rho\bigl(n+\tfrac aT\bigr)^\rho-\delta+o(1).
+\]
+As $1<\rho<2$, this contradicts Lemma~\ref{integers}.
+
+(c) By \eqref{sk} there are zeros whose values of $s$ have distances that tend to $\pi/b$, and $t=s^{1/\rho}/\lambda$ with $1/\rho<1$.\qed
+
+\smallskip
+So Conjecture~1 is a short consequence of P\'olya's theorem and the leading term of the phase, which are both classical.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}r@{\hskip 14pt}ccc@{\hskip 18pt}ccc@{}}
+&\multicolumn{3}{c@{\hskip 18pt}}{$p=4$}&\multicolumn{3}{c}{$p=6$}\\
+$k$ & zero $t$ & from the phase & next gap & zero $t$ & from the phase & next gap\\\hline\noalign{\smallskip}
+% table zeros
+1 & 2.904006 & 2.913676 & 2.8009 & 3.003320 & 2.937504 & 2.9204 \\
+2 & 5.704917 & 5.706296 & 2.3978 & 5.923722 & 5.935471 & 2.7619 \\
+3 & 8.102759 & 8.103245 & 2.1807 & 8.685656 & 8.685796 & 2.5909 \\
+4 & 10.283422 & 10.283660 & 2.0360 & 11.276514 & 11.277089 & 2.4794 \\
+5 & 12.319464 & 12.319602 & 1.9294 & 13.755872 & 13.756153 & 2.3936 \\
+10 & 21.265305 & 21.265332 & 1.6291 & 25.140502 & 25.140562 & 2.1408 \\
+20 & 36.222908 & 36.222914 & 1.3727 & 45.363377 & 45.363390 & 1.9107 \\
+40 & 61.305233 & 61.305234 & 1.1555 & 81.337229 & 81.337232 & 1.7037 \\
+% end of table
+\end{tabular}
+
+\bigskip
+\begin{tabular}{@{}cccc@{}}
+$p$ & number of positive zeros & largest zero & no zero beyond\\\hline\noalign{\smallskip}
+% table counts
+5/2 & 1 & 2.8509 & 9.9 \\
+3 & 3 & 6.4678 & 15.7 \\
+7/2 & 3 & 7.7715 & 28.4 \\
+9/2 & 8 & 18.5148 & 61.5 \\
+5 & 10 & 23.3365 & 79.0 \\
+% end of table
+\end{tabular}
+\caption{Computed, rounded. Above: the $k$-th positive zero of $\varphi_p$, and the solution of $bs-\delta-d/s=\pi k-\frac\pi2$. Below: $p$ not even. The bound in the last column comes from Lemma~\ref{tail}(a). The numbers of zeros were counted with error bounds (Section~\ref{sec:status}).}\label{tab}
+\end{table}
+
+\section{Proof of Theorem~\ref{main}}\label{sec:proof}
+If \eqref{psi} holds with a characteristic function $\psi$, then $\abs\psi\le1$, so
+\begin{align}
+\abs{\varphi_q(\alpha t)}&\le\abs{\varphi_p(t)}&&(t\in\R),\label{le}\\
+\varphi_p(t)=0\ &\Longrightarrow\ \varphi_q(\alpha t)=0&&(t\in\R).\label{trans}
+\end{align}
+If $p,q>1$, then \eqref{trans} holds for complex zeros too. Indeed, for real $y$ Tonelli's theorem gives $\E e^{y\hat X_\alpha}\,\E e^{yZ_p}=\E e^{y\alpha X_q}<\infty$. So $\E e^{y\hat X_\alpha}<\infty$ for all real $y$, $\psi$ is entire, and
+\begin{equation}\label{entire}
+\varphi_q(\alpha z)=\psi(z)\varphi_p(z)\qquad(z\in\C).
+\end{equation}
+
+\emph{1. $q>p$.} Choose $m$ with $\PP(\hat X_\alpha\ge-m)\ge\frac12$. Then $\PP(\alpha X_q>y-m)\ge\frac12\PP(Z_p>y)$. For large $y$ the left side is at most $e^{-cy^q}$ and the right side at least $e^{-c'y^p}$ with $c,c'>0$. This is impossible.
+
+\emph{2. $q<p$, $q$ not an even integer.} By Lemma~\ref{tail}(a), $\abs{\varphi_q(\alpha t)}\sim\abs{C_q}(\alpha t)^{-q-1}$ with $C_q\ne0$. But $\varphi_p(t)=O(t^{-p-1})$. For $p$ not even this is Lemma~\ref{tail}(a) again. For even $p$ the density is a Schwartz function. As $q<p$, this contradicts \eqref{le} for large $t$.
+
+\emph{3. $q=2<p$.} Here $\varphi_q$ has no zeros, but $\varphi_p$ has a real zero by Theorem~\ref{zeros}(a). This contradicts \eqref{trans}.
+
+\emph{4. $4\le q<p$, $q$ even, $p$ not even.} By Lemma~\ref{polya} all zeros of $\varphi_q$ are real, so by \eqref{entire} all zeros of $\varphi_p$ are real. But by Theorem~\ref{zeros}(a) there are infinitely many complex zeros, and only finitely many of them are real.
+
+\emph{5. $4\le q<p$, both even.} Take the zeros $t_k$ of $\varphi_p$ from \eqref{sk}. By \eqref{trans} the numbers $\alpha t_k$ are zeros of $\varphi_q$. Let $\sigma=\rho_q/\rho_p$. As $1<\rho_p<\rho_q\le\frac43$, we have $1<\sigma<\frac43$. The variable $s$ that belongs to $\alpha t_k$ and to $q$ is $(\lambda_q\alpha t_k)^{\rho_q}=Cs_k^\sigma$ with a constant $C>0$. So Lemma~\ref{phase} for $q$ gives integers $n_k$ with
+\[
+\pi n_k+\tfrac\pi2=b_qCs_k^\sigma-\delta_q+o(1).
+\]
+By \eqref{sk}, $s_k=\frac\pi{b_p}(k+c)+O(\frac1k)$ with a constant $c$, and so $s_k^\sigma=(\frac\pi{b_p})^\sigma(k+c)^\sigma+O(k^{\sigma-2})$. Hence $n_k=B(k+c)^\sigma+c'+o(1)$ with $B>0$. This contradicts Lemma~\ref{integers}.
+
+\smallskip
+There remains the case $p=q$. For $\alpha=1$ take $\hat X_\alpha=0$. In general $\alpha X_p$ has a finite variance, so $\hat X_\alpha$ has one (for some $x$ the variable $\hat X_\alpha+x$ has a finite second moment, by Fubini's theorem), and $\alpha^2\Var X_p=\Var\hat X_\alpha+\Var X_p$. So $\alpha\ge1$. From now on let $\alpha>1$.
+
+\emph{6. $p=q=2$.} Take $\hat X_\alpha$ normal with the variance $(\alpha^2-1)\Var X_2$.
+
+\emph{7. $p=q\le1$.} For $p=1$ the quotient is explicit \cite[formula (60)]{DBPS}: $\varphi_1(t)=1/(1+4t^2)$, and
+\[
+\frac{1+4t^2}{1+4\alpha^2t^2}=\frac1{\alpha^2}+\Bigl(1-\frac1{\alpha^2}\Bigr)\frac1{1+4\alpha^2t^2}
+\]
+is a mixture of two characteristic functions. For $p<1$ we quote \cite[Theorem~6 and Appendix~K]{DBPS}: $X_p$ is self-decomposable. According to the authors the proof was outlined by L.~Bondesson \cite[p.~118]{Bo}. It rests on theorems from that book and on a theorem of P.~Bosch and T.~Simon \cite{BS}. We have not checked it.
+
+\emph{8. $p=q>1$, not an even integer.} By Corollary~\ref{rays} there is a complex zero $z_0$ of $\varphi_p$, and $z_0\ne0$. By \eqref{entire} $\alpha z_0$ is a zero, and then $\alpha^2z_0$, and so on. These are infinitely many zeros on one ray. This contradicts Corollary~\ref{rays}.
+
+\emph{9. $p=q\ge4$ even.} Put $L=\alpha^\rho>1$. If $t$ belongs to $s$, then $\alpha t$ belongs to $Ls$. So by \eqref{trans} and Lemma~\ref{phase} there are integers $n_k$ with $\Phi(Ls_k)=\frac\pi2+\pi n_k$. From this and $\Phi(s_k)=\frac\pi2+\pi k$ we get
+\begin{equation}\label{defect}
+\pi(n_k-Lk)=\Phi(Ls_k)-L\Phi(s_k)+(L-1)\frac\pi2=(L-1)\Bigl(\delta+\frac\pi2\Bigr)+d\Bigl(L-\frac1L\Bigr)\frac1{s_k}+O(s_k^{-2}).
+\end{equation}
+The right side converges. So $n_{k+1}-n_k\to L$. These are integers, so $L$ is an integer. Then $n_k-Lk$ is a convergent sequence of integers, so it is constant from some $k$ on, and equal to its limit. By \eqref{defect} this means $d(L-\frac1L)=O(\frac1{s_k})$. But $d(L-\frac1L)>0$ and $s_k\to\infty$. This is a contradiction, and the proof of Theorem~\ref{main} is complete.\qed
+
+\medskip
+\emph{Near misses.} In step~9 the leading terms of the phase are not enough. They only show that $L$ is an integer and that $(L-1)(\delta+\frac\pi2)$ is a multiple of $\pi$, that is
+\[
+(L-1)\,\frac{3p-4}{4(p-1)}\in\Z .
+\]
+Infinitely many scales pass this test. For $p=4$ these are $L=4,7,10,\dots$, and the first one is $\alpha=4^{3/4}=2\sqrt2$. For such a scale $\alpha t_k$ comes closer and closer to a zero of $\varphi_4$. For $\alpha=2\sqrt2$ and the first zero, $\alpha t_1\approx8.2138$, while the nearest zero is $8.1028$. By \eqref{defect} the distance tends to $0$, but it is not $0$ for large $k$, because $d\ne0$.
+
+\section{Earlier work, programs, status}\label{sec:status}
+\emph{Zeros.} The integral $F_a(z)=\int_0^\infty e^{-t^a}\cos(zt)\,dt$ is $\varphi_a$ up to a scale and a factor. According to \cite[pages 38--39]{DR}, P\'olya \cite{Po23} proved in 1923: for $a=4,6,8,\dots$ there are infinitely many real zeros and no other ones (the report prints $a=2,4,6,\dots$, but says just before that there are no zeros for $a=2$), and for $a>1$ not an even integer there are infinitely many complex zeros and a finite number, not less than $2\lfloor a/2\rfloor$, of real ones. This is Theorem~\ref{zeros}(a). We found the count $\lfloor p/2\rfloor$ in this report and then supplied the proof above. We do not know P\'olya's own argument for this count. The case of even $a$ is often quoted from \cite{Po27}. J.~Kamimoto, H.~Ki and Y.-O.~Kim \cite{KKK} showed that for even $p$ the zeros are simple, as reported in \cite{Pa}. We do not need this.
+
+\emph{Expansions.} The asymptotics in Section~\ref{sec:even} are classical in kind. According to R.~B.~Paris \cite{Pa}, L.~Brillouin (1916), W.~R.~Burwell \cite{Bu} and N.~G.~Bakhoom \cite{Ba} studied such integrals by steepest descent. Burwell gave the first order for the zeros and D.~Senouf \cite{Se} higher orders. Formula (31) of \cite{Pa} is an approximation of the real zeros for $\int_0^\infty\cos(xt)e^{-t^n/n}dt$ and even $n$ with the same three terms. Its first two constants agree with our $b$ and $\delta$ for all even $p$, and for $n=4$ and $n=6$ the third one agrees with $d$. Table~4 of \cite{Pa} has the first six positive zeros for $n=4,6$. After the change of scale the first five are the rows $k\le5$ of our Table~\ref{tab}. Paris also found that there are just three positive zeros for $n=3$, and describes the complex zeros near the rays $\arg z=\pm\frac\pi{2p}$ for odd integers $p$.
+
+\emph{Decompositions.} For $\alpha\ge1$, steps 1, 3, 6 and 7 of Section~\ref{sec:proof} and the part $q<2$ of step 2 are cases of \cite[Theorem~6]{DBPS}, partly with other proofs. For $2<q<p$ the authors exclude almost all $\alpha\ge1$. On 24 December 2026 we searched DataCite, the web (several extended searches) and lists of recent proofs made with AI. We found no earlier proof of Conjecture~2, and no paper that states an answer to Conjecture~1. zbMATH answered only a few queries, Crossref none, GitHub was not searched, and we had no citation index. So this search has gaps.
+
+\emph{What we have read.} Of \cite{DBPS} we have read Sections 5 and~6 and Appendices H and K. Of \cite{DR} we have read pages 38 to 40, and of \cite{Pa} Sections 1 and 4 and the appendix. We have not read the other works in the list. Of \cite{Se} we know only the abstract. In particular we have not seen the book of Bondesson, and a remark there on single scales for $1<p<2$ is possible.
+
+\emph{Programs.} The proofs use no computer. \file{check/run.sh} computes $\varphi_p$ from its power series with 280 digits, because the series loses digits for large $t$, and gives an error bound with each value. It tests Lemmas~\ref{tail}, \ref{saddle}, \ref{polya} and \ref{phase}, the maximum in the proof of Lemma~\ref{phase}, formula \eqref{defect}, and Table~\ref{tab}. For $p$ not even, the zeros in Table~\ref{tab} are counted with Taylor's formula and its remainder, in steps in which $\varphi_p$ either has no zero or is monotone. For $p=4,6$ a winding number confirms that the table counts the zeros up to the $40$th without a gap. Every test is repeated with planted errors, which it has to notice. These are tests, not proofs.
+
+\emph{Status.} The proof is by hand. An AI session wrote notes with a proof for $2<q\le p$. A second one refereed the notes, found no gap in the proofs, corrected a remark on earlier work, and found the proof that is used here for $p=q$ not even (step~8). A third one read both proofs line by line. When this paper was written, every step was proved again. A further AI session refereed the text of the paper. It proved every statement again from the text, except the quoted existence for $p=q<1$, computed the zeros in Table~\ref{tab} by another method, and compared the quotations with the source. It found no wrong statement in the theorems, lemmas and proofs. It asked for corrections, mostly in the description of earlier work, and they were made. Nothing is checked in Lean. There has been no peer review, and no human expert has checked this work.
+
+\emph{Use of AI.} The proofs, the programs, the search for earlier work and the text were made by Claude models (Anthropic).
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Ba} N. G. Bakhoom, \emph{Asymptotic expansions of the function $F_k(x)=\int_0^\infty e^{-u^k+xu}du$}, Proc. London Math. Soc. \textbf{35} (1933; the list in \cite{Pa} has 1935), 83--100. Not read here.
+\bibitem{Bo} L. Bondesson, \emph{Generalized gamma convolutions and related classes of distributions and densities}, Lecture Notes in Statistics 76, Springer, 1992. Not read here.
+\bibitem{BS} P. Bosch, T. Simon, \emph{A proof of Bondesson's conjecture on stable densities}, Ark. Mat. \textbf{54} (2016), 31--38. Not read here.
+\bibitem{Bu} W. R. Burwell, \emph{Asymptotic expansions of generalized hypergeometric functions}, Proc. London Math. Soc. \textbf{22} (1924), 57--72. Not read here.
+\bibitem{DR} D. K. Dimitrov, P. K. Rusev, \emph{Zeros of entire Fourier transforms}, East J. Approx. \textbf{17} (2011), 1--108.
+\bibitem{DBPS} A. Dytso, R. Bustin, H. V. Poor, S. Shamai (Shitz), \emph{Analytical properties of generalized Gaussian distributions}, J. Stat. Distrib. Appl. \textbf{5}:6 (2018), \href{https://doi.org/10.1186/s40488-018-0088-5}{doi:10.1186/s40488-018-0088-5}.
+\bibitem{DBPS2} A. Dytso, R. Bustin, H. V. Poor, S. Shamai (Shitz), \emph{On additive channels with generalized Gaussian noise}, Proc. IEEE Int. Symp. Information Theory, Aachen, 2017, 426--430. Not read here.
+\bibitem{KKK} J. Kamimoto, H. Ki, Y.-O. Kim, \emph{On the multiplicities of the zeros of Laguerre--P\'olya functions}, Proc. Amer. Math. Soc. \textbf{128} (1999), 189--194. Not read here.
+\bibitem{Pa} R. B. Paris, \emph{On the asymptotics and zeros of a class of Fourier integrals}, Eur. J. Pure Appl. Math. \textbf{5} (2012), 260--281.
+\bibitem{Po23} G. P\'olya, \emph{On the zeros of an integral function represented by Fourier's integral}, Messenger of Math. \textbf{52} (1923), 185--188. Not read here.
+\bibitem{Po27} G. P\'olya, \emph{\"Uber trigonometrische Integrale mit nur reellen Nullstellen}, J. Reine Angew. Math. \textbf{158} (1927), 6--18. Not read here.
+\bibitem{Se} D. Senouf, \emph{Asymptotic and numerical approximations of the zeros of Fourier integrals}, SIAM J. Math. Anal. \textbf{27} (1996), 1102--1128, \href{https://doi.org/10.1137/S0036141094272216}{doi:10.1137/S0036141094272216}. Abstract read only.
+\end{thebibliography}
+\end{document}

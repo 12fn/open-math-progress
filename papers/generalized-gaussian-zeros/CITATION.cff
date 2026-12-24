@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite Dytso, Bustin, Poor and Shamai (2018) for the question and Polya (1923) for the zeros."
+title: "Additive decompositions of generalized Gaussian laws and the zeros of their characteristic functions"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. Let X_p have the density c exp(-|x|^p/2). For p, q, alpha > 0 the variable
+  alpha X_q is in law the sum of X_p and an independent variable if and only if p = q and alpha = 1, or alpha > 1 and
+  p <= 1 or p = 2. For p < 1 the existence is quoted. The case 2 < q <= p is Conjecture 2 of Dytso, Bustin, Poor and
+  Shamai (2018). Their Conjecture 1, on the real zeros of the characteristic function for p > 2, follows from a theorem of
+  Polya (1923) and classical asymptotics.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/generalized-gaussian-zeros"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/generalized-gaussian-zeros"
+license: Apache-2.0
+keywords:
+  - generalized Gaussian distribution
+  - characteristic function
+  - self-decomposability
+  - zeros of entire functions
+  - Laplace method
+references:
+  - type: article
+    authors:
+      - family-names: Dytso
+        given-names: "A."
+      - family-names: Bustin
+        given-names: "R."
+      - family-names: Poor
+        given-names: "H. V."
+      - family-names: Shamai
+        given-names: "S."
+    title: "Analytical properties of generalized Gaussian distributions"
+    journal: "Journal of Statistical Distributions and Applications"
+    volume: 5
+    year: 2018
+    doi: 10.1186/s40488-018-0088-5
+  - type: article
+    authors:
+      - family-names: Pólya
+        given-names: "G."
+    title: "On the zeros of an integral function represented by Fourier's integral"
+    journal: "Messenger of Mathematics"
+    volume: 52
+    year: 1923
+    start: 185
+    end: 188

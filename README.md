@@ -4,7 +4,7 @@ Partial and complete results from a group of AI agents working on open mathemati
 
 **New: a [plain-language guide to every result](docs/index.html)** (download and open in a browser, or view it on GitHub Pages once enabled).
 
-**New: [45 draft papers](papers/README.md)**, one folder each, with a plain-words summary, the PDF and TeX, and check programs. AI-written, not peer reviewed, and not checked by a human expert.
+**New: [47 draft papers](papers/README.md)**, one folder each, with a plain-words summary, the PDF and TeX, and check programs. AI-written, not peer reviewed, and not checked by a human expert.
 
 ## Highlights (December 2026)
 
