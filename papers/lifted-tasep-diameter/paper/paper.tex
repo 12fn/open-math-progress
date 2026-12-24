@@ -1,0 +1,273 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem*{conj}{Conjecture 1 \textup{(Zhang and Krauth \cite{ZK})}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\case}[1]{\par\smallskip\noindent\textbf{#1}\ }
+
+\title[The diameter of the lifted TASEP]{The diameter of the lifted TASEP with at least three particles}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/lifted-tasep-diameter}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+The lifted TASEP is a Markov chain of $N$ particles on a ring of $L$ sites. One particle is active. It moves forward or hands its activity to the particle in front of it, and after each step the activity may be pulled back to the particle behind. X.~Zhang and W.~Krauth conjectured from computations that the diameter of its transition graph is $N(L-N)+2N-3$, and that exactly one ordered pair of configurations attains it, up to translations. They proved that this number is a lower bound. Zixuan He settled the boundary cases: for $N=1$ the formula fails, for $N=2$ the uniqueness fails, and for $N=L-1\ge3$ both parts hold. We prove both parts for all $N\ge3$. This adds the range $3\le N\le L-2$. For every other pair we give an explicit shorter path. It brings each particle either to the nearest possible place or one place further around the ring.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+\emph{The model.} Let $1\le N<L$. Put $N$ particles on different sites of the ring $\Z/L$. One of them is \emph{active}; we say that it carries the \emph{pointer}. A step consists of two parts.
+\begin{enumerate}
+\item If the site in front of the active particle is free, the particle advances by one site. If this site is occupied, nothing moves, and the pointer goes to the particle there.
+\item Then either nothing else happens (\emph{forward move}), or the pointer goes to the preceding particle, that is, the next one behind (\emph{pullback move}).
+\end{enumerate}
+In the lifted TASEP the second part is chosen at random. The pullback has probability $\alpha$, where $0<\alpha<1$. This chain is a one-dimensional model for the event-chain Monte Carlo algorithm, which is used to sample systems of hard spheres and other particles \cite{EK,ZK}. The \emph{distance} $d(X,Y)$ of two configurations with pointer is the least number of steps from $X$ to $Y$, and the \emph{diameter} is the largest distance. Neither depends on $\alpha$. In general $d(X,Y)\ne d(Y,X)$. Half of the diameter is a lower bound for the mixing time \cite{ZK}.
+
+Let $A$ be the configuration with particles on $1,\dots,N$ and the pointer on site $1$. Let $B$ have particles on $L-N+1,\dots,L$ and the pointer on site $L-1$. Zhang and Krauth computed the diameters for $5\le L\le12$ and $2\le N\le6$ \cite[Table 2]{ZK}. They write, with another symbol for $d$ \cite[Section 2.2]{ZK}:
+\begin{conj}
+\emph{For $N<L$, the diameter $d$ of the lifted Tasep of $N$ particles on $L$ sites satisfies $d=N(L-N)+2N-3$. Furthermore, the configurations $A$ and $B$ uniquely realize, up to translations, the diameter, so that $d=d(A,B)$.}
+\end{conj}
+They proved $d(A,B)=N(L-N)+2N-3$ \cite[Lemma 3]{ZK} and the upper bound $N(2L-N)+O(L)$ for the diameter \cite[Theorem 2]{ZK}. F.~H.~L.~Essler and W.~Krauth had estimated from computations with $L=2N$ that the diameter scales like $N^2$ with a factor close to $1$ \cite{EK}. 
+
+As printed, the conjecture includes $N=1$ and $N=2$, and there it is false. This was shown by Zixuan He \cite{He}, who settled all boundary cases. For $N=1$ the diameter is $L-1$, so the formula fails. For $N=2$ the formula holds, but four pairs attain the diameter if $L\ge4$, and three if $L=3$. For one free site, $N=L-1$, the abstract of \cite{He} gives a formula for \emph{every} distance, and with it both parts of the conjecture for $N\ge3$. It says: ``The interior range $3\le N\le L-2$ remains undecided.''
+
+\begin{theorem}\label{main}
+Let $3\le N<L$. The diameter of the lifted TASEP with $N$ particles on a ring of $L$ sites is
+\[
+F:=N(L-N)+2N-3 .
+\]
+Up to translations of the ring, $(A,B)$ is the only ordered pair of configurations with this distance.
+\end{theorem}
+So the conjecture is true exactly for $N\ge3$. For $N=L-1$ this is a result of \cite{He}; the proof below includes this case. What we add is the range $3\le N\le L-2$.
+
+\begin{figure}[ht]
+\centering\input{../figure/paths.tikz}
+\caption{Two paths. The active particle is filled. Left: $N=4$, $L=7$, the path from $A$ to $B$ with $17$ steps. The pointer goes up to the front particle, comes down while all particles advance, and goes up again. Right: $N=4$, $L=9$. Here the occupied sites are the same at the end, but the pointer has to get from the second to the fourth of them, across a gap. It cannot jump over the gap, so every particle takes the place of the next one: $10$ steps. The ring is unrolled, and the pale particles are copies.}\label{fig}
+\end{figure}
+
+\emph{The idea.} A particle never moves backwards. So the number of advances in a path is known as soon as we know which particle ends on which site. The least choice is that each particle goes to the nearest possible place. In the next choice, \emph{one extra turn}, each particle goes one place further, which costs $L$ more advances. It remains to count the steps in which the pointer goes up to the next particle without any advance. We call them \emph{passes}. On the way down no step is lost, because the pullback happens in the same step as an advance. For the pair $(A,B)$ the pointer must go up twice, once at the beginning and once at the end. For all other pairs one of the two choices works with few passes (Figure~\ref{fig}). The first one works if the pointer can get to all particles. The second one is good if there is a gap that the pointer cannot cross.
+
+\section{Labels, blocks and costs}\label{sec:labels}
+
+\emph{Labels.} From now on $3\le N<L$ and $H=L-N\ge1$. We unroll the ring. The particles get labels in $\Z$ and positions $x_i\in\Z$ that increase with $i$, with $x_{i+N}=x_i+L$. So $i$ and $i+N$ are the same particle. The pointer is on a label modulo $N$. We use only the following steps:
+\begin{itemize}
+\item an \emph{advance} $x_i\to x_i+1$ of the active particle $i$, allowed if $x_{i+1}>x_i+1$; the pointer stays on $i$ or, \emph{with pullback}, goes to $i-1$;
+\item a \emph{pass}: if $x_{i+1}=x_i+1$, the pointer goes from $i$ to $i+1$.
+\end{itemize}
+(The only other step is a pass with pullback, which changes nothing.) ``Label $i$ moves to $p$ with pullback'' means that $i$ makes $p-x_i\ge1$ advances, the last one with pullback. The length of a path is the number of advances plus the number of passes.
+
+\emph{Start and target.} Let $X=(x_i)$ be the start with the pointer on $a$. Let $Y$ be the set of target sites, unrolled. We number $Y$ increasingly so that $y_i\ge x_i$ for all $i$ and so that no smaller numbering has this property. So $y_{i-1}<x_i$ for at least one $i$. Let $b$ be the label with the target pointer on $y_b$. Put $d_i=y_i-x_i\ge0$ and $D=d_1+\dots+d_N$. A path in which every label $i$ ends at $y_i$ is called a path \emph{without extra turn}. It has $D$ advances. If every label $i$ ends at $y_{i+1}$, we say that the path has \emph{one extra turn}. It has $D+L$ advances, and at the end the pointer is on label $b-1$.
+
+\emph{Blocks.} (See Figure~\ref{notation}.) Let $J=\{j:y_j<x_{j+1}\}$. This set is nonempty and $N$-periodic. Let $m$ be the number of its classes modulo $N$. If $i\notin J$, then $y_i\ge x_{i+1}$, so $d_i\ge1$. If $d_j=0$, we call $j$ \emph{static}. Then $j\in J$ and $j-1\in J$, because $y_{j-1}<y_j=x_j$. A \emph{block} is an interval $[f,l]=\{f,\dots,l\}$ such that $f-1$ and $l$ are consecutive elements of $J$. So a static label is a block of size $1$, and in every other block all $d_i\ge1$. Let $z$ be the number of static blocks and $\nu=m-z$ the number of other blocks, both per period.
+
+For a block $[f,l]$ of size $n$ put $h=y_l-x_f-(n-1)$. We have $x_i\ge x_f+(i-f)$ and $y_i\le y_l-(l-i)$, so $0\le d_i\le h$ in the block. Hence $h\ge1$ if the block is not static, and $h=0$ if it is. For $j\in J$ let $e_j=x_{j+1}-1-y_j\ge0$. If $e_j\ge1$, we call $j$ a \emph{wall}. Let $G$ be the sum of the $e_j$ over a period. The sites $x_f,\dots,y_l$ of the blocks and the $G$ sites between them fill one period, so $\sum(h+n)+G=L$, that is
+\begin{equation}\label{H}
+\sum_{\text{blocks}}h+G=H .
+\end{equation}
+Let $\sigma=(N-1)H-D$. By \eqref{H},
+\begin{equation}\label{sigma}
+\sigma=(N-1)G+\sum_{\text{blocks}}(N-1-n)h+\sum_{i=1}^N(h_i-d_i),
+\end{equation}
+where $h_i$ is the $h$ of the block of $i$. If $m\ge2$, then all $n\le N-1$ and no term is negative. If $\nu\ge2$, then the sizes of the nonstatic blocks add up to $N-z$, and
+\begin{equation}\label{two}
+\sum_{\text{blocks}}(N-1-n)h\ge\nu(N-1)-(N-z)=(\nu-2)(N-1)+N-2+z .
+\end{equation}
+
+\begin{figure}[ht]
+\centering\input{../figure/blocks.tikz}
+\caption{Labels and blocks for $N=6$, $L=14$. The start $X$ is above, the target $Y$ below, and the lines join $x_i$ to $y_i$. Here $J=\{3,4,6\}$ modulo $6$. The blocks are $\{1,2,3\}$, $\{4\}$ and $\{5,6\}$, and $m=3$, $\nu=2$. The shaded columns are the $G=3$ sites between blocks, and the walls are $4$ and $6$. On the way to $Y$ the pointer cannot go up from a wall to the next label.}\label{notation}
+\end{figure}
+
+\emph{When is a path short enough?} Since $F-D=2N-3+H+\sigma$ and $L=N+H$, we have:
+\begin{itemize}
+\item[(C0)] A path without extra turn and with $P$ passes is shorter than $F$ if and only if $P<2N-3+H+\sigma$. For $m\ge2$ it suffices that $P\le2N-3$.
+\item[(C1)] A path with one extra turn and $P$ passes is shorter than $F$ if and only if $P\le N-4+\sigma$.
+\end{itemize}
+
+\section{Paths}\label{sec:paths}
+In the lemmas $w=(w_i)$ is the current configuration. A lemma may be used in the middle of a path.
+
+\emph{Push.} If the pointer is on $a$ and $a\le i\le a+N-1$, it can go up to $i$ with $i-a$ passes: each label $o=a,\dots,i-1$ moves to $w_{o+1}-1$ and passes. No other label moves.
+
+\begin{lemma}[one block]\label{block}
+Let $f\le l\le f+N-1$, $w_{i+1}\le y_i$ for $f\le i<l$, and $w_l\le y_l<w_{l+1}$. Let the pointer be on $a\in[f,l]$.
+\begin{enumerate}
+\item[(a)] For every $b\in[f,l]$ one can bring all labels of $[f,l]$ to their places $y_i$, with the pointer on $b$ at the end and $(l-a)+(b-f)$ passes.
+\item[(b)] If $f<l$ or $w_l<y_l$, one can do the same with the pointer on $f-1$ at the end and $l-a$ passes.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If $f=l$, both parts are clear. Let $f<l$. Then $w_i<w_{i+1}\le y_i$ for $f\le i<l$, and $w_l\le y_{l-1}<y_l$. So every label has to move.
+
+(b) Push from $a$ to $l$. The pushed labels are at $w_{i+1}-1<y_i$. Now $l,l-1,\dots,f$ move to their places $y_i$ one after the other, always with pullback.
+
+(a) The pointer has to come back up to $b$. For this the labels $i\in(f,b]$ first go to the waiting place $z_i=y_{i-1}+1\le y_i$ only. Then $i-1$ touches $i$ as soon as it is at $y_{i-1}$. A label can be too far already: call $k\in[f+1,b]$ with $k\ge a$ a \emph{cut} if $z_k<w_{k+1}$. We use induction on $l-f$.
+
+\emph{There is a cut.} Let $k$ be the smallest one. Push from $a$ to $k$. Move $k$ to $z_k$ with pullback, then $k-1,\dots,f+1$ to $z_i$ with pullback, and $f$ to $y_f$. Then go up: for $i=f,\dots,k-1$, label $i$ moves to $y_i$, touches $i+1$ and passes. Now the labels $f,\dots,k-1$ are at their places, $k$ is at $z_k$ and has the pointer, and the labels above $k$ have not moved. We made $(k-a)+(k-f)$ passes. The interval $[k,l]$ with the pointer on $k$ satisfies the assumptions, and by induction $(l-k)+(b-k)$ further passes suffice. The sum is $(l-a)+(b-f)$.
+
+\emph{There is no cut.} Then $b<l$, since otherwise $l$ would be a cut: $z_l\le y_l<w_{l+1}$. Push from $a$ to $l$. Then $l,\dots,f+1$ move with pullback, to $z_i$ if $i\le b$ and to $y_i$ if $i>b$, and $f$ moves to $y_f$. Go up from $f$ to $b$ as before, and move $b$ to $y_b$. The number of passes is $(l-a)+(b-f)$.
+
+\emph{All these moves are possible.} The order of the labels is kept because $z_i\le y_i<z_{i+1}$. A move with pullback needs at least one advance. A label $i\in[a,l)$ that was pushed is at $w_{i+1}-1<y_i$. If it goes to $z_i$ and $i$ is not a cut, then $z_i\ge w_{i+1}$. If $i$ was not pushed and $i>f$, then $z_i=y_{i-1}+1\ge w_i+1$, also for a cut $i=k$.
+\end{proof}
+
+For the path from $A$ to $B$ the lemma gives the picture on the left of Figure~\ref{fig}: $f=a=1$, $l=N$, $b=N-1$, no cut.
+
+\begin{lemma}[a chain of blocks]\label{chain}
+Let $p\le e\le p+N-1$ and let the pointer be on $p$. Let $w_i\le y_i$ for $p\le i\le e$ and $y_i\ge w_{i+1}-1$ for $p\le i<e$. Let $T$ be the set of all $i\in[p,e-1]$ with $y_i=w_{i+1}-1$. Assume that $y_e<w_{e+1}$, or that $e=p+N-1$ and $T\neq\emptyset$. Then one can bring all labels of $[p,e]$ to their places $y_i$, with the pointer on $e$ at the end and $2(e-p)-|T|$ passes.
+\end{lemma}
+\begin{proof}
+Cut $[p,e]$ after each element of $T$. The pieces satisfy the assumptions of Lemma~\ref{block}. For the last piece $[f,e]$ we need $y_e<w_{e+1}$. If this is not assumed, then $e+1=p+N$ and $f>p$. So when its turn comes, label $p$ is at $y_p$, label $e+1$ is at $y_{e+1}$, and $y_e<y_{e+1}$. Use Lemma~\ref{block}(a) on each piece $[f,l]$, from $f$ to $l$, with $2(l-f)$ passes. If $l\in T$, then $y_l=w_{l+1}-1$, so $l$ now touches $l+1$ and passes. With $|T|+1$ pieces the number of passes is $2(e-p-|T|)+|T|$.
+\end{proof}
+
+\begin{lemma}[one extra turn]\label{turn}
+Let the pointer be on $i$, let $i\le c\le i+N-1$, $w_i\le y_i$ and $w_{i+1}\ge y_i+2$. For $i-N<o<i$ put $t_o=y_o+1$ if $o+N\le c$, and $t_o=y_{o+1}$ otherwise. Assume that $w_o<t_o$ for these $o$. Then there is a path with $c-i$ passes after which every label $o$ is at $y_{o+1}$ and the pointer is on $c$.
+\end{lemma}
+\begin{proof}
+Label $i$ moves to $y_i+1$ with pullback. Then $o=i-1,\dots,i-N+1$ move to $t_o$ with pullback. There is room, because $y_o<t_o\le y_{o+1}<t_{o+1}$, and $t_{i-1}\le y_i$. The pointer is then on $i-N$, which is the particle $i$. This label moves on to $y_{i+1}$. There is room, as $i+1$ is at $y_{i+1}+1$ or at $y_{i+2}$. If $c>i$, then the labels $i+1,\dots,c$ stand at $y_o+1$. So $i$ touches $i+1$ and passes, $i+1$ moves to $y_{i+2}$, touches $i+2$ if $i+2\le c$, and so on up to $c$.
+\end{proof}
+
+We use this lemma at two kinds of places.
+
+\begin{lemma}[turn at a wall]\label{wall}
+Assume that there is a wall. Let $i$ be the first wall with $i\ge a$, and let $i\le c\le i+N-1$. Then there is a path with one extra turn and $c-a$ passes from $(X,a)$ to the target sites $Y$, with the pointer on label $c$ at the end.
+\end{lemma}
+\begin{proof}
+Push from $a$ to $i$ and use Lemma~\ref{turn}. We have $i\le a+N-1$, $w_i=x_i\le y_i$ and $w_{i+1}\ge x_{i+1}\ge y_i+2$. A label $o$ that was not pushed has $w_o=x_o\le y_o<t_o$. A pushed label $o$ has $w_o=x_{o+1}-1$ and is not a wall, so $y_o\ge x_{o+1}-1$. Hence $w_o<y_o+1\le t_o$.
+\end{proof}
+
+\begin{lemma}[turn at a loose label]\label{loose}
+Assume that $G=0$. Let $a\le k\le b\le a+N-2$, and let $k$ be \emph{loose}, that is, $x_{k+1}\ge y_{k-1}+3$. Then there is a path with one extra turn and $b-a$ passes from $(X,a)$ to the target.
+\end{lemma}
+\begin{proof}
+Since $G=0$, we have $y_o\ge x_{o+1}-1$ for all $o$. Push from $a$ to $k$. Label $k$ moves to $q=y_{k-1}+2$ with pullback. This is possible as $x_k<q<x_{k+1}$. Now use Lemma~\ref{turn} with $i=k-1$ and $c=b-1$. We have $w_{i+1}=q=y_i+2$, and $w_i$ is $x_{k-1}$ or $x_k-1$, so $w_i\le y_i$. The label $o=k-N$ is at $q-L$, and $t_o+L\ge y_k+1\ge x_{k+1}>q$. The other labels $o\in(i-N,i)$ are as before: if $o$ was not pushed, $w_o=x_o<t_o$; if it was pushed, $w_o=x_{o+1}-1<y_o+1\le t_o$. The number of passes is $(k-a)+(c-i)=b-a$.
+\end{proof}
+
+\begin{lemma}[one nonstatic block]\label{direct}
+Let $m\ge2$ and $\nu=1$, and let $[f,l]$ be the block that is not static. Let $l-N+1\le a\le l$ and $f-1\le b\le f+N-2$, and assume that no label $o$ with $a\le o<f$ or $l\le o<b$ is a wall. Then there is a path without extra turn from $(X,a)$ to the target with at most $2N-3$ passes.
+\end{lemma}
+\begin{proof}
+A static label that is not a wall touches the next label. So if $a<f$, the pointer passes from $a$ up to $f$. Use Lemma~\ref{block} on $[f,l]$: part (b) if $b=f-1$, and part (a) with the end $\min(b,l)$ otherwise. If $b>l$, then $l$ and the labels after it are no walls, and the pointer passes from $l$ up to $b$. There are $l-a\le N-1$ passes if $b=f-1$, and $(l-a)+(b-f)\le(N-1)+(N-2)$ passes otherwise.
+\end{proof}
+
+\section{Proof of the theorem}\label{sec:proof}
+
+\emph{Lower bound: $d(A,B)\ge F$.} This is \cite[Lemma 3]{ZK}. We include the short proof. Let $x_i=i$ and $y_i=H+i$ for $1\le i\le N$. On a path from $A$ to $B$ the labels end at $y_{i+s}$ for some $s\ge0$, because $y_0=0<x_1$. So there are at least $NH\ge1$ advances. At the start only label $N$ can advance, and the pointer is on $1$. A step without an advance moves the pointer up by at most one label. So at least $N-1$ steps come before the first advance. The last advance brings a particle into the packed set $B$ from behind, so this is the rear particle of $B$. Then the pointer is on the rear particle, or, after a pullback, on the front particle. It cannot stay on the front particle, because in $B$ the pointer is on another one. But the site in front of this particle is free, as $L>N$, so its next step would be one more advance. Hence the pointer is on the rear particle, and at least $N-2$ further steps are needed. These steps are different from the first $N-1$ ones, because the advances lie between them. The sum is $NH+(N-1)+(N-2)=F$.
+
+\smallskip
+\emph{Upper bound.} We show that every pair has a path shorter than $F$, except the translates of $(A,B)$, which have a path of length~$F$. Table~\ref{tab} lists the cases.
+
+\begin{table}[ht]
+\footnotesize
+\begin{tabular}{@{}lllll@{}}
+case & condition & path & turn & passes at most\\\hline
+\rule{0pt}{2.6ex}1 & $m=1$ & Lemma \ref{block} & -- & $2N-3$\\
+2a & $m\ge2$, first wall $i\ge a$ has $i\le c$ & Lemma \ref{wall} & yes & $t$\\
+2b & $m\ge2$, $i>c$, $\sigma\ge t+4$ & Lemma \ref{wall} & yes & $N+t$\\
+2c & one wall $N$, $a=1$, $b=N$ & Lemma \ref{chain} & -- & $2N-2$\\
+2d & one wall, $\nu\le1$ & passes only, or Lemma \ref{direct} & -- & $2N-3$\\
+3a & $m\ge2$, no wall, $\nu=1$ & Lemma \ref{direct} & -- & $2N-3$\\
+3b & no wall, $\nu\ge2$, no loose label in $[a,b]$ & push, then Lemma \ref{chain} & -- & $3N-4$\\
+3c & no wall, $\nu\ge2$, a loose label in $[a,b]$ & Lemma \ref{loose} & yes & $b-a$\\
+2e, 3d & left over, only for $N=3$ & paths written out & &
+\end{tabular}
+\medskip
+\caption{The cases. $m$ is the number of blocks, $\nu$ the number of nonstatic ones, and $t=b-a-1$ modulo $N$, $c=a+t$.}\label{tab}
+\end{table}
+
+\case{Case 1: $m=1$.} There is one block $[f,l]$ with $l=f+N-1$. Choose $a$ and $b$ in it. The assumptions of Lemma~\ref{block} hold for $w=X$. If $b=l$, use part (b); the label $f-1$ is the same particle as $l$. There are at most $N-1<2N-3$ passes. If $b<l$, use part (a), with at most $(N-1)+(N-2)=2N-3$ passes. By \eqref{H}, $D\le Nh\le NH$. So the length is at most $F$. Equality needs $b<l$, $a=f$, $b=l-1$ and $d_i=h=H$ for all $i$. The equations $d_f=h$ and $d_l=h$ say that $y_f=y_l-(N-1)$ and $x_l=x_f+(N-1)$. So $X$ and $Y$ are packed, and this is the pair $(A,B)$, up to a translation.
+
+\smallskip
+From now on $m\ge2$. Let $t\in[0,N-1]$ with $t\equiv b-a-1$ modulo $N$, and $c=a+t$. After one extra turn the pointer has to be on the particle~$c$.
+
+\case{Case 2: $m\ge2$ and there is a wall.} So $G\ge1$ and $\sigma\ge(N-1)G$. Let $i$ be the first wall with $i\ge a$.
+
+\emph{Case 2a: $i\le c$.} Lemma~\ref{wall} gives a path with $t$ passes. By (C1) it is short enough if $t\le N-4+\sigma$. As $t\le N-1\le\sigma$, this holds for $N\ge4$. For $N=3$ it fails only if $t=\sigma=2$.
+
+\emph{Case 2b: $i>c$.} Then $i\le c+N\le i+N-1$. Lemma~\ref{wall} with $c+N$ in place of $c$ gives a path with $N+t$ passes. It is short enough if $\sigma\ge t+4$.
+
+\emph{What is left} is
+\begin{enumerate}
+\item[(R1)] $i>c$ and $\sigma\le t+3$,
+\item[(R2)] $i\le c$, $N=3$ and $t=\sigma=2$.
+\end{enumerate}
+In both cases $i$ is the only wall, up to multiples of $N$. In (R2) this follows from $\sigma\ge2G$. In (R1) the $t+1$ labels $a,\dots,c$ are no walls, so $t\le N-2$. If $t=N-2$, only one label is left. If $t\le N-3$, then $(N-1)G\le t+3\le N<2(N-1)$, so $G=1$. We shift all labels so that the wall is $N$ and $1\le a\le N$. Since $N\in J$, the interval $[1,N]$ is a union of blocks. In (R1) we have $c\le N-1$ and may take $b=c+1=a+t+1\le N$.
+
+\emph{Case 2c: \textup{(R1)} with $t=N-2$.} Then $a=1$ and $b=N$. Use Lemma~\ref{chain} on $[1,N]$ with $w=X$. The labels $1,\dots,N-1$ are no walls, so $y_i\ge x_{i+1}-1$, and $y_N<x_{N+1}$. There are at most $2N-2$ passes, and $2N-2<2N-3+H+\sigma$. By (C0) the path is short enough.
+
+\emph{Case 2d: \textup{(R1)} with $t\le N-3$ and $\nu\le1$, and \textup{(R2)}.} In (R1) now $\sigma\le t+3\le N$.
+
+If $\nu=0$, then $X=Y$, and the labels $1,\dots,N$ touch each other. In (R1) $b-a$ passes suffice. In (R2) $t=2$ means $b\equiv a$, and the distance is $0$.
+
+Let $\nu=1$, let $[f,l]\subseteq[1,N]$ be the nonstatic block and $n$ its size. In (R2) we take $b=a$. If $a\le l$ and $b\ge f-1$, use Lemma~\ref{direct} (if $f=1$ and $b=N$, replace $b$ by $0$). By (C0) its path is short enough. If not, consider (R1) first. By \eqref{sigma}, $\sigma\ge(N-1)+(N-1-n)h\ge2N-2-n$.
+\begin{itemize}
+\item Let $b<f-1$. Then $t=b-a-1\le f-4\le N-n-3$, so $\sigma\le N-n$, a contradiction.
+\item Let $a>l$. Then $t=b-a-1\le N-l-2\le N-n-2$, so $\sigma\le N-n+1$. Hence $N=3$, and there is equality everywhere: $t=1-n$, so $n=1$, $t=0$, $l=1$, $a=2$, $b=3$. Moreover $3=\sigma\ge2+h$, so $h=1$, $H=2$ and $L=5$. This is the pair (i) in Case 2e.
+\end{itemize}
+In (R2) $\sigma=2=(N-1)G$, so all other terms in \eqref{sigma} vanish. Hence $n=2$, and $d_i=h$ for both labels of the block. If $f=2$, then $a\le l=3$ and $b\ge1$. So Lemma~\ref{direct} fails only for $f=1$, $l=2$, $a=b=3$. This is (ii) in Case 2e.
+
+\emph{Case 2e: the rest of Case 2.} Let $\nu\ge2$. By \eqref{sigma} and \eqref{two} we have $\sigma\ge(N-1)+(N-2)+z+(\nu-2)(N-1)$. So (R2) is impossible, and in (R1) with $t\le N-3$ we get $2N-3\le\sigma\le N$. Hence $N=3$, $t=0$, $\nu=2$, $z=0$ and $b=a+1$. This is (iii). So three kinds of pairs are left, all with $N=3$.
+
+(i) $L=5$, $X=\{0,2,3\}$ with the pointer on $2$, $Y=\{1,2,3\}$ with the pointer on $3$, up to a translation. Indeed, label $1$ moves by $h=1$ and then touches the static labels $2$ and $3$, which touch each other. With $+$ for a forward move and $-$ for a pullback move, the word ${+}{-}{-}{+}{-}{+}{-}$ leads from $X$ to $Y$ in $7<9=F$ steps.
+
+(ii) Label $3$ is static, is a wall with $e_3=1$, and has the pointer in $X$ and in $Y$. The labels $1$ and $2$ are packed in $X$ and in $Y$. With $x_3=0$ we get $x_4=2$, $x_5=3$, $y_4=L-2$ and $y_5=L-1$. Since $h=L-4\ge1$, we have $L\ge5$. Write $q,u,v$ for the particles with the labels $3,4,5$. The following moves are possible, each with pullback:
+\[
+q\to1,\quad v\to L-1,\quad u\to L-2,\quad q\to L-3,\quad v\to L,\quad u\to L-1,\quad q\to L-2 .
+\]
+Then the pointer is on $v$, which is on the site $L\equiv0$, as required. There are no passes. The length is $1+3(L-4)+3=3L-8<3L-6=F$.
+
+(iii) $N=3$, no label is static, there are two blocks, and $b=a+1$. We give a path without extra turn and with at most one pass; by (C0) it is short enough. If $a\in J$, then $a$, $a-1$ and $a-2$ move to their places in this order, the first two with pullback. The pointer ends on $a-2$, the particle $b$. If $a\notin J$, then $[a,b]$ is a block, because no block has three labels. Push from $a$ to $b$. Then $b$, $a$ and $a-1$ move to their places, each with pullback. The pointer ends on $a-2$ again. Each label moves by at least one site, since none is static and $y_a\ge x_b$ if $a\notin J$.
+
+\case{Case 3: $m\ge2$ and there is no wall.} So $G=0$, and $y_i\ge x_{i+1}-1$ for all $i$, with equality for $i\in J$. By \eqref{H}, $\nu\ge1$.
+
+\emph{Case 3a: $\nu=1$.} Lemma~\ref{direct} applies, and (C0) holds.
+
+\smallskip
+From now on $\nu\ge2$. Then $H\ge2$ by \eqref{H}, and $\sigma\ge N-2+z$ by \eqref{sigma} and \eqref{two}. We choose $b$ with $a-1\le b\le a+N-2$.
+
+\emph{Case 3b: no label in $[a,b]$ is loose,} that is, $y_{o-1}\ge x_{o+1}-2$ for $a\le o\le b$. (For $b=a-1$ this is an empty condition.) Push from $a$ to $b+1$. The labels $o\in[a,b]$ are now at $w_o=x_{o+1}-1\le y_o$. Then use Lemma~\ref{chain} on $[b+1,b+N]$. Its assumptions hold for $b+1\le o<b+N$. Indeed, if $o+1$ is not a pushed label (modulo $N$), then $w_{o+1}-1=x_{o+1}-1\le y_o$. If it is one, then $w_{o+1}-1=x_{o+2}-2\le y_o$, because $o+1$ is not loose. Finally $T\ne\emptyset$. To see this take $j\in J$ with $b+1\le j\le b+N-1$; it exists because $m\ge2$. We have just seen that $w_{j+1}-1\le y_j=x_{j+1}-1$. Also $w_{j+1}\ge x_{j+1}$. So there is equality and $j\in T$. The number of passes is at most $(b+1-a)+2(N-1)-1\le3N-4$. This is less than $2N-3+H+\sigma$, because $H+\sigma\ge2+(N-2)=N$. So (C0) holds.
+
+\emph{Case 3c: there is a loose label in $[a,b]$.} Then $a\le b$. Lemma~\ref{loose} gives a path with $b-a\le N-2$ passes. By (C1) it is short enough if $b-a\le N-4+\sigma$. This holds for $N\ge4$, since $\sigma\ge N-2\ge2$. For $N=3$ it fails only if $b=a+1$ and $\sigma=1$.
+
+\emph{Case 3d: $N=3$, $b=a+1$, $\sigma=1$.} By \eqref{two}, $\nu=2$ and $z=0$. The path in (iii) of Case 2e works here too.\qed
+
+\section{Remarks}\label{sec:remarks}
+
+\emph{Time reversal.} The distance is not symmetric, but there is a substitute. Let $U$ be the first part of a step (an advance, or a pass if the way is blocked), $M$ the pullback of the pointer to the preceding particle, and $R$ the reflection $x\mapsto-x$ of the ring. These are bijections of the set of configurations with pointer, and a step is $S\mapsto M^eUS$ with $e\in\{0,1\}$. We have $RUR=U^{-1}$: under $U^{-1}$ the active particle moves back if the site behind it is free, and otherwise the pointer goes to the particle there. Also $RMR=M^{-1}$. Put $\Theta=RU$. Then $\Theta^2=1$. If $S'=M^eUS$, then
+\[
+M^eU\,\Theta S'=M^eURU\,S'=M^eR\,S'=M^eRM^eU\,S=RU\,S=\Theta S .
+\]
+So the step from $S$ to $S'$ has the same probability as the step from $\Theta S'$ to $\Theta S$, and $d(X,Y)=d(\Theta Y,\Theta X)$.
+
+\emph{Mixing time.} With this one sees that half of the diameter $d$ is a lower bound for the mixing time, although the distance is directed. Let $d(X,Y)=d$ and let $t<d/2$ be an integer. The set $V$ of states that can be reached from $X$ in exactly $t$ steps and the set $V'$ of states from which $Y$ can be reached in exactly $t$ steps are disjoint. So one of them contains at most half of all states. If it is $V$, start in $X$. If it is $V'=\Theta(\{\text{states reached from }\Theta Y\text{ in exactly }t\text{ steps}\})$, start in $\Theta Y$. After $t$ steps the law lives on at most half of the states, so its total variation distance to the stationary law, which is uniform \cite{ZK}, is at least $\frac12$. Hence the time after which this distance is at most $\varepsilon$ from every start is at least $d/2$, for each $\varepsilon<\frac12$. The resulting bound $\frac12(N(L-N)+2N-3)$ follows already from \cite[Lemma 3]{ZK}. Theorem~\ref{main} adds only that this argument cannot give more. It gives no upper bound for the mixing time.
+
+\emph{Open points.} (1) The proof gives short paths, but not a shortest one for each pair. For $3\le N\le L-2$ we have no formula for all distances, like the one of \cite{He} for $N=L-1$. In computations for small sizes two or more extra turns were never better than zero or one, but we did not prove this. (2) Zhang and Krauth also ask for other geometric quantities of the transition graph, in the first place the conductance as a function of $\alpha$. Our paths say nothing about this.
+
+\section{Programs, searches and status}\label{sec:status}
+
+\emph{Programs.} The script \file{check/run.sh} takes less than a minute. It computes the diameter and the extremal pairs for all $L\le11$ by breadth-first search from the definition of the model. For $N\ge3$ it always finds $F$ and the single pair $(A,B)$; for $N\le2$ it finds the values of \cite{He}. It also builds the path of the proof for every pair with $N=3$, $L\le11$, with $N=4$, $L\le10$, and with $N=5,6,7$, $L\le9$, and for $40\,000$ random pairs with $N,\,L-N\le16$. Each path is executed step by step on the ring, and its end, its number of passes and its length are compared with the claims above. All cases of Table~\ref{tab} occur. The time reversal of Section~\ref{sec:remarks} is tested for all pairs with $L\le7$. Wrong rules and wrong lemmas are planted and have to be noticed. These are tests. The proof does not use the computer.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, OpenCitations, the web (extended searches), and public lists of recent proofs made with AI. We found no proof for $3\le N\le L-2$. OpenCitations lists two works that cite \cite{ZK}: a short announcement by the same authors \cite{ZK2}, which repeats the conjecture, and \cite{EK}. In zbMATH only the words ``lifted TASEP'' were searched, with nothing on this range. GitHub, Crossref and Google Scholar were not searched. We read \cite{ZK} in the arXiv version and only the abstract of \cite{He}. We searched the text of \cite{EK} for the diameter; it has a numerical plot.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proof and wrote the text and the programs. The notes behind this paper were written by one AI session. Another AI session refereed them. It found them sound, with fixes in three places where the text said less than it used, and these are included here: the assumption of Lemma~\ref{chain}, the case $f=1$, $b=N$ in Case 2d, and the end of the lower bound. It also proposed the proof of Lemma~\ref{block} by induction, which we had found separately while writing, and the remarks on time reversal and the mixing time. With its own programs it tested the paths for all pairs with $L\le9$ to $12$, depending on $N$, and for $4.2$ million random pairs, and the statement by breadth-first search for all $3\le N<L\le15$. When this text was written, every step was proved again and the proof was simplified: the turn at a wall always uses the first wall, which removes a condition; two cases that use Lemma~\ref{chain} are now one (Case 3b); and a further lemma for blocks without static labels is replaced by the two short paths in (iii). A third AI session refereed the present text, with these changes, on 24 December 2026. It proved every step again and found no gap; its corrections of the wording are included. With its own program, written from this text, it executed the paths for all pairs with $N=3$, $L\le14$, with $N=4$, $L\le12$, and with $N\ge5$, $L\le11$, and for $3.9$ million random pairs with $N,\,L-N\le60$. The whole of Theorem~\ref{main} is also proved in Lean~4 with Mathlib (folder \file{lean/}), without \texttt{sorry} and with the three standard axioms only; a second AI session compared its definitions with the rules in Section~1. Not in Lean are the results of \cite{He} for $N=1$, $N=2$ and the distance formula for $N=L-1$, and Section~5. No human expert has checked the paper, and it is not peer reviewed.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{EK} F. H. L. Essler, W. Krauth, \emph{Lifted TASEP: a solvable paradigm for speeding up many-particle Markov chains}, Phys. Rev. X \textbf{14} (2024), 041035. Searched as \href{https://arxiv.org/abs/2306.13059}{arXiv:2306.13059}.
+\bibitem{He} Zixuan He, \emph{Boundary distances and nonuniqueness in lifted TASEP}, Zenodo, 1 December 2026, \href{https://doi.org/10.5281/zenodo.24701785}{doi:10.5281/zenodo.24701785}. Only the abstract was read.
+\bibitem{ZK} X. Zhang, W. Krauth, \emph{Diameters of symmetric and lifted simple exclusion models}, J. Stat. Phys. \textbf{191} (2024), 103, \href{https://doi.org/10.1007/s10955-024-03312-w}{doi:10.1007/s10955-024-03312-w}. Numbers and quotations follow \href{https://arxiv.org/abs/2311.17346v1}{arXiv:2311.17346v1}.
+\bibitem{ZK2} X. Zhang, W. Krauth, \emph{Diameters of symmetric and lifted simple exclusion models} (announcement), MATRIX Book Series, 2025, pp.~663--666, \href{https://doi.org/10.1007/978-3-031-76738-8_42}{doi:10.1007/978-3-031-76738-8\_42}.
+\end{thebibliography}
+\end{document}

@@ -65,6 +65,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [Constrained-degree percolation on regular trees: exact critical time and monotonicity](constrained-degree-percolation-trees/)
 - [The partition function of the two-species open exclusion process at roots of unity](asep-partition-function-roots-of-unity/)
 - [Herd immunity in a model with households: an epidemic needs more immune people than vaccination at random](household-herd-immunity/) (**Lean**)
+- [How many steps from any state to any other? The lifted TASEP, a particle model on a ring](lifted-tasep-diameter/) (**Lean**)
 
 ## Analysis, polynomials and recurrences
 

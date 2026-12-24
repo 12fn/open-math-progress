@@ -1,0 +1,29 @@
+1. Breadth-first search. Diameter for each N and L, for N < 3 with the number of extremal pairs up to translation:
+  N =  1, L = 2..11: 1 (1) 2 (1) 3 (1) 4 (1) 5 (1) 6 (1) 7 (1) 8 (1) 9 (1) 10 (1)
+  N =  2, L = 3..11: 3 (3) 5 (4) 7 (4) 9 (4) 11 (4) 13 (4) 15 (4) 17 (4) 19 (4)
+  N =  3, L = 4..11: 6 9 12 15 18 21 24 27
+  N =  4, L = 5..11: 9 13 17 21 25 29 33
+  N =  5, L = 6..11: 12 17 22 27 32 37
+  N =  6, L = 7..11: 15 21 27 33 39
+  N =  7, L = 8..11: 18 25 32 39
+  N =  8, L = 9..11: 21 29 37
+  N =  9, L = 10..11: 24 33
+  N = 10, L = 11..11: 27
+   For N >= 3 always N(L-N)+2N-3, and only the pair (A, B). For N = 1: L-1. For N = 2: the formula, 3 or 4 pairs.
+2. The paths of the proof, step by step. Shorter than the formula for all pairs but (A, B), equal for (A, B).
+  all pairs with N = 3, L <= 11; N = 4, L <= 10; N = 5, 6, 7, L <= 9: 255351 pairs
+  cases: 1: 99623, 2a: 69990, 2b: 29482, 2c: 291, 2d direct: 306, 2d nu=0: 25, 2e L=5: 1, 2e short: 24, 2e two sweeps: 7, 3a: 27647, 3b: 14564, 3c: 13377, 3d short: 14
+  random pairs, N <= 16, L - N <= 16: 40000
+  cases: 1: 8556, 2a: 14987, 2b: 6914, 2c: 35, 2d direct: 34, 2d nu=0: 71, 2e L=5: 1, 2e short: 1, 2e two sweeps: 1, 3a: 7185, 3b: 1275, 3c: 940
+  formula minus length of the path: 0: 11, 1: 160, 2: 249, 3 or more: 39580
+3. Time reversal: d(X, Y) = d(Theta Y, Theta X) for all pairs, 2 <= N < L <= 7.
+4. Planted errors:
+  caught: diameter one larger
+  caught: diameter one smaller
+  caught: wrong rule for the pointer
+  caught: Block Lemma without cuts
+  caught: Turn Lemma without waiting labels
+  caught: (A, B) not recognised as the exception
+  caught: time reversal without the first part of the step
+  caught: another pair taken for (A, B)
+ALL TESTS PASS

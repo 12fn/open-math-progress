@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite X. Zhang and W. Krauth for the question and the lower bound, and Zixuan He for the boundary cases."
+title: "The diameter of the lifted TASEP with at least three particles"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. The lifted TASEP is a Markov chain of N particles on a ring of L sites, a
+  one-dimensional model for event-chain Monte Carlo sampling. X. Zhang and W. Krauth conjectured that the diameter of its
+  transition graph is N(L-N)+2N-3, attained by exactly one ordered pair of configurations up to translations, and proved
+  that this number is a lower bound. Zixuan He showed that the conjecture fails for N = 1 and N = 2 and proved it for
+  N = L-1 >= 3. The paper proves it for all N >= 3 with explicit paths, and so also for 3 <= N <= L-2.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/lifted-tasep-diameter"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/lifted-tasep-diameter"
+license: Apache-2.0
+keywords:
+  - lifted TASEP
+  - exclusion process
+  - event-chain Monte Carlo
+  - diameter
+  - mixing time
+  - Markov chain
+references:
+  - type: article
+    authors:
+      - family-names: Zhang
+        given-names: Xusheng
+      - family-names: Krauth
+        given-names: Werner
+    title: "Diameters of symmetric and lifted simple exclusion models"
+    journal: "Journal of Statistical Physics"
+    volume: 191
+    year: 2024
+    start: 103
+    doi: 10.1007/s10955-024-03312-w
+    url: "https://arxiv.org/abs/2311.17346"
+  - type: generic
+    authors:
+      - name: "Zixuan He"
+    title: "Boundary distances and nonuniqueness in lifted TASEP"
+    year: 2026
+    doi: 10.5281/zenodo.24701785

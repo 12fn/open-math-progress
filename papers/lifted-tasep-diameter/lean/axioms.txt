@@ -1,0 +1,4 @@
+'LiftedTasep.blockA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedTasep.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedTasep.lower_AB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LiftedTasep.conjecture1' depends on axioms: [propext, Classical.choice, Quot.sound]
