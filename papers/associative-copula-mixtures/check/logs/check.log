@@ -1,0 +1,32 @@
+ok      Lemma 3, only if: all layered matrices, n <= 9
+ok      Lemma 3, if: 300 random mixtures are found again exactly
+ok      Theorem 2: grid values of EFGM (0, 1/3, 1), Clayton 1, M, W are matched exactly for n = 2, 3, 7, 12
+ok      independence, n = 3: mean of the blocks 123, 1|23, 12|3
+ok      EFGM, n = 3: x_22 = 4 theta/27
+ok      planted: EFGM with theta = -1/100 has no decomposition
+ok      planted: without symmetry the flow is not conserved
+ok      Theorem 6: Lambda_h >= 0 for 700 random ordinal sums, 4 values of h
+ok      Theorem 6: the stronger form (h-e)^2/2 - e for the Archimedean ones
+ok      planted: the inequality without the term (1+h)e is violated
+ok      the random copulas are associative (600 random triples)
+ok      Corollary 8: the formula for EFGM
+ok      Corollary 8: theta = -1, h = 1/20: -1543/9600000
+ok      Corollary 8: theta = -0.76, h = 1/1000 is negative
+ok      planted: at theta = -3/4 there is no violation
+ok      Proposition 9: r >= 0 and dr/dP >= 0 at 861 rational points, exact in Q(sqrt 2)
+ok      Proposition 9: equality in both conditions at the corners
+ok      planted: theta = -0.143 fails with the same b and lambda
+ok      limit of the method: b(b+2)/(2(1+b)^4) <= 1/8 on a grid
+ok      Table 1, decimal, 40 digits: Clayton: out -0.9 -0.5 -0.1 0.1 0.3 0.45; in 0.5 0.6 0.9 1 1.5 4
+ok      Table 1, decimal, 40 digits: Gumbel: out 1.1 1.5 2 4; in -
+ok      Table 1, decimal, 40 digits: Frank: out -8 -1 -0.1; in 0.1 1 8
+ok      Table 1, decimal, 40 digits: Ali-Mikhail-Haq: out -1 -0.5 -0.1; in 0.1 0.5 1
+ok      planted: Clayton 0.45 is not taken for a member
+ok      Gumbel 2, decimal: all x_ij > 0 for n = 12
+ok      Gumbel 2, decimal: x_22 < 0 for n = 200: -2.1177e-3
+ok      Section 5: the values of psi
+ok      Section 5: the copula is associative and satisfies Lambda_h >= 0
+ok      Section 5: the loop at the 16 corners of the parameter box (all conditions are affine)
+ok      planted: with the third line at 1/3 the bounds of the loop fail
+ok      Section 5, Step 1: the two formulas agree only for m = 1
+ALL TESTS PASS

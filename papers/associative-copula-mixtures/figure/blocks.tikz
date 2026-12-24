@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\definecolor{cC23B22}{HTML}{C23B22}\definecolor{c1F5FA8}{HTML}{1F5FA8}\definecolor{cA8A8A8}{HTML}{A8A8A8}\definecolor{c404040}{HTML}{404040}
+\draw[draw=cA8A8A8,line width=0.4pt,dashed] (0.000,0.000) -- (5.200,5.200);
+\draw[draw=cA8A8A8,line width=.6pt] (0.000,0.000) rectangle (1.040,1.040);
+\draw[draw=cA8A8A8,line width=.6pt] (1.040,1.040) rectangle (4.680,4.680);
+\draw[draw=cA8A8A8,line width=.6pt] (4.680,4.680) rectangle (5.200,5.200);
+\draw[draw=c1F5FA8,line width=.6pt,fill=c1F5FA8!18] (1.560,3.640) rectangle (2.080,4.160);
+\draw[draw=cC23B22,line width=.6pt,fill=cC23B22!18] (2.080,3.120) rectangle (2.600,3.640);
+\draw[draw=c404040,line width=1.4pt] (0.000,1.040) -- (1.040,0.000);
+\draw[draw=c404040,line width=1.4pt] (1.040,4.680) -- (4.680,1.040);
+\draw[draw=c404040,line width=1.4pt] (4.680,5.200) -- (5.200,4.680);
+\draw[draw=c404040,line width=.6pt] (0.000,0.000) rectangle (5.200,5.200);
+\node[anchor=east,inner sep=2pt,font=\footnotesize] at (1.560,3.813) {$Q$};
+\node[anchor=south west,inner sep=2pt,font=\footnotesize] at (2.600,3.640) {$Q+(h,-h)$};
+\node[anchor=north,inner sep=2pt,font=\footnotesize] at (1.040,0.000) {$\frac15$};
+\node[anchor=north,inner sep=2pt,font=\footnotesize] at (4.680,0.000) {$\frac9{10}$};
+\node[anchor=north,inner sep=2pt,font=\footnotesize] at (0.000,0.000) {$0$};
+\node[anchor=north west,inner sep=2pt,font=\footnotesize] at (5.200,0.000) {$1$};
+\node[anchor=north,inner sep=2pt,font=\footnotesize] at (2.600,0.000) {$u$};
+\node[anchor=east,inner sep=2pt,font=\footnotesize] at (0.000,2.600) {$v$};
+\end{tikzpicture}

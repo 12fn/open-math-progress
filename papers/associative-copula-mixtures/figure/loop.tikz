@@ -1,0 +1,32 @@
+\begin{tikzpicture}
+\definecolor{cC23B22}{HTML}{C23B22}\definecolor{c1F5FA8}{HTML}{1F5FA8}\definecolor{cA8A8A8}{HTML}{A8A8A8}\definecolor{c404040}{HTML}{404040}
+\draw[draw=c404040,line width=0.5pt] (0.000,0.000) -- (5.460,0.000);
+\draw[draw=c404040,line width=0.5pt] (0.000,0.000) -- (0.000,5.460);
+\draw[draw=c404040,line width=1.2pt] (0.000,1.040) -- (1.040,0.000);
+\draw[draw=c404040,line width=1.2pt] (0.000,1.300) -- (1.300,0.000);
+\draw[draw=c404040,line width=1.2pt] (0.000,1.560) -- (1.560,0.000);
+\draw[draw=c404040,line width=1.2pt] (0.000,5.200) -- (5.200,0.000);
+\draw[draw=c1F5FA8,line width=.6pt] (0.000,0.000) rectangle (1.820,1.820);
+\node[anchor=south west,inner sep=2pt,font=\footnotesize] at (2.600,2.600) {$s+t=1$};
+\node[anchor=north,inner sep=2pt,font=\footnotesize] at (5.200,0.000) {$s=\varphi(u)$};
+\node[anchor=south west,inner sep=2pt,font=\footnotesize] at (0.000,5.200) {$t=\varphi(v)$};
+\draw[draw=c1F5FA8,line width=.6pt] (6.760,0.000) rectangle (11.960,5.200);
+\draw[draw=cA8A8A8,line width=1.4pt] (6.760,2.971) -- (9.731,0.000);
+\draw[draw=cA8A8A8,line width=1.4pt] (6.760,3.714) -- (10.474,0.000);
+\draw[draw=cA8A8A8,line width=1.4pt] (6.760,4.457) -- (11.217,0.000);
+\node[anchor=north,inner sep=2pt,font=\footnotesize] at (9.731,0.000) {$\frac15$};
+\node[anchor=north,inner sep=2pt,font=\footnotesize] at (10.474,0.000) {$\frac14$};
+\node[anchor=north,inner sep=2pt,font=\footnotesize] at (11.217,0.000) {$\frac3{10}$};
+\draw[draw=c404040,line width=0.7pt,dashed] (8.543,1.189) -- (8.543,1.931);
+\draw[draw=c404040,line width=0.7pt,dashed] (8.543,1.931) -- (9.286,1.931);
+\draw[draw=c404040,line width=0.7pt,dashed] (9.286,1.931) -- (9.286,0.446);
+\draw[draw=c404040,line width=0.7pt,dashed] (9.286,0.446) -- (10.029,0.446);
+\draw[draw=c404040,line width=0.7pt,dashed] (10.029,0.446) -- (10.029,1.189);
+\draw[draw=c404040,line width=0.7pt,dashed] (10.029,1.189) -- (8.543,1.189);
+\node[circle,inner sep=0pt,minimum size=.36cm,draw=cC23B22,fill=cC23B22,text=white,font=\footnotesize] at (8.543,1.189) {$+$};
+\node[circle,inner sep=0pt,minimum size=.36cm,draw=c1F5FA8,fill=c1F5FA8,text=white,font=\footnotesize] at (8.543,1.931) {$-$};
+\node[circle,inner sep=0pt,minimum size=.36cm,draw=cC23B22,fill=cC23B22,text=white,font=\footnotesize] at (9.286,1.931) {$+$};
+\node[circle,inner sep=0pt,minimum size=.36cm,draw=c1F5FA8,fill=c1F5FA8,text=white,font=\footnotesize] at (9.286,0.446) {$-$};
+\node[circle,inner sep=0pt,minimum size=.36cm,draw=cC23B22,fill=cC23B22,text=white,font=\footnotesize] at (10.029,0.446) {$+$};
+\node[circle,inner sep=0pt,minimum size=.36cm,draw=c1F5FA8,fill=c1F5FA8,text=white,font=\footnotesize] at (10.029,1.189) {$-$};
+\end{tikzpicture}

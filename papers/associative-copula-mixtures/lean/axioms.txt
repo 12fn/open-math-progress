@@ -1,0 +1,3 @@
+'CopulaMixtures.lam_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopulaMixtures.efgm_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CopulaMixtures.isArchimedean_prod' depends on axioms: [propext, Classical.choice, Quot.sound]

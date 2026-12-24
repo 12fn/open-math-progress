@@ -1,0 +1,347 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\Ca}{\mathcal C_a}
+\newcommand{\CaW}{\mathcal C_a^W}
+\newcommand{\Ea}{\mathcal E_a}
+\newcommand{\co}{\overline{\mathrm{co}}}
+\newcommand{\E}{\mathrm{EFGM}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\supp}{\mathrm{supp}\,}
+\newcommand{\step}[1]{\par\smallskip\noindent\emph{#1}\ }
+
+\title[Mixtures of associative copulas]{Mixtures of associative copulas: ordinal sums of $W$, the EFGM family, and extreme copulas}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/associative-copula-mixtures}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+A copula is a distribution function on the unit square with uniform marginals. We study uniform limits of finite mixtures of associative copulas and answer two open questions of A.~\v{S}eliga (2026). First, not every member of the Eyraud--Farlie--Gumbel--Morgenstern family $uv+\theta uv(1-u)(1-v)$ is such a limit: those with $\theta<-3/4$ are not. Those with $\theta\ge-1/7$ are. The exact threshold is not known. Second, there is an associative copula that is not a limit of mixtures of associative copulas that are extreme among all copulas. This copula and the main ideas about it are due to Zixuan He; we add that they carry over to all associative copulas close to it. We also describe the closed convex hull of the ordinal sums of the lower Fr\'echet--Hoeffding bound by a simple condition on the masses of squares, and decide for five classical families which members belong to it.
+\end{abstract}
+\maketitle
+
+\section{Questions and answers}\label{sec:intro}
+
+\emph{Copulas.} A \emph{copula} is a function $C:[0,1]^2\to[0,1]$ of the form $C(u,v)=\mu_C([0,u]\times[0,v])$, where $\mu_C$ is a probability measure on $[0,1]^2$ whose two marginals are uniform. Examples are $\Pi(u,v)=uv$, $M(u,v)=\min(u,v)$ and $W(u,v)=\max(u+v-1,0)$. We use the uniform metric. The set of copulas is convex and compact, and copulas are $1$-Lipschitz in each variable. A copula is \emph{associative} if $C(C(u,v),w)=C(u,C(v,w))$ for all $u,v,w$. Associative copulas are symmetric. The set $\Ca$ of associative copulas is compact, but not convex.
+
+\emph{Structure.} An \emph{Archimedean} copula is one of the form
+\begin{equation}\label{arch}
+C(u,v)=\psi(\varphi(u)+\varphi(v)),
+\end{equation}
+where the \emph{generator} $\varphi:[0,1]\to[0,\infty]$ is continuous, convex and strictly decreasing with $\varphi(1)=0$, and $\psi:[0,\infty]\to[0,1]$ is its inverse, extended by $\psi=0$ on $[\varphi(0),\infty]$. So $\psi$ is convex and nonincreasing, $\psi(0)=1$ and $\psi(\infty)=0$. The generator is unique up to a positive factor. Every associative copula is an \emph{ordinal sum} of Archimedean copulas \cite{KMPb,Ne}: there are countably many \emph{blocks} $[a_i,b_i]$ with disjoint interiors and Archimedean copulas $A_i$ with
+\[
+C(u,v)=a_i+(b_i-a_i)A_i\Bigl(\frac{u-a_i}{b_i-a_i},\frac{v-a_i}{b_i-a_i}\Bigr)\quad\text{on }[a_i,b_i]^2,\qquad C=M\text{ elsewhere.}
+\]
+Let $\CaW\subset\Ca$ be the set of ordinal sums in which every $A_i$ is $W$. The copulas $M$ and $W$ belong to it. For $C\in\CaW$ the measure $\mu_C$ lives on the diagonal and on the segments $u+v=a_i+b_i$, $a_i\le u\le b_i$. On such a segment it is $du$ (Figure~\ref{fig:blocks}).
+
+For a set $\mathcal K$ of copulas, $\co(\mathcal K)$ is its closed convex hull, that is, the set of uniform limits of finite mixtures of members of $\mathcal K$. We have $\co(\CaW)\subset\co(\Ca)$. All members of $\co(\Ca)$ are symmetric and Schur-concave. A.~\v{S}eliga \cite{Se} showed that not every symmetric Schur-concave copula is in $\co(\Ca)$, which answered a question of F.~Durante recorded in \cite{MS}, and asked further questions. Let $\Ea$ be the set of associative copulas that are extreme points of the set of all copulas, and let
+\[
+\E_\theta(u,v)=uv+\theta uv(1-u)(1-v),\qquad -1\le\theta\le1 .
+\]
+Two of the questions are \cite[p.~237]{Se}:
+\begin{itemize}
+\item[] \textbf{Open Question 2.} \emph{Can every associative copula be approximated uniformly by finite convex combinations of associative copulas that are extreme among all copulas? In our notation, the question is whether $\co(\Ea)=\co(\Ca)$.}
+\item[] \textbf{Open Question 3.} \emph{Does every member of the EFGM family belong to $\co(\Ca)$?}
+\end{itemize}
+
+\begin{theorem}\label{thm:main}
+\begin{enumerate}
+\item[(a)] If $-1\le\theta<-\frac34$, then $\E_\theta\notin\co(\Ca)$. If $\theta\ge-\frac17$, then $\E_\theta\in\co(\Ca)$.
+\item[(b)] $\E_\theta\in\co(\CaW)$ if and only if $\theta\ge0$.
+\item[(c)] $\co(\Ea)\ne\co(\Ca)$.
+\end{enumerate}
+\end{theorem}
+
+So the answer to both questions is no. The set of $\theta$ with $\E_\theta\in\co(\Ca)$ is a closed interval $[\theta^*,1]$, since $\co(\Ca)$ is closed and convex and $\E_\theta$ is affine in $\theta$. We know only that $-\frac34\le\theta^*\le-\frac17$. \textbf{We do not know $\theta^*$.}
+
+\emph{Comments on Question 3.} \v{S}eliga notes that a member outside $\co(\Ca)$ would be a symmetric Schur-concave copula outside $\co(\Ca)$ whose measure is absolutely continuous. The copulas $\E_\theta$ with $\theta<-\frac34$ are of this kind, with a polynomial density. \v{S}eliga also raises the possibility that the whole family lies in $\co(\CaW)$; by (b) the members with $\theta\ge0$ lie there, and the others do not. Finally, $\Pi=\frac12\E_\e+\frac12\E_{-\e}$ is a decomposition of $\Pi$ inside $\co(\Ca)$ for $0<\e\le\frac17$.
+
+\emph{Tools.} For (b) we describe $\co(\CaW)$ completely (Theorem~\ref{thm:hull}). Table~\ref{tab} in Section~\ref{sec:hull} has the consequences for five families. For (a) we prove a linear inequality for all associative copulas (Theorem~\ref{thm:ineq}) and, in the other direction, split off a multiple of an Ali--Mikhail--Haq copula.
+
+\emph{Credit.} The questions are due to \v{S}eliga \cite{Se}, who also proved $\Pi\in\co(\CaW)$. Open Question~1 of \cite{Se} asks whether a nontrivial mixture of two different associative copulas can be associative. It was answered in the negative by Yuxu Chen \cite{Ch}. W.~Trutschnig and M.~\'Ubeda-Flores \cite{TU} give another proof of the strict inclusion in Durante's question, with other necessary conditions for $\co(\Ca)$, and show that $\co(\Ca)$ is small in the sense of topology. (An earlier preprint \cite{Ub} that claimed the opposite answer has been withdrawn.) For part (c) the essential ideas are those of Zixuan He \cite{He}; Section~\ref{sec:extreme} says exactly what is added here.
+
+\section{Mixtures of ordinal sums of \texorpdfstring{$W$}{W}}\label{sec:hull}
+
+\begin{theorem}\label{thm:hull}
+A copula $C$ belongs to $\co(\CaW)$ if and only if it is symmetric and
+\begin{equation}\label{shift}
+\mu_C(Q)\le\mu_C\bigl(Q+(h,-h)\bigr)\quad\text{for all squares }Q=[p,p+h]\times[q,q+h]\subset[0,1]^2\text{ with }h>0,\ p+2h\le q .
+\end{equation}
+\end{theorem}
+In words: the mass of a square above the diagonal does not decrease if the square moves by its own side length towards the diagonal, as long as its centre does not cross the diagonal.
+
+\begin{figure}[t]
+\centering
+\input{../figure/blocks.tikz}
+\caption{The mass of an ordinal sum of $W$ with the blocks $[0,\frac15]$, $[\frac15,\frac9{10}]$ and $[\frac9{10},1]$ lies on the three black segments. If a square $Q$ above the diagonal is shifted by its side length towards the diagonal, it carries at least as much mass as before.}\label{fig:blocks}
+\end{figure}
+
+The proof of ``if'' uses a statement about matrices. Call a matrix \emph{layered} if it is a block diagonal matrix whose blocks have ones on the antidiagonal and zeros elsewhere. The $n\times n$ layered matrices are the matrices of the layered permutations. They correspond to the $2^{n-1}$ paths $0=k_0<k_1<\dots<k_r=n$, where the blocks are the intervals $\{k_{s-1}+1,\dots,k_s\}$.
+
+\begin{lemma}\label{lem:grid}
+Let $m$ be a symmetric $n\times n$ matrix with row sums $1$. Put $m_{ij}=0$ if $i$ or $j$ is not in $\{1,\dots,n\}$, and let $x_{ij}=m_{ij}-m_{i-1,j+1}$ for $1\le i\le j\le n$. Then $m$ is a convex combination of layered matrices if and only if all $x_{ij}\ge0$.
+\end{lemma}
+\begin{proof}
+For a layered matrix, $x_{ij}=1$ if $\{i,\dots,j\}$ is a block, and $x_{ij}=0$ otherwise. So the condition is necessary. Let it hold. We view $x_{ij}$ as a flow on the edge from the node $i-1$ to the node $j$ in the graph with nodes $0,\dots,n$. At a node $k$ with $1\le k\le n-1$ the inflow is $\sum_{i\le k}(m_{ik}-m_{i-1,k+1})$, and the outflow is $\sum_{j\ge k+1}(m_{k+1,j}-m_{k,j+1})$. The difference is
+\[
+\Bigl[\sum_{i\le k}m_{ik}+\sum_{j\ge k+2}m_{kj}\Bigr]-\Bigl[\sum_{i\le k-1}m_{i,k+1}+\sum_{j\ge k+1}m_{k+1,j}\Bigr]=(1-m_{k,k+1})-(1-m_{k,k+1})=0
+\]
+by symmetry and the row sums. The outflow at $0$ is $\sum_jm_{1j}=1$. All edges go upwards. So $x$ is a convex combination of paths from $0$ to $n$, and $m$ is the same combination of the corresponding layered matrices, because $m_{kl}=\sum x_{ij}$ over all $i\le\min(k,l)$ with $i+j=k+l$.
+\end{proof}
+
+For $n=3$ and $\theta\in[0,1]$, for example, the matrix of $\E_\theta$ has $m_{13}=\frac13-\frac{4\theta}{27}$ and $m_{22}=\frac13$, so $x_{22}=\frac{4\theta}{27}$. This is negative for $\theta<0$. For $\theta=0$ all entries are $\frac13$, and the matrix is the mean of the layered matrices with the blocks $123$, $1|23$ and $12|3$.
+
+We make no claim for this lemma. The matrices $m$ in it form a polytope that is an affine image of the polytope of unit flows on a complete graph, and polytopes spanned by permutation matrices with forbidden patterns have been studied, see R.~Davis and B.~Sagan \cite{DS}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:hull}]
+\emph{Only if.} Both properties survive mixtures and uniform limits, since $\mu_C(Q)$ is a combination of four values of $C$. So let $C\in\CaW$. Because of $p+h<q$ the square $Q$ does not meet the diagonal. If a point $(u,v)$ of a segment $u+v=a+b$ of a block $[a,b]$ lies in $Q$, then $u+h\le p+2h\le q\le v\le b$ and $v-h\ge q-h\ge p+h\ge u\ge a$. So $(u+h,v-h)$ lies on the same segment and in the shifted square. The shift preserves the measure $du$ on the segment. This gives \eqref{shift}.
+
+\emph{If.} Fix $n$. Let $Q_{ij}=[\frac{i-1}n,\frac in]\times[\frac{j-1}n,\frac jn]$ and $m_{ij}=n\mu_C(Q_{ij})$. This matrix is symmetric with row sums $1$. For $2\le i\le j\le n-1$ the condition \eqref{shift} for $Q=Q_{i-1,j+1}$, $h=\frac1n$, reads $m_{i-1,j+1}\le m_{ij}$, and it applies because $p+2h=\frac in\le\frac jn=q$. So all $x_{ij}\ge0$, and Lemma~\ref{lem:grid} gives weights for paths. Replace a path $(k_s)$ by the ordinal sum of $W$ with the blocks $[\frac{k_{s-1}}n,\frac{k_s}n]$. A block made of the cells $i,\dots,j$ has its mass on $u+v=\frac{i+j-1}n$, that is, mass $\frac1n$ in each cell $Q_{kl}$ with $k+l=i+j$ and $i\le k\le j$. This is $\frac1n$ times the layered matrix. So the mixture $C_n\in\co(\CaW)$ with the same weights has the same mass as $C$ in every cell, and $C_n=C$ at all points of the grid. Since copulas are monotone and $1$-Lipschitz in each variable, $|C_n-C|\le\frac2n$. Let $n\to\infty$.
+\end{proof}
+
+\v{S}eliga remarks that a match on all grids would suffice for membership \cite[p.~237]{Se}. Lemma~\ref{lem:grid} makes this a finite test for each $n$. Moreover $\CaW$ is compact \cite[Lemma 3.3]{Se}. So $\co(\CaW)$ is the set of all averages $\int A\,dP(A)$ over probability measures $P$ on $\CaW$.
+
+For densities the condition is easy to see. We call a density $c$ \emph{Schur-concave} if $c(u,v)\le c(u',v')$ whenever $u+v=u'+v'$ and $|u'-v'|\le|u-v|$, so if it does not decrease towards the diagonal along the lines $u+v=$ const.
+\begin{corollary}\label{cor:density}
+Let $C$ be a copula.
+\begin{enumerate}
+\item[(i)] If $C$ has a Schur-concave density, then $C\in\co(\CaW)$.
+\item[(ii)] Let $z=(u,v)$ and $z'=(u+d,v-d)$ be points of $(0,1)^2$ with $d>0$ and $u+d\le v-d$, and let $\mu_C$ have a density $c$ near $z$ and near $z'$ that is continuous at both points. If $C\in\co(\CaW)$, then $c(z)\le c(z')$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+(i) A Schur-concave density is symmetric. On $Q$ we have $w:=v-u\ge q-p-h\ge h$, so $|w-2h|\le w$, and the density at $(u+h,v-h)$ is at least the one at $(u,v)$. (ii) Let $h=d/k$ and $Q=[u,u+h]\times[v,v+h]$. We apply \eqref{shift} to the squares $Q+j(h,-h)$ for $j=0,\dots,k-1$. This is allowed, since $u+jh+2h\le u+d+h\le v-d+h\le v-jh$. So $\mu_C(Q)\le\mu_C(Q+(d,-d))$. Divide by $h^2$ and let $k\to\infty$.
+\end{proof}
+
+\begin{table}[t]
+\centering\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{llll}
+\hline
+Family & $C(u,v)$ & Parameters & In $\co(\CaW)$ exactly for\\\hline
+EFGM & $uv+\theta uv(1-u)(1-v)$ & $-1\le\theta\le1$ & $\theta\ge0$\\
+Clayton & $\max(u^{-\theta}+v^{-\theta}-1,0)^{-1/\theta}$ & $\theta\ge-1$ & $\theta=-1$, $\theta=0$, $\theta\ge\frac12$\\
+Gumbel & $\exp\bigl(-((-\ln u)^\alpha+(-\ln v)^\alpha)^{1/\alpha}\bigr)$ & $\alpha\ge1$ & $\alpha=1$\\
+Frank & $-\frac1a\ln\bigl(1-\frac{(1-e^{-au})(1-e^{-av})}{1-e^{-a}}\bigr)$ & $a\in\mathbb R$ & $a\ge0$\\
+Ali--Mikhail--Haq & $uv/(1-A(1-u)(1-v))$ & $-1\le A\le1$ & $A\ge0$\\\hline
+\end{tabular}\medskip
+\caption{Which members of five families are limits of mixtures of ordinal sums of $W$. Clayton $\theta=0$, Gumbel $\alpha=1$ and Frank $a=0$ stand for $\Pi$. All members except those of the EFGM family with $\theta\ne0$ are associative, so they are in $\co(\Ca)$ anyway.}\label{tab}
+\end{table}
+
+\begin{corollary}\label{cor:families}
+Table~\ref{tab} is correct. In particular the Clayton copula $uv/(u+v-uv)$ ($\theta=1$) belongs to $\co(\CaW)$, and the Gumbel copula with $\alpha=2$ does not.
+\end{corollary}
+For these two copulas \v{S}eliga reports that a linear program reproduces their values on the grid with the steps $\frac1{12}$, and says that such computations ``do not establish membership''. The computations agree with ours: for the Gumbel copula with $\alpha=2$ all $x_{ij}$ are positive for $n=12$, and a negative one appears near the corner $(0,0)$ on finer grids, for example for $n=200$. In the Clayton family $\theta=0$ is in, $0<\theta<\frac12$ is out, and $\theta\ge\frac12$ is in. So membership is not monotone in the strength of dependence.
+
+\begin{proof}
+All densities below are symmetric. We put
+\[
+x=1-u,\quad y=1-v,\quad S=x+y,\quad P=xy .
+\]
+On a line $u+v=$ const, $S$ is constant, and $P$ and $uv=1-S+P$ grow towards the diagonal.
+
+\emph{EFGM.} The density is $1+\theta(1-2u)(1-2v)=1+\theta(1-2S+4P)$. Use Corollary~\ref{cor:density}.
+
+\emph{Ali--Mikhail--Haq.} With $b=-A$ the density is
+\begin{equation}\label{amh}
+d_b=\frac{1-b+2bS-b(1-b)P}{(1+bP)^3},\qquad -\frac{\partial d_b}{\partial P}=\frac{b\,\bigl(4(1-b)+6bS-2b(1-b)P\bigr)}{(1+bP)^4}.
+\end{equation}
+If $b>0$, the right side is positive, since $S\ge2\sqrt P\ge2P$. If $b<0$, then $S\le1+P$ shows that the bracket is at least $4(1-b)+6b(1+P)-2b(1-b)P=(4-2A)(1-AP)\ge0$, so $d_b$ does not decrease in $P$.
+
+\emph{Frank.} For $a\ne0$ the density is $a(1-e^{-a})e^{-a(u+v)}/(1-e^{-a}-R)^2$ with $R=(1-e^{-au})(1-e^{-av})=1+e^{-a(u+v)}-e^{-au}-e^{-av}$. By convexity of the exponential function $R$ grows strictly towards the diagonal. If $a>0$, then $0\le R<1-e^{-a}$ in the interior, and the density grows. If $a<0$, then $1-e^{-a}<0<R$, and it falls.
+
+\emph{Gumbel, $\alpha>1$.} With $\xi=-\ln u$, $\eta=-\ln v$ and $r=(\xi^\alpha+\eta^\alpha)^{1/\alpha}$ the density is $e^{-r}(\xi\eta)^{\alpha-1}r^{1-2\alpha}(r+\alpha-1)/(uv)$. Put $u=a\ell$, $v=b\ell$ with $a+b=2$, $a\ne b$, and let $\ell\to0$. With $L=-\ln\ell$ we have $r=2^{1/\alpha}\bigl(L-\frac12\ln(ab)\bigr)+o(1)$. So the density at $(a\ell,b\ell)$ divided by the one at $(\ell,\ell)$ tends to $(ab)^\kappa$ with $\kappa=2^{1/\alpha-1}-1<0$. As $ab<1$, this is more than $1$, and Corollary~\ref{cor:density}(ii) excludes the copula.
+
+\emph{Clayton, $\theta>0$.} The density is $(1+\theta)(uv)^{-1-\theta}D^{-2-1/\theta}$ with $D=u^{-\theta}+v^{-\theta}-1$. Let $u<v$ and $\theta\ge\frac12$. The derivative of its logarithm in the direction $(1,-1)$ is
+\[
+-(1+\theta)\Bigl(\frac1u-\frac1v\Bigr)+(2\theta+1)\frac{u^{-\theta-1}-v^{-\theta-1}}D .
+\]
+We make it smaller if we replace $D$ by $u^{-\theta}+v^{-\theta}$. With $t=u/v\in(0,1)$ the result has the sign of
+\[
+f(t)=\theta-\theta t^{\theta+1}+(1+\theta)(t-t^\theta),\qquad f'(t)=(1+\theta)G(t),\quad G(t)=1-\theta t^\theta-\theta t^{\theta-1}.
+\]
+Here $f(1)=0$ and $f(0+)=\theta>0$. If $\theta\ge1$, then $G$ is nonincreasing, so $f$ first rises (or not at all) and then falls, and $f\ge0$. If $\frac12\le\theta<1$, then $G$ is largest at $t_0=\frac{1-\theta}\theta\le1$, and $G(t_0)=1-t_0^{\theta-1}\le0$. So $f$ falls to $0$, and $f\ge0$. In both cases the density is Schur-concave.
+
+Let $0<\theta<\frac12$. The density at $((1-\e)\ell,(1+\e)\ell)$ divided by the one at $(\ell,\ell)$ tends for $\ell\to0$ to
+\[
+(1-\e^2)^\theta\Bigl(\frac{(1-\e)^\theta+(1+\e)^\theta}2\Bigr)^{-2-1/\theta}=1+\tfrac12(1-2\theta)(1+\theta)\e^2+O(\e^4).
+\]
+This is more than $1$ for small $\e>0$, so the copula is not in $\co(\CaW)$.
+
+\emph{Clayton, $-1<\theta<0$.} Let $k=-\theta\in(0,1)$. Near $(1,1)$ the density is $(1-k)(uv)^{k-1}(u^k+v^k-1)^{1/k-2}$. Expand its logarithm in $x$ and $y$. Up to order two it is a function of $S$ plus $\frac{1-k}2(x^2+y^2)+\frac{(1-2k)(k-1)}2(x^2+y^2)=k(1-k)(x^2+y^2)$. For fixed small $S$ it is larger at $(x,y)=(\frac S4,\frac{3S}4)$ than at $(\frac S2,\frac S2)$. For $\theta=-1$ the copula is $W$.
+\end{proof}
+
+\section{An inequality for all associative copulas}\label{sec:ineq}
+
+For a copula $C$ and $0\le h\le1$ let $J_C(h)=\int_0^1C(u,1-h)\,du$. For $0<h\le\frac12$ let
+\[
+e_C(h)=C(1-h,1-h)-1+2h,\qquad \Lambda_h(C)=J_C(2h)-2J_C(h)+\tfrac12+(1+h)\,e_C(h)-\tfrac12h^2 .
+\]
+\begin{theorem}\label{thm:ineq}
+$\Lambda_h(C)\ge0$ for all $C\in\co(\Ca)$ and $0<h\le\frac12$.
+\end{theorem}
+
+The map $\Lambda_h$ is affine and continuous. So it is enough to prove the inequality for a dense subset of $\Ca$. The following is known \cite{KMP}; we include a proof.
+\begin{lemma}\label{lem:dense}
+The Archimedean copulas are dense in $\Ca$.
+\end{lemma}
+\begin{proof}
+Let $C\in\Ca$ and $\e>0$. In a block of length at most $\e$ we have $M-\e\le C\le M$. So we may drop the short blocks and fill all gaps with finitely many short blocks with the copula $W$. This changes $C$ by at most $\e$. Now finitely many blocks cover $[0,1]$. Next we replace each generator $\varphi$ on $[0,\e]$ by a supporting line at $\e$ and add $\delta(1-t)$. The first change leaves the copula as it is where its value is at least $\e$, and elsewhere the value stays at most $\e$. The second change is small if $\delta$ is small. Now $\varphi$ and its slope are finite at $0$, and the slope at $1$ is negative.
+
+It remains to join two neighbouring blocks $[a,b]$ and $[b,c]$. Let $\varphi_1,\varphi_2$ be their generators, moved to these intervals, so $\varphi_1(b)=\varphi_2(c)=0$. Let $\varphi_K=\varphi_2$ on $[b,c]$ and $\varphi_K=\varphi_2(b)+K\varphi_1$ on $[a,b]$. For large $K$ this is convex, because the slope of $\varphi_2$ at $b$ is finite and the one of $\varphi_1$ at $b$ is negative. Let $w$ be the value of the copula of $\varphi_K$ at $(u,v)$, and let $K\to\infty$. If $u,v\ge b$ and $\varphi_2(u)+\varphi_2(v)\le\varphi_2(b)$, nothing changes. If $u,v\ge b$ and this sum is larger, then $\varphi_1(w)\le\varphi_2(b)/K$, so $w\to b$. If $u<b\le v$, then $\varphi_1(w)=\min(\varphi_1(u)+\varphi_2(v)/K,\varphi_1(a))$, so $w\to u$. If $u,v\le b$, then $\varphi_1(w)=\min(\varphi_1(u)+\varphi_1(v)+\varphi_2(b)/K,\varphi_1(a))$. In each case the limit is the value of the ordinal sum of the two blocks. Copulas are $1$-Lipschitz in each variable, so pointwise convergence is uniform. The joined generator again has finite slope at the left end and negative slope at the right end. So we can go on, until one block is left.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ineq}]
+Let $C$ be given by \eqref{arch}. As $\Lambda_h(C)$ is continuous in $h$, let $h<\frac12$. Put
+\[
+g=-\psi'\ge0,\qquad T=\varphi(1-h)>0,\qquad T'=\varphi(1-2h)<\infty,\qquad F(s)=\int_0^\infty\psi(t+s)\,g(t)\,dt .
+\]
+The function $g$ is nonincreasing, and $\int_0^\infty g=1$. The substitution $u=\psi(t)$ gives $J_C(h)=F(T)$ and $J_C(2h)=F(T')$. Also $F(0)=\int_0^\infty\psi g=\frac12$. We write $e=e_C(h)=\psi(2T)-(1-2h)=\psi(2T)-\psi(T')$.
+
+\emph{Step 1: $J_C(2h)\ge F(2T)-e$.} By convexity of $\varphi$ and $\varphi(1)=0$ we have $T\le\frac12T'$. So $e\ge0$. By convexity of $\psi$ the difference $\psi(t+2T)-\psi(t+T')$ is largest at $t=0$, where it is $e$. Integrate this against $g$.
+
+\emph{Step 2: $F(2T)-2F(T)+F(0)\ge\frac12(h-e)^2$.} Let $y(t)=\psi(t)-\psi(t+T)=\int_t^{t+T}g$. This function is nonnegative and nonincreasing, it tends to $0$, and $y(t)\le T\,g(t)$. Therefore
+\[
+F(2T)-2F(T)+F(0)=\int_0^\infty\bigl(y(t)-y(t+T)\bigr)g(t)\,dt\ge\frac1T\int_0^\infty\bigl(y(t)-y(t+T)\bigr)y(t)\,dt .
+\]
+Since $(\alpha-\beta)\alpha\ge\frac12(\alpha^2-\beta^2)$, the last expression is at least
+\[
+\frac1{2T}\int_0^\infty\bigl(y(t)^2-y(t+T)^2\bigr)dt=\frac1{2T}\int_0^Ty(t)^2\,dt\ge\frac12\,y(T)^2 .
+\]
+Finally $y(T)=\psi(T)-\psi(2T)=(1-h)-(1-2h+e)=h-e$, and this is $\ge0$.
+
+Both steps together give $J_C(2h)-2J_C(h)+\frac12\ge\frac12(h-e)^2-e\ge\frac12h^2-(1+h)e$.
+\end{proof}
+
+\begin{corollary}\label{cor:out}
+$\E_\theta\notin\co(\Ca)$ for $-1\le\theta<-\frac34$.
+\end{corollary}
+\begin{proof}
+For $C=\E_\theta$ we have $J_C(h)=(1-h)\bigl(\frac12+\frac{\theta h}6\bigr)$ and $e_C(h)=h^2+\theta h^2(1-h)^2$. Hence
+\[
+\Lambda_h(\E_\theta)=h^2\Bigl[\tfrac12+\tfrac23\theta+(1-\theta)h-\theta h^2+\theta h^3\Bigr].
+\]
+For $h\to0$ the bracket tends to $\frac12+\frac23\theta$. This is negative for $\theta<-\frac34$.
+\end{proof}
+For example, $\Lambda_{1/20}(\E_{-1})=-\frac{1543}{9600000}$. At $\theta=-\frac34$ the bracket is positive for all $h\in(0,\frac12]$, so the inequality says nothing there. We do not claim that $-\frac34$ is the best bound.
+
+\section{Members of the EFGM family inside the hull}\label{sec:in}
+
+\begin{proposition}\label{prop:in}
+$\E_\theta\in\co(\Ca)$ for $\theta\ge-\frac17$.
+\end{proposition}
+\begin{proof}
+The set of these $\theta$ is convex and contains $[0,1]$ by Corollary~\ref{cor:families}. So $\theta=-\frac17$ is enough. Let
+\[
+b=\sqrt2-1,\qquad\lambda=\tfrac{4\sqrt2}7<1,\qquad D(u,v)=\frac{uv}{1+b(1-u)(1-v)} .
+\]
+$D$ is an Ali--Mikhail--Haq copula, so it is Archimedean. With $S$ and $P$ as in Section~\ref{sec:hull}, the density of $\E_{-1/7}$ is $c=\frac67+\frac27S-\frac47P$, and the density of $D$ is $d_b$ from \eqref{amh}. We claim that $r=c-\lambda d_b$ is nonnegative and does not decrease in $P$ for fixed $S$. Then $r/(1-\lambda)$ is a Schur-concave density with uniform marginals. By Corollary~\ref{cor:density} its copula $R$ is in $\co(\CaW)$, and $\E_{-1/7}=\lambda D+(1-\lambda)R\in\co(\Ca)$.
+
+\emph{Monotone.} Let $z=\sqrt P\in[0,1]$. By \eqref{amh} and $S\ge2z$ it is enough that
+\[
+b\bigl(4(1-b)+12bz-2b(1-b)z^2\bigr)\ge\frac4{7\lambda}(1+bz^2)^4=\frac1{\sqrt2}(1+bz^2)^4 .
+\]
+The left side is concave in $z$ and the right side is convex. So we only have to look at the ends. For $z=0$ the left side is $4b(1-b)>0.97$, and the right side is less than $0.71$. For $z=1$ the left side is $2b(b+1)(b+2)=2\sqrt2$, because $b(b+2)=1$, and the right side is $(\sqrt2)^4/\sqrt2=2\sqrt2$.
+
+\emph{Nonnegative.} For fixed $S$ the values of $P$ form an interval that begins at $\max(0,S-1)$, and $r$ is smallest there. If $S\le1$, then $P=0$ and $r=\frac67+\frac27S-\lambda(1-b+2bS)$. This is affine in $S$. It is $\frac67-\lambda(2-\sqrt2)>0$ at $S=0$ and $\frac87-\lambda\sqrt2=0$ at $S=1$. If $S\ge1$, then one of $x,y$ is $1$. Let $w=S-1=P$ be the other one. Then $r=\frac87-\frac27w-\frac87(1+bw)^{-2}$. This is concave in $w$ with the values $0$ at $w=0$ and $\frac27$ at $w=1$. So $r\ge0$.
+\end{proof}
+
+Theorem~\ref{thm:main}(a) and (b) are now proved: see Corollaries~\ref{cor:families} and \ref{cor:out} and Proposition~\ref{prop:in}.
+
+\emph{The limit of this method.} With Ali--Mikhail--Haq copulas one cannot go below $-\frac17$. Suppose that $\E_{-\tau}$ with $\tau>0$ is $\sum_i\lambda_iD_{b_i}$ plus a nonnegative multiple of a member of $\co(\CaW)$, where $\lambda_i\ge0$ and the sum is finite. We may assume $0<b_i\le1$, since the other $D_{b_i}$ are in $\co(\CaW)$. Consider $r=c-\sum_i\lambda_id_{b_i}$, where $c$ is the density of $\E_{-\tau}$. At the corner $x=1$, $y=0$ the condition $r\ge0$ says $\sum_i\lambda_i(1+b_i)\le1+\tau$. At the corner $x=y=1$ the condition $\partial r/\partial P\ge0$ says $\sum_i\lambda_i\frac{b_i(b_i+2)}{2(1+b_i)^3}\ge\tau$. With $q=(1+b)^2$ we have $\frac{b(b+2)}{2(1+b)^4}=\frac{q-1}{2q^2}\le\frac18$. So $\tau\le\frac18(1+\tau)$, that is, $\tau\le\frac17$. Floating-point linear programs on grids suggest that other Archimedean copulas reach smaller values of $\theta$, about $-\frac14$ and less. This is not a proof, and these programs are not part of the published files. We expect that $\theta^*$ is well below $-\frac17$.
+
+\section{Associative copulas far from mixtures of extreme ones}\label{sec:extreme}
+
+Let $\mathcal R=\{\frac15,\frac14,\frac3{10},1\}$, $k=\frac47$, and
+\begin{equation}\label{he}
+\psi(s)=k\sum_{r\in\mathcal R}(r-s)_+\quad(0\le s\le1),\qquad\varphi=\psi^{-1},\qquad C(u,v)=\psi\bigl(\min(1,\varphi(u)+\varphi(v))\bigr).
+\end{equation}
+Since $\psi(0)=1$, $\psi(1)=0$, and $\psi$ is convex and strictly decreasing, $C$ is an Archimedean copula.
+
+\begin{theorem}\label{thm:extreme}
+$C\notin\co(\Ea)$. More precisely, a whole neighbourhood of $C$ in $\Ca$ contains no copula that is extreme among all copulas.
+\end{theorem}
+
+\emph{What is due to whom.} The copula $C$ is due to Zixuan He (\cite{He}, registered 10 December 2026; the record page was no longer available on 24 December 2026, and we know only the abstract). According to that abstract, $C$ is exposed in the closed convex hull of the associative copulas and is not extreme among all copulas. This answers the second part of Problem~2.6 in \cite{MS}. The rigidity argument (reflection identity, overlap), the use of barycentres and the alternating six-step circulation are described there. These are Step~1, the idea of Step~2, and the loop in Step~3 for $C$ itself. We give complete proofs because we could not consult the text. What we add is that the circulation survives for every associative copula close to $C$. So $C$ is not even a limit of members of $\Ea$, and with Step~2 this answers Open Question~2 of \cite{Se}. \v{S}eliga had noted that a positive answer to the second part of Problem~2.6 would give $\co(\Ea)=\co(\Ca)$, and that the converse is not established. So the result of \cite{He} does not decide Question~2 by itself.
+
+\begin{figure}[t]
+\centering
+\input{../figure/loop.tikz}
+\caption{Left: in the coordinates $s=\varphi(u)$, $t=\varphi(v)$ the mass of $C$ lies on four parallel segments. Right: the corner near the origin, enlarged, with the loop for $x_1=0.12$. Adding a little mass at the points $+$ and removing it at the points $-$ does not change the marginals. All three segments are used twice.}\label{fig:loop}
+\end{figure}
+
+\begin{proof}
+We use the coordinates $s=\varphi(u)$ and $t=\varphi(v)$. Let $L_r=\{s+t=r,\ s,t\ge0\}$. For all $s,t$,
+\[
+\mu_C(\{s'\ge s,\ t'\ge t\})=\psi(\min(1,s+t))=k\sum_{r\in\mathcal R}(r-s-t)_+ .
+\]
+So $\mu_C$ is the measure $k\,ds$ on each of the four segments $L_r$, $r\in\mathcal R$ (Figure~\ref{fig:loop}). Let $\Sigma$ be the union of these segments. They are closed and disjoint.
+
+\step{Step 1. If $A\in\Ca$ and $\mu_A(\Sigma)=1$, then $A=C$.} In the region $s>\frac3{10}$ the set $\Sigma$ consists of $L_1$ only. The first marginal of $\mu_A$ in the coordinate $s$ has the density $-\psi'(s)=k$ there. So $\mu_A$ is $k\,ds$ on the part $s>\frac3{10}$ of $L_1$, and by symmetry the same holds on the part $t>\frac3{10}$. These parts cover $L_1$. Hence $\{s'\ge s,t'\ge t\}$ has positive $\mu_A$-mass if $s+t<1$. If $s+t\ge1$, this set meets $\Sigma$ in at most one point and has mass $0$. So $A(u,v)=0$ if and only if $\varphi(u)+\varphi(v)\ge1$. No $u\in(0,1)$ satisfies $A(u,u)=u$, since $\{s'\ge\varphi(u),t'<\varphi(u)\}$ contains a piece of $L_1$ near $(1,0)$. Therefore $A$ is Archimedean. As $A(u,v)=0$ for some $u,v>0$, its generator $\varphi_A$ is finite at $0$, and we take $\varphi_A(0)=1$. Let $\psi_A=\varphi_A^{-1}$ on $[0,1]$. Then $\gamma=\varphi_A\circ\psi$ is an increasing homeomorphism of $[0,1]$, and $\gamma(s)+\gamma(t)\ge1$ if and only if $s+t\ge1$. By continuity
+\begin{equation}\label{refl}
+\gamma(s)+\gamma(1-s)=1\qquad(0\le s\le1).
+\end{equation}
+Let $\nu_A$ be the measure $\psi_A''$ on $(0,1]$, where $\psi_A$ is extended by $0$ beyond $1$. The measure $\mu_A$ is composed of measures on the curves $G_q=\{\gamma(s)+\gamma(t)=q\}$, weighted with $\nu_A(dq)$. For $q$ in the support of $\nu_A$ all points of $G_q$ are in the support of $\mu_A$, so $G_q\subset\Sigma$. As $G_q$ is connected, it lies in one $L_r$. Its end point $(\gamma^{-1}(q),0)$ gives $q=\gamma(r)$. So $\psi_A$ is affine between consecutive points $\gamma(r)$. In particular $\psi_A(q)=c(1-q)$ on $[\gamma(\frac3{10}),1]$ with some $c>0$. From $\psi_A(\gamma(s))=\psi(s)=k(1-s)$ on $[\frac3{10},1]$ we get $\gamma(s)=1-m(1-s)$ there, with $m=k/c$. By \eqref{refl}, $\gamma(s)=ms$ on $[0,\frac7{10}]$. On $[\frac3{10},\frac7{10}]$ both formulas hold, so $m=1$. Hence $\gamma(s)=s$ and $A=C$.
+
+\step{Step 2. If $C\in\co(\Ea)$, then $C$ is a uniform limit of copulas in $\Ea$.} The closure $\mathcal K$ of $\Ea$ is a compact subset of $\Ca$. A point of the closed convex hull of a compact set is the barycentre of a probability measure on it \cite[Proposition 1.2]{Ph}. So there is a probability measure $\mathsf P$ on $\mathcal K$ with $\mu_C=\int\mu_A\,d\mathsf P(A)$, first for rectangles and then for all Borel sets. From $\mu_C(\Sigma)=1$ we get $\mu_A(\Sigma)=1$ for $\mathsf P$-almost all $A$. By Step~1 these $A$ are equal to $C$. So $C\in\mathcal K$.
+
+\step{Step 3. If $A_n\in\Ca$ converge uniformly to $C$, then $A_n$ is not extreme among all copulas for large $n$.} This proves the second statement of the theorem and contradicts the conclusion of Step~2.
+
+\emph{Reduction to Archimedean copulas.} Since $C(u,u)<u$ on $(0,1)$, for each $\e>0$ and large $n$ we have $A_n(u,u)<u$ on $[\e,1-\e]$. So $A_n$ has a block $[a_n,b_n]$ with $a_n\to0$ and $b_n\to1$. Let $B_n$ be the Archimedean copula in this block, rescaled to $[0,1]$. Then $B_n\to C$ uniformly. If $B_n$ is the mean of two different copulas, so is $A_n$. So we show that $B_n$ is not extreme.
+
+\emph{Convergence of the generators.} Let $\varphi_n$ be the generator of $B_n$ with $\varphi_n(\frac12)=\varphi(\frac12)=\frac9{40}$. We claim that $\varphi_n\to\varphi$ uniformly on $[\frac1{10},1]$. The formula \eqref{he} gives
+\[
+\psi(\tfrac9{40})=\tfrac12,\qquad C(\tfrac12,\tfrac12)=\psi(\tfrac9{20})=\tfrac{11}{35},\qquad C(\tfrac{11}{35},\tfrac{11}{35})=\psi(\tfrac9{10})=\tfrac2{35},\qquad\psi(\tfrac{33}{40})=\tfrac1{10}.
+\]
+Let $z_n=B_n(\frac12,\frac12)\to\frac{11}{35}$. For large $n$, $\varphi_n(z_n)=2\varphi_n(\frac12)=\frac9{20}$ and $B_n(z_n,z_n)<\frac3{35}$. So $\varphi_n(\frac3{35})\le\varphi_n(B_n(z_n,z_n))\le2\varphi_n(z_n)=\frac9{10}$. Thus $\varphi_n\le\frac9{10}$ on $[\frac3{35},1]$. As $\varphi_n$ is convex and decreasing and $\frac3{35}<\frac1{10}$, the $\varphi_n$ have a common Lipschitz constant on $[\frac1{10},1]$. So every subsequence has a further subsequence that converges uniformly on $[\frac1{10},1]$ to a nonincreasing function $\varphi_*$ with $\varphi_*(1)=0$ and $\varphi_*(\frac12)=\frac9{40}$. If $C(u,v)>\frac1{10}$, then $\varphi_n(B_n(u,v))=\varphi_n(u)+\varphi_n(v)$ for large $n$, and in the limit $\varphi_*(C(u,v))=\varphi_*(u)+\varphi_*(v)$. So $\varphi_*\circ\psi$ is monotone, and it is additive in the sense that $\varphi_*(\psi(s+t))=\varphi_*(\psi(s))+\varphi_*(\psi(t))$ for $s,t\ge0$, $s+t<\frac{33}{40}$. Hence it is linear on $[0,\frac{33}{40})$. Its value at $\frac9{40}$ is $\frac9{40}$. So $\varphi_*=\varphi$ on $[\frac1{10},1]$, and the claim follows.
+
+Since $\frac12<\frac{33}{40}$, the inverse functions $\psi_n=\varphi_n^{-1}$ converge to $\psi$ uniformly on $[0,\frac12]$. They are convex, so the measures $\psi_n''$ converge weakly to $\psi''$ on $(0,\frac12)$. Write $r_1,r_2,r_3$ for variable numbers in the open intervals $I_1,I_2,I_3$ of radius $\frac1{200}$ around $\frac15,\frac14,\frac3{10}$. Let $\nu_i$ be the restriction of $\psi_n''$ to $I_i$, with mass $m_i$. Then $m_i\to k$. In particular $m_i>0$ for large $n$. Fix such an $n$.
+
+\emph{The loop.} In the coordinates $s=\varphi_n(u)$, $t=\varphi_n(v)$ the measure $\mu_{B_n}$ is at least $\sum_{i=1}^3\int\nu_i(dr)\,(ds\text{ on }\{s+t=r\})$. For $r_i\in I_i$ and $x_1\in J:=[\frac{11}{100},\frac{13}{100}]$ put
+\begin{equation}\label{loop}
+y_1=r_1-x_1,\quad y_2=r_2-x_1,\quad x_2=r_3-y_2,\quad y_3=r_1-x_2,\quad x_3=r_2-y_3 .
+\end{equation}
+Then $x_2=x_1+r_3-r_2$ and $x_3=x_1+r_3-r_1$, so $x_3+y_1=r_3$, and the loop closes. All six numbers are at least $\frac1{200}$, and $x_2\in[0.15,0.19]$, $x_3\in[0.20,0.24]$. Consider the signed point masses
+\[
++(x_1,y_1)\quad-(x_1,y_2)\quad+(x_2,y_2)\quad-(x_2,y_3)\quad+(x_3,y_3)\quad-(x_3,y_1),
+\]
+which lie on the lines $s+t=r_1,r_2,r_3,r_1,r_2,r_3$. Let $\eta$ be their integral over $\nu_1(dr_1)\,\nu_2(dr_2)\,\nu_3(dr_3)\,dx_1$ with $x_1\in J$. Both marginals of $\eta$ are $0$, because each $x_i$ and each $y_i$ occurs once with each sign. On the lines $s+t=r$, $r\in I_1$, there are two of the six terms. In both of them $s$ is $x_1$ plus a constant that depends on the $r_i$, so each term has a density of at most $m_2m_3$ with respect to $\nu_1(dr)\,ds$. The same holds for $I_2$ and $I_3$. Hence $|\eta|\le N\mu_{B_n}$ with $N=2\max(m_1m_2,m_1m_3,m_2m_3)$. Moreover $\eta\ne0$, since on the lines of $I_1$ the positive part has $s=x_1\in J$ and the negative part has $s=x_2\notin J$. So $\mu_{B_n}\pm\frac1N\eta$ are two different probability measures with uniform marginals, and their mean is $\mu_{B_n}$. Therefore $B_n$ is not extreme.
+\end{proof}
+
+This proves Theorem~\ref{thm:main}(c), because $C\in\Ca$. The loop also shows that $C$ itself is not extreme among all copulas, as stated in \cite{He}. We do not know a description of $\co(\Ea)$.
+
+\section{Programs, searches and status}\label{sec:status}
+
+\emph{Programs.} The script \file{check/run.sh} takes less than a minute. With exact fractions it tests Lemma~\ref{lem:grid} in both directions, the inequality $\Lambda_h\ge0$ on random ordinal sums with piecewise linear generators, the formulas in Corollary~\ref{cor:out}, and the numbers and the loop in Section~\ref{sec:extreme}. The two claims in Proposition~\ref{prop:in} are tested at rational points with exact arithmetic in $\mathbb Q(\sqrt2)$. Table~\ref{tab} is tested with floating-point numbers. Wrong statements are planted and have to be noticed. These are tests. The proofs do not use the computer.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, the web (extended searches), and local copies of public lists of recent proofs made with AI, for associative copulas, ordinal sums, convex hulls, extreme copulas and EFGM copulas, and for works that cite \cite{Se}. We found no other answer to Questions~2 and~3 and no source for Theorem~\ref{thm:hull} or Theorem~\ref{thm:ineq} in these places. This is not a claim that there is none. GitHub, Crossref and Google Scholar were not searched. The texts of \cite{Se,Ch,TU} were searched for the subjects of this paper; of \cite{He} we know only the abstract, through DataCite.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proofs, except for the ideas credited above, and wrote the text and the programs. One AI session wrote the notes behind this paper. Another AI session refereed them. It found them correct after small fixes, which are included here: the conditions at the ends in Lemma~\ref{lem:dense}, the use of $\varphi$ instead of $\psi$ in Step~1 of Theorem~\ref{thm:ineq}, and one unproved word in Step~3 of Section~\ref{sec:extreme}. It also improved the bound in Proposition~\ref{prop:in} from $-\frac18$ to $-\frac17$, found the limit of the method, and extended Table~\ref{tab} to whole families. When this text was written, every step was proved again. The inequality of Theorem~\ref{thm:ineq} for Archimedean copulas and $0<h<\frac12$, and the statement that for each $\theta<-\frac34$ there is an $\e>0$ such that $\E_\theta$ has at least the distance $\e$ from every finite mixture of Archimedean copulas, are also proved in Lean~4 with Mathlib (folder \file{lean/}), without \texttt{sorry} and with the three standard axioms only. Lemma~\ref{lem:dense}, which leads from there to all associative copulas, and the rest of the paper are not in Lean. A third AI session refereed the present text on 24 December 2026. It proved every step again and found no gap; its corrections of the wording are included. It did not referee the Lean proofs. Its own programs, written from this text, tested the inequality on $4000$ random associative copulas and the loop for $500$ random choices of the measures $\nu_1,\nu_2,\nu_3$ with exact fractions, and Table~\ref{tab} for single parameters with interval arithmetic. No human expert has checked the paper, and it is not peer reviewed.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{Ch} Yuxu Chen, \emph{Convex combinations of strict triangular norms}, \href{https://arxiv.org/abs/2611.26190}{arXiv:2611.26190}, 2026. Corollary 7.2.
+\bibitem{DS} R. Davis, B. Sagan, \emph{Pattern-avoiding polytopes}, \href{https://arxiv.org/abs/1609.01782}{arXiv:1609.01782}.
+\bibitem{He} Zixuan He, \emph{An exposed associative-hull point that splits among general copulas}, Zenodo, registered 10 December 2026, \href{https://doi.org/10.5281/zenodo.25025859}{doi:10.5281/zenodo.25025859}. Only the abstract was read.
+\bibitem{KMPb} E. P. Klement, R. Mesiar, E. Pap, \emph{Triangular norms}, Kluwer, Dordrecht, 2000.
+\bibitem{KMP} E. P. Klement, R. Mesiar, E. Pap, \emph{Uniform approximation of associative copulas by strict and non-strict copulas}, Illinois J. Math. \textbf{45} (2001), 1393--1400.
+\bibitem{MS} R. Mesiar, P. Sarkoci, \emph{Open problems posed at the tenth International Conference on Fuzzy Set Theory and Applications (FSTA 2010, Liptovsk\'y J\'an, Slovakia)}, Kybernetika \textbf{46} (2010), 585--599. Problems 2.5 and 2.6.
+\bibitem{Ne} R. B. Nelsen, \emph{An introduction to copulas}, 2nd ed., Springer, New York, 2006.
+\bibitem{Ph} R. R. Phelps, \emph{Lectures on Choquet's theorem}, 2nd ed., Lecture Notes in Math. 1757, Springer, Berlin, 2001.
+\bibitem{Se} A. \v{S}eliga, \emph{A Schur-concave shuffle of $M$ outside the closed convex hull of associative copulas}, Iranian J. Fuzzy Systems \textbf{23} (2026), no.~6, 223--238, \href{https://doi.org/10.22111/ijfs.2026.55340.9816}{doi:10.22111/ijfs.2026.55340.9816}.
+\bibitem{TU} W. Trutschnig, M. \'Ubeda-Flores, \emph{The closed convex hull of all associative copulas is a $Z$-set in the family of all bivariate Schur concave copulas, and related results}, \href{https://arxiv.org/abs/2610.33646}{arXiv:2610.33646}, 2026.
+\bibitem{Ub} M. \'Ubeda-Flores, \emph{Characterizing Schur-concave commutative copulas as the closure of associative ones}, \href{https://arxiv.org/abs/2605.02858}{arXiv:2605.02858}, 2026, withdrawn.
+\end{thebibliography}
+\end{document}

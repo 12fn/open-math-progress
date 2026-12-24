@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite A. Šeliga for the questions and Zixuan He for the copula and the main ideas behind the answer to Open Question 2."
+title: "Mixtures of associative copulas: ordinal sums of W, the EFGM family, and extreme copulas"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. It answers two open questions of A. Šeliga (2026) in the negative. Not every
+  member of the Eyraud-Farlie-Gumbel-Morgenstern family is a uniform limit of finite mixtures of associative copulas:
+  those with theta < -3/4 are not, those with theta >= -1/7 are, and the exact threshold is not known. And there is an
+  associative copula that is not a limit of mixtures of associative copulas that are extreme among all copulas. This
+  copula and the main ideas about it are due to Zixuan He. The paper also describes the closed convex hull of the ordinal
+  sums of W by a condition on the masses of squares, with a table for five classical families.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/associative-copula-mixtures"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/associative-copula-mixtures"
+license: Apache-2.0
+keywords:
+  - copula
+  - associative copula
+  - Archimedean copula
+  - ordinal sum
+  - convex hull
+  - EFGM copula
+references:
+  - type: article
+    authors:
+      - family-names: Šeliga
+        given-names: Adam
+    title: "A Schur-concave shuffle of M outside the closed convex hull of associative copulas"
+    journal: "Iranian Journal of Fuzzy Systems"
+    volume: 23
+    issue: 6
+    year: 2026
+    start: 223
+    end: 238
+    doi: 10.22111/ijfs.2026.55340.9816
+  - type: generic
+    authors:
+      - name: "Zixuan He"
+    title: "An exposed associative-hull point that splits among general copulas"
+    year: 2026
+    doi: 10.5281/zenodo.25025859

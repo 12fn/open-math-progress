@@ -67,6 +67,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [Herd immunity in a model with households: an epidemic needs more immune people than vaccination at random, and more still if people meet more at home](household-herd-immunity/) (**Lean**)
 - [How many steps from any state to any other? The lifted TASEP, a particle model on a ring](lifted-tasep-diameter/) (**Lean**)
 - [Which network spreads a product most slowly? Bounds for the Bass model with recovery](bass-sir-network-bounds/)
+- [Can every simple dependence between two quantities be mixed from associative ones? Two questions on copulas](associative-copula-mixtures/) (**partly Lean**)
 
 ## Analysis, polynomials and recurrences
 
