@@ -1,0 +1,8 @@
+1. the identities and derivatives in the proof are right (exact)
+2. a = 10, b = 1, v = 1/4: L_v = 6.371490, L_(1-v) = 2.204223,
+   L(L_v, L_(1-v)) = 3.925983, L(a,b) = 3.908650, difference 0.0173327
+3. L(a,b) < L(L_v, L_(1-v)), and equality for v = 0, 1/2, 1: 2256 cases
+   the two sharper chains are right in 1128 cases
+4. the formulas (1) for L_v and L_(1-v) are right (60 digits)
+5. for a close to b the relative gap is about w^2 (1-w^2) ln(a/b)^4 / 960, w = 1 - 2v
+ALL TESTS PASS
