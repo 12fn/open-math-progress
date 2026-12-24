@@ -1,0 +1,30 @@
+1. M empty, n odd: 2n perfect matchings; exactly one non-empty set covers every edge an even number of times;
+   it has all 2n members and an odd number of minus signs (orientation of the page and 4 random ones)
+   n = 3: 8 vertices, 12 edges, 6 perfect matchings, minus signs [3, 3, 5, 3, 3]
+   n = 5: 12 vertices, 20 edges, 10 perfect matchings, minus signs [5, 7, 3, 5, 7]
+   n = 7: 16 vertices, 28 edges, 14 perfect matchings, minus signs [7, 9, 7, 5, 5]
+   n = 9: 20 vertices, 36 edges, 18 perfect matchings, minus signs [9, 7, 11, 9, 7]
+   n = 11: 24 vertices, 44 edges, 22 perfect matchings, minus signs [11, 13, 9, 13, 11]
+   n = 13: 28 vertices, 52 edges, 26 perfect matchings, minus signs [13, 11, 9, 19, 17]
+2. smallest intractable set, going through ALL sets with property (a)
+   k = 2, |M| = 0: 12 vertices, 20 edges, 10 perfect matchings, smallest size 10, sets of this size 1
+   k = 2, |M| = 1: 12 vertices, 19 edges, 12 perfect matchings, smallest size 8, sets of this size 8
+   k = 2, |M| = 2: 12 vertices, 18 edges, 10 perfect matchings, smallest size 6, sets of this size 4
+   k = 3, |M| = 0: 16 vertices, 28 edges, 14 perfect matchings, smallest size 14, sets of this size 1
+   k = 3, |M| = 1: 16 vertices, 27 edges, 20 perfect matchings, smallest size 12, sets of this size 128
+   k = 3, |M| = 2: 16 vertices, 26 edges, 26 perfect matchings, smallest size 10, sets of this size 1024
+   k = 3, |M| = 2: 16 vertices, 26 edges, 24 perfect matchings, smallest size 10, sets of this size 1024
+   k = 3, |M| = 3: 16 vertices, 25 edges, 24 perfect matchings, smallest size 8, sets of this size 512
+   k = 4, |M| = 0: 20 vertices, 36 edges, 18 perfect matchings, smallest size 18, sets of this size 1
+   k = 4, |M| = 1: 20 vertices, 35 edges, 28 perfect matchings, smallest size 16, sets of this size 2048
+   k = 2, 3: the smallest intractable set of alternating circuits has N = 2k + 1 - |M| members
+3. every step of the proof for all M up to symmetry, k = 2, ..., 5: types, signs, parity, the set A, the N circuits
+   k = 2: 3 graphs, up to 12 perfect matchings, all steps correct
+   k = 3: 5 graphs, up to 26 perfect matchings, all steps correct
+   k = 4: 9 graphs, up to 56 perfect matchings, all steps correct
+   k = 5: 16 graphs, up to 128 perfect matchings, all steps correct
+4. the sets of six printed by Fischer and Little: intractable, and three pairs give three single circuits
+   K33: 6 vertices, 9 edges, Gamma1: 12 vertices, 18 edges, Gamma2: 12 vertices, 18 edges
+5. false statements must be recognised as false
+   6 planted errors are caught
+ALL TESTS PASS
