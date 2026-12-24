@@ -105,6 +105,6 @@ The short run
 * runs programs of both referees;
 * changes statements on purpose, for example "greedy is best for every $`m`$", and requires that the programs reject them.
 
-For the Lean proof run `FC=/path/to/project ./check.sh` in [lean/](lean/README.md) (Lean 4.33.1 with Mathlib, one to two minutes, up to 6 GB).
+For the Lean proof run `FC=/path/to/project ./check.sh` in [lean/](lean/README.md) (Lean 4.33.1 with Mathlib, one to two minutes, up to 8 GB).
 
 The runs of `verify.sh` support the proof. They do not replace it. What each program does is written at its top; ours are in [checks/](checks), those of the referees in [audit/](audit).

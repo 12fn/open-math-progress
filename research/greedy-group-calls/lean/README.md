@@ -54,6 +54,6 @@ The proof follows [proof.md](../proof.md), with other arguments in some places. 
 FC=/path/to/project ./check.sh
 ```
 
-`FC` is a Lean 4.33.1 project with a built Mathlib v4.33.1 (commit `0df444a360eaa60ab8c11dca51a86af692955474`). The check takes one to two minutes, needs up to 6 GB, and ends with `LEAN CHECK PASSED`.
+`FC` is a Lean 4.33.1 project with a built Mathlib v4.33.1 (commit `0df444a360eaa60ab8c11dca51a86af692955474`). The check takes one to two minutes, needs up to 8 GB, and ends with `LEAN CHECK PASSED`.
 
-The Lean proof was written by a Claude model (Anthropic). The supervising AI session compared the definitions with the conjecture as Williams states it. So did another AI session on our other machine, for the definitions behind `greedy_optimal`; it also compiled that part of the file, but did not read all of the proof. The theorems on the least number of calls were added later; the supervising session read their statements and `minCalls`, and compiled the file again. No human expert has checked it.
+The Lean proof was written by a Claude model (Anthropic). The supervising AI session compared the definitions with the conjecture as Williams states it. So did another AI session on our other machine, which also compiled the file and compared the statements in the tables with this page; it did not read the Lean proofs line by line. The theorems on the least number of calls (`not_canComplete` and the three rows after it) were added later; the supervising session read their statements and `minCalls`, and compiled the file again. No human expert has checked it.

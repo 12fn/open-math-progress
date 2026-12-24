@@ -1,6 +1,6 @@
 #!/bin/sh
 # usage: FC=/path/to/project ./check.sh
-# Compiles GreedyCalls.lean (one to two minutes, below 6 GB) and compares everything Lean prints with axioms.txt.
+# Compiles GreedyCalls.lean (one to two minutes, up to 8 GB) and compares everything Lean prints with axioms.txt.
 # So any error, any warning (also the one for sorry) and any axiom besides the three standard ones makes it fail.
 set -eu
 cd "$(dirname "$0")"
