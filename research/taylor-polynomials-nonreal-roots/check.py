@@ -118,7 +118,114 @@ print("2. float: even r = 2 to 10, 1500 random weights: no real root, some pair 
 assert right(diff(13, 6, 1, 10, 10)) == 2
 
 
-# 3. r = 3: the example of the paper, f = x^(3/2), a = 1, b = 36, pair (33 +- 15 sqrt(291) i)/43
+# 3. odd r >= 5
+# 3a. the identities of the proof. A polynomial identity that is right on a grid with more points
+# in every direction than its degree is right everywhere. All are multiplied by u v or u + v.
+def on_grid(test):
+    grid = [F(k) for k in range(1, 8)]
+    return all(test(u, v, p, q) for u in grid for v in grid for p in grid for q in grid)
+
+
+def B(r, u, v, p, q):
+    return F(r - 1, 4) * (p - q) ** 2 - F(r - 2, 3) * (u + v) * (p * p / v + q * q / u)
+
+
+def K(u, v, p, q):
+    return 2 * p * q + u / v * p * p + v / u * q * q
+
+
+def G(u, v, p, q):
+    return (1 + 2 * u / v) * p * p + (1 + 2 * v / u) * q * q + 2 * p * q + u * (u + v) * (p - q)
+
+
+def H(u, v, p, q):
+    return ((2 + 4 * u / v) * p * p + (2 + 4 * v / u) * q * q + 4 * p * q
+            - (v * v - u * u) * (p - q) - (u + v) ** 4 / 8)
+
+
+def upper(r, u, v):
+    return -(r - 1) * (F(r - 5, 12) * (u * u + v * v) + F(r + 1, 6) * u * v)
+
+
+assert on_grid(lambda u, v, p, q: B(5, u, v, p, q) == -K(u, v, p, q))
+assert on_grid(lambda u, v, p, q: G(u, v, p, q) == (q - p) ** 2 - u * (u + v) * (q - p) + 2 * K(u, v, p, q))
+assert on_grid(lambda u, v, p, q: H(u, v, p, q) == 2 * (p - q) ** 2 - (v * v - u * u) * (p - q)
+               - (u + v) ** 4 / 8 + 4 * K(u, v, p, q))
+grid = [F(k) for k in range(1, 12)]
+for u in grid:
+    for v in grid:
+        assert G(u, v, v * v, u * u) == v * (u + v) ** 3
+        assert H(u, v, v * v, u * u) == F(7, 8) * (u + v) ** 4
+        for r in (5, 7, 9):                      # without the factor r - 1 both sides are linear in r
+            assert (r - 1) * B(r, u, v, v * v, u * u) == upper(r, u, v) * (u + v) ** 2
+must_fail(lambda: on_grid(lambda u, v, p, q: B(7, u, v, p, q) == -K(u, v, p, q)))
+must_fail(lambda: G(F(2), F(3), F(9), F(4)) == 2 * (F(2) + 3) ** 3)
+
+
+# 3b. random measures: finitely many points t with weights w, exact fractions
+def shifted(ts, ws, r, at):
+    """Coefficients in y = x - at of the sum of w (x - t)^r"""
+    return [comb(r, j) * sum(w * (at - t) ** (r - j) for t, w in zip(ts, ws)) for j in range(r + 1)]
+
+
+def inside(ts, ws, r):
+    """Number of roots (the real one too) with real part strictly between the end points"""
+    a, b = min(ts), max(ts)
+    beyond = right(shifted(ts, ws, r, b))
+    before = right([c * (-1) ** j for j, c in enumerate(shifted(ts, ws, r, a))])
+    return None if None in (beyond, before) else r - beyond - before
+
+
+def measure(r):
+    """Random measure with real root 0: the last weight is chosen so that the sum of w t^r is 0"""
+    size = lambda: F(random.randint(1, 60), random.choice((1, 7, 60)))
+    ts = [size() for _ in range(random.randint(1, 3))] + [-size() for _ in range(random.randint(1, 3))]
+    ws = [F(random.randint(1, 99), 10 ** random.randint(0, 5)) for _ in ts]
+    ws[-1] = F(1)
+    rest = sum(w * t ** r for t, w in zip(ts[:-1], ws[:-1]))
+    if rest <= 0:
+        return measure(r)
+    ws[-1] = -rest / ts[-1] ** r
+    return ts, ws
+
+
+def steps(ts, ws, r, sign=1):
+    """Steps 2 and 3 of the proof. Both power sums are computed from the coefficients."""
+    co = shifted(ts, ws, r, 0)
+    s1 = -co[2] / co[1]
+    s2 = s1 * s1 - 2 * co[3] / co[1]
+    R = [sum(w * t ** (r - k) for t, w in zip(ts, ws) if t > 0) for k in range(4)]
+    L = [sum(w * (-t) ** (r - k) for t, w in zip(ts, ws) if t < 0) for k in range(4)]
+    assert co[0] == 0 and R[0] == L[0] > 0
+    one, v, p, R3 = [x / R[0] for x in R]
+    one, u, q, L3 = [x / L[0] for x in L]
+    assert u >= 1 / -min(ts) and v >= 1 / max(ts)
+    assert p >= v * v and q >= u * u and R3 >= p * p / v and L3 >= q * q / u
+    assert s1 == sign * F(r - 1, 2) * (p - q) / (u + v)
+    assert s2 == s1 * s1 - F((r - 1) * (r - 2), 3) * (R3 + L3) / (u + v)
+    assert s2 <= (r - 1) * B(r, u, v, p, q) / (u + v) ** 2 <= upper(r, u, v)
+    if r == 5:
+        assert G(u, v, p, q) > 0 and G(v, u, q, p) > 0 and H(u, v, p, q) > 0
+    return True
+
+
+tested = 0
+for r, many in ((5, 500), (7, 400), (9, 250), (11, 150), (13, 80), (15, 50)):
+    for _ in range(many):
+        ts, ws = measure(r)
+        assert steps(ts, ws, r)
+        k = inside(ts, ws, r)
+        assert k is None or k >= 3 and k % 2 == 1
+        tested += k is not None
+assert steps([F(1), F(2), F(-1)], [F(1), F(1), F(33)], 5)
+must_fail(lambda: steps([F(1), F(2), F(-1)], [F(1), F(1), F(33)], 5, sign=-1))
+must_fail(lambda: all(steps(*measure(3), 3) for _ in range(50)))
+must_fail(lambda: all(inside(*measure(3), 3) in (None, 3) for _ in range(200)))
+print(f"3. odd r = 5 to 15, exact: the identities, and {tested} random measures: a pair inside each time;")
+print("   for r = 3 the same tests fail, as they should")
+
+
+# 4. r = 3: the example of the paper, f = x^(3/2), a = 1, b = 36, pair (33 +- 15 sqrt(291) i)/43
 def binom(p, k):
     out = F(1)
     for i in range(k):
@@ -126,22 +233,24 @@ def binom(p, k):
     return out
 
 
-def half(c, r=3):                                                 # c = square of an integer
+def half(c, at=0, r=3):                                           # c = square of an integer
     s = math.isqrt(c)
     out = [F(0)] * (r + 1)
     for k in range(r + 1):
         for j in range(k + 1):
-            out[j] += binom(F(3, 2), k) * F(s) ** (3 - 2 * k) * comb(k, j) * F(-c) ** (k - j)
+            out[j] += binom(F(3, 2), k) * F(s) ** (3 - 2 * k) * comb(k, j) * F(at - c) ** (k - j)
     return out
 
 
 d = [p - q for p, q in zip(half(36), half(1))]
 m, s = F(33 ** 2 + 225 * 291, 43 ** 2), F(66, 43)                 # y^2 - s y + m
 assert d == [x * d[3] for x in (-6 * m, m + 6 * s, -6 - s, 1)] and F(33, 43) < 1
-print("3. r = 3, f = x^(3/2), a = 1, b = 36: roots 6 and (33 +- 15 sqrt(291) i)/43, real part < 1")
+assert [F(16 * 216, 5) * x for x in d] == [-9288, 1944, -324, 43]  # (x - 6)(43x^2 - 66x + 1548)
+assert right([(-1) ** j * (p - q) for j, (p, q) in enumerate(zip(half(36, 1), half(1, 1)))]) == 2
+print("4. r = 3, f = x^(3/2), a = 1, b = 36: roots 6 and (33 +- 15 sqrt(291) i)/43, real part < 1")
 
 
-# 4. r = 2, 3, 4 and powers: moments and Hurwitz's criterion at both ends
+# 5. r = 2, 3, 4 and powers: moments and Hurwitz's criterion at both ends
 def ends(n, r, a, b):
     """D in y = x - b, and D in y = a - x with positive leading coefficient"""
     left = [c * (-1) ** (j + r) for j, c in enumerate(diff(n, r, a, b, a))]
@@ -166,10 +275,10 @@ for n in range(3, 41):
                     assert 0 < rhs <= F(60, 72) * lhs
                     worst = max(worst, rhs / lhs)
 must_fail(lambda: all(right(co) == 0 for co in ends(12, 7, 1, 10)))
-print(f"4. f = x^n, n = 3 to 40, r = 2, 3, 4: all {cases} tests right;",
+print(f"5. f = x^n, n = 3 to 40, r = 2, 3, 4: all {cases} tests right;",
       f"largest ratio for r = 4: {float(worst):.3f} < 60/72")
 
-# 5. every r >= 5: Newton's inequality fails for the odd part of the truncated binomial series
+# 6. every r >= 5: Newton's inequality fails for the odd part of the truncated binomial series
 
 
 def newton_fails(n, m):
@@ -187,10 +296,10 @@ must_fail(lambda: newton_fails(15, 3))
 for r in range(5, 21):
     n = r + 9 if r >= 7 else 25
     assert right(diff(n, r, 1, 1000, 1000)) > 0
-print("5. Newton's inequality fails for n >= r + 9 (r = 7 to 59) and n >= 25 (r = 5, 6);")
+print("6. Newton's inequality fails for n >= r + 9 (r = 7 to 59) and n >= 25 (r = 5, 6);")
 print("   Routh's rule finds roots with real part > b for r = 5 to 20, n of this kind, b/a = 1000")
 
-# 6. the explicit example, twice
+# 7. the explicit example, twice
 co = diff(12, 7, 1, 10, 10)
 assert co[7] == 792 * (10 ** 5 - 1) == 79199208
 assert right(co) == 2 and right(diff(12, 7, 1, 10, F(1019, 100))) == 2
@@ -208,14 +317,14 @@ def size2(co, u, v):
 
 assert size2(co, u, v) < (co[7] * u ** 7) ** 2
 must_fail(lambda: size2(co, u, F(58804, 10000)) < (co[7] * u ** 7) ** 2)
-print("6. n = 12, r = 7, a = 1, b = 10: two roots with real part between 10.19 and 10.20;")
+print("7. n = 12, r = 7, a = 1, b = 10: two roots with real part between 10.19 and 10.20;")
 print("   the value at one point is too small: ratio",
       round(math.sqrt(size2(co, u, v) / (co[7] * u ** 7) ** 2), 3))
 print("   roots, float:", ", ".join(f"{10 + w.real:.4f}" + (f" +- {w.imag:.4f}i" if w.imag > 1e-6 else "")
                                   for w in roots(co) if w.imag > -1e-6))
 
-# 7. small examples, and a search
-print("7. examples with a = 1, float:")
+# 8. small examples, and a search
+print("8. examples with a = 1, float:")
 for r, n, b in ((5, 24, 20), (6, 13, 10), (6, 15, 2), (7, 12, 10), (8, 12, 10), (9, 12, 20), (10, 14, 10)):
     co = diff(n, r, 1, b, b)
     assert right(co) == 2

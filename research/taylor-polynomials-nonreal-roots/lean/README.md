@@ -1,6 +1,6 @@
 # The Lean proof
 
-[TaylorNonreal.lean](TaylorNonreal.lean) proves the results of the [page](../README.md) in Lean 4 with Mathlib. The proof follows [PROOF.md](../PROOF.md).
+[TaylorNonreal.lean](TaylorNonreal.lean) proves the results of the [page](../README.md) in Lean 4 with Mathlib, except Conjecture 1 for odd r ≥ 5. The proof follows [PROOF.md](../PROOF.md).
 
 No `sorry`, no `native_decide`. Axioms: `propext`, `Classical.choice`, `Quot.sound`.
 
@@ -22,6 +22,7 @@ No `sorry`, no `native_decide`. Axioms: `propext`, `Classical.choice`, `Quot.sou
 
 ## Not in the file
 
+* Conjecture 1 for odd r ≥ 5 (section 2.2 of [PROOF.md](../PROOF.md)).
 * The examples other than n = 12, r = 7, and the decimals.
 * The scaling remark (b = 1 is enough), and the remark on the exponential series.
 * The examples from the paper (x^(3/2) and 1/x).

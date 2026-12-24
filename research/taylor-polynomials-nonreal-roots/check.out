@@ -1,14 +1,16 @@
 0. Routh's rule agrees with 200 products of linear factors
 1. f = x^3, r = 2, a = 1, b = 4: 9x^2 - 45x + 63; the integral formula is right
 2. float: even r = 2 to 10, 1500 random weights: no real root, some pair inside
-3. r = 3, f = x^(3/2), a = 1, b = 36: roots 6 and (33 +- 15 sqrt(291) i)/43, real part < 1
-4. f = x^n, n = 3 to 40, r = 2, 3, 4: all 1332 tests right; largest ratio for r = 4: 0.791 < 60/72
-5. Newton's inequality fails for n >= r + 9 (r = 7 to 59) and n >= 25 (r = 5, 6);
+3. odd r = 5 to 15, exact: the identities, and 1430 random measures: a pair inside each time;
+   for r = 3 the same tests fail, as they should
+4. r = 3, f = x^(3/2), a = 1, b = 36: roots 6 and (33 +- 15 sqrt(291) i)/43, real part < 1
+5. f = x^n, n = 3 to 40, r = 2, 3, 4: all 1332 tests right; largest ratio for r = 4: 0.791 < 60/72
+6. Newton's inequality fails for n >= r + 9 (r = 7 to 59) and n >= 25 (r = 5, 6);
    Routh's rule finds roots with real part > b for r = 5 to 20, n of this kind, b/a = 1000
-6. n = 12, r = 7, a = 1, b = 10: two roots with real part between 10.19 and 10.20;
+7. n = 12, r = 7, a = 1, b = 10: two roots with real part between 10.19 and 10.20;
    the value at one point is too small: ratio 0.134
    roots, float: 7.1685, 7.3465 +- 1.4486i, 8.0393 +- 3.1920i, 10.1968 +- 5.8804i
-7. examples with a = 1, float:
+8. examples with a = 1, float:
    r =  5, n = 24, b = 20: 20.0057 +- 2.9417 i
    r =  6, n = 13, b = 10: 10.0490 +- 4.0028 i
    r =  6, n = 15, b =  2: 2.0049 +- 0.6455 i
