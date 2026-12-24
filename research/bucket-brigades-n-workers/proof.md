@@ -352,7 +352,7 @@ Since $`1=\sum c_i+r_1(1-m)`$, this gives
 c_{n-1}(1-\cos\omega)\le r_1\bigl(|1-mz|-(1-m)\bigr)=\frac{2r_1m(1-\cos\omega)}{|1-mz|+1-m}\le\frac{r_1d}{r_2}\,(1-\cos\omega),
 ```
 
-because $`|1-mz|^2-(1-m)^2=2m(1-\cos\omega)`$, $`|1-mz|\ge1-m`$ and $`1-m=r_2/r_1`$. As $`g>0`$, $`\cos\omega=1`$ and $`z=1`$; but $`p(1)>0`$. So $`p`$ has no root on the circle. Lower $`v_1`$ continuously to $`v_2`$: $`v_1(v_1-v_2)`$ goes down, the condition stays true, no root crosses the circle, and at $`v_1=v_2`$ all roots are inside by the first case and Lemma 2.
+because $`|1-mz|^2-(1-m)^2=2m(1-\cos\omega)`$, $`|1-mz|\ge1-m`$ and $`1-m=r_2/r_1`$. As $`g>0`$, $`\cos\omega=1`$ and $`z=1`$; but $`p(1)>0`$. So $`p`$ has no root on the circle. Lower $`v_1`$ continuously to $`v_2`$: $`v_1(v_1-v_2)`$ goes down, the condition stays true, no root crosses the circle, and at $`v_1=v_2`$ all roots are inside by the first case. (There nobody is ever blocked, so the map is one affine map on all starts, and convergence from every start puts all its eigenvalues inside the circle.)
 
 *Set-up.* For $`i\ge2`$, $`x_i+r_iT\le x_{i+1}+r_{i+1}T`$, so only worker 1 can be blocked. Let $`s_k\ge0`$ be the loss of worker 1 on item $`k`$ and $`w_k=y_2-y_1\ge0`$ at the end of item $`k`$. Then $`s_kw_k=0`$. For $`k\ge1`$, $`x_2(k)=r_1T_{k-1}-s_{k-1}`$, so
 
