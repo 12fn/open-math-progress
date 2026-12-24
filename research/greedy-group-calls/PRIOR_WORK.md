@@ -47,4 +47,4 @@ We read only the abstracts, and the formula as the thesis of Williams quotes it.
 * **Also not opened:** Lebensold, Kleitman and Shearer, Baker and Shostak, Chang and Tsay, Seress, and the full text of He.
 * **Searched:** DataCite, Crossref, works that cite the source in Semantic Scholar and in OpenAlex (two there on 24 December 2026, both named above), Europe PMC, arXiv, the journal page, the Cambridge repository and MathWorld.
 * **Not searched:** Zenodo itself, the publishers' own sites, MathOverflow and Mathematics Stack Exchange, OEIS and Hugging Face.
-* **GitHub:** not searched yet, apart from the README of the DeepMind collection named above.
+* **GitHub:** one search of issues and pull requests on 24 December 2026, by the arXiv number of the source (2506.17804): none. A code search timed out. We also read the README of the DeepMind collection named above.

@@ -45,7 +45,7 @@ The model is a two-patch version of the consumer-resource model of E. Pachepsky,
 * Works citing the paper: OpenAlex lists six (24 December 2026), none on this question by title or abstract. Of four of them we read only the start of the abstract, and of one only the title.
 * About 45 topic searches in Crossref and Europe PMC, about 30 in the titles and abstracts of DataCite, one request to Semantic Scholar, and OpenCitations.
 * Several public lists of recently solved problems.
-* **GitHub:** not searched yet.
+* **GitHub:** one code search on 24 December 2026, by the arXiv number of the source (2507.02157): 16 files, the first eight looked at by name. They are paper listings and unrelated data. No search by topic.
 
 ## Not opened and not searched
 

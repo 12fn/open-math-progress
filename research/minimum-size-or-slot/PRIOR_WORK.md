@@ -54,4 +54,4 @@ We have not read the full texts of the papers from 1991 to 1997, and we would be
 * **Citing works:** OpenAlex lists four works that cite Opmeer (24 December 2026). Two are the papers on threshold harvesting discussed above. The other two are a software paper on optimal control and a paper on invasive predators, which we know by title only.
 * **Not searched:** zbMATH, MathOverflow, and the open web by a general search engine. Citing papers from Semantic Scholar could not be obtained.
 * **DataCite, 24 December 2026:** a search in titles and abstracts of records since June 2025, by the name of Opmeer and by subject words, found no other work on this question.
-* **GitHub:** not searched yet.
+* **GitHub:** one code search on 24 December 2026, by the DOI of the source (pone.0333087): 6 files, all citing the paper in the documentation of a numerical package. No search by topic.

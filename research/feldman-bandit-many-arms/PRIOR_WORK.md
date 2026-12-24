@@ -36,4 +36,4 @@ The conjecture is in M. Nouiehed and S. M. Ross, *A conjecture on the Feldman ba
 * **Also not opened:** Feldman; Blackwell; Denardo, Park and Rothblum on risk-sensitive bandits (2007); Castanon, *Optimal search strategies in dynamic hypothesis testing* (1995); Assaf and Zamir (1987); Benzing, Kalin and Theodorescu on the Bernoulli three-armed bandit (1986); Ginebra and Clayton (1997).
 * **Searched:** Crossref, DataCite, OpenCitations, Europe PMC, and works citing the two papers on the conjecture. OpenCitations lists one work that cites Nouiehed and Ross (the paper of Chen, Lin and Zhang) and none that cites the latter.
 * **Not searched:** Semantic Scholar, OpenAlex, zbMATH, SSRN, Google Scholar, Project Euclid and the publishers' own sites, MathOverflow and Mathematics Stack Exchange, and most works that cite Rodman, Keener, Castanon or Ahmad and others.
-* **GitHub:** not searched yet.
+* **GitHub:** one code search on 24 December 2026, by the DOI of the source (jpr.2018.19): no file. No search by topic.

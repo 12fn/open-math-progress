@@ -54,4 +54,4 @@ DataCite, Crossref and Europe PMC by title, topic and author; the works that cit
 * **Not read:** the abstract of Borkar and Das ([doi:10.1007/s11721-008-0024-2](https://doi.org/10.1007/s11721-008-0024-2)), which we know by title only. It is about ant algorithms and may be close. The same holds for Makowski ([doi:10.1007/978-3-540-87527-7_15](https://doi.org/10.1007/978-3-540-87527-7_15)).
 * **Not found or not opened:** the doctoral theses of Garg and Shiragur, and the web pages of Garg, Shiragur and Charikar.
 * **Not searched:** MathOverflow, DBLP, the arXiv listings, isitsolved.com, mathdb.com, and papers on Hugging Face. The large literatures on routing games and on urn models were searched only through the services above.
-* **GitHub:** not searched yet.
+* **GitHub:** one code search on 24 December 2026, by the arXiv number of the source (2011.14722): 65 files, the first eight looked at by name. They are paper listings and unrelated data. No search by topic.
