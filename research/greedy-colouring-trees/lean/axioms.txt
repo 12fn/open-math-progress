@@ -1,0 +1,5 @@
+'GreedyTrees.exists_tree_lt_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyTrees.total_spider_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyTrees.total_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyTrees.D_five' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreedyTrees.D_step' depends on axioms: [propext, Classical.choice, Quot.sound]

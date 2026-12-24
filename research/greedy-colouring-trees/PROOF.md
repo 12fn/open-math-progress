@@ -1,6 +1,6 @@
 # The first two colour classes of a random greedy colouring: the proof
 
-This page belongs to [README.md](README.md), which has the question, the references and the status. An AI session that did not write the proof has refereed it. No human expert has read it. Section 1 has the statement, Section 2 the recursion for any tree, Section 3 the path, Section 4 the spider with legs 1, 2, n − 4, Section 5 the sign for all n, and Section 6 remarks. The program [check.py](check.py) tests every formula with exact fractions.
+This page belongs to [README.md](README.md), which has the question, the references and the status. An AI session that did not write the proof has refereed it. No human expert has read it. A proof of the theorem in Lean 4 is in [lean/](lean/). Section 1 has the statement, Section 2 the recursion for any tree, Section 3 the path, Section 4 the spider with legs 1, 2, n − 4, Section 5 the sign for all n, and Section 6 remarks. The program [check.py](check.py) tests every formula with exact fractions.
 
 ## 1. The statement
 
