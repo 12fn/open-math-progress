@@ -41,4 +41,6 @@ T. Wallner, D. Krupke, A. Schmidt and S. P. Fekete, *Pass the Bucket: Efficient,
 * D. Hirotani, Myreshka, K. Morikawa and K. Takahashi, *Analysis and design of self-balancing production line* (2006), [doi:10.1016/j.cie.2005.06.008](https://doi.org/10.1016/j.cie.2005.06.008). Title only.
 * A 1995 working paper by Bartholdi, Bunimovich and Eisenstein on two and three workers, cited in the 1996 paper. We did not find it. It may contain the algebra that the 1999 paper leaves out.
 
-**Not searched:** GitHub; all works that cite the 1996 and 1999 papers (most were judged by title only, the older ones partly not listed); works that cite the 2026 paper, except by its identifier in DataCite. If you know an earlier proof of any of this, please tell us and we will correct the page.
+**GitHub:** code search on 24 December 2026 for "2604.17127" (the 2026 paper) only, judged by file names: ten files, of which we saw the first eight, two arXiv feed lists and six unrelated data files. We did not search by topic.
+
+**Not searched:** all works that cite the 1996 and 1999 papers (most were judged by title only, the older ones partly not listed); works that cite the 2026 paper, except by its identifier in DataCite. If you know an earlier proof of any of this, please tell us and we will correct the page.

@@ -62,7 +62,18 @@ step "Theorem E, two stations, equal workloads (tests; the proofs are on paper)"
 run check_averaged_model.py
 run check_two_centres.py
 run check_sections_7_8.py
-if [ "$MODE" = full ]; then [ "$RAN" -eq 23 ] || fail "$RAN programs ran, not 23"; else [ "$RAN" -eq 22 ] || fail "$RAN programs ran, not 22"; fi
+step "Theorem H, at least half: the finite computations of the proof (2 to 39 servers in exact fractions, and twice)"
+run check_half_pairs_exact.py
+run check_half_pairs_float.py
+run check_half_constants.py
+step "Theorem H: tests of the steps, also on networks where the rule is not optimal"
+run check_half_sections.py
+run check_half_end_to_end.py
+run check_half_failing_networks.py
+step "Theorem I, open against closed, and three rules side by side (tests; the proofs are on paper)"
+run check_open_comparison.py
+run check_three_rules.py
+if [ "$MODE" = full ]; then [ "$RAN" -eq 31 ] || fail "$RAN programs ran, not 31"; else [ "$RAN" -eq 30 ] || fail "$RAN programs ran, not 30"; fi
 
 step "The long fractions in README.md and proof.md are those of the programs"
 grep -ohE '[0-9]{5,}/[0-9]{5,}' README.md proof.md | sort -u > "$T/fractions.txt"
@@ -95,7 +106,13 @@ rejects "printed profits" checks/check_charging_price.py 's/429954332/429954333/
 rejects '"0.7102"' checks/check_three_station_loss.py 's/"0.7102"/"0.7202"/;s/"the loss"/"the loss, not \\"0.7102\\""/' check_three_station_loss.py "a loss of 0.72 % with three stations"
 rejects "strict" checks/check_sections_7_8.py 's/if a > 1 and b > 1 and min(a, b) <= N:/if a > 1 and b > 1:/' check_sections_7_8.py "strict concavity without the condition on N"
 rejects "picture.svg is not the drawing" picture.svg 's/>(1,2,3)</>(1,3,2)</;s/(1,2,3)/(1,3,2)/' draw_picture.py "another allocation in the picture"
-[ "$N" -eq 11 ] || fail "not all alterations were tried"
+rejects "one server: the ratio r_s rises" checks/check_half_sections.py 's/^K = Q(2)$/K = Q(19, 10)/' check_half_sections.py "the Pair Lemma for one server with 1/1.9 in place of 1/2"
+rejects "the root y_a" checks/check_half_pairs_exact.py 's/return mean < 2 \* mass \* y/return 10 * mean < 21 * mass * y/' check_half_pairs_exact.py "a wrong root y_a (of L = 2.1 y) in the exact computation"
+rejects "coupling table: a wrong rate" checks/check_half_sections.py 's/(1, 0, 1): \[("XZ", d1)\]/(1, 0, 1): [("X", d1)]/' check_half_sections.py "a wrong entry in the coupling table of Lemma 4"
+rejects "the factor, for 101 stations" checks/check_half_failing_networks.py 's/^FACTOR = Q(1, 2)/FACTOR = Q(96, 100)/' check_half_failing_networks.py "a guarantee of 0.96 in place of 1/2"
+rejects "the exchange step" checks/check_half_failing_networks.py 's/LIGHT = Q(1, 2)/LIGHT = Q(1)/' check_half_failing_networks.py "the exchange step with rho_j T < b in place of b/2"
+rejects "TH_N <= (N/y*_N) lam_N" checks/check_open_comparison.py 's/^SLACK = Q(1) /SLACK = Q(99, 100) /' check_open_comparison.py "the upper bound of Theorem I, lowered by one percent"
+[ "$N" -eq 17 ] || fail "not all alterations were tried"
 echo "$N alterations rejected"
 
 step "Every program refuses python -O, which would switch the checks off, and refuses unknown arguments"
@@ -108,7 +125,7 @@ for f in checks/*.py; do
   P=$((P+1))
 done
 if "$T/direct" nonsense > "$T/o.txt" 2>&1; then fail "the C++ program accepts an unknown argument"; fi
-[ "$P" -eq 23 ] || fail "$P programs in checks/, not 23"
+[ "$P" -eq 31 ] || fail "$P programs in checks/, not 31"
 echo "$P programs and the C++ program: yes"
 
 echo
