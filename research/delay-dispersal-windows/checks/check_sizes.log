@@ -1,0 +1,31 @@
+1  two patches, m=(10,0.01), c=(50,0.1), d=0.3
+     lambda = 1 at t = 0.26992, 5.0214, 311.32
+     extremes of ln(lambda) : 0.568, -0.291, 1.05 | at the listed delays : 0.52, -0.194, 0.935, -15.1
+2  two patches, m=(5,1), c=(0,6.475), d=0.6458
+     lambda = 1 at t = 0.17045, 0.48431, 0.86336
+     extremes of ln(lambda) : 0.00627, -0.00624, 0.0078 | at the listed delays : 0.00627, -0.00624, 0.00779, -3.35
+3  two patches, m=(5,1), c=3.0916 in both, d=0.38784
+     lambda = 1 at t = 0.10919, 0.31961, 0.52705
+     extremes of ln(lambda) : 0.00163, -0.00172, 0.00162 | at the listed delays : 0.00163, -0.00172, 0.00162, -3.52
+4  two patches, m=(2,1), c=1.50128 in both, d=0.105776
+     lambda = 1 at t = 0.031788, 0.077941, 0.11663
+     extremes of ln(lambda) : 7.09e-6, -7.01e-6, 8.51e-6 | at the listed delays : 7.09e-6, -7.01e-6, 8.51e-6, -3.81
+5  two patches, m=(1.5,1), c=1.25012667 in both, d=0.039275
+     lambda = 1 at t = 0.012737, 0.031462, 0.045146
+     extremes of ln(lambda) : 2.85e-7, -2.99e-7, 3.06e-7 | at the listed delays : 2.85e-7, -2.99e-7, 3.06e-7, -3.9
+6  three patches, equal m, island d=0.014836
+     lambda = 1 at t = 0.01103, 0.027479, 0.039142
+     extremes of ln(lambda) : 4.08e-7, -4.6e-7, 4.61e-7 | at the listed delays : 4.08e-7, -4.6e-7, 4.61e-7, -3.12
+7  ten patches, equal m, island d=0.1341
+     lambda = 1 at t = 0.09259, 0.20886, 0.31472
+     extremes of ln(lambda) : 0.000244, -0.000241, 0.000326 | at the listed delays : 0.000244, -0.000241, 0.000326, -2.9
+8  two patches, equal m, S not symmetric, pool (1/3,2/3), d=0.014836
+     lambda = 1 at t = 0.01103, 0.027479, 0.039142
+     extremes of ln(lambda) : 4.08e-7, -4.6e-7, 4.61e-7 | at the listed delays : 4.08e-7, -4.6e-7, 4.61e-7, -3.12
+9  four patches, equal m, symmetric S
+     lambda = 1 at t = 7.5922e-5, 0.00023687, 0.0049189, 0.074506, 0.081186
+     extremes of ln(lambda) : 7.12e-10, -6.89e-10, 1.57e-7, -6.17e-5, 1.03e-6 | at the listed delays : 7.12e-10, -6.89e-10, 1.57e-7, -6.17e-5, 1.03e-6, -3.06
+x  two patches, m=(10,1), c=6.9216 in both, d=0.64707 (the example of simulate.py)
+     lambda = 1 at t = 0.17606, 0.54278, 1.156
+     extremes of ln(lambda) : 0.0373, -0.0373, 0.0393 | at the listed delays : 0.0373, -0.0373, 0.0393, -0.519
+ALL SIZES AGREE WITH README.md

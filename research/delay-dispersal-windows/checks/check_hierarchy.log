@@ -1,0 +1,7 @@
+n 3 a 0.4999999333 peaks ['0.49994501', '0.4999791'] troughs ['0.45635605']
+   real model signs at increasing t: ++-+-
+n 4 a 0.4999999583 peaks ['0.49994501', '0.49977886', '0.49998954'] troughs ['0.45635595', '0.47775575']
+   real model signs at increasing t: ++-+-+-
+n 5 a 0.4999999783 peaks ['0.49994501', '0.49977886', '0.49978922', '0.49999373'] troughs ['0.45635595', '0.47775565', '0.4866619']
+   real model signs at increasing t: ++-+-+-+-
+ALL OK

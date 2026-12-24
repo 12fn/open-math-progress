@@ -1,0 +1,28 @@
+1  two patches, m=(10,0.01), c=(50,0.1), d=0.3
+     t        = 0.05, 2, 50, 2000
+     lambda-1 = 0.682, -0.177, 1.55, -1  signs +-+-  ranges of survival: at least 2
+2  two patches, m=(5,1), c=(0,6.475), d=0.6458
+     t        = 0.063, 0.315, 0.69, 6
+     lambda-1 = 0.00629, -0.00622, 0.00783, -0.965  signs +-+-  ranges of survival: at least 2
+3  two patches, m=(5,1), c=3.0916 in both, d=0.38784
+     t        = 0.042, 0.204, 0.435, 6
+     lambda-1 = 0.00163, -0.00171, 0.00162, -0.97  signs +-+-  ranges of survival: at least 2
+4  two patches, m=(2,1), c=1.50128 in both, d=0.105776
+     t        = 0.0126, 0.0547, 0.101, 6
+     lambda-1 = 7.09e-06, -7.01e-06, 8.51e-06, -0.978  signs +-+-  ranges of survival: at least 2
+5  two patches, m=(1.5,1), c=1.25012667 in both, d=0.039275
+     t        = 0.005, 0.022, 0.0396, 6
+     lambda-1 = 2.85e-07, -2.99e-07, 3.06e-07, -0.98  signs +-+-  ranges of survival: at least 2
+6  three patches, equal m, island d=0.014836
+     t        = 0.0045, 0.0193, 0.0344, 5
+     lambda-1 = 4.08e-07, -4.6e-07, 4.61e-07, -0.956  signs +-+-  ranges of survival: at least 2
+7  ten patches, equal m, island d=0.1341
+     t        = 0.0386, 0.1516, 0.2713, 5
+     lambda-1 = 0.000244, -0.000241, 0.000326, -0.945  signs +-+-  ranges of survival: at least 2
+8  two patches, equal m, S not symmetric, pool (1/3,2/3), d=0.014836
+     t        = 0.0045, 0.0193, 0.0344, 5
+     lambda-1 = 4.08e-07, -4.6e-07, 4.61e-07, -0.956  signs +-+-  ranges of survival: at least 2
+9  four patches, equal m, symmetric S
+     t        = 0.000038, 0.000116, 0.00327, 0.0362, 0.0777, 5
+     lambda-1 = 7.12e-10, -6.89e-10, 1.57e-07, -6.17e-05, 1.03e-06, -0.953  signs +-+-+-  ranges of survival: at least 3
+ALL NINE EXAMPLES CERTIFIED (second program)

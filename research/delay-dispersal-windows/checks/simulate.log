@@ -1,0 +1,11 @@
+ratio 10, c equal m [10.  1.] c [6.9216 6.9216]
+  tau=0.06437 measured log growth per period 0.037348, log lambda 0.037348; from total density 1e-3, after 1071 periods: 3.159e+00
+  tau=0.3325 measured log growth per period -0.037344, log lambda -0.037344; from total density 1e-3, after 1071 periods: 3.500e-21
+  tau=0.8394 measured log growth per period 0.039262, log lambda 0.039262; from total density 1e-3, after 1018 periods: 1.980e+00
+  tau=2.31 measured log growth per period -0.518980, log lambda -0.518980; from total density 1e-3, after 200 periods: 1.088e-48
+ratio 1000 m [10.    0.01] c [50.   0.1]
+  tau=0.05 measured log growth per period 0.520015, log lambda 0.520015; from total density 1e-3, after 200 periods: 7.270e+01
+  tau=2 measured log growth per period -0.194353, log lambda -0.194353; from total density 1e-3, after 205 periods: 3.493e-21
+  tau=50 measured log growth per period 0.935085, log lambda 0.935085; from total density 1e-3, after 200 periods: 4.954e+01
+  tau=2000 measured log growth per period -15.053370, log lambda -15.053370
+ALL OK

@@ -1,0 +1,11 @@
+d=0.3, m=(10,0.01), c=(50,0.1)
+  t = 0.05  ln(lambda) = 0.520015     formula (19) = 0.457828
+  t = 2     ln(lambda) = -0.194353    formula (19) = -4.50184
+  t = 50    ln(lambda) = 0.935085     formula (19) = -146.748
+  t = 2000  ln(lambda) = -15.0534     formula (19) = -6006.83
+six two-patch examples with symmetric S: ln(lambda) changes sign 3 times, formula (19) once
+d=0.015, m=(20,1), c=(22.3,1.35), t = 0.006, 0.025, 0.12, 6: both numbers have the signs +-+- (interval arithmetic)
+  ln(lambda), formula (19): [('0.00392', '0.00392'), ('-0.00365', '-0.00397'), ('0.0151', '0.0053'), ('-3.81', '-5.46')]
+3000 broad cases, {(sign changes of ln(lambda), of formula (19)): count} = {(1, 1): 2951, (3, 1): 49}
+3000 aimed cases, {(sign changes of ln(lambda), of formula (19)): count} = {(1, 1): 1486, (3, 1): 1451, (3, 3): 63}
+ALL OK

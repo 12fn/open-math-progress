@@ -1,0 +1,33 @@
+ok Lemma 1, derivation of (1.1)
+ok Q-flow
+ok sign of V' is B
+ok B'/r on B=0; quotient -2*rho**2 + 3*s*y - 3*y**2
+ok C factors
+ok R factors
+ok entry into V>0
+ok (0.2)
+ok phi flow
+ok T3 linear
+ok T3 quadratic
+ok T3 cubic
+ok u+l=kappa s, ul=-s^2 (p=1/(1+N^2))
+ok Y(u)
+ok interpolation
+ok (3.1)
+ok eta form
+ok h
+ok Pade form
+ok K/W expansion
+ok coefficients
+ok pair linear
+ok pair quadratic
+ok pair cubic
+ok discriminant 9b^2-32ac
+ok squared skewness of a 0-1 variable
+ok sum of the two rows = y g1+(1-y) g2
+ok (18) is the fixed point of the map printed before it
+ok (18) is the eigenvector for dispersal 1-d
+ok (18) is not the eigenvector for dispersal d
+ok lambda at d=1/2 is the mean of g1, g2 (the other root is 0)
+ok lambda at d=1 is sqrt(g1 g2)
+ALL OK
