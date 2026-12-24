@@ -1,0 +1,18 @@
+1. both examples of the README hold exactly, with factors in eighths and in nineteenths
+2. the closed forms hold exactly for 199 and 71 laws
+3. third space with one point: 2925 laws Q tried, the product misses the law of two equal fair bits by at least 0.062
+4. the method of the proof: factors with exactly equal marginals, and the error of the product
+   000 and 111, one half each: error below 1e-45
+   000 and 111, weights 999/1000 and 1/1000: error below 1e-45
+   two equal fair bits, third value always 0: error below 1e-45
+   even number of ones: error below 1e-45
+   Example 3.1 of the paper, over K3: error below 1e-45
+   Example 3.3 of the paper, over K3: error below 1e-45
+   random, all 8 points: error below 1e-45
+   random, all 12 points of 2 x 2 x 3: error below 1e-45
+   random, 7 points of 2 x 3 x 4: error below 1e-45
+   four quantities, 5 random points: error below 1e-45
+   two quantities, equal fair bits: error below 1e-45
+   the first one agrees with the closed form
+5. 10 planted errors are caught
+ALL TESTS PASS

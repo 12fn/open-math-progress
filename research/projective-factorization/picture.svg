@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Two laws on the corners of a cube, and their factors</title>
+<desc id="d">Each corner of a cube is one value of three quantities, each 0 or 1. The area of a disc is the probability.
+Top row: P has 3/4 at 000 and 1/4 at 111. The factor Q1 has 3/8 at 000, 2/8 at 111 and 1/8 at 100, 010, 001.
+The factors Q2 = Q3 have 4/8 at 000, 1/8 at 111 and 1/8 at 011, 101, 110.
+Bottom row: P has 9/25 at 000 and 16/25 at 110. If the third quantity can only be 0, there is only a square and no factors exist.
+If it could also be 1, there are factors: Q1 has 5/19 at 000, 10/19 at 110, 2/19 at 101 and 011;
+Q2 = Q3 have 3/19 at 000, 8/19 at 110 and 2/19 at 100, 010, 001, 111.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.edge{stroke:#b9b9b9;stroke-width:1.5}.back{stroke-dasharray:4 4}
+.zero{fill:#b9b9b9}.p{fill:#257de0}.q{fill:#c2570c}.rule{stroke:#dcdcdc}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}
+.edge{stroke:#5c5c5c}.zero{fill:#5c5c5c}.p{fill:#4a9bf0}.q{fill:#ea7a2f}.rule{stroke:#383838}}
+</style>
+<rect class="bg" width="900" height="640"/>
+<text class="ink" x="40" y="32" font-size="16" font-weight="600">Factors that agree on every pair</text>
+<text class="sub" x="40" y="54">Corner = values of three quantities (right, back, up). Area of a disc = probability.</text>
+<text class="ink" x="40" y="92" font-weight="600">The law P</text>
+<text class="ink" x="334" y="92" font-weight="600">Factor Q₁</text>
+<text class="ink" x="628" y="92" font-weight="600">Factors Q₂ = Q₃</text>
+<path class="edge" d="M70 292L188 292"/>
+<path class="edge back" d="M70 292L122 258"/>
+<path class="edge" d="M70 292L70 174"/>
+<path class="edge" d="M188 292L240 258"/>
+<path class="edge" d="M188 292L188 174"/>
+<path class="edge back" d="M122 258L240 258"/>
+<path class="edge back" d="M122 258L122 140"/>
+<path class="edge" d="M240 258L240 140"/>
+<path class="edge" d="M70 174L188 174"/>
+<path class="edge" d="M70 174L122 140"/>
+<path class="edge" d="M188 174L240 140"/>
+<path class="edge" d="M122 140L240 140"/>
+<circle class="p" cx="70" cy="292" r="29.4"/>
+<text class="ink" x="103" y="310" font-weight="600">3/4</text>
+<circle class="zero" cx="188" cy="292" r="3.0"/>
+<circle class="zero" cx="122" cy="258" r="3.0"/>
+<circle class="zero" cx="240" cy="258" r="3.0"/>
+<circle class="zero" cx="70" cy="174" r="3.0"/>
+<circle class="zero" cx="188" cy="174" r="3.0"/>
+<circle class="zero" cx="122" cy="140" r="3.0"/>
+<circle class="p" cx="240" cy="140" r="17.0"/>
+<text class="ink" x="261" y="134" font-weight="600">1/4</text>
+<path class="edge" d="M364 292L482 292"/>
+<path class="edge back" d="M364 292L416 258"/>
+<path class="edge" d="M364 292L364 174"/>
+<path class="edge" d="M482 292L534 258"/>
+<path class="edge" d="M482 292L482 174"/>
+<path class="edge back" d="M416 258L534 258"/>
+<path class="edge back" d="M416 258L416 140"/>
+<path class="edge" d="M534 258L534 140"/>
+<path class="edge" d="M364 174L482 174"/>
+<path class="edge" d="M364 174L416 140"/>
+<path class="edge" d="M482 174L534 140"/>
+<path class="edge" d="M416 140L534 140"/>
+<circle class="q" cx="364" cy="292" r="20.8"/>
+<text class="ink" x="389" y="310" font-weight="600">3/8</text>
+<circle class="q" cx="482" cy="292" r="12.0"/>
+<text class="ink" x="498" y="310" font-weight="600">1/8</text>
+<circle class="q" cx="416" cy="258" r="12.0"/>
+<text class="ink" x="432" y="252" font-weight="600">1/8</text>
+<circle class="zero" cx="534" cy="258" r="3.0"/>
+<circle class="q" cx="364" cy="174" r="12.0"/>
+<text class="ink" x="380" y="192" font-weight="600">1/8</text>
+<circle class="zero" cx="482" cy="174" r="3.0"/>
+<circle class="zero" cx="416" cy="140" r="3.0"/>
+<circle class="q" cx="534" cy="140" r="17.0"/>
+<text class="ink" x="555" y="134" font-weight="600">2/8</text>
+<path class="edge" d="M658 292L776 292"/>
+<path class="edge back" d="M658 292L710 258"/>
+<path class="edge" d="M658 292L658 174"/>
+<path class="edge" d="M776 292L828 258"/>
+<path class="edge" d="M776 292L776 174"/>
+<path class="edge back" d="M710 258L828 258"/>
+<path class="edge back" d="M710 258L710 140"/>
+<path class="edge" d="M828 258L828 140"/>
+<path class="edge" d="M658 174L776 174"/>
+<path class="edge" d="M658 174L710 140"/>
+<path class="edge" d="M776 174L828 140"/>
+<path class="edge" d="M710 140L828 140"/>
+<circle class="q" cx="658" cy="292" r="24.0"/>
+<text class="ink" x="686" y="310" font-weight="600">4/8</text>
+<circle class="zero" cx="776" cy="292" r="3.0"/>
+<circle class="zero" cx="710" cy="258" r="3.0"/>
+<circle class="q" cx="828" cy="258" r="12.0"/>
+<text class="ink" x="844" y="252" font-weight="600">1/8</text>
+<circle class="zero" cx="658" cy="174" r="3.0"/>
+<circle class="q" cx="776" cy="174" r="12.0"/>
+<text class="ink" x="792" y="192" font-weight="600">1/8</text>
+<circle class="q" cx="710" cy="140" r="12.0"/>
+<text class="ink" x="726" y="134" font-weight="600">1/8</text>
+<circle class="q" cx="828" cy="140" r="12.0"/>
+<text class="ink" x="844" y="134" font-weight="600">1/8</text>
+<path class="rule" d="M40 340H860"/>
+<text class="ink" x="40" y="370" font-size="16" font-weight="600">The same law, with and without an impossible value</text>
+<text class="ink" x="40" y="402" font-weight="600">Third quantity can only be 0</text>
+<text class="sub" x="40" y="422">P has no such factors</text>
+<text class="ink" x="334" y="402" font-weight="600">It may also be 1, with probability 0 in P: factors exist</text>
+<text class="sub" x="334" y="422">Q₁</text>
+<text class="sub" x="628" y="422">Q₂ = Q₃</text>
+<path class="edge" d="M70 600L188 600"/>
+<path class="edge" d="M70 600L122 566"/>
+<path class="edge" d="M188 600L240 566"/>
+<path class="edge" d="M122 566L240 566"/>
+<circle class="p" cx="70" cy="600" r="20.4"/>
+<text class="ink" x="94" y="618" font-weight="600">9/25</text>
+<circle class="zero" cx="188" cy="600" r="3.0"/>
+<circle class="zero" cx="122" cy="566" r="3.0"/>
+<circle class="p" cx="240" cy="566" r="27.2"/>
+<text class="ink" x="271" y="560" font-weight="600">16/25</text>
+<path class="edge" d="M364 600L482 600"/>
+<path class="edge back" d="M364 600L416 566"/>
+<path class="edge" d="M364 600L364 482"/>
+<path class="edge" d="M482 600L534 566"/>
+<path class="edge" d="M482 600L482 482"/>
+<path class="edge back" d="M416 566L534 566"/>
+<path class="edge back" d="M416 566L416 448"/>
+<path class="edge" d="M534 566L534 448"/>
+<path class="edge" d="M364 482L482 482"/>
+<path class="edge" d="M364 482L416 448"/>
+<path class="edge" d="M482 482L534 448"/>
+<path class="edge" d="M416 448L534 448"/>
+<circle class="q" cx="364" cy="600" r="17.4"/>
+<text class="ink" x="385" y="618" font-weight="600">5/19</text>
+<circle class="zero" cx="482" cy="600" r="3.0"/>
+<circle class="zero" cx="416" cy="566" r="3.0"/>
+<circle class="q" cx="534" cy="566" r="24.7"/>
+<text class="ink" x="563" y="560" font-weight="600">10/19</text>
+<circle class="zero" cx="364" cy="482" r="3.0"/>
+<circle class="q" cx="482" cy="482" r="11.0"/>
+<text class="ink" x="497" y="500" font-weight="600">2/19</text>
+<circle class="q" cx="416" cy="448" r="11.0"/>
+<text class="ink" x="431" y="442" font-weight="600">2/19</text>
+<circle class="zero" cx="534" cy="448" r="3.0"/>
+<path class="edge" d="M658 600L776 600"/>
+<path class="edge back" d="M658 600L710 566"/>
+<path class="edge" d="M658 600L658 482"/>
+<path class="edge" d="M776 600L828 566"/>
+<path class="edge" d="M776 600L776 482"/>
+<path class="edge back" d="M710 566L828 566"/>
+<path class="edge back" d="M710 566L710 448"/>
+<path class="edge" d="M828 566L828 448"/>
+<path class="edge" d="M658 482L776 482"/>
+<path class="edge" d="M658 482L710 448"/>
+<path class="edge" d="M776 482L828 448"/>
+<path class="edge" d="M710 448L828 448"/>
+<circle class="q" cx="658" cy="600" r="13.5"/>
+<text class="ink" x="676" y="618" font-weight="600">3/19</text>
+<circle class="q" cx="776" cy="600" r="11.0"/>
+<text class="ink" x="791" y="618" font-weight="600">2/19</text>
+<circle class="q" cx="710" cy="566" r="11.0"/>
+<text class="ink" x="725" y="560" font-weight="600">2/19</text>
+<circle class="q" cx="828" cy="566" r="22.1"/>
+<text class="ink" x="854" y="560" font-weight="600">8/19</text>
+<circle class="q" cx="658" cy="482" r="11.0"/>
+<text class="ink" x="673" y="500" font-weight="600">2/19</text>
+<circle class="zero" cx="776" cy="482" r="3.0"/>
+<circle class="zero" cx="710" cy="448" r="3.0"/>
+<circle class="q" cx="828" cy="448" r="11.0"/>
+<text class="ink" x="843" y="442" font-weight="600">2/19</text>
+</svg>
