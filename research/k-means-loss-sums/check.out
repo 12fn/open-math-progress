@@ -1,0 +1,19 @@
+1. X and Y with values -1, 0, 1 and chances 1/6, 4/6, 1/6, k = 2: D(X) + D(Y) = 4/15 = 0.2667 | D(X+Y) = 62/243 = 0.2551
+   another example: 0, 1, 2 with 1/4, 1/2, 1/4 and -1, 0, 1 with 1/10, 8/10, 1/10: 23/90 > 793/3190
+   chances p, 1-2p, p for p = 0.001, ..., 0.499: the inequality fails exactly for p <= 0.226
+2. X and Y with the same symmetric law, weights at 0, 1, 2, ...
+   k = 2: weights [4, 1], total 6: 2 D(X) = 4/15 = 0.26667, D(X+Y) = 62/243 = 0.25514, ratio 0.9568
+   k = 3: weights [3, 2, 0, 1], total 9: 2 D(X) = 116/135 = 0.85926, D(X+Y) = 1252/1539 = 0.81352, ratio 0.9468
+   k = 3: weights [4, 4, 1, 0, 1], total 16: 2 D(X) = 17/12 = 1.41667, D(X+Y) = 575/496 = 1.15927, ratio 0.8183
+   k = 4: weights [9, 4, 1, 1], total 21: 2 D(X) = 14/39 = 0.35897, D(X+Y) = 40320169/114866780 = 0.35102, ratio 0.9778
+   k = 5: weights [6, 8, 6, 0, 1], total 36: 2 D(X) = 8/21 = 0.38095, D(X+Y) = 267160262/727407135 = 0.36728, ratio 0.9641
+3. best laws found: ratio 0.80995 < 0.81 for k = 2, ratio 0.77694 < 0.777 for k = 3
+4. from k to k+1 with one far point: k = 3 out of the example for k = 2, chance 1/n^4 at distance n^3
+   n = 4: ratio 1.19765
+   n = 8: ratio 1.01577
+   n = 16: ratio 0.97146
+   n = 32: ratio 0.96045
+5. 1500 random pairs, k = 1, ..., 4: D(X+Y) >= max(D(X), D(Y)) and D(X+Y)^2 <= V (2 D(X+Y) - D(X) - D(Y)); nearest case 1.729 (bound: 1)
+6. X standard normal, Y Laplace with scale 3/4, k = 2: D(X) + D(Y) = 0.9259, D(X+Y) <= 0.8466, ratio 0.9143
+7. 4 planted errors are caught
+ALL TESTS PASS

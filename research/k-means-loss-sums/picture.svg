@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Two points serve the sum better than the conjecture allows</title>
+<desc id="d">Top left: the law of X has the chances 1/6, 4/6, 1/6 at -1, 0, 1. The best two points are -0.2 and 1, and the loss is 2/15.
+Top right: the law of X+Y has the chances 1/36, 8/36, 18/36, 8/36, 1/36 at -2 to 2. The best two points are -10/27 and 10/9, and the loss is
+62/243 = 0.2551, less than 4/15 = 0.2667. Bottom: the ratio D(X+Y)/(D(X)+D(Y)) when both variables take -1, 0, 1 with chances p, 1-2p, p.
+The ratio starts at 1, has its smallest value 0.953 near p = 0.138, and is above 1 for p larger than about 0.227.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.p{fill:#257de0}.q{fill:#c2570c}.lp{stroke:#257de0}.c{fill:none;stroke-width:2.5}
+.rule{stroke:#dcdcdc}.axis{stroke:#666;stroke-width:1.5}.cut{stroke:#666;stroke-dasharray:4 4}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.p{fill:#4a9bf0}.q{fill:#ea7a2f}.lp{stroke:#4a9bf0}
+.rule{stroke:#383838}.axis{stroke:#a5a5a5}.cut{stroke:#a5a5a5}}
+</style>
+<rect class="bg" width="900" height="640"/>
+<text class="ink" x="40" y="32" font-size="16" font-weight="600">X (and Y): loss 2/15</text>
+<text class="sub" x="40" y="54">the sum of the two losses is 4/15 = 0.2667</text>
+<rect class="p" x="131" y="201.7" width="34" height="33.3"/>
+<text class="ink" x="148" y="195" text-anchor="middle">1/6</text>
+<text class="sub" x="148" y="280" text-anchor="middle">−1</text>
+<rect class="p" x="193" y="101.7" width="34" height="133.3"/>
+<text class="ink" x="210" y="95" text-anchor="middle">4/6</text>
+<text class="sub" x="210" y="280" text-anchor="middle">0</text>
+<rect class="p" x="255" y="201.7" width="34" height="33.3"/>
+<text class="ink" x="272" y="195" text-anchor="middle">1/6</text>
+<text class="sub" x="272" y="280" text-anchor="middle">1</text>
+<path class="axis" d="M43 235H377"/>
+<path class="cut" d="M241 90V262"/>
+<path class="q" d="M197.6 238l-8 16h16z"/>
+<path class="q" d="M272.0 238l-8 16h16z"/>
+<text class="ink" x="490" y="32" font-size="16" font-weight="600">X + Y: loss 62/243</text>
+<text class="sub" x="490" y="54">62/243 = 0.2551 is less than 0.2667</text>
+<rect class="p" x="519" y="229.4" width="34" height="5.6"/>
+<text class="ink" x="536" y="222" text-anchor="middle">1/36</text>
+<text class="sub" x="536" y="280" text-anchor="middle">−2</text>
+<rect class="p" x="581" y="190.6" width="34" height="44.4"/>
+<text class="ink" x="598" y="184" text-anchor="middle">8/36</text>
+<text class="sub" x="598" y="280" text-anchor="middle">−1</text>
+<rect class="p" x="643" y="135.0" width="34" height="100.0"/>
+<text class="ink" x="660" y="128" text-anchor="middle">18/36</text>
+<text class="sub" x="660" y="280" text-anchor="middle">0</text>
+<rect class="p" x="705" y="190.6" width="34" height="44.4"/>
+<text class="ink" x="722" y="184" text-anchor="middle">8/36</text>
+<text class="sub" x="722" y="280" text-anchor="middle">1</text>
+<rect class="p" x="767" y="229.4" width="34" height="5.6"/>
+<text class="ink" x="784" y="222" text-anchor="middle">1/36</text>
+<text class="sub" x="784" y="280" text-anchor="middle">2</text>
+<path class="axis" d="M493 235H827"/>
+<path class="cut" d="M691 90V262"/>
+<path class="q" d="M637.0 238l-8 16h16z"/>
+<path class="q" d="M728.9 238l-8 16h16z"/>
+<text class="sub" x="40" y="306">Triangles: the best two points. Dashed line: every value is served by the point on its side.</text>
+<path class="rule" d="M40 326H860"/>
+<text class="ink" x="40" y="356" font-size="16" font-weight="600">D(X+Y) divided by D(X) + D(Y), when −1, 0, 1 have the chances p, 1 − 2p, p</text>
+<path class="rule" d="M110 510H810"/>
+<text class="sub" x="100" y="515" text-anchor="end">0.95</text>
+<path class="axis" d="M110 455H810"/>
+<text class="sub" x="100" y="460" text-anchor="end">1.00</text>
+<path class="rule" d="M110 400H810"/>
+<text class="sub" x="100" y="405" text-anchor="end">1.05</text>
+<path class="c lp" d="M112.0 455.5L114.0 456.1L116.0 456.6L118.0 457.2L120.0 457.7L122.0 458.3L124.0 458.8L126.0 459.4L128.0 459.9L130.0 460.5L132.0 461.0L134.0 461.6L136.0 462.1L138.0 462.6L140.0 463.2L142.0 463.7L144.0 464.2L146.0 464.8L148.0 465.3L150.0 465.8L152.0 466.4L154.0 466.9L156.0 467.4L158.0 468.0L160.0 468.5L162.0 469.0L164.0 469.5L166.0 470.1L168.0 470.6L170.0 471.1L172.0 471.6L174.0 472.1L176.0 472.7L178.0 473.2L180.0 473.7L182.0 474.2L184.0 474.7L186.0 475.2L188.0 475.7L190.0 476.2L192.0 476.7L194.0 477.2L196.0 477.7L198.0 478.2L200.0 478.7L202.0 479.2L204.0 479.7L206.0 480.2L208.0 480.6L210.0 481.1L212.0 481.6L214.0 482.1L216.0 482.5L218.0 483.0L220.0 483.5L222.0 483.9L224.0 484.4L226.0 484.9L228.0 485.3L230.0 485.8L232.0 486.2L234.0 486.7L236.0 487.1L238.0 487.6L240.0 488.0L242.0 488.4L244.0 488.9L246.0 489.3L248.0 489.7L250.0 490.1L252.0 490.5L254.0 491.0L256.0 491.4L258.0 491.8L260.0 492.2L262.0 492.6L264.0 493.0L266.0 493.4L268.0 493.7L270.0 494.1L272.0 494.5L274.0 494.9L276.0 495.2L278.0 495.6L280.0 496.0L282.0 496.3L284.0 496.7L286.0 497.0L288.0 497.4L290.0 497.7L292.0 498.0L294.0 498.4L296.0 498.7L298.0 499.0L300.0 499.3L302.0 499.6L304.0 499.9L306.0 500.2L308.0 500.5L310.0 500.8L312.0 501.1L314.0 501.4L316.0 501.6L318.0 501.9L320.0 502.1L322.0 502.4L324.0 502.6L326.0 502.9L328.0 503.1L330.0 503.3L332.0 503.5L334.0 503.8L336.0 504.0L338.0 504.2L340.0 504.4L342.0 504.5L344.0 504.7L346.0 504.9L348.0 505.1L350.0 505.2L352.0 505.4L354.0 505.5L356.0 505.6L358.0 505.8L360.0 505.9L362.0 506.0L364.0 506.1L366.0 506.2L368.0 506.3L370.0 506.4L372.0 506.4L374.0 506.5L376.0 506.5L378.0 506.6L380.0 506.6L382.0 506.6L384.0 506.7L386.0 506.7L388.0 506.7L390.0 506.7L392.0 506.6L394.0 506.6L396.0 506.6L398.0 506.5L400.0 506.5L402.0 506.4L404.0 506.3L406.0 506.2L408.0 506.1L410.0 506.0L412.0 505.9L414.0 505.8L416.0 505.6L418.0 505.5L420.0 505.3L422.0 505.1L424.0 504.9L426.0 504.8L428.0 504.5L430.0 504.3L432.0 504.1L434.0 503.8L436.0 503.6L438.0 503.3L440.0 503.0L442.0 502.7L444.0 502.4L446.0 502.1L448.0 501.8L450.0 501.4L452.0 501.1L454.0 500.7L456.0 500.3L458.0 499.9L460.0 499.5L462.0 499.1L464.0 498.6L466.0 498.2L468.0 497.7L470.0 497.2L472.0 496.7L474.0 496.2L476.0 495.6L478.0 495.1L480.0 494.5L482.0 494.0L484.0 493.4L486.0 492.7L488.0 492.1L490.0 491.5L492.0 490.8L494.0 490.1L496.0 489.4L498.0 488.7L500.0 488.0L502.0 487.3L504.0 486.5L506.0 485.7L508.0 484.9L510.0 484.1L512.0 483.3L514.0 482.4L516.0 481.5L518.0 480.6L520.0 479.7L522.0 478.8L524.0 477.8L526.0 476.9L528.0 475.9L530.0 474.9L532.0 473.8L534.0 472.8L536.0 471.7L538.0 470.6L540.0 469.5L542.0 468.4L544.0 467.2L546.0 466.0L548.0 464.8L550.0 463.6L552.0 462.3L554.0 461.1L556.0 459.8L558.0 458.5L560.0 457.1L562.0 455.7L564.0 454.4L566.0 452.9L568.0 451.5L570.0 450.0L572.0 448.5L574.0 447.0L576.0 445.5L578.0 443.9L580.0 442.3L582.0 440.7L584.0 439.0L586.0 437.4L588.0 435.7L590.0 433.9L592.0 432.2L594.0 430.4L596.0 428.6L598.0 426.7L600.0 424.8L602.0 422.9L604.0 421.0L606.0 419.0L608.0 417.0L610.0 415.0L612.0 412.9L614.0 410.8L616.0 408.7L618.0 406.6L620.0 404.4L622.0 402.1L624.0 399.9L626.0 397.6L628.0 395.3L630.0 392.9L632.0 390.5"/>
+<text class="sub" x="110" y="570" text-anchor="middle">0.00</text>
+<text class="sub" x="210" y="570" text-anchor="middle">0.05</text>
+<text class="sub" x="310" y="570" text-anchor="middle">0.10</text>
+<text class="sub" x="410" y="570" text-anchor="middle">0.15</text>
+<text class="sub" x="510" y="570" text-anchor="middle">0.20</text>
+<text class="sub" x="610" y="570" text-anchor="middle">0.25</text>
+<text class="sub" x="710" y="570" text-anchor="middle">0.30</text>
+<text class="sub" x="810" y="570" text-anchor="middle">0.35</text>
+<text class="sub" x="836" y="570">p</text>
+<circle class="q" cx="443.3" cy="502.5" r="6"/>
+<text class="ink" x="449" y="533" text-anchor="middle">p = 1/6, the example above</text>
+<text class="ink" x="820" y="452">conjecture:</text>
+<text class="ink" x="820" y="470">not below</text>
+<text class="sub" x="40" y="612">The curve is below 1 for p up to about 0.226, so the conjecture fails there.</text>
+</svg>
