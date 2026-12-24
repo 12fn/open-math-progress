@@ -62,7 +62,7 @@ The [complete proof](PROOF.md) takes about a page. All its estimates can be chec
 | ratio for twos | 0.8571 | 0.8195 | 0.8028 | 0.8015 | 0.8005 | 0.7964 | 0.7931 | 0.7911 |
 | ratio for threes | 1 | 0.8602 | 0.8060 | 0.8023 | **0.7992** | **0.7868** | **0.7770** | **0.7713** |
 
-**Three-wise independent events** can be nearly as bad. Let all n events happen with a small probability of about 4/n³, and otherwise three, or none. The exact numbers are in [PROOF.md](PROOF.md#2-the-examples). For four-wise independence our computations suggest a larger constant, about 0.925. This is not proved.
+**Three-wise independent events** can be nearly as bad. Let all n events happen with a small probability of about 4/n³, and otherwise three, or none. The exact numbers are in [PROOF.md](PROOF.md#2-the-examples). For four-wise independence the constant is larger, about 0.925. This is not proved on this page.
 
 ## The conjecture of 2023
 
@@ -90,7 +90,7 @@ The integration step is the one of that paper.
 
 **What this page adds:** a proof of the inequality with the exact constant, strictness, and the three-wise independent example.
 
-**The search (23 December 2026).** We found no earlier proof of the exact constant. The search was limited. It was aimed at the constant, not at the three-wise independent example.
+**The search (23 and 24 December 2026).** We found no earlier proof of the exact constant. The search was limited. It was aimed at the constant, not at the three-wise independent example.
 - Read: the source of the conjecture, Section 2 and Theorem 1 of the 2021 paper, and Lemma 4.1 of the 2024 paper. The COLT paper was only searched by words; it has the constant 1/2, and no conjecture about it was found.
 - Searched in full text for the constant, without finding it: arXiv 2006.00516, 2209.08563, 2407.18688, 2409.06868, 2601.04079, 2602.21828, 2604.03882, 2609.02659 and 2611.20365. Also read: S. Abdallah, D. Wajc, 2612.01408. Its Lemma 5.2 improves the other bound in Lemma 1 of the 2021 paper, S/(1 + S), to S − S²/2 for S ≤ 1. The constant does not occur there.
 - Title lists on arXiv for "pairwise independent" together with union, decoupling, maximal (21 papers), and with prophet, pricing, mechanism, contention resolution (9 papers).
@@ -99,8 +99,9 @@ The integration step is the one of that paper.
 **Not read, and it could matter:**
 - a full or journal version of the 2021 paper. We did not find one. It may contain the exact constant;
 - the papers that cite Lemma 1 of the 2021 paper, apart from those above;
-- the original paper of Dawson and Sankoff, and later work on such bounds by Kwerel and by Boros and Prékopa (1989);
-- I. Benjamini, O. Gurel-Gurevich, R. Peled, [arXiv 1201.3261](https://arxiv.org/abs/1201.3261); R. Peled, A. Yadin, A. Yehudayoff, [arXiv 0801.0059](https://arxiv.org/abs/0801.0059); Gupta, Hu, Kehne, Levin, [arXiv 2406.15876](https://arxiv.org/abs/2406.15876), on a union bound for t-wise independent events.
+- the original paper of Dawson and Sankoff, and later work on such bounds by Kwerel and by Boros and Prékopa (1989).
+
+**Events that all have the same probability.** For this case more was known. I. Benjamini, O. Gurel-Gurevich and R. Peled ([arXiv 1201.3261](https://arxiv.org/abs/1201.3261), Proposition 25) have the largest probability that none of n pairwise independent events with equal probabilities happens. R. Peled, A. Yadin and A. Yehudayoff ([arXiv 0801.0059](https://arxiv.org/abs/0801.0059)), D. Berend, P. A. Ernst, A. Kontorovich and A. Kumar ([arXiv 2407.18688](https://arxiv.org/abs/2407.18688)) and Shiwei Chen ([doi 10.5281/zenodo.25415670](https://doi.org/10.5281/zenodo.25415670), December 2026) treat k-wise independence. A. Gupta, J. Hu, G. Kehne and R. Levin ([arXiv 2406.15876](https://arxiv.org/abs/2406.15876), Lemma A.5) have a bound for unions of t-wise independent events with different probabilities. We read the relevant parts of these papers on 24 December 2026. We found no comparison with independent events there, and not the constant c.
 
 A. Ramachandra and K. Natarajan (arXiv 2006.00516, 2209.08563) study a different ratio, the "pairwise independent correlation gap". It compares the *largest* values under pairwise independence and under any dependence.
 
