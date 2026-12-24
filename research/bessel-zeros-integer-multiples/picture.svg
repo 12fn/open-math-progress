@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 470" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Twice the first zero and the third zero of the Bessel function</title>
+<desc id="d">At order 1 twice the first zero is 7.66, below the third zero 10.17. At order 5 it is
+17.54, above the third zero 15.70. The two curves cross at order 3.23837 and height 13.34.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.grid{stroke:#c2c2c2}.ref{stroke:#666}
+.s1{stroke:#257de0}.s2{stroke:#f47230}.dot{fill:#191919;stroke:#fff}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#9c9c9c}
+.grid{stroke:#474747}.ref{stroke:#9c9c9c}.s1{stroke:#338ced}.s2{stroke:#e76624}.dot{fill:#efefef;stroke:#191919}}
+</style>
+<rect class="bg" width="770" height="470"/>
+<text class="ink" x="80" y="28" font-size="16" font-weight="600">Twice the first zero overtakes the third zero</text>
+<text class="sub" x="80" y="49">Zeros of the Bessel function of order ν. At the crossing, θ and 2θ are both zeros.</text>
+<path class="grid" d="M80 390.0H640"/>
+<text class="sub" x="70" y="395.0" text-anchor="end">6</text>
+<path class="grid" d="M80 340.0H640"/>
+<text class="sub" x="70" y="345.0" text-anchor="end">8</text>
+<path class="grid" d="M80 290.0H640"/>
+<text class="sub" x="70" y="295.0" text-anchor="end">10</text>
+<path class="grid" d="M80 240.0H640"/>
+<text class="sub" x="70" y="245.0" text-anchor="end">12</text>
+<path class="grid" d="M80 190.0H640"/>
+<text class="sub" x="70" y="195.0" text-anchor="end">14</text>
+<path class="grid" d="M80 140.0H640"/>
+<text class="sub" x="70" y="145.0" text-anchor="end">16</text>
+<path class="grid" d="M80 90.0H640"/>
+<text class="sub" x="70" y="95.0" text-anchor="end">18</text>
+<text class="sub" x="80.0" y="411" text-anchor="middle">1</text>
+<text class="sub" x="220.0" y="411" text-anchor="middle">2</text>
+<text class="sub" x="360.0" y="411" text-anchor="middle">3</text>
+<text class="sub" x="500.0" y="411" text-anchor="middle">4</text>
+<text class="sub" x="640.0" y="411" text-anchor="middle">5</text>
+<text class="sub" x="360" y="440" text-anchor="middle">order ν</text>
+<path class="ref" stroke-width="1.5" stroke-dasharray="6 4" d="M393.4 206.5V390"/>
+<path class="s2" fill="none" stroke-width="2" stroke-linejoin="round" d="M80.0 285.7L87.0 283.8L94.0 282.0L101.0 280.1L108.0 278.3L115.0 276.5L122.0 274.7L129.0 272.8L136.0 271.0L143.0 269.2L150.0 267.4L157.0 265.6L164.0 263.8L171.0 262.0L178.0 260.2L185.0 258.4L192.0 256.6L199.0 254.8L206.0 253.1L213.0 251.3L220.0 249.5L227.0 247.7L234.0 246.0L241.0 244.2L248.0 242.4L255.0 240.7L262.0 238.9L269.0 237.2L276.0 235.4L283.0 233.7L290.0 231.9L297.0 230.2L304.0 228.4L311.0 226.7L318.0 225.0L325.0 223.2L332.0 221.5L339.0 219.8L346.0 218.1L353.0 216.3L360.0 214.6L367.0 212.9L374.0 211.2L381.0 209.5L388.0 207.8L395.0 206.1L402.0 204.4L409.0 202.6L416.0 200.9L423.0 199.2L430.0 197.5L437.0 195.9L444.0 194.2L451.0 192.5L458.0 190.8L465.0 189.1L472.0 187.4L479.0 185.7L486.0 184.0L493.0 182.4L500.0 180.7L507.0 179.0L514.0 177.3L521.0 175.7L528.0 174.0L535.0 172.3L542.0 170.7L549.0 169.0L556.0 167.3L563.0 165.7L570.0 164.0L577.0 162.3L584.0 160.7L591.0 159.0L598.0 157.4L605.0 155.7L612.0 154.1L619.0 152.4L626.0 150.8L633.0 149.1L640.0 147.5"/>
+<path class="s1" fill="none" stroke-width="2" stroke-linejoin="round" d="M80.0 348.4L87.0 345.1L94.0 341.7L101.0 338.4L108.0 335.0L115.0 331.7L122.0 328.4L129.0 325.1L136.0 321.9L143.0 318.6L150.0 315.3L157.0 312.1L164.0 308.8L171.0 305.6L178.0 302.4L185.0 299.2L192.0 296.0L199.0 292.8L206.0 289.6L213.0 286.4L220.0 283.2L227.0 280.1L234.0 276.9L241.0 273.7L248.0 270.6L255.0 267.4L262.0 264.3L269.0 261.2L276.0 258.1L283.0 254.9L290.0 251.8L297.0 248.7L304.0 245.6L311.0 242.5L318.0 239.4L325.0 236.3L332.0 233.3L339.0 230.2L346.0 227.1L353.0 224.1L360.0 221.0L367.0 217.9L374.0 214.9L381.0 211.8L388.0 208.8L395.0 205.7L402.0 202.7L409.0 199.7L416.0 196.6L423.0 193.6L430.0 190.6L437.0 187.6L444.0 184.6L451.0 181.6L458.0 178.6L465.0 175.6L472.0 172.6L479.0 169.6L486.0 166.6L493.0 163.6L500.0 160.6L507.0 157.6L514.0 154.6L521.0 151.6L528.0 148.7L535.0 145.7L542.0 142.7L549.0 139.8L556.0 136.8L563.0 133.8L570.0 130.9L577.0 127.9L584.0 125.0L591.0 122.0L598.0 119.1L605.0 116.1L612.0 113.2L619.0 110.2L626.0 107.3L633.0 104.4L640.0 101.4"/>
+<text class="ink" x="648" y="106.4">2 × first zero</text>
+<text class="ink" x="648" y="152.5">third zero</text>
+<circle class="dot" stroke-width="2" cx="393.4" cy="206.5" r="5.5"/>
+<text class="ink" x="405.4" y="258.5">ν = 3.23837, θ = 6.67092, 2θ = 13.34183</text>
+</svg>
