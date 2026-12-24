@@ -141,7 +141,7 @@ G_i\log a_i(T)-z(T)\to L_i\ (\text{finite}),\qquad z(T)=2\varepsilon\sum_j(k_j-1
 
 So $`a_i(T)=\exp((L_i+z(T))/G_i)+o(1)`$, and $`\sum_i a_i\to1`$. The function $`z\mapsto\sum_i\exp((L_i+z)/G_i)`$ is strictly increasing and continuous, so $`z(T)`$ converges, and each $`a_i(T)`$ converges to a positive number. ∎
 
-**Theorem E4 (multiplicative growth; a corollary of E1 by rescaling).** Let $`l_v=0`$ for all $`v`$, $`f(t)=A^tf`$, $`b(t)=A^tb`$ with $`f,b>0`$ and $`A>1`$. Let $`P^*`$ be the unique $`s`$-$`d`$ path with fewest edges, with positive starting pheromone, meeting the rest of $`G`$ only at $`s`$ and $`d`$. Then all shares on $`P^*`$ tend to 1.
+**Theorem E4 (multiplicative growth; a corollary of E1 by rescaling; the authors of the paper use the same rescaling in their simulations, appendix C.1.2).** Let $`l_v=0`$ for all $`v`$, $`f(t)=A^tf`$, $`b(t)=A^tb`$ with $`f,b>0`$ and $`A>1`$. Let $`P^*`$ be the unique $`s`$-$`d`$ path with fewest edges, with positive starting pheromone, meeting the rest of $`G`$ only at $`s`$ and $`d`$. Then all shares on $`P^*`$ tend to 1.
 
 *Proof.* Put $`\hat p(t)=A^{-t}p(t)`$, and the same for $`F,B`$ (original units, equation (5) of the paper). Then $`\hat p(t+1)=(\delta/A)(\hat p+\text{forward}+\text{backward})`$ with the rescaled flows, $`\hat F_v(t+1)=(1/A)\cdot(\text{rescaled inflow})`$, and the inflows at $`s`$ and $`d`$ are constant. This is the model with $`\delta'=\delta/A\in(0,1)`$ and leakage $`1-1/A`$ at every interior vertex. A path with $`k`$ edges has survival $`A^{-(k-1)}`$, so $`P^*`$ is the unique best path. Shares are not changed by the scaling. Apply E1 (or E3 for ties between shortest paths). ∎
 
@@ -157,7 +157,7 @@ Standing assumption of A and B: constant $`f,b>0`$ and lossy cycles. A steady st
 p_e=x_e\,\bigl(f\mu_u+b\mu/\mu_u\bigr)\quad\text{for } e=(u,v)\qquad\text{(scaled pheromone)}.\qquad\text{(A.1)}
 ```
 
-Conversely, every unit $`s`$-$`d`$ flow $`x`$ whose support is acyclic with all $`s`$-$`d`$ paths of equal survival $`\mu`$ gives a steady state by (A.1). In short: the steady states are the single-path states and, for each tie, the mixtures of the tied paths' states.
+Conversely, every unit $`s`$-$`d`$ flow $`x`$ whose support is acyclic with all $`s`$-$`d`$ paths of equal survival $`\mu`$ gives a steady state by (A.1). So the steady states of this kind are the single-path states and, for each set of paths of equal survival whose union contains no directed cycle and no $`s`$-$`d`$ path of another survival, the mixtures of their states. For tied best paths the union always has this property, because directed cycles are lossy. For other ties it need not. Example: edges s-a, s-b, a-w, b-w, w-c, w-e, c-d, e-d with $`m_a=m_e=1/2`$, $`m_b=m_c=4/5`$, $`m_w=1`$. The paths s-a-w-c-d and s-b-w-e-d both have survival $`2/5`$, but s-b-w-c-d has $`16/25`$. (An earlier version said "for each tie"; a referee corrected it. Nothing else used that sentence.)
 
 (ii) Let the support contain no $`s`$-$`d`$ path. Then it splits into a part $`S`$ reached from $`s`$ and a part $`T`$ from which $`d`$ is reached, disjoint. On $`S`$ the ants of $`s`$ run into dead ends: $`\beta=0`$, $`p_e`$ is the forward flow on $`e`$, $`\mathrm{out}_s=f`$, and $`\mathrm{out}_v=m_v\mathrm{in}_v`$ at each $`v`$ with a used out-edge. $`T`$ is the mirror image. Any such $`p`$ is steady. (If $`s`$ has no used out-edge its ants vanish at once; same at $`d`$.)
 

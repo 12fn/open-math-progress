@@ -25,7 +25,7 @@ What we show:
 
 In (a) and (b) the best path must be unique and must have some scent on every edge at the start.
 
-**How to read (c) to (f) fairly.** The paper says "general graphs", its graphs are directed, it never says "acyclic", and two of its random families have a version with edges both ways. On the other side, it motivates directed edges by ants not turning around, and a cycle u→x→u does not fit that picture well. On acyclic graphs the conjecture is untouched by these examples. The starts that trap the ants are special: very uneven scent, and in (d), (e) and (f) also ants that are already inside, in unequal groups. From the starting values that the paper simulated we never saw a trap. The paper did not simulate growth by a constant amount.
+**How to read (c) to (f) fairly.** The paper says "general graphs", its graphs are directed, it never says "acyclic", and two of its random families have a version with edges both ways. On the other side, it motivates directed edges by ants that are "unlikely to turn around on the trail, so that when an ant leaves a terminal, such as a nest or a food source, its distance from that terminal increases over time" (arXiv version 3). A cycle u→x→u does not fit that picture; a reader may well take networks without loops as intended. On acyclic graphs the conjecture is untouched by these examples. The starts that trap the ants are special: very uneven scent, and in (d), (e) and (f) also ants that are already inside, in unequal groups. From the starting values that the paper simulated we never saw a trap. The paper did not simulate growth by a constant amount.
 
 ## The small network
 

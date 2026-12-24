@@ -128,7 +128,7 @@ Dividing by $`Mm^t`$ turns these into statements on $`Y`$. An even step followed
 
 ## What this does not say
 
-* Nothing on graphs without directed cycles. The paper does not exclude directed cycles, and some of its random graphs have edges in both directions. But it also says that ants are unlikely to turn around on the trail. So a pair of opposite edges belongs to the generality of the model rather than to the trails it was built for.
+* Nothing on graphs without directed cycles. The paper does not exclude directed cycles, and some of its random graphs have edges in both directions. But it also says (arXiv version 3) that ants are "unlikely to turn around on the trail, so that when an ant leaves a terminal, such as a nest or a food source, its distance from that terminal increases over time". So a pair of opposite edges belongs to the generality of the model rather than to the trails it was built for.
 * Nothing against the theorems or the simulations in the paper. The paper proves its Theorem 1 for two parallel paths. The starts here are special: ants are inside at time 0, in unequal groups, and the best path starts with very little pheromone.
 * It does not treat a start without ants inside.
 * The bounds in (L.0) are sufficient. We do not claim that they are necessary. By (L.2) this way of proof needs $`(1+\varepsilon(h-\frac12))^2-\varepsilon^2\omega^2/4<m^2`$.
