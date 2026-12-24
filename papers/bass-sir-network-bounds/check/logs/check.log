@@ -1,0 +1,39 @@
+ok      derivatives of order 0 to 3 at t = 0 agree with the proof of Theorem 1 for 30 random networks (exact)
+caught  planted error: Theorem 1 without the echo term
+ok      comb with 6 nodes against the one-sided ring: S has the same derivatives up to order 2, the third differs by p q^2/9 (exact)
+ok      remainder for 20 random networks: at most 3 p L^3 t^4 for t <= 1/L
+ok      60 random networks, all nodes, 6 times: f_pair <= f_j <= f_nonspatial (up to 1e-7)
+ok      the same networks: the explicit gap of Section 6 below f_nonspatial
+caught  planted error: the line as a lower bound for every node
+ok      two nodes that influence each other: equality with f_pair (up to 1e-7)
+caught  planted error: the upper bound at every node if only the mean of the sums is q
+ok      ring with weights q-e, e in turn, 6 nodes: f_pair < f_j <= f_pair + 2et; for e = 0.003 below the line for t = 1, 2, 3, 4
+ok      comb below the line up to t = q^2/(324 L^3); finite comb with 8 nodes close to the equations for the infinite one
+ok      mean outbreak size of the comb, formula of Section 4 at 14 rational points (exact; numerator degree at most 4)
+caught  planted error: comb and line have the same mean outbreak size
+        outbreak sizes for q/r = 1/2: line 3/2, comb 94/63
+caught  planted error: Theorem 3 also for q = 2r
+ok      (f_line - f_comb)/p for p = 1e-6 agrees with the function G in the proof of Theorem 3; positive for q <= r
+        largest value of sum(c_j) - 5M/4 over all connected graphs, M = 3, ..., 7: 3/4 1/2 1/4 1/6 1/12
+ok      these values are at most 3/4
+caught  planted error: the bound 5/4 for the mean of c_j also for M = 7
+ok      all trees and connected graphs with one cycle, 2 to 6 nodes: C > 1, except C = 1 for the 76 labelled cycles
+caught  planted error: C > 1 also for connected graphs with M+1 edges
+ok      7500 random connected graphs with 8 to 16 nodes: the mean of c_j is at most 5/4
+ok      spider with n arms: sum(c_j) - 5M/4 = 1/n - 1/4 (exact)
+Adoption levels in percent for p = 0.02, q = 1, r = 0.5
+t                    1       2       5      10      20
+pair              2.61    5.64   14.52   27.42   47.30
+spider, limit     2.78    6.64   21.34   42.80   62.73
+comb              2.79    6.61   19.73   38.26   60.61
+one-sided line    2.81    6.66   19.65   37.43   58.74
+nonspatial        3.12    9.05   42.96   78.77   88.30
+p/q = 0.1; half-life of line, comb, attachment tree with 4000 nodes; largest deficit of comb and tree against the line
+r/q = 0     2.958  2.979  2.996  0.0038 0.0079
+r/q = 0.1   3.089  3.104  3.123  0.0027 0.0053
+r/q = 1     4.343  4.314  4.341  0.0009 0.0018
+p/q = 0.001, r = 0: largest lead of the comb over the line 0.077 at qt = 44
+ok      tree equations agree with the full chain for a tree with 5 nodes
+C for preferential attachment, 30000 nodes, m = 1, 2, 3, 4: 1.143 0.580 0.387 0.291
+ok      these values are above 1/m by at least 0.03
+ALL TESTS PASS

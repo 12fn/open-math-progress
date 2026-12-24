@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 104" width="800" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Four networks: pairs, one-sided line, comb, spider">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L7 4L1 7" fill="none" stroke="#222222"/></marker><marker id="b" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M7 1L1 4L7 7" fill="none" stroke="#222222"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<polyline points="14.0,59.0 14.0,37.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="14.0" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="14.0" cy="32.0" r="3.2" fill="#222222"/>
+<polyline points="34.0,59.0 34.0,37.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="34.0" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="34.0" cy="32.0" r="3.2" fill="#222222"/>
+<polyline points="54.0,59.0 54.0,37.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="54.0" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="54.0" cy="32.0" r="3.2" fill="#222222"/>
+<text x="34.0" y="99.0" font-size="9.0" text-anchor="middle" fill="#222222">pairs</text>
+<polyline points="97.0,48.0 109.0,48.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="119.0,48.0 131.0,48.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="141.0,48.0 153.0,48.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="163.0,48.0 175.0,48.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="79.0,48.0 87.0,48.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<polyline points="185.0,48.0 193.0,48.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round" marker-end="url(#a)"/>
+<circle cx="92.0" cy="48.0" r="3.2" fill="#222222"/>
+<circle cx="114.0" cy="48.0" r="3.2" fill="#222222"/>
+<circle cx="136.0" cy="48.0" r="3.2" fill="#222222"/>
+<circle cx="158.0" cy="48.0" r="3.2" fill="#222222"/>
+<circle cx="180.0" cy="48.0" r="3.2" fill="#222222"/>
+<text x="136.0" y="99.0" font-size="9.0" text-anchor="middle" fill="#222222">one-sided line</text>
+<polyline points="227.0,64.0 237.0,64.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="247.0,64.0 257.0,64.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="267.0,64.0 277.0,64.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="213.0,64.0 217.0,64.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="287.0,64.0 291.0,64.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="222.0,59.0 222.0,37.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="222.0" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="222.0" cy="32.0" r="3.2" fill="#222222"/>
+<polyline points="242.0,59.0 242.0,37.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="242.0" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="242.0" cy="32.0" r="3.2" fill="#222222"/>
+<polyline points="262.0,59.0 262.0,37.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="262.0" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="262.0" cy="32.0" r="3.2" fill="#222222"/>
+<polyline points="282.0,59.0 282.0,37.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="282.0" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="282.0" cy="32.0" r="3.2" fill="#222222"/>
+<text x="252.0" y="99.0" font-size="9.0" text-anchor="middle" fill="#222222">comb</text>
+<circle cx="350.0" cy="46.0" r="3.2" fill="#222222"/>
+<polyline points="350.0,41.0 350.0,31.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="350.0,21.0 350.0,12.0" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="350.0" cy="26.0" r="3.2" fill="#222222"/>
+<circle cx="350.0" cy="7.0" r="3.2" fill="#222222"/>
+<polyline points="346.1,42.9 338.3,36.6" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="330.5,30.4 323.4,24.8" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="334.4" cy="33.5" r="3.2" fill="#222222"/>
+<circle cx="319.5" cy="21.7" r="3.2" fill="#222222"/>
+<polyline points="345.1,47.1 335.4,49.3" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="325.6,51.6 316.9,53.6" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="330.5" cy="50.5" r="3.2" fill="#222222"/>
+<circle cx="312.0" cy="54.7" r="3.2" fill="#222222"/>
+<polyline points="347.8,50.5 343.5,59.5" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="339.2,68.5 335.2,76.6" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="341.3" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="333.1" cy="81.1" r="3.2" fill="#222222"/>
+<polyline points="352.2,50.5 356.5,59.5" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="360.8,68.5 364.8,76.6" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="358.7" cy="64.0" r="3.2" fill="#222222"/>
+<circle cx="366.9" cy="81.1" r="3.2" fill="#222222"/>
+<polyline points="354.9,47.1 364.6,49.3" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="374.4,51.6 383.1,53.6" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="369.5" cy="50.5" r="3.2" fill="#222222"/>
+<circle cx="388.0" cy="54.7" r="3.2" fill="#222222"/>
+<polyline points="353.9,42.9 361.7,36.6" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<polyline points="369.5,30.4 376.6,24.8" fill="none" stroke="#222222" stroke-width="0.8" stroke-linejoin="round"/>
+<circle cx="365.6" cy="33.5" r="3.2" fill="#222222"/>
+<circle cx="380.5" cy="21.7" r="3.2" fill="#222222"/>
+<text x="350.0" y="99.0" font-size="9.0" text-anchor="middle" fill="#222222">spider</text>
+</svg>

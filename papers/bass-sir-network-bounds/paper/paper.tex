@@ -1,0 +1,317 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.75in,bottom=0.75in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{conj}{Conjecture 5.1 \textup{(Fibich \cite{F17})}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\fline}{f_{\mathrm{line}}}
+\newcommand{\fns}{f_{\mathrm{ns}}}
+\newcommand{\fpair}{f_{\mathrm{pair}}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+
+\title[Bounds for the Bass-SIR model on networks]{Bounds for the Bass-SIR model on networks:\\ connected networks slower than the one-sided line}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/bass-sir-network-bounds}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+In the discrete Bass-SIR model each node of a network adopts a product at rate $p$ from outside and at total rate at most $q$ from its contagious neighbours, and adopters stop being contagious at rate $r$. G.~Fibich (2017) conjectured that on every connected network, as the number of nodes grows, the expected adoption level lies between that of the one-sided line and that of the nonspatial model. For $r=0$, G.~Fibich and T.~Levin (2024) proved the upper bound, refuted the lower one with disjoint pairs of nodes, and asked about connected networks. We expand the adoption level for short times, with an error that does not depend on the network. The first term that sees the network is $-pq^2C\,t^3/6$, with an explicit constant $C$; for the line $C=1$. With equal weights, every finite tree, and every connected graph with exactly one cycle that is not itself a cycle, has $C>1$ and so lies below the line for short times, for all $p,q>0$ and $r\ge0$. In the limit this holds for combs and for trees grown by preferential attachment. The effect is small: below $0.01$ in our computations for $p/q=0.1$, the ratio in the source. For combs and $q\le r$ it lasts for any prescribed time if $p$ is small enough. Two nodes that influence each other give a sharp lower bound, also with recovery. The upper bound of the conjecture holds at every node, as an application of known correlation arguments.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}\label{sec:intro}
+
+\emph{The model.} A network $\N$ has $M$ nodes and weights $w_{kj}\ge0$ with $w_{jj}=0$; if $w_{kj}>0$ we say that $k$ influences $j$. At time $0$ nobody has adopted. A node $j$ that has not adopted does so at rate $p+\sum_k w_{kj}$, where the sum runs over the nodes $k$ that are contagious at this time. An adopter is contagious at first and stops being so at rate $r$, for good. We always assume $p,q>0$, $r\ge0$ and
+\begin{equation}\label{hom}
+\sum_k w_{kj}=q\qquad\text{for every node }j ,
+\end{equation}
+with the same $p,q,r$ for all nodes. In the source \cite{F16,F17} the weights are \emph{equal}: $w_{kj}=q/k_j$ if $k$ is one of the $k_j\ge1$ nodes connected to $j$, in an undirected or directed graph. Let $f_j(t)$ be the probability that $j$ has adopted by time $t$, and let $f_\N$ be the mean of the $f_j$.
+
+Two special cases are explicit or nearly so. The \emph{one-sided line} is the limit $M\to\infty$ of the ring in which each node is influenced by its left neighbour only, with weight $q$. We write $\fline$ for its adoption level, which is $f_{1\mathrm D}^{\text{one-sided}}$ in \cite{F17}. The nonspatial model is
+\begin{equation}\label{ns}
+S'=-S(p+qI),\quad I'=S(p+qI)-rI,\quad S(0)=1,\ I(0)=0,\qquad \fns=1-S .
+\end{equation}
+
+\begin{conj}
+\emph{Consider the discrete Bass-SIR model on any connected network. As $M\to\infty$, the fraction of adopters is bounded by $\fline(t;p,q,r)<f(t;p,q,r)<\fns(t;p,q,r)$.}
+\end{conj}
+The motivation is that these are the ``least- and most-connected networks'' \cite{F17}. The source says that simulations suggest the conjecture for scale-free and small-world networks.
+
+\emph{What was known.} For $r=0$, Fibich and Levin \cite{FL} proved $f_j\le\fns$ at every node and for all weights with \eqref{hom}, with strict inequality if the indegree is finite. They also showed that the lower bound of the conjecture is wrong as a bound for all networks, because separate pairs of nodes are slower than the line. The level of a pair is the right lower bound for $r=0$ \cite[Theorem 5]{FL}. But a set of pairs is not connected, and the authors list the tight lower bound among connected networks as an open question \cite[Section V]{FL}. For special networks the lower bound of the conjecture is a theorem: for the two-sided line with $r>0$ \cite[Lemma 4.4]{F17}, and for infinite random $d$-regular networks with $r=0$ \cite[Lemma 4.2]{FW}. For $r>0$ we found no bounds for all networks in the literature on the Bass-SIR model.
+
+\emph{Short times.} Put $\Lambda=p+q+r$ and
+\begin{equation}\label{C}
+C(\N)=\frac1{Mq^2}\sum_{j}\sum_k\bigl(w_{kj}^2+w_{kj}w_{jk}\bigr).
+\end{equation}
+For the one-sided ring with $M\ge3$ this is $1$. For an undirected graph with equal weights,
+\begin{equation}\label{Cgraph}
+C(\N)=\frac1M\sum_{ij\in\mathcal E}\Bigl(\frac1{k_i}+\frac1{k_j}\Bigr)^2,\qquad \sum_{ij\in\mathcal E}\Bigl(\frac1{k_i}+\frac1{k_j}\Bigr)=M ,
+\end{equation}
+where $\mathcal E$ is the set of edges, because $\sum_j1/k_j=\sum_{ij\in\mathcal E}(1/k_i^2+1/k_j^2)$.
+
+\begin{theorem}\label{main}
+For every network with \eqref{hom} and all $t\ge0$,
+\[
+\Bigl|\,f_\N(t)-\fline(t)+\bigl(C(\N)-1\bigr)\frac{pq^2t^3}6\,\Bigr|\le 2\Lambda^4t^4 .
+\]
+For $t\le1/\Lambda$ the right-hand side can be replaced by $6p\Lambda^3t^4$.
+\end{theorem}
+
+So the sign of $C(\N)-1$ decides who is ahead at short times. The error does not depend on $M$ or on the degrees, so the statement passes to limits $M\to\infty$.
+
+\begin{corollary}\label{trees}
+Let $\N$ be a connected undirected graph with equal weights, $M\ge2$ nodes and $E$ edges, without multiple edges.
+\begin{enumerate}
+\item $C(\N)\ge M/E$, with equality if and only if $1/k_i+1/k_j$ is the same for all edges.
+\item If $\N$ is a tree, or if it has exactly one cycle and is not itself a cycle, then $C(\N)>1$ and
+\[
+f_\N(t)<\fline(t)\qquad\text{for }0<t<\frac{(C(\N)-1)\,q^2}{36\,\Lambda^3},\quad\text{for all }p,q>0,\ r\ge0 .
+\]
+\item If $M\ge8$, then $C(\N)\le5/4$, and the constant $5/4$ is the best one for large $M$.
+\end{enumerate}
+\end{corollary}
+Thus the lower bound of the conjecture fails for connected undirected networks, with or without recovery, at short times. In the limit $M\to\infty$ it fails whenever $\liminf C>1$. This is so for the \emph{comb}, a ring with one leaf at each node ($C=10/9$, Figure~\ref{fig:nets}), and for the \emph{spider}, a hub with many arms of two nodes ($C\to5/4$). It is also so for trees grown by preferential attachment (Proposition~\ref{sf}), the scale-free networks used in \cite[Section 6]{F17}. For stars $C=1+1/(M-1)\to1$, and the theorem does not decide the limit. If $C<1$, as for $d$-regular graphs with $d\ge3$, where $C=2/d$, the lower bound does hold at short times.
+
+\begin{figure}[ht]
+\centering\input{../figure/networks.tikz}
+\caption{Pairs ($C=2$), the one-sided line ($C=1$), the comb ($C=10/9$), and the spider ($C\to5/4$ for many arms).}\label{fig:nets}
+\end{figure}
+
+\emph{Later times.} The next theorem shows that the failure is not restricted to short times. Let $C_s$ be the comb with $s\ge3$ ring nodes, $M=2s$ and equal weights.
+
+\begin{theorem}\label{comb}
+Let $0<q\le r$ and $T>0$. There is a $p_0>0$ such that $f_{C_s}(t)<\fline(t)$ for all $0<p<p_0$, all $0<t\le T$ and all $s\ge3$.
+\end{theorem}
+
+\emph{Two bounds that are true.} Let
+\begin{equation}\label{pair}
+\fpair(t)=1-e^{-pt}\Bigl(1-q\int_0^t\bigl(1-e^{-p(t-u)}\bigr)e^{-(r+q)u}\dd u\Bigr).
+\end{equation}
+
+\begin{theorem}\label{bounds}
+For every network with \eqref{hom}, every node $j$ and every $t>0$,
+\[
+\fpair(t)\le f_j(t)<\fns(t).
+\]
+The left inequality is an equality if and only if $j$ is influenced by only one node $k$, and $k$ is influenced only by $j$.
+\end{theorem}
+If $r+q\ne p$, the integral in \eqref{pair} is $\frac{1-e^{-(r+q)t}}{r+q}-\frac{e^{-pt}-e^{-(r+q)t}}{r+q-p}$. For $r=0$ the theorem is due to Fibich and Levin \cite[Theorems 3 to 6]{FL}. For directed weights the condition for equality is the one in their proof of Theorem 6. The upper bound with recovery is close to a corollary of known results on epidemics, see Section~\ref{sec:upper}. As $M\to\infty$ the right ``$<$'' becomes ``$\le$'' in general.
+
+\emph{The question about connected networks.} In \cite{FL} the weights are free, subject to \eqref{hom}, and $M$ is fixed. For even $M$ the answer is then simple.
+
+\begin{proposition}\label{ring}
+Let $M\ge4$ be even and $0<\varepsilon<q$. Take the ring with $M$ nodes and symmetric weights that are alternately $q-\varepsilon$ and $\varepsilon$. Then $\fpair(t)<f_j(t)\le\fpair(t)+2\varepsilon t$ for all $j$ and $t>0$. So for even $M$ the infimum of $f_\N(t)$ over the connected networks with \eqref{hom}, undirected or strongly connected, is $\fpair(t)$, and for $M\ge4$ it is not attained.
+\end{proposition}
+With free weights a connected network can hence be below $\fline$ on any interval $[t_0,t_1]$ with $t_0>0$, uniformly in $M$. With equal weights the picture is different. By Theorem~\ref{main} and Corollary~\ref{trees}(3), every connected undirected graph with $M\ge8$ satisfies
+\begin{equation}\label{best}
+\fline(t)-\tfrac1{24}pq^2t^3-6p\Lambda^3t^4\ \le\ f_\N(t),\qquad 0\le t\le1/\Lambda ,
+\end{equation}
+where $\frac1{24}$ cannot be improved, while $\fpair=\fline-\frac16pq^2t^3+\cdots$. The best lower bound for a given later time stays open.
+
+\emph{How large is the effect?} Small. Table~\ref{tab} has the half-life, the time at which half of the nodes have adopted, for the ratio $p/q=0.1$ used in the figures of \cite{F17}. The largest deficit against the line is below $0.01$, which cannot be seen in a plot of the levels. For $r=q$ both networks are already slightly ahead of the line at the half-life. For small $p/q$ and little recovery the comb later runs clearly ahead: for $p/q=0.001$ and $r=0$ by up to $0.08$ in the computation. So the conjecture is wrong as stated, but the line is still a good guide to a slow network.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{l|ccc|cc}
+& \multicolumn{3}{c|}{half-life, in units of $1/q$} & \multicolumn{2}{c}{largest deficit $\fline-f_\N$}\\
+$r/q$ & line & comb & attachment tree & comb & attachment tree\\\hline
+$0$ & $2.958$ & $2.979$ & $2.996$ & $0.0038$ & $0.0079$\\
+$0.1$ & $3.089$ & $3.104$ & $3.123$ & $0.0027$ & $0.0053$\\
+$1$ & $4.343$ & $4.314$ & $4.341$ & $0.0009$ & $0.0018$
+\end{tabular}
+\smallskip
+\caption{Computed, not proved: $p/q=0.1$, infinite comb. The attachment tree is one random tree with $4000$ nodes, in which each new node links to one old node with probability proportional to its degree.}\label{tab}
+\end{table}
+
+\emph{Assumptions matter.} If the sums in \eqref{hom} differ between the nodes, the upper bound can fail already for $r=0$; see \cite[Lemma 9.3]{FRW}, where random networks with unequal sums are studied. On a finite line in which every edge has the same weight, the end nodes have smaller sums, and this slows the diffusion down \cite{FLY}. Both are other classes of networks.
+
+\section{Adoption times as shortest paths}\label{sec:paths}
+
+Take independent random variables $e_j$ (exponential with rate $p$), $R_j$ (rate $r$; $R_j=\infty$ if $r=0$) and $W_{kj}$ (rate $w_{kj}$, for $w_{kj}>0$). Here $e_j$ is the time of adoption from outside, $R_j$ the length of the contagious period, and $W_{kj}$ the time from the adoption of $k$ to its first contact with $j$. Put $\ell_{kj}=W_{kj}$ if $W_{kj}<R_k$, and $\ell_{kj}=\infty$ otherwise. Let $T_j$ be the minimum of $e_i+(\text{sum of the }\ell\text{ along the path})$ over all nodes $i$ and all directed paths from $i$ to $j$. Since exponential variables have no memory, the process in which $j$ adopts at $T_j$ and recovers at $T_j+R_j$ is the model of Section~\ref{sec:intro}. This representation is standard.
+
+Fix $j$. For a node $k$ that influences $j$, let $T_k'$ be the adoption time of $k$ in the network without the node $j$. A shortest path to $j$ visits no node twice, so up to an event of probability zero
+\begin{equation}\label{events}
+\{T_j>t\}=\{e_j>t\}\cap\bigcap_kA_k,\qquad A_k=\{T_k'+\ell_{kj}>t\}.
+\end{equation}
+Also a shortest path to $k$ does not leave $k$ before its end. So $T_k'$ is independent of $R_k$, $W_{kj}$ and $e_j$. Let $X_k=\min(R_k,(t-T_k')^+)$, the time during which $k$ is contagious up to $t$. Then $A_k$ fails exactly if $W_{kj}<X_k$, hence
+\begin{equation}\label{PA}
+\pr(A_k)=\ex e^{-w_{kj}X_k},\qquad \ex X_k=\int_0^t\pr(R_k>u)\,\pr(T_k'<t-u)\dd u\le\int_0^te^{-ru}f_k(t-u)\dd u .
+\end{equation}
+The inequality holds because deleting a node cannot make another one adopt earlier.
+
+For a one-sided ring there is only one $k$, and $T_k'$ has the law of an adoption time on the ring, up to the event that a path of $M-1$ steps arrives by time $t$. A path has $n$ steps of total length at most $t$ with probability at most $(qt)^n/n!$ here, because each $\ell$ has density $qe^{-(q+r)u}\le q$. As $M\to\infty$ we get
+\begin{equation}\label{line}
+\fline(t)=1-e^{-pt}\Bigl(1-q\int_0^t\fline(t-u)\,e^{-(r+q)u}\dd u\Bigr).
+\end{equation}
+In the form $\fline=1-e^{-pt}x$ with $x'=-(r+q)x+qe^{-pt}x+r$, $x(0)=1$, this is \cite[Lemma 4.2]{F17}.
+
+\section{Short times}\label{sec:short}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For disjoint sets $A$, $B$ of nodes let $[S_AI_B]$ be the probability that at time $t$ no node of $A$ has adopted and all nodes of $B$ are contagious. For $a\in A$ and $i\in A$ no push from $i$ to $a$ takes place, so
+\begin{align}
+[S_AI_B]'={}&-\sum_{a\in A}\Bigl(p[S_AI_B]+\sum_{i\notin A}w_{ia}[S_AI_{B\cup i}]\Bigr)\notag\\
+&+\sum_{b\in B}\Bigl(p[S_{A\cup b}I_{B\setminus b}]+\sum_{i\notin A\cup b}w_{ib}[S_{A\cup b}I_{(B\setminus b)\cup i}]-r[S_AI_B]\Bigr).\label{hier}
+\end{align}
+If $n=|A|+|B|$, the absolute values of the coefficients on the right add up to at most $n\Lambda$ by \eqref{hom}, and every term has at most $n+1$ nodes. So the fourth derivative of $[S_j]=1-f_j$ is a combination of such probabilities with coefficients of total size at most $1\cdot2\cdot3\cdot4\,\Lambda^4$. Therefore $1-f_j(t)$ differs from its Taylor polynomial of degree $3$ by at most $\Lambda^4t^4$.
+
+If $t\le1/\Lambda$, we can do better. In \eqref{hier} every term with $B=\emptyset$ on the right has a factor $p$ in its coefficient. So in the fourth derivative the terms without $I$ have coefficients of total size at most $3!\,\Lambda^3\cdot4p$. The other terms are at most $\max_kf_k$ each. From the model, $F=\max_kf_k$ satisfies $F(t)\le\int_0^t(p+qF(u))\dd u$, so $F(t)\le p(e^{qt}-1)/q\le(e-1)pt\le(e-1)p/\Lambda$. Altogether the fourth derivative is at most $24\,e\,p\Lambda^3$, and the error is at most $e\,p\Lambda^3t^4\le3p\Lambda^3t^4$.
+
+It remains to compute the derivatives at $t=0$. There $[S_A]=1$ and $[S_AI_B]=0$ for $B\ne\emptyset$. By \eqref{hier}, $[S_A]'(0)=-|A|p$, $[S_AI_b]'(0)=p$, and $[S_AI_bI_i]'(0)=0$ for $i\ne b$. Hence, for $w_{kj}>0$,
+\begin{align*}
+[S_jI_k]''(0)&=p\,[S_jS_k]'(0)+\sum_{i\ne j}w_{ik}\,[S_jS_kI_i]'(0)-(r+p+w_{kj})\,[S_jI_k]'(0)\\
+&=-2p^2+p(q-w_{jk})-(r+p+w_{kj})p .
+\end{align*}
+With $[S_j]'=-p[S_j]-\sum_kw_{kj}[S_jI_k]$ and \eqref{hom} we get $[S_j]'(0)=-p$, $[S_j]''(0)=p^2-pq$ and
+\[
+[S_j]'''(0)=\bigl(4p^2q-p^3-pq^2+pqr\bigr)+p\sum_k\bigl(w_{kj}^2+w_{kj}w_{jk}\bigr).
+\]
+The mean over $j$ of the last sum is $q^2C(\N)$. So $f_\N$ and the level of a one-sided ring with at least three nodes have the same Taylor polynomial of degree $3$ except for the term $-(C(\N)-1)pq^2t^3/6$. Each of the two has the error above. Let the ring grow.
+\end{proof}
+
+The two parts of $C$ have a meaning. The sum of $w_{kj}^2$ counts pushes that are lost because the same neighbour pushes twice. The sum of $w_{kj}w_{jk}$ counts echoes: $k$ can be influenced by $j$, but this is useless for $j$ itself. In a tree the leaves suffer from both.
+
+\begin{proof}[Proof of Corollary~\ref{trees}]
+(1) By \eqref{Cgraph} and the inequality of Cauchy and Schwarz, $M^2\le E\cdot MC(\N)$. (2) For a tree $E=M-1$, so $C(\N)\ge M/(M-1)$. If there is exactly one cycle, then $E=M$ and $C(\N)\ge1$. Equality would mean that $1/k_i+1/k_j=1$ on all edges, hence $k_i=k_j=2$, and then $\N$ is a cycle. Now use Theorem~\ref{main}: $(C-1)pq^2t^3/6>6p\Lambda^3t^4$ in the given range, which lies in $[0,1/\Lambda]$ since $C\le2$ by \eqref{C} and \eqref{hom}.
+
+(3) Put $y_v=1/k_v$ and $\varphi(x)=x(x-\frac54)$. By \eqref{Cgraph} we have to show $\sum_{uv\in\mathcal E}\varphi(y_u+y_v)\le0$. For a star with $n=M-1\ge7$ leaves this holds, since $\varphi(1+\frac1n)=(1+\frac1n)(\frac1n-\frac14)<0$. Otherwise call a node \emph{inner} if it is not a leaf. Each inner node $v$, of degree $k\ge2$ and with $\ell$ leaves next to it, has $\ell<k$. For an edge between inner nodes $y_u,y_v\le\frac12$, and
+\[
+\varphi(y_u+y_v)=\psi(y_u)+\psi(y_v)-\sigma_{uv},\qquad \psi(y)=y^2-\tfrac34y,\quad \sigma_{uv}=y_u\bigl(\tfrac12-y_v\bigr)+y_v\bigl(\tfrac12-y_u\bigr)\ge0 .
+\]
+So the sum is $\sum_vD_v-\sum\sigma_{uv}$ with $D_v=\ell(1+y_v)(y_v-\frac14)-(k-\ell)y_v(\frac34-y_v)$, summed over the inner nodes. We have $D_v\le0$ if $k\ge4$. For $k=2$ and $\ell=0,1$ the values are $-\frac14,\frac14$. For $k=3$ and $\ell=0,1,2$ they are $-\frac5{12},-\frac16,\frac1{12}$. The positive ones belong to \emph{type A} ($k=2$, $\ell=1$) and \emph{type B} ($k=3$, $\ell=2$). Such a node $v$ has one inner neighbour $u$. Since $M\ge8$, $u$ is not of type A or B. With $z=y_u$ we have $\sigma_{uv}=\frac14-\frac z2$ for type A and $\frac16-\frac z6$ for type B. So $D_v-\sigma_{uv}$ is $\frac z2$ for type A and $\frac z6-\frac1{12}\le0$ for type B. We move the amount $\frac z2=\frac1{2k_u}$ from each $v$ of type A to $u$. Let $u$ have degree $k$, $\ell$ leaves and $\alpha\le k-\ell$ neighbours of type A. It remains to see that $D_u+\frac\alpha{2k}\le0$.
+\begin{itemize}
+\item $k\ge4$: the sum is at most $\frac{k-\ell}k\bigl(\frac12-\frac34+\frac1k\bigr)\le0$.
+\item $k=3$, $\ell=0$: it is $-\frac5{12}+\frac\alpha6\le0$, because $\alpha=3$ would give $M=7$.
+\item $k=3$, $\ell=1$: it is $-\frac16+\frac\alpha6\le0$, because $\alpha=2$ would give $M=6$.
+\item $k=2$, $\ell=0$: it is $-\frac14+\frac\alpha4\le0$, because $\alpha=2$ would give $M=5$.
+\end{itemize}
+For the spider with $n$ arms, $M=2n+1$ and $MC=n\bigl(\frac94+(\frac12+\frac1n)^2\bigr)$, which is $\frac54M-\frac14+\frac1n$. So $C\to\frac54$. For even $M$ add one more leaf at the hub; the limit is the same.
+\end{proof}
+For $M=3,\dots,7$ the largest values of $MC-\frac54M$ are $\frac34,\frac12,\frac14,\frac16,\frac1{12}$, by computation. For $M=8$ the value $C=\frac54$ is attained, by the spider with three arms and one more leaf at the hub. For the comb a ring node has $\sum_k(w_{kj}^2+w_{kj}w_{jk})=q^2\bigl(\frac39+\frac13(\frac13+\frac13+1)\bigr)=\frac89q^2$, and a leaf has $\frac43q^2$. The mean is $\frac{10}9q^2$, so $f_{C_s}=\fline-\frac1{54}pq^2t^3+\cdots$.
+
+\emph{Scale-free networks and lattices.} Simulations in \cite{F16} suggested that the diffusion on a scale-free network, in which each new node makes $m$ links, is nearly the same as on the Cartesian lattice of dimension $D=m$. The summary of \cite{F16} asks whether the two become identical as $M\to\infty$. Both have $E/M\to m$. The lattice is $2m$-regular, so there $C=1/m$, in the limit the least value allowed by Corollary~\ref{trees}(1). The degree law of preferential attachment was proved by Bollob\'as, Riordan, Spencer and Tusn\'ady \cite{BRST} for one precise version of the model, in which loops and multiple edges can occur: with probability tending to $1$, the fraction of nodes of degree $d\ge m$ is close to $a_d=2m(m+1)/(d(d+1)(d+2))$. The following proposition takes this law as a hypothesis.
+
+\begin{proposition}\label{sf}
+Let $m\ge1$. Let $\N_M$ be simple graphs with equal weights and $M\to\infty$ nodes, whose number of edges divided by $M$ tends to $m$ and whose fractions of nodes of degree $d$ tend to $a_d$ for all $d\ge m$. Then $\liminf C(\N_M)>1/m$. So there are $\kappa,t_0>0$ such that $\limsup f_{\N_M}(t)\le f_{D=m}(t)-\kappa t^3$ for $0<t<t_0$, where $f_{D=m}$ is the limit for the periodic lattices of dimension $m$.
+\end{proposition}
+\begin{proof}
+Let $s_e=1/k_i+1/k_j$ for an edge $e=ij$. By \eqref{Cgraph}, the mean of $s_e$ over the edges is $M/E\to1/m$, and $C(\N_M)=\frac ME+\frac EM\,\mathrm{Var}(s_e)$, with the variance over a uniform random edge. So we need a positive fraction of edges with $s_e\ge\frac1m+\delta$. The sum of all degrees is $2E\sim2mM$, and $\sum_dd\,a_d=2m$. Hence for each $\eta>0$ there is a $K$ such that, for large $M$, the nodes of degree larger than $K$ have at most $\eta M$ edge ends. At least $\frac12m(a_m-\eta)M$ edges have an end of degree $m$. If $\eta$ is small, a positive fraction of all edges joins a node of degree $m$ to one of degree at most $K$. These have $s_e\ge\frac1m+\frac1K$. The last claim follows from Theorem~\ref{main}, applied to $\N_M$ and to the lattices.
+\end{proof}
+The proof uses only finitely many of the fractions, and it gives a $\delta>0$ that depends only on $m$. So if the hypotheses hold in probability, then $C(\N_M)\ge\frac1m+\delta$ with probability tending to $1$.
+
+For $m=1$ and the random tree in which each new node links to one old node, with probability proportional to its degree, the law has a short proof. Let $N_d(M)$ be the number of nodes of degree $d$. In one step it changes by at most $1$. Given the past, the expected change is $\frac{(d-1)N_{d-1}(M)-dN_d(M)}{2(M-1)}$, plus $1$ if $d=1$. By induction on $d$ this gives $\ex N_d(M)/M\to a_d$, where $a_1=\frac23$ and $(d+2)a_d=(d-1)a_{d-1}$, and $\mathrm{Var}\,N_d(M)=O(M)$.
+
+So, if the scale-free networks obey this law, the answer to the question is no, but the difference is small. In random graphs with $30\,000$ nodes the computed values are $C\approx1.14$, $0.58$, $0.39$, $0.29$ for $m=1,2,3,4$, against $1$, $0.5$, $0.33$, $0.25$. For $m=1$ the networks are the trees above, and in the limit they violate the lower bound of the conjecture at short times.
+
+\section{The comb at later times}\label{sec:late}
+
+\begin{proof}[Proof of Theorem~\ref{comb}]
+For a path $\pi$ in $C_s$ without repeated nodes let $L_\pi$ be the sum of its $\ell$; for a path with no step $L_\pi=0$. If $T_j\le t$, then $e_i+L_\pi\le t$ for a path $\pi$ from some $i$ to $j$. Since $\pr(e_i\le v)\le pv$, the union bound gives
+\[
+f_{C_s}(t)\le p\int_0^tN(v)\dd v,\qquad N(v)=\frac1{2s}\sum_\pi\pr(L_\pi\le v).
+\]
+The $\ell$ along a path are independent, because each uses the $R$ of another node. We may replace $C_s$ by the infinite comb, with the mean over one ring node and its leaf, because the paths in $C_s$ lift to different paths there. This can only increase $N$.
+
+A step into a node with weight $w$ has $\int_0^\infty e^{-\lambda u}\,we^{-(w+r)u}\dd u=\frac w{w+r+\lambda}$. Put $X=\frac q{r+\lambda}$. The factor is $a=\frac X{3+X}$ for a step into a ring node and $b=\frac X{1+X}$ for a step into a leaf. We sum over the paths that start in a given node. For a ring node this gives $(1+b)S$ with $S=\frac{1+a}{1-a}=1+\frac{2X}3$. For a leaf it gives $1+a((1+b)S-b)$. The mean is
+\begin{equation}\label{chi}
+\lambda\int_0^\infty e^{-\lambda v}N(v)\dd v=1+X-\frac{X^2(1-X)}{3(1+X)(3+X)} .
+\end{equation}
+For the one-sided line the corresponding function $N_{\mathrm{line}}$ has $1+X$, because $\sum_{n\ge0}b^n=1+X$. Let $\Delta=N_{\mathrm{line}}-N$. Partial fractions in $r+\lambda$ show that $\Delta(v)=\int_0^vh(u)\dd u$ with
+\[
+h(u)=\tfrac q3e^{-ru}\bigl(2e^{-qu/3}-1-e^{-qu}\bigr)=\tfrac q3e^{-ru}(1-y)(y^2+y-1),\qquad y=e^{-qu/3}.
+\]
+So $h$ is positive at first and negative later, with one change of sign. Hence $\Delta$ increases from $0$ and then decreases to its limit, which is the value of the last term of \eqref{chi} at $\lambda=0$, that is
+\[
+\Delta(\infty)=\frac{x^2(1-x)}{3(1+x)(3+x)}\ge0,\qquad x=\frac qr\le1 .
+\]
+Therefore $\Delta(v)>0$ for all $v>0$, and $G(t)=\int_0^t\Delta(v)\dd v$ is positive and increasing.
+
+By \eqref{line}, $\fline$ depends smoothly on $p$, also at $p=0$, where it vanishes. So $\fline/p$ converges, uniformly on $[0,T]$, to the solution $g$ of $g(t)=t+q\int_0^tg(t-u)e^{-(r+q)u}\dd u$. This is $g=\int_0^tN_{\mathrm{line}}$. Hence $(\fline-f_{C_s})/p\ge G(t)-o(1)$, uniformly in $t\le T$ and $s$. For $p\le1$ put $t_1=q^2/(324(1+q+r)^3)$. For $0<t<t_1$ the claim follows from Theorem~\ref{main} with $C=\frac{10}9$, as in the proof of Corollary~\ref{trees}(2). For $t_1\le t\le T$ we have $G(t)\ge G(t_1)>0$, and the claim holds for small $p$.
+\end{proof}
+
+At $\lambda=0$, \eqref{chi} is the mean number of adopters caused by one adopter, itself included, when $p\to0$. For $q=r/2$ this is $\frac{94}{63}=1.492\dots$ on the comb and $\frac32$ on the line. If $q>r$, then $\Delta(\infty)<0$ (it is $-\infty$ for $r=0$) and $G(t)\to-\infty$, so on long combs and for small $p$ the order is reversed at late times. For fixed $p$ the comb can overtake the line also if $q<r$ (Figure~\ref{fig:curves}, right).
+
+\begin{figure}[ht]
+\centering\input{../figure/curves.tikz}
+\caption{Left: adoption levels for $p=0.02$, $q=1$, $r=\frac12$. The comb (dashed) and the line can hardly be told apart. Right: the difference $f_{\mathrm{comb}}-\fline$ divided by $p$, for $q=1$, $r=2$. The curve for $p\to0$ is $-G$. Computed from the equations for the infinite comb.}\label{fig:curves}
+\end{figure}
+
+\section{The lower bound by a pair}\label{sec:pair}
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{bounds}]
+Since $T_k'\le e_k$, the event $A_k$ in \eqref{events} is contained in $B_k=\{e_k+\ell_{kj}>t\}$. The events $B_k$ use different variables $e_k,R_k,W_{kj}$, so they are independent. Let $X=\min(R,(t-e)^+)$ with independent $e$ and $R$ of rates $p$ and $r$, and $\phi(w)=\ex e^{-wX}$. As in \eqref{PA}, $\pr(B_k)=\phi(w_{kj})$. Both $e^{-wX}$ and $e^{-w'X}$ decrease in $X$, so $\phi(w)\phi(w')\le\phi(w+w')$ by Chebyshev's inequality. With \eqref{hom},
+\[
+1-f_j(t)\le e^{-pt}\prod_k\phi(w_{kj})\le e^{-pt}\phi(q),\qquad \phi(q)=\pr(e+\ell>t)=1-q\int_0^t\bigl(1-e^{-p(t-u)}\bigr)e^{-(r+q)u}\dd u ,
+\]
+where $\ell$ is as in Section~\ref{sec:paths} with rates $q$ and $r$. This is the bound. The variable $X$ is not constant, so the second inequality is strict if two nodes influence $j$. If only $k$ does, equality means $\pr(A_k)=\pr(B_k)$. If a node $i\ne j$ influences $k$, then $T_k'+\ell_{kj}\le t<e_k+\ell_{kj}$ has positive probability, and the inequality is strict. If $k$ is influenced only by $j$, then $T_k'=e_k$ and equality holds.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{ring}]
+The lower bound is strict by Theorem~\ref{bounds}. Let $j,k$ be joined by the weight $q-\varepsilon$. Let $T_j^0$ be the adoption time of $j$ in the network that consists of $j$ and $k$ only, with the same variables. If $T_j\ne T_j^0$ and $T_j\le t$, then one of the two variables $W$ of weight $\varepsilon$ that lead into $\{j,k\}$ is at most $t$. This has probability at most $2\varepsilon t$. And $T_j^0$ has the law of a pair with $q-\varepsilon$ in place of $q$, whose level is at most $\fpair(t)$, because larger rates give earlier adoptions.
+\end{proof}
+
+\emph{Directed graphs with equal weights.} Take pairs $\{a_i,b_i\}$, $0\le i\le n$, whose nodes influence each other, and let $a_0$ be influenced also by $b_1,\dots,b_n$. This graph is weakly connected. In the pairs with $i\ge1$ the level is $\fpair$, so $f_\N\to\fpair$ as $n\to\infty$. And $\fpair<\fline$ for all $t>0$, by \eqref{pair}, \eqref{line} and $\fline(v)>1-e^{-pv}$. So here the lower bound of the conjecture fails at all times and for all $p,q>0$, $r\ge0$. An objection could be that ``connected'' should mean strongly connected for directed graphs. The undirected examples do not have this problem.
+
+\section{The upper bound, an application}\label{sec:upper}
+
+\emph{Credit.} The influence from outside can be seen as one more node $z$, which is contagious from the start, never recovers, and pushes every node at rate $p$. Then the model is an SIR epidemic with unequal rates and one node infected at time $0$. For such epidemics it is known that message passing, which treats the influences of the neighbours as independent, bounds the spread from above: B.~Karrer and M.~E.~J.~Newman \cite{KN}, R.~R.~Wilkinson and K.~J.~Sharkey \cite{WS}, and in general form R.~R.~Wilkinson, F.~G.~Ball and K.~J.~Sharkey \cite[Theorem 2]{WBS}. Together with Jensen's inequality this gives the upper bound. For symmetric graphs, and before that for the complete graph, these authors derived that the Kermack-McKendrick model is an upper bound \cite[Corollary 4]{WBS}, \cite{WBS0}. The positive correlation behind it goes back to P.~Donnelly \cite{D}; see also E.~Cator and P.~Van Mieghem \cite{CM}. C.~Hall and B.~A.~Siebert \cite{HS} write that the node-based bound is ``generally understood to hold'' for SIR models. P.~L.~Simon and I.~Z.~Kiss \cite{SK} treat the SIS model. Hall and Siebert also have a bound from the other side, by rooted trees, which is the nearest relative of the bound by $\fpair$ that we saw. We give the short argument for completeness.
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{bounds}]
+The times $T_k'$ and $\ell_{kj}$ are nondecreasing in all $e$ and $W$ and nonincreasing in all $R$. So all events $A_k$ are monotone in the same direction, and by Harris' inequality \cite{H} $\pr(\bigcap A_k)\ge\prod\pr(A_k)$. With Jensen's inequality in \eqref{PA}, and with $F=\max_kf_k$ and \eqref{hom},
+\begin{equation}\label{upper}
+1-f_j(t)\ge e^{-pt}\prod_k\ex e^{-w_{kj}X_k}\ge\exp\Bigl(-pt-q\int_0^te^{-ru}F(t-u)\dd u\Bigr).
+\end{equation}
+So $F\le\Phi F$, where $(\Phi g)(t)=1-\exp(-pt-q\int_0^te^{-ru}g(t-u)\dd u)$. The map $\Phi$ is monotone, and as a Volterra operator with a Lipschitz nonlinearity it has on each interval $[0,t]$ one fixed point, to which $\Phi^nF$ converges. Hence $F$ is at most the fixed point. This is $\fns$: by \eqref{ns}, $S=\exp(-pt-q\int_0^tI)$, and $I'=\fns'-rI$ gives $\int_0^tI=\int_0^te^{-ru}\fns(t-u)\dd u$. For $t>0$ each $X_k$ is $0$ with positive probability and positive with positive probability. So the second inequality in \eqref{upper} is strict.
+\end{proof}
+
+\emph{The limit.} If a node influences $j$ with weight at least $w>0$, the strictness is quantitative: on $[0,t]$ the second derivative of $e^{-wx}$ is at least $w^2e^{-wt}$, and $\mathrm{Var}X_k\ge\pr(X_k=0)(\ex X_k)^2\ge e^{-(p+q)t}m(t)^2$ with $m(t)=\int_0^t(1-e^{-p(t-u)})e^{-ru}\dd u$. This gives
+\[
+f_j(t)\le\fns(t)-\tfrac12w^2e^{-2(p+q)t}m(t)^2 .
+\]
+So ``$<$'' survives the limit $M\to\infty$ if a positive fraction of the nodes has bounded indegree; for $r=0$ this is \cite[Theorem 4]{FL}. It does not survive in general, and not only for complete graphs. On the complete bipartite graphs $K_{n,n}$ the levels of the two halves converge \cite{K} to the solution of $S_1'=-S_1(p+qI_2)$, $I_1'=S_1(p+qI_2)-rI_1$ and the same with $1$ and $2$ exchanged. By symmetry this is \eqref{ns}.
+
+\section{Open points, programs, searches, status}\label{sec:status}
+
+\emph{Open points.} (1) For equal weights, the infimum of $f_\N(t)$ over connected undirected graphs, or over strongly connected directed ones, at a given time $t$. Only the first term for short times is settled, by \eqref{best}. (2) With free weights, the infimum for odd $M$. It is the same for all and for connected networks, by continuity in the weights, but its value is open also for $r=0$ \cite{FL}. (3) For $r=0$, Fibich and Levin conjecture that among all networks with $M$ nodes the complete one is the fastest \cite[Conjecture 1]{FL}. Our bound compares only with $M=\infty$. (4) Which graphs are below $\fline$ at the half-life?
+
+\emph{Programs.} The script \file{check/run.sh} takes less than a minute. It compares the derivatives in the proof of Theorem~\ref{main} with exact ones for random networks, and the error terms and both bounds of Theorem~\ref{bounds} with numerical solutions of the equations for all $3^M$ states, $M\le5$. It tests Corollary~\ref{trees} on all connected graphs with at most $7$ nodes and on random larger ones, formula \eqref{chi} at rational points, and the function $G$ of Section~\ref{sec:late}. It also computes Table~\ref{tab} and the values of $C$ in Section~\ref{sec:short}. Wrong statements are planted and have to be noticed. These are tests; the proofs do not use the computer.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, OpenCitations and the web (extended searches), also for works that cite \cite{F17} and \cite{FL}. We found no statement on connected networks below the line, with or without recovery, and no bound by pairs with $r>0$. Crossref, Google Scholar and GitHub were not searched. We read \cite{F16,F17,FL}. In \cite{WBS,HS,FRW,FLY,WBS0} we read the passages on bounds. In \cite{FW} we read the part on regular networks. We know \cite{D,CM,SK,KN,WS,BRST} from abstracts, reviews or the way they are cited. We did not open \cite{H,K}, which we use for standard theorems.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proofs and wrote the text and the programs. One AI session found the bounds and the comb. Another one refereed its notes without contact to the first, proved every step again, and found no gap in the proofs. It proposed Theorem~\ref{main} in the present general form with its consequences for trees, graphs with one cycle and scale-free networks, as well as Proposition~\ref{ring} and the credit in Section~\ref{sec:upper}. A third session wrote this text and proved everything again. It added what the referee has not seen: the smaller error terms in Theorem~\ref{main}, part (3) of Corollary~\ref{trees}, the details of the proof of Proposition~\ref{sf}, and Theorem~\ref{comb} for all $t\le T$ (the notes had it for $q<r$ and late single times). A fourth session refereed the text with these additions on 24 December 2026. It proved every statement again, found no gap, and added the proof of the degree law for $m=1$; its corrections are included. Its own programs confirmed the computed numbers, and Corollary~\ref{trees} on all connected graphs with at most $8$ nodes. No human expert has checked the paper, and it is not peer reviewed.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{BRST} B. Bollob\'as, O. Riordan, J. Spencer, G. Tusn\'ady, \emph{The degree sequence of a scale-free random graph process}, Random Structures Algorithms \textbf{18} (2001), 279--290.
+\bibitem{CM} E. Cator, P. Van Mieghem, \emph{Nodal infection in Markovian susceptible-infected-susceptible and susceptible-infected-removed epidemics on networks are non-negatively correlated}, Phys. Rev. E \textbf{89} (2014), 052802.
+\bibitem{D} P. Donnelly, \emph{The correlation structure of epidemic models}, Math. Biosci. \textbf{117} (1993), 49--75.
+\bibitem{F16} G. Fibich, \emph{Bass-SIR model for diffusion of new products in social networks}, Phys. Rev. E \textbf{94} (2016), 032305.
+\bibitem{F17} G. Fibich, \emph{Diffusion of new products with recovering consumers}, SIAM J. Appl. Math. \textbf{77} (2017), 1230--1247, \href{https://doi.org/10.1137/17M1112546}{doi:10.1137/17M1112546}.
+\bibitem{FL} G. Fibich, T. Levin, \emph{Universal bounds for spreading on networks}, Chaos \textbf{34} (2024), 053101, \href{https://doi.org/10.1063/5.0191197}{doi:10.1063/5.0191197}, \href{https://arxiv.org/abs/2312.05450}{arXiv:2312.05450}.
+\bibitem{FLY} G. Fibich, T. Levin, O. Yakir, \emph{Boundary effects in the discrete Bass model}, SIAM J. Appl. Math. \textbf{79} (2019), 914--937.
+\bibitem{FRW} G. Fibich, G. Rothmann, Y. Warman, \emph{Unidirectional spreading on random networks}, \href{https://arxiv.org/abs/2612.16774}{arXiv:2612.16774} (2026).
+\bibitem{FW} G. Fibich, Y. Warman, \emph{Explicit solutions of the SI and Bass models on sparse Erd\H{o}s-R\'enyi and regular networks}, \href{https://arxiv.org/abs/2411.12076}{arXiv:2411.12076} (2024).
+\bibitem{HS} C. Hall, B. A. Siebert, \emph{Exact solutions and bounds for network SIR and SEIR models using a rooted-tree approximation}, J. Math. Biol. \textbf{86} (2023), 22, \href{https://doi.org/10.1007/s00285-022-01854-9}{doi:10.1007/s00285-022-01854-9}.
+\bibitem{H} T. E. Harris, \emph{A lower bound for the critical probability in a certain percolation process}, Proc. Cambridge Philos. Soc. \textbf{56} (1960), 13--20.
+\bibitem{KN} B. Karrer, M. E. J. Newman, \emph{Message passing approach for general epidemic models}, Phys. Rev. E \textbf{82} (2010), 016101.
+\bibitem{K} T. G. Kurtz, \emph{Solutions of ordinary differential equations as limits of pure jump Markov processes}, J. Appl. Probability \textbf{7} (1970), 49--58.
+\bibitem{SK} P. L. Simon, I. Z. Kiss, \emph{On bounding exact models of epidemic spread on networks}, Discrete Contin. Dyn. Syst. Ser. B \textbf{23} (2018), 2005--2020.
+\bibitem{WBS0} R. R. Wilkinson, F. G. Ball, K. J. Sharkey, \emph{The deterministic Kermack-McKendrick model bounds the general stochastic epidemic}, J. Appl. Probab. \textbf{53} (2016), 1031--1040, \href{https://arxiv.org/abs/1602.01730}{arXiv:1602.01730}.
+\bibitem{WBS} R. R. Wilkinson, F. G. Ball, K. J. Sharkey, \emph{The relationships between message passing, pairwise, Kermack-McKendrick and stochastic SIR epidemic models}, J. Math. Biol. \textbf{75} (2017), 1563--1590, \href{https://doi.org/10.1007/s00285-017-1123-8}{doi:10.1007/s00285-017-1123-8}.
+\bibitem{WS} R. R. Wilkinson, K. J. Sharkey, \emph{Message passing and moment closure for susceptible-infected-recovered epidemics on finite networks}, Phys. Rev. E \textbf{89} (2014), 022808.
+\end{thebibliography}
+\end{document}

@@ -18,6 +18,14 @@ class TwoPoint:
     def phi(self, k):
         return self.w * self.b1 ** k + (1 - self.w) * self.b2 ** k
 
+    def stronger(self, m):
+        """The same infectious period with m times the local rate."""
+        return TwoPoint(self.w, self.b1 ** m, self.b2 ** m)
+
+    def tilted(self, k):
+        """The law of the infectious period t gets the additional density exp(-rate k t) / phi(k)."""
+        return TwoPoint(self.w * self.b1 ** k / self.phi(k), self.b1, self.b2)
+
     def _final(self, s, i):
         """Law of the number of survivors: s susceptible persons, i persons just infected; one generation after the other."""
         if i == 0 or s == 0:
@@ -47,7 +55,7 @@ class TwoPoint:
 
 
 def a_list(phi, n):
-    """a_1..a_n from (4): the chance that everybody in a household of k persons can reach a given one. a[0] is not used."""
+    """a_1..a_n from (7): the chance that everybody in a household of k persons can reach a given one. a[0] is not used."""
     a = [0] * (n + 1)
     for m in range(1, n + 1):
         a[m] = 1 - sum(comb(m - 1, k - 1) * a[k] * phi(k) ** (m - k) for k in range(1, m))
@@ -55,7 +63,7 @@ def a_list(phi, n):
 
 
 def mu_list(phi, n):
-    """mu_0..mu_n from (5)."""
+    """mu_0..mu_n from (8)."""
     a = a_list(phi, n)
     return [0] + [sum(k * k * a[k] * comb(s, k) * phi(k) ** (s - k) for k in range(1, s + 1)) / s for s in range(1, n + 1)]
 
@@ -76,9 +84,9 @@ def after_vaccination(w, phi, n, q):
     return sum(k * w[k] * q ** k * (1 - q + q * phi(k)) ** (n - k) for k in range(1, n + 1))
 
 
-def bisect(f, lo, hi):
-    """Zero of an increasing function."""
-    for _ in range(110):
+def bisect(f, lo, hi, rounds=110):
+    """A zero of f between lo and hi, if f(lo) < 0 < f(hi)."""
+    for _ in range(rounds):
         m = (lo + hi) / 2
         lo, hi = (m, hi) if f(m) < 0 else (lo, m)
     return (lo + hi) / 2
@@ -91,6 +99,33 @@ def levels(phi, n, c):
     pi = bisect(lambda x: c * after_epidemic(w, phi, n, x)[1] - n, zero, one)
     q = bisect(lambda x: c * after_vaccination(w, phi, n, x) - n, zero, one)
     return 1 - after_epidemic(w, phi, n, pi)[0] / n, 1 - q
+
+
+def final_law(phi, n, pi):
+    """Law of the number of survivors S from the triangular system E C(S,k) phi_k^(S-k) = C(n,k) phi_k^(n-k) pi^k."""
+    p = [0] * (n + 1)
+    for k in range(n, -1, -1):
+        p[k] = comb(n, k) * phi(k) ** (n - k) * pi ** k - sum(p[s] * comb(s, k) * phi(k) ** (s - k) for s in range(k + 1, n + 1))
+    return p
+
+
+def star_level(laplace, lam, n, c):
+    """(alpha*, level) if contacts outside are replaced by contacts inside during the first epidemic, as in the thesis.
+    laplace(x) = E exp(-x T) with E T = 1, lam = lambda_L, c = lambda_G. If there are several alpha*, one of them is found."""
+    mu = mu_list(lambda k: laplace(lam * k), n)
+
+    def run(alpha):
+        rate = lam + c * (1 - alpha) / (n - 1)
+        psi = lambda k: laplace(rate * k)
+        w = weights(psi, n)
+        if alpha * after_epidemic(w, psi, n, Decimal(1))[1] * c / n <= 1:
+            return 0, c * mu[n]                               # no large first epidemic
+        z = lambda t: 1 - after_epidemic(w, psi, n, (-t).exp())[0] / n
+        t = bisect(lambda t: t - alpha * c * z(t), Decimal("1e-15"), c + 1, 80)
+        return z(t), c / n * sum(k * mu[k] * p for k, p in enumerate(final_law(psi, n, (-t).exp())))
+
+    alpha = bisect(lambda x: 1 - run(x)[1], Decimal(0), Decimal(1), 80)
+    return alpha, run(alpha)[0]
 
 
 def exponential(lam):

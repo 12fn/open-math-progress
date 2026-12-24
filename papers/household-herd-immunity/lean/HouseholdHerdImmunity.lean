@@ -7,8 +7,11 @@ F. Ball, L. Critcher, P. Neal and D. Sirl, *The impact of household structure on
 immunity*, J. Math. Biol. 87 (2023) 83, conjecture: if all households have the same size `n ≥ 2`,
 the disease-induced herd immunity level (the approximation of the authors) is larger than the
 vaccine-induced level. The names `(2.2)`, `(2.4)`, `(2.5)`, `(3.1)` below are formulas of that paper.
+L. Critcher, *Disease-induced herd immunity and household epidemic models*, PhD thesis, Nottingham 2025,
+Conjecture 6.2: the level is higher still if contacts outside are replaced by contacts inside the
+household during the first epidemic.
 
-This file proves the statement about these formulas, for every `n ≥ 2` and every infectious period.
+This file proves both statements about these formulas, for every `n ≥ 2` and every infectious period.
 
 * `phi`: `φ_k = E e^(-λ_L k T)` for a random variable `T`.
 * `beta`, `mu`: `β_k` and the mean outbreak size `μ_n`, as in (2.2). `beta_eq` is the recursion.
@@ -16,13 +19,19 @@ This file proves the statement about these formulas, for every `n ≥ 2` and eve
   system (2.5), and its mean divided by `n`, as in (2.4). `P_eq` is the system.
 * `RU`, `RDI`: the two threshold parameters after vaccination and after the first epidemic.
 * `IsVaccineLevel`, `IsDiseaseLevel`: the two herd immunity levels.
-* `one_sign_change`: the inequality for sequences, the heart of the proof.
+* `one_sign_change`: the inequality for sequences, the heart of the first proof.
 * `beta_pos`: `β_k > 0` for every strictly decreasing `φ` with `φ_0 = 1`.
 * `RU_add_gap_le_RDI`: `R_U < R_DI` with an explicit gap.
-* `herd_immunity`: the conjecture. `levels_exist`: the levels exist if `R_* > 1`.
+* `herd_immunity`: the first conjecture. `levels_exist`: the levels exist if `R_* > 1`.
+* `outbreak`, `household`: the epidemic in one household, one infected person after the other.
+* `formulas_describe_epidemic`: (2.5) is the law of this epidemic, and (2.2) the mean outbreak size.
+* `household_choose`: the formula with the change of measure for the infectious periods.
+* `Rnext`: the threshold parameter after a first epidemic with another local rate.
+* `RDI_add_gap_le_Rnext`: it is larger than `R_DI` if the local rate was larger, with an explicit gap.
+* `IsThesisLevel`: the level of the thesis. `more_infection_inside`: the second conjecture.
 
-**Not in this file:** that the formulas (2.2), (2.4), (2.5), (3.1) describe an epidemic. They are
-definitions here. No random graph, no susceptibility set and no limit of large populations occurs.
+**Not in this file:** that (3.1) and `R_DI` are the threshold parameters, the limit of large
+populations, and that a level in the sense of `IsThesisLevel` exists.
 -/
 
 open Finset
@@ -843,6 +852,1026 @@ theorem levels_exist {Pr : Measure Ω} [IsProbabilityMeasure Pr] {T : Ω → ℝ
     exact (integral_eq_zero_iff_of_nonneg_ae h0 hi).1 h.symm
   exact ⟨exists_vaccineLevel _ hn hR, existsUnique_diseaseLevel (admissible_phi hT h0 h1 hL) hc hn hR⟩
 
+/-! ## 9. The epidemic in one household
+
+One infected person after the other: the person misses each susceptible member with the same probability
+`y = e^(-λ T)`, independently given `y`, and `y` is a new random number for each infected person. -/
+
+/-- Mean values of (continuous) functions of a random number in `[0, 1]`. -/
+structure IsMean (E : (ℝ → ℝ) → ℝ) : Prop where
+  one : E (fun _ => 1) = 1
+  lin : ∀ (a b : ℝ) (f g : ℝ → ℝ), Continuous f → Continuous g →
+    E (fun x => a * f x + b * g x) = a * E f + b * E g
+  mono : ∀ f g : ℝ → ℝ, Continuous f → Continuous g → (∀ x, 0 ≤ x → x ≤ 1 → f x ≤ g x) → E f ≤ E g
+
+/-- The mean of `U h`, if each of `s` persons is missed with probability `y`, and `h` is the number
+of the others. -/
+def Bern (s : ℕ) (y : ℝ) (U : ℕ → ℝ) : ℝ :=
+  ∑ h ∈ range (s + 1), s.choose h * (1 - y) ^ h * y ^ (s - h) * U h
+
+/-- The mean of `F v`, where `v` is the number of persons who are still going to be infected, if there
+are `i` infected persons whose contacts are not yet counted, and `s` susceptible persons. -/
+def outbreak (E : (ℝ → ℝ) → ℝ) : ℕ → ℕ → (ℕ → ℝ) → ℝ
+  | 0, _, F => F 0
+  | i + 1, s, F => E fun y => ∑ h : Fin (s + 1), s.choose h * (1 - y) ^ (h : ℕ) * y ^ (s - h) *
+      outbreak E (i + h) (s - h) fun v => F (v + h)
+termination_by i s => i + s
+decreasing_by have := h.2; omega
+
+/-- The mean of `F v`, where `v` is the number of infected persons in a household of `n` persons who
+escape infection from outside independently with probability `p`. -/
+def household (E : (ℝ → ℝ) → ℝ) (p : ℝ) (n : ℕ) (F : ℕ → ℝ) : ℝ :=
+  Bern n p fun h => outbreak E h (n - h) fun v => F (v + h)
+
+lemma outbreak_zero (E : (ℝ → ℝ) → ℝ) (s : ℕ) (F : ℕ → ℝ) : outbreak E 0 s F = F 0 := by
+  rw [outbreak]
+
+lemma outbreak_succ (E : (ℝ → ℝ) → ℝ) (i s : ℕ) (F : ℕ → ℝ) : outbreak E (i + 1) s F =
+    E fun y => Bern s y fun h => outbreak E (i + h) (s - h) fun v => F (v + h) := by
+  rw [outbreak]
+  congr 1; funext y
+  exact Fin.sum_univ_eq_sum_range (fun h => (s.choose h : ℝ) * (1 - y) ^ h * y ^ (s - h) *
+    outbreak E (i + h) (s - h) fun v => F (v + h)) (s + 1)
+
+lemma Bern_cont (s : ℕ) (U : ℕ → ℝ) : Continuous fun y => Bern s y U := by
+  unfold Bern; fun_prop
+
+lemma Bern_congr {s : ℕ} {y : ℝ} {U V : ℕ → ℝ} (h : ∀ k ≤ s, U k = V k) :
+    Bern s y U = Bern s y V :=
+  sum_congr rfl fun k hk => by rw [h k (by have := mem_range.1 hk; omega)]
+
+lemma Bern_mono {s : ℕ} {y : ℝ} (h0 : 0 ≤ y) (h1 : y ≤ 1) {U V : ℕ → ℝ} (h : ∀ k ≤ s, U k ≤ V k) :
+    Bern s y U ≤ Bern s y V :=
+  sum_le_sum fun k hk => mul_le_mul_of_nonneg_left (h k (by have := mem_range.1 hk; omega))
+    (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (sub_nonneg.2 h1) _)) (pow_nonneg h0 _))
+
+lemma Bern_lin (s : ℕ) (y a b : ℝ) (U V : ℕ → ℝ) :
+    Bern s y (fun k => a * U k + b * V k) = a * Bern s y U + b * Bern s y V := by
+  simp only [Bern, mul_sum, ← sum_add_distrib]
+  exact sum_congr rfl fun k _ => by ring
+
+lemma Bern_one (s : ℕ) (y : ℝ) : Bern s y (fun _ => 1) = 1 := by
+  have := add_pow (1 - y) y s
+  rw [sub_add_cancel, one_pow] at this
+  exact (sum_congr rfl fun k _ => by ring).trans this.symm
+
+lemma Bern_succ (s : ℕ) (y : ℝ) (U : ℕ → ℝ) :
+    Bern (s + 1) y U = y * Bern s y U + (1 - y) * Bern s y fun k => U (k + 1) := by
+  have e : ∀ k ∈ range (s + 1), ((s + 1).choose (k + 1) : ℝ) * (1 - y) ^ (k + 1) *
+      y ^ (s + 1 - (k + 1)) * U (k + 1) = s.choose (k + 1) * (1 - y) ^ (k + 1) * y ^ (s - k) * U (k + 1)
+      + (1 - y) * (s.choose k * (1 - y) ^ k * y ^ (s - k) * U (k + 1)) := fun k _ => by
+    rw [Nat.choose_succ_succ, show s + 1 - (k + 1) = s - k by omega]; push_cast; ring
+  rw [Bern, sum_range_succ', sum_congr rfl e, sum_add_distrib, ← mul_sum]
+  have e2 : y * Bern s y U = ∑ k ∈ range (s + 1), (s.choose (k + 1) : ℝ) * (1 - y) ^ (k + 1) *
+      y ^ (s - k) * U (k + 1) + y ^ (s + 1) * U 0 := by
+    rw [Bern, sum_range_succ', sum_range_succ (fun k => (s.choose (k + 1) : ℝ) * (1 - y) ^ (k + 1) *
+      y ^ (s - k) * U (k + 1)), Nat.choose_succ_self, mul_add, mul_sum]
+    have : ∀ k ∈ range s, y * ((s.choose (k + 1) : ℝ) * (1 - y) ^ (k + 1) * y ^ (s - (k + 1)) *
+        U (k + 1)) = s.choose (k + 1) * (1 - y) ^ (k + 1) * y ^ (s - k) * U (k + 1) := fun k hk => by
+      rw [show s - k = s - (k + 1) + 1 by have := mem_range.1 hk; omega]; ring
+    rw [sum_congr rfl this]
+    simp; ring
+  rw [e2]
+  simp only [Bern, Nat.choose_zero_right, Nat.cast_one, pow_zero, Nat.sub_zero]
+  ring
+
+/-- If `U` decreases, the mean increases with the probability to be missed. -/
+lemma Bern_anti {y y' : ℝ} (h0 : 0 ≤ y) (hy : y ≤ y') (h1 : y' ≤ 1) (s : ℕ) : ∀ U : ℕ → ℝ,
+    (∀ k < s, U (k + 1) ≤ U k) → Bern s y U ≤ Bern s y' U := by
+  induction s with
+  | zero => intro U _; simp [Bern]
+  | succ s ih =>
+    intro U hU
+    rw [Bern_succ, Bern_succ]
+    have a := ih U fun k hk => hU k (by omega)
+    have b := ih (fun k => U (k + 1)) fun k hk => hU (k + 1) (by omega)
+    have c : Bern s y (fun k => U (k + 1)) ≤ Bern s y U :=
+      Bern_mono h0 (hy.trans h1) fun k hk => hU k (by omega)
+    have a' := mul_le_mul_of_nonneg_left a (h0.trans hy)
+    have b' := mul_le_mul_of_nonneg_left b (sub_nonneg.2 h1)
+    have c' := mul_le_mul_of_nonneg_left c (sub_nonneg.2 hy)
+    linarith
+
+/-- `C(s,h) C(s-h,k) = C(s,k) C(s-k,h)` in the form that is needed. -/
+lemma Bern_choose {s k : ℕ} (hk : k ≤ s) (y : ℝ) (V : ℕ → ℝ) :
+    Bern s y (fun h => (s - h).choose k * V h) = s.choose k * (y ^ k * Bern (s - k) y V) := by
+  rw [Bern, Bern, mul_sum, mul_sum]
+  symm
+  refine (sum_congr rfl fun h hh => ?_).trans
+    (sum_subset (range_mono (by omega : s - k + 1 ≤ s + 1)) ?_)
+  · have hh := mem_range.1 hh
+    have c : (s.choose h : ℝ) * (s - h).choose k = s.choose k * (s - k).choose h := by
+      have h1 := Nat.choose_mul (n := s) (k := h + k) (s := h) (by omega)
+      have h2 := Nat.choose_mul (n := s) (k := h + k) (s := k) (by omega)
+      rw [Nat.add_sub_cancel_left] at h1
+      rw [Nat.add_sub_cancel] at h2
+      rw [Nat.choose_symm_add] at h1
+      exact_mod_cast h1.symm.trans h2
+    have e : y ^ (s - h) = y ^ k * y ^ (s - k - h) := by rw [← pow_add]; congr 1; omega
+    rw [e]
+    linear_combination (-((1 - y) ^ h * (y ^ k * y ^ (s - k - h)) * V h)) * c
+  · intro h hh' hh
+    have hh' := mem_range.1 hh'
+    have hh : s - k + 1 ≤ h := by simpa using hh
+    rw [Nat.choose_eq_zero_of_lt (by omega : s - h < k)]; simp
+
+variable {E : (ℝ → ℝ) → ℝ}
+
+lemma IsMean.const_mul (hE : IsMean E) (a : ℝ) {f : ℝ → ℝ} (hf : Continuous f) :
+    E (fun x => a * f x) = a * E f := by
+  have := hE.lin a 0 f f hf hf
+  simpa using this
+
+/-! ### Simple properties: only `F 0, …, F s` matter, and the mean is linear and monotone in `F`. -/
+
+lemma outbreak_congr (E : (ℝ → ℝ) → ℝ) (N : ℕ) : ∀ i s, i + s = N → ∀ F G : ℕ → ℝ, (∀ v ≤ s, F v = G v) →
+    outbreak E i s F = outbreak E i s G := by
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro i s hN F G h
+    cases i with
+    | zero => rw [outbreak_zero, outbreak_zero, h 0 (Nat.zero_le _)]
+    | succ i =>
+      rw [outbreak_succ, outbreak_succ]
+      congr 1; funext y
+      exact Bern_congr fun k hk => ih (i + s) (by omega) (i + k) (s - k) (by omega) _ _ fun v hv =>
+        h _ (by omega)
+
+lemma outbreak_lin (hE : IsMean E) (a b : ℝ) (N : ℕ) : ∀ i s, i + s = N → ∀ F G : ℕ → ℝ,
+    outbreak E i s (fun v => a * F v + b * G v) = a * outbreak E i s F + b * outbreak E i s G := by
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro i s hN F G
+    cases i with
+    | zero => simp only [outbreak_zero]
+    | succ i =>
+      simp only [outbreak_succ]
+      rw [← hE.lin _ _ _ _ (Bern_cont _ _) (Bern_cont _ _)]
+      congr 1; funext y
+      rw [← Bern_lin]
+      exact Bern_congr fun k hk => ih (i + s) (by omega) _ _ (by omega) _ _
+
+lemma outbreak_smul (hE : IsMean E) (a : ℝ) (i s : ℕ) (F : ℕ → ℝ) :
+    outbreak E i s (fun v => a * F v) = a * outbreak E i s F := by
+  have := outbreak_lin hE a 0 _ i s rfl F F
+  simpa using this
+
+lemma outbreak_one (hE : IsMean E) (N : ℕ) : ∀ i s, i + s = N → outbreak E i s (fun _ => 1) = 1 := by
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro i s hN
+    cases i with
+    | zero => rw [outbreak_zero]
+    | succ i =>
+      rw [outbreak_succ]
+      refine Eq.trans ?_ hE.one
+      congr 1; funext y
+      exact (Bern_congr fun k hk => ih (i + s) (by omega) (i + k) (s - k) (by omega)).trans
+        (Bern_one s y)
+
+lemma outbreak_mono (hE : IsMean E) (N : ℕ) : ∀ i s, i + s = N → ∀ F G : ℕ → ℝ, (∀ v ≤ s, F v ≤ G v) →
+    outbreak E i s F ≤ outbreak E i s G := by
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro i s hN F G h
+    cases i with
+    | zero => rw [outbreak_zero, outbreak_zero]; exact h 0 (Nat.zero_le _)
+    | succ i =>
+      rw [outbreak_succ, outbreak_succ]
+      refine hE.mono _ _ (Bern_cont _ _) (Bern_cont _ _) fun y h0 h1 => ?_
+      exact Bern_mono h0 h1 fun k hk =>
+        ih (i + s) (by omega) _ _ (by omega) _ _ fun v hv => h _ (by omega)
+
+lemma outbreak_le (hE : IsMean E) (i s : ℕ) {F : ℕ → ℝ} (hF : Antitone F) :
+    outbreak E i s F ≤ F 0 := by
+  have a := outbreak_mono hE _ i s rfl F (fun v => F 0 * (fun _ => 1) v + 0 * (fun _ => 1) v)
+    fun v _ => by simpa using hF (Nat.zero_le v)
+  rw [outbreak_lin hE _ _ _ i s rfl, outbreak_one hE _ i s rfl] at a
+  simpa using a
+
+/-- One more susceptible person, or one more infected person instead of a susceptible one: more
+infections. (`F` decreases, so the mean of `F` becomes smaller.) -/
+lemma outbreak_step (hE : IsMean E) (N : ℕ) : ∀ i s, i + s = N → ∀ F : ℕ → ℝ, Antitone F →
+    outbreak E i (s + 1) F ≤ outbreak E i s F ∧
+      outbreak E (i + 1) s (fun v => F (v + 1)) ≤ outbreak E i (s + 1) F := by
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro i s hN F hF
+    have shift : ∀ k, Antitone fun v => F (v + k) := fun k a b h => hF (by omega)
+    cases i with
+    | zero =>
+      rw [outbreak_zero, outbreak_zero]
+      exact ⟨le_rfl, (outbreak_le hE _ _ (shift 1)).trans (hF (by omega))⟩
+    | succ i =>
+      have st : ∀ k ≤ s, outbreak E (i + k) (s + 1 - k) (fun v => F (v + k)) ≤
+            outbreak E (i + k) (s - k) (fun v => F (v + k)) ∧
+          outbreak E (i + (k + 1)) (s - k) (fun v => F (v + (k + 1))) ≤
+            outbreak E (i + k) (s + 1 - k) (fun v => F (v + k)) := fun k hk => by
+        have := ih (i + s) (by omega) (i + k) (s - k) (by omega) _ (shift k)
+        rw [show s - k + 1 = s + 1 - k by omega] at this
+        refine ⟨this.1, le_trans (le_of_eq ?_) this.2⟩
+        rw [show i + (k + 1) = i + k + 1 by omega]
+        congr 1; funext v; congr 1; omega
+      constructor
+      · rw [outbreak_succ, outbreak_succ]
+        refine hE.mono _ _ (Bern_cont _ _) (Bern_cont _ _) fun y h0 h1 => ?_
+        rw [Bern_succ]
+        have a : Bern s y (fun k => outbreak E (i + k) (s + 1 - k) fun v => F (v + k)) ≤
+            Bern s y fun k => outbreak E (i + k) (s - k) fun v => F (v + k) :=
+          Bern_mono h0 h1 fun k hk => (st k hk).1
+        have b : Bern s y (fun k => outbreak E (i + (k + 1)) (s + 1 - (k + 1))
+            fun v => F (v + (k + 1))) ≤
+            Bern s y fun k => outbreak E (i + k) (s - k) fun v => F (v + k) :=
+          Bern_mono h0 h1 fun k hk => by
+            rw [show s + 1 - (k + 1) = s - k by omega]; exact (st k hk).2.trans (st k hk).1
+        have a' := mul_le_mul_of_nonneg_left a h0
+        have b' := mul_le_mul_of_nonneg_left b (sub_nonneg.2 h1)
+        linarith
+      · rw [outbreak_succ, outbreak_succ]
+        refine hE.mono _ _ (Bern_cont _ _) (Bern_cont _ _) fun y h0 h1 => ?_
+        rw [Bern_succ]
+        have e : Bern s y (fun k => outbreak E (i + 1 + k) (s - k) fun v => F (v + k + 1)) =
+            Bern s y fun k => outbreak E (i + (k + 1)) (s - k) fun v => F (v + (k + 1)) :=
+          Bern_congr fun k _ => by rw [show i + 1 + k = i + (k + 1) by omega]; rfl
+        rw [e]
+        have a : Bern s y (fun k => outbreak E (i + (k + 1)) (s - k) fun v => F (v + (k + 1))) ≤
+            Bern s y fun k => outbreak E (i + k) (s + 1 - k) fun v => F (v + k) :=
+          Bern_mono h0 h1 fun k hk => (st k hk).2
+        have b : Bern s y (fun k => outbreak E (i + (k + 1)) (s - k) fun v => F (v + (k + 1))) =
+            Bern s y fun k => outbreak E (i + (k + 1)) (s + 1 - (k + 1)) fun v => F (v + (k + 1)) :=
+          Bern_congr fun k _ => by rw [show s + 1 - (k + 1) = s - k by omega]
+        have a' := mul_le_mul_of_nonneg_left a h0
+        rw [← b]
+        linarith
+
+lemma household_anti (hE : IsMean E) {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) {F : ℕ → ℝ} (hF : Antitone F)
+    {m n : ℕ} (hmn : m ≤ n) : household E p n F ≤ household E p m F := by
+  induction n, hmn using Nat.le_induction with
+  | base => exact le_rfl
+  | succ n _ ih =>
+    refine le_trans ?_ ih
+    have shift : ∀ k, Antitone fun v => F (v + k) := fun k a b h => hF (by omega)
+    have st : ∀ k ≤ n, outbreak E k (n + 1 - k) (fun v => F (v + k)) ≤
+          outbreak E k (n - k) (fun v => F (v + k)) ∧
+        outbreak E (k + 1) (n - k) (fun v => F (v + (k + 1))) ≤
+          outbreak E k (n + 1 - k) (fun v => F (v + k)) := fun k hk => by
+      have := outbreak_step hE _ k (n - k) rfl _ (shift k)
+      rw [show n - k + 1 = n + 1 - k by omega] at this
+      refine ⟨this.1, le_trans (le_of_eq ?_) this.2⟩
+      congr 1; funext v; congr 1; omega
+    rw [household, household, Bern_succ]
+    have a : Bern n p (fun k => outbreak E k (n + 1 - k) fun v => F (v + k)) ≤
+        Bern n p fun k => outbreak E k (n - k) fun v => F (v + k) :=
+      Bern_mono h0 h1 fun k hk => (st k hk).1
+    have b : Bern n p (fun k => outbreak E (k + 1) (n + 1 - (k + 1)) fun v => F (v + (k + 1))) ≤
+        Bern n p fun k => outbreak E k (n - k) fun v => F (v + k) :=
+      Bern_mono h0 h1 fun k hk => by
+        rw [show n + 1 - (k + 1) = n - k by omega]; exact (st k hk).2.trans (st k hk).1
+    have a' := mul_le_mul_of_nonneg_left a h0
+    have b' := mul_le_mul_of_nonneg_left b (sub_nonneg.2 h1)
+    linarith
+
+lemma household_congr (E : (ℝ → ℝ) → ℝ) (p : ℝ) {n : ℕ} {F G : ℕ → ℝ} (h : ∀ v ≤ n, F v = G v) :
+    household E p n F = household E p n G :=
+  Bern_congr fun k _ => outbreak_congr E _ _ _ rfl _ _ fun _ _ => h _ (by omega)
+
+lemma household_lin (hE : IsMean E) (p : ℝ) (n : ℕ) (a b : ℝ) (F G : ℕ → ℝ) :
+    household E p n (fun v => a * F v + b * G v) = a * household E p n F + b * household E p n G := by
+  rw [household, household, household, ← Bern_lin]
+  exact Bern_congr fun k _ => outbreak_lin hE _ _ _ _ _ rfl _ _
+
+lemma household_one (hE : IsMean E) (p : ℝ) (n : ℕ) : household E p n (fun _ => 1) = 1 := by
+  exact (Bern_congr fun k _ => outbreak_one hE _ k (n - k) rfl).trans (Bern_one n p)
+
+lemma household_mono (hE : IsMean E) {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) {n : ℕ} {F G : ℕ → ℝ}
+    (h : ∀ v ≤ n, F v ≤ G v) : household E p n F ≤ household E p n G :=
+  Bern_mono h0 h1 fun k _ => outbreak_mono hE _ _ _ rfl _ _ fun _ _ => h _ (by omega)
+
+/-! ### The change of measure -/
+
+/-- The mean for the law with the density `y^k / E y^k`. -/
+def tilt (E : (ℝ → ℝ) → ℝ) (k : ℕ) (f : ℝ → ℝ) : ℝ := E (fun y => y ^ k * f y) / E fun y => y ^ k
+
+lemma tilt_isMean (hE : IsMean E) {k : ℕ} (hk : 0 < E fun y => y ^ k) : IsMean (tilt E k) where
+  one := by simp only [tilt, mul_one]; exact div_self hk.ne'
+  lin a b f g hf hg := by
+    have := hE.lin a b (fun y => y ^ k * f y) (fun y => y ^ k * g y) (by fun_prop) (by fun_prop)
+    simp only [tilt]
+    rw [show (fun x => x ^ k * (a * f x + b * g x)) =
+      fun x => a * (x ^ k * f x) + b * (x ^ k * g x) by funext x; ring, this]
+    ring
+  mono f g hf hg h := div_le_div_of_nonneg_right
+    (hE.mono _ _ (by fun_prop) (by fun_prop) fun x h0 h1 =>
+      mul_le_mul_of_nonneg_left (h x h0 h1) (pow_nonneg h0 k)) hk.le
+
+/-- Larger `k` gives more weight to large `y`, that is, to short infectious periods. -/
+lemma tilt_mono (hE : IsMean E) (hpos : ∀ k, 0 < E fun y => y ^ k) {j k : ℕ} (hjk : j ≤ k)
+    {g : ℝ → ℝ} (hg : Continuous g) (hm : ∀ x y, 0 ≤ x → x ≤ y → y ≤ 1 → g x ≤ g y) :
+    tilt E j g ≤ tilt E k g := by
+  rcases hjk.eq_or_lt with rfl | hjk
+  · exact le_rfl
+  obtain ⟨d, hd, rfl⟩ : ∃ d, d ≠ 0 ∧ k = j + d := ⟨k - j, by omega, by omega⟩
+  set r := (E fun y => y ^ (j + d)) / E fun y => y ^ j with hr
+  have r0 : 0 ≤ r := (div_pos (hpos _) (hpos _)).le
+  have r1 : r ≤ 1 := (div_le_one (hpos j)).2 (hE.mono _ _ (by fun_prop) (by fun_prop)
+    fun x h0 h1 => pow_le_pow_of_le_one h0 h1 (by omega))
+  set a := r ^ ((d : ℝ)⁻¹) with ha
+  have a0 : 0 ≤ a := Real.rpow_nonneg r0 _
+  have ad : a ^ d = r := Real.rpow_inv_natCast_pow r0 hd
+  have a1 : a ≤ 1 := Real.rpow_le_one r0 r1 (by positivity)
+  have key : E (fun y => 0 * y + 0 * y) ≤ E fun y => 1 * (y ^ (j + d) * g y) + (-1) *
+      (r * (y ^ j * g y) + g a * (y ^ (j + d) - r * y ^ j)) := by
+    refine hE.mono _ _ (by fun_prop) (by fun_prop) fun y h0 h1 => ?_
+    have : 0 ≤ y ^ j * ((y ^ d - a ^ d) * (g y - g a)) := by
+      refine mul_nonneg (pow_nonneg h0 j) ?_
+      rcases le_total y a with h | h
+      · exact mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 (pow_le_pow_left₀ h0 h d))
+          (sub_nonpos.2 (hm _ _ h0 h a1))
+      · exact mul_nonneg (sub_nonneg.2 (pow_le_pow_left₀ a0 h d)) (sub_nonneg.2 (hm _ _ a0 h h1))
+    rw [ad] at this
+    rw [pow_add]; linarith
+  rw [hE.lin _ _ _ _ (by fun_prop) (by fun_prop), hE.lin _ _ _ _ (by fun_prop) (by fun_prop),
+    hE.lin _ _ _ _ (by fun_prop) (by fun_prop)] at key
+  have e : E (fun y => y ^ (j + d) - r * y ^ j) = 0 := by
+    have := hE.lin 1 (-r) (fun y => y ^ (j + d)) (fun y => y ^ j) (by fun_prop) (by fun_prop)
+    rw [show (fun y : ℝ => y ^ (j + d) - r * y ^ j) =
+      fun y => 1 * y ^ (j + d) + -r * y ^ j by funext y; ring, this, hr]
+    have := (hpos j).ne'
+    field_simp; ring
+  rw [e] at key
+  rw [tilt, tilt, div_le_div_iff₀ (hpos _) (hpos _)]
+  have k2 : r * E (fun y => y ^ j * g y) ≤ E fun y => y ^ (j + d) * g y := by linarith
+  rw [hr, div_mul_eq_mul_div, div_le_iff₀ (hpos j)] at k2
+  linarith
+
+lemma outbreak_tilt (hE : IsMean E) (hpos : ∀ k, 0 < E fun y => y ^ k) {j k : ℕ} (hjk : j ≤ k)
+    (N : ℕ) : ∀ i s, i + s = N → ∀ F : ℕ → ℝ, Antitone F →
+      outbreak (tilt E j) i s F ≤ outbreak (tilt E k) i s F := by
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro i s hN F hF
+    have shift : ∀ k, Antitone fun v => F (v + k) := fun k a b h => hF (by omega)
+    cases i with
+    | zero => rw [outbreak_zero, outbreak_zero]
+    | succ i =>
+      rw [outbreak_succ, outbreak_succ]
+      refine (tilt_mono hE hpos hjk (Bern_cont _ _) fun x y h0 hxy h1 =>
+        Bern_anti h0 hxy h1 s _ fun h hh => ?_).trans
+        ((tilt_isMean hE (hpos k)).mono _ _ (Bern_cont _ _) (Bern_cont _ _) fun y h0 h1 =>
+          Bern_mono h0 h1 fun h hh => ih (i + s) (by omega) _ _ (by omega) _ (shift h))
+      have := (outbreak_step (tilt_isMean hE (hpos j)) _ (i + h) (s - (h + 1)) rfl _ (shift h)).2
+      rw [show s - (h + 1) + 1 = s - h by omega] at this
+      refine le_trans (le_of_eq ?_) this
+      rw [show i + (h + 1) = i + h + 1 by omega]
+      congr 1; funext v; congr 1; omega
+
+lemma household_tilt (hE : IsMean E) (hpos : ∀ k, 0 < E fun y => y ^ k) {j k : ℕ} (hjk : j ≤ k)
+    {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (n : ℕ) {F : ℕ → ℝ} (hF : Antitone F) :
+    household (tilt E j) p n F ≤ household (tilt E k) p n F :=
+  Bern_mono h0 h1 fun h _ => outbreak_tilt hE hpos hjk _ _ _ rfl _ fun a b hab => hF (by omega)
+
+/-- The formula with the change of measure, for an outbreak. -/
+lemma outbreak_choose (hE : IsMean E) {k : ℕ} (hk : 0 < E fun y => y ^ k) (z : ℝ) (N : ℕ) :
+    ∀ i s, i + s = N → k ≤ s →
+    outbreak E i s (fun v => (s - v).choose k * z ^ (s - v - k)) = s.choose k *
+      ((E fun y => y ^ k) ^ i * outbreak (tilt E k) i (s - k)
+        fun v => (E fun y => y ^ k) ^ v * z ^ (s - k - v)) := by
+  set m := E fun y => y ^ k with hm
+  induction N using Nat.strong_induction_on with
+  | _ N ih =>
+    intro i s hN hs
+    cases i with
+    | zero => simp [outbreak_zero]
+    | succ i =>
+      have hT := tilt_isMean hE hk
+      rw [outbreak_succ, outbreak_succ]
+      have e : ∀ y : ℝ, Bern s y (fun h => outbreak E (i + h) (s - h)
+          fun v => ((s - (v + h)).choose k : ℝ) * z ^ (s - (v + h) - k)) =
+          (s.choose k * m ^ i) * (y ^ k * Bern (s - k) y fun h => outbreak (tilt E k) (i + h) (s - k - h)
+            fun v => m ^ (v + h) * z ^ (s - k - (v + h))) := fun y => by
+        have e1 : Bern s y (fun h => outbreak E (i + h) (s - h)
+            fun v => ((s - (v + h)).choose k : ℝ) * z ^ (s - (v + h) - k)) =
+            Bern s y fun h => (s - h).choose k * (m ^ i * outbreak (tilt E k) (i + h) (s - k - h)
+              fun v => m ^ (v + h) * z ^ (s - k - (v + h))) := by
+          refine Bern_congr fun h hh => ?_
+          have e2 : (fun v => ((s - (v + h)).choose k : ℝ) * z ^ (s - (v + h) - k)) =
+              fun v => ((s - h - v).choose k : ℝ) * z ^ (s - h - v - k) := by
+            funext v; rw [show s - (v + h) = s - h - v by omega]
+          rw [e2]
+          rcases le_or_gt k (s - h) with hk' | hk'
+          · rw [ih (i + s) (by omega) (i + h) (s - h) (by omega) hk']
+            rw [show s - h - k = s - k - h by omega, pow_add, mul_assoc (m ^ i),
+              ← outbreak_smul hT]
+            congr 3; funext v
+            rw [show s - k - (v + h) = s - k - h - v by omega]; ring
+          · rw [Nat.choose_eq_zero_of_lt hk', outbreak_congr E _ _ _ rfl _ (fun _ => 0 * 1 + 0 * 1)
+              fun v hv => by rw [Nat.choose_eq_zero_of_lt (by omega)]; ring,
+              outbreak_lin hE 0 0 _ _ _ rfl (fun _ => 1) fun _ => 1]
+            simp
+        have e4 := Bern_lin (s - k) y (m ^ i) 0 (fun h => outbreak (tilt E k) (i + h) (s - k - h)
+              fun v => m ^ (v + h) * z ^ (s - k - (v + h))) fun _ => 0
+        simp only [zero_mul, add_zero] at e4
+        rw [e1, Bern_choose hs, e4]; ring
+      simp only [e]
+      rw [hE.const_mul (s.choose k * m ^ i) (f := fun y => y ^ k * Bern (s - k) y fun h =>
+        outbreak (tilt E k) (i + h) (s - k - h) fun v => m ^ (v + h) * z ^ (s - k - (v + h)))
+        ((continuous_pow k).mul (Bern_cont _ _)), tilt, ← hm]
+      have := hk.ne'
+      field_simp
+      ring
+
+/-- The formula with the change of measure, for a household:
+`E C(S,k) z^(S-k) = C(n,k) p^k E^(k)[m_k^v z^(n-k-v)]`, where `S` is the number of survivors, `m_k = E y^k`,
+and `v` is the number of infected persons among `n - k` persons under the changed law. -/
+theorem household_choose (hE : IsMean E) {k : ℕ} (hk : 0 < E fun y => y ^ k) (z p : ℝ) {n : ℕ}
+    (hn : k ≤ n) : household E p n (fun v => (n - v).choose k * z ^ (n - v - k)) =
+      n.choose k * (p ^ k * household (tilt E k) p (n - k)
+        fun v => (E fun y => y ^ k) ^ v * z ^ (n - k - v)) := by
+  set m := E fun y => y ^ k with hm
+  have hT := tilt_isMean hE hk
+  rw [household, household, ← Bern_choose hn]
+  refine Bern_congr fun h hh => ?_
+  have e2 : (fun v => ((n - (v + h)).choose k : ℝ) * z ^ (n - (v + h) - k)) =
+      fun v => ((n - h - v).choose k : ℝ) * z ^ (n - h - v - k) := by
+    funext v; rw [show n - (v + h) = n - h - v by omega]
+  rw [e2]
+  rcases le_or_gt k (n - h) with hk' | hk'
+  · rw [outbreak_choose hE hk z _ h (n - h) rfl hk']
+    rw [show n - h - k = n - k - h by omega, ← hm, ← outbreak_smul hT]
+    congr 2; funext v
+    rw [show n - k - (v + h) = n - k - h - v by omega]; ring
+  · rw [Nat.choose_eq_zero_of_lt hk', outbreak_congr E _ _ _ rfl _ (fun _ => 0 * 1 + 0 * 1)
+      fun v hv => by rw [Nat.choose_eq_zero_of_lt (by omega)]; ring,
+      outbreak_lin hE 0 0 _ _ _ rfl (fun _ => 1) fun _ => 1]
+    simp
+
+lemma household_smul (hE : IsMean E) (p : ℝ) (n : ℕ) (a : ℝ) (F : ℕ → ℝ) :
+    household E p n (fun v => a * F v) = a * household E p n F := by
+  have := household_lin hE p n a 0 F F
+  simpa using this
+
+/-! ### The formulas (2.5) and (2.2) of the source describe this epidemic -/
+
+/-- **The system (2.5) gives the law of the epidemic.** For `F v = 1` if `v = u` and `0` otherwise, the
+right side is the probability that `u` persons are infected. -/
+theorem P_is_law (hE : IsMean E) (hpos : ∀ k, 0 < E fun y => y ^ k) {p : ℝ} (hp : 0 < p) (n : ℕ)
+    (F : ℕ → ℝ) : ∑ v ∈ range (n + 1), P (fun k => E fun y => y ^ k) p n v * F v =
+      household E p n F := by
+  set φ : ℕ → ℝ := fun k => E fun y => y ^ k with hφ
+  -- both sides agree for the functions `C(n-v,k) φ_k^(n-v-k)`
+  have base : ∀ k ≤ n, ∑ v ∈ range (n + 1), P φ p n v * ((n - v).choose k * φ k ^ (n - v - k)) =
+      household E p n fun v => (n - v).choose k * φ k ^ (n - v - k) := fun k hk => by
+    rw [mean_P hpos hp hk, household_choose hE (hpos k) _ _ hk]
+    have : household (tilt E k) p (n - k) (fun v => (E fun y => y ^ k) ^ v * φ k ^ (n - k - v)) =
+        φ k ^ (n - k) := by
+      rw [household_congr (G := fun v => φ k ^ (n - k) * (fun _ => 1) v), household_smul
+        (tilt_isMean hE (hpos k)), household_one (tilt_isMean hE (hpos k)), mul_one]
+      intro v hv
+      rw [mul_one, ← pow_add]; congr 1; omega
+    rw [this]; ring
+  -- these functions span all functions on `0, …, n`
+  suffices H : ∀ m ≤ n + 1, ∀ F : ℕ → ℝ, (∀ v ≤ n, m ≤ v → F v = 0) →
+      ∑ v ∈ range (n + 1), P φ p n v * F v = household E p n F from
+    H (n + 1) le_rfl F fun v h1 h2 => by omega
+  intro m
+  induction m with
+  | zero =>
+    intro _ F h
+    rw [household_congr E p (G := fun v => 0 * (fun _ => 1) v) fun v hv => by
+      rw [h v hv (Nat.zero_le v)]; ring, household_smul hE, zero_mul]
+    exact sum_eq_zero fun v hv => by
+      rw [h v (by have := mem_range.1 hv; omega) (Nat.zero_le v), mul_zero]
+  | succ m ih =>
+    intro hm F h
+    have hk : n - m ≤ n := Nat.sub_le n m
+    set e : ℕ → ℝ := fun v => (n - v).choose (n - m) * φ (n - m) ^ (n - v - (n - m)) with he
+    have h1 := ih (by omega) (fun v => 1 * F v + -F m * e v) fun v hv hmv => by
+      rcases hmv.eq_or_lt with rfl | hmv
+      · simp [he]
+      · rw [h v hv hmv, he]
+        simp only
+        rw [Nat.choose_eq_zero_of_lt (by omega)]; simp
+    rw [household_lin hE] at h1
+    have h2 := base (n - m) hk
+    have h3 : ∑ v ∈ range (n + 1), P φ p n v * (1 * F v + -F m * e v) =
+        ∑ v ∈ range (n + 1), P φ p n v * F v + -F m * ∑ v ∈ range (n + 1), P φ p n v * e v := by
+      rw [mul_sum, ← sum_add_distrib]; exact sum_congr rfl fun v _ => by ring
+    rw [h3, h2] at h1
+    linarith
+
+/-- **Formula (2.2) gives the mean size of an outbreak** that one infected person starts among `n`
+persons, including this person. -/
+theorem mu_is_mean (hE : IsMean E) (hpos : ∀ k, 0 < E fun y => y ^ k) (n : ℕ) :
+    mu (fun k => E fun y => y ^ k) (n + 1) = outbreak E 1 n fun v => (v : ℝ) + 1 := by
+  set φ : ℕ → ℝ := fun k => E fun y => y ^ k with hφ
+  have base : ∀ k ≤ n, outbreak E 1 n (fun v => (n - v).choose k * φ k ^ (n - v - k)) =
+      n.choose k * φ k ^ (n + 1 - k) := fun k hk => by
+    have hT := tilt_isMean hE (hpos k)
+    rw [outbreak_choose hE (hpos k) _ _ 1 n rfl hk, outbreak_congr _ _ 1 (n - k) rfl _
+      (fun v => φ k ^ (n - k) * (fun _ => 1) v), outbreak_smul hT, outbreak_one hT _ _ _ rfl,
+      show n + 1 - k = n - k + 1 by omega]
+    · ring
+    · intro v hv
+      rw [mul_one, ← pow_add]; congr 1; omega
+  have lin : ∀ m, outbreak E 1 n (fun v => ∑ k ∈ range m, beta φ k * ((n - v).choose k *
+      φ k ^ (n - v - k))) = ∑ k ∈ range m, beta φ k * outbreak E 1 n fun v => (n - v).choose k *
+        φ k ^ (n - v - k) := fun m => by
+    induction m with
+    | zero =>
+      have := outbreak_smul hE 0 1 n fun _ => 1
+      simpa using this
+    | succ m ih =>
+      rw [sum_range_succ, ← ih, ← one_mul (outbreak E 1 n fun v => ∑ k ∈ range m, _),
+        ← outbreak_lin hE _ _ _ _ _ rfl]
+      congr 1; funext v; rw [sum_range_succ]; ring
+  have h1 : outbreak E 1 n (fun v => ((n - v : ℕ) : ℝ)) =
+      ∑ k ∈ range (n + 1), n.choose k * beta φ k * φ k ^ (n + 1 - k) := by
+    have : (fun v => ((n - v : ℕ) : ℝ)) = fun v => ∑ k ∈ range (n + 1), beta φ k *
+        ((n - v).choose k * φ k ^ (n - v - k)) := by
+      funext v; rw [s_expand φ (Nat.sub_le n v)]
+    rw [this, lin]
+    exact sum_congr rfl fun k hk => by rw [base k (by have := mem_range.1 hk; omega)]; ring
+  have h2 : outbreak E 1 n (fun v => (v : ℝ) + 1) = outbreak E 1 n fun v => ((n + 1 : ℕ) : ℝ) *
+      (fun _ => 1) v + -1 * (fun v => ((n - v : ℕ) : ℝ)) v :=
+    outbreak_congr E _ 1 n rfl _ _ fun v hv => by push_cast [hv]; ring
+  rw [h2, outbreak_lin hE _ _ _ _ _ rfl, outbreak_one hE _ _ _ rfl, mu, Nat.add_sub_cancel, ← h1]
+  ring
+
+/-! ## 10. More infection inside the household -/
+
+/-- If the sign of `d` changes at most once, from `-` to `+`. -/
+lemma one_sign {n : ℕ} (hn : 1 ≤ n) {w d : ℕ → ℝ} (hw : ∀ k ∈ Icc 1 n, 0 < w k) (dn : 0 < d n)
+    (step : ∀ j ∈ Icc 1 n, ∀ k ∈ Icc 1 n, j < k → 0 ≤ d j → 0 ≤ d k)
+    (hs : 0 ≤ ∑ k ∈ Icc 1 n, w k * d k) : w n * d n ≤ ∑ k ∈ Icc 1 n, k * (w k * d k) := by
+  have hnn : n ∈ Icc 1 n := mem_Icc.2 ⟨hn, le_rfl⟩
+  have ex : ∃ k, k ∈ Icc 1 n ∧ 0 ≤ d k := ⟨n, hnn, dn.le⟩
+  classical
+  set m := Nat.find ex with hm
+  obtain ⟨hmI, hmd⟩ : m ∈ Icc 1 n ∧ 0 ≤ d m := Nat.find_spec ex
+  have below : ∀ k ∈ Icc 1 n, k < m → d k < 0 := fun k hk hkm => by
+    by_contra h; exact Nat.find_min ex hkm ⟨hk, not_lt.1 h⟩
+  have m1 : (1 : ℝ) ≤ m := by exact_mod_cast (mem_Icc.1 hmI).1
+  have mn : (m : ℝ) ≤ n := by exact_mod_cast (mem_Icc.1 hmI).2
+  have zero := mul_nonneg (sub_nonneg.2 m1) hs
+  have nonneg : ∀ k ∈ Icc 1 n, 0 ≤ ((k : ℝ) - (m - 1)) * (w k * d k) := fun k hk => by
+    rcases lt_or_ge k m with h | h
+    · have h' : (k : ℝ) + 1 ≤ m := by exact_mod_cast h
+      exact mul_nonneg_of_nonpos_of_nonpos (by linarith)
+        (mul_neg_of_pos_of_neg (hw k hk) (below k hk h)).le
+    · have h' : (m : ℝ) ≤ k := by exact_mod_cast h
+      have hdk : 0 ≤ d k := by
+        rcases h.eq_or_lt with h | h
+        · rw [← h]; exact hmd
+        · exact step m hmI k hk h hmd
+      exact mul_nonneg (by linarith) (mul_nonneg (hw k hk).le hdk)
+  have key := single_le_sum nonneg hnn
+  have split : ∑ k ∈ Icc 1 n, ((k : ℝ) - (m - 1)) * (w k * d k) =
+      ∑ k ∈ Icc 1 n, k * (w k * d k) - (m - 1) * ∑ k ∈ Icc 1 n, w k * d k := by
+    rw [mul_sum, ← sum_sub_distrib]; exact sum_congr rfl fun k _ => by ring
+  have := mul_pos (hw n hnn) dn
+  nlinarith
+
+/-- Jensen's inequality. -/
+lemma household_jensen (hE : IsMean E) {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) (n : ℕ) {G : ℕ → ℝ}
+    (hG : ∀ v, 0 ≤ G v) {r : ℝ} (hr : 1 ≤ r) :
+    household E p n G ^ r ≤ household E p n fun v => G v ^ r := by
+  have nn : ∀ {K : ℕ → ℝ}, (∀ v, 0 ≤ K v) → 0 ≤ household E p n K := fun {K} hK => by
+    have := household_mono hE h0 h1 (n := n) (F := fun v => 0 * (fun _ => 1) v) (G := K)
+      fun v _ => by simpa using hK v
+    rwa [household_smul hE, zero_mul] at this
+  set a := household E p n G with ha
+  rcases (nn hG).eq_or_lt with h | h
+  · rw [← ha] at h
+    rw [← h, Real.zero_rpow (by linarith)]
+    exact nn fun v => Real.rpow_nonneg (hG v) r
+  · rw [← ha] at h
+    have t : ∀ v ≤ n, (a ^ r * r / a) * G v + (a ^ r * (1 - r)) * (fun _ => 1) v ≤ G v ^ r :=
+      fun v _ => by
+        have := one_add_mul_self_le_rpow_one_add (s := G v / a - 1)
+          (by have := div_nonneg (hG v) h.le; linarith) hr
+        rw [add_sub_cancel, Real.div_rpow (hG v) h.le, le_div_iff₀ (Real.rpow_pos_of_pos h r)] at this
+        refine le_trans (le_of_eq ?_) this
+        field_simp; ring
+    have := household_mono hE h0 h1 t
+    rw [household_lin hE, household_one hE, ← ha] at this
+    refine le_trans (le_of_eq ?_) this
+    field_simp; ring
+
+/-- What is used of the larger local rate during the first epidemic: `ψ_k = E y^k` for the larger rate,
+`φ_k` for the ordinary rate. -/
+structure Stronger (φ : ℕ → ℝ) (E : (ℝ → ℝ) → ℝ) : Prop where
+  isMean : IsMean E
+  pos : ∀ k, 0 < E fun y => y ^ k
+  lt : ∀ k, 1 ≤ k → (E fun y => y ^ k) < φ k
+  ratio : ∀ j k : ℕ, 1 ≤ j → j < k →
+    ((E fun y => y ^ j) / φ j) ^ ((k : ℝ) / j) ≤ (E fun y => y ^ k) / φ k
+
+/-- The threshold parameter for the next epidemic, which has the ordinary local rate (`φ`), after a
+first epidemic with another local rate (`ψ`). For `ψ = φ` this is `RDI`. -/
+def Rnext (φ ψ : ℕ → ℝ) (c : ℝ) (n : ℕ) (p : ℝ) : ℝ :=
+  ∑ v ∈ range (n + 1), P ψ p n v * (((n - v : ℕ) : ℝ) / n * mu φ (n - v) * c)
+
+/-- The change of measure: `E^(k) (ψ_k/φ_k)^v`, where `v` persons of `n - k` are infected. -/
+def H (φ : ℕ → ℝ) (E : (ℝ → ℝ) → ℝ) (p : ℝ) (n k : ℕ) : ℝ :=
+  household (tilt E k) p (n - k) fun v => ((E fun y => y ^ k) / φ k) ^ v
+
+/-- The mean of `C(S',k) φ_k^(S'-k)` over the survivors `S'` of the first epidemic with more infection
+inside the household. -/
+theorem mean_P_stronger (h : Admissible φ) (hs : Stronger φ E) {p : ℝ} (hp : 0 < p) {n k : ℕ}
+    (hk : k ≤ n) : ∑ v ∈ range (n + 1), P (fun k => E fun y => y ^ k) p n v *
+      ((n - v).choose k * φ k ^ (n - v - k)) = n.choose k * (φ k ^ (n - k) * p ^ k * H φ E p n k) := by
+  rw [P_is_law hs.isMean hs.pos hp, household_choose hs.isMean (hs.pos k) _ _ hk]
+  suffices e : household (tilt E k) p (n - k) (fun v => (E fun y => y ^ k) ^ v * φ k ^ (n - k - v)) =
+      φ k ^ (n - k) * H φ E p n k by rw [e]; ring
+  rw [H, ← household_smul (tilt_isMean hs.isMean (hs.pos k))]
+  refine household_congr _ _ fun v hv => ?_
+  have := (h.pos k).ne'
+  rw [div_pow, show φ k ^ (n - k) = φ k ^ v * φ k ^ (n - k - v) by rw [← pow_add]; congr 1; omega]
+  field_simp
+
+lemma ratio_pos (h : Admissible φ) (hs : Stronger φ E) (k : ℕ) : 0 < (E fun y => y ^ k) / φ k :=
+  div_pos (hs.pos k) (h.pos k)
+
+lemma ratio_lt (h : Admissible φ) (hs : Stronger φ E) {k : ℕ} (hk : 1 ≤ k) :
+    (E fun y => y ^ k) / φ k < 1 := (div_lt_one (h.pos k)).2 (hs.lt k hk)
+
+lemma H_top (φ : ℕ → ℝ) (E : (ℝ → ℝ) → ℝ) (p : ℝ) (n : ℕ) : H φ E p n n = 1 := by
+  simp [H, household, Bern, outbreak_zero]
+
+lemma H_le (h : Admissible φ) (hs : Stronger φ E) {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) {n k : ℕ}
+    (hk : 1 ≤ k) : H φ E p n k ≤ 1 := by
+  rw [← household_one (tilt_isMean hs.isMean (hs.pos k)) p (n - k)]
+  exact household_mono (tilt_isMean hs.isMean (hs.pos k)) h0 h1 fun v _ =>
+    pow_le_one₀ (ratio_pos h hs k).le (ratio_lt h hs hk).le
+
+lemma H_lt (h : Admissible φ) (hs : Stronger φ E) {p : ℝ} (h0 : 0 ≤ p) (h1 : p < 1) {n : ℕ}
+    (hn : 2 ≤ n) : H φ E p n 1 < 1 := by
+  have hT := tilt_isMean hs.isMean (hs.pos 1)
+  have anti : Antitone fun v : ℕ => ((E fun y => y ^ 1) / φ 1) ^ v :=
+    pow_right_anti₀ (ratio_pos h hs 1).le (ratio_lt h hs le_rfl).le
+  refine (household_anti hT h0 h1.le anti (by omega : 1 ≤ n - 1)).trans_lt ?_
+  have e : household (tilt E 1) p 1 (fun v : ℕ => ((E fun y => y ^ 1) / φ 1) ^ v) =
+      p + (1 - p) * ((E fun y => y ^ 1) / φ 1) := by
+    have a : outbreak (tilt E 1) 1 0 (fun v : ℕ => ((E fun y => y ^ 1) / φ 1) ^ (v + 1)) =
+        (E fun y => y ^ 1) / φ 1 := by
+      rw [outbreak_succ]
+      simp only [Bern, outbreak_zero, zero_add, range_one, sum_singleton, add_zero]
+      have := hT.const_mul ((E fun y => y ^ 1) / φ 1) (f := fun _ => 1) continuous_const
+      rw [hT.one, mul_one] at this
+      simpa using this
+    simp [household, Bern, sum_range_succ, outbreak_zero] at a ⊢
+    rw [a]; exact Or.inl rfl
+  rw [e]
+  nlinarith [ratio_lt h hs le_rfl]
+
+/-- The `k`-th root of `R_k = (p'/p)^k H_k` increases. Here `x = p'/p`. -/
+lemma root_mono (h : Admissible φ) (hs : Stronger φ E) {p : ℝ} (h0 : 0 ≤ p) (h1 : p ≤ 1) {n j k : ℕ}
+    (hj : 1 ≤ j) (hjk : j < k) {x : ℝ} (hx : 0 < x) (hR : 1 ≤ x ^ j * H φ E p n j) :
+    1 ≤ x ^ k * H φ E p n k := by
+  have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
+  have hr : (1 : ℝ) ≤ (k : ℝ) / j := (one_le_div hj0).2 (by exact_mod_cast hjk.le)
+  have hTk := tilt_isMean hs.isMean (hs.pos k)
+  set a := (E fun y => y ^ j) / φ j with ha
+  set b := (E fun y => y ^ k) / φ k with hb
+  have a0 : 0 < a := ratio_pos h hs j
+  have anti : Antitone fun v : ℕ => a ^ v := pow_right_anti₀ a0.le (ratio_lt h hs hj).le
+  have s1 : H φ E p n j ≤ household (tilt E k) p (n - k) fun v => a ^ v :=
+    (household_tilt hs.isMean hs.pos hjk.le h0 h1 _ anti).trans
+      (household_anti hTk h0 h1 anti (by omega))
+  have hH : 0 < H φ E p n j := by
+    by_contra hc
+    have := mul_nonpos_of_nonneg_of_nonpos (pow_pos hx j).le (not_lt.1 hc)
+    linarith
+  have s2 : H φ E p n j ^ ((k : ℝ) / j) ≤ H φ E p n k := by
+    refine (Real.rpow_le_rpow hH.le s1 (by linarith)).trans
+      ((household_jensen hTk h0 h1 _ (fun v => pow_nonneg a0.le v) hr).trans ?_)
+    refine household_mono hTk h0 h1 fun v _ => ?_
+    have : (a ^ v) ^ ((k : ℝ) / j) = (a ^ ((k : ℝ) / j)) ^ v := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul a0.le, mul_comm, Real.rpow_mul a0.le,
+        Real.rpow_natCast]
+    rw [this]
+    exact pow_le_pow_left₀ (Real.rpow_nonneg a0.le _) (hs.ratio j k hj hjk) v
+  have s3 : (1 : ℝ) ≤ (x ^ j * H φ E p n j) ^ ((k : ℝ) / j) := Real.one_le_rpow hR (by linarith)
+  have s4 : (x ^ j) ^ ((k : ℝ) / j) = x ^ k := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hx.le, mul_div_cancel₀ _ hj0.ne', Real.rpow_natCast]
+  rw [Real.mul_rpow (pow_pos hx j).le hH.le, s4] at s3
+  exact s3.trans (mul_le_mul_of_nonneg_left s2 (pow_pos hx k).le)
+
+/-- `Rnext` in the weights `β_k C(n,k)`. -/
+lemma Rnext_eq (h : Admissible φ) (hs : Stronger φ E) (c : ℝ) (n : ℕ) {p : ℝ} (hp : 0 < p) :
+    Rnext φ (fun k => E fun y => y ^ k) c n p = c / n * ∑ k ∈ Icc 1 n,
+      k * (beta φ k * n.choose k * (φ k ^ (n - k) * p ^ k * H φ E p n k)) := by
+  have h2 := (swap φ (n := n) (fun v => P (fun k => E fun y => y ^ k) p n v) _
+    fun k hk => mean_P_stronger h hs hp hk).2
+  rw [← to_Icc (fun k => (k : ℝ) * (beta φ k * n.choose k * (φ k ^ (n - k) * p ^ k * H φ E p n k)))
+    (by simp)]
+  simp only [mul_assoc (beta φ _)]
+  rw [← h2, Rnext, mul_sum]
+  exact sum_congr rfl fun v _ => by ring
+
+/-- The mean number of survivors. -/
+lemma mean_S_stronger (h : Admissible φ) (hs : Stronger φ E) {n : ℕ} (hn : 0 < n) {p : ℝ} (hp : 0 < p) :
+    ∑ k ∈ Icc 1 n, beta φ k * n.choose k * (φ k ^ (n - k) * p ^ k * H φ E p n k) =
+      (1 - infected (fun k => E fun y => y ^ k) n p) * n := by
+  have h1 := (swap φ (n := n) (fun v => P (fun k => E fun y => y ^ k) p n v) _
+    fun k hk => mean_P_stronger h hs hp hk).1
+  rw [← to_Icc (fun k => beta φ k * n.choose k * (φ k ^ (n - k) * p ^ k * H φ E p n k))
+    (by simp [beta_zero]), sum_congr rfl fun k _ => by rw [mul_assoc (beta φ k)], ← h1]
+  have hn' : (n : ℝ) ≠ 0 := by positivity
+  have s1 : ∑ v ∈ range (n + 1), P (fun k => E fun y => y ^ k) p n v = 1 := by
+    have := P_is_law hs.isMean hs.pos hp n fun _ => 1
+    rw [household_one hs.isMean] at this
+    simpa using this
+  have e : ∑ v ∈ range (n + 1), P (fun k => E fun y => y ^ k) p n v * ((n - v : ℕ) : ℝ) =
+      n * ∑ v ∈ range (n + 1), P (fun k => E fun y => y ^ k) p n v -
+        ∑ v ∈ range (n + 1), v * P (fun k => E fun y => y ^ k) p n v := by
+    rw [mul_sum, ← sum_sub_distrib]
+    refine sum_congr rfl fun v hv => ?_
+    have hv : v ≤ n := by have := mem_range.1 hv; omega
+    push_cast [hv]; ring
+  rw [e, s1, infected]
+  field_simp
+
+/-- **One household, more infection inside**, with an explicit gap. If the first epidemic with the larger
+local rate (escape probability `p'`) infects at most as many persons as the ordinary one (`p`), then
+the threshold parameter for the next epidemic is larger after it. -/
+theorem RDI_add_gap_le_Rnext (h : Admissible φ) (hs : Stronger φ E) {c : ℝ} (hc : 0 < c) {n : ℕ}
+    (hn : 2 ≤ n) {p p' : ℝ} (hp0 : 0 < p) (hp0' : 0 < p') (hp1' : p' < 1)
+    (hz : infected (fun k => E fun y => y ^ k) n p' ≤ infected φ n p) :
+    p < p' ∧ RDI φ c n p + c / n * (beta φ n * (p' ^ n - p ^ n)) ≤
+      Rnext φ (fun k => E fun y => y ^ k) c n p' := by
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have hnn : n ∈ Icc 1 n := mem_Icc.2 ⟨by omega, le_rfl⟩
+  have h1n : 1 ∈ Icc 1 n := mem_Icc.2 ⟨le_rfl, by omega⟩
+  set w : ℕ → ℝ := fun k => beta φ k * n.choose k * (φ k ^ (n - k) * p ^ k) with hw
+  set d : ℕ → ℝ := fun k => (p' / p) ^ k * H φ E p' n k - 1 with hd
+  have wpos : ∀ k ∈ Icc 1 n, 0 < w k := fun k hk =>
+    mul_pos (mul_pos (beta_pos h.zero h.anti (mem_Icc.1 hk).1)
+      (by exact_mod_cast Nat.choose_pos (mem_Icc.1 hk).2))
+      (mul_pos (pow_pos (h.pos k) _) (pow_pos hp0 k))
+  have wd : ∀ k, w k * d k = beta φ k * n.choose k * (φ k ^ (n - k) * p' ^ k * H φ E p' n k) - w k :=
+    fun k => by
+      simp only [hw, hd, div_pow]
+      have := (pow_pos hp0 k).ne'
+      field_simp
+  have sum0 : 0 ≤ ∑ k ∈ Icc 1 n, w k * d k := by
+    simp only [wd, sum_sub_distrib]
+    rw [mean_S_stronger h hs (by omega) hp0', mean_S h (by omega) hp0, ← sub_mul]
+    exact mul_nonneg (by linarith) hn0.le
+  have x0 : 0 < p' / p := div_pos hp0' hp0
+  have hpp : p < p' := by
+    by_contra hc'
+    have x1 : p' / p ≤ 1 := (div_le_one hp0).2 (not_lt.1 hc')
+    have le1 : ∀ k ∈ Icc 1 n, w k * d k ≤ 0 := fun k hk => by
+      refine mul_nonpos_of_nonneg_of_nonpos (wpos k hk).le (sub_nonpos.2 ?_)
+      have a := H_le h hs hp0'.le hp1'.le (n := n) (mem_Icc.1 hk).1
+      have b := pow_le_one₀ (n := k) x0.le x1
+      calc _ ≤ (p' / p) ^ k * 1 := mul_le_mul_of_nonneg_left a (pow_pos x0 k).le
+        _ ≤ 1 := by rwa [mul_one]
+    have lt1 : w 1 * d 1 < 0 := by
+      refine mul_neg_of_pos_of_neg (wpos 1 h1n) (sub_neg.2 ?_)
+      have a := H_lt h hs hp0'.le hp1' hn
+      rw [pow_one]
+      calc _ < p' / p * 1 := mul_lt_mul_of_pos_left a x0
+        _ ≤ 1 := by rwa [mul_one]
+    have := sum_lt_sum le1 ⟨1, h1n, lt1⟩
+    simp only [sum_const_zero] at this
+    linarith
+  refine ⟨hpp, ?_⟩
+  have dn : d n = (p' / p) ^ n - 1 := by simp only [hd, H_top, mul_one]
+  have dpos : 0 < d n := by
+    rw [dn]; exact sub_pos.2 (one_lt_pow₀ ((one_lt_div hp0).2 hpp) (by omega))
+  have key := one_sign (by omega) wpos dpos (fun j hj k _ hjk h' => by
+    have := root_mono h hs hp0'.le hp1'.le (n := n) (mem_Icc.1 hj).1 hjk x0 (by simpa [hd] using h')
+    simpa [hd] using this) sum0
+  have wn : w n * d n = beta φ n * (p' ^ n - p ^ n) := by
+    rw [dn]; simp only [hw, Nat.choose_self, Nat.sub_self, pow_zero, Nat.cast_one, div_pow]
+    have := (pow_pos hp0 n).ne'
+    field_simp
+  rw [wn] at key
+  rw [RDI_eq h c n hp0, Rnext_eq h hs c n hp0', ← mul_add]
+  refine mul_le_mul_of_nonneg_left ?_ (div_pos hc hn0).le
+  simp only [wd, mul_sub, sum_sub_distrib] at key
+  linarith
+
+/-! ## 11. Infectious periods, and the conjecture on more infection inside the household -/
+
+/-- The mean of `f y` for `y = e^(-λ T)`, the probability that an infected person does not infect a given
+other person. -/
+def periodMean (Pr : Measure Ω) (T : Ω → ℝ) (lam : ℝ) (f : ℝ → ℝ) : ℝ :=
+  ∫ ω, f (Real.exp (-(lam * T ω))) ∂Pr
+
+lemma periodMean_pow (Pr : Measure Ω) (T : Ω → ℝ) (lam : ℝ) :
+    (fun k => periodMean Pr T lam fun y => y ^ k) = phi Pr T lam := by
+  funext k
+  rw [periodMean, phi]; congr 1; funext ω
+  rw [← Real.exp_nat_mul]; congr 1; ring
+
+lemma exp_le_one {Pr : Measure Ω} {T : Ω → ℝ} (h0 : ∀ᵐ ω ∂Pr, 0 ≤ T ω) {x : ℝ} (hx : 0 ≤ x) :
+    ∀ᵐ ω ∂Pr, Real.exp (-(x * T ω)) ≤ 1 := h0.mono fun ω h => by
+  rw [← Real.exp_zero]; exact Real.exp_le_exp.2 (by nlinarith [mul_nonneg hx h])
+
+section period
+variable {Pr : Measure Ω} [IsProbabilityMeasure Pr] {T : Ω → ℝ} (hT : AEMeasurable T Pr)
+  (h0 : ∀ᵐ ω ∂Pr, 0 ≤ T ω)
+include hT h0
+
+lemma integrable_comp {lam : ℝ} (hl : 0 ≤ lam) {f : ℝ → ℝ} (hf : Continuous f) :
+    Integrable (fun ω => f (Real.exp (-(lam * T ω)))) Pr := by
+  obtain ⟨C, hC⟩ := (isCompact_Icc (a := (0 : ℝ)) (b := 1)).exists_bound_of_continuousOn hf.continuousOn
+  exact Integrable.of_bound
+    (hf.measurable.comp_aemeasurable ((hT.const_mul lam).neg).exp).aestronglyMeasurable C
+    ((exp_le_one h0 hl).mono fun ω h => hC _ ⟨(Real.exp_pos _).le, h⟩)
+
+lemma periodMean_isMean {lam : ℝ} (hl : 0 ≤ lam) : IsMean (periodMean Pr T lam) where
+  one := by simp [periodMean]
+  lin a b f g hf hg := by
+    simp only [periodMean]
+    rw [integral_add ((integrable_comp hT h0 hl hf).const_mul a)
+      ((integrable_comp hT h0 hl hg).const_mul b), integral_const_mul, integral_const_mul]
+  mono f g hf hg h := integral_mono_ae (integrable_comp hT h0 hl hf) (integrable_comp hT h0 hl hg)
+    ((exp_le_one h0 hl).mono fun ω h1 => h _ (Real.exp_pos _).le h1)
+
+lemma integrable_exp {x : ℝ} (hx : 0 ≤ x) : Integrable (fun ω => Real.exp (-(x * T ω))) Pr :=
+  integrable_comp hT h0 hx continuous_id
+
+lemma integral_exp_pos' {x : ℝ} (hx : 0 ≤ x) : 0 < ∫ ω, Real.exp (-(x * T ω)) ∂Pr :=
+  integral_exp_pos (integrable_exp hT h0 hx)
+
+/-- `ln E e^(-x T)` is convex (Hölder's inequality). -/
+lemma convex_log : ConvexOn ℝ (Set.Ioi 0) fun x => Real.log (∫ ω, Real.exp (-(x * T ω)) ∂Pr) := by
+  refine ⟨convex_Ioi 0, fun x hx y hy a b ha hb hab => ?_⟩
+  have hx : 0 < x := hx
+  have hy : 0 < y := hy
+  simp only [smul_eq_mul]
+  rcases ha.eq_or_lt with rfl | ha
+  · simp at hab; subst hab; simp
+  rcases hb.eq_or_lt with rfl | hb
+  · simp at hab; subst hab; simp
+  have hpq : (a⁻¹).HolderConjugate b⁻¹ := Real.HolderConjugate.inv_inv ha hb hab
+  have ex : ∀ {u v : ℝ} (ω : Ω), 0 < u → Real.exp (-(u * v * T ω)) ^ u⁻¹ = Real.exp (-(v * T ω)) :=
+    fun ω hu => by rw [← Real.exp_mul]; congr 1; field_simp
+  have mem : ∀ {u v : ℝ}, 0 < u → 0 < v →
+      MemLp (fun ω => Real.exp (-(u * v * T ω))) (ENNReal.ofReal u⁻¹) Pr := fun hu hv =>
+    MemLp.of_bound (integrable_exp hT h0 (mul_pos hu hv).le).aestronglyMeasurable 1
+      ((exp_le_one h0 (mul_pos hu hv).le).mono fun ω h => by
+        rwa [Real.norm_of_nonneg (Real.exp_pos _).le])
+  have H := integral_mul_le_Lp_mul_Lq_of_nonneg hpq (μ := Pr)
+    (f := fun ω => Real.exp (-(a * x * T ω))) (g := fun ω => Real.exp (-(b * y * T ω)))
+    (Filter.Eventually.of_forall fun ω => (Real.exp_pos _).le)
+    (Filter.Eventually.of_forall fun ω => (Real.exp_pos _).le) (mem ha hx) (mem hb hy)
+  simp only [ex _ ha, ex _ hb, one_div, inv_inv] at H
+  have Mx := integral_exp_pos' hT h0 hx.le
+  have My := integral_exp_pos' hT h0 hy.le
+  have e : ∀ ω, Real.exp (-(a * x * T ω)) * Real.exp (-(b * y * T ω)) =
+      Real.exp (-((a * x + b * y) * T ω)) := fun ω => by rw [← Real.exp_add]; congr 1; ring
+  simp only [e] at H
+  have Mz := integral_exp_pos' hT h0 (add_pos (mul_pos ha hx) (mul_pos hb hy)).le
+  have := Real.log_le_log Mz H
+  rwa [Real.log_mul (Real.rpow_pos_of_pos Mx a).ne' (Real.rpow_pos_of_pos My b).ne',
+    Real.log_rpow Mx, Real.log_rpow My] at this
+
+/-- A larger local rate has all properties that are used. -/
+theorem stronger_period (h1 : ¬ ∀ᵐ ω ∂Pr, T ω = 0) {lam lam' : ℝ} (hL : 0 < lam) (hl : lam < lam') :
+    Stronger (phi Pr T lam) (periodMean Pr T lam') := by
+  have hL' := hL.trans hl
+  have A := admissible_phi hT h0 h1 hL
+  have A' := admissible_phi hT h0 h1 hL'
+  have e : ∀ k : ℕ, periodMean Pr T lam' (fun y => y ^ k) = phi Pr T lam' k :=
+    fun k => congrFun (periodMean_pow Pr T lam') k
+  have ph : ∀ (l : ℝ) (k : ℕ), phi Pr T l k = ∫ ω, Real.exp (-((l * k) * T ω)) ∂Pr := fun l k => rfl
+  have conv := convex_log hT h0
+  -- the ratio of two values, by slopes of the convex function
+  have key : ∀ j k : ℕ, 1 ≤ j → j < k → (k : ℝ) / j * (Real.log (phi Pr T lam' j) -
+      Real.log (phi Pr T lam j)) ≤ Real.log (phi Pr T lam' k) - Real.log (phi Pr T lam k) :=
+    fun j k hj hjk => by
+      have hj0 : (0 : ℝ) < j := by exact_mod_cast hj
+      have hjk' : (j : ℝ) < k := by exact_mod_cast hjk
+      have hk0 := hj0.trans hjk'
+      have a1 : lam * j < lam' * j := mul_lt_mul_of_pos_right hl hj0
+      have a2 : lam' * j < lam' * k := mul_lt_mul_of_pos_left hjk' hL'
+      have a3 : lam * j < lam * k := mul_lt_mul_of_pos_left hjk' hL
+      have a4 : lam * k < lam' * k := mul_lt_mul_of_pos_right hl hk0
+      have mj : lam * j ∈ Set.Ioi (0 : ℝ) := mul_pos hL hj0
+      have mj' : lam' * j ∈ Set.Ioi (0 : ℝ) := mul_pos hL' hj0
+      have mk : lam * k ∈ Set.Ioi (0 : ℝ) := mul_pos hL hk0
+      have mk' : lam' * k ∈ Set.Ioi (0 : ℝ) := mul_pos hL' hk0
+      have s1 := conv.secant_mono mj mj' mk' a1.ne' (a1.trans a2).ne' a2.le
+      have s2 := conv.secant_mono mk' mj mk (a3.trans a4).ne a4.ne a3.le
+      simp only [← ph] at s1 s2
+      rw [← neg_div_neg_eq, neg_sub, neg_sub, ← neg_div_neg_eq (Real.log (phi Pr T lam k) - _),
+        neg_sub, neg_sub] at s2
+      have s := s1.trans s2
+      rw [show lam' * j - lam * j = (lam' - lam) * j by ring,
+        show lam' * k - lam * k = (lam' - lam) * k by ring,
+        div_le_div_iff₀ (mul_pos (sub_pos.2 hl) hj0) (mul_pos (sub_pos.2 hl) hk0)] at s
+      rw [div_mul_eq_mul_div, div_le_iff₀ hj0]
+      have hd : 0 < lam' - lam := sub_pos.2 hl
+      refine le_of_mul_le_mul_left ?_ hd
+      linarith
+  have lt : ∀ k : ℕ, 1 ≤ k → phi Pr T lam' k < phi Pr T lam k := fun k hk => by
+    have hk0 : (0 : ℝ) < k := by exact_mod_cast hk
+    have m : ∀ {l : ℝ}, 0 < l → Integrable (fun ω => Real.exp (-(l * k * T ω))) Pr := fun hl =>
+      integrable_exp hT h0 (mul_pos hl hk0).le
+    rw [← sub_pos, phi, phi, ← integral_sub (m hL) (m hL')]
+    have hlk : lam * k < lam' * k := mul_lt_mul_of_pos_right hl hk0
+    have nn : 0 ≤ᵐ[Pr] fun ω => Real.exp (-(lam * k * T ω)) - Real.exp (-(lam' * k * T ω)) :=
+      h0.mono fun ω h => sub_nonneg.2 (Real.exp_le_exp.2 (neg_le_neg
+        (mul_le_mul_of_nonneg_right hlk.le h)))
+    refine lt_of_le_of_ne (integral_nonneg_of_ae nn) fun hz => h1 ?_
+    refine ((integral_eq_zero_iff_of_nonneg_ae nn ((m hL).sub (m hL'))).1 hz.symm).mono fun ω h => ?_
+    have h2 := Real.exp_injective (sub_eq_zero.1 h)
+    have h3 : (lam' * k - lam * k) * T ω = 0 := by linarith
+    exact (mul_eq_zero.1 h3).resolve_left (sub_pos.2 hlk).ne'
+  refine ⟨periodMean_isMean hT h0 hL'.le, fun k => by rw [e]; exact A'.pos k,
+    fun k hk => by rw [e]; exact lt k hk, fun j k hj hjk => ?_⟩
+  rw [e, e]
+  have pj := div_pos (A'.pos j) (A.pos j)
+  have pk := div_pos (A'.pos k) (A.pos k)
+  rw [← Real.log_le_log_iff (Real.rpow_pos_of_pos pj _) pk, Real.log_rpow pj,
+    Real.log_div (A'.pos j).ne' (A.pos j).ne', Real.log_div (A'.pos k).ne' (A.pos k).ne']
+  exact key j k hj hjk
+
+end period
+
+/-- `z` is the level after a first epidemic with another local rate (`ψ`), whose global rate is multiplied
+by some `κ > 0`: the epidemic infects the fraction `z > 0`, and then the threshold parameter for the
+next epidemic, with the ordinary rates, is `1`. -/
+def IsLevelAfter (φ ψ : ℕ → ℝ) (c : ℝ) (n : ℕ) (κ z : ℝ) : Prop :=
+  0 < κ ∧ 0 < z ∧ infected ψ n (Real.exp (-(κ * c * z))) = z ∧
+    Rnext φ ψ c n (Real.exp (-(κ * c * z))) = 1
+
+/-- **More infection inside the household during the first epidemic gives a higher level**, for every
+local rate `λ' > λ_L` and every factor `κ` of the global rate. -/
+theorem level_after_gt {Pr : Measure Ω} [IsProbabilityMeasure Pr] {T : Ω → ℝ}
+    (hT : AEMeasurable T Pr) (h0 : ∀ᵐ ω ∂Pr, 0 ≤ T ω) (h1 : ¬ ∀ᵐ ω ∂Pr, T ω = 0)
+    (hi : Integrable T Pr) {lamL lamG lam' : ℝ} (hL : 0 < lamL) (hG : 0 < lamG) (hl : lamL < lam')
+    {n : ℕ} (hn : 2 ≤ n) {κ hD z : ℝ}
+    (hd : IsDiseaseLevel (phi Pr T lamL) (lamG * ∫ ω, T ω ∂Pr) n hD)
+    (hz : IsLevelAfter (phi Pr T lamL) (phi Pr T lam') (lamG * ∫ ω, T ω ∂Pr) n κ z) : hD < z := by
+  have hc : 0 < lamG * ∫ ω, T ω ∂Pr := by
+    refine mul_pos hG (lt_of_le_of_ne (integral_nonneg_of_ae h0) fun h => h1 ?_)
+    exact (integral_eq_zero_iff_of_nonneg_ae h0 hi).1 h.symm
+  set c := lamG * ∫ ω, T ω ∂Pr
+  obtain ⟨κ', hκ', _, hpos, hinf, hR⟩ := hd
+  obtain ⟨hκ, hz0, hinf', hR'⟩ := hz
+  have hA := admissible_phi hT h0 h1 hL
+  have hs := stronger_period hT h0 h1 hL hl
+  rw [← periodMean_pow Pr T lam'] at hinf' hR'
+  by_contra hle
+  obtain ⟨g1, g2⟩ := RDI_add_gap_le_Rnext hA hs hc hn (Real.exp_pos (-(κ' * c * hD)))
+    (Real.exp_pos (-(κ * c * z))) (exp_neg_lt (by positivity))
+    (by rw [hinf, hinf']; exact not_lt.1 hle)
+  rw [hR, hR'] at g2
+  have hn0 : (0 : ℝ) < n := by exact_mod_cast (by omega : 0 < n)
+  have := mul_pos (div_pos hc hn0) (mul_pos (beta_pos hA.zero hA.anti (by omega : 1 ≤ n))
+    (sub_pos.2 (pow_lt_pow_left₀ g1 (Real.exp_pos _).le (by omega : n ≠ 0))))
+  linarith
+
+/-- The factor of the local rate if the global rate is multiplied by `α` and the mean number of contacts
+of a person stays the same: `β(α) = 1 + λ_G (1 - α) / (λ_L (n - 1))`. -/
+def localFactor (lamL lamG : ℝ) (n : ℕ) (α : ℝ) : ℝ := 1 + lamG * (1 - α) / (lamL * (n - 1))
+
+/-- The level of the thesis of L. Critcher (2025), Section 6.2.1: the first epidemic has the rates
+`α λ_G` and `β(α) λ_L` with `0 < α < 1`, and after it the next epidemic, with the rates `λ_G` and `λ_L`,
+has the threshold parameter `1`. -/
+def IsThesisLevel (Pr : Measure Ω) (T : Ω → ℝ) (lamL lamG : ℝ) (n : ℕ) (z : ℝ) : Prop :=
+  ∃ α, 0 < α ∧ α < 1 ∧ IsLevelAfter (phi Pr T lamL) (phi Pr T (localFactor lamL lamG n α * lamL))
+    (lamG * ∫ ω, T ω ∂Pr) n α z
+
+/-- **Conjecture 6.2 of the thesis of L. Critcher (2025)**, for every household size `n ≥ 2` and every
+infectious period `T` with finite mean (nonnegative, not almost surely `0`). It holds for every `α`
+that satisfies the definition. -/
+theorem more_infection_inside {Pr : Measure Ω} [IsProbabilityMeasure Pr] {T : Ω → ℝ}
+    (hT : AEMeasurable T Pr) (h0 : ∀ᵐ ω ∂Pr, 0 ≤ T ω) (h1 : ¬ ∀ᵐ ω ∂Pr, T ω = 0)
+    (hi : Integrable T Pr) {lamL lamG : ℝ} (hL : 0 < lamL) (hG : 0 < lamG) {n : ℕ} (hn : 2 ≤ n)
+    {hD hS : ℝ} (hd : IsDiseaseLevel (phi Pr T lamL) (lamG * ∫ ω, T ω ∂Pr) n hD)
+    (hs : IsThesisLevel Pr T lamL lamG n hS) : hD < hS := by
+  obtain ⟨α, _, hα, h⟩ := hs
+  have hn1 : (0 : ℝ) < n - 1 := by
+    have : (2 : ℝ) ≤ n := by exact_mod_cast hn
+    linarith
+  have : 1 < localFactor lamL lamG n α := by
+    have := div_pos (mul_pos hG (sub_pos.2 hα)) (mul_pos hL hn1)
+    rw [localFactor]; linarith
+  exact level_after_gt hT h0 h1 hi hL hG (by nlinarith) hn hd h
+
+/-- The system (2.5) gives the law of the epidemic in one household, and formula (2.2) the mean size of
+an outbreak, for every infectious period. -/
+theorem formulas_describe_epidemic {Pr : Measure Ω} [IsProbabilityMeasure Pr] {T : Ω → ℝ}
+    (hT : AEMeasurable T Pr) (h0 : ∀ᵐ ω ∂Pr, 0 ≤ T ω) (h1 : ¬ ∀ᵐ ω ∂Pr, T ω = 0) {lam : ℝ}
+    (hL : 0 < lam) (n : ℕ) :
+    (∀ p, 0 < p → ∀ u ≤ n, P (phi Pr T lam) p n u =
+      household (periodMean Pr T lam) p n fun v => if v = u then 1 else 0) ∧
+    mu (phi Pr T lam) (n + 1) = outbreak (periodMean Pr T lam) 1 n fun v => (v : ℝ) + 1 := by
+  have hE := periodMean_isMean hT h0 hL.le
+  have hpos : ∀ k, 0 < periodMean Pr T lam fun y => y ^ k := fun k => by
+    rw [congrFun (periodMean_pow Pr T lam) k]; exact (admissible_phi hT h0 h1 hL).pos k
+  rw [← periodMean_pow Pr T lam]
+  refine ⟨fun p hp u hu => ?_, mu_is_mean hE hpos n⟩
+  rw [← P_is_law hE hpos hp n]
+  simp [Nat.lt_succ_of_le hu]
+
 end HouseholdHerdImmunity
 
 #print axioms HouseholdHerdImmunity.beta_eq
@@ -853,3 +1882,11 @@ end HouseholdHerdImmunity
 #print axioms HouseholdHerdImmunity.admissible_phi
 #print axioms HouseholdHerdImmunity.herd_immunity
 #print axioms HouseholdHerdImmunity.levels_exist
+#print axioms HouseholdHerdImmunity.household_choose
+#print axioms HouseholdHerdImmunity.P_is_law
+#print axioms HouseholdHerdImmunity.mu_is_mean
+#print axioms HouseholdHerdImmunity.RDI_add_gap_le_Rnext
+#print axioms HouseholdHerdImmunity.stronger_period
+#print axioms HouseholdHerdImmunity.level_after_gt
+#print axioms HouseholdHerdImmunity.more_infection_inside
+#print axioms HouseholdHerdImmunity.formulas_describe_epidemic

@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite G. Fibich for the model and the conjecture, and G. Fibich and T. Levin for the case without recovery."
+title: "Bounds for the Bass-SIR model on networks: connected networks slower than the one-sided line"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. G. Fibich conjectured in 2017 that the adoption level in the discrete
+  Bass-SIR model on large connected networks lies between those of the one-sided line and of the nonspatial model.
+  The paper expands the level for short times, uniformly in the network. With equal weights, every finite tree, and every
+  connected graph with exactly one cycle that is not itself a cycle, lies below the line at short times; so do combs in the limit. The effect
+  is small. The level of an isolated pair is a sharp lower bound, also with recovery; without recovery this is due to
+  G. Fibich and T. Levin. The upper bound of the conjecture holds, as an application of known correlation arguments.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/bass-sir-network-bounds"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/bass-sir-network-bounds"
+license: Apache-2.0
+keywords:
+  - Bass model
+  - SIR model
+  - epidemics on networks
+  - diffusion of innovations
+  - bounds
+references:
+  - type: article
+    authors:
+      - family-names: Fibich
+        given-names: Gadi
+    title: "Diffusion of new products with recovering consumers"
+    journal: "SIAM Journal on Applied Mathematics"
+    volume: 77
+    year: 2017
+    start: 1230
+    end: 1247
+    doi: 10.1137/17M1112546
+  - type: article
+    authors:
+      - family-names: Fibich
+        given-names: Gadi
+      - family-names: Levin
+        given-names: Tomer
+    title: "Universal bounds for spreading on networks"
+    journal: "Chaos"
+    volume: 34
+    year: 2024
+    start: "053101"
+    doi: 10.1063/5.0191197

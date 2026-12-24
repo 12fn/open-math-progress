@@ -1,15 +1,17 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below, and cite F. Ball, L. Critcher, P. Neal and D. Sirl for the question, the model and the first cases, and K. Anand for household sizes up to seven."
+message: "If you use this work, please cite it as below, and cite F. Ball, L. Critcher, P. Neal and D. Sirl for the first question, the model and the first cases, the thesis of L. Critcher for the second question and its first case, and K. Anand for the first question for household sizes up to seven."
 title: "Disease-induced and vaccine-induced herd immunity in households of equal size"
 type: software
+version: "2"
 abstract: >-
   Draft paper with tests, not peer reviewed. F. Ball, L. Critcher, P. Neal and D. Sirl compared two herd immunity levels
   in an epidemic model with households: the vaccine-induced level and an approximation of the disease-induced level. They
   proved for household sizes 2 and 3 that the second one is larger, and conjectured it for every common household size.
-  K. Anand published certificates for computer-assisted proofs for sizes up to seven, and for some families of infectious
-  periods up to larger sizes. The paper proves the conjecture for every size from two on and every law of the infectious
-  period with finite mean; the part that starts from the formulas for the epidemic is also checked in Lean. It is about
-  the approximate level, as the conjecture is, and it is no advice on vaccination.
+  L. Critcher conjectured that the level is higher still if contacts outside are replaced by contacts inside the household
+  during the first epidemic, and proved it for size 2. K. Anand published certificates for computer-assisted proofs of the
+  first conjecture for sizes up to seven. The paper proves both conjectures for every size from two on and every law of the
+  infectious period with finite mean. It is about the approximate levels, as the conjectures are, with a partial result on
+  the exact level in a limit model, and it is no advice on vaccination.
 authors:
   - family-names: Norris
     given-names: Finnegan
@@ -40,6 +42,16 @@ references:
     year: 2023
     start: 83
     doi: 10.1007/s00285-023-02010-7
+  - type: thesis
+    authors:
+      - family-names: Critcher
+        given-names: Liam
+    title: "Disease-induced herd immunity and household epidemic models"
+    thesis-type: "PhD thesis"
+    institution:
+      name: "University of Nottingham"
+    year: 2025
+    url: "https://repository.nottingham.ac.uk/handle/123456789/52562"
   - type: software
     authors:
       - family-names: Anand

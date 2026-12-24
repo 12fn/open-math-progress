@@ -1,23 +1,42 @@
-ok   example: after the epidemic 16, 16, 32 of 64 households have 2, 1, 0 susceptible persons
-ok   example: after vaccination 9, 30, 25 of 64
-ok   example: mu_1 = 1, mu_2 = 3/2, and the sums are 64 and 57
+ok   example, 1600 households, 2, 1, 0 susceptible persons: 225, 750, 625 after vaccination
+ok   example: 400, 400, 800 after the epidemic
+ok   example: 576, 48, 976 after an epidemic with more infection inside
+ok   example: mu_1 = 1, mu_2 = 3/2, and the sums are 1425, 1600, 1776
 ok   example: levels 0.6250 and 0.5858, that is 5/8 and 2 - sqrt 2
+ok   example: level 0.6528 if contacts outside are replaced by contacts inside
 ok   law of the susceptibility set, a_k and mu_n, three models, all graphs with up to four persons
 ok   planted: phi_1^k instead of phi_k: noticed
-ok   exact models, n = 2..6: (4) and (5), the expansions of s and s mu_s
-ok   exact models, n = 2..6: (6), E f_k(S)
-ok   exact models, n = 2..6: (7), E f_k(B)
+ok   exact models, n = 2..6: (7) and (8), the expansions of s and s mu_s
+ok   exact models, n = 2..6: (11), E f_k(S)
+ok   exact models, n = 2..6: (12), E f_k(B)
 ok   exact models, n = 2..6: E S = nq, E S mu_S and E B mu_B from the weights
 ok   exact models, n = 2..6: 0 < q < pi, d_n > 0, and one change of sign in d_1, ..., d_n
-ok   exact models, n = 2..6: the theorem: E S mu_S > E B mu_B
+ok   exact models, n = 2..6: the gap (5), with equality for n = 2
 ok   exact models, n = 2..6: formula (2.2) of the source for mu_n
 ok   exact models, n = 2..6: equations (2.5) of the source for the law of S
-ok   planted: q instead of pi in (6): noticed
+ok   planted: q instead of pi in (11): noticed
+ok   planted: a gap three times as large as in (5): noticed
+ok   lambda' > lambda_L, n = 2..6: (10), E f_k(S') with the change of measure
+ok   lambda' > lambda_L, n = 2..6: the triangular system gives the law of S'
+ok   lambda' > lambda_L, n = 2..6: Lemma 8, R_k^(1/k) does not decrease
+ok   lambda' > lambda_L, n = 2..6: pi' > pi and one change of sign in R_k - 1
+ok   lambda' > lambda_L, n = 2..6: the gap (6), 208 cases with E S' >= E S
+ok   lambda' > lambda_L, n = 2..6: second differences of s mu_s up to 4 persons are at least 2(1 - phi_1)
+ok   equality in (6) for n = 2 and equal means, in the example
+ok   planted: (10) without the change of measure: noticed
+ok   planted: R_k instead of R_k^(1/k) in Lemma 8: noticed
+ok   planted: a gap three times as large as in (6): noticed
+ok   planted: (6) without the condition E S' >= E S: noticed
+ok   planted: a smaller local rate in the first epidemic, that is, exchanged roles in (6): noticed
+ok   s mu_s is convex if (n - 1)(1 - phi_1) <= 1, 306 second differences
+ok   the pulse, n = 3: E S mu_S is larger by 0.19 percent than for the final law with the same mean
 ok   400 laws, n up to 20: 0 < q < pi and all weights are positive
-ok   400 laws: the signs of d_k are those of G(k) + ln phi_k and change once; G is convex
-ok   400 laws: E S mu_S > E B mu_B
-ok   100 laws: disease-induced level > vaccine-induced level
-ok   100 laws: the factor of the first epidemic lies between 1/R_* and 1 (Lemma 6)
+ok   400 laws: the signs of d_k are those of G - kappa and change once; G is convex
+ok   400 laws: E S mu_S > E B mu_B, for the same mean and for smaller means of B
+ok   100 laws: disease-induced level > vaccine-induced level, with the gap of Remark 2
+ok   100 mixtures of the sizes 1 to 6: Theorem 10, vaccination with the same coverage in each size class
+ok   100 laws: the factor of the first epidemic lies between 1/R_* and 1 (Lemma 9)
+ok   24 laws, n = 2..8: level with more infection inside > disease-induced level > vaccine-induced level
 ok   lambda_L to infinity: the closed forms (4.8) and (4.9) of the source
 ok   planted: a decreasing sequence phi that is not log-convex (it belongs to no infectious period): noticed
 ok   planted: households of unequal size, levels 0.758 and 0.776: noticed

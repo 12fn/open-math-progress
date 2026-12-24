@@ -1,6 +1,6 @@
 #!/bin/sh
 # Tests the formulas, the statements and the examples of the paper, with planted errors, and compares the output and the figure
-# with the stored files. Tests, not proofs. Writes nothing in this folder. A few seconds, one process at a time.
+# with the stored files. Tests, not proofs. Writes nothing in this folder. Less than a minute, one process at a time.
 # Needs Python 3.9 or later, standard library only. No network. PYTHON selects the Python program.
 set -u
 py=${PYTHON:-python3}

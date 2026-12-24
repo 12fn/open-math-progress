@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="sans-serif" font-size="14">
-<rect width="760" height="350" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" font-family="sans-serif" font-size="14">
+<rect width="780" height="350" fill="#ffffff"/>
 <text x="40" y="24">part of the population that has to be immune</text>
 <path d="M62 290H586" stroke="#e2e2e2"/>
 <text x="54" y="295" text-anchor="end">30 %</text>
@@ -24,6 +24,21 @@
 <text x="524" y="312" text-anchor="middle">11</text>
 <text x="568" y="312" text-anchor="middle">12</text>
 <text x="326" y="336" text-anchor="middle">household size</text>
+<polyline points="84,70.0 128,83.8 172,98.0 216,107.0 260,110.1 304,108.4 348,103.9 392,98.3 436,92.6 480,87.6 524,83.5 568,80.2" fill="none" stroke="#333333" stroke-width="1.5"/>
+<circle cx="84" cy="70.0" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="128" cy="83.8" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="172" cy="98.0" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="216" cy="107.0" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="260" cy="110.1" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="304" cy="108.4" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="348" cy="103.9" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="392" cy="98.3" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="436" cy="92.6" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="480" cy="87.6" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="524" cy="83.5" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<circle cx="568" cy="80.2" r="3.5" fill="#333333" stroke="#333333" stroke-width="1.5"/>
+<text x="586" y="51.8" fill="#333333">epidemic with more</text>
+<text x="586" y="69.8" fill="#333333">infection inside, h̃*<tspan font-size="10" dy="4">D</tspan></text>
 <polyline points="84,70.0 128,94.8 172,111.4 216,119.0 260,119.4 304,115.2 348,108.6 392,101.5 436,94.8 480,89.0 524,84.4 568,80.8" fill="none" stroke="#1f3f8f" stroke-width="1.5"/>
 <circle cx="84" cy="70.0" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
 <circle cx="128" cy="94.8" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
@@ -37,8 +52,8 @@
 <circle cx="480" cy="89.0" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
 <circle cx="524" cy="84.4" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
 <circle cx="568" cy="80.8" r="3.5" fill="#1f3f8f" stroke="#1f3f8f" stroke-width="1.5"/>
-<text x="586" y="78.8" fill="#1f3f8f">after an epidemic,</text>
-<text x="586" y="96.8" fill="#1f3f8f">level h̃<tspan font-size="10" dy="4">D</tspan></text>
+<text x="586" y="105.2" fill="#1f3f8f">after an epidemic,</text>
+<text x="586" y="123.2" fill="#1f3f8f">level h̃<tspan font-size="10" dy="4">D</tspan></text>
 <polyline points="84,70.0 128,105.8 172,139.1 216,167.1 260,188.9 304,204.9 348,216.1 392,223.6 436,228.3 480,231.0 524,232.2 568,232.5" fill="none" stroke="#a61b1b" stroke-width="1.5"/>
 <circle cx="84" cy="70.0" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
 <circle cx="128" cy="105.8" r="3.5" fill="#ffffff" stroke="#a61b1b" stroke-width="1.5"/>
