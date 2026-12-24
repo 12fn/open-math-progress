@@ -87,8 +87,8 @@ int main(int c,char**v){ if(c<8){fputs("usage: cert k phi m xb r h cells [f_lo f
   double a=c>9?atof(v[8]):f0*(1-1e-9),z=c>9?atof(v[9]):f1; map<string,int>cnt; int fail=0; double jl=9,jh=-9; map<string,pair<double,double>>rg; int env=0; 
   // walk down from the right; cells proved directly, or by the envelope Q-bound at the right end point
   double step=(z-a)/N,fb=z; 
-  { // right end: Y <= (1-z) * 3k (1 + ...) not used; start where 1-z is small: use Q bound at fb' slightly right is infeasible, so use crude bound Q<=3k+xb^3 r f1^2 /f1 (identity)
-    I crude=I(3)*k+XB*XB*XB*r*I(f1)*I(f1); double t=f1; while(t>a){double n=t-step/40; if(!((zz(I(n,n))*crude).b<Y0.a))break; t=n;} fb=t; {double t=fb; while(t>a){double n=t-step/40;Cell C=mk(n,n); I full=itg(cu(C.d,1,0),I(1)+phi,C.am,I(0),true); if(!pos(full-C.Bh))break; t=n;} if(t<fb)printf("f>=%.6f infeasible: births exceed 1 even under full fishing\n",t); fb=t;} printf("crude bound covers f>=%.6f\n",fb);}
+  { // right end: Y <= (1-z) * 3k (1 + ...) not used; start where 1-z is small: use Q bound at fb' slightly right is infeasible, so use crude bound Q<=3k+xb^3 r f1 (Lemma 3 with E>=R/f; the xb term is 0 in every scan here)
+    I crude=I(3)*k+XB*XB*XB*r*I(f1); double t=f1; while(t>a){double n=t-step/40; if(!((zz(I(n,n))*crude).b<Y0.a))break; t=n;} fb=t; {double t=fb; while(t>a){double n=t-step/40;Cell C=mk(n,n); I full=itg(cu(C.d,1,0),I(1)+phi,C.am,I(0),true); if(!pos(full-C.Bh))break; t=n;} if(t<fb)printf("f>=%.6f infeasible: births exceed 1 even under full fishing\n",t); fb=t;} printf("crude bound covers f>=%.6f\n",fb);}
   // no unfished stock at the start a of the scan, hence none below it (births increase with f)
   {Cell C=mk(a,a); if(c<=9&&!neg(itg(cu(C.d,1,0),I(1),C.am,I(0),true)-C.Bh)){puts("f0 not proved");return 2;}}
   long nc=0; double st=step; while(fb>a){ double fa=max(a,fb-st); nc++; I Q;string pt; double Qu; bool below=false,ok=false;
