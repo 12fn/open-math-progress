@@ -5,9 +5,9 @@
 None of these is proved. The notation is that of [shoes-every-n.md](shoes-every-n.md).
 
 4. **Is the worst share unique for shoes?** For every $`n\ge1`$, is there only one $`x`$ at which $`D(p(n,x))`$ takes its maximum $`M_n`$? For socks this is proved (Theorem A6 in [proof.md](proof.md)). It is the analogue of Conjecture 3 of Arratia and DeSalvo.
-   * *Evidence:* on a grid of 240 values of $`c=\sqrt n\,x/(1-x)`$ from 0.05 to 30, $`D(p(n,x))`$ has one peak for $`n=1,\ldots,40`$ and for $`n=60`$, 100, 200 and 400.
+   * *Evidence:* on a grid of 240 values of $`c=\sqrt n\,x/(1-x)`$ from 0.05 to 30, $`X_0-Y_0`$ (the distance $`D(p(n,x))`$ for $`c\ge1/\sqrt n`$; for smaller $`c`$ the distance can have a second peak) has one peak for $`n=1,\ldots,40`$ and for $`n=60`$, 100, 200 and 400.
 5. **A proof without a computer** of the worst drawer of shoes (Theorem 1), and of Conjecture 5. For Conjecture 5 it would be enough to prove Lemma D in Section 10d, an inequality in one variable $`\frac1{50}\le s\le1`$ and a whole number, by hand.
-6. **When is drawing in turn better than a random order?** For $`s=x/q\ge1`$, alternating draws have the largest $`Y(x,\beta)`$ of all orders (Lemma B). For small $`s`$ this fails. In numerical tests, alternating draws are worse than a fair coin when $`c`$ is below a limit between $`1.00\,\varepsilon`$ and $`1.12\,\varepsilon`$.
+6. **When is drawing in turn better than a random order?** For $`s=x/q\ge1`$, alternating draws have the largest $`Y(x,\beta)`$ of all orders (Lemma B). For every $`s<1`$ this fails: if the first $`j`$ draws of each side are done and $`j`$ is large, "left, left, right, right" gives a larger $`Y`$ than "left, right, left, right". In numerical tests, alternating draws are worse than a fair coin when $`c`$ is below a limit between $`1.00\,\varepsilon`$ and $`1.12\,\varepsilon`$.
 
 The second referee of [shoes-every-n.md](shoes-every-n.md) also pointed out three ways to shorten its proof. They are in its Section 12.
 

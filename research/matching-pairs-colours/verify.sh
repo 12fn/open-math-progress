@@ -218,6 +218,8 @@ fi
 
 if [ "$skipped" = 1 ]; then
   echo "PASSED WHAT WAS RUN. Some checks were skipped, see above."
-else
+elif [ "$mode" = full ]; then
   echo "ALL CHECKS PASSED"
+else
+  echo "ALL QUICK CHECKS PASSED. The complete computations for shoes were not run. Use: bash verify.sh full"
 fi

@@ -39,6 +39,7 @@ struct Bx{ D v[6]; };
 int run(int n,D d,D bmin,long lim){ if(n>0&&d==0){D x0; d=Dunif_best(n,x0);} 
   D cmax=4; while(!((I(4.0)/sq(I(cmax))-one/(one+sq(I(cmax)))).hi()<d)) cmax+=.05;
   // boxes in (x/b, h/b, b) , b=sqrt B. A<=cmax^2 B.  b split first into cells of ratio 1.1
+  if(n>0&&!((sq(I(bmin))*I(n+1.0)*(one+sq(I(cmax)))).hi()<=1)){printf("FAIL n=%d bmin=%g is too large\n",n,bmin);return 1;}
   long nb=0,cnt[8]={0}; D worst=0; std::vector<Bx> Q; D bt=1; while(bt>bmin){ D bl=std::max(bt/1.12,bmin); Q.push_back({{0,cmax,0,cmax,bl,bt}}); bt=bl; }
   
   while(!Q.empty()){ Bx z=Q.back();Q.pop_back(); ++nb; if(nb>lim){printf("FAIL n=%d limit %ld %ld %ld %ld %ld %ld\n",n,cnt[0],cnt[1],cnt[2],cnt[3],cnt[4],cnt[5]);return 1;} I b(z.v[4],z.v[5]),xs(z.v[0],z.v[1]),hs(z.v[2],z.v[3]);

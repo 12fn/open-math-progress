@@ -39,7 +39,7 @@ R Zlo(int m,I X){I q=I(1)-X,im=inv(I(m)),u=q*im;int K=45/X.a+4;Occ o(m,K);I Q(1)
   e=(z+o.lost).b;S=dn(S+(I(k+1)*Q*t).a);Q=pm(Q,q);o.step();for(int d=o.lo;d<=min(J,o.hi+4);d++){L[d]=pw(a[d],k+1);Rr[d]=pw(b[d],k+1);}
   if(k%8==7){I tl=I(8)*I(e)*Q*(I(k+2)*inv(X)+inv(X*X));if(tl.b<1e-6){k++;break;}}}
  I tl=I(8)*I(min(e,1.0))*Q*(I(k+1)*inv(X)+inv(X*X));return (X*(I(S)-tl)).a;}
-int main(int n,char**v){int m1=atoi(v[1]),m2=atoi(v[2]);if(n>3)fault=atoi(v[3]);long boxes=0;R worst=9,wm=0;int bad=0,done=0;R cmin=9,cmax=0;
+int main(int n,char**v){if(n<3||n>4){puts("usage: myZ m1 m2 [fault]");return 2;}int m1=atoi(v[1]),m2=atoi(v[2]);if(n>3)fault=atoi(v[3]);long boxes=0;R worst=9,wm=0;int bad=0,done=0;R cmin=9,cmax=0;
  for(int m=m1;m<=m2;){int e=m<100?m:min(m2,(int)(m*1.005));R cl=1.13,cr=2.35,d=0;
   {for(R c=1.3;c<1.72;c+=.03){R x=c/(c+sqrt((R)m));d=max(d,Dlow(m,x));}
    if(fault==2)d+=.004;
@@ -50,4 +50,4 @@ int main(int n,char**v){int m1=atoi(v[1]),m2=atoi(v[2]);if(n>3)fault=atoi(v[3]);
   cmin=min(cmin,cl);cmax=max(cmax,cr);
   for(int j=m;j<=e;j++){I r=inv(rt(j));struct B{R a,b;};vector<B>Q;int k0=3;for(int i=0;i<k0;i++)Q.push_back({cl+(cr-cl)*i/k0,i==k0-1?cr:cl+(cr-cl)*(i+1)/k0});int c=0;while(!Q.empty()){B z=Q.back();Q.pop_back();boxes++;if(++c>3000){bad++;printf("FAIL m=%d c=%g\n",j,z.a);break;}I s=I(z.a,z.b)*r;I X((I(z.a)*r*inv(I(1)+I(z.a)*r)).a,(I(z.b)*r*inv(I(1)+I(z.b)*r)).b);R y=Zlo(j,X);if(y>0){if(y*sqrt((R)j)<worst){worst=y*sqrt((R)j);wm=j;}continue;}R t=(z.a+z.b)/2;Q.push_back({z.a,t});Q.push_back({t,z.b});}done++;}
   m=e+1;}
- printf("%s m=%d..%d done %d of %d, c-windows in [%.3f,%.3f], boxes %ld, smallest accepted bound*sqrt(m) %.5f at m=%g\n",bad||done!=m2-m1+1?"FAIL":"OK",m1,m2,done,m2-m1+1,cmin,cmax,boxes,worst,wm);return bad;}
+ printf("%s m=%d..%d done %d of %d, c-windows in [%.3f,%.3f], boxes %ld, smallest accepted bound*sqrt(m) %.5f at m=%g\n",bad||done<1||done!=m2-m1+1?"FAIL":"OK",m1,m2,done,m2-m1+1,cmin,cmax,boxes,worst,wm);return bad||done<1||done!=m2-m1+1;}

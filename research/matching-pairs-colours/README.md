@@ -2,7 +2,7 @@
 
 > **Checking status (23 December 2026): AI-generated, read by two AI referees, no human review.** The first part covers socks and the five conjectures ([proof.md](proof.md)). It was written by an AI agent (Claude). One fresh AI referee (also Claude) followed every step and found no error in the proofs of the five conjectures. A separate AI audit looked for prior work. The speed of convergence (Theorem A7) and one step of the fair-coin version were written by that referee. A second AI referee (also Claude), on another machine, then rederived every proof of this part, these two included, and found no error. That referee also certified Lemmas S5 and S6 with new programs that do not use Arb, but could not rerun our Arb programs.
 >
-> **Newer part, same day: the worst drawer of shoes for every number of colours** ([shoes-every-n.md](shoes-every-n.md)). It was written by an AI agent (Claude) and read completely by two fresh AI referees (also Claude), the second on our other machine. Their corrections are in. After the second report we changed several of its programs, and no referee has read those changes. All these sessions are the same family of model. No human has read any of this page. Nothing here is in Lean.
+> **Newer part, same day: the worst drawer of shoes for every number of colours** ([shoes-every-n.md](shoes-every-n.md)). It was written by an AI agent (Claude) and read completely by two fresh AI referees (also Claude), the second on our other machine. Their corrections are in. After the second report we changed several of its programs. A third AI referee (also Claude) read those changes and found them correct; the longest computations were rerun only on samples. All these sessions are the same family of model. No human has read any of this page. Nothing here is in Lean.
 
 You pull socks out of a drawer until two of them have the same colour. Which colour will that pair be? You might think the answer is distributed like the colour of two random socks that happen to match. It is not. Richard Arratia and Stephen DeSalvo asked in a paper of 2015 how wrong this shortcut can be, and left five conjectures.
 
@@ -10,7 +10,7 @@ You pull socks out of a drawer until two of them have the same colour. Which col
 
 "Error" is total variation distance: for any set of colours, the two chances differ by less than 18.33 percentage points (for shoes, 19.99).
 
-**Links:** [proofs](proof.md) · [the worst drawer of shoes](shoes-every-n.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · referee reports: [older part](audit-opus/AUDIT.md), [shoes 1](audit-every-n-1/AUDIT.md), [shoes 2](audit-every-n-2/AUDIT.md)
+**Links:** [proofs](proof.md) · [the worst drawer of shoes](shoes-every-n.md) · [prior work and credit](PRIOR_WORK.md) · [open questions](CONJECTURES.md) · referee reports: [older part](audit-opus/AUDIT.md), [shoes 1](audit-every-n-1/AUDIT.md), [shoes 2](audit-every-n-2/AUDIT.md), [shoes 3, program changes](audit-every-n-3/AUDIT.md)
 
 ## In plain words
 
@@ -142,7 +142,7 @@ We found no earlier proof of these conjectures as of 23 December 2026. For the n
 | Conjecture 4 | Two proofs, one by hand with the bound 161/162. | The same. |
 | Conjecture 5 | Proof by hand plus two computations, each certified by two programs here, one of them written by the referee, and by a third program of the second referee. | Both programs here for Lemma S6 use the same library for exact error bounds (Arb); the third does not. All three compare a sum with an integral by the same estimate, and rely on an expansion done by hand (the referee's program only where $`t>6`$). Both referees rederived these steps. |
 | Conjecture 5, second route | A separate proof ([Theorem 4](shoes-every-n.md#10-the-second-question-theorem-4)) with a short computation, certified by two programs that share no code. | The same author wrote both programs. The second referee reran only the second one. |
-| The worst drawer of shoes for every $`n`$ | Proof by hand plus long computations. Each was certified by two programs that share no code. The second referee reran the full computations for one special colour and for equal ordinary colours, and covered the step "no colour has weight 0" with a program of its own. | Two second programs first covered too little; this is repaired. One author wrote most of the programs, and our last changes to them are unrefereed ([list](shoes-every-n.md#9-the-computations)). |
+| The worst drawer of shoes for every $`n`$ | Proof by hand plus long computations. Each was certified by two programs that share no code. The second referee reran the full computations for one special colour and for equal ordinary colours, and covered the step "no colour has weight 0" with a program of its own. | Two second programs first covered too little; this is repaired. One author wrote most of the programs. The last changes to them were read by a third AI referee, who reran the longest ones only on samples ([list](shoes-every-n.md#9-the-computations)). |
 | The speed for shoes | Proof by hand; the constant by ball arithmetic. | The second referee recomputed the constant in floating point only. |
 | Theorem A7 and the fair-coin version | Proof by hand, and [tests](checks/second_reading.py) written for this page. | No human has read it. |
 
@@ -155,7 +155,7 @@ We found no earlier proof of these conjectures as of 23 December 2026. For the n
 
 ## Running the checks
 
-Run `bash verify.sh` from this folder. It takes about five minutes. `bash verify.sh full` adds the long searches for a counterexample and the long computations for shoes, and takes about half an hour. Python 3 is enough for the worked example. The other programs need `mpmath`, `numpy`, `scipy` and `python-flint` (which contains Arb), and several need `g++`. The script says what it skips; it then ends with "PASSED WHAT WAS RUN" and still returns exit code 0. Without `python-flint` the computer part of Conjecture 5 is not fully checked. To choose another Python, set `PYTHON`.
+Run `bash verify.sh` from this folder. It takes about five minutes and does not run the complete computations for shoes. `bash verify.sh full` adds the long searches for a counterexample and the long computations for shoes, and takes about half an hour. Python 3 is enough for the worked example. The other programs need `mpmath`, `numpy`, `scipy` and `python-flint` (which contains Arb), and several need `g++`. The script says what it skips; it then ends with "PASSED WHAT WAS RUN" and still returns exit code 0. Without `python-flint` the computer part of Conjecture 5 is not fully checked. To choose another Python, set `PYTHON`.
 
 | Program | What it checks |
 |---|---|

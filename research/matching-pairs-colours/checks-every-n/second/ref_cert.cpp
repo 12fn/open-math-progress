@@ -167,7 +167,7 @@ int whole(const char*s){ char*e; long v=strtol(s,&e,10); if(!*s||*e||v<0||v>1000
 int usage(){ fputs("usage: ref_cert L n1 n2 (2<=n1<=n2<=3000) | Z m1 m2 (2<=m1<=m2<=3086) | S n1 n2 (2<=n1<=n2<=200) | S0 n0 bmin | one | U | M\n",stderr); return 2; }
 int main(int c,char**v){ if(c<2) return usage(); { string m=v[1]; if(m=="L"||m=="Z"||m=="S"){ if(c!=4) return usage(); int a=whole(v[2]),b=whole(v[3]); if(a<2||b<a||b>(m=="L"?3000:m=="Z"?3086:200)) return usage(); } // Z: blocks of m rest on Lemma 4, certified for eps>=.018 only
     else if(m=="S0"){ if(c!=4||whole(v[2])<2||!(atof(v[3])>0&&atof(v[3])<1)) return usage(); } else if((m!="one"&&m!="U"&&m!="M")||c!=2) return usage(); } char s[200]; if(!strcmp(v[1],"L")) partL(atoi(v[2]),atoi(v[3])); if(!strcmp(v[1],"Z")) partZ(atoi(v[2]),atoi(v[3]));
-  if(!strcmp(v[1],"S")){ bool ok=true; for(int n=atoi(v[2]);n<=atoi(v[3]);n++){ W w; R x0=bestx(n); w.d=Dlow(n,x0); if(n<40) for(R z=.94;z<1.08;z+=.01) w.d=max(w.d,Dlow(n,x0*z)); ok=partS(n,w.d,.9999/sqrt((n+1)*18.5))&&ok; } sprintf(s,"|S|>=2, n=%s..%s",v[2],v[3]); say(ok,s); }
+  if(!strcmp(v[1],"S")){ bool ok=true; int cases=0; for(int n=atoi(v[2]);n<=atoi(v[3]);n++){ cases++; W w; R x0=bestx(n); w.d=Dlow(n,x0); if(n<40) for(R z=.94;z<1.08;z+=.01) w.d=max(w.d,Dlow(n,x0*z)); ok=partS(n,w.d,.9999/sqrt((n+1)*18.5))&&ok; } ok=ok&&cases==atoi(v[3])-atoi(v[2])+1; sprintf(s,"|S|>=2, n=%s..%s",v[2],v[3]); say(ok,s); }
   if(!strcmp(v[1],"S0")){ int n=atoi(v[2]); R d=Dlow(n,bestx(n)); bool ok=partS(0,d,atof(v[3])); sprintf(s,"|S|>=2, every n>=%d, b>=%s, d=%.6f",n,v[3],d); say(ok,s); }
   if(!strcmp(v[1],"U")) partU();
   if(!strcmp(v[1],"M")){ partM(.1,1,.26,6.8); partM(.018,.1,.45,4.5); }
