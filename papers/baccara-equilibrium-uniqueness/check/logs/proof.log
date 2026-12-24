@@ -1,0 +1,47 @@
+d = 1, ..., 12: all conditions hold for all alpha in [0, 1/10]
+ d=1: 26 free squares, Banker mixes at ((8,8),-), error/gain <= 0.0429
+    q = 4519/10716   up to alpha = 0.0655294 (irrational), other square ((5,8),8)
+    q = 3991/10716
+ d=2: 23 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0176
+    q = 17431/64512   up to alpha = 0.0046904 (irrational), other square ((6,9),4)
+    q = 192637/709632   up to alpha = 0.0281623 (irrational), other square ((0,5),4)
+    q = 65407/236544
+ d=3: 22 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0146
+    q = 4425647/11132928
+ d=4: 21 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0137
+    q = 16318191/35753984   up to alpha = 0.0120709 (irrational), other square ((3,3),6)
+    q = 2318553/5107712
+ d=5: 21 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0131
+    q = 43232447/88128000   up to alpha = 0.0392263 (irrational), other square ((3,3),6)
+    q = 14337349/29376000
+ d=6: 20 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0128
+    q = 18885571/36781056   up to alpha = 0.0569147 (irrational), other square ((3,3),6)
+    q = 18792835/36781056
+ d=7: 26 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0147
+    q = 181348767/342250496   up to alpha = 0.0693518 (irrational), other square ((3,3),6)
+    q = 180480879/342250496
+ d=8: 28 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0159
+    q = 316815305/585842688   up to alpha = 0.0244435 (irrational), other square ((1,4),4)
+    q = 317651375/585842688   up to alpha = 0.0785740 (irrational), other square ((3,3),6)
+    q = 35128823/65093632
+ d=9: 28 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0157
+    q = 516287021/940875264   up to alpha = 0.0056651 (irrational), other square ((2,3),4)
+    q = 517829261/940875264   up to alpha = 0.0763202 (irrational), other square ((1,4),4)
+    q = 519203711/940875264   up to alpha = 0.0856851 (irrational), other square ((3,3),6)
+    q = 516799631/940875264
+ d=10: 28 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0152
+    q = 799575921/1437056000   up to alpha = 0.0544215 (irrational), other square ((2,3),4)
+    q = 801947121/1437056000   up to alpha = 0.0913356 (irrational), other square ((3,3),6)
+    q = 798265521/1437056000
+ d=11: 28 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0151
+    q = 1185908501/2107607040   up to alpha = 0.0932285 (irrational), other square ((2,3),4)
+    q = 1189404917/2107607040   up to alpha = 0.0959335 (irrational), other square ((3,3),6)
+    q = 56380657/100362240
+ d=12: 28 free squares, Banker mixes at ((0,6),-), error/gain <= 0.0150
+    q = 1697663129/2989264896   up to alpha = 0.0997480 (irrational), other square ((3,3),6)
+    q = 1689974681/2989264896
+exceptional pairs (d, alpha): 17
+all d >= 13: all conditions hold for all alpha in [0, 1/10]
+ 28 free squares, Banker mixes at ((0,6),-), no exceptional alpha
+ error/gain at (0,5), (2,3), (6,9), (7,8) <= 0.00045, 0.01540, 0.00257, 0.00077
+PROOF CONDITIONS HOLD

@@ -1,0 +1,245 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\sq}[2]{((#1),#2)}
+\newcommand{\no}{\varnothing}
+
+\title[Uniqueness of the equilibrium in baccara]{Uniqueness of the equilibrium in baccara chemin de fer\\ when both sides see their cards}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/baccara-equilibrium-uniqueness}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+S.~N.~Ethier and J.~Lee studied the card game baccara chemin de fer with $d$ decks, where both sides see the composition of their two-card hands (Model~B3) and the house keeps a share $\alpha\le1/10$ of Banker's wins. They found a Nash equilibrium for every $d$ and $\alpha$, and wrote that they were unable to prove uniqueness. We prove that the equilibrium is unique for every $d\ge1$ and every rational $\alpha$ in $[0,1/10]$. This includes the usual commission of five percent and the parlor game, $\alpha=0$. For all real $\alpha$ in this interval Player's equilibrium strategy is unique. The whole equilibrium is unique except at $17$ pairs $(d,\alpha)$, all with irrational $\alpha$, which are already in the paper of Ethier and Lee. There Banker's equilibrium strategies form a quadrilateral, which we describe. The proof is computer-assisted. An elementary lemma on games that are nearly zero-sum reduces the claim to finitely many inequalities. A program checks them in exact arithmetic, one by one for $d\le12$ and with polynomials in $d$ for all $d\ge13$.
+\end{abstract}
+\maketitle
+
+\section{The game, the question and the answer}\label{sec:intro}
+
+\emph{The rules.} We follow Ethier and G\'amez \cite{EG} and Ethier and Lee \cite{EL}. The game is played with $d$ decks of $52$ cards, dealt without replacement. An ace counts $1$, the cards $2$ to $9$ count their number, and $10$, J, Q, K count $0$. The \emph{total} of a hand is the last digit of the sum of its values. Player and Banker get two cards each. A total of $8$ or $9$ with two cards is a \emph{natural}. If one of them has a natural, the game is over. Otherwise Player may draw a third card, which is dealt face up. After that Banker may draw a third card. The higher total wins, and equal totals are a tie. Player must draw with a total of $4$ or less, must stand with $6$ or $7$, and is free with a total of $5$. Banker is always free. In the \emph{parlor game} the loser pays one unit to the winner. In the \emph{casino game} the house keeps a commission: if Banker wins, Banker gets only $1-\alpha$, and Player loses $1$ as before. Five percent is usual. As in \cite{EL} we take $0\le\alpha\le1/10$.
+
+In \emph{Model B3} each side sees the composition of its own two-card hand, not only the total. We write hands as pairs of values. So Player has five decisions, one for each hand with total $5$:
+\[
+H=\{(0,5),\,(1,4),\,(2,3),\,(6,9),\,(7,8)\},
+\]
+and $2^5$ pure strategies. Banker decides after seeing Banker's hand $j$, one of the $44$ hands with total at most $7$, and Player's third card $k\in\{0,\dots,9\}$, or $k=\no$ if Player stands. This gives $44\cdot11=484$ \emph{squares} $l=(j,k)$ and $2^{484}$ pure strategies. For $\alpha>0$ the game is not zero-sum.
+
+\emph{What was known.} For $\alpha=0$ the game was solved in part by Ethier and G\'amez \cite{EG}. For all $d\ge1$ and $0\le\alpha\le1/10$ Ethier and Lee \cite[Theorem 2]{EL} found a Nash equilibrium. Player draws with $(0,5)$, $(6,9)$, $(7,8)$, stands with $(2,3)$, and draws with $(1,4)$ with probability
+\begin{equation}\label{p}
+p=\frac{(12d-1)(16d^2-14d+1)+8\alpha d(112d^2-24d+1)}{32d^2(11d-1)-16d^2\alpha(12d-1)}\quad(d\ge2),\qquad p=\frac{4+203\alpha}{2(38-21\alpha)}\quad(d=1).
+\end{equation}
+Banker's strategy \cite[Tables 5 and 7]{EL} is pure on all squares except one, where Banker draws with a probability $q$. The mixing square is
+\[
+l^*=\sq{0,6}{\no}\quad(d\ge2),\qquad l^*=\sq{8,8}{\no}\quad(d=1).
+\]
+This strategy depends on $\alpha$ only through jumps at certain \emph{exceptional} values, which are listed in \cite[Table 7]{EL}. There are $17$ exceptional pairs $(d,\alpha)$: three for $d=9$, two each for $d=2,8,10,11$, one each for $d=1,4,5,6,7,12$, and none for the other~$d$. At these pairs Ethier and Lee found four equilibrium strategies of Banker with support of size two. On uniqueness they say in the abstract: ``here we are unable to prove uniqueness'', and in the introduction: ``Uniqueness is important because it ensures that optimal strategies are unambiguous.''
+
+\begin{theorem}[computer-assisted]\label{main}
+Let $d\ge1$ be an integer and $0\le\alpha\le1/10$. Consider the Nash equilibria in mixed strategies of baccara chemin de fer under Model B3.
+\begin{enumerate}
+\item[(a)] Player's strategy is the same in every equilibrium: draw with $(0,5)$, $(6,9)$, $(7,8)$, stand with $(2,3)$, and draw with $(1,4)$ with the probability $p$ of \eqref{p}.
+\item[(b)] If $(d,\alpha)$ is not one of the $17$ exceptional pairs, the equilibrium is unique.
+\item[(c)] At an exceptional pair there is a square $l'\ne l^*$ such that Banker's equilibrium strategies are exactly those mixtures of four pure strategies (all choices at $l^*$ and $l'$, the same at all other squares) for which Player is indifferent with $(1,4)$. They form a quadrilateral. Its vertices are the four strategies of support size two of Ethier and Lee.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{rational}
+For every number of decks and every rational commission $\alpha\in[0,1/10]$ the equilibrium is unique. In particular it is unique for a commission of five percent and in the parlor game.
+\end{corollary}
+\begin{proof}
+The exceptional $\alpha$ are roots of quadratic polynomials with integer coefficients (Section~\ref{sec:proof}). None of the $17$ discriminants is a square, so all these $\alpha$ are irrational.
+\end{proof}
+
+For example, with six decks and five percent, Player draws with an ace and a four with probability $p=221683/364176\approx0.6087$, and Banker, holding a card of value $0$ and a six after Player stands, draws with probability $q=18885571/36781056\approx0.5135$. Both numbers follow from the formulas of \cite{EL}. What is added here is that there is no other equilibrium.
+
+\emph{The idea.} In a zero-sum game all equilibrium strategies of one side are optimal against all equilibrium strategies of the other side, and this makes uniqueness easy to check. The casino game is not zero-sum, but the commission changes the payoffs only a little. The payoffs of both sides are sums over single decisions, and we may multiply Banker's gain at each square by its own positive factor without changing the equilibria. We choose these factors so that the game becomes exactly zero-sum in the one coordinate where Player mixes. What is left over in the four other coordinates is small, at most $4.3$ percent of what Player would lose there by a deviation.
+
+\section{Gains of single decisions}\label{sec:gains}
+
+Let $x_h\in[0,1]$ be the probability that Player draws with $h\in H$, and $y_l\in[0,1]$ the probability that Banker draws at the square $l$. For fixed cards at most one $h$ matters, and at most two squares: $(j,k)$ if Player draws and $(j,\no)$ if Player stands. So for pure strategies ($x_h,y_l\in\{0,1\}$) both payoffs are sums of terms $x_hy_l$, $x_h$, $y_l$ and constants, with no products $x_hx_{h'}$ or $y_ly_{l'}$. The two sides mix independently. Hence for mixed strategies the expected payoffs depend only on the marginal probabilities $x=(x_h)$ and $y=(y_l)$, by the same formula. We multiply all payoffs by the constant $52d(52d-1)\cdots(52d-5)$. Then we get integers $u_l,u'_l,D_{lh},W_{lh},c_h$ with
+\begin{align}
+G_l(x)&=u_l-\alpha u'_l+\sum_{h\in H}x_h n_{lh},\qquad n_{lh}=D_{lh}-\alpha W_{lh},\label{G}\\
+g_h(y)&=c_h-\sum_l y_l D_{lh}.\label{g}
+\end{align}
+Here $G_l$ is what Banker gains by drawing at $l$ instead of standing, and $g_h$ is what Player gains by drawing with $h$ instead of standing. The numbers $D$ come from the parlor payoff and $W$ from the event that Banker wins. Player does not pay the commission, so $g_h$ does not depend on $\alpha$, and the \emph{same} numbers $D_{lh}$ appear in \eqref{G} and \eqref{g}, since the parlor game is zero-sum. For $k=\no$ the square is reached only if Player stands, and $D_{lh}$, $W_{lh}$ get a minus sign.
+
+A pair of mixed strategies is an equilibrium if and only if its marginals satisfy, for all $l$ and $h$,
+\begin{equation}\label{eq}
+y_l=1\text{ if }G_l(x)>0,\quad y_l=0\text{ if }G_l(x)<0,\quad x_h=1\text{ if }g_h(y)>0,\quad x_h=0\text{ if }g_h(y)<0.
+\end{equation}
+We then also call $(x,y)$ an equilibrium. If all marginals of a mixed strategy but one are $0$ or $1$, the marginals determine the mixed strategy.
+
+\section{A lemma for games that are nearly zero-sum}\label{sec:lemma}
+
+In this section $H$ and the set of squares may be any finite sets, and $G_l$, $g_h$ any functions as in \eqref{G} and \eqref{g} with real coefficients.
+
+\begin{lemma}\label{near}
+Let $(x^*,y^*)$ be an equilibrium and $h_0\in H$. Let $F$ be a set of squares such that for every $l\notin F$ the function $G_l$ is positive on the whole cube $[0,1]^H$ or negative on the whole cube. For $l\in F$ suppose that $D_{lh_0}$ and $n_{lh_0}$ are nonzero and have the same sign, and put $w_l=D_{lh_0}/n_{lh_0}>0$. Suppose that
+\begin{equation}\label{E}
+E_h:=\sum_{l\in F}|D_{lh}-w_ln_{lh}|<|g_h(y^*)|\qquad\text{for all }h\ne h_0 .
+\end{equation}
+If $0<y^*_l<1$ for at least one $l$, then every equilibrium $(x',y')$ has $x'=x^*$.
+\end{lemma}
+\begin{proof}
+Put $a=x'-x^*$ and $b=y'-y^*$. By \eqref{eq}, $y'_l$ is a best choice against $x'$ and $y^*_l$ is one against $x^*$. So $b_lG_l(x')\ge0\ge b_lG_l(x^*)$, and the difference is
+\begin{equation}\label{one}
+b_l\sum_h a_hn_{lh}\ge0\qquad\text{for all }l.
+\end{equation}
+If $l\notin F$, then $y'_l=y^*_l$ and $b_l=0$. In the same way $a_hg_h(y')\ge0\ge a_hg_h(y^*)$. So
+\[
+|a_h|\,|g_h(y^*)|=-a_hg_h(y^*)\le a_h\bigl(g_h(y')-g_h(y^*)\bigr)=-\sum_{l\in F}a_hb_lD_{lh}\qquad\text{for all }h.
+\]
+We add this over all $h$ and write $D_{lh}=w_ln_{lh}+(D_{lh}-w_ln_{lh})$. The bracket is $0$ for $h=h_0$. Since $|b_l|\le1$,
+\begin{equation}\label{two}
+\sum_h|a_h|\,|g_h(y^*)|\le-\sum_{l\in F}w_l\Bigl(b_l\sum_ha_hn_{lh}\Bigr)+\sum_{h\ne h_0}|a_h|E_h .
+\end{equation}
+The first sum on the right, with its sign, is $\le0$ by \eqref{one}. So $\sum_{h\ne h_0}|a_h|(|g_h(y^*)|-E_h)\le0$, and \eqref{E} gives $a_h=0$ for all $h\ne h_0$. Now \eqref{two} says that $\sum_{l\in F}w_lb_la_{h_0}n_{lh_0}\le0$. All terms are $\ge0$ by \eqref{one}, so all are $0$. Suppose that $a_{h_0}\ne0$. Then $b_l=0$ for all $l\in F$, and $y'=y^*$. Take $l$ with $0<y^*_l<1$. Then $l\in F$, and $G_l$ vanishes at $x^*$ and at $x'$. But $G_l(x')-G_l(x^*)=a_{h_0}n_{lh_0}\ne0$. This is a contradiction.
+\end{proof}
+
+The lemma is elementary, and we do not claim it. It is a weighted monotonicity argument, like the condition of Rosen \cite{Rosen} for the uniqueness of equilibria in concave games. Moulin and Vial \cite{MV} characterize the games that are strategically equivalent to zero-sum games. Here, after the change of scale at each square, the game is close to a zero-sum game, and exactly zero-sum in the coordinate of $h_0$. For $\alpha=0$ we have $n=D$, $w_l=1$ and $E_h=0$.
+
+\section{Proof of the theorem}\label{sec:proof}
+
+Let $h_0=(1,4)$. We use five facts about the integers in \eqref{G} and \eqref{g}. They hold for every $d\ge1$ and are checked by the computer, as described in Section~\ref{sec:comp}. Let $F$ be the set of \emph{free} squares: $l\in F$ unless $G_l$ has one strict sign for all $x\in[0,1]^H$ and all $\alpha\in[0,1/10]$. For $l\in F$ and $x=(1,s,0,1,1)$, in the order of $H$ above, write $G_l(x)=A_l+B_ls$. Here $A_l$ and $B_l=n_{lh_0}$ are linear in $\alpha$.
+\begin{enumerate}
+\item[(A)] The set $F$ is known. It has between $20$ and $28$ elements, and $l^*\in F$.
+\item[(B)] For $l\in F$ the numbers $D_{lh_0}$ and $D_{lh_0}-\frac1{10}W_{lh_0}$ are nonzero and have the same sign.
+\item[(C)] For $\alpha=0$ and for $\alpha=1/10$ we have $A_{l^*}<0<A_{l^*}+B_{l^*}$. By linearity this holds for all $\alpha\in[0,1/10]$. So $G_{l^*}(1,s,0,1,1)$ increases in $s$ and vanishes at $s=p:=-A_{l^*}/B_{l^*}\in(0,1)$. This is the number $p$ of \eqref{p}.
+\item[(D)] Let $x^*=(1,p,0,1,1)$. For $l\in F\setminus\{l^*\}$ the sign of $G_l(x^*)$ is the sign of the quadratic polynomial $Q_l(\alpha)=A_lB_{l^*}-A_{l^*}B_l$. All roots of these polynomials in $[0,1/10]$ are simple, irrational and different from each other. They are the $17$ exceptional values of Table~\ref{tab}. On each interval between them let $y^*_l\in\{0,1\}$ for $l\ne l^*$ be Banker's best choice against $x^*$, and let $y^*_{l^*}=q$ be defined by $g_{h_0}(y^*)=0$. Then $0<q<1$, and
+\[
+g_{(0,5)}(y^*)>0,\quad g_{(6,9)}(y^*)>0,\quad g_{(7,8)}(y^*)>0,\quad g_{(2,3)}(y^*)<0 .
+\]
+\item[(E)] For $\alpha=1/10$ and for the $y^*$ of every interval, \eqref{E} holds. The largest quotient $E_h/|g_h(y^*)|$ is less than $0.043$ for $d=1$ and less than $0.018$ for $d\ge2$.
+\end{enumerate}
+
+\emph{The hypotheses of the lemma hold for all $\alpha$.} By (B) and linearity, $D_{lh_0}$ and $n_{lh_0}$ have the same sign for all $\alpha\in[0,1/10]$. With $w_l=D_{lh_0}/n_{lh_0}$ we get
+\[
+|D_{lh}-w_ln_{lh}|=\frac{\alpha\,|D_{lh_0}W_{lh}-D_{lh}W_{lh_0}|}{|D_{lh_0}-\alpha W_{lh_0}|}.
+\]
+The derivative of $\alpha/(D-\alpha W)$ is $D/(D-\alpha W)^2$. So this expression does not decrease in $\alpha$, as $D_{lh_0}$ and $D_{lh_0}-\alpha W_{lh_0}$ have the same sign. Hence (E) gives \eqref{E} for all $\alpha$ in the interval. By (C) and (D), $(x^*,y^*)$ satisfies \eqref{eq}, so it is an equilibrium. This is the equilibrium of \cite{EL}. At an exceptional value take the $y^*$ of one of the two neighbouring intervals. There $G_{l'}(x^*)=0$ for exactly one square $l'\ne l^*$, and all other signs are the same, so $(x^*,y^*)$ is an equilibrium for either choice.
+
+\emph{Part} (a). Lemma~\ref{near} applies, as $0<y^*_{l^*}<1$. So $x'=x^*$ in every equilibrium. All coordinates of $x^*$ except the one of $h_0$ are $0$ or $1$, so Player's mixed strategy is determined.
+
+\emph{Part} (b). Let $(x^*,y')$ be an equilibrium. If $\alpha$ is not exceptional, $G_l(x^*)\ne0$ for all $l\ne l^*$, and so $y'_l=y^*_l$. As $0<p<1$, Player is indifferent with $h_0$, that is, $g_{h_0}(y')=0$. This equation determines $y'_{l^*}$, because $D_{l^*h_0}\neq0$. So $y'=y^*$, and again the mixed strategy is determined.
+
+\emph{Part} (c). Now $\alpha$ is exceptional. As before, $y'_l$ is fixed for all $l\ne l^*,l'$. So Banker mixes the four pure strategies SS, SD, DS, DD, where the first letter is the choice at $l^*$ and the second one the choice at $l'$ (S for stand, D for draw), and $g_{h_0}(y')=0$. Let $q_0$ and $q_1$ be the values of $q$ in the two neighbouring intervals, $q_0$ for the interval with S at $l'$ and $q_1$ for the one with D at $l'$. By \eqref{g}, $D_{l^*h_0}=B_{l^*}|_{\alpha=0}>0$. So $g_{h_0}$ is positive for SS and SD and negative for DS and DD, since $q_0,q_1\in(0,1)$. A plane that separates the vertices of a tetrahedron two and two cuts it in a quadrilateral. Its vertices are on the four edges between $\{\mathrm{SS},\mathrm{SD}\}$ and $\{\mathrm{DS},\mathrm{DD}\}$, so they have support size two.
+
+Conversely, let $y'$ be the marginals of a point of this quadrilateral. The points $(y_{l^*},y_{l'})\in[0,1]^2$ with $g_{h_0}=0$ lie on the line through $(q_0,0)$ and $(q_1,1)$. So $y'$ is a convex combination of the two neighbouring $y^*$. For both of them $g_h$ has the signs in (D), and these are linear conditions. So $x^*$ is a best response to $y'$. And $y'$ is a best response to $x^*$, as only the squares $l^*$ and $l'$ are mixed. So every point of the quadrilateral is an equilibrium strategy. \qed
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05,every node/.style={font=\small}]
+\coordinate (SS) at (0,1.5); \coordinate (SD) at (0.9,-1.2); \coordinate (DS) at (6.4,0.2); \coordinate (DD) at (4.1,2.4);
+\coordinate (a) at ($(SS)!0.5109!(DS)$); \coordinate (b) at ($(SS)!0.5122!(DD)$); \coordinate (c) at ($(SD)!0.5135!(DD)$); \coordinate (e) at ($(SD)!0.5122!(DS)$);
+\draw[dashed,gray] (SS)--(DS);
+\fill[blue!18] (a)--(b)--(c)--(e)--cycle;
+\draw[thick,blue!60!black] (b)--(c)--(e); \draw[thick,blue!60!black,dashed] (e)--(a)--(b);
+\draw (SS)--(SD)--(DS)--(DD)--(SS) (SD)--(DD);
+\foreach \P in {SS,SD,DS,DD} \fill (\P) circle (1.4pt);
+\foreach \P in {a,b,c,e} \fill[blue!60!black] (\P) circle (1.7pt);
+\node[left] at (SS) {SS}; \node[below] at (SD) {SD}; \node[right] at (DS) {DS}; \node[above] at (DD) {DD};
+\end{tikzpicture}
+\caption{Banker's equilibrium strategies at the exceptional commission $\alpha\approx0.0569147$ for six decks. The corners of the tetrahedron are the four pure strategies. The first letter is the choice at $\sq{0,6}{\no}$, the second one at $\sq{3,3}{6}$. The equilibrium strategies are the points of the shaded quadrilateral. It is drawn in the right place on the edges.}\label{fig}
+\end{figure}
+
+\emph{The four vertices.} Let $\nu$ be the probabilities of SS, SD, DS, DD. The condition $g_{h_0}=0$ is
+\[
+\nu_{\rm DS}+\nu_{\rm DD}=q_0+(q_1-q_0)(\nu_{\rm SD}+\nu_{\rm DD}) .
+\]
+So the four vertices are
+\begin{equation}\label{four}
+\begin{aligned}
+&(1-q_0,\,0,\,q_0,\,0),&\quad&(1-r,\,0,\,0,\,r),&\quad r&=\frac{q_0}{1+q_0-q_1},\\
+&(0,\,1-q_1,\,0,\,q_1),&&(0,\,1-s,\,s,\,0),& s&=\frac{q_1}{1+q_1-q_0}.
+\end{aligned}
+\end{equation}
+For $d=6$ these are the numbers of \cite{EL}. For the other pairs, Ethier and Lee leave the mixing probabilities to the reader; they follow from \eqref{four} and Table~\ref{tab}. In terms of marginals the quadrilateral is only a segment: $y_{l'}$ runs through $[0,1]$, and $y_{l^*}$ follows linearly. It is two-dimensional because Banker may correlate the choices at two squares, which never occur in the same deal. In all these equilibria Banker has the same expected payoff, because $x^*$ is the same. Player's payoff is not the same: for $d=6$ it runs from $-0.012839936$ to $-0.012841014$ (rounded).
+
+\begin{table}[ht]
+\small
+\begin{tabular}{rllll@{\qquad}rllll}
+\toprule
+$d$&$\alpha$&$l'$&$q_0$&$q_1$&$d$&$\alpha$&$l'$&$q_0$&$q_1$\\
+\midrule
+1&0.0655294&\sq{5,8}8$\uparrow$&0.421706&0.372434&9&0.0056651&\sq{2,3}4&0.550370&0.548731\\
+2&0.0046904&\sq{6,9}4&0.271460&0.270198&9&0.0763202&\sq{1,4}4&0.551831&0.550370\\
+2&0.0281623&\sq{0,5}4&0.276511&0.271460&9&0.0856851&\sq{3,3}6&0.549275&0.551831\\
+4&0.0120709&\sq{3,3}6&0.453932&0.456402&10&0.0544215&\sq{2,3}4&0.558049&0.556399\\
+5&0.0392263&\sq{3,3}6&0.488063&0.490564&10&0.0913356&\sq{3,3}6&0.555487&0.558049\\
+6&0.0569147&\sq{3,3}6&0.510938&0.513459&11&0.0932285&\sq{2,3}4&0.564339&0.562680\\
+7&0.0693518&\sq{3,3}6&0.527336&0.529871&11&0.0959335&\sq{3,3}6&0.561772&0.564339\\
+8&0.0244435&\sq{1,4}4&0.542213&0.540786&12&0.0997480&\sq{3,3}6&0.565348&0.567920\\
+8&0.0785740&\sq{3,3}6&0.539666&0.542213\\
+\bottomrule
+\end{tabular}
+\caption{The $17$ exceptional pairs of Ethier and Lee, rounded. At $l'$ Banker's choice changes from D to S when $\alpha$ increases, except for $d=1$ ($\uparrow$), where it changes from S to D. The column $q_0$ is the drawing probability at $l^*$ next to the exceptional value on the side with S at $l'$, and $q_1$ on the side with D. The exact fractions are in the output of the program.}\label{tab}
+\end{table}
+
+\section{The computation}\label{sec:comp}
+
+The program \file{check/proof.py} checks (A) to (E). It uses only integers and fractions, no floating-point numbers, and takes a few seconds.
+
+\emph{The data.} The integers in \eqref{G} and \eqref{g} are sums over all deals. The weight of a deal is the number of ways to deal these cards, in the order of the game, multiplied up to six cards.
+
+\emph{One value of $d$.} The function $G_l$ is affine in each $x_h$ and in $\alpha$ separately. So its extreme values are at the corners of $[0,1]^H\times[0,1/10]$, and (A) needs only these corners. (B), (C) and (E) are comparisons of fractions. For (D) the roots of each quadratic polynomial are isolated by exact bisection between $0$, the turning point and $1/10$, where the polynomial must not vanish. The isolating intervals must be disjoint. This is done for $d=1,\dots,12$. It gives the $17$ pairs of Table~\ref{tab}, and no discriminant is a square.
+
+\emph{All $d\ge13$.} Each integer in \eqref{G} and \eqref{g} is a sum over deals of $\pm$ a product of six factors that are linear in $d$. There are four factors for the first four cards, of the form $16d-i$ or $4d-i$. The two others are of the same form if a further card is dealt, and $52d-4$ or $52d-5$ if not. The sums have the same terms for all $d$: if there are not enough cards of one value, one factor is $0$. So all these integers are polynomials in $d$ of degree at most $6$. Signs of polynomials for all $d\ge13$ are proved with Newton's formula. If $P$ has degree at most $m$, then
+\[
+P(13+t)=\sum_{k=0}^m\binom tk\,\Delta^kP(13)\qquad(t=0,1,2,\dots),
+\]
+where the differences $\Delta^kP(13)$ are computed from $P(13),\dots,P(13+m)$. If $P(13)>0$ and all differences are $\ge0$, then $P(d)>0$ for all integers $d\ge13$. So a finite number of values, $d=13,\dots,31$, is enough:
+\begin{itemize}
+\item (A), (B), (C): the values at the corners, with $m=6$. The $28$ squares for which the test at the corners does not give one sign are taken as $F$. (The set $F$ in Lemma~\ref{near} may be larger than necessary.)
+\item (D): with $\alpha=t/10$, $0\le t\le1$, each $Q_l$ is written in the Bernstein basis $(1-t)^2$, $2t(1-t)$, $t^2$. The three coefficients are polynomials in $d$ with $m=12$, and all have the same sign. So there is no exceptional value, and $y^*$ is the same for all $d\ge13$. The inequalities $0<q<1$ have $m=6$, and the signs of $D_{l^*h_0}\,g_h(y^*)$ have $m=12$.
+\item (E): for each $l\in F$ and $h\ne h_0$ the program finds a rational number $\kappa_{lh}$ and proves $|D_{lh}-w_ln_{lh}|\le\kappa_{lh}|g_h(y^*)|$ at $\alpha=1/10$ for all $d\ge13$. After multiplying with the denominators this is an inequality of polynomials with $m=18$. The sums $\sum_l\kappa_{lh}$ are less than $0.0005$, $0.0155$, $0.0026$, $0.0008$ for $h=(0,5),(2,3),(6,9),(7,8)$.
+\end{itemize}
+The formulas of \cite{EL} for $p$ and for $q$ are identities of rational functions of low degree. They agree for $d\le12$ and at $19$ values $d\ge13$, which is more than their degree, so they agree for all $d$. All rows of \cite[Tables 5 and 7]{EL} agree as well.
+
+\emph{Independent programs.} The session that found the proof, the session that refereed it and the session that wrote this text each wrote its own payoff program from the rules. The methods for $d\ge13$ differ: interpolation and a Taylor shift; one run with $d=13+2^{200}$, from which the coefficients can be read off; and the differences above. The two earlier sessions also checked each $d\le80$ one by one. All results agree.
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[A misprint]
+For $d=6$ and the exceptional value, Ethier and Lee print Player's $2\times4$ payoff matrix (p.~21 of the journal version of \cite{EL}, p.~27 of the arXiv version). In the entry for D at $(1,4)$ and Banker's SD, the numerator $1{,}939{,}185{,}798$ should be $19{,}391{,}857{,}983$; the last digit is missing. The other seven entries are right. The four mixing probabilities printed there are right too, and need the corrected entry.
+\end{remark}
+
+\begin{remark}[Model B2]
+In Model B2 Player sees only the total, so Player has one coordinate $x$ instead of five. Then \eqref{E} is empty. Lemma~\ref{near} needs only that $\sum_hD_{lh}$ and $\sum_hn_{lh}$ have the same sign on the free squares, and one equilibrium in which Banker mixes at some square. The program proves the signs for all $d\ge1$ and $0\le\alpha\le1/10$, and the equilibrium is in \cite[Theorem 1]{EL}. This is another way to see that Player's strategy is unique in Model B2, which Ethier and Lee proved by going through all best responses of Banker.
+\end{remark}
+
+\begin{remark}[Larger commissions: computed only]
+The form of the equilibrium can persist only while $p<1$. For $d\ge2$, \eqref{p} gives $p=1$ at $\alpha=(160d^3+152d^2-26d+1)/(1088d^3-208d^2+8d)$, which is larger than $5/34\approx0.147$ and tends to $5/34$. For $d=2,\dots,40$ and $d=60,100,1000$ the program finds that (A) to (E) also hold on $[0,5/34]$, with further exceptional values, and for $d=1$ on $[0,0.11]$. We have not tried to prove this for all $d$. For $d\ge2$ and $\alpha$ beyond the value with $p=1$, a scan at single values of $\alpha$ indicates that Player mixes with $(2,3)$ instead of $(1,4)$.
+\end{remark}
+
+\section{Searches and status}\label{sec:status}
+
+\emph{Tests.} The script \file{check/run.sh} runs \file{proof.py} and then \file{check.py}. The second program compares the integers in \eqref{G} and \eqref{g} with the game played card by card for random pure strategies ($d=1,2,6,13$), tests Lemma~\ref{near} on small random games whose equilibria are all found by brute force, and compares with the numbers printed in \cite{EL}. Eleven errors are planted, for example wrong card numbers, a commission on the wrong side, or no weights $w_l$. All have to be noticed.
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, OpenCitations, zbMATH, the web (extended searches, also for papers that cite \cite{EL}), and public lists of recent proofs made with AI. In these places we found no proof of uniqueness for Model B3. We did not search GitHub, Crossref, Google Scholar or the publication list of S.~N.~Ethier. We read \cite{EL} in the arXiv version, and p.~21 also in the journal version. Of \cite{MV} and \cite{Rosen} we have seen only the abstracts or summaries.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proof and wrote the text and the programs. One AI session found the proof. Another one refereed the notes with its own programs and found them sound, with fixes. In particular it asked for the converse in part (c), pointed out that the quadrilateral is a segment in terms of marginals, observed that the exceptional values are irrational, confirmed the misprint in the journal version, and proposed the remarks on Model B2 and on larger commissions. A third session wrote this text, proved every step again and wrote the programs in \file{check/}. It added the formula \eqref{four} and the signs in Model B2 for all $d$. A fourth session refereed this text on 24 December 2026. It proved every step again and found no gap; its corrections of the wording are included. With its own programs, written from the rules, it confirmed (A) to (E) for $d\le40$ one by one and for all $d\ge13$ at once, the last inequality without the numbers $\kappa_{lh}$. No human expert has checked the paper, and it is not peer reviewed. The equilibrium, the exceptional values and the strategies of support size two are results of Ethier and Lee. The uniqueness is what is added.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{EG} S. N. Ethier, C. G\'amez, \emph{A game-theoretic analysis of baccara chemin de fer}, Games \textbf{4} (2013), no.~4, 711--737. Cited after \cite{EL}.
+\bibitem{EL} S. N. Ethier, J. Lee, \emph{A game-theoretic analysis of baccara chemin de fer, II}, Games \textbf{14} (2023), no.~5, 63, \href{https://doi.org/10.3390/g14050063}{doi:10.3390/g14050063}. Quotations and numbers of tables follow \href{https://arxiv.org/abs/2308.00118v2}{arXiv:2308.00118v2}.
+\bibitem{MV} H. Moulin, J.-P. Vial, \emph{Strategically zero-sum games: the class of games whose completely mixed equilibria cannot be improved upon}, Internat. J. Game Theory \textbf{7} (1978), 201--221, \href{https://doi.org/10.1007/BF01769190}{doi:10.1007/BF01769190}.
+\bibitem{Rosen} J. B. Rosen, \emph{Existence and uniqueness of equilibrium points for concave $N$-person games}, Econometrica \textbf{33} (1965), no.~3, 520--534, \href{https://doi.org/10.2307/1911749}{doi:10.2307/1911749}.
+\end{thebibliography}
+\end{document}

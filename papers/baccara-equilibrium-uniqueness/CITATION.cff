@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite S. N. Ethier and J. Lee for the equilibrium, the exceptional values and the question."
+title: "Uniqueness of the equilibrium in baccara chemin de fer when both sides see their cards"
+type: software
+abstract: >-
+  Draft paper with programs, not peer reviewed. S. N. Ethier and J. Lee found a Nash equilibrium of baccara chemin de fer
+  with d decks and a commission alpha <= 1/10 on Banker's wins, when both sides see the composition of their hands
+  (Model B3), and left uniqueness open. The paper proves that the equilibrium is unique for every d and every rational
+  alpha in [0, 1/10], and describes all equilibria for real alpha: Player's strategy is always unique, and at 17
+  exceptional pairs (d, alpha) Banker's strategies form a quadrilateral. The proof is computer-assisted, in exact arithmetic.
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/baccara-equilibrium-uniqueness"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/baccara-equilibrium-uniqueness"
+license: Apache-2.0
+keywords:
+  - baccara
+  - chemin de fer
+  - Nash equilibrium
+  - uniqueness
+  - bimatrix game
+  - computer-assisted proof
+references:
+  - type: article
+    authors:
+      - family-names: Ethier
+        given-names: Stewart N.
+      - family-names: Lee
+        given-names: Jiyeon
+    title: "A game-theoretic analysis of baccara chemin de fer, II"
+    journal: "Games"
+    volume: 14
+    issue: 5
+    year: 2023
+    start: 63
+    doi: 10.3390/g14050063
+    url: "https://arxiv.org/abs/2308.00118"

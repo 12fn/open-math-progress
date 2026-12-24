@@ -1,0 +1,13 @@
+payoff data = game dealt card by card, d = 1, 2, 6, 13
+Tables 5 and 7, the exceptional values and q of Ethier and Lee: all rows agree (d >= 13: at 19 values of d, degree <= 10)
+p of Ethier and Lee, (54) and (55): agrees (three values of alpha, 31 values of d)
+one more direct check: d = 1000
+six decks, five percent: p = 221683/364176 = 0.608725, q = 18885571/36781056 = 0.513459
+2 x 4 matrix for d = 6: seven entries as printed; (D, SD) is -19391857983/1525814595305
+the four strategies of support two for d = 6: as printed; Player's payoff there: -0.012839936, -0.012840488, -0.012840462, -0.012841014
+lemma on 30000 random games with 2 x 3 choices, all equilibria by brute force: used 654 times, no exception;
+  298 games have several equilibria, and for 148 of these equilibria only the inequality of the lemma fails
+Model B2: sign condition of the lemma holds for d = 1..12 and for all d >= 13 (28 free squares)
+computed only: same form and unique up to alpha = 5/34 for d = 2..40, 60, 100, 1000, and up to 0.11 for d = 1
+planted errors noticed: 11 of 11
+ALL TESTS PASS
