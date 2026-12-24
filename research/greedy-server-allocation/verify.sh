@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# Runs the checks of this page. No network. Nothing is written outside a temporary folder. One job at a time, one core.
+#   bash verify.sh        needs Python 3.10 or newer (no packages) and a C++17 compiler
+#   bash verify.sh full   everything: also family_certificate_2.py, which needs the Python package mpmath
+#   PYTHON and CXX name another Python or compiler.
+# Exit 0: everything passed. 1: a check failed. 64: unknown argument. 77: a tool is missing.
+set -euo pipefail
+cd "$(dirname "$0")"
+export PYTHONOPTIMIZE= PYTHONDONTWRITEBYTECODE=1 LC_ALL=C.UTF-8
+MODE=${1:-default}
+if [ $# -gt 1 ] || { [ "$MODE" != default ] && [ "$MODE" != full ]; }; then echo "usage: bash verify.sh [full]" >&2; exit 64; fi
+PY=${PYTHON:-python3}; CC=${CXX:-g++}
+command -v "$PY" >/dev/null || { echo "missing: $PY" >&2; exit 77; }
+"$PY" -c 'import sys; sys.exit(sys.version_info<(3,10))' || { echo "missing: Python 3.10 or newer" >&2; exit 77; }
+command -v "$CC" >/dev/null || { echo "missing: a C++ compiler ($CC)" >&2; exit 77; }
+if [ "$MODE" = full ]; then "$PY" -c 'import mpmath' 2>/dev/null || { echo "missing: the Python package mpmath" >&2; exit 77; }; fi
+T=$(mktemp -d); trap 'rm -rf -- "$T"' EXIT
+trap 'echo "CHECK FAILED near line $LINENO" >&2' ERR
+fail(){ echo "CHECK FAILED: $*" >&2; exit 1; }
+step(){ echo; echo "== $*"; }
+RAN=0
+# run PROGRAM: it asserts its numbers and how often each case was reached; the last line must be CHECK PASSED
+run(){
+  echo "-- $1"
+  "$PY" "checks/$1" > "$T/out.txt" || fail "$1"
+  cat "$T/out.txt"
+  [ "$(tail -n 1 "$T/out.txt")" = "CHECK PASSED" ] || fail "$1 did not finish"
+  RAN=$((RAN+1)); cat "$T/out.txt" >> "$T/all.txt"
+}
+
+step "The smallest example, from the balance equations, and the picture"
+run check_smallest_example.py
+run draw_picture.py
+step "Theorem A: one example for each N = 3 to 59, and the family N >= 60"
+run check_table_convolution.py
+run check_table_states.py
+run check_markov_chain.py
+run family_certificate.py
+run family_certificate_3.py
+if [ "$MODE" = full ]; then run family_certificate_2.py; fi
+step "Theorem B, examples and lemma; Proposition G"
+run check_fixed_workloads_1.py
+run check_fixed_workloads_2.py
+run check_fixed_servers.py
+run check_section_9.py
+step "Theorem C and the charging stations"
+run check_cost_1.py
+run check_cost_2.py
+run check_charging_price.py
+run check_charging_price_2.py
+step "Theorem D: the constants, the 101 stations, three stations"
+run check_limit_constants.py
+run check_limit_constants_2.py
+run check_large_loss_exact.py
+"$CC" -O2 -std=c++17 -o "$T/direct" checks/check_large_loss_direct.cpp
+echo "-- check_large_loss_direct.cpp"
+"$T/direct" > "$T/out.txt" || fail "check_large_loss_direct.cpp"
+cat "$T/out.txt"
+[ "$(tail -n 1 "$T/out.txt")" = "CHECK PASSED" ] || fail "check_large_loss_direct.cpp did not finish"
+run check_three_station_loss.py
+step "Theorem E, two stations, equal workloads (tests; the proofs are on paper)"
+run check_averaged_model.py
+run check_two_centres.py
+run check_sections_7_8.py
+if [ "$MODE" = full ]; then [ "$RAN" -eq 23 ] || fail "$RAN programs ran, not 23"; else [ "$RAN" -eq 22 ] || fail "$RAN programs ran, not 22"; fi
+
+step "The long fractions in README.md and proof.md are those of the programs"
+grep -ohE '[0-9]{5,}/[0-9]{5,}' README.md proof.md | sort -u > "$T/fractions.txt"
+while read -r x; do grep -qF -- "$x" "$T/all.txt" || fail "no program prints $x"; done < "$T/fractions.txt"
+[ "$(wc -l < "$T/fractions.txt")" -eq 9 ] || fail "number of long fractions on the page"
+echo "all 9 were found"
+
+step "Altered statements and certificates must be rejected"
+N=0
+# rejects MESSAGE FILE SED PROGRAM WHAT: in a copy of the page, FILE is altered by SED; PROGRAM must stop with an
+# assertion, and MESSAGE must stand in the last lines of the error
+rejects(){
+  rm -rf -- "$T/page"; mkdir "$T/page"; cp -R checks picture.svg "$T/page/"
+  sed -e "$3" "$2" > "$T/page/$2"
+  if cmp -s "$2" "$T/page/$2"; then fail "alteration had no effect: $5"; fi
+  if "$PY" "$T/page/checks/$4" > "$T/altered.out" 2>&1; then fail "NOT rejected: $5"; fi
+  tail -n 1 "$T/altered.out" | grep -q '^AssertionError' || { tail -n 3 "$T/altered.out" >&2; fail "not stopped by an assertion: $5"; }
+  tail -n 4 "$T/altered.out" | grep -qF -- "$1" || { tail -n 4 "$T/altered.out" >&2; fail "rejected for another reason: $5"; }
+  N=$((N+1)); echo "rejected: $5"
+}
+S=checks/check_smallest_example.py
+rejects "the path of the rule" $S 's/F(108291, 10499365)/F(108292, 10499365)/' check_smallest_example.py "a wrong throughput of (1,2,3) in the smallest example"
+rejects "the better allocation" $S 's/((2, 2, 2), F(138338/((2, 1, 3), F(138338/' check_smallest_example.py "(2,1,3) as the best allocation of the smallest example"
+rejects "tie" checks/table_N3_59.txt 's/^3 55 56 152 /3 56 56 152 /' check_table_convolution.py "the workloads (56,56,152), which give a tie"
+rejects "tg<tb" checks/table_N3_59.txt 's/^4 12 34 65 8 2 2 4 2 3 3/4 12 34 65 8 2 2 4 3 3 2/' check_table_convolution.py "(3,3,2) as the better allocation for N = 4"
+rejects "bounds" checks/family_certificate.py 's/^TL=up(tail(5))/TL=0/' family_certificate.py "the certificate for N >= 60 without its tail"
+rejects "not certified" checks/family_certificate_3.py 's/((1,3,2),(2,2,2))/((2,2,2),(1,3,2))/' family_certificate_3.py "the family N >= 60 with one inequality turned round"
+rejects "beaten" checks/check_section_9.py 's/rho = (1 - D(1) \/ (N \* N), D(2), D(2)); memo/rho = (D(1), D(2), D(2)); memo/' check_section_9.py "Proposition G with the first workload equal to 1"
+rejects "printed profits" checks/check_charging_price.py 's/429954332/429954333/' check_charging_price.py "a wrong profit for (2,2) chargers"
+rejects '"0.7102"' checks/check_three_station_loss.py 's/"0.7102"/"0.7202"/;s/"the loss"/"the loss, not \\"0.7102\\""/' check_three_station_loss.py "a loss of 0.72 % with three stations"
+rejects "strict" checks/check_sections_7_8.py 's/if a > 1 and b > 1 and min(a, b) <= N:/if a > 1 and b > 1:/' check_sections_7_8.py "strict concavity without the condition on N"
+rejects "picture.svg is not the drawing" picture.svg 's/>(1,2,3)</>(1,3,2)</;s/(1,2,3)/(1,3,2)/' draw_picture.py "another allocation in the picture"
+[ "$N" -eq 11 ] || fail "not all alterations were tried"
+echo "$N alterations rejected"
+
+step "Every program refuses python -O, which would switch the checks off, and refuses unknown arguments"
+P=0
+for f in checks/*.py; do
+  if "$PY" -O "$f" > "$T/o.txt" 2>&1; then fail "$f runs with python -O"; fi
+  grep -qF 'do not run with -O' "$T/o.txt" || fail "$f does not refuse python -O"
+  if "$PY" "$f" nonsense > "$T/o.txt" 2>&1; then fail "$f accepts an unknown argument"; fi
+  grep -qF 'unknown argument' "$T/o.txt" || fail "$f does not name the unknown argument"
+  P=$((P+1))
+done
+if "$T/direct" nonsense > "$T/o.txt" 2>&1; then fail "the C++ program accepts an unknown argument"; fi
+[ "$P" -eq 23 ] || fail "$P programs in checks/, not 23"
+echo "$P programs and the C++ program: yes"
+
+echo
+[ "$MODE" = full ] || echo "Not run in this mode: family_certificate_2.py, a second certificate for N >= 60 (needs mpmath)."
+echo "ALL CHECKS OF THE MODE \"$MODE\" PASSED in $SECONDS s"
