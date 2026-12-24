@@ -1,0 +1,370 @@
+\documentclass[10pt]{amsart}
+\usepackage[hmargin=1.05in,top=0.8in,bottom=0.8in,footskip=20pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem*{conj}{Conjecture 1 \textup{(Móri and Székely \cite{MS})}}
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\DeclareMathOperator{\eCor}{eCor}
+\DeclareMathOperator{\eCov}{eCov}
+\DeclareMathOperator{\eVar}{eVar}
+\DeclareMathOperator{\dCor}{dCor}
+\DeclareMathOperator{\dCov}{dCov}
+\newcommand{\smin}{\sigma_{\min}}
+\newcommand{\smax}{\sigma_{\max}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+
+\title[The earth mover's correlation of a normal pair]{The earth mover's correlation of a bivariate normal pair, and two further questions on measures of dependence}
+\author{Finnegan Norris}
+\thanks{Independent researcher. Draft preprint, not peer reviewed. Programs:\hfil\break\url{https://github.com/12fn/open-math-progress/tree/main/papers/earth-movers-correlation-normal}.}
+\date{December 2026 (draft)}
+\setlength{\captionindent}{0pt}\setlength{\abovecaptionskip}{8pt}
+\makeatletter\patchcmd{\@maketitle}{\topskip42\p@}{\topskip12\p@}{}{\errmessage{title}}\makeatother
+\begin{document}
+\emergencystretch=2em
+\begin{abstract}
+The earth mover's correlation of T.~F.~Móri and G.~J.~Székely measures dependence by the cost of moving a joint law to the product of its marginals. For a bivariate normal pair with correlation $\rho$ they proved the upper bound $\sqrt{1-s}$, where $s=\sqrt{1-\rho^2}$, and conjectured equality. We compute the value for every normal pair. Let $g\le1$ be the ratio of the two standard deviations. For $0<|\rho|<1$ the conjectured value is right exactly when $g\le|\rho|/(1+s)$. Otherwise the value is smaller, and we give a formula; for equal variances it is $1-\sqrt{1-|\rho|}$, which is the lower bound of the same authors. Two short sections treat questions from the survey ``Rényi 100''. (a)~There are infinitely many one-to-one functions with disjoint Hermite index sets, so that functions of the coordinates of a Gaussian vector are uncorrelated whatever the correlations are. These functions are not explicit, and we show that three such functions cannot all consist of finitely many polynomial pieces. (b)~The distance correlations of finitely many different orders in $(0,2]$ take every vector of values in $(0,1)$ simultaneously. For two orders this was conjectured; the case in which one of them is $2$ was known.
+\end{abstract}
+\maketitle
+
+\section{The question and the answer}\label{sec:intro}
+
+Let $X$ and $Y$ be random variables in a metric space with distance $\delta$, with finite first moments. Móri and Székely \cite{MS} define the \emph{earth mover's covariance}
+\[
+\eCov(X,Y)=\inf\ \E\bigl(\delta(X,X')+\delta(Y,Y')\bigr),
+\]
+where the infimum is over all $(X',Y')$ on the same probability space such that $X'$ has the law of $X$, $Y'$ has the law of $Y$, and $X',Y'$ are independent. So the mass of the joint law is moved until the two coordinates are independent, and the cost of a move is the sum of the two distances. They put $\eVar(X)=\eCov(X,X)$ and prove $\eVar(X)=\E\,\delta(X,X^*)$ with an independent copy $X^*$ of $X$. The \emph{earth mover's correlation} is
+\[
+\eCor(X,Y)=\frac{\eCov(X,Y)}{\min(\eVar(X),\eVar(Y))}\in[0,1].
+\]
+It is $0$ exactly for independent variables. Here $X$ and $Y$ are real and $\delta(x,x')=|x-x'|$. Then $\eVar(Y)=2\sigma_Y/\sqrt\pi$ if $Y$ is normal with standard deviation $\sigma_Y$. For normal pairs the authors prove $\eCor(X,Y)\le\bigl(1-\sqrt{1-\rho^2}\bigr)^{1/2}$ \cite[Theorem 3.5]{MS} and write \cite[p.~260]{MS}:
+\begin{conj}
+\emph{Let $(X,Y)$ be bivariate normal with correlation $\rho(X,Y)=\rho$. Then $\eCor(X,Y)=\bigl[1-\sqrt{1-\rho^2}\bigr]^{1/2}$.}
+\end{conj}
+The survey \cite[Section~5]{R100} repeats the conjecture. For equal variances the authors also have the lower bound $1-\sqrt{1-\rho}\le\eCor(X,Y)$ \cite[p.~261]{MS}; for $\rho<0$ one replaces $Y$ by $-Y$ and gets $|\rho|$ instead of $\rho$. M.~Catalano and H.~Lavenant quote both bounds \cite[Section~5.3]{CL} and note that ``even if $X=Y=\R$ and $(X,Y)$ is a Gaussian vector, there is no known analytical expression for the index'' $\eCor$ \cite[Section~5.2]{CL}. The following theorem gives one.
+
+\begin{theorem}\label{main}
+Let $(X,Y)$ be bivariate normal with positive variances and correlation $\rho\in[-1,1]$. Put
+\[
+s=\sqrt{1-\rho^2},\qquad b=\frac{|\rho|}{1+s},\qquad g=\frac{\smin}{\smax}\in(0,1],
+\]
+where $\smin$ and $\smax$ are the smaller and the larger one of $\sigma_X,\sigma_Y$. Then
+\[
+\eCor(X,Y)=\begin{cases}\sqrt{1-s}&\text{if }g\le b,\\[4pt]
+\dfrac{\sqrt{1+g^2}-\sqrt{1+g^2-2|\rho|g}}{\sqrt2\,g}&\text{if }g\ge b.\end{cases}
+\]
+In both cases $\eCor(X,Y)=\frac1{\sqrt2}\max\{h(\alpha):0\le\alpha\le1/g\}$ with $h(\alpha)=\sqrt{1+\alpha^2}-\sqrt{1+\alpha^2-2|\rho|\alpha}$. If $0<|\rho|<1$ and $g>b$, then $\eCor(X,Y)<\sqrt{1-s}$.
+\end{theorem}
+
+\begin{figure}[ht]
+\centering\input{../figure/values.tikz}
+\caption{Left: the conjectured value (dashed) and the value for equal variances (solid), with the numbers for $|\rho|=\frac12$. For other ratios $g$ the value lies in the grey region or on the dashed curve. Right: the pairs $(|\rho|,g)$. The dots are the two pairs of the example below.}\label{fig}
+\end{figure}
+
+\begin{corollary}\label{cor}
+Let $(X,Y)$ be as in Theorem~\ref{main}.
+\begin{enumerate}
+\item For equal variances $\eCor(X,Y)=1-\sqrt{1-|\rho|}$.
+\item Conjecture~1 holds for $(X,Y)$ if and only if $\rho=0$, $|\rho|=1$, or $g\le|\rho|/(1+s)$.
+\item For fixed $\rho$ the value does not increase when $g$ increases. So $1-\sqrt{1-|\rho|}\le\eCor(X,Y)\le\sqrt{1-s}$ for every $g$, and both bounds are attained.
+\end{enumerate}
+\end{corollary}
+So the conjectured formula is right when the two scales are different enough, and it is an upper bound in all cases.
+
+\emph{Example.} Let $\rho=\frac12$. For equal variances $\eCor(X,Y)=1-1/\sqrt2=0.2929$, while the conjectured value is $0.3660$. Now measure $Y$ in units four times as large. Then $g=\frac14\le b=0.2679$, and $\eCor(X,Y/4)=0.3660$. So the value changes with the units.
+
+\emph{What was known.} The definition, the conjecture and the two bounds are due to Móri and Székely, and so is the plan that is optimal for $g\le b$. That $\eCor$ is not invariant under separate similarities $(X,Y)\mapsto(f(X),f'(Y))$, although such an invariance is conjectured in \cite[p.~265]{MS} (axiom~(b)), follows already from older results. One is Example~3.4 of \cite{MS} for indicators, applied to $\PP(X=1)=\PP(X=Y=1)=\frac14$, $\PP(Y=1)=\frac12$: there $\eCor(X,Y)=\frac23$, while moving only the second coordinate gives $\eCor(X,\frac34Y)\le\frac12$. Another one is the theorem of T.~G.~Nies, T.~Staudt and A.~Munk \cite[Section~5]{NSM} that $\eCor=1$ holds exactly on graphs of $1$-Lipschitz functions from one space to the other; it settles Conjecture~3 of \cite{MS}. The normal case is one more explicit example.
+
+\emph{Conjecture 2.} Móri and Székely also conjectured that ``under `general conditions' we can suppose $X=X'$ or $Y=Y'$'' in the infimum. They showed that some condition is needed \cite[Example 3.6]{MS} and that this would imply Conjecture~1 \cite[Theorem 3.7]{MS}. Nies, Staudt and Munk \cite[after Theorem 4.3]{NSM} proved that the resulting equality fails for bijective couplings $\varphi$ such that neither $\varphi$ nor $\varphi^{-1}$ is $1$-Lipschitz, and added: ``In fact, we believe (and numerical tests suggest) that the claimed equality only holds in somewhat special situations.'' For normal pairs we now have the exact range. The best plan with $X=X'$ transports the conditional laws of $Y$ monotonically and costs $\sqrt{1-s}\,\eVar(Y)$; with $Y=Y'$ the cost is $\sqrt{1-s}\,\eVar(X)$ \cite[proofs of 3.5 and 3.7]{MS}. So moving one coordinate is enough exactly in the cases of Corollary~\ref{cor}(2), and not, for example, for equal variances and $0<|\rho|<1$.
+
+\emph{A remark for readers of the survey.} It says that Conjecture~2 implies equality in the \emph{lower} bound for equal variances \cite[(5.4)]{R100}. By \cite{MS} the upper bound is probably meant. As it happens, the value for equal variances \emph{is} the lower bound.
+
+Other Wasserstein measures of dependence are studied by J.~Wiesel \cite{W} (conditional laws) and by S.~Schrott \cite{S} (largest quadratic distance to a product); \cite{CL} compares several of them.
+
+Sections~\ref{sec:vertical} to~\ref{sec:end} prove Theorem~\ref{main}. Sections~\ref{sec:oto} and~\ref{sec:dcor} do not use them and can be read alone.
+
+\section{Set-up and vertical moves}\label{sec:vertical}
+
+\emph{Normalization.} Translations change nothing. Replacing $Y$ by $-Y$ replaces $\rho$ by $-\rho$. We may exchange $X$ and $Y$, and scale both by the same factor. So let $\rho\ge0$ and $X=U$, $Y=gV$ with $0<g\le1$, where $(U,V)$ is normal with zero means, unit variances and correlation $\rho$. For $0\le t\le1$ let $N_t$ be the law of such a pair with correlation $t$. Let $W(P,Q)$ be the least cost of moving $P$ to $Q$, that is, the Kantorovich (or Wasserstein-$1$) distance for the metric
+\[
+c\bigl((x,y),(x',y')\bigr)=|x-x'|+g|y-y'| .
+\]
+Then $\eCov(X,Y)=W(N_0,N_\rho)$ and $\min(\eVar(X),\eVar(Y))=2g/\sqrt\pi$. Put
+\[
+M(t)=\E_{N_t}|x-gy|=\sqrt{2/\pi}\,\sqrt{1+g^2-2tg} .
+\]
+\emph{Lower bounds.} If $f$ is $1$-Lipschitz for $c$, then $W(P,Q)\ge\bigl|\int f\,dP-\int f\,dQ\bigr|$. The function $|x-gy|$ gives
+\begin{equation}\label{lower}
+W(N_r,N_t)\ge M(r)-M(t)\qquad(r\le t).
+\end{equation}
+This is the bound of \cite[Remark 3.2]{MS}.
+
+\emph{Two angles.} Let $0\le r<\rho\le1$. Write $r=\sin A$, $\rho=\sin B$ with $0\le A<B\le\pi/2$, and put $a=\tan(A/2)$, $b=\tan(B/2)$. So $b=\rho/(1+\sqrt{1-\rho^2})$ as in Theorem~\ref{main}, and $a=0$ if $r=0$. Let
+\[
+g_c(a,b)=\frac{a+b}{1+ab}=\frac{\sin\frac{A+B}2}{\cos\frac{B-A}2}\in(0,1].
+\]
+
+\begin{lemma}\label{vertical}
+Let $(x,y)$ have law $N_r$. There is a map $(x,y)\mapsto(x,y')$ that carries $N_r$ to $N_\rho$, moves every point vertically towards the line $x=g_cy$, and does not cross it: $y'-y=-\lambda(y-x/g_c)$ with a constant $\lambda\in(0,1]$. It moves $y$ by $\E|y'-y|=2\sqrt{2/\pi}\,\sin\frac{B-A}2$ on average.
+\end{lemma}
+\begin{proof}
+Write $y=x\sin A+z\cos A$, where $z$ is standard normal and independent of $x$, and put $y'=x\sin B+z\cos B$. Then
+\[
+y'-y=(\sin B-\sin A)x-(\cos A-\cos B)z=2\sin\tfrac{B-A}2\Bigl(x\cos\tfrac{A+B}2-z\sin\tfrac{A+B}2\Bigr).
+\]
+The bracket is standard normal, which gives the mean. Multiplied by $\cos A$, the bracket is
+\[
+x\cos A\cos\tfrac{A+B}2-(y-x\sin A)\sin\tfrac{A+B}2=x\cos\tfrac{B-A}2-y\sin\tfrac{A+B}2=-\sin\tfrac{A+B}2\,(y-x/g_c).
+\]
+So the claim holds with $\lambda=2\sin\frac{B-A}2\sin\frac{A+B}2/\cos A=(\cos A-\cos B)/\cos A\in(0,1]$.
+\end{proof}
+
+We prove a little more than Theorem~\ref{main}, namely the distance between two normal laws whose correlations have the same sign.
+
+\begin{theorem}\label{two}
+Let $0\le r<\rho\le1$, $0<g\le1$, with $A,B,a,b$ as above. Then
+\[
+W(N_r,N_\rho)=\begin{cases}2g\sqrt{2/\pi}\,\sin\frac{B-A}2&\text{if }g\le g_c(a,b),\\ M(r)-M(\rho)&\text{if }g\ge g_c(a,b).\end{cases}
+\]
+\end{theorem}
+\begin{proof}[Proof for $g\le g_c$]
+Let $f(x,y)=g|x/g_c-y|$. Its slopes are $g/g_c\le1$ in $x$ and $g$ in $y$, so it is $1$-Lipschitz for $c$. By Lemma~\ref{vertical}, $g|y'-y|=f(x,y)-f(x,y')$ at every point. So the cost $g\,\E|y'-y|$ of the vertical map equals $\int f\,dN_r-\int f\,dN_\rho\le W(N_r,N_\rho)$.
+\end{proof}
+For $r=0$ the value is $2g\sqrt{2/\pi}\sin(B/2)=(2g/\sqrt\pi)\sqrt{1-s}$, because $2\sin^2(B/2)=1-\cos B=1-s$. This is Theorem~\ref{main} for $g\le b$, with the plan of \cite[Theorem 3.5]{MS}. For $g>b$ the function $f$ is no longer $1$-Lipschitz, and mass has to be moved in both directions.
+
+\section{Splitting the normal density}\label{sec:split}
+
+In this section $0<g\le1$ and $0\le t<1$, $t\le g$. Let $p=p_t$ be the density of $N_t$, and let
+\[
+H=\{(x,y):x\le gy\},\qquad L=\{(x,y):x=gy\}.
+\]
+Put $c_0=1+g^2-2tg>0$ and $\theta=g(g-t)/c_0$. Then $1-\theta=(1-tg)/c_0$, so $0\le\theta<1$. Let
+\[
+D_1(y)=p(gy,y),\qquad D_2(x)=p(x,x/g)
+\]
+be the values of $p$ at the points of $L$ in the same row and in the same column as $(x,y)$.
+
+\begin{lemma}\label{split}
+On $H$ define
+\[
+\varphi=\theta p+(1-\theta)(p-D_1(y))_+-\theta\,(p-D_2(x))_+,\qquad\chi=p-\varphi .
+\]
+Then $0\le\varphi\le p$ and $0\le\chi\le p$. The function $\varphi$ does not increase in $y$, and $\chi$ does not decrease in $x$. On $L$ we have $\varphi=\theta p$ and $\chi=(1-\theta)p$.
+\end{lemma}
+\begin{proof}
+We have $p=C\exp(-q/(2(1-t^2)))$ with a constant $C$ and $q=x^2-2txy+y^2$. For $D_1$ and $D_2$ the exponent has $c_0y^2$ and $c_0x^2/g^2$ instead of $q$. Comparing coefficients, one finds
+\begin{equation}\label{quad}
+q=(1-\theta)\,c_0y^2+\theta\,c_0\frac{x^2}{g^2}+\frac tg(x-gy)^2 .
+\end{equation}
+Hence $p\le D_1^{1-\theta}D_2^{\theta}$, and $p>D_1$ and $p>D_2$ do not hold together. So $H$ is the union of three sets:
+\begin{align*}
+R_1&=\{p\ge D_1(y)\},&\varphi&=p-(1-\theta)D_1(y),&\chi&=(1-\theta)D_1(y);\\
+R_2&=\{p\ge D_2(x)\},&\varphi&=\theta D_2(x),&\chi&=p-\theta D_2(x);\\
+R_0&=\{p\le D_1(y),\,p\le D_2(x)\},&\varphi&=\theta p,&\chi&=(1-\theta)p.
+\end{align*}
+For $R_1$ this uses $\theta(p-D_2)_+=0$, and for $R_2$ it uses $(p-D_1)_+=0$. Let us check these equations. If $\theta>0$, then $p\ge D_1$ implies $p\le D_2$ by \eqref{quad}, and in the same way $p\ge D_2$ implies $p\le D_1$, because also $1-\theta>0$. If $\theta=0$, then $p\le D_1$ everywhere. The bounds $0\le\varphi\le p$ follow, and the values on $L$ are clear, since $p=D_1=D_2$ there.
+
+The functions $\varphi$ and $\chi$ are locally Lipschitz, so it is enough to know the sign of the partial derivatives almost everywhere on each line parallel to an axis. At almost every point of a set on which two locally Lipschitz functions of one variable agree, their derivatives agree. So we may differentiate the three expressions, each on its own set. We may leave out the points of $L$, of which there is one on each line.
+
+\emph{$\varphi$ as a function of $y$.} On $R_2$ it is constant in $y$. On $R_0$ we need $\partial_yp=-(y-tx)p/(1-t^2)\le0$. Suppose $y<tx$. Then $x/g\le y<tx$, and as $tg<1$ this gives $x<0$. The function $p(x,\cdot)$ increases on $[x/g,tx]$, so $p(x,y)\ge D_2(x)$ and the point is in $R_2$. On $R_1$
+\[
+(1-t^2)\,\partial_y\varphi=-(y-tx)\,p+(1-\theta)c_0\,y\,D_1=-(y-tx)\,p+(1-tg)\,y\,D_1 .
+\]
+If $y>0$, then $x\le gy$ gives $y-tx\ge(1-tg)y>0$, and $p\ge D_1$; so the right side is $\le0$. If $y\le0$, then $x\le gy\le0$ and $x^2/g^2\ge y^2$. By \eqref{quad} $q\ge c_0y^2+\frac tg(x-gy)^2$, and $p\ge D_1$ means $q\le c_0y^2$. If $t>0$, the point is on $L$. If $t=0$, then $q=x^2+y^2\le(1+g^2)y^2$ together with $x^2\ge g^2y^2$ gives the same.
+
+\emph{$\chi$ as a function of $x$.} On $R_1$ it is constant in $x$. On $R_0$ we need $\partial_xp=-(x-ty)p/(1-t^2)\ge0$. Suppose $x>ty$. Then $ty<x\le gy$, so $y>0$. The function $p(\cdot,y)$ decreases on $[ty,gy]$, so $p(x,y)\ge D_1(y)$ and the point is in $R_1$. On $R_2$, since $\theta c_0/g^2=1-t/g$,
+\[
+(1-t^2)\,\partial_x\chi=(ty-x)\,p+\Bigl(1-\frac tg\Bigr)x\,D_2 .
+\]
+If $x<0$, then $y\ge x/g$ gives $ty-x\ge(1-\frac tg)|x|\ge0$, and $p\ge D_2$; so the right side is $\ge0$. If $x\ge0$, then $y\ge x/g\ge0$, so $q\ge c_0x^2/g^2+\frac tg(x-gy)^2$, while $q\le c_0x^2/g^2$. Again the point is on $L$ (for $t=0$ because $x^2+y^2\le(1+g^2)x^2/g^2$ and $y\ge x/g$).
+\end{proof}
+
+\begin{lemma}\label{flow}
+Let $f$ be a $C^2$ function on $\R^2$ with bounded first and second derivatives, $|f_x|\le1$ and $|f_y|\le g$. Then
+\[
+\int_{\R^2}f\,\partial_x\partial_yp_t\,dx\,dy\ \le\ 2g\int_\R p_t(gy,y)\,dy=-M'(t).
+\]
+\end{lemma}
+\begin{proof}
+Two integrations by parts show that the left side is $\int f_{xy}\,p$. By Lemma~\ref{split} the derivatives $\partial_y\varphi$ and $\partial_x\chi$ have constant signs, and their integrals over $H$ are finite:
+\begin{equation}\label{mass}
+\int_H(-\partial_y\varphi)=\int_\R\theta D_2(x)\,dx=g\int_\R\theta D_1(y)\,dy,\qquad\int_H\partial_x\chi=\int_\R(1-\theta)D_1(y)\,dy,
+\end{equation}
+because $0\le\varphi,\chi\le p$ vanish at infinity on every line, and $x=gy$ on $L$. So Fubini's theorem applies in what follows. Let $h$ be a $C^2$ function with bounded first and second derivatives. We integrate by parts in $y$ over $[x/g,\infty)$ and in $x$ over $(-\infty,gy]$, and use $\varphi+\chi=p$:
+\[
+\int_H\bigl(-h_x\,\partial_y\varphi-h_y\,\partial_x\chi\bigr)=\int_Hh_{xy}\,p+\int_\R\bigl[g\theta\,h_x(gy,y)-(1-\theta)h_y(gy,y)\bigr]D_1(y)\,dy .
+\]
+Take this for $h=f$ and for $h(z)=\tilde f(z)=f(-z)$, and add the two equations. Since $\tilde f_{xy}(z)=f_{xy}(-z)$ and $p(-z)=p(z)$, the area integrals add up to $\int_{\R^2}f_{xy}\,p$. Since $\tilde f_x(z)=-f_x(-z)$, $\tilde f_y(z)=-f_y(-z)$ and $D_1$ is even, the line integrals cancel. On the left we use $|h_x|\le1$, $|h_y|\le g$, the signs in Lemma~\ref{split}, and \eqref{mass}:
+\[
+\int_{\R^2}f_{xy}\,p\le2\int_H(-\partial_y\varphi)+2g\int_H\partial_x\chi=2g\int_\R D_1(y)\,dy .
+\]
+Finally $\int D_1=\bigl(2\pi\sqrt{1-t^2}\bigr)^{-1}\sqrt{2\pi(1-t^2)/c_0}=(2\pi c_0)^{-1/2}$, and $2g(2\pi c_0)^{-1/2}=\sqrt{2/\pi}\,g/\sqrt{c_0}=-M'(t)$.
+\end{proof}
+
+\begin{proposition}\label{prop}
+If $0\le r\le\rho\le g$ and $\rho<1$, then $W(N_r,N_\rho)=M(r)-M(\rho)$.
+\end{proposition}
+\begin{proof}
+``$\ge$'' is \eqref{lower}. By Kantorovich--Rubinstein duality $W(N_r,N_\rho)$ is the supremum of $\int f(p_\rho-p_r)$ over all functions $f$ that are $1$-Lipschitz for $c$. Convolution with a smooth probability density supported in $\{|x|+|y|\le\varepsilon\}$ preserves this condition, changes $f$ by at most $\varepsilon$, and so changes the integral by at most $2\varepsilon$. The new function has bounded first and second derivatives. So we may assume this for $f$. We have $\partial_tp_t=\partial_x\partial_yp_t$ (Plackett's identity \cite{P}). For $t\le\rho<1$ all these functions have a common Gaussian bound, and $f$ grows at most linearly, so we may differentiate under the integral. By Lemma~\ref{flow}
+\[
+\int f\,(p_\rho-p_r)=\int_r^\rho\!\int f\,\partial_x\partial_yp_t\,dx\,dy\,dt\le\int_r^\rho-M'(t)\,dt=M(r)-M(\rho).\qedhere
+\]
+\end{proof}
+\emph{What the proof says.} The vector field $(-\partial_y\varphi,-\partial_x\chi)$ on $H$, continued to $-H$ by $w(-z)=-w(z)$, is a flow of mass that turns $N_r$ into $N_\rho$ as $t$ grows. In $H$ all mass moves to the right and downwards, that is, towards $L$. In this way $|x-gy|$ falls at exactly the rate of the cost.
+
+\section{End of the proof}\label{sec:end}
+
+\begin{proof}[Proof of Theorem~\ref{two} for $g\ge g_c$]
+If $\rho=1$, then $b=1$ and $g_c=1$, so $g=g_c$. This is the first case, and there the two formulas agree: for $g=g_c$ the function $f$ in that proof is $|x-gy|$. So let $\rho<1$. ``$\ge$'' is \eqref{lower}. If $\rho\le g$, use Proposition~\ref{prop}.
+
+Now let $g_c(a,b)\le g<\rho$. For fixed $b<1$ the function $a'\mapsto g_c(a',b)$ increases on $[0,1]$ from $b$ to $1$, and $g<\rho<1$. So there is exactly one $a'\in[a,1)$ with $g_c(a',b)=g$. Put $\tau=2a'/(1+a'^2)$, the correlation that belongs to $a'$; so $r\le\tau$. We claim $\tau<g$. Let $g=2m/(1+m^2)=g_c(m,m)$ with $0<m<1$. As $g<\rho=g_c(b,b)$, we have $m<b$. If $a'\ge m$, then $g=g_c(a',b)\ge g_c(m,b)>g_c(m,m)=g$, which is impossible. So $a'<m$ and $\tau<g<\rho$.
+
+By Proposition~\ref{prop}, $W(N_r,N_\tau)=M(r)-M(\tau)$. For the pair $\tau<\rho$ the ratio $g$ is exactly the number $g_c$, so the first case, with $f=|x-gy|$, gives $W(N_\tau,N_\rho)=M(\tau)-M(\rho)$. By the triangle inequality $W(N_r,N_\rho)\le M(r)-M(\rho)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{cor}]
+Take $r=0$, so $a=0$ and $g_c=b$. Division by $2g/\sqrt\pi$ gives the two formulas for $\rho>0$. For $\rho=0$ both sides are $0$.
+
+Let $0<\rho<1$. We have $h'(0)=\rho>0$. If $h'(\alpha)=0$, then $\alpha\sqrt{1+\alpha^2-2\rho\alpha}=(\alpha-\rho)\sqrt{1+\alpha^2}$, so $\alpha>\rho$, and squaring gives $\rho\alpha^2-2\alpha+\rho=0$, that is, $\alpha=(1\pm s)/\rho$. The smaller root equals $\rho/(1+s)<\rho$ and is excluded. So $\alpha_0=(1+s)/\rho=1/b$ is the only zero of $h'$, and $h$ increases strictly on $[0,\alpha_0]$. For $g=b$ the two formulas in Theorem~\ref{two} agree, so $h(\alpha_0)=\sqrt{2(1-s)}$. At infinity $h$ tends to $\rho=\sqrt{(1-s)(1+s)}<h(\alpha_0)$, so $h$ decreases after $\alpha_0$. The second formula of Theorem~\ref{main} is $h(1/g)/\sqrt2$. So the value is $\max_{[0,1/g]}h/\sqrt2$ in both cases, and it is smaller than $h(\alpha_0)/\sqrt2=\sqrt{1-s}$ if $1/g<\alpha_0$. For $\rho=1$ we have $h(\alpha)=\sqrt{1+\alpha^2}-|1-\alpha|$, which increases on $[0,1]$ to $\sqrt2$ and then decreases, and $b=1\ge g$; so the maximum formula holds as well.
+
+(1) is the case $g=1$. (2) follows from the last statement of the theorem. (3) The interval $[0,1/g]$ shrinks when $g$ increases. The bounds are the values for $g=1$ and for $g\le b$.
+\end{proof}
+
+\emph{Remarks.} (i) If both correlations are negative or zero, Theorem~\ref{two} applies after a reflection. For $r<0<\rho$ we do not know the distance: Lemma~\ref{split} needs $t\ge0$. (ii) If $X$ and $Y$ are jointly normal vectors, the only correlated pairs of coordinates are the $i$-th one of $X$ and the $i$-th one of $Y$ for each $i$, the coordinates of $X$ have variance $1$ and those of $Y$ variance $g^2$, and distances are measured by the sum of the coordinate distances, then $\eCov$ is the sum of the two-dimensional values: combine the plans, and add the potentials. For Euclidean distances the question is open. (iii) We have no closed form of an optimal plan for $g>b$, and no natural ``general conditions'' for Conjecture~2.
+
+\section{One-to-one functions that are uncorrelated for all correlations}\label{sec:oto}
+
+Let $\gamma$ be the standard normal law on $\R$ with density $\phi$ and distribution function $\Phi$, let $H_k$ be the Hermite polynomials with $H_k\phi=(-1)^k\phi^{(k)}$, and let $h_k=H_k/\sqrt{k!}$. The $h_k$ form an orthonormal basis of the real space $L^2(\gamma)$. Its norm is written $\norm\cdot$. If $(X,Y)$ is normal with standard marginals and correlation $\rho$, then $\E h_j(X)h_k(Y)$ is $\rho^k$ for $j=k$ and $0$ otherwise. So if $f_1,\dots,f_n\in L^2(\gamma)$ have Hermite expansions with pairwise disjoint index sets (sets of positive integers; the constant term does not matter), then $f_1(X_1),\dots,f_n(X_n)$ are uncorrelated for \emph{every} Gaussian vector with standard marginals. By a theorem of Móri and Székely \cite{MS17}, \cite[Theorem 6.5]{R100} this is also necessary. For $n=2$ one can take $f_1(x)=x$ and $f_2(x)=x$ for $|x|\ge c$, $f_2(x)=-x$ for $|x|<c$, where $c=1.538\ldots$ makes the first coefficient zero \cite[Proposition 6.1]{R100} (printed there as $1.539\ldots$). Of course constant functions would do for every $n$; the point is that $f_i$ should lose no information. The survey says: ``at the moment we do not know if there exist $n$ one-to-one functions $f_i$ with the property above for $n>2$. This seems to be an interesting open problem.''
+
+Call a set $N$ of positive integers \emph{rich} if it contains intervals $\{L_j,L_j+1,\dots,R_j\}$, $j\ge1$, with $L_j\to\infty$ and $R_j/L_j\to\infty$. The positive integers can be partitioned into infinitely many rich sets: distribute the intervals $\{j!,\dots,(j+1)!-1\}$. Let $V_N$ be the closed span of the $h_k$ with $k\in N$, and $P_N$ the orthogonal projection onto $V_N$.
+
+\begin{theorem}\label{baire}
+Let $N$ be rich. The functions in $V_N$ that are one-to-one on a set of full measure and have $\int fh_k\,d\gamma\ne0$ for all $k\in N$ contain a dense $G_\delta$ subset of $V_N$. Each of them agrees almost everywhere with a Borel bijection $\R\to\R$.
+\end{theorem}
+So for every partition of the positive integers into finitely or countably many rich sets $N_i$ there are Borel bijections $f_i$ of $\R$ whose Hermite expansions use exactly the indices in $N_i$. This answers the question for every $n$, and for infinite sequences. The functions are wild. The proof uses Baire's theorem and gives no formula. At most one of them can be continuous: a continuous one-to-one $f$ is strictly monotone, so $\int xf\,d\gamma\ne0$, and only one $N_i$ contains $1$.
+
+\begin{proof}
+For $n\ge1$ let $O_n$ be the set of all $f\in V_N$ such that $\norm{u(f)-\Phi}<1/n$ for some continuous function $u$ with compact support.
+
+\emph{$O_n$ is open,} because $f_m\to f$ in $L^2(\gamma)$ implies $u(f_m)\to u(f)$ in $L^2(\gamma)$ for each such $u$.
+
+\emph{If $f$ is in all $O_n$, it is one-to-one on a set of full measure.} There are $u_n$ with $u_n(f)\to\Phi$ in $L^2(\gamma)$, and almost everywhere for a subsequence. So $\Phi=G(f)$ on a Borel set of full measure, with a Borel function $G$. Since $\Phi$ is one-to-one, $f$ is one-to-one on this set.
+
+\emph{$O_n$ is dense.} Let $p\in V_N$, a fixed Borel function, and $0<d<1$. Let $\nu$ be the uniform law on $T=\R/2\pi\mathbb Z$. We work on $\R\times T$ with $\gamma\otimes\nu$ and write $\norm\cdot$ for the norm there as well. Put $c(x)=d\lfloor p(x)/d\rfloor$ and $Z=c+d\,\Phi(x)+d\,S$, where $S(x,v)=\pm1$. As $|p-c-d\,\Phi|<d$, we can choose the measurable function $S$ so that $\int Z(x,v)\,d\nu(v)=p(x)$ for all $x$. Let $\psi=Z-p$. Then $|\psi|\le2d$, and $\psi$ has mean $0$ in $v$ for each $x$. Moreover $\Phi(x)$ is the fractional part of $Z/d$, hence a bounded Borel function of $Z=p+\psi$. So there is a continuous $u$ with compact support and $\norm{u(p+\psi)-\Phi}<1/n$. The functions $e^{i\lambda x}$, $\lambda\in\R$, span a dense subspace of the complex $L^2(\gamma)$. So $\psi$ is the limit of real trigonometric polynomials $\sum c_{\lambda,k}e^{i(\lambda x+kv)}$ with $\lambda\in\R$, $k\in\mathbb Z$, and we may leave out the terms with $k=0$, since $\psi$ has mean $0$ in $v$. Fix such a polynomial $w(x,v)$ with $\norm w\le3d$ and $\norm{u(p+w)-\Phi}<1/n$.
+
+Now put $w_j(x)=w(x,s_jx)$ with $s_j=(L_jR_j)^{1/4}$. We claim $\norm{w_j-P_Nw_j}\to0$. From $e^{i\mu x}=e^{-\mu^2/2}\sum_m\frac{(i\mu)^m}{\sqrt{m!}}h_m(x)$ we see that the squared coefficients of $e^{i\mu x}$ are the weights of the Poisson law with mean $\mu^2$. For $\mu=\lambda+ks_j$ with $k\ne0$ we have $\mu^2/L_j\to\infty$ and $\mu^2/R_j\to0$. By Chebyshev's inequality the weight outside $\{L_j,\dots,R_j\}\subset N$ tends to $0$.
+
+If $F(x,v)$ is bounded and Borel, and continuous in $v\in T$, then
+\begin{equation}\label{average}
+\int F(x,s_jx)\,d\gamma(x)\to\int F\,d(\gamma\otimes\nu).
+\end{equation}
+Indeed, the Fejér means of $F$ in $v$ converge to $F$ uniformly in $v$ for each $x$, and boundedly. So it is enough to treat $F=a(x)e^{ikv}$ with bounded $a$, and then \eqref{average} is the Riemann--Lebesgue lemma for $k\neq0$ and trivial for $k=0$. Apply \eqref{average} to $|u(p+w)-\Phi|^2$ and to $w^2$. For large $j$ we get $\norm{u(p+w_j)-\Phi}<1/n$, and $\norm{w_j}\to\norm w\le3d$. As $u$ is uniformly continuous and $P_Nw_j-w_j\to0$, also $\norm{u(p+P_Nw_j)-\Phi}<1/n$ for large $j$. So $p+P_Nw_j\in O_n$, and its distance from $p$ is less than $4d$ for large $j$.
+
+\emph{Baire.} For $k\in N$ the functions $f\in V_N$ with $\int fh_k\,d\gamma\ne0$ form a dense open set. By Baire's theorem the intersection of all these sets and all $O_n$ is a dense $G_\delta$.
+
+\emph{From almost everywhere to everywhere.} Let $f$ be a Borel function that is one-to-one on a Borel set $E$ of full measure. Let $C\subset E$ be an uncountable Borel null set. By the Lusin--Souslin theorem $f(E\setminus C)$ is a Borel set. The Borel sets $\R\setminus(E\setminus C)$ and $\R\setminus f(E\setminus C)$ are uncountable, since they contain $C$ and $f(C)$. So there is a Borel isomorphism from the first one to the second one \cite[Theorem 15.6]{K}. We redefine $f$ on the null set $\R\setminus(E\setminus C)$ by this map.
+\end{proof}
+
+The function $f_2$ above is linear on three pieces. For $n>2$ such simple functions do not exist. Call $f$ \emph{piecewise polynomial} if there are finitely many breakpoints such that $f$ is a polynomial on each open interval between them; the values at the breakpoints are arbitrary.
+
+\begin{theorem}\label{pieces}
+Let $f_1,\dots,f_n$ be one-to-one piecewise polynomial functions with Hermite expansions on pairwise disjoint index sets. Then $n\le2$.
+\end{theorem}
+\begin{proof}
+Let $f$ be one of the functions, with coefficients $a_k=\int fh_k\,d\gamma$, and let $g(x)=\frac12(f(x)-f(-x))$. For odd $k$ we have $a_k=\int gh_k\,d\gamma$.
+
+\emph{(a) If $g$ is a polynomial $p$ outside a finite set, then $a_1\ne0$.} Let $R$ be larger than the absolute values of all breakpoints. On $(R,\infty)$ the functions $f(x)$ and $f(-x)$ are nonconstant polynomials $P$ and $Q$, strictly monotone, and their images are two disjoint half-lines. So one of them increases and the other decreases. We may assume that $P$ increases. Then the gap between the half-lines has length $P(R)-Q(R)=2p(R)\ge0$. The images of the pieces in $(-R,R)$ are disjoint intervals in this gap. The length of each image is the integral of $|f'|$ over the piece. With $e(x)=\frac12(f(x)+f(-x))$ and $p(0)=0$,
+\[
+2p(R)\ge\int_{-R}^R|f'|=\int_0^R\bigl(|e'+p'|+|e'-p'|\bigr)\ge2\int_0^R|p'|\ge2p(R).
+\]
+So $p'\ge0$ on $[0,R]$, and this for all large $R$. Hence $p\ge0$ on $(0,\infty)$. Also $p\ne0$, since $P$ increases and $Q$ decreases. So $a_1=2\int_0^\infty xp(x)\phi(x)\,dx>0$. Hence at most one of the functions $f_i$ is of this kind.
+
+\emph{(b) At most one $f_i$ is not of this kind.} Suppose $g$ is not a polynomial outside a finite set. Then some derivative of $g$ (we count $g$ itself as the derivative of order $0$) has a jump at a breakpoint. Let $\kappa\ge0$ be the least such order, $G=g^{(\kappa)}$, and let $J_c$ be the jump of $G$ at $c$. From $(h_m\phi)'=-\sqrt{m+1}\,h_{m+1}\phi$ and $\kappa+1$ integrations by parts we get, for $k>\kappa+1$ odd and $m=k-\kappa-1$,
+\begin{equation}\label{jump}
+\sqrt{k(k-1)\cdots(k-\kappa)}\;a_k=\sum_cJ_c\,h_m(c)\phi(c)+b_k,\qquad b_k=\int G'h_m\,d\gamma,\quad\sum b_k^2<\infty .
+\end{equation}
+For fixed $c$ and $m\to\infty$ we have \cite[Theorem 8.22.6]{Sz}
+\begin{equation}\label{asym}
+h_m(c)=\Bigl(\frac2{\pi m}\Bigr)^{1/4}e^{c^2/4}\Bigl(\cos\bigl(\sqrt{m+\tfrac12}\,c-\tfrac{m\pi}2\bigr)+O(m^{-1/2})\Bigr).
+\end{equation}
+If $\kappa$ is even, then $G$ is odd, so $J_{-c}=J_c$. Then $m$ is even, and the cosine in \eqref{asym} is $\pm\cos(\sqrt{m+1/2}\,c)$ with a sign that depends only on $m$. If $\kappa$ is odd, then $G$ is even, so $J_{-c}=-J_c$ and $J_0=0$; $m$ is odd, and we get $\pm\sin(\sqrt{m+1/2}\,c)$. In both cases the terms for $c$ and $-c$ are equal. Also $\sqrt{m+1/2}=\sqrt k+O(k^{-1/2})$. So the right side of \eqref{jump} is
+\[
+\pm k^{-1/4}\bigl(T(\sqrt k)+O(k^{-1/2})\bigr)+b_k,
+\]
+where $T$ is a finite sum of cosines, or of sines, with different frequencies $|c|$ and coefficients that are not $0$. So $T$ is not the zero function. If $a_k=0$ and $k$ is large, then $k^{-1/2}T(\sqrt k)^2\le2b_k^2+O(k^{-3/2})$. Hence $\sum k^{-1/2}T(\sqrt k)^2<\infty$, where the sum is over all odd $k$ with $a_k=0$.
+
+Suppose that two of the functions are of this kind, with $T_1$ and $T_2$. For each odd $k$ at least one of them has $a_k=0$. As $T_1$ and $T_2$ are bounded, it follows that $\sum k^{-1/2}F(\sqrt k)<\infty$ with $F=T_1^2T_2^2$ and the sum over \emph{all} odd $k$. But $F\ge0$ is a trigonometric polynomial. It is not $0$, because $T_1$ and $T_2$ are analytic and not $0$. So its mean value is positive. The numbers $\sqrt k$ for odd $k$ have the distances $k^{-1/2}+O(k^{-3/2})$, and $F$ has a bounded derivative. So the sum over odd $k\le K$ is $\int_1^{\sqrt K}F(v)\,dv+O(\log K)$, which tends to infinity. This is a contradiction. By (a) and (b), $n\le2$.
+\end{proof}
+We do not know what happens for functions with infinitely many linear pieces, finitely many in each bounded interval, when $n>2$.
+
+\section{Distance correlations of several orders}\label{sec:dcor}
+
+Let $0<\alpha\le2$, let $X,Y$ be real random variables with enough moments, and let $(X',Y')$, $(X'',Y'')$ be independent copies of $(X,Y)$. The distance covariance of order $\alpha$ \cite{SRB}, \cite[(4.1)]{R100} is given by
+\[
+\dCov_\alpha^2(X,Y)=\E|X-X'|^\alpha|Y-Y'|^\alpha+\E|X-X'|^\alpha\,\E|Y-Y'|^\alpha-2\,\E|X-X'|^\alpha|Y-Y''|^\alpha\ (\ge0),
+\]
+and $\dCor_\alpha(X,Y)=\dCov_\alpha(X,Y)/\sqrt{\dCov_\alpha(X,X)\dCov_\alpha(Y,Y)}$. The survey \cite[Section 4]{R100} says: ``Let $0<\alpha<\beta\le2$. We conjecture that for every pair $0<r_1,r_2<1$ there exist random variables $X$, $Y$ with finite moments of order $\alpha$ and $\beta$, resp., such that $\dCor_\alpha(X,Y)=r_1$ and $\dCor_\beta(X,Y)=r_2$.'' For $\beta=2$ this was known: $\dCor_2$ is the absolute value of Pearson's correlation, and D.~Edelmann, T.~F.~Móri and G.~J.~Székely \cite{EMS}, \cite[Theorem 4.1]{R100} showed that Pearson's correlation and $\dCor_\alpha$ with $0<\alpha<2$ take all pairs of values in $(-1,1)\times(0,1)$. For $n=2$ the following theorem adds the case $\beta<2$.
+
+\begin{theorem}\label{orders}
+Let $0<g_1<\dots<g_n\le2$ and $r\in(0,1)^n$. There are real random variables $X$ and $Y$ with at most $2^n$ values each such that $\dCor_{g_j}(X,Y)=r_j$ for all $j$.
+\end{theorem}
+\begin{proof}
+\emph{Construction.} For $\Lambda>1$ let $M_i=\Lambda^{2g_i}$ and $e_i=\Lambda^{-g_i^2}$. Let $(J_i,J_i^*)$, $i=1,\dots,n$, be independent pairs of variables with values in $\{0,1\}$, $\PP(J_i=1)=\PP(J_i^*=1)=e_i$, and correlation $q_i\in[0,1]$. Put $X=\sum M_iJ_i$ and $Y=\sum M_iJ_i^*$. The idea is that $M_i^ge_i=\Lambda^{g^2-(g-g_i)^2}$, so that the distance correlation of order $g_i$ sees mostly the $i$-th pair. Constants $C$ and the symbols $O$, $o$ below refer to $\Lambda\to\infty$ and do not depend on $q$.
+
+\emph{Double centring.} We have $\dCov_g^2(X,Y)=\E K_X(X,X')K_Y(Y,Y')$, where $K_X$ is the kernel $|x-x'|^g$, centred: the two conditional means are subtracted and the mean is added. This is an orthogonal projection in $L^2$. Write
+\[
+|X-X'|^g=\sum_iM_i^g|J_i-J_i'|+E_X .
+\]
+As $|J-J'|=J+J'-2JJ'$, the centred main part is $-2\sum_iM_i^g(J_i-e_i)(J_i'-e_i)$. Let $D_i=2M_i^ge_i(1-e_i)$. Since the $n$ pairs are independent, the mean of the product of the main parts for $X$ and $Y$ is $\sum_iD_i^2q_i^2$, and for $X$ and $X$ it is $\sum_iD_i^2$. Now let $g=g_j$. Then $D_i/D_j=O(\Lambda^{-(g_j-g_i)^2})\to0$ for $i\ne j$.
+
+\emph{The error.} If $J_i\ne J_i'$ for at most one $i$, then $E_X=0$. Otherwise let $k>l$ be the two largest such $i$, and put $x=g_k>y=g_l$. Then $\bigl||X-X'|-M_k\bigr|\le CM_l$ and $|E_X|\le C(M_k^{g-1}M_l+M_l^g)$ for large $\Lambda$. This happens with probability at most $4e_ke_l$. So $\norm{E_X}_{L^2}$ is at most $C$ times a sum over $k>l$ of $\Lambda$ to the powers
+\[
+u=2x(g-1)+2y-\tfrac12(x^2+y^2),\qquad v=2yg-\tfrac12(x^2+y^2).
+\]
+Because of $y<x\le2$,
+\[
+g^2-u=(g-x)^2+(x-y)\bigl(2-\tfrac{x+y}2\bigr)>0,\qquad g^2-v=(g-y)^2+\tfrac12(x^2-y^2)>0 .
+\]
+As $D_j$ is of the order $\Lambda^{g^2}$, we get $\norm{E_X}_{L^2}=o(D_j)$. Centring does not increase the norm. The same holds for $Y$. By the Cauchy--Schwarz inequality
+\[
+\dCov_g^2(X,Y)=D_j^2(q_j^2+o(1)),\qquad\dCov_g^2(X,X)=\dCov_g^2(Y,Y)=D_j^2(1+o(1)),
+\]
+uniformly in $q\in[0,1]^n$. The square root is uniformly continuous. So the map $F_\Lambda$ that takes $q$ to the vector of the numbers $\dCor_{g_j}(X,Y)$ converges to the identity uniformly on $[0,1]^n$.
+
+\emph{Conclusion.} For fixed large $\Lambda$ the map $F_\Lambda$ is continuous, since all expectations are finite sums that depend on $q$ polynomially and the denominators do not depend on $q$. Choose $\Lambda$ so large that every coordinate of $F_\Lambda(q)-q$ is smaller in absolute value than all $r_j$ and $1-r_j$. Then $q\mapsto q-F_\Lambda(q)+r$ maps $[0,1]^n$ into itself. By Brouwer's theorem it has a fixed point, and there $F_\Lambda(q)=r$.
+\end{proof}
+
+\section{Searches, status and use of AI}\label{sec:status}
+
+\emph{Searches.} On 24 December 2026 we searched DataCite, OpenCitations, the web (extended searches) and public lists of recent proofs made with AI. We did not find the value of $\eCor$ for normal pairs, an answer to the question on one-to-one functions, or a treatment of two orders below $2$ in these places. OpenCitations lists 299 works that cite \cite{EMS}; we looked only at their titles. GitHub, Crossref and Google Scholar were not searched, and zbMATH did not answer. We read the relevant sections of \cite{MS,R100,NSM,CL,W,S}, the last four as arXiv versions. We have not read \cite{MS17} and \cite{EMS} themselves, only their accounts in \cite{R100}.
+
+\emph{Status and use of AI.} Claude models (Anthropic) found the proofs and wrote the text and the programs. One AI session found the proof of Theorem~\ref{main}. Before that, the session called the third one below had shown for which $g$ Conjecture~1 holds, and had the value for equal variances up to one unproved lemma. A second one, the referee, first proved the case of equal variances by itself, with an equivalent splitting of the density, then read the proof, found no gap, and asked for corrections of credit and wording, which are included. It also proposed Theorem~\ref{two}, the short proof for $g\le g_c$ and remark (ii). For Theorem~\ref{baire}, a third session found a first proof by a direct construction; its referee, a fourth session, found it correct and found the shorter proof printed here. The same referee found Theorem~\ref{pieces}, and wrote Theorem~\ref{orders} for $n$ orders after checking the third session's proof for two. When this text was written, a further session proved every statement again; it is the second reader of Theorems~\ref{baire}, \ref{pieces} and~\ref{orders} in the printed form. The programs in \file{check/} test the formulas, Lemma~\ref{split}, the flow of Lemma~\ref{flow}, \eqref{jump}, \eqref{asym}, and Theorem~\ref{orders} at examples. They are tests, not proofs, and they do not touch Theorem~\ref{baire}. Lemma~\ref{split} is also proved in Lean~4 with Mathlib (folder \file{lean/}), without \texttt{sorry} and with the three standard axioms only. Nothing else is in Lean. On 24 December 2026 another AI session, which had taken no part in the work, refereed the present text. It proved every statement again from the text and found no gap; its corrections of the wording are included. With its own programs it compared Theorem~\ref{two} with transport computed on a grid, for eight triples $(r,\rho,g)$ with upper and lower bounds, tested Lemma~\ref{split} at $30{,}000$ rational points with interval arithmetic, and computed distance correlations from the definition. It compared the Lean statement with Lemma~\ref{split}. No human expert has checked the paper, and it is not peer reviewed.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{R100} M. Arató, G. O. H. Katona, G. Michaletzky, T. F. Móri, J. Pintz, T. Rudas, G. J. Székely, G. Tusnády, \emph{Rényi 100, quantitative and qualitative (in)dependence}, Acta Math. Hungar. (2021), \href{https://doi.org/10.1007/s10474-021-01164-4}{doi:10.1007/s10474-021-01164-4}.
+\bibitem{CL} M. Catalano, H. Lavenant, \emph{Measures of dependence based on Wasserstein distances}, \href{https://arxiv.org/abs/2510.06034v2}{arXiv:2510.06034v2}, 23 September 2026.
+\bibitem{EMS} D. Edelmann, T. F. Móri, G. J. Székely, \emph{On relationships between the Pearson and the distance correlation coefficients}, Statist. Probab. Lett. \textbf{169} (2021), 108960, \href{https://doi.org/10.1016/j.spl.2020.108960}{doi:10.1016/j.spl.2020.108960}.
+\bibitem{K} A. S. Kechris, \emph{Classical descriptive set theory}, Springer, 1995.
+\bibitem{MS17} T. F. Móri, G. J. Székely, \emph{Representations by uncorrelated random variables}, Math. Methods Statist. \textbf{26} (2017), 149--153, \href{https://doi.org/10.3103/S1066530717020041}{doi:10.3103/S1066530717020041}.
+\bibitem{MS} T. F. Móri, G. J. Székely, \emph{The earth mover's correlation}, Ann. Univ. Sci. Budapest. Sect. Comput. \textbf{50} (2020), 249--268, \href{https://doi.org/10.71352/ac.50.249}{doi:10.71352/ac.50.249}; \href{https://arxiv.org/abs/2009.04313}{arXiv:2009.04313}.
+\bibitem{NSM} T. G. Nies, T. Staudt, A. Munk, \emph{Transport dependency: optimal transport based dependency measures}, Ann. Appl. Probab. \textbf{35} (2025), 2292--2362. Quoted from \href{https://arxiv.org/abs/2105.02073v3}{arXiv:2105.02073v3}.
+\bibitem{P} R. L. Plackett, \emph{A reduction formula for normal multivariate integrals}, Biometrika \textbf{41} (1954), 351--360.
+\bibitem{S} S. Schrott, \emph{Couplings farthest from the independent Gaussian}, \href{https://arxiv.org/abs/2609.10467v1}{arXiv:2609.10467v1}, 2026.
+\bibitem{Sz} G. Szeg\H{o}, \emph{Orthogonal polynomials}, 4th ed., Amer. Math. Soc., 1975.
+\bibitem{SRB} G. J. Székely, M. L. Rizzo, N. K. Bakirov, \emph{Measuring and testing dependence by correlation of distances}, Ann. Statist. \textbf{35} (2007), 2769--2794.
+\bibitem{W} J. Wiesel, \emph{Measuring association with Wasserstein distances}, \href{https://arxiv.org/abs/2102.00356v3}{arXiv:2102.00356v3}, 2021.
+\end{thebibliography}
+\end{document}

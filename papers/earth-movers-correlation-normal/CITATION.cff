@@ -1,0 +1,47 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below, and cite T. F. Móri and G. J. Székely for the earth mover's correlation, the conjectures and the bounds."
+title: "The earth mover's correlation of a bivariate normal pair, and two further questions on measures of dependence"
+type: software
+abstract: >-
+  Draft paper with tests, not peer reviewed. The earth mover's correlation of T. F. Móri and G. J. Székely measures
+  dependence by the cost of moving a joint law to the product of its marginals. The paper computes it for every bivariate
+  normal pair. The conjectured value is right exactly when the ratio of the smaller to the larger standard deviation is at
+  most |rho|/(1+sqrt(1-rho^2)), or when rho is 0, 1 or -1; for equal variances the value is 1-sqrt(1-|rho|). Two short
+  sections treat questions from the survey "Rényi 100": infinitely many one-to-one functions with disjoint Hermite index
+  sets exist, but three of them cannot all be piecewise polynomial with finitely many pieces; and distance correlations of
+  several orders take all values in (0,1) simultaneously (for two orders this was known if one of them is 2).
+authors:
+  - family-names: Norris
+    given-names: Finnegan
+    affiliation: Independent researcher
+url: "https://github.com/12fn/open-math-progress/tree/main/papers/earth-movers-correlation-normal"
+repository-code: "https://github.com/12fn/open-math-progress/tree/main/papers/earth-movers-correlation-normal"
+license: Apache-2.0
+keywords:
+  - earth mover's correlation
+  - Wasserstein distance
+  - bivariate normal distribution
+  - measures of dependence
+  - distance correlation
+  - Hermite expansion
+references:
+  - type: article
+    authors:
+      - family-names: Móri
+        given-names: Tamás F.
+      - family-names: Székely
+        given-names: Gábor J.
+    title: "The earth mover's correlation"
+    journal: "Annales Universitatis Scientiarum Budapestinensis, Sectio Computatorica"
+    volume: 50
+    year: 2020
+    start: 249
+    end: 268
+    doi: 10.71352/ac.50.249
+  - type: article
+    authors:
+      - name: "M. Arató, G. O. H. Katona, G. Michaletzky, T. F. Móri, J. Pintz, T. Rudas, G. J. Székely, G. Tusnády"
+    title: "Rényi 100, quantitative and qualitative (in)dependence"
+    journal: "Acta Mathematica Hungarica"
+    year: 2021
+    doi: 10.1007/s10474-021-01164-4

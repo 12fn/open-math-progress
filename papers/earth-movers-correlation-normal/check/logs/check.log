@@ -1,0 +1,10 @@
+ok  identity for the quadratic form (Section 3), 300 exact cases | planted errors noticed: 1 of 1
+ok  fixed line of the vertical step (Section 4), 300 exact cases | planted errors noticed: 1 of 1
+ok  closed form, bounds, monotone in g | planted errors noticed: 2 of 2
+    rho = 1/2: g = 1 gives 0.2929, g = 1/4 gives 0.3660, conjectured 0.3660; eCov for g = 1: 0.330495
+ok  splitting of the density: signs and monotonicity, 1.2 million points | planted errors noticed: 3 of 3
+ok  the flow has the right divergence and cost, 4 cases | planted errors noticed: 1 of 1
+ok  asymptotic formula for the Hermite polynomials, degree up to 2001 | planted errors noticed: 1 of 1
+ok  jump formula for the coefficients, function with c = 1.538 | planted errors noticed: 1 of 1
+ok  six prescribed vectors of distance correlations reached to 1e-9 | planted errors noticed: 1 of 1
+ALL TESTS PASS
