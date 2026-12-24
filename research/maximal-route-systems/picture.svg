@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Six crossings where only shortest routes are possible, although the graph is not bipartite</title>
+<desc id="d">Left: the complete tripartite graph with the parts d; a, b; x, y, z. Two vertices are joined exactly if they lie in
+different parts. Right: suppose that the route a, d, x is added. Line 1: the shortest route z, a, x becomes z, a, d, x, so z, a, d
+is a route. Line 2: the shortest route x, a, y becomes x, d, a, y, so d, a, y is a route. Line 3: the shortest route z, d, y becomes
+z, a, d, y and then z, a, d, a, y. This visits a twice and is not a path.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.edge{stroke:#a9a9a9;stroke-width:1.8}.rule{stroke:#dcdcdc}
+.d{fill:#8a4fc9}.a{fill:#257de0}.x{fill:#c2570c}.on{fill:#fff}.hot{fill:none;stroke:#191919;stroke-width:2.5}.bad{fill:#c62828}
+.lnk{stroke:#8a8a8a;stroke-width:2.5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.edge{stroke:#6a6a6a}.rule{stroke:#383838}
+.d{fill:#b48ae6}.a{fill:#4a9bf0}.x{fill:#ea7a2f}.on{fill:#191919}.hot{stroke:#efefef}.bad{fill:#ff7b72}}
+</style>
+<rect class="bg" width="900" height="430"/>
+<text class="ink" x="30" y="34" font-size="16" font-weight="600">The graph K(1, 2, 3)</text>
+<path class="edge" d="M60 200L300 90"/>
+<path class="edge" d="M60 200L300 200"/>
+<path class="edge" d="M60 200L300 310"/>
+<path class="edge" d="M175 120L60 200"/>
+<path class="edge" d="M175 120L300 90"/>
+<path class="edge" d="M175 120L300 200"/>
+<path class="edge" d="M175 120L300 310"/>
+<path class="edge" d="M175 280L60 200"/>
+<path class="edge" d="M175 280L300 90"/>
+<path class="edge" d="M175 280L300 200"/>
+<path class="edge" d="M175 280L300 310"/>
+<circle class="d" cx="60" cy="200" r="19"/>
+<text class="on" x="60" y="205" text-anchor="middle" font-weight="700">d</text>
+<circle class="a" cx="175" cy="120" r="19"/>
+<text class="on" x="175" y="125" text-anchor="middle" font-weight="700">a</text>
+<circle class="a" cx="175" cy="280" r="19"/>
+<text class="on" x="175" y="285" text-anchor="middle" font-weight="700">b</text>
+<circle class="x" cx="300" cy="90" r="19"/>
+<text class="on" x="300" y="95" text-anchor="middle" font-weight="700">x</text>
+<circle class="x" cx="300" cy="200" r="19"/>
+<text class="on" x="300" y="205" text-anchor="middle" font-weight="700">y</text>
+<circle class="x" cx="300" cy="310" r="19"/>
+<text class="on" x="300" y="315" text-anchor="middle" font-weight="700">z</text>
+<text class="sub" x="30" y="378">Every vertex is joined to all vertices</text>
+<text class="sub" x="30" y="398">of the other two colours.</text>
+<path class="rule" d="M362 20V410"/>
+<text class="ink" x="390" y="34" font-size="16" font-weight="600">Suppose that the route a, d, x is added</text>
+<text class="sub" x="390" y="57" font-size="13">A part of a route may be replaced by a route with the same ends.</text>
+<path class="lnk" d="M402 110H478"/>
+<circle class="x" cx="402" cy="110" r="13"/>
+<text class="on" x="402" y="115" text-anchor="middle" font-weight="700">z</text>
+<circle class="a" cx="440" cy="110" r="13"/>
+<text class="on" x="440" y="115" text-anchor="middle" font-weight="700">a</text>
+<circle class="x" cx="478" cy="110" r="13"/>
+<text class="on" x="478" y="115" text-anchor="middle" font-weight="700">x</text>
+<text class="sub" x="532" y="115" text-anchor="middle" font-size="20">→</text>
+<text class="sub" x="532" y="98" text-anchor="middle" font-size="11.5">use a d x</text>
+<path class="lnk" d="M578 110H692"/>
+<circle class="x" cx="578" cy="110" r="13"/>
+<text class="on" x="578" y="115" text-anchor="middle" font-weight="700">z</text>
+<circle class="a" cx="616" cy="110" r="13"/>
+<text class="on" x="616" y="115" text-anchor="middle" font-weight="700">a</text>
+<circle class="d" cx="654" cy="110" r="13"/>
+<text class="on" x="654" y="115" text-anchor="middle" font-weight="700">d</text>
+<circle class="hot" cx="654" cy="110" r="17"/>
+<circle class="x" cx="692" cy="110" r="13"/>
+<text class="on" x="692" y="115" text-anchor="middle" font-weight="700">x</text>
+<text class="sub" x="733" y="115" text-anchor="middle" font-size="20">→</text>
+<text class="sub" x="733" y="98" text-anchor="middle" font-size="11.5">drop x</text>
+<path class="lnk" d="M776 110H852"/>
+<circle class="x" cx="776" cy="110" r="13"/>
+<text class="on" x="776" y="115" text-anchor="middle" font-weight="700">z</text>
+<circle class="a" cx="814" cy="110" r="13"/>
+<text class="on" x="814" y="115" text-anchor="middle" font-weight="700">a</text>
+<circle class="d" cx="852" cy="110" r="13"/>
+<text class="on" x="852" y="115" text-anchor="middle" font-weight="700">d</text>
+<path class="lnk" d="M402 190H478"/>
+<circle class="x" cx="402" cy="190" r="13"/>
+<text class="on" x="402" y="195" text-anchor="middle" font-weight="700">x</text>
+<circle class="a" cx="440" cy="190" r="13"/>
+<text class="on" x="440" y="195" text-anchor="middle" font-weight="700">a</text>
+<circle class="x" cx="478" cy="190" r="13"/>
+<text class="on" x="478" y="195" text-anchor="middle" font-weight="700">y</text>
+<text class="sub" x="532" y="195" text-anchor="middle" font-size="20">→</text>
+<text class="sub" x="532" y="178" text-anchor="middle" font-size="11.5">use x d a</text>
+<path class="lnk" d="M578 190H692"/>
+<circle class="x" cx="578" cy="190" r="13"/>
+<text class="on" x="578" y="195" text-anchor="middle" font-weight="700">x</text>
+<circle class="d" cx="616" cy="190" r="13"/>
+<text class="on" x="616" y="195" text-anchor="middle" font-weight="700">d</text>
+<circle class="hot" cx="616" cy="190" r="17"/>
+<circle class="a" cx="654" cy="190" r="13"/>
+<text class="on" x="654" y="195" text-anchor="middle" font-weight="700">a</text>
+<circle class="x" cx="692" cy="190" r="13"/>
+<text class="on" x="692" y="195" text-anchor="middle" font-weight="700">y</text>
+<text class="sub" x="733" y="195" text-anchor="middle" font-size="20">→</text>
+<text class="sub" x="733" y="178" text-anchor="middle" font-size="11.5">drop x</text>
+<path class="lnk" d="M776 190H852"/>
+<circle class="d" cx="776" cy="190" r="13"/>
+<text class="on" x="776" y="195" text-anchor="middle" font-weight="700">d</text>
+<circle class="a" cx="814" cy="190" r="13"/>
+<text class="on" x="814" y="195" text-anchor="middle" font-weight="700">a</text>
+<circle class="x" cx="852" cy="190" r="13"/>
+<text class="on" x="852" y="195" text-anchor="middle" font-weight="700">y</text>
+<path class="lnk" d="M402 270H478"/>
+<circle class="x" cx="402" cy="270" r="13"/>
+<text class="on" x="402" y="275" text-anchor="middle" font-weight="700">z</text>
+<circle class="d" cx="440" cy="270" r="13"/>
+<text class="on" x="440" y="275" text-anchor="middle" font-weight="700">d</text>
+<circle class="x" cx="478" cy="270" r="13"/>
+<text class="on" x="478" y="275" text-anchor="middle" font-weight="700">y</text>
+<text class="sub" x="532" y="275" text-anchor="middle" font-size="20">→</text>
+<text class="sub" x="532" y="258" text-anchor="middle" font-size="11.5">use z a d</text>
+<path class="lnk" d="M578 270H692"/>
+<circle class="x" cx="578" cy="270" r="13"/>
+<text class="on" x="578" y="275" text-anchor="middle" font-weight="700">z</text>
+<circle class="a" cx="616" cy="270" r="13"/>
+<text class="on" x="616" y="275" text-anchor="middle" font-weight="700">a</text>
+<circle class="hot" cx="616" cy="270" r="17"/>
+<circle class="d" cx="654" cy="270" r="13"/>
+<text class="on" x="654" y="275" text-anchor="middle" font-weight="700">d</text>
+<circle class="x" cx="692" cy="270" r="13"/>
+<text class="on" x="692" y="275" text-anchor="middle" font-weight="700">y</text>
+<path class="lnk" d="M578 340H730"/>
+<circle class="x" cx="578" cy="340" r="13"/>
+<text class="on" x="578" y="345" text-anchor="middle" font-weight="700">z</text>
+<circle class="a" cx="616" cy="340" r="13"/>
+<text class="on" x="616" y="345" text-anchor="middle" font-weight="700">a</text>
+<circle class="hot" cx="616" cy="340" r="17"/>
+<circle class="d" cx="654" cy="340" r="13"/>
+<text class="on" x="654" y="345" text-anchor="middle" font-weight="700">d</text>
+<circle class="a" cx="692" cy="340" r="13"/>
+<text class="on" x="692" y="345" text-anchor="middle" font-weight="700">a</text>
+<circle class="hot" cx="692" cy="340" r="17"/>
+<circle class="x" cx="730" cy="340" r="13"/>
+<text class="on" x="730" y="345" text-anchor="middle" font-weight="700">y</text>
+<text class="sub" x="532" y="345" text-anchor="middle" font-size="20">→</text>
+<text class="sub" x="532" y="328" text-anchor="middle" font-size="11.5">use d a y</text>
+<text class="bad" x="755" y="337" font-weight="600">visits a twice:</text>
+<text class="bad" x="755" y="357" font-weight="600">not allowed</text>
+<path class="rule" d="M390 376H870"/>
+<text class="ink" x="390" y="400" font-size="13">The other routes round a triangle lead to the same contradiction.</text>
+</svg>

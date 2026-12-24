@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Order m = 3: conjectured and true growth rate of the error, and the error itself</title>
+<desc id="d">Left: two curves over x from 0 to 1. The conjectured rate (3/2) phi(x) is positive for every x above 0. The true rate is 0 up to
+x = 0.523 and then runs parallel to the conjectured curve, 0.432 lower. Right: the exact error at x = 0.3 and x = 0.85 for n = 5, 7, ..., 59 on a
+logarithmic scale. At x = 0.3 it falls slowly, below 0.01. At x = 0.85 it grows above 10 to the power 17.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.rule{stroke:#dcdcdc}.axis{stroke:#666;stroke-width:1.5}
+.c{fill:none;stroke:#8a8a8a;stroke-width:2.5;stroke-dasharray:7 5}.v{fill:none;stroke:#257de0;stroke-width:3}.p{fill:#257de0}.q{fill:#c2570c}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.rule{stroke:#383838}.axis{stroke:#a5a5a5}
+.c{stroke:#9a9a9a}.v{stroke:#4a9bf0}.p{fill:#4a9bf0}.q{fill:#ea7a2f}}
+</style>
+<rect class="bg" width="900" height="470"/>
+<text class="ink" x="30" y="32" font-size="16" font-weight="600">Growth rate of the error, m = 3</text>
+<path class="axis" d="M70 410.0H420"/>
+<text class="sub" x="60" y="415" text-anchor="end">0</text>
+<path class="rule" d="M70 332.5H420"/>
+<text class="sub" x="60" y="338" text-anchor="end">0.5</text>
+<path class="rule" d="M70 255.0H420"/>
+<text class="sub" x="60" y="260" text-anchor="end">1</text>
+<path class="rule" d="M70 177.5H420"/>
+<text class="sub" x="60" y="182" text-anchor="end">1.5</text>
+<path class="rule" d="M70 100.0H420"/>
+<text class="sub" x="60" y="105" text-anchor="end">2</text>
+<text class="sub" x="70" y="432" text-anchor="middle">0</text>
+<text class="sub" x="140" y="432" text-anchor="middle">0.2</text>
+<text class="sub" x="210" y="432" text-anchor="middle">0.4</text>
+<text class="sub" x="280" y="432" text-anchor="middle">0.6</text>
+<text class="sub" x="350" y="432" text-anchor="middle">0.8</text>
+<text class="sub" x="420" y="432" text-anchor="middle">1</text>
+<text class="sub" x="245" y="456" text-anchor="middle">x</text>
+<path class="c" d="M70.0 410.0L73.5 410.0L77.0 409.9L80.5 409.8L84.0 409.6L87.5 409.4L91.0 409.2L94.5 408.9L98.0 408.5L101.5 408.1L105.0 407.7L108.5 407.2L112.0 406.6L115.5 406.1L119.0 405.4L122.5 404.7L126.0 404.0L129.5 403.2L133.0 402.4L136.5 401.6L140.0 400.6L143.5 399.7L147.0 398.7L150.5 397.6L154.0 396.5L157.5 395.3L161.0 394.1L164.5 392.8L168.0 391.5L171.5 390.2L175.0 388.7L178.5 387.3L182.0 385.8L185.5 384.2L189.0 382.6L192.5 380.9L196.0 379.2L199.5 377.4L203.0 375.6L206.5 373.7L210.0 371.7L213.5 369.7L217.0 367.7L220.5 365.6L224.0 363.4L227.5 361.2L231.0 358.9L234.5 356.6L238.0 354.2L241.5 351.7L245.0 349.2L248.5 346.6L252.0 343.9L255.5 341.2L259.0 338.5L262.5 335.6L266.0 332.7L269.5 329.7L273.0 326.7L276.5 323.6L280.0 320.4L283.5 317.1L287.0 313.8L290.5 310.4L294.0 306.9L297.5 303.3L301.0 299.7L304.5 295.9L308.0 292.1L311.5 288.2L315.0 284.2L318.5 280.2L322.0 276.0L325.5 271.7L329.0 267.4L332.5 262.9L336.0 258.3L339.5 253.6L343.0 248.8L346.5 243.9L350.0 238.9L353.5 233.7L357.0 228.4L360.5 222.9L364.0 217.3L367.5 211.6L371.0 205.6L374.5 199.5L378.0 193.2L381.5 186.7L385.0 180.0L388.5 173.0L392.0 165.8L395.5 158.2L399.0 150.3L402.5 142.0L406.0 133.3L409.5 123.9L413.0 113.7L416.5 102.3L420.0 87.7"/>
+<path class="v" d="M70.0 410.0L71.8 410.0L73.7 410.0L75.5 410.0L77.3 410.0L79.2 410.0L81.0 410.0L82.8 410.0L84.6 410.0L86.5 410.0L88.3 410.0L90.1 410.0L92.0 410.0L93.8 410.0L95.6 410.0L97.5 410.0L99.3 410.0L101.1 410.0L103.0 410.0L104.8 410.0L106.6 410.0L108.4 410.0L110.3 410.0L112.1 410.0L113.9 410.0L115.8 410.0L117.6 410.0L119.4 410.0L121.3 410.0L123.1 410.0L124.9 410.0L126.8 410.0L128.6 410.0L130.4 410.0L132.2 410.0L134.1 410.0L135.9 410.0L137.7 410.0L139.6 410.0L141.4 410.0L143.2 410.0L145.1 410.0L146.9 410.0L148.7 410.0L150.6 410.0L152.4 410.0L154.2 410.0L156.0 410.0L157.9 410.0L159.7 410.0L161.5 410.0L163.4 410.0L165.2 410.0L167.0 410.0L168.9 410.0L170.7 410.0L172.5 410.0L174.4 410.0L176.2 410.0L178.0 410.0L179.8 410.0L181.7 410.0L183.5 410.0L185.3 410.0L187.2 410.0L189.0 410.0L190.8 410.0L192.7 410.0L194.5 410.0L196.3 410.0L198.2 410.0L200.0 410.0L201.8 410.0L203.6 410.0L205.5 410.0L207.3 410.0L209.1 410.0L211.0 410.0L212.8 410.0L214.6 410.0L216.5 410.0L218.3 410.0L220.1 410.0L222.0 410.0L223.8 410.0L225.6 410.0L227.4 410.0L229.3 410.0L231.1 410.0L232.9 410.0L234.8 410.0L236.6 410.0L238.4 410.0L240.3 410.0L242.1 410.0L243.9 410.0L245.8 410.0L247.6 410.0L249.4 410.0L251.2 410.0L253.1 410.0L253.1 410.0L254.7 408.7L256.4 407.4L258.1 406.1L259.8 404.7L261.4 403.4L263.1 402.0L264.8 400.6L266.4 399.2L268.1 397.8L269.8 396.4L271.4 394.9L273.1 393.5L274.8 392.0L276.4 390.5L278.1 389.0L279.8 387.5L281.5 385.9L283.1 384.4L284.8 382.8L286.5 381.2L288.1 379.6L289.8 377.9L291.5 376.3L293.1 374.6L294.8 373.0L296.5 371.3L298.1 369.5L299.8 367.8L301.5 366.1L303.2 364.3L304.8 362.5L306.5 360.7L308.2 358.8L309.8 357.0L311.5 355.1L313.2 353.2L314.8 351.3L316.5 349.4L318.2 347.4L319.8 345.5L321.5 343.5L323.2 341.4L324.9 339.4L326.5 337.3L328.2 335.3L329.9 333.2L331.5 331.0L333.2 328.9L334.9 326.7L336.5 324.5L338.2 322.3L339.9 320.0L341.5 317.7L343.2 315.4L344.9 313.1L346.6 310.7L348.2 308.3L349.9 305.9L351.6 303.4L353.2 301.0L354.9 298.5L356.6 295.9L358.2 293.3L359.9 290.7L361.6 288.1L363.2 285.4L364.9 282.7L366.6 280.0L368.3 277.2L369.9 274.4L371.6 271.5L373.3 268.6L374.9 265.6L376.6 262.7L378.3 259.6L379.9 256.5L381.6 253.4L383.3 250.2L384.9 247.0L386.6 243.7L388.3 240.3L390.0 236.9L391.6 233.5L393.3 229.9L395.0 226.3L396.6 222.6L398.3 218.8L400.0 215.0L401.6 211.0L403.3 207.0L405.0 202.8L406.6 198.5L408.3 194.0L410.0 189.4L411.7 184.6L413.3 179.6L415.0 174.3L416.7 168.6L418.3 162.4L420.0 154.6"/>
+<text class="sub" x="315" y="236" text-anchor="end">conjectured</text>
+<text class="ink" x="360" y="325">true</text>
+<text class="ink" x="80" y="329">converges</text>
+<text class="ink" x="80" y="348">up to 0.523</text>
+<text class="ink" x="480" y="32" font-size="16" font-weight="600">Largest error for n and n + 1, m = 3</text>
+<path class="rule" d="M540 410.0H870"/>
+<text class="sub" x="530" y="415" text-anchor="end">10<tspan dy="-5" font-size="10">−4</tspan></text>
+<path class="axis" d="M540 350.0H870"/>
+<text class="sub" x="530" y="355" text-anchor="end">1</text>
+<path class="rule" d="M540 290.0H870"/>
+<text class="sub" x="530" y="295" text-anchor="end">10<tspan dy="-5" font-size="10">4</tspan></text>
+<path class="rule" d="M540 230.0H870"/>
+<text class="sub" x="530" y="235" text-anchor="end">10<tspan dy="-5" font-size="10">8</tspan></text>
+<path class="rule" d="M540 170.0H870"/>
+<text class="sub" x="530" y="175" text-anchor="end">10<tspan dy="-5" font-size="10">12</tspan></text>
+<path class="rule" d="M540 110.0H870"/>
+<text class="sub" x="530" y="115" text-anchor="end">10<tspan dy="-5" font-size="10">16</tspan></text>
+<path class="rule" d="M540 50.0H870"/>
+<text class="sub" x="530" y="55" text-anchor="end">10<tspan dy="-5" font-size="10">20</tspan></text>
+<text class="sub" x="540" y="432" text-anchor="middle">0</text>
+<text class="sub" x="595" y="432" text-anchor="middle">10</text>
+<text class="sub" x="650" y="432" text-anchor="middle">20</text>
+<text class="sub" x="705" y="432" text-anchor="middle">30</text>
+<text class="sub" x="760" y="432" text-anchor="middle">40</text>
+<text class="sub" x="815" y="432" text-anchor="middle">50</text>
+<text class="sub" x="870" y="432" text-anchor="middle">60</text>
+<text class="sub" x="705" y="456" text-anchor="middle">n</text>
+<circle class="p" cx="567.5" cy="368.1" r="4"/>
+<circle class="p" cx="578.5" cy="371.4" r="4"/>
+<circle class="p" cx="589.5" cy="373.1" r="4"/>
+<circle class="p" cx="600.5" cy="374.0" r="4"/>
+<circle class="p" cx="611.5" cy="378.1" r="4"/>
+<circle class="p" cx="622.5" cy="375.1" r="4"/>
+<circle class="p" cx="633.5" cy="376.6" r="4"/>
+<circle class="p" cx="644.5" cy="378.0" r="4"/>
+<circle class="p" cx="655.5" cy="377.9" r="4"/>
+<circle class="p" cx="666.5" cy="381.6" r="4"/>
+<circle class="p" cx="677.5" cy="378.4" r="4"/>
+<circle class="p" cx="688.5" cy="379.5" r="4"/>
+<circle class="p" cx="699.5" cy="380.8" r="4"/>
+<circle class="p" cx="710.5" cy="380.4" r="4"/>
+<circle class="p" cx="721.5" cy="383.9" r="4"/>
+<circle class="p" cx="732.5" cy="380.6" r="4"/>
+<circle class="p" cx="743.5" cy="381.5" r="4"/>
+<circle class="p" cx="754.5" cy="382.7" r="4"/>
+<circle class="p" cx="765.5" cy="382.1" r="4"/>
+<circle class="p" cx="776.5" cy="385.6" r="4"/>
+<circle class="p" cx="787.5" cy="382.3" r="4"/>
+<circle class="p" cx="798.5" cy="383.0" r="4"/>
+<circle class="p" cx="809.5" cy="384.2" r="4"/>
+<circle class="p" cx="820.5" cy="383.5" r="4"/>
+<circle class="p" cx="831.5" cy="386.9" r="4"/>
+<circle class="p" cx="842.5" cy="383.6" r="4"/>
+<circle class="p" cx="853.5" cy="384.2" r="4"/>
+<circle class="p" cx="864.5" cy="385.4" r="4"/>
+<circle class="q" cx="567.5" cy="352.8" r="4"/>
+<circle class="q" cx="578.5" cy="346.0" r="4"/>
+<circle class="q" cx="589.5" cy="342.6" r="4"/>
+<circle class="q" cx="600.5" cy="343.4" r="4"/>
+<circle class="q" cx="611.5" cy="354.6" r="4"/>
+<circle class="q" cx="622.5" cy="319.3" r="4"/>
+<circle class="q" cx="633.5" cy="301.4" r="4"/>
+<circle class="q" cx="644.5" cy="289.3" r="4"/>
+<circle class="q" cx="655.5" cy="281.5" r="4"/>
+<circle class="q" cx="666.5" cy="277.5" r="4"/>
+<circle class="q" cx="677.5" cy="280.7" r="4"/>
+<circle class="q" cx="688.5" cy="271.6" r="4"/>
+<circle class="q" cx="699.5" cy="245.1" r="4"/>
+<circle class="q" cx="710.5" cy="228.9" r="4"/>
+<circle class="q" cx="721.5" cy="217.8" r="4"/>
+<circle class="q" cx="732.5" cy="211.2" r="4"/>
+<circle class="q" cx="743.5" cy="208.0" r="4"/>
+<circle class="q" cx="754.5" cy="217.5" r="4"/>
+<circle class="q" cx="765.5" cy="190.9" r="4"/>
+<circle class="q" cx="776.5" cy="169.1" r="4"/>
+<circle class="q" cx="787.5" cy="154.6" r="4"/>
+<circle class="q" cx="798.5" cy="144.7" r="4"/>
+<circle class="q" cx="809.5" cy="139.2" r="4"/>
+<circle class="q" cx="820.5" cy="138.1" r="4"/>
+<circle class="q" cx="831.5" cy="148.0" r="4"/>
+<circle class="q" cx="842.5" cy="111.4" r="4"/>
+<circle class="q" cx="853.5" cy="92.6" r="4"/>
+<circle class="q" cx="864.5" cy="79.6" r="4"/>
+<text class="ink" x="749" y="155" text-anchor="end">x = 0.85</text>
+<text class="ink" x="788" y="368" text-anchor="middle">x = 0.3</text>
+</svg>

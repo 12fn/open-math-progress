@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Equal spacing gives the smallest gap between the zeros of the derivative</title>
+<desc id="d">Top: the zeros of three polynomials of degree 4 and the zeros of their derivatives. For the zeros 0, 1, 2, 3 the smallest gap
+of the derivative is 1.118, for 0, 1, 2, 4 it is 1.138, for 0, 1, 2.5, 3.5 it is 1.346. Bottom: three zeros 0, 1, 2 are fixed and a fourth
+one travels from 3 to the right through infinity and comes back from the left to -1. The gap around the zero 1 rises to one maximum and
+falls again, for k = 0 and for k = 1. So the smallest value is at an end, where the four zeros are equally spaced.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.line{stroke:#8a8a8a;stroke-width:1.5}.p{fill:#257de0}.q{fill:#c2570c}
+.pl{stroke:#257de0;stroke-width:2.5;fill:none}.ql{stroke:#c2570c;stroke-width:2.5;fill:none}.rule{stroke:#dcdcdc}.axis{stroke:#666;stroke-width:1.5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.line{stroke:#7a7a7a}.p{fill:#4a9bf0}.q{fill:#ea7a2f}
+.pl{stroke:#4a9bf0}.ql{stroke:#ea7a2f}.rule{stroke:#383838}.axis{stroke:#a5a5a5}}
+</style>
+<rect class="bg" width="900" height="640"/>
+<text class="ink" x="40.0" y="34.0" font-size="17" font-weight="600">Zeros of f, and zeros of the derivative f′</text>
+<circle class="p" cx="47" cy="55" r="6"/>
+<text class="sub" x="60.0" y="60.0">zero of f</text>
+<rect class="q" x="152" y="49" width="11" height="11"/>
+<text class="sub" x="170.0" y="60.0">zero of f′</text>
+<line class="line" x1="34.0" y1="105" x2="606.0" y2="105"/>
+<circle class="p" cx="60.0" cy="105" r="6"/>
+<text class="sub" x="60.0" y="129.0" text-anchor="middle">0</text>
+<circle class="p" cx="190.0" cy="105" r="6"/>
+<text class="sub" x="190.0" y="129.0" text-anchor="middle">1</text>
+<circle class="p" cx="320.0" cy="105" r="6"/>
+<text class="sub" x="320.0" y="129.0" text-anchor="middle">2</text>
+<circle class="p" cx="450.0" cy="105" r="6"/>
+<text class="sub" x="450.0" y="129.0" text-anchor="middle">3</text>
+<rect class="q" x="104.2" y="99.5" width="11" height="11"/>
+<rect class="q" x="249.5" y="99.5" width="11" height="11"/>
+<rect class="q" x="394.8" y="99.5" width="11" height="11"/>
+<path class="ql" stroke-width="1.5" d="M109.7 94v-6H255.0v6"/>
+<text class="ink" x="630.0" y="110.0" font-weight="600">smallest gap for f′: 1.118</text>
+<line class="line" x1="34.0" y1="173" x2="606.0" y2="173"/>
+<circle class="p" cx="60.0" cy="173" r="6"/>
+<text class="sub" x="60.0" y="197.0" text-anchor="middle">0</text>
+<circle class="p" cx="190.0" cy="173" r="6"/>
+<text class="sub" x="190.0" y="197.0" text-anchor="middle">1</text>
+<circle class="p" cx="320.0" cy="173" r="6"/>
+<text class="sub" x="320.0" y="197.0" text-anchor="middle">2</text>
+<circle class="p" cx="580.0" cy="173" r="6"/>
+<text class="sub" x="580.0" y="197.0" text-anchor="middle">4</text>
+<rect class="q" x="105.6" y="167.5" width="11" height="11"/>
+<rect class="q" x="253.5" y="167.5" width="11" height="11"/>
+<rect class="q" x="486.9" y="167.5" width="11" height="11"/>
+<path class="ql" stroke-width="1.5" d="M111.1 162v-6H259.0v6"/>
+<text class="ink" x="630.0" y="178.0">smallest gap for f′: 1.138</text>
+<line class="line" x1="34.0" y1="241" x2="606.0" y2="241"/>
+<circle class="p" cx="60.0" cy="241" r="6"/>
+<text class="sub" x="60.0" y="265.0" text-anchor="middle">0</text>
+<circle class="p" cx="190.0" cy="241" r="6"/>
+<text class="sub" x="190.0" y="265.0" text-anchor="middle">1</text>
+<circle class="p" cx="385.0" cy="241" r="6"/>
+<text class="sub" x="385.0" y="265.0" text-anchor="middle">2.5</text>
+<circle class="p" cx="515.0" cy="241" r="6"/>
+<text class="sub" x="515.0" y="265.0" text-anchor="middle">3.5</text>
+<rect class="q" x="107.0" y="235.5" width="11" height="11"/>
+<rect class="q" x="282.0" y="235.5" width="11" height="11"/>
+<rect class="q" x="457.0" y="235.5" width="11" height="11"/>
+<path class="ql" stroke-width="1.5" d="M112.5 230v-6H287.5v6"/>
+<text class="ink" x="630.0" y="246.0">smallest gap for f′: 1.346</text>
+<text class="ink" x="40.0" y="330.0" font-size="17" font-weight="600">The gap around the zero 1, while a fourth zero travels</text>
+<text class="sub" x="40.0" y="352.0">The zeros 0, 1, 2 stay. The fourth starts at 3, goes to the right through infinity, and returns from the left to −1.</text>
+<line class="rule" x1="90" y1="551.4" x2="720" y2="551.4"/>
+<text class="sub" x="80.0" y="556.4" text-anchor="end">1.10</text>
+<line class="rule" x1="90" y1="494.3" x2="720" y2="494.3"/>
+<text class="sub" x="80.0" y="499.3" text-anchor="end">1.12</text>
+<line class="rule" x1="90" y1="437.1" x2="720" y2="437.1"/>
+<text class="sub" x="80.0" y="442.1" text-anchor="end">1.14</text>
+<line class="rule" x1="90" y1="380.0" x2="720" y2="380.0"/>
+<text class="sub" x="80.0" y="385.0" text-anchor="end">1.16</text>
+<line class="axis" x1="90" y1="580" x2="720" y2="580"/>
+<line class="axis" x1="90.0" y1="580" x2="90.0" y2="585"/>
+<text class="sub" x="90.0" y="601.0" text-anchor="middle">3</text>
+<line class="axis" x1="195.0" y1="580" x2="195.0" y2="585"/>
+<text class="sub" x="195.0" y="601.0" text-anchor="middle">4</text>
+<line class="axis" x1="279.0" y1="580" x2="279.0" y2="585"/>
+<text class="sub" x="279.0" y="601.0" text-anchor="middle">6</text>
+<line class="axis" x1="342.0" y1="580" x2="342.0" y2="585"/>
+<text class="sub" x="342.0" y="601.0" text-anchor="middle">11</text>
+<line class="axis" x1="405.0" y1="580" x2="405.0" y2="585"/>
+<text class="sub" x="405.0" y="601.0" text-anchor="middle">∞</text>
+<line class="axis" x1="468.0" y1="580" x2="468.0" y2="585"/>
+<text class="sub" x="468.0" y="601.0" text-anchor="middle">−9</text>
+<line class="axis" x1="531.0" y1="580" x2="531.0" y2="585"/>
+<text class="sub" x="531.0" y="601.0" text-anchor="middle">−4</text>
+<line class="axis" x1="615.0" y1="580" x2="615.0" y2="585"/>
+<text class="sub" x="615.0" y="601.0" text-anchor="middle">−2</text>
+<line class="axis" x1="720.0" y1="580" x2="720.0" y2="585"/>
+<text class="sub" x="720.0" y="601.0" text-anchor="middle">−1</text>
+<text class="sub" x="405.0" y="624.0" text-anchor="middle">position of the fourth zero</text>
+<circle class="p" cx="90.0" cy="499.9" r="5"/>
+<circle class="p" cx="720.0" cy="499.9" r="5"/>
+<path class="pl" d="M90.0 499.9L96.3 495.9L102.6 491.9L108.9 488.1L115.2 484.3L121.5 480.5L127.8 476.8L134.1 473.3L140.4 469.7L146.7 466.3L153.0 462.9L159.3 459.6L165.6 456.4L171.9 453.3L178.2 450.2L184.5 447.2L190.8 444.3L197.1 441.5L203.4 438.7L209.7 436.1L216.0 433.5L222.3 431.0L228.6 428.6L234.9 426.2L241.2 424.0L247.5 421.8L253.8 419.7L260.1 417.7L266.4 415.8L272.7 414.0L279.0 412.2L285.3 410.6L291.6 409.0L297.9 407.5L304.2 406.1L310.5 404.8L316.8 403.5L323.1 402.4L329.4 401.3L335.7 400.3L342.0 399.4L348.3 398.6L354.6 397.9L360.9 397.2L367.2 396.7L373.5 396.2L379.8 395.8L386.1 395.5L392.4 395.3L398.7 395.2L405.0 395.1L411.3 395.2L417.6 395.3L423.9 395.5L430.2 395.8L436.5 396.2L442.8 396.7L449.1 397.2L455.4 397.9L461.7 398.6L468.0 399.4L474.3 400.3L480.6 401.3L486.9 402.4L493.2 403.5L499.5 404.8L505.8 406.1L512.1 407.5L518.4 409.0L524.7 410.6L531.0 412.2L537.3 414.0L543.6 415.8L549.9 417.7L556.2 419.7L562.5 421.8L568.8 424.0L575.1 426.2L581.4 428.6L587.7 431.0L594.0 433.5L600.3 436.1L606.6 438.7L612.9 441.5L619.2 444.3L625.5 447.2L631.8 450.2L638.1 453.3L644.4 456.4L650.7 459.6L657.0 462.9L663.3 466.3L669.6 469.7L675.9 473.3L682.2 476.8L688.5 480.5L694.8 484.3L701.1 488.1L707.4 491.9L713.7 495.9L720.0 499.9"/>
+<text class="p" x="216.0" y="413.7" font-weight="600">k = 0</text>
+<circle class="q" cx="90.0" cy="562.3" r="5"/>
+<circle class="q" cx="720.0" cy="507.2" r="5"/>
+<path class="ql" d="M90.0 562.3L96.3 559.1L102.6 555.9L108.9 552.7L115.2 549.5L121.5 546.4L127.8 543.3L134.1 540.2L140.4 537.2L146.7 534.2L153.0 531.2L159.3 528.3L165.6 525.3L171.9 522.5L178.2 519.6L184.5 516.8L190.8 514.1L197.1 511.4L203.4 508.7L209.7 506.0L216.0 503.4L222.3 500.9L228.6 498.3L234.9 495.9L241.2 493.4L247.5 491.1L253.8 488.7L260.1 486.4L266.4 484.2L272.7 482.0L279.0 479.9L285.3 477.8L291.6 475.7L297.9 473.7L304.2 471.8L310.5 469.9L316.8 468.1L323.1 466.3L329.4 464.6L335.7 463.0L342.0 461.4L348.3 459.8L354.6 458.3L360.9 456.9L367.2 455.6L373.5 454.3L379.8 453.0L386.1 451.9L392.4 450.7L398.7 449.7L405.0 448.7L411.3 447.8L417.6 447.0L423.9 446.2L430.2 445.5L436.5 444.9L442.8 444.3L449.1 443.9L455.4 443.5L461.7 443.1L468.0 442.9L474.3 442.7L480.6 442.6L486.9 442.6L493.2 442.6L499.5 442.7L505.8 443.0L512.1 443.3L518.4 443.7L524.7 444.1L531.0 444.7L537.3 445.3L543.6 446.1L549.9 446.9L556.2 447.8L562.5 448.8L568.8 449.9L575.1 451.1L581.4 452.4L587.7 453.8L594.0 455.3L600.3 456.8L606.6 458.5L612.9 460.3L619.2 462.2L625.5 464.2L631.8 466.3L638.1 468.5L644.4 470.8L650.7 473.2L657.0 475.8L663.3 478.4L669.6 481.1L675.9 484.0L682.2 487.0L688.5 490.1L694.8 493.3L701.1 496.6L707.4 500.0L713.7 503.6L720.0 507.2"/>
+<text class="q" x="216.0" y="520.0" font-weight="600">k = 1</text>
+</svg>

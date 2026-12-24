@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">The conjectured constants stay below 3, and the true ones grow like the square root of n</title>
+<desc id="d">Top: the numbers 1/2, 3/8, 15/32 and 69/128 as four bars in a row with the total 1.8828. The conjecture allows only 1.8546.
+Bottom: n from 1 to 40. The conjectured constants rise from 1.25 to 2.78 and stay below 3. The values reached by examples are above them
+for every n from 3 on. They rise in steps from 1.88 at n = 3 to 4.47 at n = 39. The upper bound is the square root of n + 1.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.rule{stroke:#dcdcdc;fill:none}.axis{stroke:#666;stroke-width:1.5;fill:none}
+.up{stroke:#8a8a8a;stroke-width:2;fill:none}.p{stroke:#257de0;stroke-width:2.4;fill:none}.pf{fill:#257de0}.pt{fill:#1d62b0}
+.b1{fill:#257de0}.b2{fill:#6ba8ec}.on{fill:#fff}.q{stroke:#c2570c;stroke-width:2.2;fill:none}.qf{fill:#c2570c}.qt{fill:#b14f0a}.band{fill:#257de0;opacity:.09}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.rule{stroke:#383838}.axis{stroke:#a5a5a5}
+.up{stroke:#8f8f8f}.p{stroke:#4a9bf0}.pf{fill:#4a9bf0}.pt{fill:#7db7f5}.b1{fill:#2f7fd6}.b2{fill:#1f5a9c}.q{stroke:#ea7a2f}.qf{fill:#ea7a2f}.qt{fill:#f0955a}}
+</style>
+<rect class="bg" width="900" height="640"/>
+<text class="ink" x="40" y="34" font-size="16" font-weight="600">n = 3: the sizes of the first four coefficients of φ = (2 − 3z + 4z²)/(4 − 3z + 2z²)</text>
+<rect class="b1" x="40.0" y="66" width="180.0" height="38"/>
+<text class="on" x="130" y="91" text-anchor="middle">1/2</text>
+<rect class="b2" x="220.0" y="66" width="135.0" height="38"/>
+<text class="ink" x="288" y="91" text-anchor="middle">3/8</text>
+<rect class="b1" x="355.0" y="66" width="168.8" height="38"/>
+<text class="on" x="439" y="91" text-anchor="middle">15/32</text>
+<rect class="b2" x="523.8" y="66" width="194.1" height="38"/>
+<text class="ink" x="621" y="91" text-anchor="middle">69/128</text>
+<path class="q" d="M707.7 56V114"/>
+<text class="qt" x="700" y="132" text-anchor="end" font-weight="600">conjectured limit 1.8546</text>
+<text class="pt" x="728" y="91" font-weight="600">241/128 = 1.8828</text>
+<path class="rule" d="M40 156H860"/>
+<text class="ink" x="40" y="186" font-size="16" font-weight="600">The best constant Uₙ lies in the shaded region, for every n ≥ 3</text>
+<path class="axis" d="M80 590H728"/>
+<text class="sub" x="70" y="595" text-anchor="end">1</text>
+<path class="rule" d="M80 518H728"/>
+<text class="sub" x="70" y="523" text-anchor="end">2</text>
+<path class="rule" d="M80 446H728"/>
+<text class="sub" x="70" y="451" text-anchor="end">3</text>
+<path class="rule" d="M80 374H728"/>
+<text class="sub" x="70" y="379" text-anchor="end">4</text>
+<path class="rule" d="M80 302H728"/>
+<text class="sub" x="70" y="307" text-anchor="end">5</text>
+<path class="rule" d="M80 230H728"/>
+<text class="sub" x="70" y="235" text-anchor="end">6</text>
+<text class="sub" x="96" y="610" text-anchor="middle">1</text>
+<text class="sub" x="128" y="610" text-anchor="middle">3</text>
+<text class="sub" x="240" y="610" text-anchor="middle">10</text>
+<text class="sub" x="400" y="610" text-anchor="middle">20</text>
+<text class="sub" x="560" y="610" text-anchor="middle">30</text>
+<text class="sub" x="720" y="610" text-anchor="middle">40</text>
+<text class="sub" x="400" y="630" text-anchor="middle">n</text>
+<path class="band" d="M128 526.4L144 514.2L160 504.0L176 490.2L192 485.0L208 482.0L224 477.1L240 475.0L256 474.2L272 472.5L288 471.6L304 471.4L320 458.4L336 458.4L352 458.4L368 458.4L384 434.3L400 434.3L416 434.3L432 434.3L448 434.3L464 434.3L480 402.4L496 402.4L512 402.4L528 402.4L544 402.4L560 402.4L576 374.0L592 374.0L608 374.0L624 374.0L640 374.0L656 374.0L672 374.0L688 374.0L704 340.0L720 340.0L720 201.0L704 206.6L688 212.4L672 218.2L656 224.0L640 230.0L624 236.0L608 242.2L592 248.4L576 254.7L560 261.1L544 267.6L528 274.3L512 281.0L496 287.9L480 294.9L464 302.0L448 309.3L432 316.7L416 324.3L400 332.1L384 340.0L368 348.2L352 356.5L336 365.1L320 374.0L304 383.1L288 392.6L272 402.4L256 412.6L240 423.2L224 434.3L208 446.0L192 458.4L176 471.5L160 485.6L144 501.0L128 518.0Z"/>
+<path class="up" d="M96 560.2L112 537.3L128 518.0L144 501.0L160 485.6L176 471.5L192 458.4L208 446.0L224 434.3L240 423.2L256 412.6L272 402.4L288 392.6L304 383.1L320 374.0L336 365.1L352 356.5L368 348.2L384 340.0L400 332.1L416 324.3L432 316.7L448 309.3L464 302.0L480 294.9L496 287.9L512 281.0L528 274.3L544 267.6L560 261.1L576 254.7L592 248.4L608 242.2L624 236.0L640 230.0L656 224.0L672 218.2L688 212.4L704 206.6L720 201.0"/><path class="p" d="M96 572.0L112 544.6L128 526.4L144 514.2L160 504.0L176 490.2L192 485.0L208 482.0L224 477.1L240 475.0L256 474.2L272 472.5L288 471.6L304 471.4L320 458.4L336 458.4L352 458.4L368 458.4L384 434.3L400 434.3L416 434.3L432 434.3L448 434.3L464 434.3L480 402.4L496 402.4L512 402.4L528 402.4L544 402.4L560 402.4L576 374.0L592 374.0L608 374.0L624 374.0L640 374.0L656 374.0L672 374.0L688 374.0L704 340.0L720 340.0"/><path class="q" d="M96 572.0L112 544.6L128 528.5L144 517.6L160 509.7L176 503.5L192 498.6L208 494.6L224 491.2L240 488.4L256 485.9L272 483.7L288 481.8L304 480.1L320 478.5L336 477.1L352 475.9L368 474.7L384 473.7L400 472.7L416 471.8L432 471.0L448 470.2L464 469.5L480 468.8L496 468.2L512 467.6L528 467.0L544 466.5L560 466.0L576 465.5L592 465.0L608 464.6L624 464.2L640 463.8L656 463.4L672 463.1L688 462.8L704 462.4L720 462.1"/>
+<circle class="pf" cx="96" cy="572.0" r="2.8"/><circle class="qf" cx="96" cy="572.0" r="2.8"/>
+<circle class="pf" cx="112" cy="544.6" r="2.8"/><circle class="qf" cx="112" cy="544.6" r="2.8"/>
+<circle class="pf" cx="128" cy="526.4" r="2.8"/><circle class="qf" cx="128" cy="528.5" r="2.8"/>
+<circle class="pf" cx="144" cy="514.2" r="2.8"/><circle class="qf" cx="144" cy="517.6" r="2.8"/>
+<circle class="pf" cx="160" cy="504.0" r="2.8"/><circle class="qf" cx="160" cy="509.7" r="2.8"/>
+<circle class="pf" cx="176" cy="490.2" r="2.8"/><circle class="qf" cx="176" cy="503.5" r="2.8"/>
+<circle class="pf" cx="192" cy="485.0" r="2.8"/><circle class="qf" cx="192" cy="498.6" r="2.8"/>
+<circle class="pf" cx="208" cy="482.0" r="2.8"/><circle class="qf" cx="208" cy="494.6" r="2.8"/>
+<circle class="pf" cx="224" cy="477.1" r="2.8"/><circle class="qf" cx="224" cy="491.2" r="2.8"/>
+<circle class="pf" cx="240" cy="475.0" r="2.8"/><circle class="qf" cx="240" cy="488.4" r="2.8"/>
+<circle class="pf" cx="256" cy="474.2" r="2.8"/><circle class="qf" cx="256" cy="485.9" r="2.8"/>
+<circle class="pf" cx="272" cy="472.5" r="2.8"/><circle class="qf" cx="272" cy="483.7" r="2.8"/>
+<circle class="pf" cx="288" cy="471.6" r="2.8"/><circle class="qf" cx="288" cy="481.8" r="2.8"/>
+<circle class="pf" cx="304" cy="471.4" r="2.8"/><circle class="qf" cx="304" cy="480.1" r="2.8"/>
+<circle class="pf" cx="320" cy="458.4" r="2.8"/><circle class="qf" cx="320" cy="478.5" r="2.8"/>
+<circle class="pf" cx="336" cy="458.4" r="2.8"/><circle class="qf" cx="336" cy="477.1" r="2.8"/>
+<circle class="pf" cx="352" cy="458.4" r="2.8"/><circle class="qf" cx="352" cy="475.9" r="2.8"/>
+<circle class="pf" cx="368" cy="458.4" r="2.8"/><circle class="qf" cx="368" cy="474.7" r="2.8"/>
+<circle class="pf" cx="384" cy="434.3" r="2.8"/><circle class="qf" cx="384" cy="473.7" r="2.8"/>
+<circle class="pf" cx="400" cy="434.3" r="2.8"/><circle class="qf" cx="400" cy="472.7" r="2.8"/>
+<circle class="pf" cx="416" cy="434.3" r="2.8"/><circle class="qf" cx="416" cy="471.8" r="2.8"/>
+<circle class="pf" cx="432" cy="434.3" r="2.8"/><circle class="qf" cx="432" cy="471.0" r="2.8"/>
+<circle class="pf" cx="448" cy="434.3" r="2.8"/><circle class="qf" cx="448" cy="470.2" r="2.8"/>
+<circle class="pf" cx="464" cy="434.3" r="2.8"/><circle class="qf" cx="464" cy="469.5" r="2.8"/>
+<circle class="pf" cx="480" cy="402.4" r="2.8"/><circle class="qf" cx="480" cy="468.8" r="2.8"/>
+<circle class="pf" cx="496" cy="402.4" r="2.8"/><circle class="qf" cx="496" cy="468.2" r="2.8"/>
+<circle class="pf" cx="512" cy="402.4" r="2.8"/><circle class="qf" cx="512" cy="467.6" r="2.8"/>
+<circle class="pf" cx="528" cy="402.4" r="2.8"/><circle class="qf" cx="528" cy="467.0" r="2.8"/>
+<circle class="pf" cx="544" cy="402.4" r="2.8"/><circle class="qf" cx="544" cy="466.5" r="2.8"/>
+<circle class="pf" cx="560" cy="402.4" r="2.8"/><circle class="qf" cx="560" cy="466.0" r="2.8"/>
+<circle class="pf" cx="576" cy="374.0" r="2.8"/><circle class="qf" cx="576" cy="465.5" r="2.8"/>
+<circle class="pf" cx="592" cy="374.0" r="2.8"/><circle class="qf" cx="592" cy="465.0" r="2.8"/>
+<circle class="pf" cx="608" cy="374.0" r="2.8"/><circle class="qf" cx="608" cy="464.6" r="2.8"/>
+<circle class="pf" cx="624" cy="374.0" r="2.8"/><circle class="qf" cx="624" cy="464.2" r="2.8"/>
+<circle class="pf" cx="640" cy="374.0" r="2.8"/><circle class="qf" cx="640" cy="463.8" r="2.8"/>
+<circle class="pf" cx="656" cy="374.0" r="2.8"/><circle class="qf" cx="656" cy="463.4" r="2.8"/>
+<circle class="pf" cx="672" cy="374.0" r="2.8"/><circle class="qf" cx="672" cy="463.1" r="2.8"/>
+<circle class="pf" cx="688" cy="374.0" r="2.8"/><circle class="qf" cx="688" cy="462.8" r="2.8"/>
+<circle class="pf" cx="704" cy="340.0" r="2.8"/><circle class="qf" cx="704" cy="462.4" r="2.8"/>
+<circle class="pf" cx="720" cy="340.0" r="2.8"/><circle class="qf" cx="720" cy="462.1" r="2.8"/>
+<text class="sub" x="731" y="205">√(n + 1)</text>
+<text class="pt" x="731" y="344" font-weight="600">examples</text>
+<text class="qt" x="731" y="466" font-weight="600">conjecture</text>
+</svg>

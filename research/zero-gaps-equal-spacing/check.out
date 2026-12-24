@@ -1,0 +1,21 @@
+ok    1. three zeros, k = 0: gap^2 = 4(t^2+t+1)/9, least at t = 1
+ok    2. key inequality, 20000 random exact cases with 2 to 8 zeros
+ok       with a single zero it is an equality
+ok    3. formula for the second derivative of b as a function of the end zero, 2000 exact cases
+ok    4. random unequal gaps >= 1, n = 3..8, 17 values of k: never below equal spacing (smallest excess 1.0e-06)
+ok       random descent, n = 3..6, 5 values of k: excess between -4.4e-16 and 7.1e-03
+ok    5. one zero moved around the circle: 171 interior maxima, 0 interior minima
+ok    6. c_n(k) decreases with n
+   c_n(k):  n         3        4        5        6        8       10
+      k = 0      1.15470  1.11803  1.08782  1.07370  1.05385  1.04247
+      k = 0.5    1.14953  1.10891  1.08517  1.06924  1.05105  1.04050
+      k = 1      1.13594  1.09619  1.07810  1.06208  1.04617  1.03656
+      k = 2      1.10006  1.07019  1.05750  1.04604  1.03446  1.02698
+      k = 5      1.03680  1.02784  1.02217  1.01797  1.01349  1.01082
+ok       for a FIXED pair the statement is false: first gap for the zeros 1,2,3,4+t, k = -1: 3.29614 (t=0) > 2.80297 (t=50)
+planted errors (each must be found):
+ok       found: gap^2 is least at t = 2
+ok       found: key inequality with half of the right side
+ok       found: equal spacing gives the LARGEST smallest gap
+ok       found: c_n(k) does not depend on k
+ALL CHECKS PASSED

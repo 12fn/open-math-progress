@@ -1,0 +1,55 @@
+1. The graph K(1,2,3): parts d | a b | x y z
+   vertices 6  edges 11  bipartite False
+   paths 522  shortest paths 54  S(K) is a route system: True
+   paths outside S(K) whose two shorter parts are in S(K): 60  with 3 vertices 36  with 4 vertices 24
+   for 468 of all 468 paths outside S(K) the axioms lead to a sequence that is not a path
+2. The steps of the proof by hand
+   start adx          -> adx 
+   in zax put adx     -> zadx 
+   drop zadx          -> zad 
+   reverse adx        -> xda 
+   in xay put xda     -> xday 
+   behead xday        -> day 
+   in zdy put zad     -> zady 
+   in zady put day    -> zaday   NOT A PATH
+   start dax          -> dax 
+   in zdx put dax     -> zdax 
+   drop zdax          -> zda 
+   reverse dax        -> xad 
+   in xdy put xad     -> xady 
+   behead xady        -> ady 
+   in zay put zda     -> zday 
+   in zday put ady    -> zdady   NOT A PATH
+   the route a x d gives x d b, which ends in the part x y z:
+   start axd          -> axd 
+   in adb put axd     -> axdb 
+   behead axdb        -> xdb 
+   the 24 paths u v w z with 4 vertices: u z w is in S(K), and it becomes u v w z w, not a path
+3. All connected graphs with at most 6 vertices, up to isomorphism
+   vertices  graphs  bipartite  not bipartite  of these S(G) maximal
+          1       1          1              0                      0
+          2       1          1              0                      0
+          3       2          1              1                      0
+          4       6          3              3                      0
+          5      21          5             16                      0
+          6     112         17             95                      2
+   bipartite: always maximal (Theorem 3 of the paper). For every graph with at most 6 vertices, S(G) is maximal
+   exactly if S(B) is maximal for every block B. Each larger route system with at most 6 vertices satisfies I to V.
+   71 of the graphs with at most 6 vertices have more than one block
+   order 6: 10 edges; pairs that are not adjacent: 05 12 13 23 34 = K(1,2,3) without the edge dx
+   order 6: 11 edges; pairs that are not adjacent: 04 12 13 23 = K(1,2,3)
+4. Theorem 2: complete multipartite graphs with at least 3 parts
+   3 vertices: not maximal for  1 graphs, maximal for 0:
+   4 vertices: not maximal for  2 graphs, maximal for 0:
+   5 vertices: not maximal for  4 graphs, maximal for 0:
+   6 vertices: not maximal for  6 graphs, maximal for 1: (1,2,3)
+   7 vertices: not maximal for  8 graphs, maximal for 3: (1,2,4) (1,3,3) (2,2,3)
+   8 vertices: not maximal for 13 graphs, maximal for 4: (1,2,5) (1,3,4) (2,2,4) (2,3,3)
+   9 vertices: not maximal for 18 graphs, maximal for 7: (1,2,6) (1,3,5) (1,4,4) (2,2,5) (2,3,4) (3,3,3) (1,2,3,3)
+5. Planted errors: false statements that must be recognised
+   S(G) maximal for K(1,2,2): False | for K(1,1,3): False
+   S(K) without the path xay is a route system: False
+   S(K) with adx and xda is a route system: False
+   the set of all paths of K is a route system: False
+   sets that break only one condition (paths of the graph, I, II, III, IV, V): False False False False False False
+ALL CHECKS PASS

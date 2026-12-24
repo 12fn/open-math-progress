@@ -1,0 +1,7 @@
+'QuasiSub.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuasiSub.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuasiSub.printed_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuasiSub.case_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuasiSub.lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuasiSub.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuasiSub.main' depends on axioms: [propext, Classical.choice, Quot.sound]
