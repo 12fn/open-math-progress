@@ -1,0 +1,11 @@
+1. the two row identities hold (exact, n = 4 to 20)
+2. the explicit vector is a positive eigenvector and its root solves the equation (exact, 62 cases)
+3. the addition rule and the two bounds for T hold (exact, 570 cases)
+4. Hypothesis 6 holds strictly in 104 cases, and the root grows with x and with n (rigorous enclosures)
+   the loss of the consistency index lies between L/2 and L, L = (s^2/c)/(n-1)^2
+5. all 24 roots in Table 1 of the paper agree
+   n = 4, x = 2: root 4.644739, bounds 4.600000 and 4.674235, index 0.2149
+6. n = 4, x = 2: 14 matrices with entries 2 and 1/2, 4 are the layer-cake matrix with other numbers, all others have a smaller root
+6. n = 6, x = 2: 2288 matrices with entries 2 and 1/2, 36 are the layer-cake matrix with other numbers, all others have a smaller root
+7. 9 planted errors are caught
+ALL TESTS PASS

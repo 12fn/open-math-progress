@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">The layer-cake matrix of order 6, and its Perron root between the two bounds</title>
+<desc id="d">Left: a table with six rows and six columns. The diagonal has ones. Above it diagonals with x
+and with 1/x alternate, below it the reciprocals. Right: the distance of the Perron root from the ceiling
+1 + (n-1)c, as a share of the distance of the harmonic bound, for x from 1 to 100 and n = 4, 6, 12.
+The harmonic bound is the line 1, the geometric bounds lie at about one half. All three curves stay between them:
+n = 4 falls from 0.75 to 0.63, n = 6 from 0.83 to 0.66, n = 12 from 0.92 to 0.70.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.grid{stroke:#dcdcdc}.ref{stroke:#191919}
+.cx{fill:#257de0}.cy{fill:#f3d9c6}.cd{fill:#ececec}.tx{fill:#fff}.ty{fill:#191919}
+.l4{stroke:#257de0}.t4{fill:#257de0}.l6{stroke:#c2570c}.t6{fill:#b04e0a}.l12{stroke:#23875a}.t12{fill:#1f7a51}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}
+.grid{stroke:#383838}.ref{stroke:#efefef}.cx{fill:#2f7fd6}.cy{fill:#5a4030}.cd{fill:#333}.ty{fill:#efefef}
+.l4{stroke:#4a9bf0}.t4{fill:#4a9bf0}.l6{stroke:#ea7a2f}.t6{fill:#ea7a2f}.l12{stroke:#46b883}.t12{fill:#46b883}}
+</style>
+<rect class="bg" width="900" height="480"/>
+<text class="ink" x="40" y="30" font-size="16" font-weight="600">The layer-cake matrix, and its Perron root between the two bounds</text>
+<text class="ink" x="40" y="72" font-weight="600">The matrix for n = 6</text>
+<text class="ink" x="452" y="72" font-weight="600">Gap below the ceiling 1 + (n − 1)c</text>
+<text class="sub" x="452" y="91">gap of the harmonic bound = 1</text>
+<rect class="cd" x="40" y="100" width="50" height="50" rx="4"/>
+<text class="ty" x="65" y="131" text-anchor="middle" font-size="17">1</text>
+<rect class="cx" x="93" y="100" width="50" height="50" rx="4"/>
+<text class="tx" x="118" y="131" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="146" y="100" width="50" height="50" rx="4"/>
+<text class="ty" x="171" y="131" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="199" y="100" width="50" height="50" rx="4"/>
+<text class="tx" x="224" y="131" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="252" y="100" width="50" height="50" rx="4"/>
+<text class="ty" x="277" y="131" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="305" y="100" width="50" height="50" rx="4"/>
+<text class="tx" x="330" y="131" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="40" y="153" width="50" height="50" rx="4"/>
+<text class="ty" x="65" y="184" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cd" x="93" y="153" width="50" height="50" rx="4"/>
+<text class="ty" x="118" y="184" text-anchor="middle" font-size="17">1</text>
+<rect class="cx" x="146" y="153" width="50" height="50" rx="4"/>
+<text class="tx" x="171" y="184" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="199" y="153" width="50" height="50" rx="4"/>
+<text class="ty" x="224" y="184" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="252" y="153" width="50" height="50" rx="4"/>
+<text class="tx" x="277" y="184" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="305" y="153" width="50" height="50" rx="4"/>
+<text class="ty" x="330" y="184" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="40" y="206" width="50" height="50" rx="4"/>
+<text class="tx" x="65" y="237" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="93" y="206" width="50" height="50" rx="4"/>
+<text class="ty" x="118" y="237" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cd" x="146" y="206" width="50" height="50" rx="4"/>
+<text class="ty" x="171" y="237" text-anchor="middle" font-size="17">1</text>
+<rect class="cx" x="199" y="206" width="50" height="50" rx="4"/>
+<text class="tx" x="224" y="237" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="252" y="206" width="50" height="50" rx="4"/>
+<text class="ty" x="277" y="237" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="305" y="206" width="50" height="50" rx="4"/>
+<text class="tx" x="330" y="237" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="40" y="259" width="50" height="50" rx="4"/>
+<text class="ty" x="65" y="290" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="93" y="259" width="50" height="50" rx="4"/>
+<text class="tx" x="118" y="290" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="146" y="259" width="50" height="50" rx="4"/>
+<text class="ty" x="171" y="290" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cd" x="199" y="259" width="50" height="50" rx="4"/>
+<text class="ty" x="224" y="290" text-anchor="middle" font-size="17">1</text>
+<rect class="cx" x="252" y="259" width="50" height="50" rx="4"/>
+<text class="tx" x="277" y="290" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="305" y="259" width="50" height="50" rx="4"/>
+<text class="ty" x="330" y="290" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="40" y="312" width="50" height="50" rx="4"/>
+<text class="tx" x="65" y="343" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="93" y="312" width="50" height="50" rx="4"/>
+<text class="ty" x="118" y="343" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="146" y="312" width="50" height="50" rx="4"/>
+<text class="tx" x="171" y="343" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="199" y="312" width="50" height="50" rx="4"/>
+<text class="ty" x="224" y="343" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cd" x="252" y="312" width="50" height="50" rx="4"/>
+<text class="ty" x="277" y="343" text-anchor="middle" font-size="17">1</text>
+<rect class="cx" x="305" y="312" width="50" height="50" rx="4"/>
+<text class="tx" x="330" y="343" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="40" y="365" width="50" height="50" rx="4"/>
+<text class="ty" x="65" y="396" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="93" y="365" width="50" height="50" rx="4"/>
+<text class="tx" x="118" y="396" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="146" y="365" width="50" height="50" rx="4"/>
+<text class="ty" x="171" y="396" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cx" x="199" y="365" width="50" height="50" rx="4"/>
+<text class="tx" x="224" y="396" text-anchor="middle" font-size="17">x</text>
+<rect class="cy" x="252" y="365" width="50" height="50" rx="4"/>
+<text class="ty" x="277" y="396" text-anchor="middle" font-size="17">1/x</text>
+<rect class="cd" x="305" y="365" width="50" height="50" rx="4"/>
+<text class="ty" x="330" y="396" text-anchor="middle" font-size="17">1</text>
+<text class="sub" x="40" y="441">Row i, column j: how many times better is i than j?</text>
+<path class="grid" d="M452 420.0h370"/>
+<text class="sub" x="444" y="425.0" text-anchor="end">0.4</text>
+<path class="grid" d="M452 375.7h370"/>
+<text class="sub" x="444" y="380.7" text-anchor="end">0.5</text>
+<path class="grid" d="M452 331.4h370"/>
+<text class="sub" x="444" y="336.4" text-anchor="end">0.6</text>
+<path class="grid" d="M452 287.1h370"/>
+<text class="sub" x="444" y="292.1" text-anchor="end">0.7</text>
+<path class="grid" d="M452 242.9h370"/>
+<text class="sub" x="444" y="247.9" text-anchor="end">0.8</text>
+<path class="grid" d="M452 198.6h370"/>
+<text class="sub" x="444" y="203.6" text-anchor="end">0.9</text>
+<path class="grid" d="M452 154.3h370"/>
+<text class="sub" x="444" y="159.3" text-anchor="end">1.0</text>
+<text class="sub" x="452.0" y="440" text-anchor="middle">1</text>
+<text class="sub" x="507.7" y="440" text-anchor="middle">2</text>
+<text class="sub" x="581.3" y="440" text-anchor="middle">5</text>
+<text class="sub" x="637.0" y="440" text-anchor="middle">10</text>
+<text class="sub" x="692.7" y="440" text-anchor="middle">20</text>
+<text class="sub" x="766.3" y="440" text-anchor="middle">50</text>
+<text class="sub" x="822.0" y="440" text-anchor="middle">100</text>
+<text class="sub" x="637.0" y="462" text-anchor="middle">largest entry x (logarithmic scale)</text>
+<path class="ref" stroke-width="2" d="M452 154.3h370"/>
+<text class="ink" x="822" y="146.3" text-anchor="end">harmonic bound (root is larger)</text>
+<path class="l4" fill="none" stroke-width="1.5" stroke-dasharray="4 4" d="M455.9 375.7L459.0 375.7L462.0 375.6L465.1 375.6L468.1 375.5L471.2 375.4L474.2 375.3L477.3 375.1L480.3 375.0L483.4 374.9L486.4 374.7L489.5 374.5L492.5 374.4L495.6 374.2L498.6 374.0L501.7 373.8L504.7 373.6L507.8 373.4L510.8 373.3L513.9 373.1L516.9 372.9L520.0 372.7L523.0 372.5L526.1 372.4L529.1 372.2L532.2 372.0L535.2 371.9L538.3 371.7L541.3 371.6L544.4 371.4L547.4 371.3L550.5 371.2L553.5 371.1L556.6 370.9L559.6 370.8L562.7 370.7L565.7 370.6L568.8 370.5L571.8 370.5L574.9 370.4L577.9 370.3L581.0 370.2L584.0 370.1L587.1 370.1L590.1 370.0L593.2 370.0L596.3 369.9L599.3 369.9L602.4 369.8L605.4 369.8L608.5 369.7L611.5 369.7L614.6 369.7L617.6 369.6L620.7 369.6L623.7 369.6L626.8 369.5L629.8 369.5L632.9 369.5L635.9 369.5L639.0 369.5L642.0 369.4L645.1 369.4L648.1 369.4L651.2 369.4L654.2 369.4L657.3 369.4L660.3 369.3L663.4 369.3L666.4 369.3L669.5 369.3L672.5 369.3L675.6 369.3L678.6 369.3L681.7 369.3L684.7 369.3L687.8 369.3L690.8 369.3L693.9 369.3L696.9 369.3L700.0 369.3L703.0 369.2L706.1 369.2L709.1 369.2L712.2 369.2L715.2 369.2L718.3 369.2L721.3 369.2L724.4 369.2L727.4 369.2L730.5 369.2L733.5 369.2L736.6 369.2L739.6 369.2L742.7 369.2L745.7 369.2L748.8 369.2L751.8 369.2L754.9 369.2L757.9 369.2L761.0 369.2L764.0 369.2L767.1 369.2L770.1 369.2L773.2 369.2L776.2 369.2L779.3 369.2L782.3 369.2L785.4 369.2L788.4 369.2L791.5 369.2L794.5 369.2L797.6 369.2L800.6 369.2L803.7 369.2L806.7 369.2L809.8 369.2L812.8 369.2L815.9 369.2L818.9 369.2L822.0 369.2"/>
+<path class="l4" fill="none" stroke-width="3" d="M455.9 265.1L459.0 265.5L462.0 266.0L465.1 266.6L468.1 267.4L471.2 268.4L474.2 269.5L477.3 270.7L480.3 272.0L483.4 273.5L486.4 275.0L489.5 276.5L492.5 278.1L495.6 279.8L498.6 281.4L501.7 283.1L504.7 284.8L507.8 286.4L510.8 288.1L513.9 289.7L516.9 291.2L520.0 292.7L523.0 294.2L526.1 295.6L529.1 297.0L532.2 298.3L535.2 299.6L538.3 300.8L541.3 301.9L544.4 303.0L547.4 304.0L550.5 305.0L553.5 305.9L556.6 306.8L559.6 307.6L562.7 308.3L565.7 309.1L568.8 309.7L571.8 310.4L574.9 311.0L577.9 311.5L581.0 312.0L584.0 312.5L587.1 313.0L590.1 313.4L593.2 313.8L596.3 314.2L599.3 314.5L602.4 314.8L605.4 315.1L608.5 315.4L611.5 315.7L614.6 315.9L617.6 316.1L620.7 316.3L623.7 316.5L626.8 316.7L629.8 316.9L632.9 317.0L635.9 317.2L639.0 317.3L642.0 317.4L645.1 317.6L648.1 317.7L651.2 317.8L654.2 317.9L657.3 317.9L660.3 318.0L663.4 318.1L666.4 318.2L669.5 318.2L672.5 318.3L675.6 318.3L678.6 318.4L681.7 318.4L684.7 318.5L687.8 318.5L690.8 318.6L693.9 318.6L696.9 318.6L700.0 318.7L703.0 318.7L706.1 318.7L709.1 318.7L712.2 318.8L715.2 318.8L718.3 318.8L721.3 318.8L724.4 318.8L727.4 318.8L730.5 318.9L733.5 318.9L736.6 318.9L739.6 318.9L742.7 318.9L745.7 318.9L748.8 318.9L751.8 318.9L754.9 318.9L757.9 318.9L761.0 319.0L764.0 319.0L767.1 319.0L770.1 319.0L773.2 319.0L776.2 319.0L779.3 319.0L782.3 319.0L785.4 319.0L788.4 319.0L791.5 319.0L794.5 319.0L797.6 319.0L800.6 319.0L803.7 319.0L806.7 319.0L809.8 319.0L812.8 319.0L815.9 319.0L818.9 319.0L822.0 319.0"/>
+<text class="t4" x="830" y="328.0">n = 4</text>
+<path class="l6" fill="none" stroke-width="1.5" stroke-dasharray="4 4" d="M455.9 375.7L459.0 375.7L462.0 375.7L465.1 375.7L468.1 375.6L471.2 375.6L474.2 375.6L477.3 375.5L480.3 375.5L483.4 375.4L486.4 375.4L489.5 375.3L492.5 375.2L495.6 375.2L498.6 375.1L501.7 375.0L504.7 375.0L507.8 374.9L510.8 374.8L513.9 374.8L516.9 374.7L520.0 374.7L523.0 374.6L526.1 374.5L529.1 374.5L532.2 374.4L535.2 374.4L538.3 374.3L541.3 374.3L544.4 374.2L547.4 374.2L550.5 374.1L553.5 374.1L556.6 374.0L559.6 374.0L562.7 374.0L565.7 373.9L568.8 373.9L571.8 373.9L574.9 373.8L577.9 373.8L581.0 373.8L584.0 373.8L587.1 373.8L590.1 373.7L593.2 373.7L596.3 373.7L599.3 373.7L602.4 373.7L605.4 373.6L608.5 373.6L611.5 373.6L614.6 373.6L617.6 373.6L620.7 373.6L623.7 373.6L626.8 373.6L629.8 373.6L632.9 373.6L635.9 373.5L639.0 373.5L642.0 373.5L645.1 373.5L648.1 373.5L651.2 373.5L654.2 373.5L657.3 373.5L660.3 373.5L663.4 373.5L666.4 373.5L669.5 373.5L672.5 373.5L675.6 373.5L678.6 373.5L681.7 373.5L684.7 373.5L687.8 373.5L690.8 373.5L693.9 373.5L696.9 373.5L700.0 373.5L703.0 373.5L706.1 373.5L709.1 373.5L712.2 373.5L715.2 373.5L718.3 373.5L721.3 373.5L724.4 373.5L727.4 373.5L730.5 373.5L733.5 373.5L736.6 373.5L739.6 373.5L742.7 373.5L745.7 373.5L748.8 373.5L751.8 373.5L754.9 373.5L757.9 373.5L761.0 373.5L764.0 373.5L767.1 373.5L770.1 373.5L773.2 373.5L776.2 373.5L779.3 373.5L782.3 373.5L785.4 373.5L788.4 373.5L791.5 373.5L794.5 373.5L797.6 373.5L800.6 373.5L803.7 373.5L806.7 373.5L809.8 373.5L812.8 373.5L815.9 373.5L818.9 373.5L822.0 373.5"/>
+<path class="l6" fill="none" stroke-width="3" d="M455.9 228.3L459.0 228.8L462.0 229.6L465.1 230.7L468.1 231.9L471.2 233.4L474.2 235.2L477.3 237.1L480.3 239.1L483.4 241.3L486.4 243.6L489.5 245.9L492.5 248.3L495.6 250.8L498.6 253.2L501.7 255.7L504.7 258.1L507.8 260.5L510.8 262.8L513.9 265.1L516.9 267.3L520.0 269.5L523.0 271.5L526.1 273.5L529.1 275.4L532.2 277.2L535.2 278.9L538.3 280.6L541.3 282.1L544.4 283.6L547.4 285.0L550.5 286.3L553.5 287.5L556.6 288.7L559.6 289.7L562.7 290.8L565.7 291.7L568.8 292.6L571.8 293.4L574.9 294.2L577.9 295.0L581.0 295.6L584.0 296.3L587.1 296.9L590.1 297.4L593.2 297.9L596.3 298.4L599.3 298.9L602.4 299.3L605.4 299.7L608.5 300.0L611.5 300.4L614.6 300.7L617.6 301.0L620.7 301.2L623.7 301.5L626.8 301.7L629.8 301.9L632.9 302.1L635.9 302.3L639.0 302.5L642.0 302.7L645.1 302.8L648.1 302.9L651.2 303.1L654.2 303.2L657.3 303.3L660.3 303.4L663.4 303.5L666.4 303.6L669.5 303.7L672.5 303.7L675.6 303.8L678.6 303.9L681.7 303.9L684.7 304.0L687.8 304.1L690.8 304.1L693.9 304.1L696.9 304.2L700.0 304.2L703.0 304.3L706.1 304.3L709.1 304.3L712.2 304.4L715.2 304.4L718.3 304.4L721.3 304.4L724.4 304.4L727.4 304.5L730.5 304.5L733.5 304.5L736.6 304.5L739.6 304.5L742.7 304.5L745.7 304.6L748.8 304.6L751.8 304.6L754.9 304.6L757.9 304.6L761.0 304.6L764.0 304.6L767.1 304.6L770.1 304.6L773.2 304.6L776.2 304.6L779.3 304.6L782.3 304.7L785.4 304.7L788.4 304.7L791.5 304.7L794.5 304.7L797.6 304.7L800.6 304.7L803.7 304.7L806.7 304.7L809.8 304.7L812.8 304.7L815.9 304.7L818.9 304.7L822.0 304.7"/>
+<text class="t6" x="830" y="309.7">n = 6</text>
+<path class="l12" fill="none" stroke-width="1.5" stroke-dasharray="4 4" d="M455.9 375.7L459.0 375.7L462.0 375.7L465.1 375.7L468.1 375.7L471.2 375.7L474.2 375.7L477.3 375.7L480.3 375.7L483.4 375.7L486.4 375.6L489.5 375.6L492.5 375.6L495.6 375.6L498.6 375.6L501.7 375.6L504.7 375.6L507.8 375.5L510.8 375.5L513.9 375.5L516.9 375.5L520.0 375.5L523.0 375.5L526.1 375.5L529.1 375.5L532.2 375.4L535.2 375.4L538.3 375.4L541.3 375.4L544.4 375.4L547.4 375.4L550.5 375.4L553.5 375.4L556.6 375.4L559.6 375.4L562.7 375.4L565.7 375.4L568.8 375.3L571.8 375.3L574.9 375.3L577.9 375.3L581.0 375.3L584.0 375.3L587.1 375.3L590.1 375.3L593.2 375.3L596.3 375.3L599.3 375.3L602.4 375.3L605.4 375.3L608.5 375.3L611.5 375.3L614.6 375.3L617.6 375.3L620.7 375.3L623.7 375.3L626.8 375.3L629.8 375.3L632.9 375.3L635.9 375.3L639.0 375.3L642.0 375.3L645.1 375.3L648.1 375.3L651.2 375.3L654.2 375.3L657.3 375.3L660.3 375.3L663.4 375.3L666.4 375.3L669.5 375.3L672.5 375.3L675.6 375.3L678.6 375.3L681.7 375.3L684.7 375.3L687.8 375.3L690.8 375.3L693.9 375.3L696.9 375.3L700.0 375.3L703.0 375.3L706.1 375.3L709.1 375.3L712.2 375.3L715.2 375.3L718.3 375.3L721.3 375.3L724.4 375.3L727.4 375.3L730.5 375.3L733.5 375.3L736.6 375.3L739.6 375.3L742.7 375.3L745.7 375.3L748.8 375.3L751.8 375.3L754.9 375.3L757.9 375.3L761.0 375.3L764.0 375.3L767.1 375.3L770.1 375.3L773.2 375.3L776.2 375.3L779.3 375.3L782.3 375.3L785.4 375.3L788.4 375.3L791.5 375.3L794.5 375.3L797.6 375.3L800.6 375.3L803.7 375.3L806.7 375.3L809.8 375.3L812.8 375.3L815.9 375.3L818.9 375.3L822.0 375.3"/>
+<path class="l12" fill="none" stroke-width="3" d="M455.9 191.5L459.0 192.2L462.0 193.2L465.1 194.5L468.1 196.2L471.2 198.1L474.2 200.3L477.3 202.7L480.3 205.4L483.4 208.1L486.4 211.0L489.5 214.0L492.5 217.0L495.6 220.1L498.6 223.1L501.7 226.2L504.7 229.2L507.8 232.2L510.8 235.0L513.9 237.8L516.9 240.5L520.0 243.1L523.0 245.6L526.1 248.0L529.1 250.3L532.2 252.5L535.2 254.6L538.3 256.5L541.3 258.4L544.4 260.1L547.4 261.8L550.5 263.3L553.5 264.8L556.6 266.2L559.6 267.4L562.7 268.6L565.7 269.8L568.8 270.8L571.8 271.8L574.9 272.7L577.9 273.6L581.0 274.4L584.0 275.1L587.1 275.8L590.1 276.5L593.2 277.1L596.3 277.7L599.3 278.2L602.4 278.7L605.4 279.1L608.5 279.5L611.5 279.9L614.6 280.3L617.6 280.6L620.7 280.9L623.7 281.2L626.8 281.5L629.8 281.8L632.9 282.0L635.9 282.2L639.0 282.4L642.0 282.6L645.1 282.8L648.1 282.9L651.2 283.1L654.2 283.2L657.3 283.4L660.3 283.5L663.4 283.6L666.4 283.7L669.5 283.8L672.5 283.9L675.6 284.0L678.6 284.0L681.7 284.1L684.7 284.2L687.8 284.2L690.8 284.3L693.9 284.3L696.9 284.4L700.0 284.4L703.0 284.5L706.1 284.5L709.1 284.5L712.2 284.6L715.2 284.6L718.3 284.6L721.3 284.7L724.4 284.7L727.4 284.7L730.5 284.7L733.5 284.7L736.6 284.8L739.6 284.8L742.7 284.8L745.7 284.8L748.8 284.8L751.8 284.8L754.9 284.8L757.9 284.9L761.0 284.9L764.0 284.9L767.1 284.9L770.1 284.9L773.2 284.9L776.2 284.9L779.3 284.9L782.3 284.9L785.4 284.9L788.4 284.9L791.5 284.9L794.5 284.9L797.6 284.9L800.6 284.9L803.7 285.0L806.7 285.0L809.8 285.0L812.8 285.0L815.9 285.0L818.9 285.0L822.0 285.0"/>
+<text class="t12" x="830" y="285.0">n = 12</text>
+<text class="ink" x="822" y="395.7" text-anchor="end">geometric bounds, dashed (root is smaller)</text>
+</svg>

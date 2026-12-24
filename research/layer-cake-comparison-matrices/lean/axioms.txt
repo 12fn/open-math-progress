@@ -1,0 +1,8 @@
+'LayerCake.T_eq_tanh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerCake.isPerron_of_eqn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerCake.existsUnique_perron' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerCake.perron_eqn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerCake.hypothesis6_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerCake.hypothesis6_mono_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerCake.hypothesis6_mono_n' depends on axioms: [propext, Classical.choice, Quot.sound]
+'LayerCake.perron_largest' depends on axioms: [propext, Classical.choice, Quot.sound]
