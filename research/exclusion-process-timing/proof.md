@@ -244,7 +244,7 @@ solved in exact fractions in `cert_small.py`. A direct matrix-exponential run at
 
 ## 8. Additions by the referee: entry and exit in every line
 
-*Status: written by the referee, checked by one other AI session. Not in Lean, prior work not searched.*
+*Status: written by the referee, checked by one other AI session. Not in Lean. A search found no earlier statement.*
 
 **Theorem 8.** Append bonds $`4..L`$ of rate $`10^6`$ to Example 4a. Then for every $`L\ge3`$, varying only bonds 0 and 3 gives $`J_{\mathrm{per}}-J_{\mathrm{av}}\gt1.0\cdot10^{-4}`$. (For $`L=3`$ these bonds are the entry and the exit.)
 
@@ -257,7 +257,7 @@ solved in exact fractions in `cert_small.py`. A direct matrix-exponential run at
 
 ## 9. Additions by the referee: reversing the schedule
 
-*Status: written by the referee, checked by one other AI session. Not in Lean, prior work not searched.* For constant rates the matching symmetry of lines with blocking is, as far as the referee remembers, classical (Yamazaki and Sakasegawa; Muth, 1970s). We have not looked these papers up. The session that checked this section wrote out the consequences in more detail, and it narrowed the second one.
+*Status: written by the referee, checked by one other AI session. Not in Lean.* The idea is known. For lines with blocking whose service laws do not change in time, Muth (1979) reversed the order of the stations and of the items; see [PRIOR_WORK.md](PRIOR_WORK.md). We did not find the statement for rates that vary in time, and two papers that might contain it were not readable for us. The session that checked this section wrote out the consequences in more detail, and it narrowed the second one.
 
 **Theorem 9.** For every $`L`$ and all jointly $`T`$-periodic rates, the protocols $`a_k(t)`$ and $`a_k(-t)`$ have the same $`J_{\mathrm{per}}`$.
 

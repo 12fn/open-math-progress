@@ -87,9 +87,9 @@ $`J_{\mathrm{per}}`$ is the long-run current with periodic rates, $`J_{\mathrm{a
 
 **8. Small smooth rhythms.** With rates $`1+\varepsilon\cos50t`$, $`20`$, $`1-\varepsilon\cos50t`$, $`2`$ the current rises by $`1.0507\cdot10^{-4}\,\varepsilon^2+O(\varepsilon^3)`$, about $`0.019\,\varepsilon^2`$ per cent. That there is no term of first order in $`\varepsilon`$ is known: Katz, Kriecherbauer, Grüne and Margaliot proved it for periodic master equations ([arXiv 2307.03568](https://arxiv.org/abs/2307.03568), Corollary 11). Zhou has positive second-order gains in the modified averaged model.
 
-**Additions by the referee.** *Status: written by the referee, checked by one other AI session. Not in Lean, prior work not searched.*
+**Additions by the referee.** *Status: written by the referee, checked by one other AI session. Not in Lean.*
 
-* Running the schedule backwards in time does not change the current, for any length. So for fast rhythms only even powers of $`T`$ occur.
+* Running the schedule backwards in time does not change the current, for any length. This rests on a known idea, the reversibility of production lines (Muth 1979 and later papers), and we do not claim it as new. So for fast rhythms only even powers of $`T`$ occur.
 * With rate $`10^6`$ on every added bond, the example of result 5 also gives a gain for every length: there the entry and the third hop vary.
 
 ## Why it works
