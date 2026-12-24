@@ -90,7 +90,7 @@ The case n = 3 is the main point: |a₃a₅ − a₄²| ≤ 1. The source has 1.
 2. It is enough to prove this inequality if z/f has a zero on the circle. This gives a formula for a₂, and the inequality becomes one for a single complex number n: |3 + r² − 4rn| ≤ 6(1 − |n|²), again with some room.
 3. For r ≤ 0.95 the lemma of Schwarz and Pick is enough. For r ≥ 0.95 the number (1 − n)/(1 − r) is a mean over an explicit curve, and it is enough to look at the points of this curve. Both cases end with an inequality for monotone functions of one real variable. Each is checked with a table of about ten rows.
 
-**What stays open.** For n ≥ 4 and a₂ ≠ 0 we have no proof of |H₂(n)| ≤ 1 and no counterexample. It would follow if the matrix with the entries c_{i−j} were positive semidefinite for every size. This hypothesis is supported by computation only.
+**What stays open.** For n ≥ 4 and a₂ ≠ 0 we have no proof of |H₂(n)| ≤ 1 and no counterexample. It would follow if the matrix with the entries c_{i−j} were positive semidefinite for every size. But this is not true: there is a function in U for which the matrix of size 43 is not positive semidefinite (see the [second part](whole-class-n3.md)). For this function we computed |H₂(n)| < 0.95 for 1 ≤ n ≤ 42. So the bound 1 is not broken, but another idea is needed.
 
 # Prior work, checking, use of AI
 
@@ -129,6 +129,8 @@ sh check.sh        # both parts, less than a minute, needs Python 3.9
 ```
 
 [check.py](check.py) belongs to Part 1. It tests the bounds, the formulas (2) and (3), the cases of equality and all examples, on random members of U and random measures. It uses exact fractions, and floating point numbers for larger n and for the search of Remark 2 ([check.out](check.out)). These are tests, not a proof. The Lean proof has its own check, see [lean/README.md](lean/README.md).
+
+[check_43.py](check_43.py) proves in integer arithmetic that the matrix of size 43 in the example of 24 December is not positive semidefinite ([check_43.out](check_43.out)). This example was added after the referee's report.
 
 [check_n3.py](check_n3.py) belongs to Part 2. It checks both tables with exact error bounds, and the formulas with exact fractions. It also tests the statements for 40,000 random functions in floating point, and it makes sure that eight planted errors are caught ([check_n3.out](check_n3.out)).
 

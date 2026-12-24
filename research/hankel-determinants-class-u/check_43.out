@@ -1,0 +1,4 @@
+w = 1.904243542610569 +0.159540383896747 i, radius < 2^-325
+size 43 quotient v*Tv/v*v <= -0.0019368911374190035  error radius 2.4703040448499736e-81
+max |c_n|, n>=1: 0.9495241755742715
+CERTIFIED: the matrix of size 43 is not positive semidefinite
