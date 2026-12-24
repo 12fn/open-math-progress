@@ -4,13 +4,13 @@
 
 0 < x/z − 1 < π²/(12κ²), where κ = n + 1/2,
 
-and their Conjecture 7 has the same upper bound for another quantity. **Both upper bounds are false as printed.** For two nodes this is a computation by hand: 0.1547 against 0.1316. **For Conjecture 3 the bound fails for every even n, and we prove this.** In our computations both bounds fail for every n that we tested (n = 2 to 200, and 400).
+and their Conjecture 7 has the same upper bound for another quantity. **Both upper bounds are false as printed.** For two nodes this is a computation by hand: 0.1547 against 0.1316. **For Conjecture 3 the bound fails for every even n, and we prove this.** The disproof with two nodes, and the failure of Conjecture 3 for all large even n, were published before by [Cinna Davis](https://itsdavis.com/solved-conjectures/results/lopez-pouso-segura-quadrature/) (21 November 2026). In our computations both bounds fail for every n that we tested (n = 2 to 200, and 400).
 
 The failure is small. The constant π²/12 is right as a limit for large n. It is not refuted here. But the limit is approached from above, so it cannot serve as an upper bound with κ².
 
 ![The value of x/z − 1 at the smallest positive node, times (n + 1/2)², for n = 2 to 14. All points lie above the dashed line at 0.8225, which should be an upper bound. The first value is 0.9669, and the values fall towards the line.](picture.svg)
 
-> **Status (24 December 2026):** the cases n = 2 and n = 3 are done by hand, n = 2 also in [Lean 4](lean/README.md). The failure of Conjecture 3 for every even n is proved by hand ([PROOF.md](PROOF.md)). Odd n > 3, and Conjecture 7 for n > 3, are computed only. No human expert has checked it. We found no earlier answer in the places searched. **We read the arXiv version of the paper, not the journal version**, see [prior work](#prior-work).
+> **Status (24 December 2026):** the cases n = 2 and n = 3 are done by hand, n = 2 also in [Lean 4](lean/README.md). The failure of Conjecture 3 for every even n is proved by hand ([PROOF.md](PROOF.md)). Odd n > 3, and Conjecture 7 for n > 3, are computed only. No human expert has checked it. **The disproof is not ours:** Cinna Davis published it on 21 November 2026. What this page adds is every even n instead of all large even n, the case n = 3 and the numbers. **We read the arXiv version of the paper, not the journal version**, see [prior work](#prior-work).
 
 ## An example with two nodes
 
@@ -64,14 +64,17 @@ The authors write on page 8 that their conjectures "have been numerically valida
 
 ## Prior work
 
+- **The earlier disproof:** Cinna Davis (with OpenAI Codex), [*López Pouso-Segura's node and partial-moment conjectures*](https://itsdavis.com/solved-conjectures/results/lopez-pouso-segura-quadrature/proof/), dated 21 November 2026. It refutes both upper bounds with the same two-node rule, checks that part in Lean, and proves the expansion x/z = 1 + π²/(12κ²) + π⁴/(120κ⁴) + O(κ⁻⁶) at the smallest positive node for even n. So Conjecture 3 fails for every sufficiently large even n. We found this page only after ours was finished. The two were made independently. Our Section 4 has the same next term as a formal computation; the proof is there.
 - **The source:** Ó. López Pouso, J. Segura, *Uniform relations between the Gauss-Legendre nodes and weights*, [arXiv 2305.19128v3](https://arxiv.org/abs/2305.19128v3), 22 January 2025. We quote Conjectures 3 and 7 from this last arXiv version.
-- **The journal version:** J. Inequal. Appl. 2025, Paper No. 40, [doi 10.1186/s13660-025-03283-w](https://doi.org/10.1186/s13660-025-03283-w). **We could not read it.** The two conjectures may be worded differently there. This must be compared.
+- **The journal version:** J. Inequal. Appl. 2025, Paper No. 40, [doi 10.1186/s13660-025-03283-w](https://doi.org/10.1186/s13660-025-03283-w). **We could not read it.** Cinna Davis quotes both conjectures from the published text, with the same formulas.
 - **A related result:** Xuhao Yang, *Gauss-Legendre Circle Deficits and Divided Differences for Gauss-Gegenbauer Quadrature*, [doi 10.5281/zenodo.25030079](https://doi.org/10.5281/zenodo.25030079), December 2026. By its abstract, Conjecture 1 of the same paper (the circle theorem) follows from weight estimates of Förster and Petras of 1990. The abstract does not mention Conjectures 3 and 7. We read only the abstract.
 
-**The search (24 December 2026).** We found no earlier answer to Conjectures 3 and 7 in the places searched:
+**The search (24 December 2026).** The first round found no earlier answer:
 - DataCite, titles or descriptions with "Pouso" and "Segura": five records. Two are versions of the text by Xuhao Yang, three have nothing to do with the subject;
 - DataCite, titles with Gauss-Legendre and nodes or weights, 2025 and 2026;
 - the zbMATH entry of the journal version, one web search, and public lists of results by other AI-assisted projects.
+
+A second round on the same day, in one more public list, found the page of Cinna Davis.
 
 **Not read, and it could matter:** the journal version, the full text of Xuhao Yang, and the papers that cite the source. arXiv, Crossref and GitHub were not searched. The tools in the proof are classical, so an expert may know the expansion of Section 4.
 
