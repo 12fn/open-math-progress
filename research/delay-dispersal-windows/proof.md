@@ -1,6 +1,6 @@
 # Proofs
 
-> **AI-generated, read by one AI referee, no human review.** The referee (Claude) followed every step on an earlier draft and found no error, and asked for fifteen small corrections. They are applied here. Some passages have been written out in more detail since; no human and no second referee has read the new wording.
+> **AI-generated, read by two AI referees, no human review.** The first referee (Claude) followed every step on an earlier draft, the second (Claude) on the expanded text. Neither found a false statement. Their corrections are applied here.
 
 Contents: [0 Setting](#0-setting) · [1 Two patches](#1-two-patches-at-most-three-crossings) · [2 The condition on mortality](#2-the-condition-on-mortality) · [3 Equal mortality, one common pool](#3-equal-mortality-one-common-pool) · [4 Many patches](#4-many-patches-equal-mortality) · [5 General survival curves](#5-general-survival-curves) · [6 Notes on three printed formulas](#6-notes-on-three-printed-formulas)
 
@@ -66,7 +66,7 @@ Let $`J=\{t\ge\max(T_1,0):qg_1(t)<1\}`$. Since $`g_1`$ decreases there, $`J`$ is
 f(t)=e^{mt}\,(g_2-H(g_1))=1+c_2t-e^{mt}H(g_1(t)).
 ```
 
-By (0.2), $`f`$ has the sign of $`\lambda-1`$.
+By (0.2), $`f`$ has the sign of $`\lambda-1`$. The zeros agree with multiplicity. Indeed, let $`\lambda_2`$ be the smaller eigenvalue. Both eigenvalues are smooth in $`t`$, because they are distinct. By Section 0, $`(1-\lambda)(1-\lambda_2)`$ equals $`-(g_2-H(g_1))`$ times the positive bracket $`q+(1-2q)g_1`$, and $`\lambda_2<qg_1<1`$ on $`J`$.
 
 ### Lemma 1
 
@@ -164,7 +164,7 @@ with a positive last factor, and elsewhere $`f''<0`$. So the zeros of $`f''`$ ar
 
 ### Proof of Theorem 1
 
-As $`t\to\infty`$, $`H\to1/q`$, so $`f\to-\infty`$. By Lemma 1 and Rolle's theorem, $`f`$ has at most 4 zeros with multiplicity on any closed half line in $`J`$ (or on the closure of $`J`$, where $`f`$ is still smooth; if the endpoint is a zero of order at least 2, then at most 2 zeros lie in the interior, and this is all that is used below).
+As $`t\to\infty`$, $`H\to1/q`$, so $`f\to-\infty`$. By Lemma 1 and Rolle's theorem, $`f`$ has at most 4 zeros with multiplicity on any closed half line in the closure of $`J`$ (where $`f`$ is still smooth), if the endpoint is not a zero or a simple one. If the endpoint is a zero of order at least 2, then at most 2 zeros lie in the interior.
 
 *Case A: $`T_1>0`$.* Then $`c_i>m_i`$ for both $`i`$, so $`c_1+c_2>m_1+m_2`$. On $`(0,T_1]`$ both $`g_i>1`$. The column sums of $`SG`$ are the $`g_i`$, and $`\lambda`$ is at least the smallest column sum, so $`\lambda>1`$ there. Choose a time $`t_0`$:
 
@@ -292,7 +292,7 @@ So $`(\ln R)''`$ changes sign at most once, from $`+`$ to $`-`$. Hence $`r'`$ fi
 
 ## 3. Equal mortality, one common pool
 
-**Pool dispersal.** Let $`\pi_i>0`$, $`\sum\pi_i=1`$, and
+**Pool dispersal.** Let $`\pi_i>0`$, $`\sum\pi_i=1`$, $`d>0`$, and
 
 ```math
 S=(1-d)\,I+d\,\pi\mathbf 1^{T}.
@@ -460,7 +460,7 @@ Take $`S=I-\varepsilon^2L`$, $`c=\mathbf 1+\varepsilon v`$ and $`t=\varepsilon x
 
 Hence at any finite set of points with $`h\ne\frac12`$, $`\lambda-1`$ has the sign of $`h-\frac12`$ for small $`\varepsilon`$.
 
-*The level may be changed.* Replacing $`V`$ by $`sV`$ and leaving $`L`$ turns $`h(x)`$ into $`s^2h(sx)`$. So the level $`\frac12`$ may be replaced by any level $`H>0`$. The number of windows is the number of times $`h`$ rises above the level.
+*The level may be changed.* Replacing $`V`$ by $`sV`$ and leaving $`L`$ turns $`h(x)`$ into $`s^2h(sx)`$. So the level $`\frac12`$ may be replaced by any level $`H>0`$: for finitely many points with $`h\ne H`$ there are parameters for which $`\lambda-1`$ has the signs of $`h-H`$.
 
 *Value at 0.* If $`\sum v_i=0`$, second-order perturbation of the simple eigenvalue 0 of $`-L`$ gives $`h(0+)=a(L,v):=v^TL^+v/n`$, where $`L^+`$ is the pseudo-inverse.
 
@@ -516,7 +516,7 @@ So put $`z_{n-1}=D`$ (that is $`y=1`$), where $`h\to\gamma(1)<a`$ as $`D\to0`$. 
 
 ### Step 3: lower bound
 
-Take P(n) with $`\zeta<\vartheta_n/2`$. Choose a level $`H`$ between $`\frac12-\vartheta_n`$ and $`\frac12-\zeta`$, also below $`a`$. Rescale so that $`H`$ becomes $`\frac12`$. Put $`c=\mathbf 1+\varepsilon(v+\varrho\mathbf 1)`$ and $`S=I-\varepsilon^2L`$. For small $`\varrho>0`$ the strict signs at the points $`y_i,z_i`$ persist, and mean $`c>1`$. For small $`\varepsilon`$ they pass to $`\lambda-1`$ at the times $`\varepsilon y_i,\varepsilon z_i`$. Then mix $`S`$ with a tiny multiple of $`J/n`$, so that all entries are positive.
+Take P(n) with $`\zeta<\vartheta_n/2`$ and $`\zeta<\frac12`$. Choose a level $`H>0`$ between $`\frac12-\vartheta_n`$ and $`\frac12-\zeta`$, also below $`a`$. Rescale so that $`H`$ becomes $`\frac12`$. Put $`c=\mathbf 1+\varepsilon(v+\varrho\mathbf 1)`$ and $`S=I-\varepsilon^2L`$. For small $`\varrho>0`$ the strict signs at the points $`y_i,z_i`$ persist, and mean $`c>1`$. For small $`\varepsilon`$ they pass to $`\lambda-1`$ at the times $`\varepsilon y_i,\varepsilon z_i`$. Then mix $`S`$ with a tiny multiple of $`J/n`$, so that all entries are positive.
 
 Now $`\lambda>1`$ just after 0 and $`\lambda\to0`$ at infinity. The $`n-1`$ times $`\varepsilon y_i`$ with $`\lambda>1`$ are separated by the $`n-2`$ times $`\varepsilon z_i`$ with $`\lambda<1`$. So there are at least $`n-1`$ windows. $`\square`$
 
@@ -528,7 +528,11 @@ Crossings are zeros of
 \det\big(e^tI-S(I+tC)\big)=\sum_{j=0}^ne^{jt}P_j(t),\qquad\deg P_j\le n-j,\quad P_n=1 .
 ```
 
-By the classical count for such functions (Pólya and Szegő, Part V, Problem 75) there are at most
+Such a function, if it is not identically 0, has at most $`N-1`$ real zeros with multiplicity, where $`N`$ is the sum of $`\deg P_j+1`$ over the $`P_j\ne0`$. This is classical.
+
+*Proof by induction on $`N`$.* For $`N=1`$ the function is a constant $`\ne0`$ times $`e^{jt}`$ and has no zero. For $`N>1`$ multiply by $`e^{-kt}`$ for some $`k`$ with $`P_k\ne0`$. This changes no zero. Then differentiate. The polynomial $`P_k`$ becomes $`P_k'`$, and every other $`P_j`$ becomes $`P_j'+(j-k)P_j`$, which has the same degree. So $`N`$ drops by exactly 1, and the derivative has at most $`N-2`$ zeros. By Rolle's theorem the function has at most $`N-1`$.
+
+Hence there are at most
 
 ```math
 \sum_{j=0}^n(n-j+1)-1=\frac{(n+1)(n+2)}2-1

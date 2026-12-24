@@ -1,6 +1,6 @@
 # Can a longer delay before reproduction end a population, and then save it again?
 
-> **Checking status (23 December 2026): AI-generated, read by one AI referee, no human review.** The proofs were written by an AI agent (Claude). A fresh AI referee (Claude) followed every step on an earlier draft and found no false claim. The referee asked for fifteen small corrections. They are applied, and the new wording has not been read again. **Writer and referee are the same model family, so this is not a vendor-independent check.** It has not been re-checked on our other machine yet. Nothing here is in Lean.
+> **Checking status (24 December 2026): AI-generated, read by two AI referees, no human review.** The proofs were written by an AI agent (Claude). A fresh AI referee (Claude) followed every step on an earlier draft and found no false claim. A second fresh AI session (Claude, on our other machine) read the expanded text line by line, tested the programs with planted errors and also found no false claim. The corrections of both are applied; the few sentences and program lines changed after the second reading have not been read again. **Writer and referees are the same model family, so this is not a vendor-independent check.** Nothing here is in Lean.
 
 **Sebastian Schreiber asked whether a growing delay turns survival into extinction exactly once. With two patches the conjectured single switch holds when mortality is the same in both, and it does not extend to all unequal mortalities: there can be two separate ranges of delays that allow survival, but never three.**
 
@@ -38,7 +38,11 @@ Here $`m`$ is mortality, $`c`$ the food income (both per unit of time, one numbe
 | 2, equal mortality, dispersal not symmetric | $`m=1`$, $`c=(1.119115,0.94075)`$, pool share 0.014836, weights $`(\frac13,\frac23)`$ | as with 3 patches | as with 3 patches |
 | 4, equal mortality, **three ranges** | parameters in [certify.py](checks/certify.py) | 0 to 0.0000759, 0.000237 to 0.00492, 0.0745 to 0.0812 | $`7.1\cdot10^{-10}`$, $`-6.9\cdot10^{-10}`$, $`1.6\cdot10^{-7}`$, $`-6.2\cdot10^{-5}`$, $`1.0\cdot10^{-6}`$ |
 
-("Pool share" is explained [below](#exact-statements).) In the first example the population doubles or halves within a few releases. With a delay of 0.05 it grows by 68 percent per release, with 2 it shrinks by 18 percent, with 50 it more than doubles, and with 2000 it is gone at once.
+("Pool share" is explained [below](#exact-statements).)
+
+**Are these all the ranges?** In the two-patch rows with the paper's $`S`$ there are no more, by Theorem 1. In the rows with a common pool $`c`$ takes only two values, so $`\lambda`$ is also the eigenvalue of a system of two patches. The zero count of Theorem 5 then allows at most four crossings. Their number is odd, so there are at most three, hence two ranges. In the row with four patches we only know that a scan of 3000 delays, made by the second referee, shows no further change of sign.
+
+In the first example the population doubles or halves within a few releases. With a delay of 0.05 it grows by 68 percent per release, with 2 it shrinks by 18 percent, with 50 it more than doubles, and with 2000 it is gone at once.
 
 **How big is the effect? Clear only when the mortalities differ a lot.** It shrinks quickly as they approach each other. At the four delays just named, $`\lvert\ln\lambda\rvert`$ is at least 0.19 for mortality ratio 1000. It is about 0.04 at ratio 10 (the example of [simulate.py](checks/simulate.py)), 0.006 and 0.0016 at ratio 5, and minute at ratio 2 and below. In the examples with equal mortality it is minute as well: 0.00024 for ten patches and $`4\cdot10^{-7}`$ for three. Nobody would see that in a real population. There the point is one of principle: equal mortality alone does not force a single switch.
 
@@ -52,7 +56,7 @@ Let $`g_1,g_2`$ be the factors by which one adult and its young would grow in pa
 y\,g_1+(1-y)\,g_2=\lambda .
 ```
 
-This is the growth factor of the whole population. The paper says the same after (20): the dominant eigenvalue "determines whether small consumer populations grow". Formula (19) prints $`y\ln g_1+(1-y)\ln g_2`$, an average of logarithms. It is smaller than $`\ln\lambda`$ whenever $`g_1\ne g_2`$. For the first example:
+This is the growth factor of the whole population. The paper says the same after (20): the dominant eigenvalue "determines whether small consumer populations grow". Formula (19) prints $`y\ln g_1+(1-y)\ln g_2`$, an average of logarithms. It is smaller than $`\ln\lambda`$ whenever $`g_1\ne g_2`$. We always take $`y`$ from the dominant eigenvector of (20), as the text after (20) says. The printed formula (18) for $`y`$ has $`d`$ and $`1-d`$ interchanged ([notes](proof.md#6-notes-on-three-printed-formulas)) and would give other numbers. For the first example:
 
 | Delay | $`\ln\lambda`$ (used here) | Formula (19) as printed |
 |---|---|---|
@@ -70,7 +74,7 @@ So a reader who computes (19) finds no second range here. The same is true for t
 | 0.12 | 0.0151 | 0.0053 |
 | 6 | −3.81 | −5.46 |
 
-These signs are certified by interval arithmetic in [check_formula19.py](checks/check_formula19.py). We prove no theorem about (19).
+These signs are certified by interval arithmetic in [check_formula19.py](checks/check_formula19.py). With $`y`$ from (18) exactly as printed, the third value is negative, so this example has no second range either. We prove no theorem about (19).
 
 ## Exact statements
 
@@ -109,8 +113,8 @@ With equal weights, $`S=(1-d)I+dJ/n`$, the second condition is $`d/(1-d)\ge9(n-2
 
 | Statement | Basis |
 |---|---|
-| Theorems 1 to 5, Propositions 1 to 3 | Proved by hand in [proof.md](proof.md), read by one AI referee. The identities are also checked symbolically ([check_algebra.py](checks/check_algebra.py)). |
-| The signs of $`\lambda-1`$ in the nine examples | Exact arithmetic: [certify.py](checks/certify.py) and [certify2.py](checks/certify2.py), two methods without common code. The referee certified the nine examples as well, with a third program that is not published here. |
+| Theorems 1 to 5, Propositions 1 to 3 | Proved by hand in [proof.md](proof.md), read by two AI referees. The identities are also checked symbolically ([check_algebra.py](checks/check_algebra.py)). |
+| The signs of $`\lambda-1`$ in the nine examples | Exact arithmetic: [certify.py](checks/certify.py) and [certify2.py](checks/certify2.py), two methods without common code. Both referees certified the nine examples as well, with their own programs that are not published here. |
 | The rounded ranges and sizes in the table | High-precision floating point ([check_sizes.py](checks/check_sizes.py)) |
 | Random tests of Theorems 1, 2, 4 and Proposition 1; the construction of Theorem 5 for $`n=3,4,5`$; the simulation of the full model | Floating point. No proof uses them. |
 | At most $`n-1`$ windows, in particular two for $`n=3`$ | **Not proved.** Numerical evidence for $`n=3`$ only, see [CONJECTURES.md](CONJECTURES.md). |
@@ -135,8 +139,8 @@ With a delay of 50 an adult in patch 2 has collected 5 young, and about 60 perce
 
 * **The model and the conjecture** are from Sebastian J. Schreiber, *Coexistence and extinction in flow-kick systems: An invasion growth rate approach*, [Journal of Mathematical Biology 91 (2025), article 50](https://doi.org/10.1007/s00285-025-02283-0), [arXiv:2507.02157](https://arxiv.org/abs/2507.02157), Section 5.3. The paper presents a general theory; this question is one example in it. The author marked the statement as a conjecture, and the paper's Discussion names a closely related question as open.
 * **The model without patches** goes back to [Pachepsky, Nisbet and Murdoch 2008](https://doi.org/10.1890/07-0641.1).
-* **Known tools:** that growth decreases with $`d`$ is the reduction principle ([Kirkland, Li and Schreiber 2006](https://doi.org/10.1137/050628933); [Altenberg 2012](https://doi.org/10.1073/pnas.1113833109)). The count of zeros in the upper bound of Theorem 5 is classical (Pólya and Szegő). So are the perturbation of a simple eigenvalue and the kind of moment bound used for Theorem 4.
-* **Who did what here.** An AI agent (Claude) wrote the proofs. One fresh AI referee (Claude) read them. A separate AI audit looked for prior work. An AI session built this page, wrote certify2.py, check_sizes.py and check_formula19.py, and extended the other programs. No human has read any of it.
+* **Known tools:** that growth decreases with $`d`$ is the reduction principle ([Kirkland, Li and Schreiber 2006](https://doi.org/10.1137/050628933); [Altenberg 2012](https://doi.org/10.1073/pnas.1113833109)). The count of zeros in the upper bound of Theorem 5 is classical. So are the perturbation of a simple eigenvalue and the kind of moment bound used for Theorem 4.
+* **Who did what here.** An AI agent (Claude) wrote the proofs. Two fresh AI referees (Claude) read them. A separate AI audit looked for prior work. An AI session built this page, wrote certify2.py, check_sizes.py and check_formula19.py, and extended the other programs. No human has read any of it.
 
 **We have not found an earlier answer to the question.** The search was limited. Details are in [PRIOR_WORK.md](PRIOR_WORK.md).
 

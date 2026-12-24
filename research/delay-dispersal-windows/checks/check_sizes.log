@@ -28,4 +28,4 @@
 x  two patches, m=(10,1), c=6.9216 in both, d=0.64707 (the example of simulate.py)
      lambda = 1 at t = 0.17606, 0.54278, 1.156
      extremes of ln(lambda) : 0.0373, -0.0373, 0.0393 | at the listed delays : 0.0373, -0.0373, 0.0393, -0.519
-ALL SIZES AGREE WITH README.md
+ALL SIZES AGREE WITH THE LIST BEHIND README.md

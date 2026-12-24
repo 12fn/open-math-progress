@@ -1,5 +1,6 @@
 # How large is the effect?  For every example: the ranges of delays with lambda > 1 and the extreme values of ln(lambda) in them,
-# with 50-digit arithmetic (mpmath), compared with the numbers printed in README.md.  Not rigorous; the signs are certified elsewhere.
+# with 50-digit arithmetic (mpmath), compared within 0.5 percent with the list below,
+# from which the table in README.md is rounded.  This program does not open README.md.  Not rigorous; the signs are certified elsewhere.
 # usage: python3 check_sizes.py
 import sys
 if not __debug__: sys.exit('refusing to run under -O')
@@ -57,8 +58,8 @@ for name, S, m, c, ts, want, pi in EXAMPLES + [extra]:
     x = [extreme(r, a, b, (-1) ** k) for k, (a, b) in enumerate(zip(L, L[1:]))]
     ee, xx = README[name[0]]
     for got, say in list(zip(e, ee)) + list(zip(x, xx)):
-        assert abs(got / mp.mpf(say) - 1) < mp.mpf('0.005'), (name, mp.nstr(got, 8), 'README says', say)
+        assert abs(got / mp.mpf(say) - 1) < mp.mpf('0.005'), (name, mp.nstr(got, 8), 'the list says', say)
     assert len(e) == len(ee) and len(x) == len(xx)
     print(name); print('     lambda = 1 at t =', ', '.join(mp.nstr(v, 5) for v in e))
     print('     extremes of ln(lambda) :', ', '.join(mp.nstr(v, 3) for v in x), '| at the listed delays :', ', '.join(mp.nstr(v, 3) for v in at))
-print('ALL SIZES AGREE WITH README.md')
+print('ALL SIZES AGREE WITH THE LIST BEHIND README.md')

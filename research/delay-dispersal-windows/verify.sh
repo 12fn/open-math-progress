@@ -44,9 +44,9 @@ ok "$PY" checks/certify.py
 has "ALL CERTIFIED"
 ok "$PY" checks/certify2.py
 has "ALL NINE EXAMPLES CERTIFIED"
-step "sizes and critical delays printed in README.md"
+step "sizes and critical delays, against the list behind the table in README.md"
 ok "$PY" checks/check_sizes.py
-has "ALL SIZES AGREE WITH README.md"
+has "ALL SIZES AGREE WITH THE LIST BEHIND README.md"
 step "the eigenvalue against formula (19) as printed"
 ok "$PY" checks/check_formula19.py
 has "ALL OK"
@@ -72,6 +72,11 @@ rejects "^REJECTED" "$PY" checks/check_hierarchy.py --altered edge
 sed 's/t=t\*(-x)\/k/t=t*(-x)\/(k+1)/' checks/certify.py > "$T/certify.py"
 if cmp -s checks/certify.py "$T/certify.py"; then fail "the wrong series was not planted"; fi
 rejects "^REJECTED: self-test" "$PY" "$T/certify.py"
+plant2() { sed "$1" checks/certify2.py > "$T/certify2.py"
+  if cmp -s checks/certify2.py "$T/certify2.py"; then fail "the error was not planted in certify2.py: $1"; fi
+  rejects "^REJECTED: self-test" "$PY" "$T/certify2.py"; }
+plant2 's/lo = min(sum(S/lo = max(sum(S/'
+plant2 's/return ONE \* ONE \/\/ hi, -(-ONE \* ONE \/\/ lo)/a, b = ONE * ONE \/\/ hi, -(-ONE * ONE \/\/ lo); return a + a \/\/ 10**12, b + b \/\/ 10**12/'
 for f in checks/*.py; do rejects "refusing to run under -O" "$PY" -O "$f" >/dev/null; done
 echo "python -O is refused by every program"
 for f in checks/*.py; do

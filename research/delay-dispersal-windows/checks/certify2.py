@@ -40,6 +40,24 @@ def solve(M, b):
     for k in reversed(range(n)): x[k] = (M[k][n] - sum(M[k][j] * x[j] for j in range(k + 1, n))) / M[k][k]
     return x
 
+def bracket(S, glo, ghi, u):
+    """the two bounds for the largest eigenvalue of S diag(g), glo <= g <= ghi, from a positive vector u"""
+    n = len(u)
+    lo = min(sum(S[i][j] * glo[j] * u[j] for j in range(n)) / u[i] for i in range(n))
+    hi = max(sum(S[i][j] * ghi[j] * u[j] for j in range(n)) / u[i] for i in range(n))
+    return lo, hi
+
+def self_test():
+    """exp(-1) against its decimals, exp(-x) against exp(-1) for whole x, and the bounds for a known eigenvalue and a poor vector"""
+    e1 = F(36787944117144232159552377016146086744581113103176, 10 ** 50)
+    lo, hi = exp_minus(F(1))
+    if not (F(lo, ONE) < e1 + F(1, 10 ** 50) and e1 < F(hi, ONE) and hi - lo < ONE >> 300): reject('self-test: exp(-1)')
+    for x in (F(1, 7), F(3, 8), F(5, 2), F(20)):                # exp(-x)^k = exp(-1)^(k x)
+        k = x.denominator; a, b = exp_minus(x)
+        if F(b, ONE) ** k < F(lo, ONE) ** (k * x) or F(a, ONE) ** k > F(hi, ONE) ** (k * x) or b - a > ONE >> 300: reject('self-test: exp(-%s)' % x)
+    A = [[F(2), F(1)], [F(1), F(2)]]                            # largest eigenvalue 3; for u = (1, 2) the quotients are 4 and 5/2
+    if bracket(A, [F(1)] * 2, [F(1)] * 2, [F(1), F(2)]) != (F(5, 2), F(4)): reject('self-test: bounds for a known eigenvalue')
+
 def perron_bounds(S, m, c, t):
     """rational lo <= lambda(t) <= hi"""
     n = len(m); e = [exp_minus(a * t) for a in m]
@@ -54,9 +72,7 @@ def perron_bounds(S, m, c, t):
         big = max(z); u = [F(round(v / big * ONE), ONE) for v in z]
         if min(u) <= 0: reject('no positive test vector')
     if min(u) <= 0: reject('no positive test vector')
-    lo = min(sum(S[i][j] * glo[j] * u[j] for j in range(n)) / u[i] for i in range(n))
-    hi = max(sum(S[i][j] * ghi[j] * u[j] for j in range(n)) / u[i] for i in range(n))
-    return lo, hi
+    return bracket(S, glo, ghi, u)
 
 def island(pi, d):
     """a share 1-d stays, a share d enters a pool and settles in patch i with probability pi_i"""
@@ -90,6 +106,7 @@ EXAMPLES = [
 def main(argv):
     if argv not in ([], ['--altered', 'dispersal']):
         print('usage: python3 certify2.py [--altered dispersal]', file=sys.stderr); return 64
+    self_test()
     ex = EXAMPLES
     if argv: ex = [('4 with d=0.106', swap('0.106')) + EXAMPLES[3][2:]]
     for name, S, m, c, ts, want, pi in ex:
