@@ -1,0 +1,38 @@
+1. The examples of the page: (mean squared diagonal) / (mean squared side)
+ok      flat pentagon A, M, M, M, B: sides 6/5, diagonals 4/5, quotient 2/3 = 0.6667
+ok      square: sides 4/4, diagonals 4/2, quotient 2 = 2.0000
+ok      trapezoid with a = 2: sides 24/4, diagonals 20/2, quotient 5/3 = 1.6667
+ok      trapezoid with a = 10: sides 568/4, diagonals 244/2, quotient 61/71 = 0.8592
+ok      trapezoid with a = 100: sides 59608/4, diagonals 20404/2, quotient 5101/7451 = 0.6846
+ok      affine regular hexagon: sides 16/6, diagonals 80/9, quotient 10/3 = 3.3333
+2. Numbers on a line: all cyclic sequences of n numbers from 0, 1, ..., k
+ok      n = 3, k = 6: 343 sequences go up once and down once, 336 not constant ones have equality
+ok      n = 4, k = 6: 1799 sequences go up once and down once, 72 not constant ones have equality
+ok      n = 5, k = 4: 1545 sequences go up once and down once, 40 not constant ones have equality
+ok      n = 6, k = 4: 4247 sequences go up once and down once, 48 not constant ones have equality
+ok      n = 7, k = 3: 2678 sequences go up once and down once, 28 not constant ones have equality
+ok      n = 8, k = 2: 787 sequences go up once and down once, 16 not constant ones have equality
+3. Random strictly convex polygons with integer vertices
+ok      n = 4: 200 polygons, smallest quotient 0.9083
+ok      n = 5: 200 polygons, smallest quotient 1.1037
+ok      n = 6: 200 polygons, smallest quotient 1.6371
+ok      n = 7: 200 polygons, smallest quotient 1.8465
+ok      n = 8: 200 polygons, smallest quotient 2.2216
+ok      n = 9: 200 polygons, smallest quotient 2.5778
+ok      n = 10: 200 polygons, smallest quotient 3.1311
+4. The flat polygon, and strictly convex polygons near it
+ok      the flat polygon has the quotient 2/3 for n = 4, ..., 40
+ok      n = 4: bent by 1/100, 1/1000, 1/10000: 0.675729, 0.667557, 0.666756
+ok      n = 5: bent by 1/100, 1/1000, 1/10000: 0.678129, 0.667781, 0.666778
+ok      n = 8: bent by 1/100, 1/1000, 1/10000: 0.685963, 0.668460, 0.666845
+ok      n = 12: bent by 1/100, 1/1000, 1/10000: 0.698552, 0.669385, 0.666934
+5. Four vertices: sides = diagonals + 4 (distance of the midpoints of the diagonals) squared
+ok      500 quadruples of points
+6. False statements must be recognised as false
+ok      planted error: not convex, A, B, A, B: quotient 0
+ok      ... and A, B, A, B, A, B: quotient 1/3
+ok      ... though no three of these vertices make a right turn
+ok      planted error: a constant larger by 1/1000 fails for a strictly convex octagon
+ok      planted error: the middle vertices at one third do not have equality
+ok      a crossing quadrilateral with quotient 2/3 that is not flat: two directions are not enough for equality
+ALL CHECKS PASS

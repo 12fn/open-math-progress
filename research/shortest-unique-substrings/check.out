@@ -1,0 +1,20 @@
+1. abbbc has 7 SUSs, aabaaaabb has 10; the formula agrees with the definition on 3000 random words;
+   two letters, n = 2, ..., 10: the maximum is 2 3 4 5 6 7 8 10 10
+2. counting in binary:
+   6 letters, 102 positions: 129 SUSs, that is 1.265 n; the conjecture allows 106
+   6 letters, 585 positions: 769 SUSs, that is 1.315 n; the conjecture allows 589
+   6 letters, 3084 positions: 4097 SUSs, that is 1.328 n; the conjecture allows 3088
+   12 letters, 650 positions: 897 SUSs, that is 1.380 n; the conjecture allows 660
+   12 letters, 7695 positions: 10753 SUSs, that is 1.397 n; the conjecture allows 7705
+3. three letters:
+   m = 1, 159 positions: 123 SUSs; the conjecture allows 160
+   m = 2, 3474 positions: 3304 SUSs; the conjecture allows 3475
+   m = 3, 73749 positions: 74006 SUSs; the conjecture allows 73750
+4. two letters:
+   k = 8, 0 classes, 520 positions: 512 SUSs
+   k = 9, 1 classes, 1024 positions: 1024 SUSs
+   k = 10, 3 classes, 2028 positions: 2048 SUSs
+   k = 11, 5 classes, 4052 positions: 4096 SUSs
+5. the identity of Section 7 holds at 11940 points
+6. 3 planted errors are caught
+ALL TESTS PASS

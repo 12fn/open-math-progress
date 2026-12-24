@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">The mean squared diagonal divided by the mean squared side is at least 2/3</title>
+<desc id="d">Top: five convex polygons with sides and dashed diagonals. A flat polygon A, M, M, M, B has the quotient 2/3.
+A trapezoid with the corners (-10, 0), (-1, -1), (1, -1), (10, 0) has 61/71 = 0.859. The trapezoid with (-2, 0), (-1, -1), (1, -1), (2, 0)
+has 5/3. The square has 2. The regular hexagon has 10/3. Bottom: the five quotients on a line from 0 to 3.5.
+The part below 2/3 is marked as impossible for convex polygons with four or more vertices.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.side{stroke:#257de0;stroke-width:3;fill:none;stroke-linejoin:round}
+.diag{stroke:#c2570c;stroke-width:1.5;stroke-dasharray:5 4}.pt{fill:#191919}.axis{stroke:#666;stroke-width:1.5}
+.no{fill:#666;fill-opacity:.18}.dot{fill:#191919}.lead{fill:none;stroke:#bdbdbd;stroke-width:1.5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.side{stroke:#4a9bf0}
+.diag{stroke:#ea7a2f}.pt{fill:#efefef}.axis{stroke:#a5a5a5}.no{fill:#a5a5a5;fill-opacity:.25}.dot{fill:#efefef}.lead{stroke:#4d4d4d}}
+</style>
+<rect class="bg" width="900" height="430"/>
+<text class="ink" x="40" y="32" font-size="16" font-weight="600">Mean squared diagonal divided by mean squared side</text>
+<path class="side" d="M40 56H70"/>
+<text class="ink" x="78" y="61">sides</text>
+<path class="diag" d="M140 56H170"/>
+<text class="ink" x="178" y="61">diagonals</text>
+<path class="lead" d="M110 262V276L206.7 330V346"/>
+<path class="diag" d="M40.0 150.0L110.0 150.0"/>
+<path class="diag" d="M40.0 150.0L110.0 150.0"/>
+<path class="diag" d="M110.0 150.0L180.0 150.0"/>
+<path class="diag" d="M110.0 150.0L180.0 150.0"/>
+<path class="side" d="M40.0 150.0L110.0 150.0L110.0 150.0L110.0 150.0L180.0 150.0Z"/>
+<circle class="pt" cx="40.0" cy="150.0" r="4"/>
+<circle class="pt" cx="110.0" cy="150.0" r="4"/>
+<circle class="pt" cx="110.0" cy="150.0" r="4"/>
+<circle class="pt" cx="110.0" cy="150.0" r="4"/>
+<circle class="pt" cx="180.0" cy="150.0" r="4"/>
+<text class="sub" x="110" y="228" text-anchor="middle">flat: A, M, M, M, B</text>
+<text class="ink" x="110" y="252" text-anchor="middle" font-weight="600" font-size="16">2/3</text>
+<text class="ink" x="40" y="133" text-anchor="middle">A</text>
+<text class="ink" x="110" y="133" text-anchor="middle">M three times</text>
+<text class="ink" x="180" y="133" text-anchor="middle">B</text>
+<path class="lead" d="M290 262V276L249.0 330V346"/>
+<path class="diag" d="M210.0 145.0L298.0 153.0"/>
+<path class="diag" d="M282.0 153.0L370.0 145.0"/>
+<path class="side" d="M210.0 145.0L282.0 153.0L298.0 153.0L370.0 145.0Z"/>
+<circle class="pt" cx="210.0" cy="145.0" r="4"/>
+<circle class="pt" cx="282.0" cy="153.0" r="4"/>
+<circle class="pt" cx="298.0" cy="153.0" r="4"/>
+<circle class="pt" cx="370.0" cy="145.0" r="4"/>
+<text class="sub" x="290" y="228" text-anchor="middle">nearly flat</text>
+<text class="ink" x="290" y="252" text-anchor="middle" font-weight="600" font-size="16">61/71 = 0.859</text>
+<path class="lead" d="M465 262V276L426.7 330V346"/>
+<path class="diag" d="M399.0 130.0L498.0 163.0"/>
+<path class="diag" d="M432.0 163.0L531.0 130.0"/>
+<path class="side" d="M399.0 130.0L432.0 163.0L498.0 163.0L531.0 130.0Z"/>
+<circle class="pt" cx="399.0" cy="130.0" r="4"/>
+<circle class="pt" cx="432.0" cy="163.0" r="4"/>
+<circle class="pt" cx="498.0" cy="163.0" r="4"/>
+<circle class="pt" cx="531.0" cy="130.0" r="4"/>
+<text class="sub" x="465" y="228" text-anchor="middle">trapezoid</text>
+<text class="ink" x="465" y="252" text-anchor="middle" font-weight="600" font-size="16">5/3</text>
+<path class="lead" d="M630 262V276L500.0 330V346"/>
+<path class="diag" d="M585.0 190.0L675.0 100.0"/>
+<path class="diag" d="M675.0 190.0L585.0 100.0"/>
+<path class="side" d="M585.0 190.0L675.0 190.0L675.0 100.0L585.0 100.0Z"/>
+<circle class="pt" cx="585.0" cy="190.0" r="4"/>
+<circle class="pt" cx="675.0" cy="190.0" r="4"/>
+<circle class="pt" cx="675.0" cy="100.0" r="4"/>
+<circle class="pt" cx="585.0" cy="100.0" r="4"/>
+<text class="sub" x="630" y="228" text-anchor="middle">square</text>
+<text class="ink" x="630" y="252" text-anchor="middle" font-weight="600" font-size="16">2</text>
+<path class="lead" d="M790 262V276L793.3 330V346"/>
+<path class="diag" d="M848.0 145.0L761.0 94.8"/>
+<path class="diag" d="M848.0 145.0L732.0 145.0"/>
+<path class="diag" d="M848.0 145.0L761.0 195.2"/>
+<path class="diag" d="M819.0 94.8L732.0 145.0"/>
+<path class="diag" d="M819.0 94.8L761.0 195.2"/>
+<path class="diag" d="M819.0 94.8L819.0 195.2"/>
+<path class="diag" d="M761.0 94.8L761.0 195.2"/>
+<path class="diag" d="M761.0 94.8L819.0 195.2"/>
+<path class="diag" d="M732.0 145.0L819.0 195.2"/>
+<path class="side" d="M848.0 145.0L819.0 94.8L761.0 94.8L732.0 145.0L761.0 195.2L819.0 195.2Z"/>
+<circle class="pt" cx="848.0" cy="145.0" r="4"/>
+<circle class="pt" cx="819.0" cy="94.8" r="4"/>
+<circle class="pt" cx="761.0" cy="94.8" r="4"/>
+<circle class="pt" cx="732.0" cy="145.0" r="4"/>
+<circle class="pt" cx="761.0" cy="195.2" r="4"/>
+<circle class="pt" cx="819.0" cy="195.2" r="4"/>
+<text class="sub" x="790" y="228" text-anchor="middle">regular hexagon</text>
+<text class="ink" x="790" y="252" text-anchor="middle" font-weight="600" font-size="16">10/3</text>
+<rect class="no" x="60.0" y="334" width="146.7" height="24"/>
+<path class="axis" d="M60.0 346H852.0"/>
+<path class="axis" d="M60.0 346V354"/>
+<text class="sub" x="60" y="374" text-anchor="middle">0</text>
+<path class="axis" d="M280.0 346V354"/>
+<text class="sub" x="280" y="374" text-anchor="middle">1</text>
+<path class="axis" d="M500.0 346V354"/>
+<text class="sub" x="500" y="374" text-anchor="middle">2</text>
+<path class="axis" d="M720.0 346V354"/>
+<text class="sub" x="720" y="374" text-anchor="middle">3</text>
+<circle class="dot" cx="206.7" cy="346" r="6"/>
+<circle class="dot" cx="249.0" cy="346" r="6"/>
+<circle class="dot" cx="426.7" cy="346" r="6"/>
+<circle class="dot" cx="500.0" cy="346" r="6"/>
+<circle class="dot" cx="793.3" cy="346" r="6"/>
+<text class="sub" x="60" y="402">grey: impossible for convex polygons with four or more vertices</text>
+</svg>

@@ -1,0 +1,6 @@
+'ShortestUniqueSubstrings.card_abbbc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestUniqueSubstrings.card_aabaaaabb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestUniqueSubstrings.conjecture_false_binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestUniqueSubstrings.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestUniqueSubstrings.linear_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ShortestUniqueSubstrings.factor_sixteen_fifteenths' depends on axioms: [propext, Classical.choice, Quot.sound]

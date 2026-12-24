@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 690" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Two loaded dice whose sum behaves like the sum of two fair dice</title>
+<desc id="d">Top left: a twelve-sided die that shows 1, 3, 4, 6, 7, 9, 10, 12 with probability 1/8 each and never 2, 5, 8, 11.
+Top right: a twelve-sided die with probabilities 1/18 for 1, 4, 5, 8, 9, 12 and 2/18 for 2, 3, 6, 7, 10, 11.
+Middle: the sum has the probabilities 1/144, 2/144, up to 12/144 for the sum 13, and back to 1/144, as for two fair dice.
+Bottom: for an even number of loaded dice, 10 sides and all numbers from 12 on work; for an odd number, all numbers from 12 on.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.rule{stroke:#dcdcdc}.axis{stroke:#666;stroke-width:1.5}
+.p{fill:#257de0}.q{fill:#c2570c}.s{fill:#6b7280}.no{fill:none;stroke:#b5b5b5;stroke-width:1.5}.fair{stroke:#191919;stroke-width:1.5;stroke-dasharray:5 4}
+.on{fill:#fff}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.rule{stroke:#383838}.axis{stroke:#a5a5a5}
+.p{fill:#4a9bf0}.q{fill:#ea7a2f}.s{fill:#8b93a1}.no{stroke:#5a5a5a}.fair{stroke:#efefef}.on{fill:#191919}}
+</style>
+<rect class="bg" width="900" height="690"/>
+<text class="ink" x="40" y="32" font-size="16" font-weight="600">First die: never shows 2, 5, 8, 11</text>
+<rect class="p" x="40" y="65.0" width="26" height="125.0" rx="2"/>
+<text class="sub" x="53" y="59" text-anchor="middle" font-size="12">1/8</text>
+<text class="ink" x="53" y="208" text-anchor="middle">1</text>
+<text class="sub" x="85" y="184" text-anchor="middle" font-size="12">0</text>
+<text class="ink" x="85" y="208" text-anchor="middle">2</text>
+<rect class="p" x="104" y="65.0" width="26" height="125.0" rx="2"/>
+<text class="sub" x="117" y="59" text-anchor="middle" font-size="12">1/8</text>
+<text class="ink" x="117" y="208" text-anchor="middle">3</text>
+<rect class="p" x="136" y="65.0" width="26" height="125.0" rx="2"/>
+<text class="sub" x="149" y="59" text-anchor="middle" font-size="12">1/8</text>
+<text class="ink" x="149" y="208" text-anchor="middle">4</text>
+<text class="sub" x="181" y="184" text-anchor="middle" font-size="12">0</text>
+<text class="ink" x="181" y="208" text-anchor="middle">5</text>
+<rect class="p" x="200" y="65.0" width="26" height="125.0" rx="2"/>
+<text class="sub" x="213" y="59" text-anchor="middle" font-size="12">1/8</text>
+<text class="ink" x="213" y="208" text-anchor="middle">6</text>
+<rect class="p" x="232" y="65.0" width="26" height="125.0" rx="2"/>
+<text class="sub" x="245" y="59" text-anchor="middle" font-size="12">1/8</text>
+<text class="ink" x="245" y="208" text-anchor="middle">7</text>
+<text class="sub" x="277" y="184" text-anchor="middle" font-size="12">0</text>
+<text class="ink" x="277" y="208" text-anchor="middle">8</text>
+<rect class="p" x="296" y="65.0" width="26" height="125.0" rx="2"/>
+<text class="sub" x="309" y="59" text-anchor="middle" font-size="12">1/8</text>
+<text class="ink" x="309" y="208" text-anchor="middle">9</text>
+<rect class="p" x="328" y="65.0" width="26" height="125.0" rx="2"/>
+<text class="sub" x="341" y="59" text-anchor="middle" font-size="12">1/8</text>
+<text class="ink" x="341" y="208" text-anchor="middle">10</text>
+<text class="sub" x="373" y="184" text-anchor="middle" font-size="12">0</text>
+<text class="ink" x="373" y="208" text-anchor="middle">11</text>
+<rect class="p" x="392" y="65.0" width="26" height="125.0" rx="2"/>
+<text class="sub" x="405" y="59" text-anchor="middle" font-size="12">1/8</text>
+<text class="ink" x="405" y="208" text-anchor="middle">12</text>
+<path class="axis" d="M34 190H424"/>
+<path class="fair" d="M34 106.7H424"/>
+<text class="ink" x="476" y="32" font-size="16" font-weight="600">Second die: every side is possible</text>
+<rect class="q" x="476" y="134.4" width="26" height="55.6" rx="2"/>
+<text class="sub" x="489" y="128" text-anchor="middle" font-size="12">1/18</text>
+<text class="ink" x="489" y="208" text-anchor="middle">1</text>
+<rect class="q" x="508" y="78.9" width="26" height="111.1" rx="2"/>
+<text class="sub" x="521" y="73" text-anchor="middle" font-size="12">2/18</text>
+<text class="ink" x="521" y="208" text-anchor="middle">2</text>
+<rect class="q" x="540" y="78.9" width="26" height="111.1" rx="2"/>
+<text class="sub" x="553" y="73" text-anchor="middle" font-size="12">2/18</text>
+<text class="ink" x="553" y="208" text-anchor="middle">3</text>
+<rect class="q" x="572" y="134.4" width="26" height="55.6" rx="2"/>
+<text class="sub" x="585" y="128" text-anchor="middle" font-size="12">1/18</text>
+<text class="ink" x="585" y="208" text-anchor="middle">4</text>
+<rect class="q" x="604" y="134.4" width="26" height="55.6" rx="2"/>
+<text class="sub" x="617" y="128" text-anchor="middle" font-size="12">1/18</text>
+<text class="ink" x="617" y="208" text-anchor="middle">5</text>
+<rect class="q" x="636" y="78.9" width="26" height="111.1" rx="2"/>
+<text class="sub" x="649" y="73" text-anchor="middle" font-size="12">2/18</text>
+<text class="ink" x="649" y="208" text-anchor="middle">6</text>
+<rect class="q" x="668" y="78.9" width="26" height="111.1" rx="2"/>
+<text class="sub" x="681" y="73" text-anchor="middle" font-size="12">2/18</text>
+<text class="ink" x="681" y="208" text-anchor="middle">7</text>
+<rect class="q" x="700" y="134.4" width="26" height="55.6" rx="2"/>
+<text class="sub" x="713" y="128" text-anchor="middle" font-size="12">1/18</text>
+<text class="ink" x="713" y="208" text-anchor="middle">8</text>
+<rect class="q" x="732" y="134.4" width="26" height="55.6" rx="2"/>
+<text class="sub" x="745" y="128" text-anchor="middle" font-size="12">1/18</text>
+<text class="ink" x="745" y="208" text-anchor="middle">9</text>
+<rect class="q" x="764" y="78.9" width="26" height="111.1" rx="2"/>
+<text class="sub" x="777" y="73" text-anchor="middle" font-size="12">2/18</text>
+<text class="ink" x="777" y="208" text-anchor="middle">10</text>
+<rect class="q" x="796" y="78.9" width="26" height="111.1" rx="2"/>
+<text class="sub" x="809" y="73" text-anchor="middle" font-size="12">2/18</text>
+<text class="ink" x="809" y="208" text-anchor="middle">11</text>
+<rect class="q" x="828" y="134.4" width="26" height="55.6" rx="2"/>
+<text class="sub" x="841" y="128" text-anchor="middle" font-size="12">1/18</text>
+<text class="ink" x="841" y="208" text-anchor="middle">12</text>
+<path class="axis" d="M470 190H860"/>
+<path class="fair" d="M470 106.7H860"/>
+<text class="sub" x="40" y="236">Dashed line: a fair die, 1/12 for every side.</text>
+<text class="ink" x="40" y="282" font-size="16" font-weight="600">The sum of the two dice, in 144ths: the same as for two fair dice</text>
+<rect class="s" x="48" y="435" width="28" height="11" rx="2"/>
+<text class="sub" x="62" y="429" text-anchor="middle" font-size="12">1</text>
+<text class="ink" x="62" y="464" text-anchor="middle">2</text>
+<rect class="s" x="83" y="424" width="28" height="22" rx="2"/>
+<text class="sub" x="97" y="418" text-anchor="middle" font-size="12">2</text>
+<text class="ink" x="97" y="464" text-anchor="middle">3</text>
+<rect class="s" x="118" y="413" width="28" height="33" rx="2"/>
+<text class="sub" x="132" y="407" text-anchor="middle" font-size="12">3</text>
+<text class="ink" x="132" y="464" text-anchor="middle">4</text>
+<rect class="s" x="153" y="402" width="28" height="44" rx="2"/>
+<text class="sub" x="167" y="396" text-anchor="middle" font-size="12">4</text>
+<text class="ink" x="167" y="464" text-anchor="middle">5</text>
+<rect class="s" x="188" y="391" width="28" height="55" rx="2"/>
+<text class="sub" x="202" y="385" text-anchor="middle" font-size="12">5</text>
+<text class="ink" x="202" y="464" text-anchor="middle">6</text>
+<rect class="s" x="223" y="380" width="28" height="66" rx="2"/>
+<text class="sub" x="237" y="374" text-anchor="middle" font-size="12">6</text>
+<text class="ink" x="237" y="464" text-anchor="middle">7</text>
+<rect class="s" x="258" y="369" width="28" height="77" rx="2"/>
+<text class="sub" x="272" y="363" text-anchor="middle" font-size="12">7</text>
+<text class="ink" x="272" y="464" text-anchor="middle">8</text>
+<rect class="s" x="293" y="358" width="28" height="88" rx="2"/>
+<text class="sub" x="307" y="352" text-anchor="middle" font-size="12">8</text>
+<text class="ink" x="307" y="464" text-anchor="middle">9</text>
+<rect class="s" x="328" y="347" width="28" height="99" rx="2"/>
+<text class="sub" x="342" y="341" text-anchor="middle" font-size="12">9</text>
+<text class="ink" x="342" y="464" text-anchor="middle">10</text>
+<rect class="s" x="363" y="336" width="28" height="110" rx="2"/>
+<text class="sub" x="377" y="330" text-anchor="middle" font-size="12">10</text>
+<text class="ink" x="377" y="464" text-anchor="middle">11</text>
+<rect class="s" x="398" y="325" width="28" height="121" rx="2"/>
+<text class="sub" x="412" y="319" text-anchor="middle" font-size="12">11</text>
+<text class="ink" x="412" y="464" text-anchor="middle">12</text>
+<rect class="s" x="433" y="314" width="28" height="132" rx="2"/>
+<text class="sub" x="447" y="308" text-anchor="middle" font-size="12">12</text>
+<text class="ink" x="447" y="464" text-anchor="middle">13</text>
+<rect class="s" x="468" y="325" width="28" height="121" rx="2"/>
+<text class="sub" x="482" y="319" text-anchor="middle" font-size="12">11</text>
+<text class="ink" x="482" y="464" text-anchor="middle">14</text>
+<rect class="s" x="503" y="336" width="28" height="110" rx="2"/>
+<text class="sub" x="517" y="330" text-anchor="middle" font-size="12">10</text>
+<text class="ink" x="517" y="464" text-anchor="middle">15</text>
+<rect class="s" x="538" y="347" width="28" height="99" rx="2"/>
+<text class="sub" x="552" y="341" text-anchor="middle" font-size="12">9</text>
+<text class="ink" x="552" y="464" text-anchor="middle">16</text>
+<rect class="s" x="573" y="358" width="28" height="88" rx="2"/>
+<text class="sub" x="587" y="352" text-anchor="middle" font-size="12">8</text>
+<text class="ink" x="587" y="464" text-anchor="middle">17</text>
+<rect class="s" x="608" y="369" width="28" height="77" rx="2"/>
+<text class="sub" x="622" y="363" text-anchor="middle" font-size="12">7</text>
+<text class="ink" x="622" y="464" text-anchor="middle">18</text>
+<rect class="s" x="643" y="380" width="28" height="66" rx="2"/>
+<text class="sub" x="657" y="374" text-anchor="middle" font-size="12">6</text>
+<text class="ink" x="657" y="464" text-anchor="middle">19</text>
+<rect class="s" x="678" y="391" width="28" height="55" rx="2"/>
+<text class="sub" x="692" y="385" text-anchor="middle" font-size="12">5</text>
+<text class="ink" x="692" y="464" text-anchor="middle">20</text>
+<rect class="s" x="713" y="402" width="28" height="44" rx="2"/>
+<text class="sub" x="727" y="396" text-anchor="middle" font-size="12">4</text>
+<text class="ink" x="727" y="464" text-anchor="middle">21</text>
+<rect class="s" x="748" y="413" width="28" height="33" rx="2"/>
+<text class="sub" x="762" y="407" text-anchor="middle" font-size="12">3</text>
+<text class="ink" x="762" y="464" text-anchor="middle">22</text>
+<rect class="s" x="783" y="424" width="28" height="22" rx="2"/>
+<text class="sub" x="797" y="418" text-anchor="middle" font-size="12">2</text>
+<text class="ink" x="797" y="464" text-anchor="middle">23</text>
+<rect class="s" x="818" y="435" width="28" height="11" rx="2"/>
+<text class="sub" x="832" y="429" text-anchor="middle" font-size="12">1</text>
+<text class="ink" x="832" y="464" text-anchor="middle">24</text>
+<path class="axis" d="M40 446H856"/>
+<text class="ink" x="40" y="516" font-size="16" font-weight="600">For which numbers of sides can all the dice be loaded, with the sum of fair dice?</text>
+<text class="ink" x="40" y="571">2, 4, 6, … dice</text>
+<circle class="no" cx="186" cy="566" r="14"/>
+<text class="sub" x="186" y="571" text-anchor="middle">2</text>
+<circle class="no" cx="221" cy="566" r="14"/>
+<text class="sub" x="221" y="571" text-anchor="middle">3</text>
+<circle class="no" cx="256" cy="566" r="14"/>
+<text class="sub" x="256" y="571" text-anchor="middle">4</text>
+<circle class="no" cx="291" cy="566" r="14"/>
+<text class="sub" x="291" y="571" text-anchor="middle">5</text>
+<circle class="no" cx="326" cy="566" r="14"/>
+<text class="sub" x="326" y="571" text-anchor="middle">6</text>
+<circle class="no" cx="361" cy="566" r="14"/>
+<text class="sub" x="361" y="571" text-anchor="middle">7</text>
+<circle class="no" cx="396" cy="566" r="14"/>
+<text class="sub" x="396" y="571" text-anchor="middle">8</text>
+<circle class="no" cx="431" cy="566" r="14"/>
+<text class="sub" x="431" y="571" text-anchor="middle">9</text>
+<circle class="p" cx="466" cy="566" r="14"/>
+<text class="on" x="466" y="571" text-anchor="middle" font-weight="600">10</text>
+<circle class="no" cx="501" cy="566" r="14"/>
+<text class="sub" x="501" y="571" text-anchor="middle">11</text>
+<circle class="p" cx="536" cy="566" r="14"/>
+<text class="on" x="536" y="571" text-anchor="middle" font-weight="600">12</text>
+<circle class="p" cx="571" cy="566" r="14"/>
+<text class="on" x="571" y="571" text-anchor="middle" font-weight="600">13</text>
+<circle class="p" cx="606" cy="566" r="14"/>
+<text class="on" x="606" y="571" text-anchor="middle" font-weight="600">14</text>
+<circle class="p" cx="641" cy="566" r="14"/>
+<text class="on" x="641" y="571" text-anchor="middle" font-weight="600">15</text>
+<circle class="p" cx="676" cy="566" r="14"/>
+<text class="on" x="676" y="571" text-anchor="middle" font-weight="600">16</text>
+<circle class="p" cx="711" cy="566" r="14"/>
+<text class="on" x="711" y="571" text-anchor="middle" font-weight="600">17</text>
+<circle class="p" cx="746" cy="566" r="14"/>
+<text class="on" x="746" y="571" text-anchor="middle" font-weight="600">18</text>
+<circle class="p" cx="781" cy="566" r="14"/>
+<text class="on" x="781" y="571" text-anchor="middle" font-weight="600">19</text>
+<circle class="p" cx="816" cy="566" r="14"/>
+<text class="on" x="816" y="571" text-anchor="middle" font-weight="600">20</text>
+<text class="ink" x="846" y="571">…</text>
+<text class="ink" x="40" y="621">3, 5, 7, … dice</text>
+<circle class="no" cx="186" cy="616" r="14"/>
+<text class="sub" x="186" y="621" text-anchor="middle">2</text>
+<circle class="no" cx="221" cy="616" r="14"/>
+<text class="sub" x="221" y="621" text-anchor="middle">3</text>
+<circle class="no" cx="256" cy="616" r="14"/>
+<text class="sub" x="256" y="621" text-anchor="middle">4</text>
+<circle class="no" cx="291" cy="616" r="14"/>
+<text class="sub" x="291" y="621" text-anchor="middle">5</text>
+<circle class="no" cx="326" cy="616" r="14"/>
+<text class="sub" x="326" y="621" text-anchor="middle">6</text>
+<circle class="no" cx="361" cy="616" r="14"/>
+<text class="sub" x="361" y="621" text-anchor="middle">7</text>
+<circle class="no" cx="396" cy="616" r="14"/>
+<text class="sub" x="396" y="621" text-anchor="middle">8</text>
+<circle class="no" cx="431" cy="616" r="14"/>
+<text class="sub" x="431" y="621" text-anchor="middle">9</text>
+<circle class="no" cx="466" cy="616" r="14"/>
+<text class="sub" x="466" y="621" text-anchor="middle">10</text>
+<circle class="no" cx="501" cy="616" r="14"/>
+<text class="sub" x="501" y="621" text-anchor="middle">11</text>
+<circle class="p" cx="536" cy="616" r="14"/>
+<text class="on" x="536" y="621" text-anchor="middle" font-weight="600">12</text>
+<circle class="p" cx="571" cy="616" r="14"/>
+<text class="on" x="571" y="621" text-anchor="middle" font-weight="600">13</text>
+<circle class="p" cx="606" cy="616" r="14"/>
+<text class="on" x="606" y="621" text-anchor="middle" font-weight="600">14</text>
+<circle class="p" cx="641" cy="616" r="14"/>
+<text class="on" x="641" y="621" text-anchor="middle" font-weight="600">15</text>
+<circle class="p" cx="676" cy="616" r="14"/>
+<text class="on" x="676" y="621" text-anchor="middle" font-weight="600">16</text>
+<circle class="p" cx="711" cy="616" r="14"/>
+<text class="on" x="711" y="621" text-anchor="middle" font-weight="600">17</text>
+<circle class="p" cx="746" cy="616" r="14"/>
+<text class="on" x="746" y="621" text-anchor="middle" font-weight="600">18</text>
+<circle class="p" cx="781" cy="616" r="14"/>
+<text class="on" x="781" y="621" text-anchor="middle" font-weight="600">19</text>
+<circle class="p" cx="816" cy="616" r="14"/>
+<text class="on" x="816" y="621" text-anchor="middle" font-weight="600">20</text>
+<text class="ink" x="846" y="621">…</text>
+<circle class="p" cx="46" cy="662" r="7"/>
+<text class="sub" x="60" y="667">possible, also for more than 20 sides</text>
+<circle class="no" cx="400" cy="662" r="7"/>
+<text class="sub" x="414" y="667">not possible</text>
+</svg>

@@ -1,0 +1,8 @@
+'SquaredDiagonals.two_thirds_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredDiagonals.pairs_ge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredDiagonals.eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredDiagonals.pairs_eq_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredDiagonals.convex_of_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredDiagonals.two_thirds_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredDiagonals.isLeast_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SquaredDiagonals.isGLB_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]

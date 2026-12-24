@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Twelve shortest unique substrings on nine letters</title>
+<desc id="d">Two blocks of a word with six letters, for the numbers 37 = 100101 and 38 = 100110. Each block has the three binary digits
+of the first half, then three pairs of digits, then the three digits of the second half. Bars below the word show the shortest unique
+substrings: the three pairs of a block, six longer ones that start or end at such a triple, and five of length six between the triples.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.one{fill:#efefef}.pair{fill:#cfe2f8}.num{stroke:#b9b9b9}
+.tag{fill:#257de0}.ext{fill:#8fbdf0}.mid{fill:#c2570c}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.one{fill:#2c2c2c}.pair{fill:#1d3e63}
+.num{stroke:#5c5c5c}.tag{fill:#4a9bf0}.ext{fill:#2f618f}.mid{fill:#ea7a2f}}
+</style>
+<rect class="bg" width="900" height="480"/>
+<path class="num" d="M57 56H447"/>
+<text class="ink" x="252" y="44" text-anchor="middle" font-weight="600">block of 37 = 100101</text>
+<path class="num" d="M453 56H843"/>
+<text class="ink" x="648" y="44" text-anchor="middle" font-weight="600">block of 38 = 100110</text>
+<rect class="one" x="56" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="76" y="90" text-anchor="middle" font-weight="600">1</text>
+<rect class="one" x="100" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="120" y="90" text-anchor="middle" font-weight="600">0</text>
+<rect class="one" x="144" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="164" y="90" text-anchor="middle" font-weight="600">0</text>
+<rect class="pair" x="188" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="208" y="90" text-anchor="middle" font-weight="600">11</text>
+<rect class="pair" x="232" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="252" y="90" text-anchor="middle" font-weight="600">00</text>
+<rect class="pair" x="276" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="296" y="90" text-anchor="middle" font-weight="600">01</text>
+<rect class="one" x="320" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="340" y="90" text-anchor="middle" font-weight="600">1</text>
+<rect class="one" x="364" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="384" y="90" text-anchor="middle" font-weight="600">0</text>
+<rect class="one" x="408" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="428" y="90" text-anchor="middle" font-weight="600">1</text>
+<rect class="one" x="452" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="472" y="90" text-anchor="middle" font-weight="600">1</text>
+<rect class="one" x="496" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="516" y="90" text-anchor="middle" font-weight="600">0</text>
+<rect class="one" x="540" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="560" y="90" text-anchor="middle" font-weight="600">0</text>
+<rect class="pair" x="584" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="604" y="90" text-anchor="middle" font-weight="600">11</text>
+<rect class="pair" x="628" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="648" y="90" text-anchor="middle" font-weight="600">01</text>
+<rect class="pair" x="672" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="692" y="90" text-anchor="middle" font-weight="600">00</text>
+<rect class="one" x="716" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="736" y="90" text-anchor="middle" font-weight="600">1</text>
+<rect class="one" x="760" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="780" y="90" text-anchor="middle" font-weight="600">1</text>
+<rect class="one" x="804" y="66" width="40" height="38" rx="5"/>
+<text class="ink" x="824" y="90" text-anchor="middle" font-weight="600">0</text>
+<rect class="tag" x="188" y="124" width="128" height="12" rx="4"/>
+<rect class="tag" x="584" y="124" width="128" height="12" rx="4"/>
+<rect class="ext" x="188" y="152" width="172" height="12" rx="4"/>
+<rect class="ext" x="188" y="172" width="216" height="12" rx="4"/>
+<rect class="ext" x="188" y="192" width="260" height="12" rx="4"/>
+<rect class="ext" x="452" y="152" width="260" height="12" rx="4"/>
+<rect class="ext" x="496" y="172" width="216" height="12" rx="4"/>
+<rect class="ext" x="540" y="192" width="172" height="12" rx="4"/>
+<rect class="mid" x="232" y="220" width="260" height="12" rx="4"/>
+<rect class="mid" x="276" y="240" width="260" height="12" rx="4"/>
+<rect class="mid" x="320" y="260" width="260" height="12" rx="4"/>
+<rect class="mid" x="364" y="280" width="260" height="12" rx="4"/>
+<rect class="mid" x="408" y="300" width="260" height="12" rx="4"/>
+<rect class="tag" x="54" y="335" width="28" height="12" rx="4"/><text class="ink" x="92" y="346">one for each triple of pairs: length 3</text>
+<rect class="ext" x="54" y="359" width="28" height="12" rx="4"/><text class="ink" x="92" y="370">six that start or end at a triple: lengths 4, 5, 6</text>
+<rect class="mid" x="54" y="383" width="28" height="12" rx="4"/><text class="ink" x="92" y="394">five in the middle: length 6</text>
+<text class="sub" x="54" y="422">From one triple to the next there are 9 letters and 1 + 6 + 5 = 12 shortest unique substrings.</text>
+</svg>
