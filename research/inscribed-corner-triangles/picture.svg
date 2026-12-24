@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="t d"
+ font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14">
+<title id="t">Two inscribed triangles that are smaller than all three corner triangles</title>
+<desc id="d">Top: an equilateral triangle with side 13. Each side is divided 8 to 5. The inscribed triangle has the sides 7, 7, 7,
+and each corner triangle has the sides 5, 7, 8. For the longest side plus half the perimeter this gives 17.5 inside and 18 in each corner.
+Bottom: the triangle (0,0), (3000,0), (-600,75), drawn six times higher than it is. The inscribed triangle has the corners (1272,36),
+(-328,41), (1400,0). Area times perimeter, in units of ABC/5625 times length, is smallest for the inscribed triangle:
+4.929 million against 4.964, 4.984 and 4.968 million.</desc>
+<style>
+.bg{fill:#fff}.ink{fill:#191919}.sub{fill:#666}.corner{fill:#dbe9fb;stroke:#257de0;stroke-width:1.5;stroke-linejoin:round}
+.inner{fill:#f7c9a8;stroke:#c2570c;stroke-width:2;stroke-linejoin:round}.rule{stroke:#dcdcdc}.sw{stroke-width:1.5}
+@media (prefers-color-scheme:dark){.bg{fill:#191919}.ink{fill:#efefef}.sub{fill:#a5a5a5}.corner{fill:#1d3554;stroke:#4a9bf0}
+.inner{fill:#6b3413;stroke:#ea7a2f}.rule{stroke:#383838}}
+</style>
+<rect class="bg" width="900" height="640"/>
+<text class="ink" x="40" y="34" font-size="16" font-weight="600">Longest side + half the perimeter: the inner triangle is the smallest</text>
+<path class="corner" d="M80.0 320.0L256.0 320.0L135.0 224.7Z"/>
+<path class="corner" d="M366.0 320.0L278.0 167.6L256.0 320.0Z"/>
+<path class="corner" d="M223.0 72.3L135.0 224.7L278.0 167.6Z"/>
+<path class="inner" d="M278.0 167.6L135.0 224.7L256.0 320.0Z"/>
+<text class="ink" x="168" y="340" text-anchor="middle" font-weight="600">8</text>
+<text class="ink" x="311" y="340" text-anchor="middle" font-weight="600">5</text>
+<text class="ink" x="335" y="241" text-anchor="middle" font-weight="600">8</text>
+<text class="ink" x="263" y="117" text-anchor="middle" font-weight="600">5</text>
+<text class="ink" x="166" y="146" text-anchor="middle" font-weight="600">8</text>
+<text class="ink" x="95" y="270" text-anchor="middle" font-weight="600">5</text>
+<text class="ink" x="216" y="226" text-anchor="middle" font-weight="600">7</text>
+<text class="ink" x="212" y="256" text-anchor="middle" font-weight="600">7</text>
+<text class="ink" x="241" y="245" text-anchor="middle" font-weight="600">7</text>
+<rect class="inner sw" x="480" y="128" width="14" height="14"/>
+<text class="ink" x="504" y="140" font-weight="600">Inner triangle: sides 7, 7, 7</text>
+<text class="sub" x="504" y="162">7 + 21/2 = 17.5</text>
+<rect class="corner sw" x="480" y="188" width="14" height="14"/>
+<text class="ink" x="504" y="200" font-weight="600">Each corner: sides 5, 7, 8</text>
+<text class="sub" x="504" y="222">8 + 20/2 = 18</text>
+<text class="sub" x="480" y="262">By area or by perimeter alone the corners are smaller.</text>
+<path class="rule" d="M40 356H860"/>
+<text class="ink" x="40" y="390" font-size="16" font-weight="600">Area × perimeter: again the inner triangle is the smallest</text>
+<text class="sub" x="40" y="412">Heights are drawn six times too large. The real triangle is very flat.</text>
+<path class="corner" d="M189.6 552.0L492.0 552.0L118.8 498.9Z"/>
+<path class="corner" d="M837.6 552.0L464.4 505.3L492.0 552.0Z"/>
+<path class="corner" d="M60.0 454.8L118.8 498.9L464.4 505.3Z"/>
+<path class="inner" d="M464.4 505.3L118.8 498.9L492.0 552.0Z"/>
+<text class="ink" x="184" y="572" text-anchor="middle" font-weight="600">A</text>
+<text class="ink" x="842" y="572" text-anchor="middle" font-weight="600">B</text>
+<text class="ink" x="52" y="447" text-anchor="middle" font-weight="600">C</text>
+<text class="ink" x="472" y="497" text-anchor="middle" font-weight="600">X</text>
+<text class="ink" x="105" y="515" text-anchor="middle" font-weight="600">Y</text>
+<text class="ink" x="492" y="572" text-anchor="middle" font-weight="600">Z</text>
+<rect class="inner sw" x="60" y="600" width="14" height="14"/>
+<text class="ink" x="84" y="612" font-weight="600">Inner 4.929</text>
+<rect class="corner sw" x="230" y="600" width="14" height="14"/>
+<text class="ink" x="254" y="612" font-weight="600">Corner A 4.964</text>
+<rect class="corner sw" x="420" y="600" width="14" height="14"/>
+<text class="ink" x="444" y="612" font-weight="600">Corner B 4.984</text>
+<rect class="corner sw" x="610" y="600" width="14" height="14"/>
+<text class="ink" x="634" y="612" font-weight="600">Corner C 4.968</text>
+<text class="sub" x="780" y="612">millions</text>
+</svg>

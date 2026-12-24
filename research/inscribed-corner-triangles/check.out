@@ -1,0 +1,17 @@
+1. side 13, divided 8 : 5: inner 7,7,7, corners 5,7,8; longest side + U/2: 18.0 > 17.5 | sum of fifth powers 52700 > 50421
+2. A=(0,0) B=(3000,0) C=(-600,75) X=(1272,36) Y=(-328,41) Z=(1400,0): areas in 1/5625 of ABC (inner, A, B, C) 1424 1435 1440 1326 
+   perimeters 3461.460 3459.039 3461.341 3746.531 
+   area times perimeter, corner / inner: 1.00702 1.01120 1.00787
+   the same triangles are not minimal for F, U and F/U
+3. A=(0,0) B=(72,0) C=(-24,6) X=(24,3) Y=(-8,2) Z=(24,0) (inner, A, B, C)
+   squares of the side products 9483300 40264704 47962368 644864400 
+   circumradius 16.04 66.10 24.05 88.17 | sum of the exradii 65.59 265.14 97.64 354.19
+4. shortest side of the triangle (x,0),(4,3),(0,0): square at x = 3.9, 4, 4.1: 901/100 9 901/100 | 3000 random configurations: some corner is never larger
+5. determinant = -16ij(i+j)(product) in 16121 cases
+   relations with positive weights for F, U, F/U; determinant 0 for the circumradius in 3 triangles
+   linear forms = difference quotients of exact configurations, largest error below 10^-12
+6. triangle 13,15,14: minimal configuration found for F^1 U^1, F^1 U^2, F^2 U^1, F^1 U^5, F^5 U^1, F^2 U^-1, F^3 U^-1, F^3 U^-2, F^1 U^-2, F^-1 U^3, F^-1 U^-1
+7. isosceles triangles: second-order number q confirmed in 56 cases; q for F U in the equilateral triangle: -405/2
+   base 1, height 20, F^3/U^2, corner / inner: 1.00133 1.00897 1.02093
+8. 6 planted errors are caught
+ALL TESTS PASS
