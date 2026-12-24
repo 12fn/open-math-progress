@@ -123,6 +123,7 @@ lean/check.sh                # about half a minute, should end with LEAN CHECK P
 
 **Not seen or not checked:**
 
+- C. M. Kent and H. Sedaghat, two papers on global attractivity in rational difference equations with quadratic terms and delay, J. Difference Equ. Appl. 15 (2009), 913–925, and 17 (2011), 457–466. By a summary of the second one, the denominators there are linear in the two old numbers. The denominators here contain their product, so these are other equations.
 - the book of Camouzis and Ladas, *Dynamics of third-order rational difference equations with open problems and conjectures* (2008), and its open problems
 - a paper of E. Drymonis of 2014, by its review on another equation
 - lists of papers that cite the source, and MathSciNet

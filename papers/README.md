@@ -73,6 +73,7 @@ One folder per result. Each folder has a README in plain words, the paper as PDF
 - [How far is a normal pair from independence, if we count the work of moving probability?](earth-movers-correlation-normal/) (**partly Lean**)
 - [How far from the binomial law are data that vary too little? Quadratic bounds for the information divergence](divergence-orthogonal-polynomials/) (main theorem in **Lean**, one part computer-assisted)
 - [Many transmitters and a receiver that hears only plus or minus: taking turns is optimal for up to 102328 transmitters, not for 102329](one-bit-receiver-many-users/) (computer-assisted)
+- [How many ways can a B-tree grow? A conjectured formula that is right up to m = 28 and wrong from m = 29](b-tree-histories-asymptotics/) (by hand from 29 on, computer-assisted up to 28)
 
 ## Analysis, polynomials and recurrences
 
